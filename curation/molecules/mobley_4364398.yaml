@@ -1,0 +1,444 @@
+mobley_id: mobley_4364398
+iupac: iodomethane
+smiles: CI
+status: draft
+cas: 74-88-4
+freesolv:
+  expt: -0.89
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: abraham1984thermodynamics
+determinations:
+- id: d1
+  source: hiatt2013determination
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M
+  method: other_cycle
+  tier: C
+  reported: Hscp 1.8e-3 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0018
+    T_K: 298.15
+  dg: -0.886
+  sigma: 0.4
+  used: true
+  reason: Headspace method that interpolates the Henry constant between internal standards with benchmark constants
+    (abstract), so it is tier C (README). Method group changed from direct_partition to other_cycle (resolve-1),
+    as for the same source in mobley_282648, so that the method-split test does not count it as a direct partition.
+    Iodomethane is one of the analytes with measured data in the NIST ThermoML record of the paper. Sander's 298
+    K value; the paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander page for CAS 74-88-4: Hiatt (2013), 1.8x10^-3, 3200 K, type M. The OpenAlex abstract confirms
+      that the method interpolates from compounds with known constants, so tier C is right (sources.csv C). Re-ran
+      convert.py: -0.886 / 0.40, which matches.'
+- id: d2
+  source: gan1996degradation
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M, note 295 (T = 294 K)
+  method: direct_partition
+  tier: A
+  reported: Hscp 1.9e-3 mol/(m3 Pa) at 294 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0019
+    T_K: 294.0
+    dlnH_dinvT_K: 3700
+  dg: -0.814
+  sigma: 0.15
+  used: true
+  reason: Air-water partition constant, classified by Sander as type M; paper not read. The abstract concerns phase
+    partitioning of methyl iodide in moist soil and does not say that K_H was measured in pure water, so the medium
+    is not confirmed. Value at 294 K (Sander note 295), shifted to 298.15 K with the measured slope d ln H/d(1/T)
+    = 3700 K of Elliott & Rowland (1993; Sander), whose measurements span 0-22 C; the other measured slopes on Sander's
+    page are 3000-3800 K (Swain & Thornton, Glew & Moelwyn-Hughes, Balls, Hiatt, Hunter-Smith), and 3000 K would
+    change the result by less than 0.02 kcal/mol.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander CAS 74-88-4: Gan & Yates (1996), 1.9x10^-3, type M, note 295 (''Value at T = 294 K''), no slope
+      given. Elliott & Rowland 2.0x10^-3 with 3700 K. Other slopes on the page: Hiatt 3200, Hunter-Smith 3800, Balls
+      3100, Swain 3000, Glew 3000, Rex 3700; Moore 4100 and Ooki 3900 are seawater. convert.py: -0.814 / 0.150.
+      The OpenAlex abstract describes K_H in moist soil and does not confirm a pure-water measurement, as stated.'
+- id: d3
+  source: elliott1993nucleophilic
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M
+  method: direct_partition
+  tier: A
+  reported: Hscp 2.0e-3 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.002
+    T_K: 298.15
+    T_range_K:
+    - 273.15
+    - 295.15
+  dg: -0.949
+  sigma: 0.153
+  used: true
+  reason: Air-water partition constant (Sander type M). The abstract says the authors measured in seawater, 0.5
+    M NaCl, and distilled water over 0-22 C; Sander does not mark this entry as seawater (note 71), so it is taken
+    as the distilled-water value (not confirmed from the paper). Sander's 298.15 K value lies 3 K above the measured
+    range, so T_range_K [273.15, 295.15] adds the v3 extrapolation term.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander: Elliott & Rowland (1993), 2.0x10^-3, 3700 K, type M, no note 71. Abstract (OpenAlex): measured
+      in seawater, 0.5 m NaCl, and distilled water over 0-22 C, and Henry''s law constants ''determined for the
+      same conditions''. It reports analogous experiments for CH3I. convert.py with T_range_K [273.15, 295.15]:
+      -0.949 / 0.153. The medium of the Sander value is taken as distilled water, not confirmed.'
+- id: d4
+  source: balls1980gas
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M (PhD thesis, not available)
+  method: direct_partition
+  tier: A
+  reported: Hscp 2.0e-3 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.002
+    T_K: 298.15
+  dg: -0.949
+  sigma: 0.15
+  used: true
+  reason: Air-water partition constant (Sander type M) from a PhD thesis that is not available; the medium (fresh
+    water) and method are as classified by Sander, not confirmed.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander: Balls (1980), PhD thesis, 2.0x10^-3, 3100 K, type M. The thesis is not available. Re-ran convert.py:
+      -0.949 / 0.15, which matches.'
+- id: d5
+  source: huntersmith1983henry
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M, note 661
+  method: direct_partition
+  tier: A
+  reported: Hscp 1.9e-3 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0019
+    T_K: 298.15
+  dg: -0.918
+  sigma: 0.15
+  used: false
+  exclusion: duplicate
+  reason: 'Sander note 661: probably an interpolation of the data of Balls (1980). Same measurements as d4.'
+  duplicate_of: d4
+  verification:
+    status: unverified
+- id: d6
+  source: swain1962initial
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M
+  method: direct_partition
+  tier: A
+  reported: 'Hscp 1.8e-3 mol/(m3 Pa) at 298.15 K (Guthrie Table 1 row: 0.853 kcal/mol, standard state not stated)'
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0018
+    T_K: 298.15
+  dg: -0.886
+  sigma: 0.15
+  used: true
+  reason: Air-water partition constant (Sander type M). The method is not known (no abstract), so tier A is provisional,
+    and the medium is not confirmed. Guthrie's 0.853 kcal/mol row has no stated standard state, so Sander's value
+    is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander: Swain & Thornton (1962), 1.8x10^-3, 3000 K, type M. Guthrie row: Table 1, 0.8532375 +/- 0.0031
+      kcal/mol, DGT, 25 C, measured. Read as 1M/1M, the tool gives dg -0.853. Re-ran convert.py: -0.886 / 0.15,
+      which matches. The method is not known (no abstract on OpenAlex), so tier A is provisional.'
+- id: d7
+  source: glew1953chemical
+  via: guthriesolv
+  location: Guthrie row (no table given); Sander note 798 is Sander's fit
+  method: direct_partition
+  tier: A
+  reported: '4.06e3 mmHg/M at 25 C (Guthrie row, 1%); Sander: Hscp 1.9e-3 mol/(m3 Pa)'
+  inputs:
+    kind: henry
+    form: Hpc_atm_M
+    value: 5.3421
+    T_K: 298.15
+  dg: -0.902
+  sigma: 0.15
+  used: true
+  reason: Air-water partition measurement. The value as printed per Guthrie's row (4.06e3 mmHg/M at 25 C) is used
+    instead of Sander's three-parameter fit; converted by hand to 5.3421 atm/M (4060/760) because convert.py has
+    no mmHg/M form (a unit conversion only; recorded exception to AGENTS.md rule 5, see method notes).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row: [Glew, 1953 #1192], 4.06E+03 mmHg/M (1%), KWG, 25 C, measured, no table given. 4060/760
+      = 5.3421 atm/M. That is a unit conversion done by hand, because convert.py has no mmHg/M form; it is correct.
+      Re-ran convert.py: -0.902 / 0.15, which matches. Sander: 1.9x10^-3, note 798 (a three-parameter fit).'
+- id: d8
+  source: rex1906loslichkeit
+  via: guthriesolv
+  location: 'Solubility: Rex 1906, Guthrie row (20 C). Vapor pressure: Thompson & Linnett 1936, NIST WebBook Antoine
+    fit of the authors'' data (273.3-307.6 K)'
+  method: vp_solubility
+  tier: B
+  reported: 'solubility of liquid CH3I 14.2 g/L at 20 C (Guthrie row, Rex 1906); vapor pressure 0.4392 bar at 20
+    C from the NIST Antoine fit of Thompson & Linnett (1936): A 5.14281, B 1755.986, C 26.111'
+  inputs:
+    kind: vp_solubility
+    P: 0.4392
+    P_units: bar
+    P_T_K: 293.15
+    S: 14.2
+    S_units: g_L
+    MW: 141.94
+    S_T_K: 293.15
+    dlnH_dinvT_K: 3700
+  dg: -0.9
+  sigma: 0.35
+  used: true
+  reason: Liquid solubility (Rex 1906) with the vapor pressure of the pure liquid at the same temperature. The pressure
+    comes from NIST's Antoine fit of Thompson & Linnett's measurements (273.3-307.6 K; Stull 1947 gives 0.4410 bar).
+    The 20 C result is shifted to 298.15 K with the measured slope d ln H/d(1/T) = 3700 K of Elliott & Rowland (1993;
+    Sander), whose measurements span 0-22 C; the other measured slopes on Sander's page are 3000-3800 K (Swain &
+    Thornton, Glew & Moelwyn-Hughes, Balls, Hiatt, Hunter-Smith), and 3000 K would change the result by less than
+    0.02 kcal/mol. Rex's 30 C solubility is the same (14.2 g/L). The saturated solution is 0.10 M, below the 0.5
+    M limit. Rex's units (g/L of solution or of water) were not checked in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie: Rex 1906, 14.2 g/L (2%) at 20 C and 30 C; 15.7 g/L at 0 C; 14.5 g/L at 10 C. NIST WebBook C74884
+      Antoine fit (Thompson and Linnett 1936, 273.3-307.6 K): A 5.14281, B 1755.986, C 26.111, which gives 0.43919
+      bar at 293.15 K. The Stull fit gives 0.4410 bar. MW 141.94. convert.py with dlnH_dinvT_K 3700: -0.900 / 0.350.
+      The saturated solution is 0.10 M. Rex''s basis (g/L of solution or of water) was not checked.'
+- id: d9
+  source: ooki2011determination
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M, note 71 (seawater)
+  method: direct_partition
+  tier: A
+  reported: Hscp 1.4e-3 mol/(m3 Pa) at 298.15 K in seawater
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0014
+    T_K: 298.15
+  dg: -0.737
+  sigma: 0.15
+  used: false
+  exclusion: physical
+  reason: Measured in seawater, not pure water (wrong solvent).
+  duplicate_of: null
+  verification:
+    status: unverified
+- id: d10
+  source: moore1995determination
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M, notes 71 and 797 (seawater)
+  method: direct_partition
+  tier: A
+  reported: Hscp 1.4e-3 mol/(m3 Pa) at 298.15 K in seawater
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0014
+    T_K: 298.15
+  dg: -0.737
+  sigma: 0.15
+  used: false
+  exclusion: physical
+  reason: Measured in seawater, not pure water (wrong solvent).
+  duplicate_of: null
+  verification:
+    status: unverified
+- id: d11
+  source: abraham1984thermodynamics
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type V
+  method: compiled
+  tier: D
+  reported: Hscp 1.8e-3 mol/(m3 Pa) (VP/AS)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0018
+    T_K: 298.15
+  dg: -0.886
+  sigma: 0.6
+  used: false
+  exclusion: superseded
+  reason: Compiled vapor pressure/solubility value (Abraham 1984; Sander type V), the value FreeSolv traces to.
+    Tier D is used only when no tier A-C value exists. Its inputs probably overlap with d8 (Rex's solubility); not
+    checked until the paper is read, so the category is 'pending' (changed from 'superseded', resolve-1).
+  duplicate_of: null
+  verification:
+    status: unverified
+- id: d12
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (Guthrie row; SI not read)
+  method: compiled
+  tier: D
+  reported: -0.89 kcal/mol
+  inputs:
+    kind: dg
+    value: -0.89
+  dg: -0.89
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: The reference FreeSolv cites. A compilation; its value equals Abraham (1984) (d11) within rounding.
+  duplicate_of: d11
+  verification:
+    status: unverified
+- id: d13
+  source: rex1906loslichkeit
+  via: sander2023compilation
+  location: Sander 2023 iodomethane page, type M
+  method: other_cycle
+  tier: B
+  reported: 'Hscp 1.9e-3 mol/(m3 Pa) at 298.15 K (Guthrie rows: solubility 14.2 g/L at 20 and 30 C)'
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0019
+    T_K: 298.15
+  dg: -0.918
+  sigma: 0.35
+  used: false
+  exclusion: duplicate
+  reason: Sander's Henry constant derived from Rex's data (type M). Rex measured liquid solubility, so the constant
+    needs a vapor pressure; d8 makes that combination explicitly. Counted once.
+  duplicate_of: d8
+  verification:
+    status: unverified
+    note: 'Earlier verification (verify-1): Sander 1.9x10^-3, 3700 K, type M; Guthrie solubilities 15.7, 14.5, 14.2,
+      14.2 g/L at 0-30 C.'
+consensus:
+  value: -0.899
+  sigma: 0.085
+  method: random_effects_hk
+  birge_ratio: 0.252
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  - B
+  - C
+  n: 7
+decision: pending_primary
+flags: []
+rationale: FreeSolv gives -0.89 kcal/mol with a default 0.60 uncertainty and cites Rizzo et al. (2006); the value
+  matches the compiled vapor pressure/solubility value of Abraham (1984). Five air-water partition studies classified
+  by Sander as measured (1953-1996, tier A; the pure-water medium and, for Swain & Thornton and Gan & Yates, the
+  method are not confirmed from the papers), the Hiatt (2013) interpolation method (tier C), and Rex's (1906) solubility
+  combined with Thompson & Linnett's (1936) vapor pressure (tier B) range from -0.95 to -0.81 kcal/mol. The two
+  20-21 C values are shifted with a measured slope for iodomethane. Hunter-Smith (1983) repeats Balls (1980) and
+  is counted once; the seawater values are excluded. The random-effects mean, -0.90 +/- 0.08 kcal/mol, confirms
+  FreeSolv's value and supports a much smaller uncertainty.
+open_questions:
+- All partition values except Glew & Moelwyn-Hughes (printed value via Guthrie) are Sander's 298.15 K values (two
+  significant figures, about +/- 0.03 kcal/mol rounding); no primary paper was read (paywalled or a thesis).
+- Pure-water medium is not confirmed from a primary source for any partition value; Elliott & Rowland (1993) measured
+  in distilled water, 0.5 M NaCl, and seawater, and Sander's value is assumed to be the distilled-water one. A salted
+  value would be less negative (independent reviewer estimate 0.1-0.2 kcal/mol, unsourced).
+- 'Gan & Yates (1996): whether K_H was measured in pure water (the abstract concerns moist soil).'
+- 'Swain & Thornton (1962): method unknown (tier A provisional). Guthrie lists Table 1 as 0.8532 kcal/mol (DGT,
+  25 C) with no standard state; read as the 1 M/1 M water-to-gas free energy it gives -0.853, close to Sander''s
+  -0.886. Sander''s value is kept because the standard state is not known.'
+- 'Hiatt (2013): whether iodomethane''s value depends on a literature constant for iodomethane itself (benchmark
+  compound) was not checked; the ThermoML record lists it with measured data.'
+- The independent reviewer said hydrolysis is too slow to matter (half-life of months at 25 C) from memory; not
+  sourced, and no flag is set.
+omitted_leads:
+- lead: Rex 1906 solubilities at 0, 10, and 30 C (15.7, 14.5, 14.2 g/L; Guthrie rows)
+  reason: Same study as d8; the 20 C point is used (the 30 C value is identical).
+- lead: Kudchadker et al. 1979 (J. Phys. Chem. Ref. Data 8, 499) vapor pressure, log(kPa) 1.732 at 25 C (Guthrie
+    row, 'review')
+  reason: A review of vapor pressures, not a partition measurement; d8 uses a primary vapor pressure instead. It
+    agrees with Thompson & Linnett (54.0 kPa against 53.4 kPa at 25 C).
+provenance:
+  researched_by: research-1 (AI agent); re-derived by amend-1 (AI agent); resolved by resolve-1 (v3)
+  date: '2026-12-07'
+  verified_by: verify-1 (AI agent)
+resolution_log:
+- finding: d2 (Gan & Yates) reason says 'fresh water', but the abstract concerns moist soil and does not show a
+    pure-water measurement.
+  by: verifier
+  resolution: 'Fixed: the reason says the medium is not confirmed; open question added.'
+- finding: d3 (Elliott & Rowland) was measured at 0-22 C, so Sander's 298.15 K value is a slight extrapolation;
+    medium unconfirmed.
+  by: verifier
+  resolution: 'Fixed: T_range_K [273.15, 295.15] added (v3), sigma 0.153; reason states the extrapolation and the
+    unconfirmed medium.'
+- finding: d2 (294 K) and d8 (293 K) use the generic entropy although measured slopes (3000-3700 K) exist.
+  by: verifier
+  resolution: 'Fixed: both use dlnH_dinvT_K = 3700 K (Elliott & Rowland, Sander), the v3 Hcp basis. d2 -0.814 /
+    0.15, d8 -0.9 / 0.35. The shared slope affects both by under 0.02 kcal/mol across the measured slopes, so no
+    systematic term is added.'
+- finding: d7 converts 4.06e3 mmHg/M to atm/M by hand against AGENTS.md rule 5.
+  by: verifier
+  resolution: Not changed (tools are outside the resolver's edit scope). The conversion is a unit factor (4060/760
+    = 5.3421) and is correct; the exception is stated in d7's reason, and a method note asks for an Hpc_mmHg_M form
+    in convert.py.
+- finding: Rationale says 'Five fresh-water partition measurements'; fresh water and some methods are not confirmed.
+  by: verifier
+  resolution: 'Fixed: the rationale hedges the medium and the methods; d4 and d6 reasons hedged too.'
+- finding: 'independent reviewer (note): seven values lie within 0.16 kcal/mol; d8 reproduced; hydrolysis too slow
+    to matter (from memory); 0.1 M saturated solution is dilute enough.'
+  by: independent reviewer
+  resolution: No change needed. The hydrolysis statement is recorded as unsourced in open_questions and not acted
+    on.
+- finding: 'independent reviewer (minor): six of seven values are Sander two-figure 298 K values, none read; Elliott
+    & Rowland''s medium unconfirmed; a salted value would be 0.1-0.2 less negative.'
+  by: independent reviewer
+  resolution: 'Recorded in open_questions. No sigma change: the rounding (about 0.03) is below the per-determination
+    floor, and Elliott & Rowland is one of seven values.'
+- finding: Hiatt (d1) carries method direct_partition although it is an interpolation method (verifier on mobley_282648
+    and mobley_1792062).
+  by: verifier
+  resolution: 'Fixed for consistency across records: d1 method is other_cycle (value, inputs, and tier unchanged).'
+- finding: 'd11 (Abraham 1984) uses ''superseded'', which README defines as a better report of the same measurement
+    (verifier on mobley_2146331: same pattern here).'
+  by: verifier
+  resolution: Changed to 'pending'. Method note asks the lead to set one convention.
+- finding: 'v3 checks: compiler_rel_sigma, T_range_K for Sander fit values.'
+  by: lead review
+  resolution: No compiler error exceeds the tier default (Glew 1%, Rex 2%, Swain 0.003 kcal/mol). Measured ranges
+    are known only for Elliott & Rowland (handled) and the Thompson & Linnett vapor pressure fit (293 K inside 273-308
+    K).
+- finding: Cross-record consistency (resolver method notes, pilot 2)
+  by: lead review
+  resolution: d11 abraham1984thermodynamics -> superseded. Hiatt 2013 calibrates against benchmark compounds, so
+    it is grouped as other_cycle (tier C) in every record; untraced compilations that are not used because measured
+    data exist are superseded, and pending is kept for possible measurements awaiting reading.

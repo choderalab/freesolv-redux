@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FreeSolv audit record for one molecule",
+  "type": "object",
+  "required": [
+    "mobley_id",
+    "iupac",
+    "smiles",
+    "freesolv",
+    "determinations",
+    "consensus",
+    "decision",
+    "rationale",
+    "provenance",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mobley_id": {
+      "type": "string",
+      "pattern": "^mobley_[0-9]+$"
+    },
+    "iupac": {
+      "type": "string"
+    },
+    "smiles": {
+      "type": "string"
+    },
+    "cas": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "freesolv": {
+      "type": "object",
+      "required": [
+        "expt",
+        "d_expt",
+        "expt_reference"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "expt": {
+          "type": "number"
+        },
+        "d_expt": {
+          "type": "number"
+        },
+        "expt_reference": {
+          "type": "string"
+        },
+        "traced_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Primary source the FreeSolv value was traced to, if found (source key)"
+        }
+      }
+    },
+    "determinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "location",
+          "method",
+          "tier",
+          "reported",
+          "dg",
+          "sigma",
+          "used",
+          "reason",
+          "verification"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^d[0-9]+$"
+          },
+          "source": {
+            "type": "string",
+            "description": "Key in curation/sources.csv"
+          },
+          "via": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Secondary source key, if the primary was not read"
+          },
+          "location": {
+            "type": "string",
+            "description": "Table, page, figure or equation where the number appears"
+          },
+          "method": {
+            "enum": [
+              "direct_partition",
+              "vp_solubility",
+              "dg_solution",
+              "other_cycle",
+              "compiled",
+              "estimate"
+            ]
+          },
+          "tier": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "reported": {
+            "type": "string",
+            "description": "The number as printed, with units and temperature"
+          },
+          "inputs": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Input to convert.dg_from_inputs; required unless tier D/E quoted directly as dG"
+          },
+          "dg": {
+            "type": "number",
+            "description": "kcal/mol, 298.15 K, 1 M/1 M"
+          },
+          "sigma": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "used": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why it is used or excluded"
+          },
+          "independent_of": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Not used; reserved"
+          },
+          "duplicate_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "id of a determination that reports the same primary measurement"
+          },
+          "verification": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "unverified",
+                  "verified",
+                  "disputed"
+                ]
+              },
+              "by": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "level": {
+                "enum": [
+                  "primary",
+                  "abstract",
+                  "compilation"
+                ],
+                "description": "What the verifier checked the number against"
+              }
+            }
+          },
+          "exclusion": {
+            "enum": [
+              "physical",
+              "duplicate",
+              "estimate",
+              "superseded",
+              "pending"
+            ],
+            "description": "Required when used is false. pending = not yet resolvable (paper unread); not a physical reason"
+          }
+        }
+      }
+    },
+    "consensus": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "sigma": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string"
+        },
+        "birge_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tau": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "n": {
+          "type": "integer"
+        },
+        "method_split": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "floors_applied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "confirmed",
+        "revised_within_uncertainty",
+        "revised_value",
+        "revised_uncertainty",
+        "unreliable",
+        "insufficient_data",
+        "pending_primary"
+      ]
+    },
+    "decision_override": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reason when decision differs from the rule-based suggestion"
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "concentration_dependent",
+          "duplicate_in_freesolv",
+          "freesolv_reference_wrong",
+          "gas_dimerization",
+          "hydrates",
+          "hydrolyzes",
+          "hydrophobic_adsorption",
+          "ionizable",
+          "method_split",
+          "redox",
+          "solid",
+          "tautomers",
+          "volatile_impurity"
+        ]
+      }
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "researched_by",
+        "date"
+      ],
+      "properties": {
+        "researched_by": {
+          "type": "string"
+        },
+        "verified_by": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "omitted_leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "lead",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "lead": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Measured-data leads (e.g. Guthrie 'measured' rows) that are not entered as determinations, with the reason"
+    },
+    "systematic": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "sigma",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sigma": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Uncertainties shared by several determinations (one K_h, one vapor pressure, a common phase question), added in quadrature to the consensus sigma"
+    },
+    "resolution_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding",
+          "by",
+          "resolution"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "finding": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string",
+            "description": "verifier, lead review, or independent reviewer"
+          },
+          "resolution": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Every verifier and reviewer finding for this record and how it was resolved (fixed, or why not)"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "complete"
+      ],
+      "description": "Only complete records change the FreeSolv database files"
+    }
+  }
+}

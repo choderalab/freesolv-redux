@@ -1,0 +1,255 @@
+mobley_id: mobley_2481002
+iupac: trichloro(nitro)methane
+smiles: C([N+](=O)[O-])(Cl)(Cl)Cl
+status: draft
+cas: 76-06-2
+freesolv:
+  expt: -1.45
+  d_expt: 0.1
+  expt_reference: 10.1021/jp806724u
+  traced_to: null
+determinations:
+- id: d1
+  source: worthington2007henry
+  via: null
+  location: Abstract (abstract read); the Guthrie row gives Table 2, p. 5511
+  method: direct_partition
+  tier: A
+  reported: Henry's law coefficient 2.1 ± 0.3 atm M^-1 at 25 °C; no significant pH or ionic-strength dependence
+  inputs:
+    kind: henry
+    form: Hpc_atm_M
+    value: 2.1
+    T_K: 298.15
+    rel_sigma: 0.143
+  dg: -1.455
+  sigma: 0.085
+  used: true
+  reason: 'Direct measurement with a stated uncertainty (0.3/2.1 = 0.143 relative). The abstract does not say whether
+    the ± is 1 sigma or a wider interval; it is taken as 1 sigma (an assumption). The 2.1 atm/M is not a pure-water-only
+    value: the abstract reports measurements in deionized water, 0.10 and 0.20 M NaCl, and pH 4.0 and 8.0 buffers,
+    with no significant pH or ionic-strength dependence, so the reported number is probably pooled over these media.
+    Any salting-out at 0.2 M NaCl is inside the stated uncertainty, since the abstract finds no dependence. The
+    value is the number printed in the abstract, not Sander''s refit (4.7e-3 mol m-3 Pa-1, the same value). The
+    full text is paywalled, so the apparatus is not checked.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: abstract
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'I fetched the manuscript.isc.ac mirror (Inventory/10/760409). The abstract says the coefficients were
+      ''measured for the first time ... at 25 °C in deionized water, in 0.10 M NaCl, in 0.20 M NaCl, and in pH 4.0
+      and 8.0 buffered solutions''. For chloropicrin it gives ''2.1±0.3 atm M−1'', with no significant pH or ionic-strength
+      dependence. The Guthrie row has the same value (Table 2, p. 5511, measured), and Sander lists 4.7e-3 (type
+      M). I re-ran convert.py with Hpc_atm_M 2.1 and rel_sigma 0.143: -1.455 ± 0.085, which matches. Crossref matches
+      (Atmos. Environ. 41, 5510-5515, 2007). Caveat: 2.1 may be pooled over the salt and buffer solutions as well
+      as pure water. The abstract shows no dependence, so this is acceptable.'
+- id: d2
+  source: kawamoto1989parameters
+  via: guthriesolv
+  location: Table 3 (as given by the Guthrie database row)
+  method: direct_partition
+  tier: A
+  reported: air-water partition coefficient 8.40E-02 (c_gas/c_aq) at 25 °C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.084
+    T_K: 298.15
+  dg: -1.468
+  sigma: 0.15
+  used: true
+  reason: Air-water partition coefficient that the Guthrie database marks as measured; Sander (2023) lists it as
+    type M (4.8e-3 mol m-3 Pa-1, which agrees). The paper is paywalled and its method is not known, so tier A rests
+    on Guthrie and Sander only (sources.csv). No stated uncertainty (the 10% in Guthrie's error column is the compiler's),
+    so the tier default is used. Worthington & Wade (2007) say their values were measured for the first time, which
+    questions whether this value is a measurement; see open_questions.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'The Guthrie row gives [Kawamoto, 1989 #584], Table 3, 8.40E-02, M/M, KWG, 25 °C, status measured. Sander
+      gives Kawamoto & Urano (1989) 4.8e-3 mol m-3 Pa-1, type M, which equals K_aw 0.084. Re-ran convert.py: -1.468
+      ± 0.150, which matches. No abstract is available (Crossref and OpenAlex have none, and a web search found
+      none), so the method is unknown. Crossref metadata matches (Chemosphere 18, 1987-1996). Tier A follows sources.csv
+      but is provisional, as the record says.'
+- id: d3
+  source: welke1998sorption
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 76-06-2 (type M); method and temperature from the paper's abstract
+  method: direct_partition
+  tier: A
+  reported: Hscp 4.0e-3 mol m-3 Pa-1 at the 298.15 K reference temperature (Sander, two significant figures)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.004
+    T_K: 298.15
+  dg: -1.359
+  sigma: 0.15
+  used: true
+  reason: Third laboratory. The Welke et al. (1998) abstract (ACS figshare record and a mirror) says the authors
+    measured air-water partition coefficients of 50 reference VOCs directly at 25 °C by static headspace gas chromatography,
+    from the slopes of linear isotherms, with K_aw from 1.94e-4 to 1.66. Chloropicrin (K_aw about 0.08) is inside
+    that range. Sander (2023) attributes this chloropicrin value to Welke et al. with type M. The abstract does
+    not list the 50 compounds, so that chloropicrin was one of them rests on Sander's per-compound attribution.
+    The same evidence (abstract method plus Sander type M for the compound) is used for this source in the 1,2-dibromoethane
+    record (mobley_1792062), where the verifier accepted it; the pyridine record (mobley_296847) still holds it
+    pending, which is inconsistent (see resolution_log). The printed number in the paper is not read (paywalled).
+    Dropping this value moves the consensus by less than 0.05 kcal/mol.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander''s page for CAS 76-06-2 lists Welke et al. (1998) 4.0e-3 mol m-3 Pa-1, type M. The OpenAlex abstract
+      says 50 reference VOCs were partitioned at 25 °C by static headspace GC, with K_aw taken from the slopes of
+      linear isotherms. Chloropicrin is not named in the abstract, so the number is checked against Sander only.
+      Re-ran convert.py: -1.359 ± 0.150, which matches. Crossref matches (ES&T 32, 1099-1104).'
+- id: d4
+  source: suntio1988critical
+  via: sander2023compilation
+  location: 'Sander (2023) entry for CAS 76-06-2 (type V, note 12: value at 293 K)'
+  method: compiled
+  tier: D
+  reported: Hscp 5.1e-3 mol m-3 Pa-1 at 293 K, from vapor pressure / aqueous solubility
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0051
+    T_K: 293.15
+  dg: -1.343
+  sigma: 0.618
+  used: false
+  exclusion: pending
+  reason: Review value calculated from compiled vapor pressure and solubility. The vapor-pressure and solubility
+    sources were not traced, so it cannot be judged as a tier B value until the review is read. Tier A measurements
+    exist.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d5
+  source: burkholder2019chemical
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 76-06-2 (type L)
+  method: compiled
+  tier: D
+  reported: Hscp 4.7e-3 mol m-3 Pa-1 at 298.15 K (JPL evaluation No. 19)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0047
+    T_K: 298.15
+  dg: -1.455
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: Evaluated value identical to the Worthington & Wade (2007) value; not an independent measurement.
+  duplicate_of: d1
+  verification:
+    status: unverified
+    level: compilation
+- id: d6
+  source: guthrie2009blind
+  via: null
+  location: SAMPL1 data set (supporting information not accessible; value as in FreeSolv)
+  method: compiled
+  tier: D
+  reported: -1.45 kcal/mol (value carried into FreeSolv)
+  inputs:
+    kind: dg
+    value: -1.45
+  dg: -1.45
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: FreeSolv's cited source is a compilation. Its value equals the Worthington & Wade (2007) value converted
+    to 1 M/1 M (-1.45). The duplicate link to d1 is inferred from this numerical match only; it is not traced, because
+    the SAMPL1 supporting information could not be read (traced_to stays empty).
+  duplicate_of: d1
+  verification:
+    status: unverified
+    level: compilation
+flags: []
+rationale: 'FreeSolv gives -1.45 ± 0.10 kcal/mol from the SAMPL1 compilation (Guthrie 2009); the value equals the
+  Worthington & Wade (2007) measurement, which is probably its origin (inferred, not traced). Three direct air-water
+  determinations exist: Worthington & Wade (2007, abstract read), Kawamoto & Urano (1989, via Guthrie), and Welke
+  et al. (1998, static headspace, via Sander). They give -1.46, -1.47, and -1.36 kcal/mol. The random-effects consensus,
+  -1.44 ± 0.10 kcal/mol, agrees with FreeSolv within 0.1 kcal/mol, so the rule gives confirmed. The value rests
+  mainly on Worthington & Wade; the two compilation-level values change it by less than 0.02 kcal/mol.'
+open_questions:
+- The SAMPL1 supporting information (figshare 2865196) could not be downloaded (HTTP 403), so the source of the
+  SAMPL1 value is not confirmed; traced_to is left empty.
+- Worthington & Wade (2007) say their coefficients were measured for the first time. Were the Kawamoto & Urano (1989)
+  and Welke et al. (1998) values measurements of chloropicrin itself? Guthrie marks Kawamoto as measured and Sander
+  types both as M, and the Welke abstract describes static headspace measurements, but neither paper was read. If
+  either turns out not to be a measurement, the consensus moves by less than 0.05 kcal/mol (Worthington alone gives
+  -1.455), and the decision stays confirmed.
+- The measurement method of Kawamoto & Urano (1989) is not known; tier A in sources.csv is provisional until the
+  paper is read (add it to primary-pdfs/).
+- Kawamoto & Urano (1989) Table 1 also lists a vapor pressure (23.8 mmHg, 25 °C) and a solubility (2300 mg/L) that
+  Guthrie marks as cited, not measured; a tier B value was not built because the primary vapor-pressure and solubility
+  sources were not traced.
+- 'Welke et al. (1998): which 50 VOCs were measured? The table of the paper would confirm whether chloropicrin and
+  pyridine were among them. Until it is read, both records should treat this source the same way.'
+- 'independent reviewer review (pilot 2), from memory and not checked: chloropicrin hydrolysis is slow and photolysis
+  matters only under light, so no reactivity concern on a headspace time scale. No source was read; no flag added.'
+omitted_leads:
+- lead: 'Guthrie database: EPA HENRYWIN experimental-database value 2.05e-3 atm m3/mol at 25 °C (status cited)'
+  reason: Not a measured row, and its primary source is not identified; it is close to the Worthington & Wade value.
+- lead: 'Sander (2023) entry for CAS 76-06-2: Mackay et al. (2006d), type V, no value (note 561: internally inconsistent
+    p/c data)'
+  reason: Sander gives no value for this entry, so there is nothing to enter.
+provenance:
+  researched_by: research-2 (AI agent); re-derived by amend-2 (AI agent); resolved by resolve-4 (v3)
+  date: '2026-12-07'
+  verified_by: verify-2 (AI agent)
+consensus:
+  value: -1.439
+  sigma: 0.104
+  method: random_effects_hk
+  birge_ratio: 0.352
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 3
+decision: confirmed
+resolution_log:
+- finding: d6 is marked duplicate_of d1 although traced_to is null and the SAMPL1 SI was not read; the reason should
+    say the link is inferred.
+  by: verifier
+  resolution: 'Fixed: d6 reason now says the duplicate link is inferred from the numerical match only; traced_to
+    stays null.'
+- finding: d1's 2.1 ± 0.3 atm/M is pooled over deionized water, NaCl solutions, and pH 4 and 8 buffers; the reason
+    should say it is not a pure-water-only value.
+  by: verifier
+  resolution: 'Fixed: d1 reason states the media and that the value is probably pooled; no sigma change because
+    the abstract reports no dependence.'
+- finding: Sander lists Mackay et al. (2006d), type V, with no value (note 561); it is not in omitted_leads.
+  by: verifier
+  resolution: 'Fixed: added to omitted_leads.'
+- finding: Welke et al. (1998) is used here as tier A but is pending in the pyridine record for the same unanswered
+    question.
+  by: independent reviewer
+  resolution: Kept used here. The evidence is the abstract (direct static-headspace K_aw at 25 °C for 50 VOCs, range
+    1.94e-4 to 1.66) plus Sander's type M attribution of this compound's value to Welke; mobley_1792062 uses the
+    source on the same evidence and its verifier accepted it. Recommended (method_notes) that mobley_296847 be made
+    consistent. Added an open question. Removing Welke moves this consensus by less than 0.05 and does not change
+    the decision.
+- finding: Worthington's ± 0.3 is taken as 1 sigma without support, and the value may pool NaCl and buffer media.
+  by: independent reviewer
+  resolution: 'Recorded in d1''s reason as an assumption. Not changed: the consensus sigma (0.10) is already above
+    d1''s 0.085, and taking the ± as 95% would lower, not raise, d1''s sigma.'
+- finding: Reactivity (hydrolysis, photolysis) is not a concern on a headspace time scale (reviewer's memory).
+  by: independent reviewer
+  resolution: No change; the statement is unsourced, so it is recorded as an open question only.
+- finding: Conversions reproduce; value robust (note).
+  by: independent reviewer
+  resolution: No change needed.

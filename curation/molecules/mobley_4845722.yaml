@@ -1,0 +1,784 @@
+mobley_id: mobley_4845722
+iupac: hexachlorobenzene
+smiles: c1(c(c(c(c(c1Cl)Cl)Cl)Cl)Cl)Cl
+status: draft
+cas: 118-74-1
+freesolv:
+  expt: -2.33
+  d_expt: 1.16
+  expt_reference: 10.1007/s10822-010-9350-8
+  traced_to: oliver1985desorption
+determinations:
+- id: d1
+  source: atlas1982air
+  via: guthriesolv
+  location: 'Table 1 (Guthrie row); Sander type M, note 682: 296 K'
+  method: direct_partition
+  tier: A
+  reported: H/RT = 0.054 at 23 °C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.054
+    T_K: 296.15
+    dlnH_dinvT_K: 5700
+  dg: -1.657
+  sigma: 0.15
+  used: false
+  reason: 'Laboratory air-water measurement (Sander 7.5e-3 mol m-3 Pa-1 at 296 K agrees). Shifted with Sander''s
+    slope for ten Hulscher et al. (1992), entered as dlnH_dinvT_K 5700 K (Hcp basis, v3; convert.py adds RT). Not
+    read (paywalled). Pending for two reasons: (1) a web-search summary reported by the independent reviewer review
+    says both distilled water and seawater were used, and which medium gave 0.054 is not known (seawater would be
+    a physical exclusion); (2) v3 unread-against-read rule: at -1.657 it differs from the abstract-read Jantunen
+    et al. (2006) value (-2.524) by 0.87 kcal/mol, more than twice their combined effective sigma (0.47). Covered
+    by the record''s systematic term.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+    note: 'Re-entered with dlnH_dinvT_K 5700 (v3 enthalpy basis); dg changed by 0.004-0.010; needs re-verification.
+      Earlier check (verify-2 (AI agent), 2026-12-07) of the previous inputs: The Guthrie row gives [Atlas, 1982
+      #28677], Table 1, 0.054 H/RT, 23 °C, measured. Sander gives 7.5e-3, type M, note 682 (''measurements were
+      performed at 296 K''). Re-ran convert.py at 296.15 K with dh -11.327: -1.653 ± 0.150, which matches. No abstract
+      is available, and whether the water was fresh or sea water is still open (seawater would be a physical exclusion).
+      Crossref matches.'
+  exclusion: pending
+- id: d2
+  source: atlas1983radiotracer
+  via: guthriesolv
+  location: 'Table 1 (Guthrie row); Sander type M, note 73: 296 K'
+  method: direct_partition
+  tier: A
+  reported: K_aw = 2.90E-02 at 23 °C (radiotracer)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.029
+    T_K: 296.15
+    dlnH_dinvT_K: 5700
+  dg: -2.025
+  sigma: 0.15
+  used: false
+  reason: 'Separate radiotracer experiment from the same group as d1 (Sander 1.4e-2 at 296 K agrees). Shifted with
+    Sander''s slope for ten Hulscher et al. (1992), entered as dlnH_dinvT_K 5700 K (Hcp basis, v3; convert.py adds
+    RT). Not read. Pending under the v3 unread-against-read rule: -2.025 differs from the abstract-read Jantunen
+    value (-2.524) by 0.50 kcal/mol, just more than twice their combined effective sigma (0.47). Covered by the
+    record''s systematic term. The medium (fresh or sea water) is not confirmed either.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+    note: 'Re-entered with dlnH_dinvT_K 5700 (v3 enthalpy basis); dg changed by 0.004-0.010; needs re-verification.
+      Earlier check (verify-2 (AI agent), 2026-12-07) of the previous inputs: The Guthrie row gives Atlas 1983 Table
+      1, 2.90E-02 M/M, 23 °C, measured. Sander gives 1.4e-2, type M, note 73 (296 K), which is consistent. Re-ran
+      convert.py: -2.021 ± 0.150, which matches. Crossref matches.'
+  exclusion: pending
+- id: d3
+  source: oliver1985desorption
+  via: guthriesolv
+  location: Table 1 (Guthrie row); Sander type M
+  method: direct_partition
+  tier: A
+  reported: H = 0.00048 atm m3 mol-1 at 20 °C
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.00048
+    T_K: 293.15
+    dlnH_dinvT_K: 5700
+  dg: -2.136
+  sigma: 0.15
+  used: true
+  reason: 'Measured value per the Guthrie row (20 °C); Sander gives the same number (2.1e-2, type M) without a temperature
+    note, and Shen & Wania (2005) Table 1 lists 49 Pa m3/mol at 20 °C. Shifted with Sander''s slope for ten Hulscher
+    et al. (1992), entered as dlnH_dinvT_K 5700 K (Hcp basis, v3; convert.py adds RT). Not read. Caveat: Oliver
+    (1985) is a sediment-desorption paper, so its Table 1 Henry constant may be a literature property, not a new
+    measurement; tier A rests on Guthrie ''measured'' and Sander type M only (open question). This is the value
+    behind FreeSolv: 0.00048 atm m3/mol = 48.6 Pa m3/mol, listed by Shiu & Mackay (1997) Table 1 as a 25 °C value
+    (d16).'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-4 (AI agent)
+    date: '2026-12-07'
+    note: 'The Guthrie row reads [Oliver, 1985 #353], Table 1, 0.00048 atm m3/mol, error 10%, KWG, 20 °C, status
+      measured. Sander (fetched today) lists Oliver (1985) at 2.1e-2 mol m-3 Pa-1, type M, with no temperature note.
+      The Guthrie row for Shen & Wania (2005) Table 1 gives 49 Pa m3/mol at 20 °C, which supports 20 °C. No abstract
+      is available: OpenAlex has none, Semantic Scholar says the publisher elided it, and a web search found nothing.
+      I re-ran convert.py with Hpc_atm_m3_mol 0.00048, T 293.15 K, and dlnH_dinvT_K 5700. It gives -2.136 ± 0.150,
+      which matches. The compiler''s 10% is below the tier default. The slope of 5700 K is Sander''s ten Hulscher
+      slope, as stated, on an Hcp basis, and the sign is right. The remaining caveat is real and correctly recorded:
+      Oliver (1985) is a sediment-desorption paper, so its Table 1 Henry constant may be a literature property.
+      Tier A rests only on Guthrie''s ''measured'' and Sander''s type M.'
+- id: d4
+  source: tenhulscher1992temperature
+  via: guthriesolv
+  location: Table 2, 24.2 °C point (Guthrie row); Sander type M (2.0e-2, 5700 K)
+  method: direct_partition
+  tier: A
+  reported: H = 52.5 Pa m3 mol-1 at 24.2 °C
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 52.5
+    T_K: 297.35
+    dlnH_dinvT_K: 5700
+  dg: -2.253
+  sigma: 0.15
+  used: true
+  reason: 'Gas-stripping series over 14.8-50.5 °C. The authors'' own van ''t Hoff fit was not seen (paywalled);
+    the only fit available is Sander''s refit (2.0e-2 mol m-3 Pa-1 at 298.15 K, -2.31 kcal/mol), which is a compiler''s
+    fit, not the source''s. The printed point nearest 25 °C (52.5 Pa m3/mol at 24.2 °C) lies on that fit (the 22.1
+    °C point, 46.6, is consistent with it), so it is not a scattered point; it is shifted 0.8 K. Shifted with Sander''s
+    slope for ten Hulscher et al. (1992), entered as dlnH_dinvT_K 5700 K (Hcp basis, v3; convert.py adds RT). The
+    other Table 2 points and the Table 1 value are from the same study and are not counted again (omitted_leads).
+    Internal inconsistency, unexplained: Table 1 gives 41 ± 4 Pa m3/mol at 20 °C but the Table 2 point at 20.1 °C
+    is 30; the 41 is consistent with the slope through the other points and may be a literature comparison (Shiu
+    & Mackay list 41 among literature values). Using Sander''s fit instead would give -2.31, 0.06 kcal/mol more
+    negative. Not read.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-4 (AI agent)
+    date: '2026-12-07'
+    note: 'The Guthrie rows (''ten Huschler, 1992 #445'', misspelled) read Table 2: 23.6 at 14.8 °C, 30 at 20.1
+      °C, 46.6 at 22.1 °C, 52.5 at 24.2 °C, 88.3 at 34.8 °C, and 217.2 at 50.5 °C, all in Pa m3/mol, error 14%,
+      measured. Table 1 gives 41 ± 4 at 20 °C. Sander lists ten Hulscher et al. (1992) at 2.0e-2 with 5700 K, type
+      M. I read the OpenAlex abstract: H was measured ''in a buffer solution using a modified gas-purge technique'',
+      and for hexachlorobenzene the temperature dependence was measured over 10-55 °C. That makes it a direct partition
+      method, so tier A is right. The abstract gives no number, so the level stays compilation. I re-ran convert.py
+      with Hpc_Pa_m3_mol 52.5, T 297.35 K, and dlnH_dinvT_K 5700. It gives -2.253 ± 0.150, which matches. The 14%
+      compiler error (0.08 kcal/mol) is below the tier default. One wording point: shifted to 25 °C with 5700 K,
+      52.5 becomes about 55 Pa m3/mol, while Sander''s fit gives 50. The point therefore sits about 10% above the
+      fit, within the 14% error. ''Lies on that fit'' is loose but not wrong. The Table 1 versus Table 2 inconsistency
+      (41 versus 30 at about 20 °C) is real and is noted in the record.'
+- id: d5
+  source: altschuh1999henry
+  via: guthriesolv
+  location: Table 1, p. 1874 (Guthrie row); Sander type M
+  method: direct_partition
+  tier: A
+  reported: dimensionless H = 9.60E-03 ± 1.50E-03 at 25 °C (Guthrie row; the ± is not checked in the paper)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0096
+    T_K: 298.15
+  dg: -2.753
+  sigma: 0.15
+  used: true
+  reason: Experimental determination; Sander's 4.2e-2 mol m-3 Pa-1 agrees. The ± value comes from the Guthrie row
+    and has not been checked in the paper, so the tier default sigma is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'The Guthrie row gives Altschuh 1999 Table 1, p. 1874, 9.60E-03 ± 1.50E-03, at 25 °C. Sander gives 4.2e-2
+      (type M), which is consistent. Re-ran convert.py: -2.753 ± 0.150, which matches. No abstract is available.
+      Crossref matches.'
+- id: d6
+  source: jantunen2006henry
+  via: null
+  location: Abstract (as mirrored by a manuscript index); Guthrie row gives Table 2, p. 1692
+  method: direct_partition
+  tier: A
+  reported: H = 35 Pa m3 mol-1 at 25 °C (gas stripping, 5-35 °C)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 35.0
+    T_K: 298.15
+  dg: -2.524
+  sigma: 0.15
+  used: true
+  reason: Gas-stripping measurement; the printed abstract value (35) is used rather than Sander's refit (3.0e-2
+    mol m-3 Pa-1 = 33 Pa m3/mol).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: abstract
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'A web search shows the abstract on manuscript.isc.ac and data.zhenzhi.com mirrors: gas stripping over
+      5-35 °C, and ''HCB = 35'' Pa m3/mol at 25 °C (298.15 K). The Guthrie row gives Table 2, p. 1692, 3.50E+01.
+      Sander gives 3.0e-2 with 6900 K. Re-ran convert.py: -2.524 ± 0.150, which matches. Crossref matches.'
+- id: d7
+  source: mcphedran2013evaluation
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 118-74-1 (type M)
+  method: direct_partition
+  tier: A
+  reported: Hscp 3.3e-2 mol m-3 Pa-1 at 298.15 K (gas stripping, initial-slope method)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.033
+    T_K: 298.15
+  dg: -2.61
+  sigma: 0.15
+  used: true
+  reason: Gas-stripping measurement from a separate laboratory. Not read (paywalled); value is Sander's two-figure
+    entry.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander lists McPhedran et al. (2013) 3.3e-2 mol m-3 Pa-1, type M, with no temperature note. The title
+      (Crossref) confirms gas stripping with the initial-slope method. Re-ran convert.py: -2.610 ± 0.150, which
+      matches. The temperature is not confirmed.'
+- id: d8
+  source: lee2012determination
+  via: null
+  location: NIST TRC ThermoML record for doi 10.1021/je300954s, data set 16 (hexachlorobenzene)
+  method: other_cycle
+  tier: C
+  reported: H = 132 kPa dm3 mol-1 (= Pa m3 mol-1) at 298.15 K, expanded uncertainty 27 (95%, compiler's estimate)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 132.0
+    T_K: 298.15
+  dg: -1.738
+  sigma: 0.4
+  used: true
+  reason: H from PDMS-air and PDMS-water partition coefficients derived from boundary-layer mass-transfer rates
+    (a kinetic PDMS method), so tier C, as fixed for this source in sources.csv. The ThermoML uncertainty is the
+    compiler's, so the tier C default sigma is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'I downloaded the ThermoML XML for 10.1021/je300954s. The hexachlorobenzene dataset (compound 21) gives
+      a Henry''s law constant of 132 kPa dm3/mol at 298.15 K, ''Chromatography'', with expanded uncertainty 27 (95%,
+      from the data file compiler). The OpenAlex abstract confirms PDMS-air and PDMS-water partitioning from boundary-layer
+      mass-transfer rates, so tier C is right. Re-ran convert.py: -1.738 ± 0.400, which matches. Note: 132 is close
+      to the Mackay VP/S value of 131 Pa m3/mol, but ThermoML marks it a direct value.'
+- id: d9
+  source: warner1980determination
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 118-74-1 (type M)
+  method: direct_partition
+  tier: A
+  reported: Hscp 5.8e-3 mol m-3 Pa-1 at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0058
+    T_K: 298.15
+  dg: -1.579
+  sigma: 0.15
+  used: false
+  reason: 'Measured value in a U.S. EPA report (not read; method and temperature not checked). Shiu & Mackay (1997)
+    Table 1 lists 172 Pa m3/mol; Shen & Wania (2005) Table 1 lists 172 at both 23 and 25 °C, so the temperature
+    may be 23 °C (about 0.07 kcal/mol). Pending under the v3 unread-against-read rule: it differs from the abstract-read
+    Jantunen value (-2.524) by 0.95 kcal/mol, more than twice their combined effective sigma (0.47). The record''s
+    systematic term is half this gap, the largest of the three pending values.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander lists Warner et al. (1980) 5.8e-3, type M (= 172 Pa m3/mol). Re-ran convert.py: -1.579 ± 0.150,
+      which matches. The method and temperature are not checked. Shen & Wania (2005) Table 1 (Guthrie rows) lists
+      172 Pa m3/mol at both 23 and 25 °C, so the temperature may be 23 °C.'
+  exclusion: pending
+- id: d10
+  source: wania1994measurement
+  via: guthriesolv
+  location: 'Vapor pressures: Farmer et al. (1980) Table 2, Sears & Hopke (1949) p. 1632-1634 (Guthrie gives p1663),
+    Wania et al. (1994) Table 3 (all Guthrie rows, measured). Solubilities: Shiu et al. (1997) Table 2 and Weil
+    et al. (1974) Table 2 (Guthrie rows, measured).'
+  method: vp_solubility
+  tier: B
+  reported: 'solid vapor pressures at 25 °C: 1.91E-05 ± 2.0E-06 Torr (Farmer), 2.085E-05 Torr (Sears & Hopke), 1.09E-03
+    ± 1.23E-04 Pa at 20 °C (Wania); solid solubilities at 25 °C: 0.00544 ± 0.00018 g m-3 (Shiu), 5 µg/L (Weil)'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 1.91e-05
+    - 2.085e-05
+    - 1.3925e-05
+    P_units: Torr
+    P_T_K: 298.15
+    S:
+    - 5.44e-06
+    - 5.0e-06
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 284.78
+  dg: -1.752
+  sigma: 0.374
+  used: true
+  reason: 'One tier B determination with the three independent solid vapor pressures and the two independent solid
+    solubilities as lists (v3 no-pairing rule); the tool uses their geometric means and adds both spreads to sigma.
+    This replaces the earlier pairings (Wania-Shiu, Farmer-Weil, Sears-Shiu). The Wania et al. (1994) 20 °C pressure
+    is moved to 25 °C with convert.shift_pressure and dH_sub = 77.4 kJ/mol (NIST WebBook, Wania 253-303 K fit):
+    1.09e-3 Pa -> 1.857e-3 Pa = 1.3925e-5 Torr (Pa to Torr by hand: / 133.322). The Wania 30 °C point shifted the
+    same way gives 1.960e-3 Pa (5% higher), and NIST lists other dH_sub values (77-105 kJ/mol), so this entry carries
+    about 0.03-0.1 kcal/mol more uncertainty than the list spread shows. Whether Sears & Hopke measured at 25 °C
+    or extrapolated is not known (not read). Phase identity: every pressure and solubility is for the crystalline
+    solid; no hydrate of hexachlorobenzene is known to this record, and polymorphs were not checked. The solubility
+    list leaves out Hollifield (1979), 110 µg/L (omitted_leads). Under ideal-dilute conditions P_sat/S estimates
+    H; it is not a bound.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-4 (AI agent)
+    date: '2026-12-07'
+    note: 'All five inputs match their Guthrie rows. Farmer 1980, Table2: 1.91E-05 ± 2.0E-06 Torr at 25 °C, measured.
+      Sears & Hopke 1949: 2.08539E-05 Torr at 25 °C, measured, page given as ''p1663''. Wania 1994, Table 3: 1.09E-03
+      ± 1.23E-04 Pa at 20 °C, measured. Shiu 1997 #308, Table 2: 0.00544 ± 0.00018 g/m3 at 25 °C, measured. Weil
+      1974, Table 2: 5 µg/L at 25 °C, measured. The unit conversions are right: 0.00544 g/m3 = 5.44e-6 g/L and 5
+      µg/L = 5e-6 g/L. NIST WebBook (fetched) gives ΔsubH 77.4 ± 0.8 kJ/mol at 278 K (GS, Wania et al. 1994, 253-303
+      K). Running convert.shift_pressure(1.09e-3, 293.15, 298.15, 77.4) gives 1.8565e-3 Pa = 1.3925e-5 Torr, which
+      matches. The Wania 30 °C row (3.28e-3 Pa) shifted the same way gives 1.96e-3 Pa, as stated. I read two abstracts.
+      Farmer (OpenAlex): gas saturation over 15-45 °C on solid HCB, fit log10 p(mmHg) = 12.94 - 5279/T. Shiu et
+      al. 1997 (OpenAlex): HCB solubility measured over 5-45 °C. Both support solid-phase measurements that bracket
+      25 °C, so tier B is right. I re-ran convert.py with the three pressures (Torr, 298.15 K), the two solubilities
+      (g_L, 298.15 K), and MW 284.78. It gives -1.752 ± 0.374, which matches. Minor point: Farmer''s abstract fit
+      gives 1.71e-5 Torr at 25 °C, not the 1.91e-5 in the Table 2 row. The difference moves d10 by about 0.02 kcal/mol,
+      well inside its sigma. Sears & Hopke and Weil were not checkable beyond Guthrie; Weil is not online.'
+- id: d11
+  source: farmer1980hexachlorobenzene
+  via: guthriesolv
+  location: Farmer et al. (1980) Table 2 (vapor pressure, Guthrie row); Weil et al. (1974) Table 2 (solubility,
+    Guthrie row)
+  method: vp_solubility
+  tier: B
+  reported: solid vapor pressure 1.91E-05 ± 2.0E-06 Torr at 25 °C; aqueous solubility 5 µg/L at 25 °C
+  inputs:
+    kind: vp_solubility
+    P: 1.91e-05
+    P_units: Torr
+    P_T_K: 298.15
+    S: 5.0e-06
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 284.78
+  dg: -1.682
+  sigma: 0.35
+  used: false
+  reason: The Farmer et al. (1980) pressure and the Weil et al. (1974) solubility are now entries of the P and S
+    lists of d10 (v3 no-pairing rule), so this pairing is not counted again.
+  duplicate_of: d10
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie rows give [Farmer, 1980 #513] Table2, 1.91E-05 ± 2.0E-06 Torr at 25 °C (VP, measured) and [Weil,
+      1974 #989] Table 2, 5 µg/L at 25 °C (AQSOL, measured). Re-ran convert.py: -1.682 ± 0.350, which matches. Both
+      are for the solid. Neither paper was read. In the record, d11 is used: true while its verification is ''unverified'',
+      which validate.py rejects; this check supplies a compilation-level verification.'
+  exclusion: duplicate
+- id: d12
+  source: sears1949vapor
+  via: guthriesolv
+  location: Sears & Hopke (1949) p. 1632-1634 (vapor pressure, Guthrie row gives p1663); solubility from Shiu et
+    al. (1997)
+  method: vp_solubility
+  tier: B
+  reported: solid vapor pressure 2.085E-05 Torr at 25 °C; solubility 0.00544 g m-3 at 25 °C
+  inputs:
+    kind: vp_solubility
+    P: 2.085e-05
+    P_units: Torr
+    P_T_K: 298.15
+    S: 5.44e-06
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 284.78
+  dg: -1.68
+  sigma: 0.35
+  used: false
+  exclusion: duplicate
+  reason: The Sears & Hopke (1949) pressure is now an entry of the P list of d10 (v3 no-pairing rule), so this pairing
+    is not counted again.
+  duplicate_of: d10
+  verification:
+    status: unverified
+    level: compilation
+- id: d13
+  source: nizzetto2011novel
+  via: guthriesolv
+  location: Guthrie rows (no table given)
+  method: direct_partition
+  tier: A
+  reported: 58 ± 2 and 62 ± 6 Pa m3 mol-1 at 25 °C
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 58.0
+    T_K: 298.15
+  dg: -2.225
+  sigma: 0.15
+  used: false
+  exclusion: pending
+  reason: Paper not read and not in Sander. The Guthrie database gives two values without the method or conditions,
+    so it is not clear what was measured. This is not a physical reason; the value is within the range of the used
+    data and can be used once the paper is read.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d14
+  source: hellmann1987model
+  via: guthriesolv
+  location: 'Table 1 (Guthrie row); Sander type M, note 88: 295 K'
+  method: direct_partition
+  tier: C
+  reported: c_aq/c_gas = 6300 at 22 °C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 6300.0
+    T_K: 295.15
+  dg: -5.056
+  sigma: 0.41
+  used: false
+  exclusion: pending
+  reason: Not read. The title (model experiments on the volatilization of trace organics from surface waters) suggests
+    a value derived from volatilization rates, which would be a kinetic method (tier C, provisional in sources.csv).
+    It is about 100 times lower in K_aw than every equilibrium measurement and than the P_sat/S ratio (d10, d11).
+    The independent reviewer review notes that a title is not a physical reason, so the exclusion is pending until
+    the paper is read.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d15
+  source: hansen1993determination
+  via: guthriesolv
+  location: Guthrie rows (no table given); Sander type M (3.8e-5, 570 K), note 282
+  method: direct_partition
+  tier: A
+  reported: H = 26.243 kPa m3 mol-1 at 26 °C and 29.587 kPa m3 mol-1 at 46 °C
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 26243.0
+    T_K: 299.15
+  dg: 1.376
+  sigma: 0.153
+  used: false
+  exclusion: physical
+  reason: Units error in the value as entered. Guthrie gives 26.243 and 29.587 kPa m3/mol, but Shen & Wania (2005)
+    Table 1 (Guthrie rows) lists the same Hansen data as 26 Pa m3/mol at 26 °C and 30 at 46 °C, so the factor of
+    1000 is a compilation units error. As entered, the value is about 200 times P_sat/S (d10), which estimates H
+    for a dilute solution. The units-corrected value is entered separately as d21 (pending). Sander note 282 says
+    the same data appear in Hansen et al. (1995).
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d16
+  source: shiu1997henry
+  via: guthriesolv
+  location: Table 1 (literature value, Guthrie row)
+  method: compiled
+  tier: D
+  reported: H = 48.6 Pa m3 mol-1 at 25 °C (cited)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 48.6
+    T_K: 298.15
+  dg: -2.33
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: One of several literature values in the Shiu & Mackay (1997) Table 1. 48.6 Pa m3/mol is Oliver (1985)'s
+    0.00048 atm m3/mol (x 101325 = 48.6), a 20 °C value that the table lists as a 25 °C value. It converts at 25
+    °C to -2.33 kcal/mol, the FreeSolv value, so SAMPL2 and FreeSolv took a 20 °C value as a 25 °C value. Sander's
+    own Shiu & Mackay entry is type V at 7.6e-3 mol m-3 Pa-1 (131 Pa m3/mol), not 48.6.
+  duplicate_of: d3
+  verification:
+    status: unverified
+    level: compilation
+- id: d17
+  source: shen2005compilation
+  via: sander2023compilation
+  location: 'Sander (2023) entry (type L, note 369: final adjusted value)'
+  method: compiled
+  tier: D
+  reported: Hscp 1.5e-2 mol m-3 Pa-1 at 298.15 K (6400 K)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.015
+    T_K: 298.15
+  dg: -2.142
+  sigma: 0.6
+  used: false
+  exclusion: superseded
+  reason: Critically evaluated value derived from the primary data above; not independent. It is close to the audited
+    consensus.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d18
+  source: shen2005compilation
+  via: sander2023compilation
+  location: 'Sander (2023) entry (type L, note 368: literature-derived value)'
+  method: compiled
+  tier: D
+  reported: Hscp 1.9e-2 mol m-3 Pa-1 at 298.15 K (6000 K)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.019
+    T_K: 298.15
+  dg: -2.282
+  sigma: 0.6
+  used: false
+  exclusion: superseded
+  reason: Literature-derived value of the same review; not independent.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d19
+  source: brockbank2013aqueous
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 118-74-1 (type L)
+  method: compiled
+  tier: D
+  reported: Hscp 6.5e-3 mol m-3 Pa-1 at 298.15 K (6600 K)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0065
+    T_K: 298.15
+  dg: -1.647
+  sigma: 0.6
+  used: false
+  exclusion: superseded
+  reason: Critically evaluated database value (Ph.D. thesis; not read, the repository page was blocked); not a new
+    measurement.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d20
+  source: geballe2010sampl2
+  via: null
+  location: SAMPL2 data set (value as in FreeSolv)
+  method: compiled
+  tier: D
+  reported: -2.33 kcal/mol
+  inputs:
+    kind: dg
+    value: -2.33
+  dg: -2.33
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: FreeSolv's cited source is a compilation; it matches d16 (48.6 Pa m3/mol), which is Oliver (1985), d3,
+    taken at 25 °C instead of 20 °C.
+  duplicate_of: d16
+  verification:
+    status: unverified
+    level: compilation
+- id: d21
+  source: hansen1993determination
+  via: shen2005compilation
+  location: 'Shen & Wania (2005) Table 1 (Guthrie rows: 26 Pa m3/mol at 26 °C, 30 at 46 °C); same data as d15'
+  method: direct_partition
+  tier: A
+  reported: H = 26 Pa m3 mol-1 at 26 °C (Shen & Wania); 26.243 at 26 °C in the Guthrie Hansen row with kPa units
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 26.243
+    T_K: 299.15
+    dlnH_dinvT_K: 5700
+  dg: -2.733
+  sigma: 0.15
+  used: false
+  exclusion: pending
+  reason: 'Hansen et al. (1993) with the units read as Pa m3/mol, as Shen & Wania list them (units reinterpreted
+    by hand from the Guthrie row''s 26.243 kPa m3/mol). Pending: the paper was not read, the two compilations disagree
+    on units, and the study''s temperature dependence (26 at 26 °C, 30 at 46 °C, Sander 570 K) is far flatter than
+    the 5700-6900 K of every other study, so the data may have another problem. Shifted 1 K with the ten Hulscher
+    slope.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+flags:
+- solid
+- hydrophobic_adsorption
+rationale: 'FreeSolv gives -2.33 ± 1.16 kcal/mol from the SAMPL2 overview. The value traces through Shiu & Mackay
+  (1997) Table 1 (48.6 Pa m3/mol) to Oliver (1985), 0.00048 atm m3/mol measured at 20 °C, which FreeSolv treats
+  as a 25 °C value. Of nine direct or PDMS air-water values, three compilation-level ones (Warner 1980, Atlas 1982
+  and 1983) disagree with the abstract-read Jantunen et al. (2006) value by more than twice their combined uncertainty
+  and are pending; half the largest gap (0.47 kcal/mol) is added as a systematic term. The six remaining partition
+  values (-1.74 to -2.75) and one solid vapor-pressure/solubility cycle built from three pressures and two solubilities
+  (-1.75) give a random-effects consensus of -2.36 ± 0.49 kcal/mol. The scatter is between laboratories for a very
+  hydrophobic solute, not clearly between techniques. The value moves by less than 0.1 kcal/mol and the sigma shrinks
+  from 1.16, so the rule gives revised_uncertainty. The result depends on which unread values are held pending:
+  with all of them used, the consensus would be about -2.14.'
+open_questions:
+- Most primary papers were not read (paywalled); values come from the Guthrie database and Sander (2023). The most
+  useful PDFs are Altschuh et al. (1999), ten Hulscher et al. (1992), Warner et al. (1980), and Atlas et al. (1982).
+- 'Atlas et al. (1982): fresh water or sea water? The title says air-sea exchange; if the measurement was in sea
+  water it must be excluded (physical).'
+- 'Nizzetto et al. (2011): what method and conditions give 58 ± 2 and 62 ± 6 Pa m3/mol?'
+- 'Hellmann (1987): is the value an equilibrium constant or derived from volatilization rates? Exclusion pending.'
+- 'independent reviewer review (d4 should use the fit): the authors'' fit was not seen; the printed 24.2 °C point
+  is shifted with the study''s slope instead (see d4).'
+- 'independent reviewer review (exclusions of Hellmann and Nizzetto are not physical): both are now pending. Hansen
+  as entered in kPa (d15) stays physical as a compilation units error; the units-corrected value (d21) is pending.'
+- 'Oliver (1985): is the Table 1 Henry constant the author''s own measurement or a literature property? It is the
+  value behind FreeSolv (d16, d20).'
+- 'Warner et al. (1980): method and temperature (23 or 25 °C). The independent reviewer review says from memory
+  that it is a batch gas-stripping study at about 25 °C; not sourced. If so, the spread in this record is between
+  laboratories, not between techniques.'
+- Lee et al. (2012) 132 Pa m3/mol is close to the Mackay P_sat/S value of 131; ThermoML marks it a direct value.
+  Confirm that it is the authors' PDMS result and not a quoted comparison value.
+- 'Sears & Hopke (1949): was the 25 °C pressure measured or extrapolated (and over what range, for P_T_range_K)?'
+- The pending rule here rests on a single abstract-level value (Jantunen 2006). Reading any of Altschuh (1999),
+  ten Hulscher (1992), Warner (1980), or Atlas (1982, 1983) would change which values are pending.
+omitted_leads:
+- lead: 'Guthrie database: ten Hulscher et al. (1992) Table 2 points at 14.8, 20.1, 22.1, 34.8, and 50.5 °C, and
+    Table 1 (41 ± 4 Pa m3/mol at 20 °C)'
+  reason: Same study as d4; counted once (the point nearest 25 °C, shifted with the study's slope).
+- lead: 'Guthrie database: Wania et al. (1994) Table 3 vapor pressures at 0, 10, and 30 °C'
+  reason: Same study as d10, which uses the 20 °C point; the 30 °C point with the Shiu solubility gives -1.887,
+    consistent with d10.
+- lead: 'Guthrie database: Shiu et al. (1997) Table 2 solubilities at 5, 15, 35, and 45 °C'
+  reason: Same study as the 25 °C solubility used in d10.
+- lead: 'Guthrie database: Vecchio (2010) Table 1 and Verevkin & Emel''yanenko (2007) Table 1 vapor pressures at
+    358-426 K'
+  reason: Far above 25 °C and partly above the melting region; using them needs a long extrapolation, so they add
+    little to the 20-25 °C solid vapor pressures already used.
+- lead: 'Guthrie database: Hollifield (1979) aqueous solubility 110 µg/L at 24 °C (status measured)'
+  reason: About 20 times higher than the Shiu (5.44 µg/L) and Weil (5 µg/L) values; a P_sat/S value from it would
+    be inconsistent with every direct measurement. Probably a supersaturated or colloidal sample, but the paper
+    was not read.
+- lead: 'Guthrie database: Hansen et al. (1993) second row, 29.587 kPa m3/mol at 46 °C'
+  reason: Same study as d15 (excluded, physical); the pair shows the implausibly flat temperature dependence.
+- lead: 'Guthrie database: Nizzetto et al. (2011) second row, 62 ± 6 Pa m3/mol at 25 °C'
+  reason: Same study as d13 (pending).
+- lead: Sander (2023) Paasivirta et al. (1999), type T, 3.0e-3 mol m-3 Pa-1
+  reason: A thermodynamic calculation, not a measurement.
+- lead: 'Sander (2023) type V entries for CAS 118-74-1: Mackay et al. 2006b (7.6e-3), Lide & Frederikse 1995 (7.7e-3),
+    Mackay et al. 1992a (7.6e-3), Ballschmiter & Wittlinger 1991 (7.1e-3), Bobra et al. 1985 (7.2e-3), Yoshida et
+    al. 1983 (1.6e-2), Calamari et al. 1991 (1.1e-2, 293 K), McLachlan et al. 1990 (2.5e-2, 283 K)'
+  reason: Values calculated from compiled vapor pressures and solubilities (type V); not measurements. The measured
+    pressures and solubilities behind them are already in d10 where traced. Listed from the verifier note; resolve-4
+    did not re-fetch the Sander page.
+- lead: 'Sander (2023) type V entries: Riederer 1990 (1.4e-1), Suntio et al. 1988 (V 1.4e-1, 293 K; C 1.5e-2), Mackay
+    & Shiu 1981 (2.0e-1)'
+  reason: Calculated, not measured, and about 5-7 Pa m3/mol, far from every measurement and from P_sat/S (about
+    130 Pa m3/mol); probably built on a liquid (subcooled) or otherwise mismatched pressure or solubility. Not entered.
+- lead: 'Guthrie database: Suntio et al. (1988) Table 4, 71.8 and 134 Pa m3/mol at 25 °C (status cited)'
+  reason: Cited review values whose primary sources are not identified; 134 is close to P_sat/S. Not entered.
+provenance:
+  researched_by: research-2 (AI agent); re-derived by amend-2 (AI agent); resolved by resolve-4 (v3)
+  date: '2026-12-07'
+  verified_by: verify-4 (AI agent)
+  lead_review: lead review (Claude, 2026-12-07)
+consensus:
+  value: -2.36
+  sigma: 0.494
+  method: random_effects_hk
+  birge_ratio: 1.53
+  tau: 0.233
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  - B
+  - C
+  n: 7
+decision: revised_uncertainty
+systematic:
+- name: pending compilation-level partition values (Warner 1980, Atlas 1982, Atlas 1983)
+  sigma: 0.473
+  reason: 'Three compilation-level direct values (d9 -1.579, d1 -1.657, d2 -2.025) differ from the abstract-read
+    Jantunen et al. (2006) value (-2.524) by more than twice the combined effective sigma, so they are pending under
+    the v3 unread-against-read rule. One term of half the largest gap (0.945/2) is used, not one term per value,
+    because the three gaps point the same way (toward a less negative value) and are not independent errors. One-sided:
+    if they are valid, the value would be less negative.'
+resolution_log:
+- finding: Sander's type V entries (Mackay 2006b, Lide, Mackay 1992a, Ballschmiter, Calamari, Riederer, McLachlan,
+    Suntio, Bobra, Yoshida, Mackay & Shiu 1981) are neither determinations nor omitted_leads.
+  by: verifier
+  resolution: 'Fixed: added to omitted_leads in two groups, with reasons; the far-off 5-7 Pa m3/mol values get their
+    own reason.'
+- finding: Shen & Wania (2005) list Hansen (1993) as 26 and 30 Pa m3/mol, not kPa m3/mol; cite this in d15. The
+    same table suggests Warner may be at 23 °C.
+  by: verifier
+  resolution: 'Fixed: d15 reason cites it as a units error; the units-corrected value is entered as d21 (pending:
+    flat temperature dependence, paper unread). d9 reason notes the possible 23 °C.'
+- finding: Guthrie Suntio (1988) Table 4 rows 71.8 and 134 Pa m3/mol are not in omitted_leads.
+  by: verifier
+  resolution: 'Fixed: added to omitted_leads.'
+- finding: The FreeSolv value traces to Oliver (1985) 0.00048 atm m3/mol (= 48.6 Pa m3/mol) at 20 °C via Shiu &
+    Mackay Table 1; set d16 duplicate_of d3, traced_to oliver1985desorption, and say FreeSolv treats a 20 °C value
+    as 25 °C.
+  by: verifier
+  resolution: 'Fixed: traced_to set, d16 duplicate_of d3 (exclusion duplicate), d20 reason updated, rationale says
+    so.'
+- finding: The rationale and d15 say P_sat/S 'bounds' H; it is an estimate, and the claim that the cycles argue
+    against the stripping cluster as much as against Hansen overstates a 0.4 kcal/mol split.
+  by: verifier
+  resolution: 'Fixed: wording changed to "estimates" in d10 and d15; the overstated sentence is removed from the
+    rationale.'
+- finding: d11 is used but unverified.
+  by: verifier
+  resolution: 'No longer applies: d11 is merged into the P/S lists of d10 and is unused; d10 is unverified pending
+    re-verification.'
+- finding: Oliver (1985) is a sediment-desorption paper; its Henry constant may be a literature value. Add to open_questions.
+  by: verifier
+  resolution: 'Fixed: open question added and d3 reason states the caveat. d3 stays used (Guthrie measured, Sander
+    M); it passes the unread-against-read check.'
+- finding: ten Hulscher et al. (1992) give 41 ± 4 at 20 °C in Table 1 but 30 at 20.1 °C in Table 2; not noted.
+  by: verifier
+  resolution: 'Fixed: noted in d4 reason.'
+- finding: d10's dH_phase_sigma_kJ of 0.8 is Wania's fit error only; NIST lists 77-105 kJ/mol.
+  by: verifier
+  resolution: 'Partly fixed: d10 was rebuilt with lists, so the Wania pressure is shifted outside the tool; the
+    reason states the 0.03-0.1 kcal/mol extra uncertainty from the dH spread and the 30 °C cross-check. The list
+    spread and the systematic term (0.47) cover it.'
+- finding: The consensus depends on the two unread tier-A values Warner (d9) and Atlas 1982 (d1); the rationale
+    should say so.
+  by: verifier
+  resolution: 'Fixed: under the v3 unread-against-read rule both (and Atlas 1983) are now pending, with a systematic
+    term; the rationale states the dependence and the value with all used (-2.14).'
+- finding: The rationale's mechanistic split ('gas-stripping low, Warner high') is not supported; Warner is probably
+    itself batch gas stripping (memory).
+  by: independent reviewer
+  resolution: 'Fixed: the rationale now says the scatter is between laboratories, not clearly between techniques.
+    The method of Warner is recorded as an open question (unsourced).'
+- finding: Oliver, Atlas 1982 (possibly seawater), and Lee 2012 (132 equals Mackay's 131) have unconfirmed status.
+  by: independent reviewer
+  resolution: Atlas 1982 is pending (seawater question and unread-against-read rule). Oliver and Lee stay used,
+    with open questions; neither fails the unread-against-read check.
+- finding: Sander's 5700 K slope is an Hcp slope; the RT offset applies to the shifts (about 0.01 kcal/mol).
+  by: independent reviewer
+  resolution: 'Fixed: d1-d4 and d21 use dlnH_dinvT_K 5700; d1-d4 set to unverified.'
+- finding: Consensus equals the Shen & Wania (2005) final adjusted value; both P/S cycles reproduce (note).
+  by: independent reviewer
+  resolution: No change needed for the note. The v3 changes (P/S lists, unread-against-read rule) move the consensus
+    to -2.36 ± 0.49, which is no longer equal to Shen & Wania's -2.14 and is wider than the 0.20-0.25 the reviewer
+    would accept; see method_notes.
+- finding: Cross-record consistency (resolver method notes, pilot 2)
+  by: lead review
+  resolution: d17 shen2005compilation -> superseded; d18 shen2005compilation -> superseded; d19 brockbank2013aqueous
+    -> superseded. Hiatt 2013 calibrates against benchmark compounds, so it is grouped as other_cycle (tier C) in
+    every record; untraced compilations that are not used because measured data exist are superseded, and pending
+    is kept for possible measurements awaiting reading.

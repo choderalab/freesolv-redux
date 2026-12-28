@@ -1,0 +1,144 @@
+"""Validate every audit record. Exit 1 with a list of problems if any check fails.
+
+Checks: JSON Schema; file name = mobley_id; the FreeSolv block matches the v0.52 baseline;
+every source key is in sources.csv; each determination with `inputs` reproduces its recorded dg and sigma within
+0.01 kcal/mol; every used determination is verified (unless --allow-unverified); the consensus block equals what
+consensus.py computes; the decision equals the rule-based suggestion unless `decision_override` gives a reason.
+
+Usage: python -I curation/tools/validate.py [--allow-unverified] [record.yaml ...]
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+import jsonschema
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from consensus import consensus, suggest_decision  # noqa: E402
+from convert import dg_from_inputs  # noqa: E402
+from freesolv_io import REPO, read_database  # noqa: E402
+
+AUDIT = REPO / "curation"
+TOL = 0.01
+
+
+def load_sources() -> dict[str, dict]:
+    with open(AUDIT / "sources.csv", newline="") as f:
+        return {r["key"]: r for r in csv.DictReader(f)}
+
+
+def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
+    errs: list[str] = []
+    rec = yaml.safe_load(path.read_text())
+    try:
+        jsonschema.validate(rec, schema)
+    except jsonschema.ValidationError as e:
+        return [f"schema: {e.message} at {list(e.absolute_path)}"]
+    mid = rec["mobley_id"]
+    if path.stem != mid:
+        errs.append(f"file name {path.name} != {mid}")
+    e = db.get(mid)
+    if e is None:
+        return errs + ["not in the baseline"]
+    fs = rec["freesolv"]
+    if abs(fs["expt"] - float(e["expt"])) > 1e-9 or abs(fs["d_expt"] - float(e["d_expt"])) > 1e-9:
+        errs.append("freesolv expt/d_expt do not match the baseline")
+    if fs["expt_reference"] != e["expt_reference"]:
+        errs.append("freesolv expt_reference does not match the baseline")
+    ids = [d["id"] for d in rec["determinations"]]
+    if len(ids) != len(set(ids)):
+        errs.append("duplicate determination ids")
+    for d in rec["determinations"]:
+        tag = f"{d['id']}"
+        for key in (d["source"], d.get("via")):
+            if key and key not in sources:
+                errs.append(f"{tag}: source {key!r} not in sources.csv")
+        if d.get("inputs"):
+            try:
+                v, s = dg_from_inputs(d["inputs"], d["tier"] if d["tier"] in "ABCD" else "D")
+            except Exception as ex:  # noqa: BLE001
+                errs.append(f"{tag}: inputs fail: {ex}")
+                continue
+            if abs(v - d["dg"]) > TOL:
+                errs.append(f"{tag}: dg {d['dg']} but inputs give {v:.3f}")
+            if abs(s - d["sigma"]) > TOL:
+                errs.append(f"{tag}: sigma {d['sigma']} but inputs give {s:.3f}")
+        elif d["tier"] in ("A", "B", "C") and d["method"] != "dg_solution":
+            errs.append(f"{tag}: tier {d['tier']} needs inputs")
+        kind = (d.get("inputs") or {}).get("kind")
+        want = {"direct_partition": "henry", "vp_solubility": "vp_solubility", "dg_solution": "dg"}.get(d["method"])
+        if kind and want and kind != want:
+            errs.append(f"{tag}: method {d['method']} but inputs.kind {kind} (enter the measurement itself)")
+        st = (sources.get(d["source"]) or {}).get("tier", "")
+        if st and d["method"] == "direct_partition" and d["tier"] != st:
+            errs.append(f"{tag}: source {d['source']} is tier {st} in sources.csv but tier {d['tier']} here")
+        if d.get("exclusion") == "duplicate" and not d.get("duplicate_of"):
+            errs.append(f"{tag}: exclusion duplicate needs duplicate_of (use superseded for an untraced compilation)")
+        if not d["used"] and not d.get("exclusion"):
+            errs.append(f"{tag}: unused determination needs an exclusion category")
+        if d["used"] and d.get("exclusion"):
+            errs.append(f"{tag}: used determination cannot have an exclusion category")
+        v = d["verification"]
+        if v["status"] == "verified" and not v.get("level"):
+            errs.append(f"{tag}: verified needs verification.level (primary | abstract | compilation)")
+        if d["tier"] == "E" and d["used"]:
+            errs.append(f"{tag}: estimates (tier E) are never used")
+        if d["used"] and d["verification"]["status"] != "verified" and not allow_unverified:
+            errs.append(f"{tag}: used but {d['verification']['status']}")
+        if d["used"] and d.get("duplicate_of"):
+            errs.append(f"{tag}: a duplicate of {d['duplicate_of']} cannot be used")
+    cons = consensus(rec["determinations"], rec.get("systematic"))
+    rc = rec["consensus"]
+    if (cons is None) != (rc is None):
+        errs.append("consensus block present/absent mismatch")
+    elif cons is not None:
+        if abs(cons["value"] - rc["value"]) > TOL or abs(cons["sigma"] - rc["sigma"]) > TOL:
+            errs.append(f"consensus {rc['value']}±{rc['sigma']} but rules give {cons['value']:.3f}±{cons['sigma']:.3f}")
+        if sorted(rc.get("floors_applied") or []) != sorted(cons["floors_applied"]):
+            errs.append(f"consensus floors_applied {rc.get('floors_applied')} but rules give {cons['floors_applied']}")
+    if cons is not None:  # numbers in the rationale that look like the consensus must match it (stale text)
+        import re
+        for m in re.finditer(r"(-?\d+\.\d+)\s*(?:±|\+/-)\s*(\d+\.\d+)", rec["rationale"]):
+            v, s_ = float(m.group(1)), float(m.group(2))
+            if abs(v - cons["value"]) < 0.3 and (abs(v - cons["value"]) > 0.015 or abs(s_ - cons["sigma"]) > 0.015):
+                if not any(abs(v - float(d["dg"])) < 0.015 for d in rec["determinations"]):
+                    errs.append(f"rationale quotes {m.group(0)} but the consensus is {cons['value']:.2f} ± {cons['sigma']:.2f}")
+    sugg = suggest_decision(fs["expt"], fs["d_expt"], cons, rec["determinations"])
+    if rec["decision"] != sugg and not rec.get("decision_override"):
+        errs.append(f"decision {rec['decision']} != rule-based {sugg}; add decision_override with the reason")
+    if rec["status"] == "complete":
+        for r in rec.get("resolution_log") or []:
+            if not r["resolution"].strip():
+                errs.append(f"open finding in a complete record: {r['finding'][:60]}")
+        for d in rec["determinations"]:
+            if d["verification"]["status"] == "disputed" and d["used"]:
+                errs.append(f"{d['id']}: disputed but used in a complete record")
+    return errs
+
+
+def main(argv: list[str]) -> int:
+    allow = "--allow-unverified" in argv
+    paths = [Path(a) for a in argv if not a.startswith("--")] or sorted((AUDIT / "molecules").glob("*.yaml"))
+    schema = json.loads((AUDIT / "schema/molecule.schema.json").read_text())
+    _, db = read_database()
+    sources = load_sources()
+    bad = 0
+    for p in paths:
+        errs = check(p, schema, db, sources, allow)
+        for e in errs:
+            print(f"{p.name}: {e}")
+        bad += bool(errs)
+    for key, s in sources.items():
+        if s["doi"] and s["crossref_verified"] not in ("y", "n"):
+            print(f"sources.csv {key}: crossref_verified must be y or n")
+            bad += 1
+    print(f"{len(paths)} records checked, {bad} with problems")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

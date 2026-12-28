@@ -1,0 +1,226 @@
+mobley_id: mobley_3210206
+iupac: 1,2-dinitroxypropane
+smiles: C[C@@H](CO[N+](=O)[O-])O[N+](=O)[O-]
+status: draft
+cas: 6423-43-4
+freesolv:
+  expt: -4.95
+  d_expt: 0.1
+  expt_reference: 10.1021/jp806724u
+  traced_to: kames1992alkyl
+determinations:
+- id: d1
+  source: kames1992alkyl
+  via: guthriesolv
+  location: Table 4, p. 92 (Guthrie row); Sander (2023) page for CAS 6423-43-4, type M, note 12 ('Value at T = 293
+    K')
+  method: direct_partition
+  tier: A
+  reported: H = 175 M/atm at 20 °C (Guthrie row); Sander gives 1.7 mol m-3 Pa-1 at 293 K with no temperature dependence
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 175.0
+    T_K: 293.15
+  dg: -4.736
+  sigma: 0.212
+  used: true
+  reason: Laboratory Henry's law measurement at 20 °C only. No measured hydration enthalpy was found for this solute
+    (Sander lists no slope for any source on its page), so convert.py shifts to 298.15 K with the generic entropy
+    and adds 0.15 kcal/mol to sigma. The bias of the generic shift probably has a known sign. The Kames slopes of
+    the mononitrates (5200-5800 K) imply hydration entropies near -0.03 kcal/(mol K), which would make the value
+    about 0.03-0.05 kcal/mol less negative; this is inside the added 0.15. A slope from an analog is not entered,
+    because the method allows only a measured slope of the solute itself. Sander's 1.7 mol m-3 Pa-1 (172 M/atm)
+    agrees with the Guthrie row. The paper is paywalled and was not read; the apparatus was not confirmed.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-4 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row for 1,2-bis-(nitrooxy)propane: Kames 1992, ''Table 4, Page 92'', 175 M/atm (error 999, a
+      placeholder), KGW, 20 °C, measured, final -4.95, marked ''select''. Sander for CAS 6423-43-4: Kames 1.7 mol
+      m-3 Pa-1, type M, note 12 ''Value at T = 293 K'', with no temperature dependence. convert.py with Hcp_M_atm
+      175 at 293.15 K gives -4.736 and sigma 0.212; with dh_hyd_kcal = 0 it gives -4.944, which reproduces the FreeSolv
+      -4.95. The paper was not read. DOI is OK.'
+- id: d2
+  source: fischer1998determination
+  via: guthriesolv
+  location: Table 3, p. 2896 (Guthrie row); Sander (2023) page, type M, note 583 (same data in Fischer & Ballschmiter
+    1998a and 1998b)
+  method: estimate
+  tier: E
+  reported: H = 3.10 Pa m3 mol-1 at 25 °C (Guthrie row); Sander gives 3.2e-1 mol m-3 Pa-1
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 3.1
+    T_K: 298.15
+  dg: -3.96
+  sigma: 0.6
+  used: false
+  reason: 'H is the ratio of a vapor pressure from capillary GC retention and a water solubility from C18 reversed-phase
+    HPLC retention calibrated against phenylalkane standards and extrapolated to pure water (abstract of the Fresenius
+    paper, via web search). The researcher first set tier C (a calibrated chromatographic method). It is 0.78 kcal/mol
+    less negative than the direct measurement (d1). The Guthrie error column (2.01 Pa m3/mol) is a compiler value
+    and is not used. Not read. Lead review 2026-12-07: excluded as an estimate: by both abstracts, the vapor pressure
+    (capillary GC retention) and the solubility (RP-HPLC retention, extrapolated to water) are retention correlations
+    calibrated on other compounds, not measurements of this solute''s own equilibrium.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-4 (AI agent)
+    date: '2026-12-07'
+    note: 'The number is confirmed. Guthrie row: Fischer 1998 #518, ''Table 3, Page 2896'', 3.0999999 Pa m3/mol
+      at 25 °C, measured, final -3.97. Sander''s type M entry is 0.32 mol m-3 Pa-1, but it is attributed to the
+      Fresenius paper (1998b, note 583), not the Chemosphere paper. convert.py reproduces -3.960. Disputed because
+      of the tier. By the abstracts (web search), both the vapor pressure (capillary GC retention) and the solubility
+      (C18 RP-HPLC retention in methanol-water, extrapolated to pure water) are retention correlations calibrated
+      on other compounds. Neither is a measurement of the solute''s own equilibrium property, so this is closer
+      to the README''s tier E (LFER or correlation estimate) than to tier C. This one determination moves the consensus
+      by 0.31 kcal/mol and its sigma from 0.23 to 0.70. The Chemosphere and Fresenius abstracts also disagree on
+      the property ranges: VP max 150.5 versus 196 Pa, and K_GW minimum 0.0003 versus 0.0005. So the claim that
+      both papers carry ''the same data'' is not secure, and Table 3 needs to be read. Lead review 2026-12-07: excluded
+      as an estimate, following the verifier.'
+  exclusion: estimate
+- id: d3
+  source: guthrie2009blind
+  via: guthriesolv
+  location: FreeSolv value; Guthrie database row for Kames & Schurath (1992), Table 4, p. 92 (final -4.95 kcal/mol)
+  method: compiled
+  tier: D
+  reported: -4.95 kcal/mol (FreeSolv, from the SAMPL1 overview)
+  inputs:
+    kind: dg
+    value: -4.95
+  dg: -4.95
+  sigma: 0.6
+  used: false
+  reason: The same Kames & Schurath measurement. convert.py with dh_hyd_kcal = 0 (the 293.15 K value scaled by 298.15/293.15)
+    reproduces -4.94 kcal/mol, so the FreeSolv value assumes a zero hydration enthalpy. The generic hydration entropy
+    used in d1 gives -4.74 kcal/mol instead.
+  duplicate_of: d1
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+- id: d4
+  source: burkholder2019chemical
+  via: sander2023compilation
+  location: Sander (2023) page for CAS 6423-43-4 (type L)
+  method: compiled
+  tier: D
+  reported: Hscp 1.7 mol m-3 Pa-1 (JPL evaluations 15, 17, 18 and 19 give the same number)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 1.7
+    T_K: 293.15
+  dg: -4.727
+  sigma: 0.618
+  used: false
+  reason: Literature review that repeats the Kames & Schurath value; not independent. Entered at 293 K because the
+    number is the Kames 293 K value.
+  duplicate_of: d1
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+- id: d5
+  source: hsdb2015hazardous
+  via: sander2023compilation
+  location: Sander (2023) page for CAS 6423-43-4 (type Q, note 100, Meylan & Howard method)
+  method: estimate
+  tier: E
+  reported: Hscp 1.0e1 mol m-3 Pa-1
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 10.0
+    T_K: 298.15
+  dg: -5.995
+  sigma: 0.6
+  used: false
+  reason: HSDB value calculated with the Meylan & Howard (HENRYWIN) bond method; tier E. The other type Q entries
+    (Raventos-Duran 2010, Hilal 2008) are also estimates.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: estimate
+flags: []
+rationale: FreeSolv gives -4.95 ± 0.10 kcal/mol (default uncertainty) from the SAMPL1 overview; it traces to Kames
+  & Schurath (1992), 175 M/atm at 20 °C, scaled to 25 °C as if the hydration enthalpy were zero. Converted at 293.15
+  K and shifted to 25 °C with the generic hydration entropy, that measurement is the only one used. Fischer & Ballschmiter
+  (1998) derive H from a GC-retention vapor pressure and an RP-HPLC-retention solubility, both calibrated on other
+  compounds, so their -3.96 kcal/mol is a tier E estimate and is not used. The consensus is the single Kames value,
+  -4.74 ± 0.23 kcal/mol (tier A, with the 5 K shift and the compilation penalty in σ). The 0.21 kcal/mol move is
+  within 2σ, so the rule gives revised_within_uncertainty. The FreeSolv SMILES names one enantiomer; the measurements
+  used the racemate, and enantiomers have the same hydration free energy in achiral water.
+open_questions:
+- Read Kames & Schurath (1992), Table 4, p. 92 - the printed value, temperature, method, and whether any temperature
+  dependence was measured for the dinitrates. A measured hydration enthalpy would replace the generic 5 K shift.
+- Read Fischer & Ballschmiter (1998, Chemosphere 36, 2891), Table 3, to confirm that the vapor pressure and solubility
+  are retention-correlation values (d2 is excluded as an estimate on the abstracts), and whether the 1998b Fresenius
+  paper prints the same PGDN numbers (the two abstracts give different property ranges).
+omitted_leads:
+- lead: Fischer & Ballschmiter (1998b), Fresenius J. Anal. Chem. 360, 769-776 (Sander note 583; Guthrie refs 'same
+    data as 518')
+  reason: Same measurements as fischer1998determination (d2); not counted again.
+provenance:
+  researched_by: research-4 (AI agent); resolved by resolve-3 (v3)
+  date: '2026-12-07'
+  verified_by: verify-4 (AI agent)
+  lead_review: Claude (lead reviewer), 2026-12-07
+consensus:
+  value: -4.736
+  sigma: 0.234
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 1
+decision: pending_primary
+systematic: []
+resolution_log:
+- finding: The tier of d2 (Fischer & Ballschmiter, C) is not supported by the method; both inputs are retention
+    correlations calibrated on other compounds, which is tier E. Its method field is 'other_cycle'.
+  by: verifier
+  resolution: Already applied at lead review (d2 tier E, unused, exclusion estimate). In this pass the method field
+    is changed to 'estimate' to match tier E, and the source rows fischer1998determination and fischer1998prediction
+    are corrected from tier C to E in sources.csv, so the binding tier column agrees with the record. d2 is unused,
+    so no re-verification is needed.
+- finding: Sander attributes the PGDN value (0.32) to Fischer & Ballschmiter 1998b (Fresenius), while d2 cites 1998a
+    (Chemosphere); the abstracts give different property ranges, so 'same data' is not secure.
+  by: verifier
+  resolution: Not resolved; neither paper was read. Sander note 583 (page re-read 2026-12-07) says the same data
+    were also published in 1998a. Both papers are tier E estimates and unused, so the question cannot change the
+    audited value. Kept as an open question (merged into one item).
+- finding: The rationale contradicts the record; it calls Fischer & Ballschmiter tier C and quotes a consensus of
+    -4.42 ± 0.70, but the consensus is the single Kames value -4.736 ± 0.234.
+  by: independent reviewer
+  resolution: Rationale rewritten from the current consensus block (-4.74 ± 0.23, n = 1, tier A). Duplicate open
+    questions about Fischer Table 3 merged into one.
+- finding: The 5 K shift uses the generic entropy (-0.025); the mononitrate slopes (5200 K for isobutyl nitrate)
+    imply about -0.029 or steeper, giving -4.69 to -4.71; the bias has a known sign.
+  by: independent reviewer
+  resolution: No value change. The v3 rule allows a measured slope of the solute from any study, and none exists
+    for 1,2-propanediol dinitrate (Sander lists no slope; the Kames dinitrate value is at 293 K only). An analog's
+    slope is not a measurement of this solute. The probable sign and size of the bias (0.03-0.05 kcal/mol less negative)
+    are now stated in d1's reason; the 0.15 kcal/mol temperature-shift term in sigma covers it. Raised as a method
+    note (class default entropy).
+- finding: Excluding Fischer & Ballschmiter as an estimate is right; the d1 conversion is right; stereochemistry
+    is irrelevant; the Sander page shows no other measurement.
+  by: independent reviewer
+  resolution: No change needed. Sander page re-read 2026-12-07 and it agrees.
+- finding: Rationale text went stale and nothing checked it (method finding naming this record).
+  by: independent reviewer
+  resolution: Fixed here; validate.py (v3) now checks the rationale numbers against the consensus block, and this
+    record passes.
+- finding: v3 shared-input uncertainty.
+  by: lead review
+  resolution: Only one determination is used, so no input is shared; the systematic block is empty.

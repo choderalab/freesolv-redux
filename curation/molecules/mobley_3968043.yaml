@@ -1,0 +1,284 @@
+mobley_id: mobley_3968043
+iupac: cyclopentanone
+smiles: C1CCC(=O)C1
+status: draft
+cas: 120-92-3
+freesolv:
+  expt: -4.7
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: hawthorne1985organic
+  via: guthriesolv
+  location: Table III (Guthrie row); Sander (2023) page for CAS 120-92-3, type M
+  method: direct_partition
+  tier: A
+  reported: H = 1.20E-05 atm m3 mol-1 at 25 °C (Guthrie row, ± 50%); Sander gives 8.2e-1 mol m-3 Pa-1
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 1.2e-05
+    T_K: 298.15
+    compiler_rel_sigma: 0.5
+  dg: -4.515
+  sigma: 0.296
+  used: true
+  reason: Gas-stripping method modified to measure several Henry's law constants at once (OSTI abstract). Sander's
+    0.82 mol m-3 Pa-1 agrees. The ± 50% in the Guthrie row is a compiler error larger than the tier default, so
+    under v3 it is kept as a floor (compiler_rel_sigma 0.5, sigma 0.296). Not read. The abstract (as quoted in the
+    pyridine record, mobley_296847) says constants were measured for solutes in the wastewaters and generally agreed
+    with values in pure water; which medium Table III gives for cyclopentanone is not known.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row checked: Hawthorne 1985 #724, Table III, 1.20E-05 (atm m3)/mol, 50%, 25 °C, measured. Sander
+      lists Hawthorne et al. (1985) as type M, 0.82 mol m-3 Pa-1, and 1/(1.2e-5 × 101325) = 0.822, which matches.
+      Crossref confirms ES&T 19, 992-997 (no abstract on Crossref; I did not re-read the OSTI abstract). convert.py
+      with Hpc_atm_m3_mol and compiler_rel_sigma 0.5 gives −4.515 and σ 0.296, which matches. Guthrie gives 50%
+      on all 13 Hawthorne rows, so this is a blanket value, possibly from the compiler. The floor still applies
+      under v3. The matrix (wastewater or pure water) is still unconfirmed, as the record states.'
+- id: d2
+  source: hovorka2002determination
+  via: sander2023compilation
+  location: Sander (2023) page, type M, 4900 K, note 11 ('Measured at high temperature and extrapolated'); Guthrie
+    rows Table 2 (333.15 and 353.15 K)
+  method: other_cycle
+  tier: C
+  reported: measured p/x = 376 kPa at 333.15 K and 861 kPa at 353.15 K (± 3.5%), limiting activity coefficients
+    44 and 44.6 (± 4%) (Guthrie rows, Table 2); Sander gives Hscp 8.2e-1 mol m-3 Pa-1 at 298.15 K with 4900 K, 'measured
+    at high temperature and extrapolated'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 3.7108
+    T_K: 333.15
+    dlnH_dinvT_K: 4900
+    T_range_K:
+    - 333.15
+    - 353.15
+  dg: -4.509
+  sigma: 0.532
+  used: true
+  reason: The measured point nearest 298 K (333.15 K; 376 kPa = 3.7108 atm, hand conversion) is entered, as v3 asks,
+    not Sander's 298 K rendering. The only measured slope for the solute is the 4900 K of these same two points
+    (Sander; 4880 K by hand from 376 and 861 kPa), so the result equals Sander's straight-line extrapolation (-4.51).
+    The extrapolation spans 35 K, and T_range_K adds 0.35 kcal/mol to sigma. The bias has a probable sign. The abstract
+    says gamma_inf passes through a maximum between 273 and 373 K, so the slope near 298 K is steeper than 4900
+    K, and this value is probably too positive. With Brockbank's evaluated 298 K slope (5800 K, Sander type L) the
+    same point gives -4.70. The sigma of 0.53 covers that range. The abstract also says the authors fitted their
+    data together with calorimetric enthalpies and heat capacities and literature values; that fit is not independent
+    of the other data and was not read. Tier C per sources.csv. Water molarity at 333 K comes from the tool's linear
+    density, about 0.5% off, which is negligible.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie rows checked: Hovorka 2002 #1040, Table 2, 376 kPa/mf at 333.15 K and 861 kPa/mf at 353.15 K
+      (3.5%), and γ∞ 44 and 44.6 (4%). Sander lists Hovorka et al. (2002) as type M, 0.82, 4900 K, note 11 (''Measured
+      at high temperature and extrapolated to T = 298.15 K''). 376/101.325 = 3.7108 atm. ln(861/376)/(1/333.15 −
+      1/353.15) = 4874 K, consistent with 4900 K. convert.py gives −4.509 and σ 0.532 (0.40 tier C plus 0.35 extrapolation);
+      with 5800 K it gives −4.697. Both match the record. Tier C matches the binding sources.csv tier. I could not
+      check the d2 reason''s statement that the abstract says γ∞ has a maximum between 273 and 373 K: Crossref has
+      no abstract and a web search did not find one. Treat that statement as unverified by me. It does not affect
+      the number.'
+- id: d3
+  source: ofarrell2010henry
+  via: null
+  location: NIST TRC ThermoML record for doi 10.1021/je900711h, data set 10 (cyclopentanone in water)
+  method: direct_partition
+  tier: A
+  reported: Henry's law constant (mole fraction scale) 20 kPa at 293.2 K, expanded uncertainty 3 (95%, compiler);
+    Sander gives 2.8 mol m-3 Pa-1
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.19739
+    T_K: 293.2
+    dlnH_dinvT_K: 4900
+  dg: -5.07
+  sigma: 0.15
+  used: true
+  reason: Pressure versus solute concentration measurement at 293.2 K (ThermoML method); the abstract says the apparatus
+    was validated against literature values for acetone, ethanol, and methanol. 20 kPa was converted by hand to
+    0.19739 atm. ThermoML's uncertainty (3 kPa, 95%) is a compiler estimate below the tier default and does not
+    change sigma. The 5 K shift uses the measured slope of Hovorka et al. (4900 K, dlnH_dinvT_K) instead of the
+    generic entropy, as v3 asks; Brockbank's 5800 K would make it about 0.01 kcal/mol more negative. It is about
+    0.55 kcal/mol more negative than d1 and d2. The verifier found the value implausible against the same paper's
+    pentan-3-one value (260 kPa; ratio 13, against 0.6-0.7 log units in compiled log Kw), but no physical error
+    is shown; it is kept, and the printed table is an open question. It is reported to one significant figure.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: 'I re-read the NIST TRC ThermoML XML for 10.1021/je900711h. Set 10, cyclopentanone + water, "Henry''s
+      Law constant (mole fraction scale), kPa", ''Pressure vs. Solute Concentration Measurements'', 293.2 K, solute
+      mole fraction 0, value 20 (1 digit), uncertainty 3. Set 12, pentan-3-one + water: 260 (uncertainty 30), as
+      the record says. The paper''s validation compounds (acetone, methanol, ethanol) are at 278.2 K in ThermoML.
+      20/101.325 = 0.19739 atm. convert.py with dlnH_dinvT_K 4900 gives −5.070 and σ 0.15, which matches. Sander
+      lists O''Farrell & Waghorne (2010) as type M, 2.8 mol m-3 Pa-1, which is 55.3 kmol m-3/20 kPa unshifted. Tier
+      A matches sources.csv. The number is transcribed correctly. It is still implausible: it is about a factor
+      of 2 below what FreeSolv''s value implies at 293 K, and it is inconsistent with the paper''s own pentan-3-one
+      value. The record already states this.'
+- id: d4
+  source: abraham1990thermodynamics
+  via: guthriesolv
+  location: Guthrie row (log Kw 3.45, cited); Sander (2023) type '?', 1.1 mol m-3 Pa-1
+  method: compiled
+  tier: D
+  reported: log10(c_aq/c_gas) = 3.45 at 25 °C
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 3.45
+    T_K: 298.15
+  dg: -4.707
+  sigma: 0.6
+  used: false
+  reason: Compiled value with no primary named; it is the source of the Rizzo et al. (2006) value that FreeSolv
+    uses. Traceable measurements are entered directly above.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: superseded
+- id: d5
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (Guthrie row)
+  method: compiled
+  tier: D
+  reported: -4.70 kcal/mol at 25 °C
+  inputs:
+    kind: dg
+    value: -4.7
+  dg: -4.7
+  sigma: 0.6
+  used: false
+  reason: FreeSolv's cited source; the value equals Abraham et al. (1990) log Kw 3.45 (d4) converted to 1 M/1 M.
+  duplicate_of: d4
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+flags:
+- hydrates
+rationale: FreeSolv gives -4.70 ± 0.60 kcal/mol from Rizzo et al. (2006), which is Abraham et al.'s (1990) compiled
+  log Kw 3.45 with no primary named. Three measurements were found. Hawthorne et al. (1985, gas stripping, ± 50%)
+  gives -4.51 kcal/mol. Hovorka et al. (2002) measured at 333-353 K; their 333 K point, moved to 25 °C with their
+  own 4900 K slope, also gives -4.51, but this is probably too positive, because the slope near 25 °C is steeper
+  (an evaluated 5800 K slope gives -4.70), and its σ covers that. O'Farrell & Waghorne (2010, 293.2 K, one significant
+  figure) give -5.07 kcal/mol. The random-effects consensus is -4.83 ± 0.28 kcal/mol, which moves FreeSolv's value
+  by 0.13 kcal/mol, within 2σ, so the rule gives revised_within_uncertainty. The value leans on the one-figure O'Farrell
+  number; without it the two other values give about -4.51. Cyclopentanone hydration to the gem-diol was not corrected
+  for; no measured hydration constant was found. Like the measurements behind it, FreeSolv's value is probably the
+  effective (hydrate-inclusive) constant. Ketones generally hydrate much less than aldehydes, so the correction
+  is expected to be small.
+open_questions:
+- Find a measured hydration (gem-diol) equilibrium constant for cyclopentanone (Wiberg, Morgan & Maltz 1994, J.
+  Am. Chem. Soc., is a likely source) and confirm that the correction is negligible.
+- Read Hawthorne et al. (1985) Table III to confirm the matrix (pure water or shale-oil wastewater) and the stated
+  uncertainty.
+- Read Hovorka et al. (2002) for its own fitted 298.15 K value (data plus calorimetric enthalpies and heat capacities),
+  whether cyclopentanone was measured nearer 298 K (the abstract gives a 298-353 K range for the series), and a
+  calorimetric enthalpy that could replace the 4900 K slope for the 333-298 K shift.
+- Trace the primary study behind the Kojima et al. (1997) review value gamma_inf 29.2 at 25 °C; with a measured
+  vapor pressure it would be a 25 °C determination.
+- O'Farrell & Waghorne (2010) report one significant figure (20 kPa); check the printed value and its uncertainty
+  in the paper, and whether the cyclopentanone value is consistent with the paper's pentan-3-one value (260 kPa).
+  The consensus depends on this value.
+omitted_leads:
+- lead: Kojima et al. (1997) review, limiting activity coefficient 29.2 at 25 °C (Guthrie 'review' row)
+  reason: Review value; primary not identified. Converting it would also need a vapor pressure.
+- lead: Hovorka et al. (2002) 353.15 K point (Guthrie Table 2, 861 kPa)
+  reason: The same study as d2, which enters the 333.15 K point (nearest 298 K); one point per study. With the same
+    slope it gives -4.50.
+- lead: Brockbank (2013) type L, 1.2 mol m-3 Pa-1
+  reason: Critically evaluated database value, not an independent measurement.
+- lead: Guthrie 'cited' rows (Katritzky 1998, Lin 2002, Yaffe 2003, Nirmalakhandan 1997, Raevsky 2003, Famini 1999,
+    EPA HENRYWIN, and DGS/FEOH rows of computational papers) and Sander types Q and '?'
+  reason: Citations of compilations or QSPR estimates; not measurements.
+provenance:
+  researched_by: research-4 (AI agent); resolved by resolve-3 (v3)
+  date: '2026-12-07'
+  verified_by: verify-3 (AI agent)
+consensus:
+  value: -4.827
+  sigma: 0.277
+  method: random_effects_hk
+  birge_ratio: 1.21
+  tau: 0.213
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  - C
+  n: 3
+decision: pending_primary
+systematic: []
+resolution_log:
+- finding: d3 (O'Farrell & Waghorne, 20 kPa at 293.2 K) is implausible against the same paper's pentan-3-one value
+    (260 kPa; ratio 13 against 0.6-0.7 log units); the agreement with FreeSolv depends on this one-figure value.
+    Do not exclude it, but state the dependence and ask for the printed table.
+  by: verifier
+  resolution: Kept used; no physical error is shown. The dependence is stated in d3's reason and the rationale (without
+    d3 the other two give about -4.51), and the open question now asks for the printed value and the pentan-3-one
+    check.
+- finding: Hydrate correction argued by analogy only; the hydrates flag and the statement of FreeSolv's convention
+    are missing.
+  by: verifier
+  resolution: Added the hydrates flag and a sentence that FreeSolv's value is probably the effective (hydrate-inclusive)
+    constant, like the measurements behind it. A web search found no measured K_h for cyclopentanone; Wiberg, Morgan
+    & Maltz (1994, J. Am. Chem. Soc. 116, 11067, listed on NIST WebBook as a hydration-equilibria study) was not
+    read. No correction and no systematic term are entered; the open question stays.
+- finding: 'd2 (Hovorka): the 298.15 K value is a 35-55 K extrapolation; the method asks for the measured point
+    with a measured enthalpy, and the entry did not name the enthalpy.'
+  by: verifier
+  resolution: d2 now enters the 333.15 K point (376 kPa) with the only measured slope of the solute (4900 K, from
+    the same two points), plus T_range_K 333.15-353.15 K (0.35 added to sigma). Set unverified.
+- finding: d2 is not a 298 K measurement and is biased; a straight line through 333 and 353 K implies gamma_inf
+    44 at 298 K, while the 25 °C review value is 29.2. With Brockbank's 5800 K slope the 333 K point gives about
+    -4.71. Do not exclude d3.
+  by: independent reviewer
+  resolution: Re-derived; 4880 K by hand and -4.697 with 5800 K through the tool. The Hovorka abstract (mirror of
+    the Elsevier record) says gamma_inf has a maximum between 273 and 373 K, which supports a steeper slope near
+    298 K. The 5800 K slope is a compiled evaluation, not a measurement, so it is not entered; the bias and its
+    probable sign are stated in d2's reason, and the extrapolation sigma (0.53 total) covers -4.51 to -4.70. d3
+    is kept.
+- finding: 'Supporting evidence omitted: Kojima''s 25 °C gamma_inf 29.2 with a vapor pressure of 1.52 kPa (from
+    memory) gives -4.76, and Brockbank (1.2 mol m-3 Pa-1) gives -4.74. Trace the primary behind 29.2, and read Hovorka
+    for its own 298 K value.'
+  by: independent reviewer
+  resolution: Not acted on as data. The vapor pressure is from memory, and the primary behind 29.2 is not named
+    in the Guthrie row. Both stay omitted leads (Brockbank is a critical evaluation, Kojima a review), and open
+    questions were added for the Kojima primary and for Hovorka's own fitted 298 K value.
+- finding: Hawthorne's row carries ± 50% and the work is on shale-oil wastewater; if the paper states the 50%, sigma
+    should be about 0.30, and the matrix must be confirmed.
+  by: independent reviewer
+  resolution: Applied the v3 compiler-error floor (compiler_rel_sigma 0.5, sigma 0.296) and set d1 unverified. The
+    matrix is still unknown; the reason now quotes the abstract (wastewater values generally agreed with pure-water
+    values). The open question stays.
+- finding: The gem-diol correction is negligible (K_h far below 0.01, from memory); the recorded value lands near
+    the best estimate partly by cancellation between d2's bias and d3.
+  by: independent reviewer
+  resolution: The memory value for K_h was not used. The cancellation is now explicit in the rationale. After the
+    v3 changes (measured slope for d3, compiler floor for d1, extrapolation sigma for d2) the consensus is -4.83
+    ± 0.28 and the decision moves from revised_uncertainty to revised_within_uncertainty.
+- finding: No lead_review entry in provenance; the verifier's finding on the extrapolated Hovorka value did not
+    reach the record (method finding, reviewer 1).
+  by: independent reviewer
+  resolution: Every finding is now in this resolution_log.
+- finding: v3 shared-input uncertainty.
+  by: lead review
+  resolution: The 4900 K slope is used in d2 (35 K shift) and d3 (5 K shift). Its error matters only for d2, where
+    T_range_K already carries it, and is about 0.01 kcal/mol for d3, so no systematic term is added. The unmeasured
+    K_h is shared by all values but is expected to be negligible; it is an open question, not a systematic term,
+    because no measured K_h exists to size it.

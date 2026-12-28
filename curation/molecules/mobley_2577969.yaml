@@ -1,0 +1,505 @@
+mobley_id: mobley_2577969
+iupac: pyrene
+smiles: c1cc2ccc3cccc4c3c2c(c1)cc4
+status: draft
+cas: 129-00-0
+freesolv:
+  expt: -4.52
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: bamford1999temperature
+  via: guthriesolv
+  location: Table 1, p. 1908 (Guthrie row); Sander 2023 type M
+  method: direct_partition
+  tier: A
+  reported: 'H = 1.71 +/- 0.18 Pa m3/mol at 25 C (Sander: Hscp 5.9e-1 mol/(m3 Pa), 5500 K)'
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 1.71
+    T_K: 298.15
+  dg: -4.313
+  sigma: 0.15
+  used: true
+  reason: Gas-stripping measurements at 4-31 C (abstract); the Guthrie row gives this 25 C value from Table 1. Sander's
+    5.9e-1 mol/(m3 Pa) (1.69 Pa m3/mol) agrees. The +/- 0.18 is from the Guthrie row and is not checked in the paper,
+    so the tier default sigma is used. Paper not read (paywalled).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-6 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row [Bamford, 1999 #136] Table 1 p. 1908: 1.71 +/- 0.18 Pa m3/mol at 25 C, measured, final -4.32.
+      Sander lists Bamford et al. (1999a) type M at 5.9e-1 mol/(m3 Pa) with 5500 K, which is 1.69 Pa m3/mol. The
+      Crossref title confirms 4-31 C. convert.py gives -4.313, sigma 0.150. The +/-0.18 could not be confirmed as
+      the paper''s own statement because the paper was not read; if it is, rel_sigma would give sigma 0.062.'
+- id: d2
+  source: altschuh1999henry
+  via: guthriesolv
+  location: Table 1, p. 1874 (Guthrie row); Sander 2023 type M
+  method: direct_partition
+  tier: A
+  reported: dimensionless H (Kaw) = 2.00E-04 at 25 C (Guthrie error column 7.9E-05)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0002
+    T_K: 298.15
+    compiler_rel_sigma: 0.395
+  dg: -5.046
+  sigma: 0.234
+  used: true
+  reason: 'Experimental air-water partition; Sander''s 2.0 mol/(m3 Pa) agrees. Guthrie''s unit field ''MPv/(RTCw)''
+    is not a method label: Guthrie gives the same field for every Altschuh et al. row, including methanol, ethanol,
+    and 1-propanol, which are miscible with water and cannot have a vapor-pressure/solubility value. The abstract
+    (per the verifier) says most compounds were measured by a thermodynamic method, so the pyrene method is still
+    unconfirmed. Guthrie''s error column (7.9e-5 on 2.0e-4, 40%) is larger than the tier default and is kept as
+    a floor (compiler_rel_sigma 0.395, v3). It is the lowest H among the direct measurements, but there is no physical
+    reason to exclude it. Paper not read.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-6 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row [Altschuh, 1999 #99], ''Table 1, page 1874'': 2.00E-04, error column 7.90E-05, unit field
+      MPv/(RTCw), KWG, 25 C, status measured. compiler_rel_sigma = 7.9e-5/2.0e-4 = 0.395, which is correct. Sander''s
+      pyrene page lists Altschuh et al. (1999) type M at 2.0 mol/(m3 Pa), which is 1/(Kaw*RT) = 2.02, so it agrees.
+      convert.py gives -5.046 and sigma 0.234, which matches. Tier A matches sources.csv. It is still not known
+      whether the Guthrie error column is the paper''s own uncertainty or the compiler''s. The Guthrie error columns
+      are not always meaningful: the Goldfarb Table 1 row for pyrene carries an error of 9.6e-4 Pa on a 5.4e-4 Pa
+      value. Using the column as a floor only widens sigma, so this is acceptable.'
+- id: d3
+  source: shiu1997henry
+  via: guthriesolv
+  location: Table 1 (Guthrie row, status measured); Sander 2023 type M
+  method: direct_partition
+  tier: A
+  reported: 'H = 1.21 +/- 0.23 Pa m3/mol at 25 C (Sander: Hscp 8.3e-1 mol/(m3 Pa))'
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 1.21
+    T_K: 298.15
+  dg: -4.518
+  sigma: 0.15
+  used: true
+  reason: Measured value (Guthrie status measured). Sander's 8.3e-1 mol/(m3 Pa) equals 1.20 Pa m3/mol. The other
+    Shiu & Mackay Table 1 rows for pyrene (0.92, 1.1, 1.89) are literature or calculated values. The +/- 0.23 is
+    not checked in the paper; tier default sigma. Paper not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-6 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row [Shiu, 1997 #307] Table 1: 1.21 +/- 0.23 Pa m3/mol at 25 C, status measured. The other Table
+      1 rows (0.92 calculated from VP/AS; 1.1 and 1.89 cited) agree with the record. Sander lists Shiu & Mackay
+      (1997) type M at 8.3e-1 mol/(m3 Pa). convert.py gives -4.518, sigma 0.150.'
+- id: d4
+  source: demaagd1998physicochemical
+  via: sander2023compilation
+  location: Sander 2023 pyrene page, type M, note 12 (T = 293 K), first of two values
+  method: direct_partition
+  tier: A
+  reported: Hscp 5.0e-1 mol/(m3 Pa) at 293 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.5
+    T_K: 293.15
+  dg: -4.014
+  sigma: 0.212
+  used: false
+  reason: De Maagd et al. measured H by gas purge (abstract), but Sander lists two type M values for pyrene at 293
+    K (5.0e-1 and 1.1) and the paper was not read, so it is not known which is the gas-purge result or whether they
+    are separate measurements.
+  duplicate_of: null
+  verification:
+    status: unverified
+  exclusion: pending
+- id: d5
+  source: demaagd1998physicochemical
+  via: sander2023compilation
+  location: Sander 2023 pyrene page, type M, note 12 (T = 293 K), second of two values
+  method: direct_partition
+  tier: A
+  reported: Hscp 1.1 mol/(m3 Pa) at 293 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 1.1
+    T_K: 293.15
+  dg: -4.474
+  sigma: 0.212
+  used: false
+  reason: 'See d4: which of the two De Maagd values is the gas-purge measurement is not known.'
+  duplicate_of: null
+  verification:
+    status: unverified
+  exclusion: pending
+- id: d6
+  source: lee2012determination
+  via: null
+  location: NIST TRC ThermoML record for doi 10.1021/je300954s, data set 7 (pyrene)
+  method: other_cycle
+  tier: C
+  reported: H = 2.44 kPa dm3/mol (= Pa m3/mol) at 298.15 K; expanded uncertainty 0.3 (compiler)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 2.44
+    T_K: 298.15
+  dg: -4.102
+  sigma: 0.4
+  used: true
+  reason: H from PDMS-air and PDMS-water partition derived from boundary-layer mass-transfer rates, so tier C, as
+    in the hexachlorobenzene record. The ThermoML uncertainty is a compiler estimate and is not used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-6 (AI agent)
+    date: '2026-12-07'
+    note: 'ThermoML for 10.1021/je300954s, data set 7 (pyrene): 2.44 kPa dm3/mol at 298.15 K; the compiler gives
+      an expanded uncertainty of 0.3. Sander lists Lee et al. (2012) type M at 4.1e-1 mol/(m3 Pa), which is 1/2.44.
+      The ThermoML abstract describes H obtained from PDMS-air and PDMS-water partition coefficients, which were
+      in turn derived from boundary-layer mass-transfer rates. That makes it tier C under the README. sources.csv
+      in the repo has a blank tier for lee2012determination. convert.py gives -4.102, sigma 0.400.'
+- id: d7
+  source: southworth1979role
+  via: sander2023compilation
+  location: Sander 2023 pyrene page, type M
+  method: direct_partition
+  tier: A
+  reported: Hscp 5.3e-1 mol/(m3 Pa) at 298.15 K (Sander also lists a type V value 9.4e-1 from the same paper)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.53
+    T_K: 298.15
+  dg: -4.254
+  sigma: 0.15
+  used: false
+  reason: 'Tier A as fixed for this source in sources.csv. For pyrene, Sander lists two values from this paper:
+    type M 5.3e-1 and type V (VP/AS) 9.4e-1 mol/(m3 Pa), so it is not known which number, if any, is a measurement
+    for pyrene. Pending until the paper is read (no abstract online). The naphthalene record uses this source, where
+    Sander lists one type M value only.'
+  duplicate_of: null
+  verification:
+    status: unverified
+  exclusion: pending
+- id: d8
+  source: mackay1981critical
+  via: null
+  location: Table 10, pyrene, exptl column (ref. 44, Mackay & Shiu, unpublished)
+  method: compiled
+  tier: D
+  reported: H exptl = 0.0011 kPa m3/mol at 25 C; recommended 0.0012 +/- 0.002
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 1.1
+    T_K: 298.15
+  dg: -4.574
+  sigma: 0.6
+  used: false
+  reason: Unpublished results of the same group, cited in a review (tier D). Tier D is not used while tier A-C values
+    exist. It is probably the measurement later published as Shiu & Mackay (1997, d3), but Sander lists the two
+    separately (9.1e-1 and 8.3e-1 mol/(m3 Pa)), so they may be different runs; either way the consensus barely changes.
+  duplicate_of: null
+  verification:
+    status: unverified
+  exclusion: superseded
+- id: d9
+  source: reza2004temperature
+  via: guthriesolv
+  location: Table 4, 298.70 K point (Guthrie row, status calculated); Sander 2023 type M (8.5e-1, 6300 K)
+  method: other_cycle
+  tier: C
+  reported: H = 1.23 +/- 0.35 Pa m3/mol at 298.70 K
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 1.23
+    T_K: 298.7
+  dg: -4.531
+  sigma: 0.4
+  used: false
+  reason: The PubMed abstract (PMID 15212897) says the Henry constants were estimated from activity coefficients
+    derived from water solubilities (the authors' earlier generator-column work) together with literature vapor
+    pressures of the subcooled liquid. That is a vapor-pressure/solubility derivation built on literature pressures
+    that overlap the solid pressures in d10, not a partition measurement, so counting it would count the pressure
+    data twice. Their own solubilities are an omitted lead.
+  duplicate_of: d10
+  verification:
+    status: unverified
+    note: Not used. Reason updated by resolve-6 from the PubMed abstract (PMID 15212897).
+  exclusion: duplicate
+- id: d10
+  source: goldfarb2008vaporoxygen
+  via: null
+  location: 'Pressures: Goldfarb & Suuberg (2008, Environ. Toxicol. Chem.) Table 1, pyrene, Pvap at 298 K from their
+    Clausius-Clapeyron fit of Knudsen data at 322-381 K; Hoyer & Peperle (1958) Table 1 at 25 C (Guthrie row). Solubilities
+    at 25 C: Mackay & Shiu (1981) Table 10, pyrene: 0.148 (ref. 48, Wauchope & Getzen 1972), 0.135 (ref. 6, Mackay
+    & Shiu 1977), 0.132 (ref. 18, May et al. 1978), 0.175 (ref. 39, Klevens 1950), 0.171 (ref. 51, Schwarz & Wasik
+    1976) g/m3'
+  method: vp_solubility
+  tier: B
+  reported: solid sublimation pressures 5.40E-04 Pa at 298 K (Goldfarb, fit) and log(p/Torr) = -5.601878 at 25 C
+    = 2.501e-6 Torr = 3.334e-4 Pa (Hoyer); solid solubilities 0.148, 0.135, 0.132, 0.175, 0.171 g/m3 at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 0.0003334
+    - 0.00054
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 322
+    - 381
+    S:
+    - 0.000148
+    - 0.000135
+    - 0.000132
+    - 0.000175
+    - 0.000171
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 202.25
+  dg: -4.966
+  sigma: 0.418
+  used: true
+  reason: 'One tier B determination with lists of independent solid pressures and solid solubilities (v3: no pairing).
+    Pressures: Goldfarb & Suuberg''s own fit at 298 K (preferred over the single 48.85 C point shifted with an outside
+    enthalpy) and Hoyer & Peperle (ME, data from 298 to 363 K per NIST WebBook, so 25 C is measured). Hoyer''s 2.501e-6
+    Torr is converted to Pa by hand (x 133.322). P_T_range_K is Goldfarb''s 322-381 K range, a conservative choice
+    because Hoyer needs no extrapolation. Solubilities: five independent 25 C measurements listed in Mackay & Shiu
+    (1981) Table 10, read in the NIST reprint; the reprint''s OCR reads 0.1"50 for Klevens, and the paired calculated
+    H (0.00102) and the Guthrie row both give 0.175 g/m3. All are for the crystalline solid; the NIST WebBook lists
+    only one solid transition (120.8 K) below the melting point, so the solid phase is the same.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-6 (AI agent)
+    date: '2026-12-07'
+    note: 'Pressures. Goldfarb & Suuberg 2008 ETC (PMC3642867), Table 1, pyrene: Pvap 5.40E-04 Pa at 298 K; dsubH
+      97.8 +/- 3.3 kJ/mol; fit ln(P/Pa) = 31.94 - 11.76e3/T over 322-381 K. Table 1 cites this to ref. [15], Goldfarb
+      & Suuberg, ACS Fuel Division Preprints 2007, not to the JCED paper. The fit evaluated at 298.15 K gives 5.5e-4
+      Pa, which agrees. The Guthrie row [Goldfarb, 2008 #722] Table 1 also gives 5.40E-04 Pa at 298.15 K. The Guthrie
+      row [Hoyer, 1958 #1376] Table 1 gives log(p/Torr) = -5.601878249 at 25 C (measured). That is 2.501e-6 Torr
+      = 3.334e-4 Pa, so the hand conversion is correct. Solubilities. Mackay & Shiu (1981) Table 10, read in the
+      NIST reprint: pyrene 0.148 (ref. 48, Wauchope & Getzen 1972), 0.135 (ref. 6, Mackay & Shiu, JCED 22, 399,
+      1977), 0.132 (ref. 18, May, Wasik & Freeman, Anal. Chem. 50, 997), 0.1"50 (ref. 39, Klevens 1950), and 0.171
+      (ref. 51, Schwarz & Wasik 1976) g/m3. The Klevens value is 0.175: the paired H of 0.00102 kPa m3/mol equals
+      8.86e-7 kPa x 202.3/0.175, and Guthrie lists 0.175. All five values are also Guthrie rows. P_T_range_K [322,
+      381] matches the Goldfarb fit range and the Guthrie Table 2 points (48.85-108.25 C). convert.py gives -4.966
+      and sigma 0.418, which matches. Tier B is correct for solid VP plus solid solubility. The pressure source
+      (goldfarb2008vaporoxygen) is not yet in sources.csv; it is a new key. The Goldfarb value was read in the paper,
+      but Hoyer''s pressure and the solubilities were checked only against compilations, so this is compilation
+      level.'
+- id: d11
+  source: hoyer1958dampfdruckmessungen
+  via: guthriesolv
+  location: 'Hoyer & Peperle (1958) Table 1 (Guthrie row); solubility: May et al. (1978) via Mackay & Shiu (1981)
+    Table 10'
+  method: vp_solubility
+  tier: B
+  reported: solid vapor pressure log(p/Torr) = -5.601878 at 25 C (= 2.501e-6 Torr); solid solubility 0.132 g/m3
+    at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 2.501e-06
+    P_units: Torr
+    P_T_K: 298.15
+    S: 0.000132
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 202.25
+  dg: -5.029
+  sigma: 0.35
+  used: false
+  reason: 'Superseded by d10: Hoyer & Peperle''s pressure and May et al.''s solubility now enter d10''s lists (v3
+    no-pairing rule). The values are unchanged; NIST WebBook gives Hoyer & Peperle as ME with data from 298 to 363
+    K, so 25 C is measured.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-6 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row [Hoyer, 1958 #1376] Table 1: log(p/Torr) = -5.601878 at 25 C, measured; 10^x = 2.501e-6 Torr.
+      The solubility of 0.132 g/m3 is Mackay & Shiu (1981) Table 10, ref. 18 = May, Wasik & Freeman, Anal. Chem.
+      50, 997 (1978); I read it in the NIST reprint. The NIST WebBook gives Hoyer & Peperle 1958 as ME, ''based
+      on data from 298 to 363 K''. So 25 C is inside the measured range, which answers the record''s open question.
+      convert.py gives -5.029, sigma 0.350.'
+  exclusion: superseded
+- id: d12
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (Guthrie row, status cited)
+  method: compiled
+  tier: D
+  reported: -4.52 kcal/mol
+  inputs:
+    kind: dg
+    value: -4.52
+  dg: -4.52
+  sigma: 0.6
+  used: false
+  reason: FreeSolv's cited source is a compilation whose primary was not identified (tier D). It is close to the
+    Abraham log Kw of 3.32 that several compilations cite (Guthrie rows). It is not used because traced tier A-C
+    values exist.
+  duplicate_of: null
+  verification:
+    status: unverified
+  exclusion: superseded
+consensus:
+  value: -4.571
+  sigma: 0.188
+  method: random_effects_hk
+  birge_ratio: 1.384
+  tau: 0.24
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  - B
+  - C
+  n: 5
+decision: pending_primary
+flags:
+- solid
+- hydrophobic_adsorption
+rationale: FreeSolv gives -4.52 +/- 0.60 kcal/mol from Rizzo et al. (2006), a compilation whose primary source was
+  not identified. Three direct air-water measurements (Bamford et al. 1999, -4.31; Altschuh et al. 1999, -5.05;
+  Shiu & Mackay 1997, -4.52), one PDMS boundary-layer value (Lee et al. 2012, -4.10), and one vapor-pressure/solubility
+  value from two solid sublimation pressures and five solid solubilities (-4.97) are used. De Maagd et al. (1998)
+  and Southworth (1979) are pending because which of their values is a measurement is not known, and Reza & Trejo
+  (2004) reuse literature vapor pressures. The random-effects consensus is -4.57 +/- 0.19 kcal/mol, 0.05 kcal/mol
+  more negative than FreeSolv and well within its uncertainty; the value stands, and the uncertainty is about a
+  third of FreeSolv's 0.60 kcal/mol.
+open_questions:
+- Which of De Maagd et al.'s two pyrene values at 293 K (5.0e-1 and 1.1 mol/(m3 Pa) per Sander) is the gas-purge
+  measurement?
+- What did Southworth (1979) measure for pyrene (Sander lists a type M and a type V value from it)?
+- Altschuh et al. (1999) is the most negative value; read Table 1 and the methods to confirm a direct measurement
+  for pyrene and whether the Guthrie error column is the paper's own.
+- Sonnefeld et al. (1983) measured solid pyrene pressures by gas saturation at 283-323 K (NIST WebBook), bracketing
+  25 C. Its 25 C value was not found (paper paywalled). The independent reviewer recalled about 6.0e-4 Pa (from
+  memory, unsourced); if confirmed it should join d10's pressure list.
+- Is the Guthrie 7.6E-04 Pa at 25 C for Nass et al. (1995) a measurement? NIST lists gas saturation at 313-453 K,
+  but the Crossref title is "Calculation of the thermodynamic properties of PAHs by an incremental procedure".
+omitted_leads:
+- lead: 'Guthrie row: Wu 1990 #1210 (Bull. Chem. Soc. Jpn. 63, 3450), 5.89E-04 ''Pa/mf'', status measured'
+  reason: The quantity and units ('Pa/mf') are unclear from the Guthrie row and the paper was not read. Pending.
+- lead: 'Sander type V: Hwang et al. (1992) steam stripping, 3.6e-2 mol/(m3 Pa); Guthrie row log K = 1.2'
+  reason: Sander types it as a VP/AS value (not a measurement), and it is more than 10 times below the direct Hscp
+    measurements. Source hwang1992steam is tier D in other records.
+- lead: 'Sander type L reviews: Schwardt 2021, Brockbank 2013, Ma 2010 (two), Fogg & Sangster 2003, Mackay & Shiu
+    1981; type V: Mackay 2006, Shiu & Ma 2000, De Maagd 1998 (1.4), Shiu & Mackay 1997, Eastcott 1988, Cabani 1981,
+    Southworth 1979, Wauchope & Haque 1972'
+  reason: Reviews and VP/AS ratios computed by compilers from the same primary data; not independent measurements.
+- lead: 'Guthrie VP rows: Bradley & Cleasby 1953 (68.9-85.2 C), Malaspina 1974 (348-419 K), Oja & Suuberg 1998 (320-366
+    K), Goldfarb & Suuberg 2008 JCED Table 2 (322-381 K points); Mackay & Shiu (1981) Table 10 pressure 8.86e-7
+    kPa (extrapolated by the compilers from Bradley & Cleasby)'
+  reason: High-temperature points without a source fit at 298 K, or a compiler extrapolation. Goldfarb's data enter
+    d10 through the authors' own fit (Goldfarb & Suuberg 2008, ETC, Table 1). Extrapolating the others would need
+    a hand fit.
+- lead: 'Guthrie AQSOL measured rows: Rossi & Thomas 1981 (0.13 ug/g, 25 C), Boyland 1962 (0.8 uM, 22 C), Eisenbrand
+    1969 (5.2E-07 M, 20 C), Hollifield 1979 (32 ug/L, 24 C), Weil-Malherbe 1946 (1 uM, 20 C)'
+  reason: Further solubilities. Those not at 25 C cannot join d10's list without a temperature correction; Rossi
+    & Thomas is known only from the Guthrie row (not traced). Hollifield's 0.032 g/m3 is far below the rest. The
+    five 25 C values in Mackay & Shiu (1981) Table 10 (including Klevens 1950 at 0.175 g/m3, not 0.150) are in d10.
+- lead: 'Guthrie DGTX row: Wauchope & Haque 1972, -812 cal/mol'
+  reason: Solubility-derived transfer quantity, not a partition measurement; not entered.
+- lead: 'Guthrie row: Nass et al. 1995 #1462, VP 7.6E-04 Pa at 25 C, status measured; NIST WebBook: GS, 313-453
+    K'
+  reason: The Crossref title is a calculation paper (incremental procedure); whether the 25 C value is measured
+    or calculated is not known. Pending (open question).
+- lead: 'NIST WebBook: Sonnefeld, Zoller & May 1983 (Anal. Chem. 55, 275; doi 10.1021/ac00253a022), GS, 283-323
+    K'
+  reason: Near-ambient solid pressures, but the 25 C value was not found (paywalled, no abstract). Pending (open
+    question).
+- lead: 'NIST WebBook sublimation enthalpies: Siddiqi et al. 2009 (ME, 341-418 K, 104.5 kJ/mol), Smith et al. 1980
+    (100.2 +/- 0.4), Rojas & Orozco 2003 (DSC, 98.5)'
+  reason: Enthalpies only; no pressures found. No longer needed for a shift because d10 uses pressures at 298 K.
+- lead: 'Reza, Trejo & Vera-Avila 2002, Chemosphere 47, 933 (doi 10.1016/s0045-6535(02)00069-3): generator-column
+    water solubilities of PAHs vs temperature (cited by Reza & Trejo 2004)'
+  reason: Probably includes pyrene near 25 C, but the paper was not read. Could join d10's solubility list once
+    read.
+resolution_log:
+- finding: 'Verifier missed: Reza & Trejo (2004) own temperature-dependent pyrene solubilities are a measured lead
+    not in omitted_leads.'
+  by: verifier
+  resolution: Added Reza et al. (2002, Chemosphere 47, 933; Crossref) to omitted_leads; not read.
+- finding: 'Verifier missed: NIST sublimation leads Siddiqi 2009, Smith 1980, Rojas & Orozco 2003.'
+  by: verifier
+  resolution: Added to omitted_leads (enthalpies only).
+- finding: 'Verifier: d2 Altschuh; ''MPv/(RTCw)'' and ''thermodynamic method for the vast majority'' leave the pyrene
+    method open; keep tier A only after confirmation.'
+  by: verifier
+  resolution: 'Checked all Guthrie Altschuh rows: the same unit field appears on miscible alcohols, so it is a unit
+    definition, not a VP/AS method. Kept tier A (fixed in sources.csv and used at tier A in the naphthalene, hexachlorobenzene,
+    and tert-butanol records). Added the Guthrie error as compiler_rel_sigma (sigma 0.234). The method question
+    stays open.'
+- finding: 'Verifier: d9 Reza & Trejo should be duplicate or estimate, not pending; the PubMed abstract settles
+    the method.'
+  by: verifier
+  resolution: 'Read PubMed 15212897: HLC estimated from solubility-derived activity coefficients and literature
+    subcooled-liquid vapor pressures. Set exclusion duplicate with duplicate_of d10 and rewrote the reason. sources.csv
+    note for reza2004temperature corrected.'
+- finding: 'Verifier: d12 exclusion duplicate with duplicate_of null.'
+  by: verifier
+  resolution: Changed to superseded (untraced tier D compilation; traced A-C values exist).
+- finding: 'Verifier: d8 superseded assumes the 1981 unpublished value is the 1997 measurement; plausible but not
+    shown.'
+  by: verifier
+  resolution: Kept superseded (tier D is unused anyway) and rewrote the reason to say they may be different runs.
+- finding: 'Verifier: omitted lead lists Klevens 1950 as 0.150 g/m3; the reprint and Guthrie give 0.175.'
+  by: verifier
+  resolution: Corrected; Klevens 0.175 g/m3 now enters d10. mackay1981critical note in sources.csv corrected.
+- finding: 'Verifier: open question on Hoyer & Peperle is answered (NIST: ME, 298-363 K).'
+  by: verifier
+  resolution: Open question removed; d10 and d11 reasons say 25 C is measured.
+- finding: 'Verifier: the vp_solubility pairing is arbitrary; a different pairing moves each cycle by up to 0.17.'
+  by: verifier
+  resolution: 'Applied v3: one determination (d10) with lists of 2 pressures and 5 solubilities; d11 superseded.
+    The method_split flag is removed because only one vp_solubility determination remains.'
+- finding: 'Verifier: sources.csv tier blank for altschuh, shiu1997, demaagd, lee2012, southworth; reconcile lee2012
+    with naphthalene.'
+  by: verifier
+  resolution: 'The lead has since set them (A, A, A, C, A). Records follow: Lee is tier C (as in naphthalene and
+    hexachlorobenzene); d7 Southworth is now tier A, still pending.'
+- finding: 'independent reviewer (minor): a near-ambient pressure (Sonnefeld 1983, GS 283-323 K) is missing; cycles
+    use the lowest pressure and a 24 K extrapolation; Nass 1995 is a GS measurement.'
+  by: independent reviewer
+  resolution: 'Replaced the 24 K shift of one Knudsen point with Goldfarb''s own 298 K fit value (5.40e-4 Pa). Sonnefeld''s
+    25 C value could not be found (the 6.0e-4 Pa is from memory and is not used; open question). Nass 1995: Crossref
+    title says calculation, NIST says GS; kept as a pending lead. The P/S value is now -4.97, close to the old group
+    mean, because Hoyer''s low pressure remains.'
+- finding: 'independent reviewer (note): consistent with Ma et al. (2010) evaluation, -4.46; Altschuh is the low
+    outlier.'
+  by: independent reviewer
+  resolution: No change; Ma et al. is a review (omitted lead). Altschuh now carries its larger compiler error.
+- finding: 'independent reviewer (minor): Mackay & Shiu 1981 vs Shiu & Mackay 1997 may be different runs.'
+  by: independent reviewer
+  resolution: d8 reason rewritten (see verifier entry). No value change.
+- finding: 'Method v3: consistent treatment of the same source across records.'
+  by: lead review
+  resolution: Southworth is used at tier A in naphthalene (Sander lists one type M value there) but pending here
+    (Sander lists both M and V from the paper for pyrene). De Maagd is used in naphthalene (one value) but pending
+    here (two values). The differences come from Sander's entries, not from the source tier. Altschuh's Guthrie
+    error floor should be applied in the other Altschuh records too (method note).
+- finding: 'Method v3: hydrophobic solute.'
+  by: lead review
+  resolution: Added the hydrophobic_adsorption flag; direct values span -4.10 to -5.05.
+provenance:
+  researched_by: research-6 (AI agent); resolved by resolve-6 (v3)
+  date: '2026-12-07'
+  verified_by: verify-6 (AI agent)

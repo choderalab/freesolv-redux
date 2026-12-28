@@ -1,0 +1,245 @@
+mobley_id: mobley_3398536
+iupac: iodobenzene
+smiles: c1ccc(cc1)I
+status: draft
+cas: 591-50-4
+freesolv:
+  expt: -1.74
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: li1993measurement
+  via: sander2023compilation
+  location: Sander 2023 iodobenzene page, type M
+  method: other_cycle
+  tier: C
+  reported: Hscp 7.6e-3 mol m-3 Pa-1 at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0076
+    T_K: 298.15
+  dg: -1.74
+  sigma: 0.4
+  used: true
+  reason: Headspace GC measures the water-hexadecane partition coefficient, which is combined with a gas-hexadecane
+    partition coefficient to give the gas-water value (method from abstract fragments on index pages), so tier C.
+    The iodobenzene number is seen only in Sander's two-figure entry. The source of the gas-hexadecane value is
+    not stated in what was read; if it is Abraham's compiled L16, d1 is partly dependent on the data behind FreeSolv's
+    value. Not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander: Li & Carr (1993) 7.6e-3, type M (two significant figures). convert.py gives -1.740/0.400, which
+      matches. Abstract fragments (web index) confirm the method: a headspace water-hexadecane partition combined
+      with a gas-hexadecane log K16, so tier C is right. The abstract does not give the iodobenzene number, so the
+      level is compilation. The source of the K16 value is not stated. It may be Abraham''s compiled L16, which
+      would make this value partly dependent on the same data set as d4.'
+- id: d2
+  source: vesala1974thermodynamics
+  via: guthriesolv
+  location: 'Vapor pressure: Verevkin et al. 2015, Table 2 (iodobenzene fit, transpiration, 283.8-314.6 K). Solubilities:
+    Vesala et al. 1974 Table 2 and Tewari et al. 1982 (Guthrie rows)'
+  method: vp_solubility
+  tier: B
+  reported: Vapor pressure fit ln(p/Pa) = 255.61/R - 63972.26/(R T) - (51.8/R) ln(T/298.15) gives 139.3 Pa at 298.15
+    K; aqueous solubilities 1.12 mol m-3 (Vesala) and 9.84e-4 M (Tewari) at 25 C
+  inputs:
+    kind: vp_solubility
+    S:
+    - 0.00112
+    - 0.000984
+    S_units: M
+    S_T_K: 298.15
+    P: 139.3
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 283.8
+    - 314.6
+  dg: -1.735
+  sigma: 0.354
+  used: true
+  reason: 'One tier B determination under method v3 (no pairing): the liquid vapor pressure from the authors'' own
+    fit at 298.15 K (Verevkin et al. 2015, transpiration, read in full; hand evaluation of the printed equation,
+    inside the measured range) with the two independent liquid solubilities (Vesala et al. 1974; Tewari et al. 1982,
+    generator column). The tool uses their geometric mean and adds their spread to sigma. The solubility papers
+    were not read (Guthrie rows).'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'Vapor pressure at primary level: Verevkin 2015 author PDF, Table 2, iodobenzene ln(p/Pa) = 255.61/R -
+      63972.26/(R T) - (51.8/R) ln(T/298.15), transpiration over 283.8-314.6 K. It gives 139.31 Pa at 298.15 K (and
+      127.4 at 296.8 K, against the measured 126.1). Solubilities at compilation level only: Guthrie gives Vesala
+      1974, Table 2, 1.12 mol/m3 at 25 C, measured, and Tewari 1982, 9.84E-04 M at 25 C, measured. convert.py with
+      the two-solubility list gives -1.7345/0.3542, which matches. Tier B is right for vp_solubility. The overall
+      level stays compilation because neither solubility paper was read.'
+- id: d3
+  source: tewari1982aqueous
+  via: guthriesolv
+  location: 'Solubility: Guthrie row (no table given). Vapor pressure: Verevkin et al. 2015, Table 2'
+  method: vp_solubility
+  tier: B
+  reported: Aqueous solubility 9.84E-04 M at 25.0 C; vapor pressure 126.1 Pa at 296.8 K
+  inputs:
+    kind: vp_solubility
+    S: 0.000984
+    S_units: M
+    S_T_K: 298.15
+    P: 126.1
+    P_units: Pa
+    P_T_K: 296.8
+    dH_phase_kJ: 48.53
+    dH_phase_sigma_kJ: 0.65
+  dg: -1.702
+  sigma: 0.35
+  used: false
+  reason: 'Tewari et al. (1982) generator-column solubility, now entered as the second solubility in the list of
+    d2 (method v3: one tier B determination with independent pressures and solubilities, no pairing). Not counted
+    separately.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: The Guthrie row (Tewari 1982, 9.84E-04 M, AQSOL, 25 C, measured, no table given) matches. The vapor pressure
+      is the same as in d2 and was checked in the primary. convert.py gives -1.702/0.350, which matches. The solubility
+      was not read in the paper.
+  exclusion: superseded
+- id: d4
+  source: abraham1990thermodynamics
+  via: guthriesolv
+  location: Guthrie row (Abraham 1990)
+  method: compiled
+  tier: D
+  reported: log K_w (water/gas) = 1.28 at 25 C
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 1.28
+    T_K: 298.15
+  dg: -1.746
+  sigma: 0.6
+  used: false
+  reason: Compilation (log K_w = 1.28, about -1.75 kcal/mol, the value behind FreeSolv's -1.74 from Rizzo et al.
+    2006); its primary source was not traced. Tier D is used only when no tier A-C value exists. Category superseded,
+    as in the other records that cite this compilation.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: superseded
+- id: d5
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (Guthrie row)
+  method: compiled
+  tier: D
+  reported: -1.74 kcal/mol at 25 C
+  inputs:
+    kind: dg
+    value: -1.74
+    standard_state: 1M/1M
+  dg: -1.74
+  sigma: 0.6
+  used: false
+  reason: FreeSolv's cited source; a compilation consistent with Abraham et al. (1990).
+  duplicate_of: d4
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+consensus:
+  value: -1.737
+  sigma: 0.504
+  method: random_effects_hk
+  birge_ratio: 0.009
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - B
+  - C
+  n: 2
+decision: pending_primary
+flags: []
+rationale: FreeSolv gives -1.74 +/- 0.60 kcal/mol from Rizzo et al. (2006), consistent with the compiled log K_w
+  = 1.28 of Abraham et al. (1990). No direct air-water measurement was found. A headspace water-hexadecane cycle
+  (Li & Carr 1993, tier C) gives -1.74, and one vapor pressure + solubility determination (the transpiration vapor-pressure
+  fit of Verevkin et al. 2015 with the solubilities of Vesala et al. 1974 and Tewari et al. 1982) gives -1.74. The
+  consensus, -1.74 +/- 0.50 kcal/mol, confirms the FreeSolv value. Its uncertainty is larger than in the previous
+  record (0.29) because the two shared-vapor-pressure cycles now count as one determination, and two determinations
+  get a wide Student t multiplier.
+open_questions:
+- 'Li & Carr (1993): confirm the method (hexadecane cycle), the gas-water value, and the source of the gas-hexadecane
+  partition coefficient (if Abraham''s L16, d1 is partly dependent on the data behind FreeSolv).'
+- Vesala et al. (1974) and Tewari et al. (1982) solubilities were entered from Guthrie rows; check the printed values.
+- Andrews & Keefer (J. Am. Chem. Soc. 1950, 72, 3113 and 5034; 1951, 73, 5733; argentation of substituted benzenes
+  and of organic iodides) may report aqueous solubilities of the aromatics as the silver-free reference (verifier
+  suggestion; not confirmed). Whether iodobenzene is among them, and whether the 180 g/m3 that Mackay cites comes
+  from them (independent reviewer, from memory), is not confirmed. Check and enter as a third solubility in d2 if
+  so.
+omitted_leads:
+- lead: 'Mackay & Shiu 1981 (type L; Guthrie: 0.13 kPa m3/mol, review)'
+  reason: Review of vapor pressure/solubility ratios; not a measurement.
+- lead: Schuurmann 2000, Mackay et al. 1993, HSDB, Duchowicz 2020 (type V); Yaws 2003 (X); Brockbank 2013 (W)
+  reason: Compiled or derived values; not measurements.
+- lead: Older iodobenzene vapor pressures in Verevkin et al. 2015 Table 3 (refs 18-20, 29)
+  reason: The authors call them ill-defined sources; their own transpiration data are used.
+- lead: Kojima 1997 limiting activity coefficients (5.35e4, 5.41e4 at 25 C)
+  reason: Review values; the primary source behind them is not traced.
+- lead: Solubility 340 mg/L at 30 C (Chiou 1977, Freed 1977, Mackay 1981); 180 and 229 g/m3 (Mackay 1981); Isnard
+    1989; Deno 1960; Wang 2007; Katritzky, Jain, Ruelle, Huuskonen, Bodor sets
+  reason: Guthrie marks these 'cited'; primary measurement not traced, and the 30 C value is off temperature. The
+    180 g/m3 value may come from Andrews & Keefer (open question).
+resolution_log:
+- finding: Verevkin et al. (2015) give a vapor-pressure fit (about 139 Pa at 298.15 K); the README prefers it to
+    shifting the 296.8 K point.
+  by: verifier
+  resolution: Fixed. d2 now uses the fit at 298.15 K (139.3 Pa; coefficients re-read in the author PDF, Table 2).
+    The change is about 0.006 kcal/mol.
+- finding: 'Possible measured solubility lead: Andrews & Keefer''s argentation papers (about 1949-1950); independent
+    reviewer adds, from memory, that Mackay''s 180 g/m3 is Andrews & Keefer 1950.'
+  by: verifier; independent reviewer
+  resolution: 'Not entered: Crossref finds the papers (JACS 72, 3113 and 5034; 73, 5733), but they are paywalled
+    and no abstract names iodobenzene. The attribution is from memory and is not acted on. Open question added;
+    the Mackay omitted lead notes the possible source.'
+- finding: Abraham 1990 row (d4) has exclusion 'duplicate' with duplicate_of null.
+  by: verifier
+  resolution: Changed to exclusion superseded, duplicate_of null, matching the other records that cite this compilation.
+- finding: d2 and d3 share one vapor pressure; the consensus treats them as independent.
+  by: verifier; independent reviewer
+  resolution: 'Fixed under method v3: one tier B determination (d2) with a list of the two solubilities and one
+    vapor pressure; d3 is kept as a record (used: false, superseded). The vapor pressure now enters once, so no
+    systematic term is needed.'
+- finding: Li & Carr's gas-hexadecane K16 may be Abraham's compiled L16, making d1 partly dependent on the data
+    behind FreeSolv's value.
+  by: verifier
+  resolution: Not confirmed (the abstract does not say). Stated in the d1 reason and in open_questions; d1 stays
+    used because its water-hexadecane partition is a new measurement.
+- finding: d1 reason says 'abstract summary seen via web search'; the number is only in Sander, so the level is
+    compilation.
+  by: verifier
+  resolution: 'Reason reworded: the method comes from abstract fragments, the number from Sander only. The verification
+    level was already compilation.'
+- finding: Conversions are right; Sander lists Li & Carr as the only type M entry.
+  by: independent reviewer
+  resolution: No change needed; confirmed again on the Sander page for CAS 591-50-4 (2026-12-07).
+- finding: Effect of the merge on sigma (resolver note).
+  by: lead review (v3)
+  resolution: Merging d2 and d3 leaves two determinations (B and C) that agree within 0.005 kcal/mol; the Hartung-Knapp
+    rule with a Student t multiplier for 1 degree of freedom gives sigma 0.50, up from 0.29. The decision stays
+    revised_uncertainty. Reported in the method notes.
+provenance:
+  researched_by: research-3 (AI agent); resolved by resolve-2 (v3)
+  date: '2026-12-07'
+  verified_by: verify-2 (AI agent)

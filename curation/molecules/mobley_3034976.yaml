@@ -1,0 +1,538 @@
+mobley_id: mobley_3034976
+iupac: acetic acid
+smiles: CC(=O)O
+status: draft
+cas: 64-19-7
+freesolv:
+  expt: -6.69
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: johnson1996henry
+  via: null
+  location: Abstract (University of Arizona repository and Springer listing; full text paywalled)
+  method: direct_partition
+  tier: A
+  reported: K_H = (4.1 ± 0.4) × 10^3 M atm^-1 at 25 °C; enthalpy -52 ± 1 kJ/mol; counterflow packed column, dilute
+    solutions over a range of concentrations and temperatures
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 4100.0
+    T_K: 298.15
+    rel_sigma: 0.0976
+  dg: -6.823
+  sigma: 0.058
+  used: true
+  reason: Direct measurement with a stated uncertainty (0.4/4.1; taken as 1 sigma). The number is the one printed
+    in the abstract; Sander's 4.0e1 mol m-3 Pa-1 (type M) is consistent. Ionization and gas dimerization are not
+    addressed in the abstract; see open_questions.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: abstract
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'I read the abstract on experts.arizona.edu: ''K(H) was found to be (8.91 ± 1.3) x 10^3 and (4.1 ± 0.4)
+      x 10^3 M atm-1 at 25°C for HCOOH and CH3COOH, respectively''. The method is a counterflow packed column over
+      a range of concentrations and temperatures, and ΔH is -52 ± 1 kJ/mol for acetic acid. Re-ran convert.py: -6.823
+      ± 0.058, which matches. Sander lists 4.0e1 with 6300 K (type M), and Crossref matches. The abstract does not
+      say whether the value was corrected for dissociation.'
+- id: d2
+  source: khan1995solubilities
+  via: null
+  location: Abstract (as quoted by a web search result; full text paywalled)
+  method: direct_partition
+  tier: A
+  reported: KH' = 5.50 ± 0.29 × 10^3 mol kg^-1 atm^-1 at 298.15 K (equilibrium vapour pressures above aqueous solutions)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 5500.0
+    T_K: 298.15
+    rel_sigma: 0.0527
+  dg: -6.995
+  sigma: 0.031
+  used: true
+  reason: Direct measurement of the equilibrium partial pressure over aqueous solutions, with a stated uncertainty
+    (0.29/5.50; taken as 1 sigma). The printed molal constant is entered with the molal Henry form (convert.py converts
+    with the density of water), replacing the earlier hand conversion. Sander lists 5.4e1 mol m-3 Pa-1 (type M).
+    The symbol KH' suggests the constant for the undissociated acid, but this is not confirmed; see open_questions.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: abstract
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'I saw the abstract only through a web-search rendering of a mirror; the Springer page returned a bot
+      challenge. It gives K''H 5.50 ± 0.29 × 10^3 mol kg-1 atm-1 at 298.15 K for acetic acid. Sander lists Khan
+      et al. (1995) 5.4e1 (type M), and the Guthrie rows for Khan 1992 and Brimblecombe 1992 give 5500. Re-ran convert.py
+      with Hcp_mol_kg_atm 5500 and rel_sigma 0.0527: -6.995 ± 0.031, which matches. Crossref matches (J. Atmos.
+      Chem. 22, 285-302). Level abstract is borderline because I did not open an abstract page directly.'
+- id: d3
+  source: vonhartungen2004proton
+  via: guthriesolv
+  location: Table 2 (as given by the Guthrie database row)
+  method: direct_partition
+  tier: A
+  reported: Henry's law constant 1.44E+03 M atm^-1 at 40 °C (PTR-MS)
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 1440.0
+    T_K: 313.15
+    dh_hyd_kcal: -12.428
+    dh_basis: Hcp
+  dg: -6.798
+  sigma: 0.15
+  used: true
+  reason: Independent PTR-MS headspace measurement at 40 °C (temperature confirmed by the abstract). Shifted to
+    298.15 K with the measured enthalpy of Johnson et al. (1996), -52 ± 1 kJ/mol = -12.428 kcal/mol. That enthalpy
+    is the van 't Hoff slope of K_H in M/atm, so it is entered with dh_basis Hcp; convert.py adds RT to get the
+    concentration-ratio enthalpy (v3). The shifted value therefore depends on d1's enthalpy (the shift is about
+    0.25 kcal/mol; the ±1 kJ/mol adds about 0.005 and is left out). The paper was not read; the Guthrie row's 15%
+    error is the compiler's and is smaller than the tier default, so the tier default is used. The solution pH and
+    concentration are not known.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-4 (AI agent)
+    date: '2026-12-07'
+    note: 'The Guthrie row reads [vonHartungen, 2004 #581], Table 2, 1.44E+03 mol/(L atm), error 15%, KGW, 40 °C,
+      status measured, for acetic acid (OC(=O)C). The other two acetic-acid rows from the same table (2.00e3 at
+      40 °C and 5.50e3 at 25 °C) are ''cited'' and are correctly put in omitted_leads. Sander (fetched today) lists
+      von Hartungen et al. (2004) at 1.4e1 mol m-3 Pa-1 (about 1420 M/atm), type M, with no temperature note. That
+      agrees with the 40 °C number, so Sander''s entry is the 40 °C value with no shift applied. The abstract is
+      not open: OpenAlex and Semantic Scholar have none (the publisher elided it), and Peeref needs a login. A web-search
+      summary of the Peeref abstract says the Henry''s law constants were measured ''for aqueous solutions at 40
+      °C'' by PTR-MS. I did not read that text myself, so the level stays compilation. Crossref and the sources.csv
+      row match (tier A, PTR-MS headspace equals direct partition). I re-ran convert.py with Hcp_M_atm 1440, T 313.15
+      K, dh_hyd_kcal -12.428, and dh_basis Hcp. It gives -6.798 ± 0.150, which matches. -52 kJ/mol / 4.184 = -12.428
+      kcal/mol, which matches Johnson''s van ''t Hoff enthalpy, an Hcp-basis slope, so dh_basis Hcp is correct.
+      The Guthrie 15% is RT·0.15 = 0.09 kcal/mol, below the tier default, so not applying a compiler floor is correct.
+      The value depends on d1''s enthalpy, as the record says. The solution pH and concentration remain unknown.'
+- id: d4
+  source: khan1992henry
+  via: guthriesolv
+  location: Table 1 (as given by the Guthrie database row)
+  method: direct_partition
+  tier: A
+  reported: 5500 mol kg^-1 atm^-1 at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 5500.0
+    T_K: 298.15
+  dg: -6.995
+  sigma: 0.15
+  used: false
+  exclusion: duplicate
+  reason: Conference paper from the same group and apparatus with the same value as Khan et al. (1995); the same
+    measurement.
+  duplicate_of: d2
+  verification:
+    status: unverified
+    level: compilation
+- id: d5
+  source: brimblecombe1992thermodynamic
+  via: guthriesolv
+  location: Table 1 (as given by the Guthrie database row)
+  method: direct_partition
+  tier: A
+  reported: 5500 M atm^-1 at 25 °C
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 5500.0
+    T_K: 298.15
+  dg: -6.997
+  sigma: 0.15
+  used: false
+  exclusion: duplicate
+  reason: Same group and value as Khan et al. (1995); not an independent measurement.
+  duplicate_of: d2
+  verification:
+    status: unverified
+    level: compilation
+- id: d6
+  source: servant1991carboxylic
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 64-19-7 (type M, note 489)
+  method: direct_partition
+  tier: A
+  reported: Hscp 9.2e1 mol m-3 Pa-1 at 298.15 K, measured at a liquid-phase mixing ratio of 1 µmol/mol (Sander note
+    489)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 92.0
+    T_K: 298.15
+  dg: -7.31
+  sigma: 0.15
+  used: false
+  exclusion: pending
+  reason: 'Re-assessed by amend-2. Sander says the value was measured at a liquid-phase mixing ratio of 1 µmol/mol
+    (about 55 µM) and that the authors found the constant changes at higher concentrations. At that concentration
+    a weak acid in unbuffered water is partly ionized, which would make the apparent constant larger than the intrinsic
+    one; this would explain why the value is above the other measurements. A neutral correction needs the measured
+    pH of the solution, which is not known without the paper (paywalled). So the exclusion is pending, not physical:
+    the value cannot be interpreted until the paper is read.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d7
+  source: hwang1992steam
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 64-19-7 (type V)
+  method: compiled
+  tier: D
+  reported: Hscp 9.1 mol m-3 Pa-1 at 298.15 K, derived from steam-stripping vapor-liquid equilibrium data
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 9.1
+    T_K: 298.15
+  dg: -5.939
+  sigma: 0.6
+  used: false
+  exclusion: pending
+  reason: The underlying VLE data are for steam-stripping conditions far above 308 K; the 298 K value is an extrapolation
+    whose basis was not read. It is about 5 times lower than the direct measurements. Tier A measurements exist.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d8
+  source: butler1935solubility
+  via: guthriesolv
+  location: Body text (as given by the Guthrie database row; status cited)
+  method: compiled
+  tier: D
+  reported: 12.6 mmHg per mole fraction at 25 °C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.016579
+    T_K: 298.15
+  dg: -6.701
+  sigma: 0.6
+  used: false
+  exclusion: pending
+  reason: 'Hand conversion of units only: 12.6 mmHg / 760 = 0.016579 atm. Guthrie marks the row as cited, so Butler
+    probably took it from earlier partial-pressure data (possibly Fredenhagen & Liebster 1932); the primary was
+    not read. It converts to log K_w = 4.91, the value repeated by Hine & Mookerjee (1975), Wolfenden et al. (1981),
+    and the FreeSolv value.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d9
+  source: wolfenden1976free
+  via: guthriesolv
+  location: Table I (as given by the Guthrie database row; status measured)
+  method: direct_partition
+  tier: A
+  reported: K (vapor/water) 1.10E-05 (M/M) at 25 °C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 1.1e-05
+    T_K: 298.15
+  dg: -6.765
+  sigma: 0.15
+  used: false
+  exclusion: pending
+  reason: 'Entered as its own determination, as the independent reviewer review asked, but not used yet. The evidence
+    on whether Wolfenden (1976) measured acetic acid conflicts. For: Guthrie marks the row measured, and Wolfenden''s
+    dynamic method keeps acids uncharged with HCl (Wolfenden et al. 1981, Materials and Methods). Against: the paper
+    is a two-page communication on acetamide; Wolfenden et al. (1981, Table I, footnote f, read) cite it for acetic
+    acid as log -4.91, not the log -4.96 that 1.10e-5 gives; and log 4.91 was already in print before 1976 (Hine
+    & Mookerjee 1975 via Sander; Butler & Ramchandani 1935 via Guthrie). So Table I of the 1976 paper may quote
+    the older literature value. The paper is paywalled. If it is a measurement, it is tier A, used, at -6.76 kcal/mol,
+    and the consensus becomes -6.88. Further evidence for a measurement (verifier): Wolfenden et al. (1981, Materials
+    and Methods, read) report 1-octanol distributions of acetic acid as an identity check on ''material transferred
+    to the traps'', which suggests the laboratory ran radiolabeled acetic acid through the dynamic apparatus. This
+    supports, but does not settle, d9 being a measurement; it stays pending until the 1976 paper is read.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d10
+  source: wolfenden1981affinities
+  via: null
+  location: Table I, column 3, footnote f (p. 850)
+  method: compiled
+  tier: D
+  reported: log(RH_vap/RH_H2O) = -4.91 at 25 °C (footnote f, Wolfenden 1976)
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 4.91
+    T_K: 298.15
+  dg: -6.698
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: Wolfenden et al. (1981) quote this from Wolfenden (1976) (footnote f, read in the PDF); it is not a new
+    measurement.
+  duplicate_of: d9
+  verification:
+    status: unverified
+    level: primary
+- id: d11
+  source: hine1975structural
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 64-19-7 (type ?)
+  method: compiled
+  tier: D
+  reported: Hscp 3.3e1 mol m-3 Pa-1 at 298.15 K (log K_w 4.91)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 33.0
+    T_K: 298.15
+  dg: -6.702
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: Compiled value (Sander type ?, origin unknown); it equals log K_w 4.91, the Butler & Ramchandani (1935)
+    value, which it probably repeats. The independent reviewer review traces the FreeSolv value here; it is the
+    earliest printed log 4.91 found apart from Butler, but the chain is not confirmed, so traced_to stays empty.
+  duplicate_of: d8
+  verification:
+    status: unverified
+    level: compilation
+- id: d12
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (as given by the Guthrie database row)
+  method: compiled
+  tier: D
+  reported: -6.69 kcal/mol
+  inputs:
+    kind: dg
+    value: -6.69
+  dg: -6.69
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: FreeSolv's cited source is a compilation; it matches log K_w = 4.91 (d8, d10, d11), which it probably
+    repeats.
+  duplicate_of: d11
+  verification:
+    status: unverified
+    level: compilation
+- id: d13
+  source: plyasunov2003prediction
+  via: guthriesolv
+  location: Table B1 (as given by the Guthrie database row; status review)
+  method: compiled
+  tier: D
+  reported: hydration Gibbs energy -21.4 ± 0.5 kJ/mol at 25 °C (standard state not given in the row; taken as 1
+    bar ideal gas to 1 molal, the usual convention of that group, not read)
+  inputs:
+    kind: dg
+    value: -21.4
+    units: kJ
+    standard_state: 1bar/1molal
+    sigma_kcal: 0.1195
+  dg: -7.015
+  sigma: 0.119
+  used: false
+  exclusion: superseded
+  reason: Critically evaluated value that pools several primary measurements; not a new measurement, so duplicate_of
+    is null (no single primary). Now that convert.py handles the 1 bar/1 molal standard state, it is entered for
+    comparison; it supports the Khan et al. (1995) value. The standard state is assumed, because the paper was not
+    read.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d14
+  source: staudinger2001critical
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 64-19-7 (type L)
+  method: compiled
+  tier: D
+  reported: Hscp 4.6e1 mol m-3 Pa-1 at 298.15 K (6300 K)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 46.0
+    T_K: 298.15
+  dg: -6.899
+  sigma: 0.6
+  used: false
+  exclusion: superseded
+  reason: Review (critical compilation of temperature-dependence relations) that pools several primary measurements;
+    not a new measurement, so duplicate_of is null (no single primary).
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d15
+  source: plyasunov2001semiempirical
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 64-19-7 (type T)
+  method: compiled
+  tier: D
+  reported: Hscp 4.8e1 mol m-3 Pa-1 at 298.15 K (6400 K), thermodynamic calculation
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 48.0
+    T_K: 298.15
+  dg: -6.924
+  sigma: 0.6
+  used: false
+  exclusion: superseded
+  reason: Equation-of-state correlation fitted to many measured hydration data; not a new measurement, so duplicate_of
+    is null (no single primary).
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+- id: d16
+  source: burkholder2019chemical
+  via: sander2023compilation
+  location: Sander (2023) entry for CAS 64-19-7 (type L)
+  method: compiled
+  tier: D
+  reported: Hscp 4.0e1 mol m-3 Pa-1 at 298.15 K (6200 K), JPL evaluation No. 19
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 40.0
+    T_K: 298.15
+  dg: -6.816
+  sigma: 0.6
+  used: false
+  exclusion: duplicate
+  reason: Evaluated value equal to the Johnson et al. (1996) value; not an independent measurement.
+  duplicate_of: d1
+  verification:
+    status: unverified
+    level: compilation
+flags:
+- ionizable
+- gas_dimerization
+- concentration_dependent
+rationale: 'FreeSolv gives -6.69 ± 0.60 kcal/mol from the Rizzo et al. (2006) compilation. That value equals log
+  K_w = 4.91, which goes back at least to Butler & Ramchandani (1935) and was repeated by Hine & Mookerjee (1975)
+  and Wolfenden et al. (1981); its primary measurement was not found. Three independent direct measurements give
+  more negative values: Johnson et al. (1996, -6.82), Khan et al. (1995, -7.00), and von Hartungen et al. (2004,
+  40 °C, -6.80 after the shift with Johnson''s enthalpy on the correct basis). Their random-effects consensus is
+  -6.89 ± 0.12 kcal/mol; the sigma includes a shared term of 0.08 because it is not known whether Johnson and von
+  Hartungen corrected for dissociation. The value differs from FreeSolv by more than 0.1 kcal/mol but within the
+  combined uncertainty, so the rule gives revised_within_uncertainty. The evaluated value of Plyasunov & Shock (2003)
+  and a possible Wolfenden (1976) measurement (pending) lie in the same range.'
+open_questions:
+- 'Ionization, per source: Khan et al. (1995) measured partial pressures over molal-range solutions, where acetic
+  acid is only slightly ionized, and the KH'' symbol suggests the intrinsic constant (not confirmed). Johnson et
+  al. (1996) worked with dilute solutions over a range of concentrations; whether they corrected for dissociation
+  is not stated in the abstract. von Hartungen et al. (2004): concentration and pH unknown. Servant et al. (1991):
+  about 55 µM, where self-ionization matters; pH unknown (d6 pending). Read Johnson 1996 and von Hartungen 2004
+  to settle this.'
+- 'Gas-phase dimerization, per source: in dilute-solution measurements (Johnson, Khan, von Hartungen) the acid partial
+  pressure is low, so dimerization should be small, but none of the abstracts says whether the gas-phase concentration
+  was corrected. It matters most for vapor-pressure-based cycles (pure acetic acid vapor is strongly dimerized),
+  which is one reason no tier B or C cycle from pure-liquid data (McDonald 1959; Kojima 1997) was built.'
+- 'Wolfenden (1976): is the acetic acid entry in Table I a measurement (1.10e-5, as Guthrie says) or a quotation
+  of log 4.91? Add the PDF as primary-pdfs/wolfenden1976free.pdf. With d9 used the consensus would be about -6.88,
+  close to the independent reviewer review''s suggested -6.88 ± 0.12.'
+- Johnson and Khan disagree by 0.17 kcal/mol. The independent reviewer review noted a Birge ratio of 2.6 with the
+  stated sigmas; with the revised per-determination floor and compilation penalty the Birge ratio is 0.95 (with
+  d3 on the corrected enthalpy basis), and the Hartung-Knapp sigma with a t multiplier covers the spread.
+- Fredenhagen & Liebster (1932, Z. Phys. Chem. 162A, 449) measured partial pressures of acetic acid over aqueous
+  solutions at 25 °C; Sander notes the constant depends on concentration and gives no value. Paper not read.
+- 'Johnson et al. (1996) abstract: the ''best'' experimental values ''appear to be'' about (7 ± 3) x 10^3 M/atm
+  for acetic acid, and the measured K_H is lower than two calculated thermochemical values. The (7 ± 3) x 10^3 is
+  an assessment of earlier data, not a new measurement, and is not used.'
+- 'independent reviewer review (pilot 2), from memory and not checked: Khan et al. (1995) K''H is the molal constant
+  of the undissociated acid from partial pressures over 1-10 molal solutions with activity corrections, and gas-phase
+  dimerization is negligible at the ppm partial pressures of the three used studies. Confirm when the paper is read.'
+omitted_leads:
+- lead: 'Guthrie database: McDonald, Shrader & Stull (1959) Table I, measured vapor pressures of pure acetic acid
+    at 52-118 °C'
+  reason: Pure-liquid vapor pressures far above 25 °C. Acetic acid is miscible with water, so there is no solubility
+    to pair them with, and the saturated vapor is strongly dimerized; a tier B value cannot be built.
+- lead: 'Guthrie database: Kojima, Zhang & Hiaki (1997) Table 1, infinite-dilution activity coefficients in water
+    at 25 °C (0.92 and 2.9) and at 66-100 °C (status review)'
+  reason: Review values, not measurements; their primary sources were not traced. A tier C cycle would also need
+    the pure-liquid vapor pressure corrected for gas-phase dimerization. The two 25 °C values differ by a factor
+    of 3.
+- lead: 'Guthrie database: von Hartungen et al. (2004) Table 2 rows 2.00e3 M/atm (40 °C) and 5.5e3 M/atm (25 °C)
+    (status cited)'
+  reason: Literature comparison values in the same table, not the authors' measurement (d3).
+- lead: Sander (2023) entry for Fredenhagen & Liebster (1932), type M, no value (note 330, concentration dependent)
+  reason: No value is given in Sander, and the paper was not read.
+- lead: Sander (2023) entries for Abraham (1984), types V and R, temperature dependence only (6300 K and 6200 K)
+  reason: They give a temperature dependence and no independent 298 K value; d3 uses the measured Johnson enthalpy
+    instead.
+- lead: Sander (2023) second citation of Johnson et al. (1996), type C, 5.1e1 mol m-3 Pa-1
+  reason: Sander's type C marks a value cited from another paper; 5.1e1 mol m-3 Pa-1 (about 5.2e3 M/atm) is not
+    the measured 4.1e3 M/atm, and what it represents was not established. Not a new measurement.
+provenance:
+  researched_by: research-2 (AI agent); re-derived by amend-2 (AI agent); resolved by resolve-4 (v3)
+  date: '2026-12-07'
+  verified_by: verify-4 (AI agent)
+consensus:
+  value: -6.894
+  sigma: 0.118
+  method: random_effects_hk
+  birge_ratio: 0.951
+  tau: 0.0
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  n: 3
+decision: revised_within_uncertainty
+systematic:
+- name: dissociation treatment of the dilute-solution measurements
+  sigma: 0.08
+  reason: Whether Johnson et al. (1996) and von Hartungen et al. (2004) corrected their apparent constants for dissociation
+    of the acid is not known (abstracts only). An uncorrected dilute measurement overstates c_aq, so its dG is too
+    negative; the error is one-sided and shared by d1 and d3. Its size depends on concentrations that were not read.
+    0.08 kcal/mol corresponds to about 13% ionization (a factor 1.14 in K) and brings the consensus sigma to about
+    the 0.12 the independent reviewer review recommended; it is a judgment, not a computed bound.
+resolution_log:
+- finding: Sander type V/R entries for Abraham (1984) (temperature dependence only) and a second, type C citation
+    of Johnson et al. (1996) (5.1e1) are not recorded.
+  by: verifier
+  resolution: 'Fixed: both added to omitted_leads with reasons.'
+- finding: 'open_questions misstates the Johnson et al. (1996) abstract: it calls (7 ± 3) x 10^3 M/atm the apparent
+    ''best'' experimental value, not a thermochemical estimate.'
+  by: verifier
+  resolution: 'Fixed: the open question is reworded to quote the abstract; the value is still not used.'
+- finding: d13, d14, and d15 have exclusion duplicate with duplicate_of null.
+  by: verifier
+  resolution: 'Fixed: each reason now says it pools several primaries, so there is no single primary to point at;
+    the duplicate category is kept.'
+- finding: Wolfenden et al. (1981) octanol identity checks on trapped acetic acid suggest the lab ran acetic acid;
+    weigh this in d9's reason.
+  by: verifier
+  resolution: 'Fixed: added to d9 reason. d9 stays pending until the 1976 paper is read.'
+- finding: d3's shift uses Johnson's -52 kJ/mol, an Hcp-basis enthalpy, as if it were the 1 M/1 M enthalpy; the
+    correct shift gives -6.80, not -6.83.
+  by: independent reviewer
+  resolution: 'Fixed: d3 now has dh_basis Hcp; convert.py gives -6.798. d3 set to unverified for re-verification.'
+- finding: 'Sigma 0.087 is optimistic: whether Johnson and von Hartungen corrected for dissociation is unknown,
+    and the pending values bracket the result.'
+  by: independent reviewer
+  resolution: 'Fixed: added a systematic term of 0.08 (one-sided, shared by d1 and d3). Consensus sigma is now 0.118,
+    close to the recommended 0.12.'
+- finding: Khan et al. K'H is the intrinsic molal constant and gas dimerization is negligible (reviewer's memory).
+  by: independent reviewer
+  resolution: No change; unsourced, so recorded as an open question.
+- finding: Cross-record consistency (resolver method notes, pilot 2)
+  by: lead review
+  resolution: d13 plyasunov2003prediction -> superseded; d14 staudinger2001critical -> superseded; d15 plyasunov2001semiempirical
+    -> superseded. Hiatt 2013 calibrates against benchmark compounds, so it is grouped as other_cycle (tier C) in
+    every record; untraced compilations that are not used because measured data exist are superseded, and pending
+    is kept for possible measurements awaiting reading.

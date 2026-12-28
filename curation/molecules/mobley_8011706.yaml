@@ -1,0 +1,208 @@
+mobley_id: mobley_8011706
+iupac: N,N-dimethylformamide
+smiles: CN(C)C=O
+status: draft
+cas: 68-12-2
+freesolv:
+  expt: -7.81
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: bernauer2008temperature
+  via: sander2023compilation
+  location: Sander 2023 DMF page (CAS 68-12-2), type M, note 1
+  method: direct_partition
+  tier: C
+  reported: Hscp 1.6e2 mol/(m3 Pa) at the 298.15 K reference temperature, 7500 K (Sander, from the paper's multi-parameter
+    fit); the paper's own DMF data (ThermoML data file) are mole-fraction Henry constants 8.13-34.9 kPa at 343.73-372.00
+    K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 160.0
+    T_K: 298.15
+    T_range_K:
+    - 343.73
+    - 372.0
+  dg: -7.638
+  sigma: 0.606
+  used: true
+  reason: 'Abstract (ThermoML record) read: air-water partitioning measured at 333-373 K by ebulliometry, differential
+    distillation, and circulation still, then fitted together with ''some other relevant VLE measurements from the
+    literature'' and calorimetric enthalpies and heat capacities, to give a recommended temperature dependence ''allowing
+    reliable extrapolation to lower (ambient) temperatures where low volatility of aqueous amides hinders direct
+    measurements''. The 298.15 K value is therefore an extrapolation target of a measured cycle (VLE plus calorimetry),
+    tier C. Method v3: entered with T_range_K = the paper''s own DMF range (343.73-372.00 K, ThermoML data file),
+    which adds 0.46 kcal/mol. Which literature VLE data entered the fit, and at what temperatures, is not known.
+    Sander''s evaluation of the fit is used; the paper''s own 298.15 K value was not seen.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: abstract
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander 2023 DMF page (fetched): ''Bernauer & Dohnal (2008) M 1)'', 1.6e2, 7500 K. Note 1 says a multi-parameter
+      T dependence is in the original. Note 569 on that page belongs to the Brockbank row, not to Bernauer. NIST
+      ThermoML abstract for je800517r (fetched): measurements at 333-373 K by comparative ebulliometry, differential
+      distillation, and circulation still, correlated with ''some other relevant VLE measurements from the literature''
+      and calorimetric data for ''extrapolation to lower (ambient) temperatures''. Tier C matches sources.csv (C).
+      The Guthrie Table 1 DMF rows run from 343.73 K (8.13 kPa) to 372.00 K (34.9 kPa), which confirms T_range_K
+      [343.73, 372.0]. convert.py gives -7.638, sigma 0.606; consensus gives a single value, -7.638 +/- 0.614; suggest_decision
+      gives revised_within_uncertainty. All match the record. The 298.15 K value itself is Sander''s evaluation
+      of the fit; the paper''s printed value was not seen.'
+- id: d2
+  source: abraham1994hydrogen
+  via: sander2023compilation
+  location: 'Sander 2023 DMF page, type R; Guthrie rows: log K(gas->water) 5.73'
+  method: compiled
+  tier: D
+  reported: Hscp 2.2e2 mol/(m3 Pa); log L_w 5.73 at 298 K
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 5.73
+  dg: -7.817
+  sigma: 0.6
+  used: false
+  reason: FreeSolv's value matches this one (-7.82). Sander types it a recalculation. The abstract proposes L_w
+    = L16/P (gas-hexadecane partition over water-hexadecane or water-alkane partition) for solutes that are hard
+    to measure. Whether the DMF value is a literature measurement or such a derivation, and from which data, is
+    not known. Paper not read.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: superseded
+- id: d3
+  source: taft1985molecular
+  via: guthriesolv
+  location: 'Guthrie row: Table 1 (status measured); Sander 2023 type Q 1.6e2'
+  method: compiled
+  tier: D
+  reported: log K(water->gas) -5.52 +/- 0.28 at 25 C (Guthrie row)
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 5.52
+  dg: -7.531
+  sigma: 0.6
+  used: false
+  reason: Guthrie marks this as measured; Sander classes the same paper as QSPR. The paper correlates solubilities;
+    where its DMF value comes from is not known. Paper not read.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: superseded
+- id: d4
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (Guthrie row; SI not read)
+  method: compiled
+  tier: D
+  reported: -7.81 kcal/mol at 25 C
+  inputs:
+    kind: dg
+    value: -7.81
+  dg: -7.81
+  sigma: 0.6
+  used: false
+  reason: The reference FreeSolv cites; a compilation that repeats Abraham's log L_w of 5.73 (d2).
+  duplicate_of: d2
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+consensus:
+  value: -7.638
+  sigma: 0.606
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied: []
+  tiers:
+  - C
+  n: 1
+decision: revised_within_uncertainty
+rationale: 'FreeSolv gives -7.81 +/- 0.6 kcal/mol and cites Rizzo et al. (2006); the value matches Abraham''s log
+  L_w of 5.73 (-7.82), whose origin was not traced. The only traced measurement-based value is Bernauer & Dohnal
+  (2008): air-water partitioning measured at 344-372 K and extrapolated to 298.15 K with literature VLE and calorimetric
+  data, which gives -7.64 (tier C). Under method v3 the extrapolation of about 45 K adds to its uncertainty, so
+  the audited value is -7.64 +/- 0.61 kcal/mol; it moves 0.17 kcal/mol, well within FreeSolv''s uncertainty. Reviewed
+  25 C limiting activity coefficients (Kojima et al. 1997) suggest near-ambient VLE data exist, but their primary
+  sources were not traced.'
+open_questions:
+- Read Abraham et al. (1994a) to find how log L_w = 5.73 for DMF was obtained; if it is L16/P from measured partitions,
+  add it as tier C. It is probably a back-calculation (Sander type R); do not upgrade it without the paper.
+- Read Bernauer & Dohnal (2008) for the printed 298.15 K value and its uncertainty, and which literature VLE data
+  (and at what temperatures) entered the fit. If the fit includes near-ambient data, narrow T_range_K.
+- Kojima et al. (1997) list several near-25 C gamma-inf values for DMF (0.62 and 0.83 at 25 C, 0.65 at 24.8 C, 0.60
+  at 18.8 C), which imply at least two separate primary VLE studies. Trace them; with a measured 25 C vapor pressure
+  each would be a tier C determination. The independent reviewer's hand check (gamma-inf 0.62-0.83 with 3.93 mmHg
+  gives -7.5 to -7.7) supports the Bernauer value but is not entered, because both inputs are compiled.
+- Check the basis of the JPL evaluation (Burkholder et al. 2019, 1.3e2, 6600 K, -7.52); it is probably based on
+  Bernauer & Dohnal (2008).
+omitted_leads:
+- lead: 'Sander 2023 type L: Burkholder et al. 2019 and 2015 (JPL, 1.3e2, 6600 K), Brockbank 2013 (1.4e2, 7700 K)'
+  reason: Evaluations of literature data (probably based on Bernauer & Dohnal 2008); not new measurements. The JPL
+    value (1.3e2) gives -7.52, 0.12 kcal/mol from d1; its basis is an open question.
+- lead: 'Sander 2023 type Q: Hilal 2008, Modarresi 2007, Katritzky 1998, Nirmalakhandan 1997'
+  reason: Estimates.
+- lead: 'Guthrie rows: Bernauer 2008 Table 1, mole-fraction Henry constants 8.13-34.9 kPa at 343.73-372.00 K (measured)'
+  reason: The primary high-temperature data behind d1; 45-74 K above 298 K, so the paper's fit (d1) is used instead
+    of a generic shift.
+- lead: 'Guthrie rows: Kojima 1997 Table 1, limiting activity coefficients 0.58-2.67 at 16-74 C (review), including
+    0.62 and 0.83 at 25 C and 0.65 at 24.8 C'
+  reason: Review; primary sources not traced. The two different 25 C values imply at least two separate primary
+    studies. Combined with a measured vapor pressure they could give tier C values (see open questions).
+- lead: 'Guthrie rows: Cui 2006 vapor pressures 34-96 C (measured); Makar 2003 vapor pressure 3.93 mmHg at 25 C'
+  reason: Pure-liquid vapor pressures. DMF is miscible with water, so vapor pressure + solubility does not apply;
+    they could be combined with a traced gamma-inf (Cui's range starts at 34 C, so a 25 C value needs a short extrapolation).
+- lead: 'Guthrie rows: Famini 1999, Raevsky 2003 and 2006, Nirmalakhandan 1997 (log 5.73); Katritzky 1998 (log 5.52);
+    EPA HENRYWIN (7.39e-8 atm m3/mol); Hou 2002 DGS (-4.90 kcal/mol)'
+  reason: Repeats of the Abraham value, QSPR training values, or estimates. Hou's -4.90 does not match any measurement
+    and is probably an error or a different quantity.
+- lead: 'Wikipedia (Dimethylformamide): Henry constant 7.47e-5 hPa m3/mol, ''from an experimentally determined equilibrium
+    constant at 25 C'''
+  reason: Primary source not named; not traced.
+resolution_log:
+- finding: 'Verifier missed: Kojima 1997 gives two different 25 C gamma-inf values (0.62, 0.83) plus 0.65 at 24.8
+    C, implying separate primary studies.'
+  by: verifier
+  resolution: 'omitted_leads and open questions now list them as separate studies to trace. Not entered: primaries
+    not traced (tier D at best).'
+- finding: Single tier C determination; the claim that no measurement-based value at 25 C was found is not fully
+    accurate.
+  by: verifier
+  resolution: 'Rationale reworded: reviewed 25 C gamma-inf values exist but their primaries were not traced.'
+- finding: 'omitted_leads: Cui 2006 vapor pressures could combine with gamma-inf; the reason should say so.'
+  by: verifier
+  resolution: Reason rewritten.
+- finding: 'independent reviewer (note): plausibility check with Kojima gamma-inf and the 25 C vapor pressure gives
+    -7.5 to -7.7, supporting Bernauer over FreeSolv; sigma about 0.3 would be defensible.'
+  by: independent reviewer
+  resolution: 'Recorded in the open questions as a check only (compiled inputs). Sigma is not narrowed: method v3
+    adds extrapolation sigma for the 45 K extrapolation, so sigma rises to 0.61. See method_notes on whether this
+    is too large for a fit constrained by calorimetric heat capacities.'
+- finding: 'independent reviewer (minor): input presents a 35-75 K extrapolation as a 298.15 K measurement; JPL
+    evaluation (-7.52) basis should be checked.'
+  by: independent reviewer
+  resolution: T_range_K [343.73, 372.0] added (the paper's own DMF range from the ThermoML data file); reported
+    and reason say it is an extrapolation. d1 status set to unverified. JPL basis added as an open question.
+- finding: 'independent reviewer (note): origin of Abraham''s log L_w 5.73 untraced; probably a back-calculation;
+    do not upgrade without the paper.'
+  by: independent reviewer
+  resolution: d2 stays pending; open question updated.
+- finding: Cross-record consistency (resolver method notes, pilot 2)
+  by: lead review
+  resolution: d2 abraham1994hydrogen -> superseded; d3 taft1985molecular -> superseded. Hiatt 2013 calibrates against
+    benchmark compounds, so it is grouped as other_cycle (tier C) in every record; untraced compilations that are
+    not used because measured data exist are superseded, and pending is kept for possible measurements awaiting
+    reading.
+provenance:
+  researched_by: research-5 (AI agent); resolved by resolve-5 (v3)
+  date: '2026-12-07'
+  verified_by: verify-5 (AI agent)

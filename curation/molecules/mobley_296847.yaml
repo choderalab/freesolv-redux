@@ -1,0 +1,442 @@
+mobley_id: mobley_296847
+iupac: pyridine
+smiles: c1ccncc1
+status: draft
+cas: 110-86-1
+freesolv:
+  expt: -4.69
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: andon1954phase
+  via: sander2023compilation
+  location: Sander 2023 pyridine page (CAS 110-86-1), type M, note 338 (from Gh, Table 2)
+  method: direct_partition
+  tier: A
+  reported: 'Hscp 1.1 mol/(m3 Pa) at 298.15 K, 5900 K (Sander, from Gh of Table 2). Guthrie rows: Table 1, p. 3191,
+    alpha 15.7 at 25 C; vapor pressure 20.81 mmHg'
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 1.1
+    T_K: 298.15
+  dg: -4.687
+  sigma: 0.15
+  used: true
+  reason: 'Vapor-liquid equilibrium over dilute aqueous pyridine at 25 and 40 C: a direct partition measurement.
+    Sander note 338: the value is calculated from Gh and Hh of Andon''s Table 2, whose thermodynamic functions are
+    not based on the alpha of Table 1; exp(-Gh/RT) is Hxp in 1/atm. Sander note 563: Staudinger & Roberts (2001)
+    misquote Andon''s Henry constant because of its unusual definition, so only Sander''s evaluation is used. Guthrie''s
+    limiting activity coefficient (17.9, Table 1) times the vapor pressure (20.81 mmHg) gives a mole-fraction Henry
+    constant of 0.49 atm, consistent with Sander. Paper not read.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander lists Andon et al. (1954) as type M, 1.1, 5900 K, with note 338: computed from Gh and Hh of Table
+      2. Note 338 also says that Table 2 is NOT based on the alpha of Table 1, and that exp(-Gh/RT) gives Hxp in
+      1/atm. Guthrie row ''calculated'' gives gamma-inf 17.9 (Table 1, p. 3191), and the Guthrie VP row gives 20.81
+      mmHg. Their product is 0.49 atm, which is consistent with 1.1 mol/(m3 Pa). The Bernauer 2009 review value
+      of gamma-inf 18.2 at 298.15 K also agrees. convert.py gives -4.687. Crossref matches (J. Chem. Soc. 1954,
+      3188-3196). The paper was not read.'
+- id: d2
+  source: hawthorne1985organic
+  via: sander2023compilation
+  location: 'Sander 2023 pyridine page, type M; Guthrie row: Table III'
+  method: direct_partition
+  tier: A
+  reported: 1.10e-5 atm m3/mol at 25 C (Guthrie row, measured, Table III; EPA HENRYWIN experimental value agrees);
+    Sander lists 8.2e-1 mol/(m3 Pa) (about 1.2e-5)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 1.1e-05
+    T_K: 298.15
+  dg: -4.566
+  sigma: 0.15
+  used: true
+  reason: 'Modified gas-stripping method (OSTI abstract 5714582): tier A. The value printed in Table III, 1.10e-5
+    atm m3/mol, is given by two compilations (Guthrie, measured; EPA HENRYWIN experimental) and replaces Sander''s
+    two-figure 0.82 mol/(m3 Pa) (lead review 2026-12-07). The abstract says values measured in the shale-oil wastewaters
+    generally agreed with values for the solutes in pure water; which medium Table III gives for pyridine is not
+    known. Paper not read.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: 'The two compilations disagree on the printed number. Sander gives 8.2e-1 mol/(m3 Pa), which is about
+      1.2e-5 atm m3/mol and -4.51. Guthrie (''measured'', Table III) and EPA HENRYWIN ''experimental'' both give
+      1.10e-5 atm m3/mol, which is -4.566 by convert.py. The record uses Sander''s value, but two sources support
+      1.10e-5. The OSTI 5714582 abstract says the modified gas-stripping method measured H ''for these solutes in
+      the wastewaters'' and that these ''generally agreed with values determined for solutes in pure water''. So
+      Table III may hold wastewater values, pure-water values, or both. The medium of the pyridine number is not
+      known. Crossref matches (ES&T 19, 992-997, 1985). Lead review 2026-12-07: switched to 1.10e-5 atm m3/mol as
+      the verifier proposed; number located in two compilations.'
+- id: d3
+  source: amoore1978partition
+  via: guthriesolv
+  location: 'Guthrie row: Table VII'
+  method: direct_partition
+  tier: A
+  reported: 'K(water->gas) 5.7e-4 (dimensionless, c_gas/c_aq) at 25 C; Sander 2023: 7.1e-1 mol/(m3 Pa)'
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00057
+    T_K: 298.15
+  dg: -4.426
+  sigma: 0.15
+  used: false
+  reason: Air-water partition coefficient from an odor study (Guthrie Table VII; Sander type M). The abstract (OpenAlex,
+    read 2026-12-07) says that 'the air/water partition coefficients of many odorants can be calculated from available
+    data on their vapor pressures and solubilities at 25 C', and that a gas-flow method was used only for 'certain
+    odorants for which theoretical or gas chromatographic techniques are not applicable'. So Table VII mixes calculated
+    and measured values, and the route for pyridine (miscible, so not vapor pressure/solubility) is not known. Pending
+    until the paper is read. Guthrie's 10 % is the compiler's error.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: 'The Guthrie row (measured, Table VII, 25 C) gives 5.70e-4 M/M. Its error column, 5.7e-5, belongs to the
+      compiler and is correctly ignored. Sander lists the same paper as type M, 7.1e-1, which equals 1/(5.7e-4 RT).
+      The input Kaw_cc 0.00057 gives -4.426 by convert.py. The method was not confirmed: the record infers headspace
+      from the title only. Crossref matches (Chem. Senses 3, 57-71, 1978; Sander gives the old journal name, Chem.
+      Senses Flavour).'
+  exclusion: pending
+- id: d4
+  source: chaintreau1995determination
+  via: sander2023compilation
+  location: Sander 2023 pyridine page, type M (no temperature note)
+  method: direct_partition
+  tier: A
+  reported: Hscp 5.5e-1 mol/(m3 Pa)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.55
+  dg: -4.276
+  sigma: 0.15
+  used: false
+  reason: Headspace partition-coefficient paper (title; Sander type M, no temperature note). No abstract was found
+    (OpenAlex has none; web search 2026-12-07 found none). Whether the method is a direct partition (tier A) or
+    is calibrated against reference compounds (tier C, curation/README.md), and the temperature, are not known.
+    Pending until the paper is read; this is not a physical exclusion.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: Sander lists Chaintreau et al. (1995) as type M, 5.5e-1, with no temperature dependence and no note. convert.py
+      gives -4.276. A web search did not find the abstract, so the measurement temperature and whether the method
+      is a direct partition (tier A) or calibrated against reference compounds (tier C per README) are both unconfirmed.
+      This is the value farthest from the VLE data, and it carries full tier A weight. Crossref matches (Anal. Chem.
+      67, 3300-3304).
+  exclusion: pending
+- id: d5
+  source: welke1998sorption
+  via: sander2023compilation
+  location: Sander 2023 pyridine page, type M
+  method: direct_partition
+  tier: A
+  reported: 'Hscp 9.8e-1 mol/(m3 Pa) (Sander, two figures); abstract: K_aw of 50 reference VOCs measured at 25 C,
+    range 1.94e-4 to 1.66'
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.98
+    T_K: 298.15
+  dg: -4.619
+  sigma: 0.15
+  used: true
+  reason: The abstract (OpenAlex, read 2026-12-07) says the air-water partition coefficients (K_aw) of 50 reference
+    VOCs were measured at 25 C by static headspace gas chromatography, from the slopes of linear sorption isotherms,
+    with K_aw from 1.94e-4 to 1.66. Pyridine (K_aw about 4e-4) is in that range, and Sander lists the paper as a
+    measurement for pyridine. Pyridine is not named in the abstract, so the number is from Sander only. Used as
+    tier A at 298.15 K, as in the chloropicrin and 1,2-dibromoethane records.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander 2023 pyridine page (fetched 2026-12-07): ''Welke et al. (1998) M'', 9.8e-1 mol/(m3 Pa), with no
+      temperature dependence and no note. OpenAlex abstract (fetched): partitioning of 50 reference VOCs studied
+      ''at 25 C using static headspace gas chromatography'', with K_aw ''derived from the slopes of the sorption
+      isotherms'' and K_aw 1.94e-4 (methanol) to 1.66 (limonene). Pyridine is not named, so the compound-level value
+      comes from Sander only. 0.98 mol/(m3 Pa) gives K_aw of about 4.1e-4, which is inside the stated range. Direct
+      headspace partition, tier A, which matches sources.csv (A). convert.py gives -4.619, sigma 0.15. A consensus
+      run of d1, d2, and d5 gives -4.624 +/- 0.138, and suggest_decision gives revised_uncertainty. Both match.
+      Adding d7 (Bernauer 2009) gives -4.628 +/- 0.121, which confirms the reason''s claim of less than 0.01 kcal/mol.'
+- id: d6
+  source: arnett1979complete
+  via: sander2023compilation
+  location: Sander 2023 pyridine page, type M, note 562 (from Table IV)
+  method: compiled
+  tier: D
+  reported: Hscp 1.1 mol/(m3 Pa)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 1.1
+  dg: -4.687
+  sigma: 0.6
+  used: false
+  reason: 'Sander note 562: calculated from Table IV of Arnett & Chawla, some of whose values are taken directly
+    from Andon et al. (1954), with a hydration enthalpy from Arnett et al. (1977) added. Pyridine is their reference
+    compound, so this is probably d1 again. sources.csv assigns no tier, so it is entered as a compiled (tier D)
+    value. Paper not read.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: pending
+- id: d7
+  source: bernauer2009temperature
+  via: guthriesolv
+  location: 'Guthrie row (status review): 298.15 K; Sander 2023 type M 1.1, 6000 K'
+  method: direct_partition
+  tier: C
+  reported: 'Henry constant 50.6 kPa (mole-fraction scale) and gamma-inf 18.2 at 298.15 K (Guthrie rows, status
+    review; Sander 1.1, 6000 K). ThermoML data file: the authors'' own gamma-inf for pyridine is 24, 25.5, 26, and
+    25.4 at 333.15-372.8 K'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.49938
+    T_K: 298.15
+  dg: -4.684
+  sigma: 0.4
+  used: false
+  reason: Evaluation. The abstract (ThermoML record, read 2026-12-07) says the authors measured gamma-inf at 333-373
+    K and presented 'a comprehensive review of experimental data' on gamma-inf and calorimetry, critically evaluated
+    and correlated together with their data. The 298.15 K recommended value is therefore a fit of the literature
+    near-ambient gamma-inf data, which very probably include Andon et al. (1954, d1), the classic 25 C set, plus
+    the authors' high-temperature data. Counting it beside d1 would count d1 twice, the same rule as for the Clegg
+    & Brimblecombe evaluation (ammonia). It agrees with d1 (-4.68). Using it would change the consensus by less
+    than 0.01 kcal/mol (-4.63 +/- 0.12).
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: pending
+- id: d8
+  source: dewulf1999determination
+  via: guthriesolv
+  location: 'Guthrie row: Table 1, 25 C'
+  method: direct_partition
+  tier: A
+  reported: 'K(water->gas) 0.0086 (molar/molar) at 25 C; also 0.016 (2 C), 0.018 (6 C), 0.015 (10 C), 0.011 (18
+    C); Sander 2023: 4.6e-2 mol/(m3 Pa), -2300 K'
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0086
+    T_K: 298.15
+  dg: -2.818
+  sigma: 0.15
+  used: false
+  reason: 'Thermodynamically inconsistent: Dewulf''s K_aw falls from 0.016 at 2 C to 0.0086 at 25 C, which means
+    hydration would be endothermic. The calorimetric enthalpy of hydration of pyridine is -11.93 kcal/mol (Arnett
+    et al. 1977, as used by Sander note 562), and Andon''s Hh gives Sander''s slope of +5900 K; with that enthalpy
+    K_aw must rise about 5-fold from 2 to 25 C. The value is also about 20 times larger than every other measurement,
+    and Dewulf''s own Table 2 quotes literature values (3.7e-4 and 4.5e-4) that agree with d1 and d2.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: physical
+- id: d9
+  source: abraham1990thermodynamics
+  via: guthriesolv
+  location: Guthrie row (no table given); Sander 2023 type '?' 1.1
+  method: compiled
+  tier: D
+  reported: log K(gas->water) 3.44 at 25 C
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 3.44
+  dg: -4.693
+  sigma: 0.6
+  used: false
+  reason: Compiled value; it matches Andon et al. (1954) and is probably taken from it. Not used because direct
+    measurements exist.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: superseded
+- id: d10
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (Guthrie row; SI not read)
+  method: compiled
+  tier: D
+  reported: -4.69 kcal/mol at 25 C
+  inputs:
+    kind: dg
+    value: -4.69
+  dg: -4.69
+  sigma: 0.6
+  used: false
+  reason: The reference FreeSolv cites; a compilation that repeats the Abraham-type value (d9).
+  duplicate_of: d9
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+- id: d11
+  source: kojima1997measuring
+  via: guthriesolv
+  location: 'Guthrie row: Kojima 1997 Table 1 (status review), gamma-inf at 25 C; vapor pressure 20.81 mmHg from
+    the Guthrie Andon 1954 row'
+  method: compiled
+  tier: D
+  reported: gamma-inf 19.9 at 25 C (review); with 20.81 mmHg gives Hxp = 0.54489 atm
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.54489
+    T_K: 298.15
+  dg: -4.632
+  sigma: 0.6
+  used: false
+  reason: A second 25 C gamma-inf (19.9) in Kojima's review database; it is not Andon's 17.9, so its primary source
+    is different but not traced. Hxp = gamma-inf x p_sat (hand product of two compiled numbers, for a check only).
+    Tier D until the primary is traced; then it would be a tier C cycle. It agrees with the consensus.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: pending
+consensus:
+  value: -4.624
+  sigma: 0.138
+  method: random_effects_hk
+  birge_ratio: 0.336
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 3
+decision: pending_primary
+rationale: 'FreeSolv gives -4.69 +/- 0.6 kcal/mol and cites Rizzo et al. (2006); the value matches the classic vapor-liquid
+  equilibrium measurement of Andon et al. (1954), -4.69. Two other direct measurements whose method is confirmed
+  by their abstracts agree with it: gas stripping (Hawthorne et al. 1985, -4.57) and static headspace at 25 C (Welke
+  et al. 1998, -4.62). Their random-effects mean is -4.62 +/- 0.14 kcal/mol, within 0.1 kcal/mol of FreeSolv, so
+  FreeSolv''s value stands with a smaller uncertainty. The Bernauer & Dohnal (2009) evaluation (-4.68) agrees but
+  is not counted, because it very probably pools Andon''s data. Two headspace values whose method or temperature
+  for pyridine is not known (Amoore & Buttery 1978, -4.43; Chaintreau et al. 1995, -4.28) are pending until read;
+  with them the mean would be about 0.1 kcal/mol less negative. Dewulf et al. (1999) is excluded because its temperature
+  dependence contradicts the calorimetric hydration enthalpy.'
+open_questions:
+- 'Read Amoore & Buttery (1978) Table VII: is the pyridine value calculated, taken from the literature, or measured
+  by their gas-flow method? If measured, use it (tier A).'
+- 'Read Chaintreau et al. (1995): method (direct or calibrated headspace) and temperature for pyridine.'
+- 'Read Bernauer & Dohnal (2009): which literature gamma-inf values entered the 298.15 K recommendation. If Andon
+  et al. (1954) was given little weight, the recommendation could be used as tier C (it gives -4.68).'
+- Read Arnett & Chawla (1979) Table IV to confirm that the pyridine value comes from Andon et al. (1954).
+- 'Read Hawthorne et al. (1985) Table III: is the pyridine value for pure water or shale-oil wastewater, and at
+  what pH? Pyridine is a weak base; the ionized fraction in neutral or alkaline water is small, but no measured
+  pKa is entered in this record (the independent reviewer''s pKa of 5.2 was from memory).'
+- Trace the primary source of Kojima's 25 C gamma-inf of 19.9 (d11); with a measured vapor pressure it would be
+  a tier C determination.
+- 'Welke et al. (1998): confirm the pyridine value in the paper (the abstract does not name pyridine).'
+omitted_leads:
+- lead: 'Sander 2023 type L: Brockbank 2013 (9.1e-1, 4700 K; critically evaluated thesis database)'
+  reason: Evaluation of literature data, not a new measurement.
+- lead: 'Sander 2023 type ''?'': Mackay et al. 2006 (1.1), Yaws 1999 (1.1), Yaws & Yang 1992 (8.9e-1), Duchowicz
+    et al. 2020 (9.0e-1, HENRYWIN experimental value), Kühne et al. 2005'
+  reason: Handbooks and databases that repeat literature values.
+- lead: Sander 2023 type Q (13 QSPR studies) and type W (Staudinger & Roberts 2001)
+  reason: Estimates; Staudinger & Roberts quote Andon incorrectly (Sander note 563).
+- lead: 'Guthrie rows: Kojima 1997 Table 1, limiting activity coefficients 24.6 (70 C), 20 (90 C), 17 (100 C) (review);
+    Andon 1954 limiting activity coefficient 17.9 (calculated)'
+  reason: Review values at high temperature (Kojima) and Andon's own gamma-inf (the basis of d1). Kojima's 25 C
+    value (19.9) is not Andon's and is entered as d11.
+- lead: 'Guthrie rows: Wu 2005 (1.1 kPa/M at 22 C), Lin 2002 (6.17e4 Pa/mf), Betterton 1992 (113 M/atm), EPA HENRYWIN
+    experimental (1.1e-5 atm m3/mol), Dewulf 1999 Table 2 (3.7e-4, 4.5e-4, cited)'
+  reason: Cited literature values, not new measurements.
+- lead: 'Guthrie rows: Cabani 1981 Table 7 and Gerber 1998 (-19.66 kJ/mol); Plyasunov & Shock 2003 Table B1 (-11.7
+    kJ/mol, 1 bar/1 molal)'
+  reason: Compilations and reviews.
+- lead: 'Guthrie DGS rows (Cramer 1991, Kang 1987, Mobley 2007, Shao 1998, and others): -4.69 to -4.7 kcal/mol'
+  reason: Computational papers that cite the same experimental value.
+- lead: Aqueous solubility rows (miscible); Andon 1954 and Makar 2003 vapor pressure 20.8 mmHg at 25 C
+  reason: Pyridine is miscible with water, so vapor pressure + solubility does not apply.
+- lead: 'Guthrie rows: Bernauer 2009 gamma-inf and kH at 273.15, 323.15, and 373.15 K (review)'
+  reason: Values of the same recommended correlation as d7 at other temperatures; not separate measurements.
+resolution_log:
+- finding: 'Verifier missed: Kojima 1997 gives gamma-inf 19.9 at 25 C, not Andon''s 17.9; the omitted_leads claim
+    is wrong.'
+  by: verifier
+  resolution: Fixed the omitted lead. Added d11 (Kojima 19.9 x Andon VP, -4.63, tier D, pending until its primary
+    is traced) and an open question.
+- finding: 'Verifier missed: Bernauer 2009 gamma-inf 18.2 at 298.15 K not in the record.'
+  by: verifier
+  resolution: d7 reported now gives gamma-inf 18.2 and the authors' own 333-373 K gamma-inf from the ThermoML data
+    file; other temperatures added to omitted_leads.
+- finding: 'd2 (Hawthorne): Sander 0.82 vs Guthrie/HENRYWIN 1.10e-5; medium may be shale-oil wastewater.'
+  by: verifier
+  resolution: Already fixed in lead review (1.10e-5 used). Medium still unknown; kept used, as in the cyclopentanone
+    record, with the open question.
+- finding: d3 (Amoore) and d4 (Chaintreau) are tier A from titles only; Chaintreau temperature unknown; they pull
+    the consensus 0.2 kcal/mol from the VLE value; hold the decision until read.
+  by: verifier
+  resolution: Both set to pending. Amoore's abstract (read) says many Table VII values are calculated, so the pyridine
+    route is unknown; no Chaintreau abstract found. Consensus now -4.62 +/- 0.14 (revised_uncertainty).
+- finding: d8 (Dewulf) exclusion cites only other van 't Hoff fits; cite a measured hydration enthalpy. sources.csv
+    tier blank.
+  by: verifier
+  resolution: Reason now cites the calorimetric enthalpy -11.93 kcal/mol (Arnett et al. 1977, via Sander note 562;
+    new source row arnett1977solvation, Crossref-verified). sources.csv tier for dewulf1999determination is A (set
+    by the naphthalene record), so no change.
+- finding: d5 (Welke) and d6 (Arnett) entered as tier A, sources.csv tier blank for both.
+  by: verifier
+  resolution: welke1998sorption is tier A in sources.csv (set in another record). d6 changed to method compiled,
+    tier D placeholder; still pending.
+- finding: omitted_leads says Kojima's 25 C value is Andon's.
+  by: verifier
+  resolution: Fixed (see the first entry).
+- finding: d1 reason should cite Sander notes 338 and 563.
+  by: verifier
+  resolution: d1 reason now cites both notes. Value unchanged.
+- finding: 'independent reviewer (major): value moved 0.2 kcal/mol on the two least-checked numbers (Amoore, Chaintreau);
+    from memory many Amoore Table VII values are computed; headspace reads high at K_aw 5e-4.'
+  by: independent reviewer
+  resolution: The Amoore abstract confirms that many Table VII values are calculated (a sourced fact, not memory).
+    Amoore and Chaintreau are pending. The claim that headspace reads high was not sourced and not used.
+- finding: 'independent reviewer (major): inconsistent source treatment: Bernauer & Dohnal 2008 used for the amides
+    but 2009 pending here; Welke used for chloropicrin but pending here.'
+  by: independent reviewer
+  resolution: 'Welke is now used here (tier A, 25 C, abstract), as in the chloropicrin and 1,2-dibromoethane records.
+    Bernauer 2009 stays pending under the evaluation rule used for Clegg (ammonia): its abstract says the 298.15
+    K value fits a comprehensive review of literature gamma-inf, which very probably includes d1. The 2008 amide
+    fits are used because there are few near-ambient data and their 298 K values do not follow the 25 C data (N-methylacetamide).
+    Using d7 here changes the value by less than 0.01 (-4.63 +/- 0.12), so the decision does not depend on this
+    choice. A per-source note is proposed in method_notes.'
+- finding: 'independent reviewer (minor): Hawthorne medium unknown; ionization not a concern (pKa 5.2 from memory);
+    Dewulf exclusion should cite a measured hydration enthalpy.'
+  by: independent reviewer
+  resolution: 'Medium: open question. pKa: from memory, not entered; no pKa correction is applied, and an open question
+    asks for a sourced pKa. Dewulf: fixed as above.'
+- finding: Cross-record consistency (resolver method notes, pilot 2)
+  by: lead review
+  resolution: d9 abraham1990thermodynamics -> superseded. Hiatt 2013 calibrates against benchmark compounds, so
+    it is grouped as other_cycle (tier C) in every record; untraced compilations that are not used because measured
+    data exist are superseded, and pending is kept for possible measurements awaiting reading.
+provenance:
+  researched_by: research-5 (AI agent); resolved by resolve-5 (v3)
+  date: '2026-12-07'
+  verified_by: verify-5 (AI agent)
+  lead_review: Claude (lead reviewer), 2026-12-07

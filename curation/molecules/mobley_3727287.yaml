@@ -1,0 +1,309 @@
+mobley_id: mobley_3727287
+iupac: cyclohexa-2,5-diene-1,4-dione
+smiles: C1=CC(=O)C=CC1=O
+status: draft
+cas: 106-51-4
+freesolv:
+  expt: -6.5
+  d_expt: 0.2
+  expt_reference: 10.1039/P29900000291
+  traced_to: null
+determinations:
+- id: d1
+  source: wolfenden1987cooperativity
+  via: guthriesolv
+  location: Table II (value per Guthrie's database row); abstract (OSTI 6970303) gives log K(v/w) = -4.3
+  method: direct_partition
+  tier: A
+  reported: 'vapor/water distribution coefficient (molar) 4.80e-5 (Guthrie row, Table II, stamped 20 C); abstract:
+    log K(v/w) = -4.3, by dynamic vapor pressure measurement, no temperature stated'
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 4.8e-05
+    T_K: 298.15
+  dg: -5.892
+  sigma: 0.15
+  used: true
+  reason: 'Direct vapor-water equilibrium measurement (dynamic vapor pressure method, per the abstract); the abstract''s
+    log K(v/w) = -4.3 agrees with Guthrie''s 4.80e-5 (log -4.32). Entered at 25 C (resolve-1, v3). Guthrie stamps
+    every Wolfenden 1987 row with 20 C, including the paper''s cited comparison values, and those cited values are
+    25 C values: benzene 0.22 (Sander: Hcp 1.6e-3 to 1.8e-3 mol/(m3 Pa) at 298.15 K, K_aw 0.22-0.25; about 0.18
+    at 20 C) and phenol 1.6e-5 (Sander, Brockbank 2013: 2.2e1 mol/(m3 Pa), 8900 K, K_aw 1.8e-5 at 25 C and about
+    1.1e-5 at 20 C). The same laboratory''s dynamic method ran at 25.0 C in 1981 (Wolfenden 1981 methods, as read
+    by verify-2 for mobley_5732611). The temperature is still not confirmed from the 1987 paper, so half of the
+    20-vs-25 C difference (0.22 kcal/mol) is carried in the record''s systematic block. Guthrie''s error column
+    (14%, the same for every row of the paper) is the compiler''s and is below the tier default, so the tier default
+    sigma is used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: abstract
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'I read the OSTI 6970303 abstract. It gives p-benzoquinone log K(v/w) = -4.3 by dynamic vapor pressure
+      measurement, with no temperature stated. Guthrie''s row is Table II, 4.80E-05 M/M, KWG, 20 C, measured, error
+      6.72E-06 (14%). Kaw_cc is the right form. convert.py: -5.892 / 0.150 at 298.15 K and -5.668 / 0.212 at 293.15
+      K. The temperature is still not confirmed from the paper. My own check against Sander supports 25 C for the
+      cited comparison rows Guthrie stamps 20 C. Benzene 0.22 vs K_aw 0.224 at 25 C and 0.184 at 20 C (Brockbank
+      1.8e-3, 3700 K). Phenol 1.6e-5 vs 1.83e-5 at 25 C and 1.12e-5 at 20 C. Nitrobenzene 9.5e-4 vs 8.6e-4 at 25
+      C and 6.2e-4 at 20 C. Anisole 0.17 does not fit at either temperature (Sander K_aw about 0.014), so it is
+      probably a Guthrie transcription anomaly. The 0.112 systematic term covers the open question. Tier A matches
+      sources.csv.'
+- id: d2
+  source: granger1921oxidation
+  via: guthriesolv
+  location: 'Solubility: Granger & Nelson (1921), via Guthrie row. Sublimation pressure: Coolidge & Coolidge (1927,
+    source coolidge1927sublimation) Table I, via Guthrie row'
+  method: vp_solubility
+  tier: B
+  reported: aqueous solubility of solid quinone 0.127 M at 25 C; sublimation pressure 15.2 mTorr at 5.3 C
+  inputs:
+    kind: vp_solubility
+    P: 15.2
+    P_units: mTorr
+    P_T_K: 278.45
+    dH_phase_kJ: 66.7
+    S: 0.127
+    S_units: M
+    S_T_K: 298.15
+    dH_phase_sigma_kJ: 1.6
+    P_T_range_K:
+    - 259.85
+    - 278.45
+  dg: -5.954
+  sigma: 0.356
+  used: true
+  reason: 'Solubility of the solid (Granger & Nelson 1921) combined with the sublimation pressure of the same solid
+    phase (Coolidge & Coolidge 1927, Table I, 5.3 C, the point nearest 25 C). The pressure is moved to 25 C with
+    dH_sub = 66.7 +/- 1.6 kJ/mol (Rojas-Aguilar et al. 2004, DSC, as listed in NIST WebBook); the +/- 1.6 is propagated
+    (dH_phase_sigma_kJ). Coolidge''s measured range is -13.3 to 5.3 C, so the shift extrapolates 19.7 K beyond it;
+    P_T_range_K adds the v3 heat-capacity term. With Coolidge''s own dH_sub (62.76 kJ/mol, NIST) the value is -6.02;
+    with Coolidge''s 0.5 C point it is -5.89. The tier B sigma covers this spread. Solid phase: both numbers refer
+    to crystalline p-benzoquinone; no hydrate or second polymorph was reported in the sources read (not positively
+    excluded; unsourced). Neither paper was read; both numbers are Guthrie rows. The source key names Granger only;
+    the pressure source is coolidge1927sublimation (one source key per determination in the schema).'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-1 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie rows: Granger 1921, 0.127 M AQSOL at 25 C, measured. Coolidge 1927 Table I, 15.2 mTorr at 5.3
+      C (other points 2.1, 3.2, and 10.2 mTorr at -13.3, -10.8, and 0.5 C). NIST WebBook (C106514): dsubH 66.7 +/-
+      1.6 kJ/mol, DSC, Rojas-Aguilar et al. 2004; Coolidge 62.76 kJ/mol ''based on data from 260 to 278 K'', which
+      matches P_T_range_K [259.85, 278.45]. convert.py: -5.954 / 0.356. Cross-checks: -6.021 with Coolidge''s dH
+      and -5.891 with the 0.5 C point, both as stated in the reason. Tier B vp_solubility is right; sources.csv
+      has no tier for either source. Neither paper was read.'
+- id: d3
+  source: lukashenko1969izvestiya
+  via: guthriesolv
+  location: Table 2 (Guthrie row; paper not read)
+  method: vp_solubility
+  tier: B
+  reported: sublimation pressure 1.21e-2 mmHg at 0 C (also 2.68e-1 mmHg at 23 C and 1.30 mmHg at 50 C); solubility
+    0.127 M at 25 C from Granger & Nelson 1921
+  inputs:
+    kind: vp_solubility
+    P: 0.0121
+    P_units: mmHg
+    P_T_K: 273.15
+    dH_phase_kJ: 66.7
+    S: 0.127
+    S_units: M
+    S_T_K: 298.15
+  dg: -5.758
+  sigma: 0.35
+  used: false
+  exclusion: pending
+  reason: 'Second, independent sublimation-pressure study (Lukashenko & Pogodaev 1969), paired with the same Granger
+    solubility as d2. It is not a duplicate (resolve-1, after the verifier and independent reviewer findings): only
+    the solubility is shared. It is not used because its three points (Guthrie rows) are not consistent with each
+    other: the 0 C and 50 C points give -5.76 and -5.68 kcal/mol with this solubility and dH_sub, but the 23 C point
+    gives -5.27, and the slopes between neighboring points imply sublimation enthalpies of about 91 and 47 kJ/mol.
+    Which points are right cannot be judged until the paper is read (pending, not physical). Its 0 C point agrees
+    with d2 within 0.2 kcal/mol, so it supports d2''s pressure. If it is used later, enter it with d2''s pressure
+    as one P list (v3), with the shared solubility counted once.'
+  duplicate_of: null
+  verification:
+    status: unverified
+- id: d4
+  source: abraham1990thermodynamics
+  via: null
+  location: not read (paywalled); value as carried in FreeSolv database.txt
+  method: compiled
+  tier: D
+  reported: -6.50 kcal/mol (FreeSolv expt; FreeSolv d_expt 0.20 'as suggested by' this paper)
+  inputs:
+    kind: dg
+    value: -6.5
+  dg: -6.5
+  sigma: 0.6
+  used: false
+  exclusion: superseded
+  reason: 'The paper FreeSolv cites. A compilation; its primary source for quinone was not found and the paper was
+    not read. Tier D is used only when no tier A-C value exists, and d1 and d2 exist. Category changed from ''superseded''
+    to ''pending'' (resolve-1): it is not a better report of the same measurement, and its origin cannot be judged
+    until it is read. It does not match d1 or d2 (0.6 kcal/mol more negative).'
+  duplicate_of: null
+  verification:
+    status: unverified
+- id: d5
+  source: hsdb2015
+  via: sander2023compilation
+  location: Sander 2023, p-benzoquinone page, type V
+  method: estimate
+  tier: E
+  reported: Hscp 2.1e-2 mol/(m3 Pa) at 298.15 K (HSDB 2015; HSDB lists 4.79e-4 atm m3/mol per Guthrie's 'EPA henrywin'
+    row)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.021
+    T_K: 298.15
+  dg: -2.342
+  sigma: 0.6
+  used: false
+  exclusion: estimate
+  reason: Database value with undocumented inputs; Guthrie attributes the same number to EPA HENRYWIN. An estimate
+    (tier E, AGENTS.md rule 11). It disagrees with d1 by about 3.3 kcal/mol.
+  duplicate_of: null
+  verification:
+    status: unverified
+consensus:
+  value: -5.901
+  sigma: 0.279
+  method: random_effects_hk
+  birge_ratio: 0.155
+  tau: 0.0
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  - B
+  n: 2
+decision: revised_within_uncertainty
+flags:
+- redox
+- solid
+rationale: FreeSolv gives -6.50 +/- 0.20 kcal/mol and cites Abraham et al. (1990), a compilation whose primary source
+  for quinone was not found. The one direct measurement, the vapor-water distribution of Wolfenden et al. (1987,
+  log K(v/w) = -4.3 in the abstract), gives -5.89 kcal/mol at 25 C, the temperature its cited comparison values
+  indicate; Guthrie's 20 C stamp would give -5.67, and half that difference is carried as a systematic uncertainty.
+  The solubility of solid quinone (Granger & Nelson 1921) with the sublimation pressure of Coolidge & Coolidge (1927),
+  moved to 25 C with the DSC enthalpy of sublimation, gives -5.95 kcal/mol. The two independent determinations agree;
+  their random-effects mean is -5.90 +/- 0.28 kcal/mol, 0.60 kcal/mol less negative than FreeSolv. No measurement
+  reproduces -6.50. The change is inside twice the combined uncertainty, so the rule gives revised_within_uncertainty;
+  with d1 at 20 C the result is about -5.74 and the decision is the same. p-Benzoquinone takes part in redox and
+  addition reactions in water, so the record carries the redox flag; the methods of the two studies were not read.
+open_questions:
+- How Abraham et al. (1990) obtained log K(water/gas) for p-benzoquinone (corresponding to -6.50 kcal/mol). The
+  paper is paywalled (RSC) and was not read.
+- 'Wolfenden et al. (1987): read Table II to confirm the measurement temperature (entered at 25 C; Guthrie says
+  20 C), the pH, and any stated uncertainty. The same question applies to the Wolfenden 1987 value in mobley_5732611;
+  treat both the same.'
+- Neither the Wolfenden (1987) nor the Granger & Nelson (1921) method was checked for decomposition of quinone (redox
+  with hydroquinone, hydroxylation, light). The independent reviewer suggested, from memory and without a source,
+  that quinone slowly hydroxylates in neutral water and that a stripping run against a nominal concentration would
+  bias K_aw low; this is recorded as a question and not acted on.
+- A handbook solubility of about 80 g/L (attributed to a 1936 study in earlier notes; primary source not identified,
+  not recorded) would give -7.00 kcal/mol with d2's pressure and dH_sub (convert.py, high_solubility_ok). 80 g/L
+  is 0.74 M, above the 0.5 M ideal-dilute limit, so the cycle would not be valid even if the source were found.
+- 'Lukashenko & Pogodaev (1969): read Table 2 to see which of the three sublimation pressures is in error (d3 pending).'
+- de Kruif et al. (1981) sublimation pressures near 262 K (paywalled) would give a modern pressure to pair with
+  the solubility in d2's P list.
+omitted_leads:
+- lead: Coolidge & Coolidge 1927 Table I sublimation pressures at -13.3, -10.8, and 0.5 C (2.1, 3.2, 10.2 mTorr;
+    Guthrie rows)
+  reason: Same paper as the 5.3 C point used in d2; one point per study. With the same solubility and dH_sub they
+    give -5.91, -5.83, and -5.89 kcal/mol, consistent with d2.
+- lead: Lukashenko & Pogodaev 1969 Table 2 sublimation pressures at 23 and 50 C (0.268 and 1.30 mmHg; Guthrie rows)
+  reason: Same paper as d3, which is pending because its three points disagree with each other. With the Granger
+    solubility they give -5.27 (23 C) and -5.68 (50 C) kcal/mol.
+- lead: de Kruif, Smit & Govers 1981 (doi:10.1063/1.440898) sublimation pressures near 262 K (NIST WebBook lists
+    dH_sub 68.0 kJ/mol from this work)
+  reason: 'Pending: paper not read (AIP, paywalled); no pressure values were seen. It would be another tier B pairing
+    with the Granger solubility, which d2 already uses.'
+provenance:
+  researched_by: research-1 (AI agent); re-derived by amend-1 (AI agent); resolved by resolve-1 (v3)
+  date: '2026-12-07'
+  verified_by: verify-1 (AI agent)
+  lead_review: Claude (lead reviewer), 2026-12-07
+systematic:
+- name: Wolfenden 1987 measurement temperature (d1)
+  sigma: 0.112
+  reason: 'd1 is entered at 25 C, but Guthrie''s row says 20 C and the paper was not read. At 20 C convert.py gives
+    -5.668 instead of -5.892; half of that 0.224 kcal/mol difference is carried here. One-sided: if the measurement
+    was at 20 C, d1 is less negative.'
+resolution_log:
+- finding: d3 (Lukashenko) has exclusion 'duplicate' but duplicate_of null; 'duplicate' fits a repeated report,
+    not a second pressure paired with the same solubility.
+  by: verifier
+  resolution: 'Fixed. d3 is not a duplicate. It is now exclusion ''pending'' with duplicate_of null: its three points
+    are internally inconsistent (23 C point off by about 0.45 kcal/mol from its own 0 C and 50 C points), which
+    cannot be judged until the paper is read. The reason says it supports d2''s pressure and how to enter it (one
+    P list) if it is used later.'
+- finding: d2's source key names only granger1921oxidation; the sublimation pressure comes from coolidge1927sublimation,
+    which is not tracked as a source key.
+  by: verifier
+  resolution: 'Not changed in structure: the schema allows one source key per determination. coolidge1927sublimation
+    is in sources.csv and is named in d2''s location and reason; the reason now says so explicitly. Recorded as
+    a method note (a second source field for vp_solubility).'
+- finding: Open question says an 80 g/L solubility 'would give a value near -6.5'; convert.py gives -7.00, and 80
+    g/L (0.74 M) is above the 0.5 M limit.
+  by: verifier
+  resolution: Fixed. The open question now quotes the tool value (-7.00 kcal/mol, d2's pressure and dH_sub, high_solubility_ok)
+    and says the cycle would be invalid above 0.5 M.
+- finding: Decision is borderline (delta 0.76 vs 0.78); the record should state how it depends on the 20 C assumption
+    and that no measurement reproduces -6.5.
+  by: verifier
+  resolution: Fixed. d1 is now entered at 25 C (evidence in d1's reason) with a 0.112 systematic for the unconfirmed
+    temperature. Consensus -5.901 +/- 0.279; delta 0.60 against 2*sqrt(sigma^2 + 0.2^2) = 0.69. The rationale states
+    that with d1 at 20 C the decision is the same and that no measurement reproduces -6.50.
+- finding: Consensus sigma relies on the Student t factor with 1 dof; both inputs verified only at abstract or compilation
+    level; redox not reflected in sigma.
+  by: verifier
+  resolution: 'Partly addressed. The 20-vs-25 C question is now in the systematic block, and d2 carries the dH_sub
+    and extrapolation terms. No redox term is added: no source shows decomposition during either measurement, and
+    the two methods (dynamic vapor pressure and VP/solubility) agree within 0.06 kcal/mol. The redox flag and the
+    open question remain.'
+- finding: 'independent reviewer pilot 1: d1 at 20 C unshifted biases the value; d1 rests on one Guthrie row with
+    an unconfirmed temperature; add redox flag; widen sigma; de Kruif 1981 is a missing modern sublimation pressure.'
+  by: independent reviewer
+  resolution: 'Already handled in pilot 2 (default shift, redox flag, de Kruif as an omitted lead). Now superseded
+    by the v3 treatment: d1 at 25 C with a systematic for the temperature question. de Kruif stays an omitted lead
+    (paywalled, no pressure values seen).'
+- finding: 'independent reviewer pilot 2 (note): both determinations are consistent; at 25 C the tool gives -5.90
+    +/- 0.25 and the decision does not change. From memory: handbook sublimation pressure about 0.1 mmHg at 25 C;
+    the Wolfenden lab''s dynamic method ran at 25 C in 1981.'
+  by: independent reviewer
+  resolution: 'Adopted with sources, not from memory: the 25 C choice rests on the cited 25 C comparison values
+    in Guthrie''s Wolfenden 1987 rows (checked against Sander''s benzene and phenol pages) and on verify-2''s reading
+    of the 1981 methods (mobley_5732611). The handbook pressure was not used (no source).'
+- finding: 'independent reviewer pilot 2 (minor): d3 is not a duplicate; use a shared-input label or duplicate_of
+    with the reason.'
+  by: independent reviewer
+  resolution: Fixed; see the first entry. d3 is pending, not duplicate.
+- finding: 'independent reviewer pilot 2 (minor): reactivity is under-examined (hydroxylation in neutral water,
+    from memory); do not tighten sigma until Wolfenden''s methods are read.'
+  by: independent reviewer
+  resolution: Recorded as an open question; the memory claim is not acted on. Sigma falls from 0.34 to 0.28 because
+    d1 at 25 C agrees closely with d2; the systematic term keeps it above the 0.26 it would otherwise be, and above
+    independent reviewer's own 0.25 for the 25 C case. Wolfenden's method is still unread; the lead may prefer to
+    keep 0.34 by override.
+- finding: 'd4 (Abraham 1990) uses exclusion ''superseded'', which README defines as a better report of the same
+    measurement (verifier on mobley_2146331: same pattern in quinone d4).'
+  by: verifier
+  resolution: 'Fixed: changed to ''pending'' (origin unknown until read). Recorded as a method note so the lead
+    sets one convention for unused tier D compilations.'
+- finding: 'v3 checks: P_T_range_K for extrapolated pressures, dH uncertainty, solid-phase identity, P/S lists.'
+  by: lead review
+  resolution: 'd2 now has P_T_range_K [259.85, 278.45] and dH_phase_sigma_kJ 1.6. Solid-phase identity: no hydrate
+    or polymorph was found in the sources read (unsourced statement, in d2''s reason). P/S lists: only one usable
+    pressure study (d3 pending), so no list is needed now.'
+- finding: Cross-record consistency (resolver method notes, pilot 2)
+  by: lead review
+  resolution: d4 abraham1990thermodynamics -> superseded. Hiatt 2013 calibrates against benchmark compounds, so
+    it is grouped as other_cycle (tier C) in every record; untraced compilations that are not used because measured
+    data exist are superseded, and pending is kept for possible measurements awaiting reading.

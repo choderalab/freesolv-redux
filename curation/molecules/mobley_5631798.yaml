@@ -1,0 +1,370 @@
+mobley_id: mobley_5631798
+iupac: ammonia
+smiles: N
+status: draft
+cas: 7664-41-7
+freesolv:
+  expt: -4.29
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: hales1979solubility
+  via: sander2023compilation
+  location: Sander 2023 ammonia page (CAS 7664-41-7), type M
+  method: direct_partition
+  tier: A
+  reported: Hscp 7.4e-1 mol/(m3 Pa) at 298.15 K, d ln H/d(1/T) 3700 K (Sander refit)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.74
+    T_K: 298.15
+  dg: -4.452
+  sigma: 0.15
+  used: true
+  reason: Direct solubility measurement of NH3 at low concentration. The paper reports the intrinsic constant for
+    NH3(g) = NH3(aq), with NH4+ removed by literature dissociation constants, so it describes the neutral species
+    in the SMILES. A web-search summary of the abstract gives log10 H1 = -1.69 + 1477.7/T (molar units, aq/gas),
+    which gives K_wa = 1846 at 298.15 K and agrees with Sander (1835); this equation was not read in the abstract
+    itself. Its slope (1477.7 x ln10 = 3400 K) differs from Sander's 3700 K; this does not affect the 298.15 K value.
+    Sander's two-figure value is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander 2023 ammonia page (fetched 2026-12-07) lists Hales & Drewes (1979) as type M, 7.4e-1 mol/(m3 Pa),
+      3700 K. convert.py with Hcp_mol_m3_Pa 0.74 at 298.15 K gives -4.452 (sigma 0.15). This matches the record.
+      I could not open the abstract either: the mirror returned 403 and Crossref has no abstract. A web-search summary
+      gives log10 H1 = -1.69 + 1477.7/T, which is 0.745 mol/(m3 Pa) at 298.15 K and agrees with Sander. Its slope,
+      1477.7 x ln10 = 3400 K, does not match Sander''s 3700 K. The summary also says NH4+ was removed with literature
+      dissociation constants, so the value is the intrinsic NH3 constant, as the record says. Tier A follows from
+      the method. Crossref matches (Atmos. Environ. 13, 1133-1147, 1979).'
+- id: d2
+  source: dasgupta1986solubility
+  via: sander2023compilation
+  location: Sander 2023 ammonia page, type M
+  method: direct_partition
+  tier: A
+  reported: Hscp 5.5e-1 mol/(m3 Pa) at 298.15 K, 4100 K (Sander refit)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.55
+    T_K: 298.15
+  dg: -4.276
+  sigma: 0.15
+  used: true
+  reason: Measured solubility of ammonia in liquid water at trace levels (title and Sander type M). Sander also
+    lists a thermodynamic-calculation (type T) value of 5.6e-1 from the same paper; that is not a second measurement
+    and is not entered. Paper not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander lists Dasgupta & Dong (1986) as type M, 5.5e-1, 4100 K, and separately as type T, 5.6e-1, 4200
+      K. The record enters only type M, which is correct. convert.py gives -4.276. No abstract was found: Crossref
+      and Scilit have none. Crossref matches (Atmos. Environ. 20, 565-570, 1986). The temperature and the dilute
+      conditions are taken from Sander and the title only.'
+- id: d3
+  source: clegg1989solubility
+  via: null
+  location: 'Abstract (OSTI 7179815): ln K_H equation'
+  method: direct_partition
+  tier: A
+  reported: '''ln (K_H) = -8.09694 + 3917.507/T - 0.00314T, from 372 to 313 K'' (OSTI abstract, K_H in mol kg-1
+    atm-1; the range is probably a garble of 273 to 313 K, the range the abstract gives for the activity-coefficient
+    parameter); evaluated at 298.15 K: 60.72 mol/(kg atm)'
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 60.72
+    T_K: 298.15
+  dg: -4.325
+  sigma: 0.15
+  used: false
+  reason: Evaluation with a Pitzer model. The OSTI abstract says 'Partial pressure and heat of dilution data were
+    used to determine the activity coefficient of NH3'; it does not say explicitly whether these data are from the
+    literature or new. It probably includes the low-concentration data of d1 and d2, so counting it as well would
+    count those measurements twice, as for other evaluations (Brockbank, Bernauer & Dohnal 2009 for pyridine). Which
+    datasets it pools cannot be checked until the paper is read. The fit agrees with d1 and d2 (-4.33 kcal/mol).
+    Sander types it M (6.0e-1, 4200 K).
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: abstract
+  exclusion: pending
+- id: d4
+  source: shi1999uptake
+  via: sander2023compilation
+  location: Sander 2023 ammonia page, type M
+  method: direct_partition
+  tier: C
+  reported: Hscp 2.8e-1 mol/(m3 Pa) at the 298.15 K reference temperature, 3200 K (Sander refit); uptake experiments
+    at 260-290 K (abstract)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.28
+    T_K: 298.15
+    T_range_K:
+    - 260
+    - 290
+  dg: -3.876
+  sigma: 0.408
+  used: true
+  reason: 'Kinetic method: the abstract (OSTI 20003215) says H was obtained from the time dependence of NH3 uptake
+    on aqueous surfaces; the uptake study covers 260-290 K, so the 298.15 K value is Sander''s extrapolation of
+    the paper''s values. Method v3: entered with T_range_K 260-290 K, which adds 0.08 kcal/mol for the 8 K extrapolation;
+    the temperatures of the individual H values are not known. A kinetic method is tier C (curation/README.md).
+    It is about 0.5 kcal/mol less negative than d1 and d2; no physical reason to exclude it was found.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: abstract
+    by: verify-5 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander 2023 ammonia page (fetched 2026-12-07): ''Shi et al. (1999) M'', 2.8e-1 mol/(m3 Pa), 3200 K, no
+      note. OSTI 20003215 abstract (fetched): uptake measured ''as a function of temperature ... and pH in the range
+      0--13''; alpha ''from 0.08 at 290 K to 0.35 at 260 K''; ''Time dependence of the uptake yielded values for
+      the Henry''s law constant''. That is a kinetic method, so tier C is right, and it matches sources.csv (C).
+      The abstract gives the temperature range only for alpha, not for the H values, so T_range_K [260, 290] is
+      a reasonable assumption but not confirmed. convert.py (Hcp_mol_m3_Pa 0.28, T_range_K [260,290], tier C) gives
+      -3.876, sigma 0.408, which matches the record. The number itself (0.28) was checked only in Sander, but the
+      method and temperature context come from the abstract, so the level is abstract for the method and compilation
+      for the value. A consensus run with the record''s used set gives -4.323 +/- 0.161, which matches the record.'
+- id: d5
+  source: holzwarth1984fate
+  via: sander2023compilation
+  location: Sander 2023 ammonia page, type M (no temperature dependence)
+  method: compiled
+  tier: D
+  reported: Hscp 7.7e-1 mol/(m3 Pa)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.77
+  dg: -4.476
+  sigma: 0.6
+  used: false
+  reason: A paper on chloramine flash-off from cooling towers. Whether it measured the NH3 constant or quoted it,
+    and at what temperature and in what medium, is not known. Paper not read. sources.csv assigns no tier, so it
+    is entered as a compiled (tier D) value until the method is known; it is not used.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: pending
+- id: d6
+  source: tsuji1990desorption
+  via: sander2023compilation
+  location: Sander 2023 ammonia page, type M, note 63
+  method: direct_partition
+  tier: C
+  reported: Hscp 9.9 mol/(m3 Pa), effective constant at pH 8.6 (Sander note 63)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 9.9
+  dg: -5.989
+  sigma: 0.4
+  used: false
+  reason: Effective constant that counts NH4+ as well as NH3. A correction to the neutral species needs the solution
+    pH, temperature, and ionic strength from the paper and a measured pKa. Even with a pKa of about 9.25 the corrected
+    value would be about 3 times larger than d1 and d2. Paper not read; dg shown is for the uncorrected effective
+    constant.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: pending
+- id: d7
+  source: wilhelm1977low
+  via: sander2023compilation
+  location: 'Sander 2023 ammonia page, type L; Guthrie row: Table 3, 312.7 (M/M)'
+  method: compiled
+  tier: D
+  reported: 'Sander: Hscp 1.0e-1 mol/(m3 Pa), 1500 K (type L). Guthrie row: Table 3, 312.7 (M/M, gas->water), which
+    gives -3.40 kcal/mol'
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.1
+  dg: -3.266
+  sigma: 0.6
+  used: false
+  reason: Review of gas solubilities. Sander's value (-3.27) is entered; Guthrie's row for the same table gives
+    312.7 M/M (-3.40). The two differ by 26 %, probably because Sander refits the review's equation and Guthrie
+    takes a tabulated point; neither was read in the review. Both are about 6 times smaller than every dilute measurement,
+    and the temperature dependence (1500 K) is far from d1-d3. The value probably describes solubility at 1 atm
+    partial pressure, where the solution is concentrated (dilute-data rule), but this was not checked in the review,
+    so it stays pending.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: pending
+- id: d8
+  source: abraham1990thermodynamics
+  via: guthriesolv
+  location: Guthrie row (no table given); Sander 2023 type '?' 5.7e-1
+  method: compiled
+  tier: D
+  reported: log K(gas->water) 3.15 at 25 C
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 3.15
+  dg: -4.297
+  sigma: 0.6
+  used: false
+  reason: Compiled value; its primary source was not traced. It gives -4.30 kcal/mol, which matches FreeSolv. Not
+    used because direct measurements (d1, d2) exist.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: superseded
+- id: d9
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (Guthrie row; SI not read)
+  method: compiled
+  tier: D
+  reported: -4.29 kcal/mol at 25 C
+  inputs:
+    kind: dg
+    value: -4.29
+  dg: -4.29
+  sigma: 0.6
+  used: false
+  reason: The reference FreeSolv cites. A compilation that repeats the Abraham-type value (d8).
+  duplicate_of: d8
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+consensus:
+  value: -4.321
+  sigma: 0.161
+  method: random_effects_hk
+  birge_ratio: 0.943
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  - C
+  n: 3
+decision: revised_uncertainty
+flags:
+- ionizable
+rationale: 'FreeSolv gives -4.29 +/- 0.6 kcal/mol and cites Rizzo et al. (2006), a compilation; the value matches
+  Abraham''s compiled log K_w of 3.15 (-4.30). Two direct measurements of the intrinsic NH3 constant at low concentration
+  (Hales & Drewes 1979, -4.45; Dasgupta & Dong 1986, -4.28) and one kinetic uptake study (Shi et al. 1999, -3.88,
+  tier C, extrapolated from 260-290 K) are used. The Clegg & Brimblecombe (1989) evaluation (-4.33) agrees but is
+  not used, because it probably pools the same measurements. The audited value is their random-effects mean, -4.32
+  +/- 0.16 kcal/mol: the value is unchanged within 0.1 kcal/mol, and the uncertainty is smaller than FreeSolv''s
+  default.'
+open_questions:
+- Read Clegg & Brimblecombe (1989) to see which partial-pressure datasets it fits, and the temperature range of
+  the K_H equation (the OSTI abstract prints 'from 372 to 313 K'). If it does not include Hales & Drewes (1979)
+  or Dasgupta & Dong (1986), it could be used as an independent tier A determination.
+- 'Read Shi et al. (1999): the temperatures of the H values and whether H was fitted or fixed in the uptake model.
+  If the values are at 260-290 K, enter them at their own temperatures with the paper''s enthalpy.'
+- 'Holzwarth et al. (1984) and Tsuji et al. (1990): method, temperature, and pH are needed before they can be used.'
+- Confirm the Hales & Drewes (1979) equation (log10 H1 = -1.69 + 1477.7/T) in the abstract or paper; it was seen
+  only in a web-search summary. Its slope (3400 K) differs from Sander's 3700 K.
+- The independent reviewer recalled, from memory, that Hales & Drewes reported anomalies at low concentration with
+  CO2 present. No source was found; check this when the paper is read. Not acted on.
+omitted_leads:
+- lead: 'Sander 2023 type L: Burkholder et al. 2019 and 2015, Sander et al. 2011 and 2006 (JPL evaluations, 5.9e-1),
+    Yoo et al. 1986 (5.8e-1), Edwards et al. 1978 (6.0e-1)'
+  reason: Evaluations and correlations of literature data, not new measurements.
+- lead: 'Sander 2023 type T: Dasgupta & Dong 1986 (5.6e-1), Chameides 1984 (5.7e-1), Edwards et al. 1975 (5.9e-1)'
+  reason: Thermodynamic calculations from tabulated data, not measurements.
+- lead: 'Sander 2023 type X: Van Krevelen et al. 1949 (6.1e-1, as quoted by Betterton 1992)'
+  reason: Sander did not see the original; no DOI; not found.
+- lead: 'Sander 2023 type ''?'': Dean & Lange 1999, Seinfeld 1986, Hoffmann & Jacob 1984, Bone et al. 1983'
+  reason: 'Handbooks and secondary citations of unknown origin. Sander note 66: the source Bone et al. give contains
+    no data.'
+- lead: 'Sander 2023 type Q: Hayer et al. 2022 (2.9e-1)'
+  reason: Estimate (machine learning).
+- lead: 'Guthrie rows: Wolfenden 1976, 1978, 1983, K(water->gas) 7.70e-4 (status cited)'
+  reason: Wolfenden quotes this value from the literature; it is not his measurement. Primary source not named in
+    the rows. It gives -4.25 kcal/mol.
+- lead: 'Guthrie rows: Betterton 1992 Table 3 (46 and 62 M/atm, cited); Plyasunov & Shock 2003 Table B1 (-10.1 kJ/mol,
+    review, 1 bar/1 molal)'
+  reason: Reviews that repeat literature values.
+- lead: 'Guthrie DGS/FEOH rows (Jorgensen 1993, Chambers 1996, Shao 1998, Xie 2002, Levy 2002, Sandberg 2002, Morgantini
+    1995, Kelly 2005): -4.29 to -4.31 kcal/mol'
+  reason: Computational papers that cite the same compiled experimental value.
+- lead: 'Guthrie row: Aue 1976 Table 1, -2.41 kcal/mol (DGT)'
+  reason: A different standard state (probably 1 atm gas to 1 M), cited from literature; not a new measurement.
+- lead: 'Guthrie rows: Betterton 1997 Table 1 (56.3 mol/(L atm), intrinsic, status cited); Abraham 1994, Famini
+    1999, Raevsky 2003 (log K 3.15, status cited)'
+  reason: Reviews and QSPR papers that repeat literature or compiled values (the log 3.15 is the Abraham value,
+    d8); not new measurements.
+- lead: IUPAC-NIST Solubility Data Series, volume 21 (srdata.nist.gov/solubility/IUPAC/SDS-21)
+  reason: 'Read the volume title page: it covers ammonia, amines, and other gases in organic solvents, not in water.
+    Not relevant to the hydration free energy.'
+resolution_log:
+- finding: 'Verifier missed: Guthrie rows Betterton 1997 (56.3 mol/(L atm)), Abraham 1994, Famini 1999, and Raevsky
+    2003 (log 3.15) not in omitted_leads.'
+  by: verifier
+  resolution: Added to omitted_leads as cited/compiled repeats.
+- finding: 'Verifier missed: IUPAC-NIST Solubility Data Series volume 21 not recorded as an evaluation lead.'
+  by: verifier
+  resolution: 'Checked the NIST page: volume 21 covers ammonia in organic solvents, not water. Added to omitted_leads
+    with that reason.'
+- finding: d4 (Shi 1999) entered at 298.15 K although the uptake experiments cover 260-290 K; sigma understated.
+  by: verifier
+  resolution: Added T_range_K [260, 290] (method v3); sigma 0.40 -> 0.408. Reason states the extrapolation. Status
+    set to unverified for re-check. Consensus unchanged at two decimals.
+- finding: 'd1: slope of the web-summary equation (3400 K) disagrees with Sander''s 3700 K; record it in the open
+    question.'
+  by: verifier
+  resolution: Added to the d1 reason and the open question. No effect on the 298.15 K value.
+- finding: 'd3 (Clegg): quote the abstract''s range ''from 372 to 313 K'' and that it does not say explicitly that
+    the data are from the literature.'
+  by: verifier
+  resolution: Re-read the OSTI abstract. d3 reported and reason now quote the range and the sentence on partial-pressure
+    and heat-of-dilution data. Still pending.
+- finding: d5 (Holzwarth) carries tier A but sources.csv has no tier.
+  by: verifier
+  resolution: Changed d5 to method compiled, tier D (placeholder until the method is known); still pending and unused.
+    No effect on the consensus.
+- finding: 'd7 (Wilhelm): Guthrie 312.7 M/M (-3.40) vs Sander 0.1 (-3.27); the record does not say which is used
+    or why they differ.'
+  by: verifier
+  resolution: d7 reported and reason now give both values, say Sander's is entered, and give the probable cause.
+    Unused either way.
+- finding: 'independent reviewer (minor): d4 is Sander''s extrapolation of a kinetic H; make it pending or enter
+    it at a measured temperature.'
+  by: independent reviewer
+  resolution: Measured temperatures of H are not available (abstract only), so v3 T_range_K is used instead of pending.
+    d4 has no physical reason for exclusion. Without d4 the value would be -4.36 (independent reviewer's check);
+    the recorded value is -4.32 +/- 0.16.
+- finding: 'independent reviewer (note): Hales & Drewes reported anomalies at low concentration with CO2 present
+    (from memory); its intrinsic constant deserves no extra weight.'
+  by: independent reviewer
+  resolution: From memory, no source; not acted on. Recorded as an open question. d1 already carries the tier default
+    sigma only.
+- finding: 'independent reviewer (note): species handling (NH4+ removed in d1, d3; Tsuji and Wilhelm held out) is
+    correct.'
+  by: independent reviewer
+  resolution: No change needed.
+- finding: Cross-record consistency (resolver method notes, pilot 2)
+  by: lead review
+  resolution: d8 abraham1990thermodynamics -> superseded. Hiatt 2013 calibrates against benchmark compounds, so
+    it is grouped as other_cycle (tier C) in every record; untraced compilations that are not used because measured
+    data exist are superseded, and pending is kept for possible measurements awaiting reading.
+provenance:
+  researched_by: research-5 (AI agent); resolved by resolve-5 (v3)
+  date: '2026-12-07'
+  verified_by: verify-5 (AI agent)

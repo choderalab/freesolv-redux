@@ -1,0 +1,204 @@
+mobley_id: mobley_2881590
+iupac: isobutyl nitrate
+smiles: CC(C)CO[N+](=O)[O-]
+status: draft
+cas: 543-29-3
+freesolv:
+  expt: -1.88
+  d_expt: 0.1
+  expt_reference: 10.1021/jp806724u
+  traced_to: kames1992alkyl
+determinations:
+- id: d1
+  source: kames1992alkyl
+  via: sander2023compilation
+  location: Sander (2023) page for CAS 543-29-3 (type M, no temperature note); Guthrie row cites Table 2, p. 87
+  method: direct_partition
+  tier: A
+  reported: Hscp 7.0e-3 mol m-3 Pa-1 at 298.15 K, d ln H / d(1/T) = 5200 K (Sander's rendering of the Kames & Schurath
+    temperature fit)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.007
+    T_K: 298.15
+  dg: -1.691
+  sigma: 0.15
+  used: true
+  reason: Laboratory Henry's law measurement with a fitted temperature dependence (title of the paper; Sander type
+    M with a slope of 5200 K). The paper is paywalled and was not read, so the measured temperature range is not
+    known and no T_range_K is entered. The 298.15 K value of the source's van 't Hoff fit is used, as the README
+    asks. Guthrie's own row carries the same 298 K value (DGT -0.201 kcal/mol = RT ln(0.712 M/atm)), so two compilations
+    agree on it. The apparatus was not confirmed, so the tier A assignment rests on the title and Sander.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-4 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander page for CAS 543-29-3 read today: Kames & Schurath (1992), type M, Hscp 7.0e-3 mol m-3 Pa-1, 5200
+      K, no temperature note. The Guthrie row (Kames 1992, ''Table 2, Page 87'', DGT -0.201147 kcal/mol, final -1.86)
+      supports it independently: DGT equals RT ln(H/[M atm-1]) at 298.15 K with H = 0.712 M/atm = 7.03e-3 mol m-3
+      Pa-1, which is Sander''s 298.15 K value. convert.py reproduces -1.691 with sigma 0.15. The 293.15 K value
+      of the same fit, scaled with dh_hyd_kcal = 0, gives -1.855, which matches the Guthrie final of -1.86 and supports
+      the record''s ''20 °C value'' explanation. The paper is paywalled and no PDF is in primary-pdfs, so the printed
+      table, the method, and the temperature range were not checked. DOI matches on Crossref (J. Atmos. Chem. 15(1),
+      79-95, 1992). Tier A matches sources.csv but rests on an unconfirmed apparatus.'
+- id: d2
+  source: guthrie2009blind
+  via: guthriesolv
+  location: FreeSolv value; Guthrie database row for Kames & Schurath (1992), Table 2, p. 87 (final -1.86 kcal/mol)
+  method: compiled
+  tier: D
+  reported: -1.88 kcal/mol (FreeSolv, from the SAMPL1 overview); the Guthrie database row gives final -1.86 kcal/mol
+  inputs:
+    kind: dg
+    value: -1.88
+  dg: -1.88
+  sigma: 0.6
+  used: false
+  reason: The same Kames & Schurath measurement. The Guthrie value reproduces the 293.15 K value of the fit (Hscp
+    9.4e-3 mol m-3 Pa-1 from 7.0e-3 and 5200 K) scaled by T to 298.15 K, which assumes a zero hydration enthalpy.
+    The same 0.17-0.19 kcal/mol offset from Sander's 298.15 K values appears for the other Kames alkyl nitrates
+    in Guthrie's database (methyl, 1-propyl, 1-butyl). So the FreeSolv value is probably a 20 °C value, not a 25
+    °C value.
+  duplicate_of: d1
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+- id: d3
+  source: hilal2008air
+  via: sander2023compilation
+  location: Sander (2023) page for CAS 543-29-3 (type Q)
+  method: estimate
+  tier: E
+  reported: Hscp 1.6e-2 mol m-3 Pa-1 at 298.15 K (SPARC)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.016
+    T_K: 298.15
+  dg: -2.181
+  sigma: 0.6
+  used: false
+  reason: Computational estimate (SPARC); tier E. Representative of the type Q entries on the Sander page (Keshavarz
+    2022, Duchowicz 2020, Wang 2017, Raventos-Duran 2010, Modarresi 2007), which are all estimates.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: estimate
+- id: d4
+  source: buss2026measurement
+  via: null
+  location: Abstract (Crossref and Europe PMC, PMID 42300015); the H_aq values are in the full text, which was not
+    read
+  method: direct_partition
+  tier: A
+  reported: No H_aq value is printed in the abstract. The abstract gives ln(H_oct/[M atm-1]) = -(12.01 +- 0.85)
+    + (4937 +- 253)/T for octanol (284.65-309.65 K) and an average K_OW = H_oct/H_aq = (1.3 +- 0.1) x 10^2. The
+    entered value, H_aq = 0.727 M/atm at 298.15 K, is inferred as H_oct(298.15 K)/K_OW; it is not a printed number.
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 0.727
+    T_K: 298.15
+  dg: -1.705
+  sigma: 0.15
+  used: false
+  reason: Dynamic gas stripping in a bubble column with GC-ECD, in deionized water, over 284.65-309.65 K (abstract);
+    the authors measured H_aq 'to corroborate literature H_aq values'. This is an independent tier A measurement.
+    The full text (CC BY-NC 3.0) returned HTTP 403 from the publisher, so no printed H_aq was read. The value here
+    is inferred from two abstract numbers, and K_OW is an average over temperature, so it is only a cross-check.
+    It agrees with d1 (-1.69) and not with FreeSolv's -1.88. Pending until the printed H_aq (table and fit) is read.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: abstract
+  exclusion: pending
+flags: []
+rationale: FreeSolv gives -1.88 ± 0.10 kcal/mol (default uncertainty) from the SAMPL1 overview; it traces to the
+  Henry's law measurement of Kames & Schurath (1992). Sander (2023) renders that study as 7.0e-3 mol m-3 Pa-1 at
+  298.15 K with 5200 K, which gives -1.69 kcal/mol, and Guthrie's own row carries the same 298 K value (DGT -0.201
+  kcal/mol). Guthrie's final value (-1.86) instead matches the 20 °C value of the same fit scaled by T, so FreeSolv
+  probably carries a 20 °C value treated as 25 °C; the same offset appears for the other Kames alkyl nitrates. A
+  second direct measurement, Buss et al. (2026, bubble-column stripping at 284.65-309.65 K), is held pending because
+  its printed H_aq was not read; a value inferred from its abstract (-1.71) agrees with Kames. The consensus is
+  the single Kames value, -1.69 ± 0.18 kcal/mol (tier A floor plus the compilation penalty); the 0.19 kcal/mol shift
+  is within 2σ, so the decision is revised_within_uncertainty.
+open_questions:
+- Read Kames & Schurath (1992), Table 2, p. 87 - the printed constants, temperatures, and method (bubble column
+  or stripping), and whether 7.0e-3 mol m-3 Pa-1 at 298.15 K is the printed fit.
+- Hauff et al. (1998) and Luke et al. (1989) measured Henry's law constants of other C1-C5 alkyl nitrates. The current
+  Sander pages (read 2026-12-07) list them for 1-butyl, 2-butyl, and 2-propyl nitrate but neither for isobutyl nitrate.
+  Neither paper was read, so it is not confirmed that they omit isobutyl nitrate.
+- Read Buss et al. (2026), doi:10.1039/d5em00940e (open access, CC BY-NC 3.0; the publisher returned HTTP 403 to
+  this agent). Enter the printed H_aq of isobutyl nitrate (values or fit at 298.15 K) in d4, set it used, and check
+  whether the paper describes the Kames & Schurath apparatus and temperature range.
+omitted_leads:
+- lead: Guthrie database row, EPA HENRYWIN 2.25e-3 atm m3/mol at 25 °C (status cited)
+  reason: Estimate from EPI Suite (tier E); not a measurement.
+- lead: Duchowicz et al. (2020) 4.4e-3 mol m-3 Pa-1 (Sander type '?', note 186, 'experimental value, extracted from
+    HENRYWIN')
+  reason: Second-hand value from the HENRYWIN experimental database with no primary named; probably Kames & Schurath
+    again, so not independent.
+provenance:
+  researched_by: research-4 (AI agent); resolved by resolve-3 (v3)
+  date: '2026-12-07'
+  verified_by: verify-4 (AI agent)
+consensus:
+  value: -1.691
+  sigma: 0.18
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 1
+decision: pending_primary
+systematic: []
+resolution_log:
+- finding: Buss et al. (2026, doi:10.1039/d5em00940e) measured H_aq of isobutyl nitrate by bubble-column stripping
+    at 284.65-309.65 K; the record called Kames & Schurath the only determination and listed no lead.
+  by: verifier
+  resolution: Added as d4 (tier A, new source row buss2026measurement), pending. The full text returned HTTP 403
+    (publisher and web fetch), and Europe PMC has no full text. The abstract prints no H_aq. Rationale updated.
+- finding: Read Buss et al. and enter the printed H_aq; independent reviewer infers about 0.73 M/atm (-1.71 kcal/mol)
+    from H_oct at 298.15 K and K_OW = 130, which supports Kames (-1.69) and not FreeSolv (-1.88).
+  by: independent reviewer
+  resolution: Not resolved in full, because the printed value could not be read. The inference was re-derived from
+    the abstract (H_oct(298.15 K) = 94.5 M/atm, / 130 = 0.727 M/atm, -1.705 kcal/mol) and entered in d4 as a pending
+    cross-check labelled 'inferred, not printed'; it does not enter the consensus. Open question added.
+- finding: Open question 2 (Guthrie DGT) is answered by the row itself; DGT -0.201 kcal/mol = RT ln(0.712 M/atm),
+    the 298 K value of the Kames fit, which supports d1 and the 20 °C explanation.
+  by: verifier
+  resolution: Checked (0.5925 x ln 0.712 = -0.201). Open question removed; the fact is now in d1's reason and in
+    the rationale.
+- finding: Same point as the verifier (open question 2 already answered; update the record).
+  by: independent reviewer
+  resolution: Done with the verifier finding above.
+- finding: d1's reason cites a 1-25 °C range from a web-search summary of an abstract that could not be found (Crossref
+    has no abstract for BF00053611).
+  by: verifier
+  resolution: Removed the range from d1's reason; it now says the measured range is not known. No T_range_K is entered
+    because the range is unknown. d1's value and inputs are unchanged, so its verification stands.
+- finding: The conversion of d1 is right, the Sander page has no other measured entry, and revised_within_uncertainty
+    stays correct with a second concordant value.
+  by: independent reviewer
+  resolution: No change needed. Sander page re-read 2026-12-07, and only Kames & Schurath is type M; all others
+    are Q or '?'.
+- finding: No lead_review entry in provenance; verifier findings did not reach the record (method finding, reviewer
+    1).
+  by: independent reviewer
+  resolution: Every finding is now in this resolution_log. Provenance marks this resolver pass.
+- finding: Hauff (1998) and Luke (1989) open question.
+  by: lead review
+  resolution: Checked the current Sander pages for 1-butyl, 2-butyl, and 2-propyl nitrate (they list Hauff and Luke)
+    and for isobutyl nitrate (lists neither). An old NOAA-hosted copy of Sander's compilation shows a garbled C4H9ONO2
+    row that cannot be assigned to one isomer, so it was not used. The open question is narrowed, not closed.
+- finding: v3 shared-input uncertainty.
+  by: lead review
+  resolution: No input is shared by two used determinations (only d1 is used), so the systematic block is empty.

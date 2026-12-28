@@ -1,0 +1,428 @@
+mobley_id: mobley_1792062
+iupac: 1,2-dibromoethane
+smiles: C(CBr)Br
+status: draft
+cas: 106-93-4
+freesolv:
+  expt: -2.33
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: ashworth1988air
+  via: guthriesolv
+  location: Table 1 (Guthrie row); Sander type M, note 279
+  method: direct_partition
+  tier: A
+  reported: 'H = 0.00065 atm m3 mol-1 at 25 C (Sander: Hscp 1.5e-2 mol m-3 Pa-1, 3900 K)'
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.00065
+    T_K: 298.15
+  dg: -2.15
+  sigma: 0.15
+  used: true
+  reason: EPICS measurement; Sander notes the data come from the Howe et al. (1987) report. Not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row: Ashworth 1988 Table 1, 0.00065 atm m3/mol, KWG, 25 C, measured. Sander row: 1.5e-2 mol m-3
+      Pa-1, 3900 K, type M, note 279 (data from Howe et al. 1987), which is consistent (1/(0.00065*101325) = 0.0152).
+      convert.py gives -2.150/0.150, which matches. Tier A (EPICS) agrees with sources.csv. The paper is paywalled
+      and was not read.'
+- id: d2
+  source: hovorka1997determination
+  via: guthriesolv
+  location: Table 2 (Guthrie row); Sander type M, note 12 (293 K)
+  method: direct_partition
+  tier: A
+  reported: 'Henry constant 2.87 MPa (mole-fraction basis) at 20 C (Sander: Hscp 1.9e-2 mol m-3 Pa-1 at 293 K)'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 28.3247
+    T_K: 293.15
+    dlnH_dinvT_K: 3900
+  dg: -2.16
+  sigma: 0.15
+  used: true
+  reason: Inert gas stripping. Input is 2.87 MPa / 101325 Pa per atm = 28.32 atm (hand unit conversion). Moved from
+    293.15 K to 298.15 K with a measured slope for this solute, d ln H/d(1/T) = 3900 K (Ashworth et al. 1988 EPICS,
+    Sander page CAS 106-93-4), not the generic entropy (method v3). The steeper slopes on Sander's page (5500 K
+    for Hiatt 2013 and Kondoh & Nakajima 1997) give -2.105, 0.055 less negative; this is inside sigma. Not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row: Hovorka 1997, Table 2, 2.87 MPa/mf, KWG, 20 C, measured. Sander row: 1.9e-2, type M, note
+      12 (''Value at T = 293 K''). 2.87e6/101325 = 28.3247 atm. On Sander''s page, Ashworth et al. (1988) carries
+      the slope 3900 K (Burkholder 2015 also gives 3900). Hiatt and Kondoh carry 5500. convert.py gives -2.1597/0.150
+      with 3900 K and -2.1055 with 5500 K; both match the reason. Tier A agrees with sources.csv. The paper was
+      not read, so the level is compilation.'
+- id: d3
+  source: dohnal1999exponential
+  via: sander2023compilation
+  location: Sander 2023 1,2-dibromoethane page, type M, note 12 (293 K)
+  method: direct_partition
+  tier: A
+  reported: Hscp 1.9e-2 mol m-3 Pa-1 at 293 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.019
+    T_K: 293.15
+  dg: -2.109
+  sigma: 0.212
+  used: false
+  reason: 'Exponential saturator, a different gas-liquid partitioning technique from the same laboratory as d2;
+    counted as a separate measurement. Generic temperature shift. Not read. Lead review 2026-12-07: pending: same
+    laboratory and identical 293 K value as d2; whether 1,2-dibromoethane is among the 16 solutes newly measured
+    in this paper is not confirmed.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: 'The number is on Sander''s page (Dohnal & Hovorka 1999, 1.9e-2, note 12, 293 K), and convert.py reproduces
+      -2.109/0.212. I dispute it as a separate measurement. It comes from the same laboratory as d2 and has the
+      identical 293 K value. The abstract says the paper reports 16 aromatic, halocarbon, and oxygenated solutes,
+      but I could not confirm that 1,2-dibromoethane is one of them, or that its value is a new exponential-saturator
+      measurement rather than a comparison with the 1997 inert-gas-stripping value. Set it to used: false, exclusion
+      pending, until the paper is read. Lead review 2026-12-07: set pending as the verifier recommended.'
+  exclusion: pending
+- id: d4
+  source: kondoh1997optimization
+  via: null
+  location: 'Table 3, p. 84 (compound 25): regression coefficients A = 9.950, B = 5208 (ln H = A - B/T, H in m3
+    atm mol-1)'
+  method: direct_partition
+  tier: A
+  reported: Authors' van 't Hoff fit ln H = 9.950 - 5208/T (H in m3 atm mol-1, r2 0.898) over Hc (dimensionless)
+    = 0.017 at 25.4 C, 0.053 at 35 C, 0.074 at 45 C, 0.089 at 55 C, 0.112 at 60 C; at 298.15 K the fit gives H =
+    5.434e-4 m3 atm mol-1
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.00054337
+    T_K: 298.15
+    rel_sigma: 0.29
+    T_range_K:
+    - 298.55
+    - 333.15
+  dg: -2.256
+  sigma: 0.172
+  used: true
+  reason: 'EPICS (headspace GC/MS), full text read by verify-3. Method v3 prefers the source''s own fit to one scattered
+    point: the 25.4 C point (0.017, -2.42) is far below the trend of the other four points, so the authors'' fit
+    at 298.15 K (exp(9.950 - 5208/298.15) = 5.434e-4 atm m3/mol; hand evaluation of the printed equation) is used.
+    298.15 K is 0.4 K below the measured range (T_range_K). rel_sigma 0.29 is the residual standard deviation of
+    ln H of the five printed points about the fit (3 degrees of freedom; computed by resolve-2 from Table 3), because
+    the paper states no Henry-constant precision for this compound (its Fig. 2 shows CVs of about 10-42% at low
+    Hc; the 21% CV on p. 88 is a spike-recovery CV).'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: verify-2 (AI agent)
+    date: '2026-12-07'
+    note: 'J-STAGE PDF Table 3 (p. 84), compound 25, 1,2-Dibromoethane: Hc 0.017 (25.4 C), 0.053, 0.074, 0.089,
+      0.112 (35-60 C); A 9.950, B 5208, r2 0.898; units H: m3 atm mol-1. exp(9.950 - 5208/298.15) = 5.4337e-4. I
+      refitted the five points (H = Hc R T): A 9.933, B 5203, r2 0.898, so the printed fit uses all five points.
+      The residual SD of ln H about the printed fit with 3 dof is 0.288, so rel_sigma 0.29 holds. T_range 298.55-333.15
+      K is right. convert.py gives -2.2557/0.1719, which matches. The level should now be primary. Fig. 2 CVs and
+      the p. 88 spike-recovery CV were not re-checked. Tier A agrees with sources.csv. The value agrees with Sander''s
+      Kondoh entry (1.8e-2).'
+- id: d5
+  source: khalfaoui1994phase
+  via: sander2023compilation
+  location: 'Sander 2023 page, type M, note 33; Guthrie rows: Table 2'
+  method: direct_partition
+  tier: A
+  reported: 'Henry constant 4.44 MPa (mole-fraction basis) at 25 C; 8.95 MPa at 35 C; 9.92 MPa at 50 C (Guthrie
+    rows). Sander: Hscp 1.1e-2 mol m-3 Pa-1, 3000 K, note 33 (low r2)'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 43.8194
+    T_K: 298.15
+  dg: -2.033
+  sigma: 0.15
+  used: false
+  reason: The measurement method is not known (paper not read), Guthrie attributes the same numbers to a different
+    paper (J. Chromatogr. A 1994, 688, 117), and the temperature dependence is erratic (Sander note 33). Pending
+    until the paper is read.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: pending
+- id: d6
+  source: welke1998sorption
+  via: sander2023compilation
+  location: Sander 2023 page, type M
+  method: direct_partition
+  tier: A
+  reported: Hscp 1.3e-2 mol m-3 Pa-1 at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.013
+    T_K: 298.15
+  dg: -2.058
+  sigma: 0.15
+  used: true
+  reason: The abstract (index pages; the ACS page returned 403, read by verify-3) states that the air-water partition
+    coefficients of 50 reference VOCs were measured directly at 25 C by static headspace GC (K_aw 1.94e-4 to 1.66).
+    This supports tier A and 298.15 K. 1,2-Dibromoethane is not named in the abstract; the value is seen only in
+    Sander's two-figure entry (type M). Treated as in the chloropicrin record (mobley_2481002 d3, used). Not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander: Welke et al. (1998) 1.3e-2, type M. convert.py gives -2.058/0.150, which matches. The abstract
+      (via index pages; the ACS page returned 403) says the authors measured air-water partition coefficients directly
+      at 25 C by static headspace GC (Kaw from 1.94e-4 to 1.66). This supports tier A on its own evidence. The reason
+      should cite this, not ''as in the chloropicrin record''.'
+- id: d7
+  source: hiatt2013determination
+  via: sander2023compilation
+  location: Sander 2023 page, type M
+  method: other_cycle
+  tier: C
+  reported: Hscp 1.7e-2 mol m-3 Pa-1 at 298.15 K (5500 K)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.017
+    T_K: 298.15
+  dg: -2.217
+  sigma: 0.4
+  used: true
+  reason: 'Headspace method calibrated with internal standards of benchmark Henry constants: tier C per curation/README.md.
+    Not read.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-3 (AI agent)
+    date: '2026-12-07'
+    note: 'Sander: Hiatt (2013) 1.7e-2, 5500 K, type M. convert.py gives -2.217/0.400, which matches. Tier C (benchmark-calibrated
+      headspace) follows the README. However, the method field says direct_partition; ''other'' would be more accurate.
+      Tier C also conflicts with the existing records mobley_282648 and mobley_4364398, which use tier A for this
+      source.'
+- id: d8
+  source: abraham1990thermodynamics
+  via: guthriesolv
+  location: Guthrie row (Abraham 1990)
+  method: compiled
+  tier: D
+  reported: log K_w (water/gas) = 1.71 at 25 C
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 1.71
+    T_K: 298.15
+  dg: -2.333
+  sigma: 0.6
+  used: false
+  reason: Compilation (log K_w = 1.71 gives -2.33 kcal/mol, the value FreeSolv takes from Rizzo et al. 2006); its
+    primary source was not traced. Tier D is used only when no tier A-C value exists; here traceable measurements
+    are entered directly. Category superseded, as in the other records that cite this compilation.
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: superseded
+- id: d9
+  source: rizzo2006estimation
+  via: guthriesolv
+  location: Table S1 (Guthrie row)
+  method: compiled
+  tier: D
+  reported: -2.33 kcal/mol at 25 C
+  inputs:
+    kind: dg
+    value: -2.33
+    standard_state: 1M/1M
+  dg: -2.33
+  sigma: 0.6
+  used: false
+  reason: FreeSolv's cited source; a compilation matching Abraham et al. (1990).
+  duplicate_of: d8
+  verification:
+    status: unverified
+    level: compilation
+  exclusion: duplicate
+- id: d10
+  source: horvath1999iupac
+  via: null
+  location: 'Solubility: IUPAC-NIST SDS 67, system 49, evaluation and Table 1, p. 551-552. Vapor pressure: NIST
+    WebBook C106934 Antoine parameters (Stull 1947, 246-404.7 K)'
+  method: vp_solubility
+  tier: B
+  reported: Tentative solubility 100 w1 = 0.391 (10^4 x1 = 3.763) at 298.15 K; smoothing-equation SD 3.72e-2 (mass
+    %). Antoine log10(P/bar) = 7.36914 - 4101.146/(T + 153.034) gives 0.01903 bar at 298.15 K
+  inputs:
+    kind: vp_solubility
+    S: 3.9
+    S_units: g_L
+    MW: 187.86
+    S_T_K: 298.15
+    P: 1.903
+    P_units: kPa
+    P_T_K: 298.15
+    rel_sigma: 0.095
+  dg: -1.954
+  sigma: 0.056
+  used: false
+  reason: 'Tier B check requested by the independent reviewer review. Solubility: the IUPAC evaluation (Horvath,
+    read in full) fits ten laboratories over 273-348 K; 0.391 g per 100 g solution is entered as 3.90 g/L (hand
+    conversion with a solution density of 0.997 kg/L; error below 0.5%). rel_sigma 0.095 is the smoothing SD relative
+    to the 298 K value. Vapor pressure: the only value found is NIST''s Antoine fit to Stull (1947), itself a compilation;
+    the measured 273-298 K data of Call (1957, static and dynamic methods, abstract) are paywalled and not read.
+    The result (-1.95) is 0.2-0.3 kcal/mol less negative than every direct value, so the vapor pressure is suspect.
+    Pending until a measured vapor pressure near 298 K is read.'
+  duplicate_of: null
+  verification:
+    status: unverified
+    level: compilation
+    note: 'resolve-2: new determination, not used.'
+  exclusion: pending
+consensus:
+  value: -2.161
+  sigma: 0.099
+  method: random_effects_hk
+  birge_ratio: 0.404
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  - C
+  n: 5
+decision: revised_within_uncertainty
+flags: []
+rationale: FreeSolv gives -2.33 +/- 0.60 kcal/mol from Rizzo et al. (2006), which matches the compiled log K_w =
+  1.71 of Abraham et al. (1990); its primary source is not known. Four direct air-water studies (EPICS, inert gas
+  stripping, static headspace, and the van 't Hoff fit of an EPICS headspace study) and one calibrated-headspace
+  value give -2.06 to -2.26 kcal/mol; the exponential-saturator value is pending because it may repeat the inert-gas-stripping
+  value. The consensus is -2.16 +/- 0.10 kcal/mol, less negative than FreeSolv but well within its uncertainty,
+  so the value is revised within uncertainty with a much smaller sigma. A vapor pressure + solubility check is pending
+  because no measured vapor pressure near 25 C was read.
+open_questions:
+- 'Khalfaoui & Newsham (1994, Fluid Phase Equilib. 98, 213): method and the 25 C value (4.44 MPa?) need the paper;
+  Guthrie cites J. Chromatogr. A 688, 117 for the same rows.'
+- Ashworth et al. (1988) and Hovorka & Dohnal (1997) were entered from Guthrie rows; their fitted 298.15 K values
+  should be checked in the papers.
+- 'Dohnal & Hovorka (1999): confirm whether 1,2-dibromoethane is a new measurement in this paper (then it could
+  be used) or a repeat of the 1997 value.'
+- Call (1957, J. Sci. Food Agric. 8, 81, doi 10.1002/jsfa.2740080204) measured the vapor pressure at 0-25 C (abstract).
+  Read it to complete the tier B check d10. The independent reviewer's handbook values (about 1.5 kPa and 4.15 g/L,
+  from memory) are not sourced and were not used.
+- 'Welke et al. (1998): confirm that 1,2-dibromoethane is among the 50 VOCs measured (the abstract does not list
+  them).'
+- 'Kondoh & Nakajima (1997): the 25.4 C point is far below the trend of the 35-60 C points. Whether it reflects
+  a measurement problem is not stated in the paper.'
+omitted_leads:
+- lead: Burkholder et al. 2015 and 2019 (JPL), Brockbank 2013 (type L)
+  reason: Evaluations of the primary data entered here.
+- lead: 'Mackay & Shiu 1981 (Guthrie: 0.032 kPa m3/mol, review); Mackay et al. 1993 and 2006, Hine & Mookerjee 1975
+    (type V); Yaws 2003, Goldstein 1982 (type X); HSDB (C); Pankow 1988 (cited)'
+  reason: Compilations or vapor pressure/solubility ratios in reviews; not separate measurements.
+- lead: Kondoh & Nakajima 1997 individual points at 25.4-60 C
+  reason: Same study as d4; the authors' fit through all five points is used, not single points.
+- lead: Khalfaoui & Newsham 1994 Table 5 and Kojima 1997 limiting activity coefficients (2340 at 25 C)
+  reason: Derived from the same measurement as d5.
+- lead: Guthrie rows citing Cabani 1981, Cramer 1991, Hou 2002, Plyasunov 2003 (DGT), Famini, Raevsky, Katritzky,
+    Yaffe, Brennan 1998, EPA HENRYWIN
+  reason: Compilations, QSPR, or estimates.
+- lead: 'Tier B route: Guthrie aqueous-solubility rows (Deno 1960, Gerstl 1987, Goring 1967, Kenaga 1980, Mackay
+    1981, Makar 2003, QSPR sets)'
+  reason: All are 'cited' in Guthrie. The IUPAC-NIST SDS 67 evaluation of ten laboratories is used instead in d10.
+- lead: Howe et al. (1987) solubility at 303.15 K (IUPAC SDS 67)
+  reason: Rejected by the IUPAC evaluator (its temperature dependence contradicts the other data). Whether this
+    is the same Howe et al. report that Sander names as the source of the Ashworth EPICS value (d1) is not confirmed;
+    it is a solubility, not an air-water measurement, so it does not affect d1.
+resolution_log:
+- finding: Kondoh & Nakajima's single 25.4 C point (d4) was used instead of the authors' fit; the README prefers
+    the source's fit.
+  by: verifier; independent reviewer
+  resolution: Fixed. d4 now uses the authors' fit at 298.15 K (-2.256) with rel_sigma 0.29 from the residual scatter
+    of the five points (sigma 0.172) and T_range_K 298.55-333.15. Marked unverified for re-check.
+- finding: Add a vapor-pressure + solubility (tier B) check; independent reviewer quoted handbook values of 1.5
+    kPa and 4.15 g/L from memory.
+  by: independent reviewer
+  resolution: 'Partly done. The independent reviewer values were not used (no source). A measured solubility was
+    traced: IUPAC-NIST SDS 67 (Horvath 1999), 0.391 mass % at 298.15 K from ten laboratories. The only vapor pressure
+    found is NIST''s Antoine fit to Stull (1947), a compilation; it gives -1.95, which disagrees with all direct
+    values. Entered as d10, pending until Call (1957) is read. Open question added.'
+- finding: Rationale is stale (five direct measurements including the exponential saturator; consensus uses four
+    tier A and one tier C).
+  by: independent reviewer; verifier
+  resolution: Rewritten from the new consensus block; it now names the studies actually used and says why d3 is
+    pending.
+- finding: Ashworth and Hovorka agree between laboratories (Ashworth regression from memory); the Hpx conversion
+    of d2 is right; hydrolysis is negligible.
+  by: independent reviewer
+  resolution: No change. The agreement claim is from memory and is not used; the conversion check agrees with the
+    record.
+- finding: d3 (Dohnal & Hovorka 1999) is probably not independent of d2.
+  by: verifier
+  resolution: 'Already applied by the lead review: d3 is used: false, exclusion pending. Open question kept.'
+- finding: Source tiers for hiatt2013determination, welke1998sorption, and kondoh1997optimization were not fixed
+    in sources.csv; Hiatt tier C conflicts with tier A in mobley_282648 and mobley_4364398.
+  by: verifier
+  resolution: 'Resolved upstream: sources.csv now fixes Hiatt C, Welke A, Kondoh A, and mobley_282648, mobley_4364398,
+    and mobley_1650157 all use tier C for Hiatt. No change here.'
+- finding: d6 (Welke) reason says 'tier as in the chloropicrin record'; cite the abstract instead.
+  by: verifier
+  resolution: 'Fixed: the reason cites the abstract (50 VOCs, static headspace GC at 25 C) and says the compound
+    is not named in it.'
+- finding: Welke (1998) is used for chloropicrin and here but pending for pyridine for the same unanswered question.
+  by: independent reviewer (method)
+  resolution: Kept used here, consistent with mobley_2481002 (chloropicrin), where the abstract evidence was accepted.
+    The pyridine record (mobley_296847) is outside this batch; the inconsistency is reported in the method notes.
+- finding: d7 (Hiatt) has method direct_partition but tier C; method 'other' would be more accurate.
+  by: verifier
+  resolution: 'Not changed, for consistency: mobley_282648, mobley_4364398, and mobley_1650157 enter Hiatt as direct_partition,
+    tier C. The method field describes the physical measurement (headspace partition); the tier records the benchmark
+    calibration. With one tier C value the method-split rule is not affected.'
+- finding: 'd4 reason: cite the authors'' %CV or justify the point over the fit.'
+  by: verifier
+  resolution: Superseded by the switch to the fit. The 21% CV on p. 88 is a spike-recovery CV (sources.csv note),
+    so it is not used; the sigma comes from the fit residuals.
+- finding: 'Rationale: ''four laboratories'' not established; Ashworth''s value comes from the Howe et al. (1987)
+    report; check that no other used value derives from it.'
+  by: verifier
+  resolution: 'Checked: Hovorka (inert gas stripping), Welke (static headspace), Kondoh (EPICS headspace), and Hiatt
+    (calibrated headspace) are separate studies with their own methods; none cites Howe as its data source on Sander''s
+    page. The rationale now names studies, not laboratories. The Howe 1987 solubility rejected by IUPAC is listed
+    in omitted_leads.'
+- finding: Abraham 1990 row (d8) has exclusion 'duplicate' with duplicate_of null.
+  by: verifier
+  resolution: Changed to exclusion superseded, duplicate_of null, matching mobley_282648, mobley_1650157, mobley_2146331,
+    mobley_3727287, and mobley_3968043.
+- finding: 'Method v3: use a measured slope for temperature shifts where one exists.'
+  by: lead review (v3)
+  resolution: d2 (293.15 K) now uses Ashworth's 3900 K slope from Sander; the alternative 5500 K slopes move it
+    by 0.055, inside sigma.
+- finding: Cross-record consistency (resolver method notes, pilot 2)
+  by: lead review
+  resolution: d7 Hiatt method -> other_cycle. Hiatt 2013 calibrates against benchmark compounds, so it is grouped
+    as other_cycle (tier C) in every record; untraced compilations that are not used because measured data exist
+    are superseded, and pending is kept for possible measurements awaiting reading.
+provenance:
+  researched_by: research-3 (AI agent); resolved by resolve-2 (v3)
+  date: '2026-12-07'
+  verified_by: verify-2 (AI agent)
+  lead_review: Claude (lead reviewer), 2026-12-07

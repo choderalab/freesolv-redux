@@ -1,0 +1,293 @@
+mobley_id: mobley_1034539
+iupac: 1,2,3,4-tetrachloro-5-(3,4-dichlorophenyl)benzene
+smiles: c1cc(c(cc1c2cc(c(c(c2Cl)Cl)Cl)Cl)Cl)Cl
+status: draft
+cas: 38380-08-4
+freesolv:
+  expt: -3.04
+  d_expt: 0.1
+  expt_reference: 10.1007/s10822-012-9568-8
+  traced_to: fang2006airwater
+determinations:
+- id: d1
+  source: fang2006airwater
+  via: guthriesolv
+  location: Table 1, p. 5416 (Guthrie row); Sander 2023 type M
+  method: direct_partition
+  tier: A
+  reported: 'H = 14.8 Pa m3/mol at 25 C (Sander: Hscp 6.8e-2 mol/(m3 Pa) at 298.15 K)'
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 14.8
+    T_K: 298.15
+  dg: -3.034
+  sigma: 0.15
+  used: true
+  reason: 'Modified gas-purging measurement (abstract, PubMed 16878876: 4 non-ortho and 8 mono-ortho congeners,
+    5.6-21.8 Pa m3/mol, average precision 13%). Sander''s 6.8e-2 mol/(m3 Pa) equals 14.7 Pa m3/mol, which agrees.
+    The 13% average precision (0.08 kcal/mol) and Guthrie''s error column (1.0064 Pa m3/mol, 7%) are both below
+    the tier default, so the tier default sigma is kept until Table 1 gives the congener''s own SD. Paper not read
+    (paywalled).'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-6 (AI agent)
+    date: '2026-12-07'
+    note: 'Guthrie row [Fang, 2006 #512] Table 1 p. 5416: 14.8 Pa m3/mol, KWG, 25 C, measured, final -3.04 kcal/mol.
+      Sander 2023 (CAS 38380-08-4) lists Fang et al. (2006) type M at 6.8e-2 mol/(m3 Pa), which is 14.7 Pa m3/mol.
+      The PubMed abstract (PMID 16878876) confirms the modified gas-purging method, 4 non-ortho and 8 mono-ortho
+      congeners (PCB 156 is mono-ortho), a range of 5.6-21.8 Pa m3/mol, and an average precision of 13%. The abstract
+      does not give the PCB 156 number or the temperature. convert.py gives -3.034, sigma 0.150. Tier A matches
+      sources.csv.'
+- id: d2
+  source: tenhulscher2006henry
+  via: null
+  location: NIST TRC ThermoML record for doi 10.1021/je0500835, data set for 2,3,3',4,4',5-hexachlorobiphenyl
+  method: direct_partition
+  tier: A
+  reported: H = 3.1 kPa dm3/mol (= Pa m3/mol) at 293.15 K, gas purge; expanded uncertainty 2.5 (95%, compiler)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 3.1
+    T_K: 293.15
+    dlnH_dinvT_K: 13000
+    compiler_rel_sigma: 0.411
+  dg: -3.52
+  sigma: 0.239
+  used: true
+  reason: 'Gas-purge measurement at 20 C; the abstract says this is the first published H for this congener. The
+    shift to 25 C uses Sander''s slope for PCB 156, d ln H/d(1/T) = 13000 K (Bamford et al. 2002). That slope comes
+    from Bamford''s enthalpy-entropy model fitted to measured congeners, not from a measurement of PCB 156, but
+    it is the only slope for this solute (the generic entropy shift would give -3.76 instead of -3.52; Bamford''s
+    abstract gives 10-169 kJ/mol for PCB enthalpies of phase change). The ThermoML expanded uncertainty (2.5 on
+    3.1 Pa m3/mol, 95%, evaluated by the data-file compiler) is kept as a floor: compiler_rel_sigma = 2.5/3.1/1.96
+    = 0.411. Paper not read (paywalled).'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: verify-6 (AI agent)
+    date: '2026-12-07'
+    note: 'NIST TRC ThermoML XML for 10.1021/je0500835, data set 10: compound 10 is 2,3,3'',4,4'',5-hexachlorobiphenyl.
+      Its InChI matches the record''s SMILES (PCB 156). The data set gives a Henry''s law constant (amount concentration
+      scale) of 3.1 kPa dm3/mol at 293.15 K by gas purge, with a combined expanded uncertainty of 2.5. The evaluator
+      is ''Data file compiler'', by propagation of evaluated standard uncertainties, at 95% confidence. compiler_rel_sigma
+      = 2.5/3.1/1.96 = 0.411, which is correct. The ThermoML abstract confirms gas purge at 20 C, and that PCB 156
+      is one of the four congeners with no earlier published H. Sander''s CAS 38380-08-4 page lists Bamford et al.
+      (2002) type M at 2.9e-2 mol/(m3 Pa) with d ln H/d(1/T) = 13000 K, so the slope input is correct. convert.py
+      gives -3.520 and sigma 0.239, which matches. Tier A matches sources.csv (gas purge is direct partition). The
+      number comes from the ThermoML data file, not the paper, so this is compilation level. One caveat: the slope
+      is not the only one for this solute (see record_issues). With Paasivirta & Sinkkonen''s 6200 K slope, the
+      result is -3.750.'
+- id: d3
+  source: murphy1983physical
+  via: shiu1986critical
+  location: Shiu & Mackay (1986) Table 5, ref. 64; Sander 2023 lists Murphy et al. (1983a, EPA report) type M
+  method: compiled
+  tier: D
+  reported: 'H = 88.15 Pa m3/mol at 25 C (Shiu & Mackay 1986); Sander: Hscp 1.1e-2 mol/(m3 Pa)'
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 88.15
+    T_K: 298.15
+  dg: -1.977
+  sigma: 0.6
+  used: false
+  reason: 'The primary was not found: Shiu & Mackay (1986) cite a 1983 book chapter, and Sander cites the same group''s
+    EPA report (EPA/600/D-83/097) with note 24, "value at room temperature". The method is not known. The value
+    is 6 times Fang et al. and 28 times ten Hulscher et al. Not used until the method is known.'
+  duplicate_of: null
+  verification:
+    status: unverified
+  exclusion: pending
+- id: d4
+  source: bamford2002using
+  via: sander2023compilation
+  location: Sander 2023 entry for CAS 38380-08-4 (type M)
+  method: compiled
+  tier: D
+  reported: Hscp 2.9e-2 mol/(m3 Pa) at 298.15 K, d ln H / d(1/T) = 13000 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.029
+    T_K: 298.15
+  dg: -2.533
+  sigma: 0.6
+  used: false
+  reason: The abstract (OpenAlex record of doi 10.1021/es020599y) says the paper measured H at 11 C for 61 congeners
+    and modeled the temperature dependence of the remaining congeners from an enthalpy-entropy relationship. Whether
+    PCB 156 was among the 61 is not known, and Sander's 298 K value is in any case an extrapolation with a modeled
+    slope. Not used until the paper is read.
+  duplicate_of: null
+  verification:
+    status: unverified
+  exclusion: pending
+- id: d5
+  source: burkhard1985henry
+  via: sander2023compilation
+  location: Sander 2023 entry for CAS 38380-08-4 (type V)
+  method: estimate
+  tier: E
+  reported: Hscp 5.7e-2 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.057
+    T_K: 298.15
+  dg: -2.933
+  sigma: 0.6
+  used: false
+  reason: Calculated for all 209 congeners from estimated properties; Shiu & Mackay (1986) describe these as computer-generated,
+    not experimental.
+  duplicate_of: null
+  verification:
+    status: unverified
+  exclusion: estimate
+- id: d6
+  source: shiu1986critical
+  via: null
+  location: Table 5 (selected value)
+  method: compiled
+  tier: D
+  reported: Selected H = 88 +/- 40 Pa m3/mol at 25 C
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 88.0
+    T_K: 298.15
+  dg: -1.978
+  sigma: 0.6
+  used: false
+  reason: Review value; it is the single Murphy et al. (1983) measurement (d3).
+  duplicate_of: d3
+  verification:
+    status: unverified
+  exclusion: duplicate
+- id: d7
+  source: geballe2012sampl3
+  via: guthriesolv
+  location: SAMPL3 data set (value as in FreeSolv); Guthrie row for Fang et al. gives -3.04 kcal/mol
+  method: compiled
+  tier: D
+  reported: -3.04 kcal/mol
+  inputs:
+    kind: dg
+    value: -3.04
+  dg: -3.04
+  sigma: 0.6
+  used: false
+  reason: FreeSolv's cited source is a compilation. Its value equals the conversion of Fang et al. (d1) in the Guthrie
+    database (final column -3.04 kcal/mol).
+  duplicate_of: d1
+  verification:
+    status: unverified
+  exclusion: duplicate
+consensus:
+  value: -3.241
+  sigma: 0.442
+  method: random_effects_hk
+  birge_ratio: 1.54
+  tau: 0.261
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 2
+decision: pending_primary
+flags:
+- solid
+- hydrophobic_adsorption
+rationale: 'FreeSolv gives -3.04 +/- 0.10 kcal/mol from the SAMPL3 overview; the value is the gas-purge Henry constant
+  of Fang et al. (2006), 14.8 Pa m3/mol at 25 C (-3.03 kcal/mol). A second gas-purge study, ten Hulscher et al.
+  (2006), measured 3.1 Pa m3/mol at 20 C, which gives -3.52 kcal/mol at 25 C with Sander''s slope for this congener.
+  The two direct measurements differ by a factor of about 3 at a common temperature; for a solute this hydrophobic
+  adsorption and incomplete stripping can bias gas-purge methods. Murphy et al. (1983) and Bamford et al. (2002)
+  stay pending because the method or measured temperature for this congener is unknown, and Burkhard et al. (1985)
+  is a calculation. The random-effects consensus is -3.24 +/- 0.44 kcal/mol: the value moves by 0.20 kcal/mol, within
+  the uncertainty, and FreeSolv''s 0.10 kcal/mol uncertainty is far too small for this congener.'
+open_questions:
+- Read Fang et al. (2006) Table 1 and ten Hulscher et al. (2006) to confirm the PCB 156 values, temperatures, and
+  stated replicate uncertainties (both paywalled).
+- Was PCB 156 among the 61 congeners measured at 11 C by Bamford et al. (2002)? If yes, its measured value could
+  be entered as a determination at the measured temperature with the slope.
+- What method gave Murphy et al.'s (1983) 88 Pa m3/mol at room temperature? Shiu & Mackay (1986) note large discrepancies
+  between studies for the higher chlorinated congeners.
+- Did Brunner et al. (1990; 58 congeners in a technical mixture) or Dunnivant et al. (1988; 17 congeners) measure
+  PCB 156? Sander's PCB 156 page lists neither, and ten Hulscher et al. (2006) call their value the first published
+  one, but the congener lists were not read.
+- The independent reviewer recalled (from memory of Li et al. 2003, not sourced) that adjusted values for the neighboring
+  mono-ortho congeners PCB 105 and 118 are about 10-20 Pa m3/mol, which would favor Fang et al.; this needs a source
+  before it is used.
+omitted_leads:
+- lead: 'Guthrie row: Shiu 1986 #876, Table 5, 88 (Pa m3)/mol, status review'
+  reason: Entered as d6 (duplicate of d3); listed here only to note that the Guthrie row is the same review value.
+- lead: 'Guthrie row: Fischer 1992 #517, Table 1, -log(p/Pa) 3.68 (subcooled liquid vapor pressure), cited'
+  reason: Subcooled-liquid vapor pressure from a compilation; no measured solid sublimation pressure or liquid solubility
+    was found to pair with it, and mixing phases is not allowed.
+- lead: 'Shiu & Mackay (1986) Table 5: vapor pressure 0.000215 Pa (ref. 59, Bidleman)'
+  reason: GC retention-time vapor pressure of the subcooled liquid; no matching liquid solubility, so no vapor pressure
+    + solubility cycle.
+- lead: 'Guthrie AQSOL rows (Huuskonen 2000, Kuhne 1995, Puri 2003, Ruelle 1997, Wang 2007: log S -7.82; Gao 2008,
+    Klopman 2001), all status cited'
+  reason: Compiled solubilities without a traced primary measurement, and no measured solid vapor pressure to pair
+    with them.
+- lead: 'Brunner et al. 1990, Environ. Sci. Technol. 24, 1751 (doi 10.1021/es00081a021): dynamic method, 58 congeners
+    of a technical PCB mixture (abstract)'
+  reason: Not known whether PCB 156 is among the congeners; Sander's PCB 156 page does not list this paper. Pending.
+- lead: 'Dunnivant et al. 1988, Environ. Sci. Technol. 22, 448 (doi 10.1021/es00169a013): experimental H for 17
+    congeners'
+  reason: Congener list not read (no abstract online); Sander's PCB 156 page does not list this paper. Pending.
+resolution_log:
+- finding: 'Verifier missed: check whether Brunner et al. 1990 or Dunnivant et al. 1988 measured PCB 156.'
+  by: verifier
+  resolution: 'Crossref and OpenAlex checked: Brunner measured 58 congeners in a technical mixture; Dunnivant measured
+    17 congeners (no abstract). Neither congener list could be read, and Sander''s PCB 156 page lists neither. Added
+    both to omitted_leads and an open question.'
+- finding: 'Verifier: the generic-entropy shift of d2 (20 to 25 C) is uncertain for PCBs; Bamford''s 13000 K slope
+    gives -3.51.'
+  by: verifier
+  resolution: d2 now uses Sander's slope for PCB 156 (dlnH_dinvT_K 13000, Hcp basis) and gives -3.52; the reason
+    says the slope is modeled. The rationale says so.
+- finding: 'Verifier: d2 precision; ThermoML 95% uncertainty 2.5 on 3.1 suggests a large replicate SD; the default
+    sigma probably understates it.'
+  by: verifier
+  resolution: 'Applied v3 compiler-error floor: compiler_rel_sigma 0.411 (2.5/3.1/1.96). d2 sigma is now 0.239.
+    Paper SD still to be read (open question).'
+- finding: 'Verifier: d1 sigma; cite the PubMed abstract (16878876), not an abstract mirror, and say the tier default
+    is kept until the paper is read.'
+  by: verifier
+  resolution: 'd1 reason rewritten: cites PubMed 16878876 and states why the tier default is kept. Value unchanged,
+    so the existing verification is kept.'
+- finding: 'Verifier: d3 says temperature not known; Sander note 24 says room temperature.'
+  by: verifier
+  resolution: d3 reason updated.
+- finding: 'Verifier: revised_within_uncertainty is mechanically right; the main effect is on the uncertainty.'
+  by: verifier
+  resolution: No change needed; the rationale says so with the recomputed numbers.
+- finding: 'independent reviewer (minor): the generic entropy shift understates the temperature dependence of a
+    hexachlorobiphenyl; carry a class enthalpy, not the default.'
+  by: independent reviewer
+  resolution: Fixed with the solute-specific Sander slope (13000 K), the upper end of the reviewer's range. A class
+    enthalpy range could not be sourced; the remaining slope uncertainty is inside d2's 0.24 sigma.
+- finding: 'independent reviewer (note): the factor-of-3 disagreement is typical for log Kow > 7 (adsorption bias);
+    Fang is closer to neighboring congeners (Li et al. 2003, from memory).'
+  by: independent reviewer
+  resolution: Added the hydrophobic_adsorption flag and a sentence in the rationale. The Li et al. claim is from
+    memory and unsourced, so it is recorded as an open question and not acted on.
+- finding: 'independent reviewer (note): compound identity is PCB 156; holding Murphy and Bamford pending is right.'
+  by: independent reviewer
+  resolution: No change needed. d4 reason now cites the Bamford abstract.
+- finding: 'Method v3: consistent treatment of sources; unread-vs-read rule.'
+  by: lead review
+  resolution: 'fang2006airwater and tenhulscher2006henry are cited only in this record. Both used values are compilation-level,
+    so the unread-vs-read rule does not apply; d3 (tier D) is already pending. No systematic term: the two values
+    share no input.'
+provenance:
+  researched_by: research-6 (AI agent); resolved by resolve-6 (v3)
+  date: '2026-12-07'
+  verified_by: verify-6 (AI agent)
