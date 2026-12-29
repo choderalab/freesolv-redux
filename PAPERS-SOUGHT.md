@@ -10,25 +10,26 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: origins of FreeSolv's values for the proposed changes
 
 These are the papers that FreeSolv's numbers for the proposed changes come from, or that lead back to the original
-experiment. None has been read yet. Tried on 2026-12-29: RSC offers Abraham 1994 only for purchase, ACS needs a
-new MSK sign-in, and the Springer download of Cabani 1981 did not save a file.
+experiment. Abraham 1994, Cabani 1981, Hine and Weimar 1965, Brower 1969 and Abraham 1985 were obtained and read on
+2026-12-29, and they named the papers marked "new" below.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
 | Rizzo 2006 (with its supporting information) | FreeSolv cites it for 34 of the 45 proposals. We know its values only from Guthrie's database | 10.1021/ct050097l |
-| Abraham 1994 | Lists 30 of the values; its own sources are unknown to us | 10.1039/P29940001777 |
-| Cabani 1981 | Lists 18 of the values; its own sources are unknown to us | 10.1007/BF00646936 |
 | Guthrie 2009 (SAMPL1) | Heptachlor, endosulfan alpha and the two butyl nitrates | 10.1021/jp806724u |
 | Mobley 2007 | Phenol, triethylphosphate and quinone | 10.1021/jp0667442 |
-| Abraham 1985, *J. Med. Chem.* 28, 865 | Tetrachloroethylene and *trans*-1,2-dichloroethylene | 10.1021/jm00145a004 |
-| Hine and Weimar 1965 | Acetonitrile, and the solubility behind 2-isopropoxypropane | 10.1021/JA01093A018 |
 | Geballe and Guthrie 2012 (SAMPL3) | 1,1,2,2-tetrachloroethane | 10.1007/s10822-012-9568-8 |
 | Irmann 1965 | Solubilities behind 1,1,2,2-tetrachloroethane and CFC-113 | 10.1002/cite.330370802 |
 | Deno and Berkheimer 1960 | Solubility behind chloroethane | 10.1021/je60005a001 |
+| Wilhelm, Battino and Wilcock 1977 (new) | Chloroethylene and chlorodifluoromethane; Cabani took both from this review | 10.1021/cr60306a003 |
+| Parsons, Rochester and Wood 1971 (new) | Phenol | 10.1039/J29710000533 |
+| Signer, Arm and Daeniker 1969 (new) | Diethyl ether | 10.1002/hlca.19690520816 |
+| Cabani, Mollica and Lepori 1978 (new) | 2-butoxyethanol | 10.1039/F19787402667 |
+| Leahy et al. 1992 (new), *J. Chem. Soc., Perkin Trans. 2*, 723 | Water-alkane partition coefficients behind five phenols and triethyl phosphate | not looked up yet |
+| Campbell, Laurene and Clark 1952 (new), *J. Am. Chem. Soc.* 74, 6193 | Solubility behind 2-isopropoxypropane | not looked up yet |
 | Rochester and Symonds 1973 | 2,2,2-trifluoroethanol; FreeSolv cites it directly | 10.1039/F19736901577 |
 | Fredenhagen and Liebster 1932 | Acetic acid; Butler and Ramchandani (1935) took the number from it | 10.1515/zpch-1932-16234 |
 | Bordner 2002 | Acetonitrile; FreeSolv cites it | 10.1021/jp0264477 |
-| Brower 1969, *J. Phys. Chem.* 73, 207 | Cyclohexanone | 10.1021/j100721a033 |
 | Abraham and Nasehzadeh 1981, *J. Chem. Thermodyn.* 13, 549 | Triethylamine. MSK does not subscribe; the abstract says the Gibbs energies come from literature data | 10.1016/0021-9614(81)90110-5 |
 | de Maré 1973 | Vapor pressure behind benzaldehyde | 10.1016/S0021-9614(73)80044-8 |
 | Marsh and Pemberton 1980 | Formaldehyde. National Physical Laboratory, Report Chem. 111 | none; a library request may be needed |
@@ -57,7 +58,6 @@ Several older papers turned out to be free to read in a browser: the six Guthrie
 | Morrison, Billett. The salting-out of non-electrolytes. Part II. *J. Chem. Soc.* 1952, 3819-3822. [10.1039/JR9520003819](https://doi.org/10.1039/JR9520003819) | 5 data |
 | Cabani, Conti, Lepori. Aqueous dilute solutions of organic compounds. Part 1. Cyclic amines. *Trans. Faraday Soc.* 1971, 67, 1933-1942. [10.1039/TF9716701933](https://doi.org/10.1039/TF9716701933) | 3 data |
 | Rochester, Symonds. Thermodynamic studies of fluoroalcohols. Part 3. *J. Chem. Soc., Faraday Trans. 1* 1973, 69, 1577. [10.1039/F19736901577](https://doi.org/10.1039/F19736901577) | 2 cited |
-| Abraham, Andonian-Haftvan, Whiting, Leo, Taft. Hydrogen bonding. Part 34. *J. Chem. Soc., Perkin Trans. 2* 1994, 1777. [10.1039/P29940001777](https://doi.org/10.1039/P29940001777) | 2 cited |
 | Parsons, Rochester, Wood. Effect of 4-substitution on the thermodynamics of hydration of phenol and the phenoxide anion. *J. Chem. Soc. B* 1971, 533. [10.1039/J29710000533](https://doi.org/10.1039/J29710000533) | 1 cited |
 
 ## 3. Unpublished, or reference unclear
