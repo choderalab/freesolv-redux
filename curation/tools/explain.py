@@ -289,7 +289,7 @@ def explain(rec: dict) -> dict:
         papers = len({d["source"] for d in used})
         rd = len({d["source"] for d in used if level(d) in READ})
         txt = (f"{len(side)} of the {len(used)} measurements used are" if len(used) > 1 else "The one measurement used is") + f" more {'negative' if gap < 0 else 'positive'} than FreeSolv's {num(e)}. "
-        txt += f"They come from {papers} papers. " + ("All" if rd == papers else f"{rd}") + " were read in the paper, its abstract or its published data table. " if papers > 1 else ""
+        txt += f"They come from {papers} papers. " + ("All" if rd == papers else f"{rd}") + (" was" if rd == 1 and papers > 1 else " were") + " read in the paper, its abstract or its published data table. " if papers > 1 else ""
         txt += f"The combined value differs by {num(gap)} kcal/mol, or {abs(gap) / c['sigma']:.1f} times its uncertainty."
         pts.append(dict(kind="Measurements disagree with it", confidence="shown", text=txt))
         out.update(shortcomings=pts, measurements=ms, synthesis=synthesis(rec, ms))
