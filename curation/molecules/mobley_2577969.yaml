@@ -39,40 +39,28 @@ determinations:
       the paper''s own statement because the paper was not read; if it is, rel_sigma would give sigma 0.062.'
 - id: d2
   source: altschuh1999henry
-  via: guthriesolv
-  location: Table 1, p. 1874 (Guthrie row); Sander 2023 type M
+  location: Table 1, p. 1874, entry 8
   method: direct_partition
   tier: A
-  reported: dimensionless H (Kaw) = 2.00E-04 at 25 C (Guthrie error column 7.9E-05)
+  reported: dimensionless H (Kaw) = 2.0e-4 at 25 C (SD 7.9e-5, n = 6)
   inputs:
     kind: henry
     form: Kaw_cc
     value: 0.0002
     T_K: 298.15
-    compiler_rel_sigma: 0.395
+    rel_sigma: 0.395
   dg: -5.046
   sigma: 0.234
   used: true
-  reason: 'Experimental air-water partition; Sander''s 2.0 mol/(m3 Pa) agrees. Guthrie''s unit field ''MPv/(RTCw)''
-    is not a method label: Guthrie gives the same field for every Altschuh et al. row, including methanol, ethanol,
-    and 1-propanol, which are miscible with water and cannot have a vapor-pressure/solubility value. The abstract
-    (per the verifier) says most compounds were measured by a thermodynamic method, so the pyrene method is still
-    unconfirmed. Guthrie''s error column (7.9e-5 on 2.0e-4, 40%) is larger than the tier default and is kept as
-    a floor (compiler_rel_sigma 0.395, v3). It is the lowest H among the direct measurements, but there is no physical
-    reason to exclude it. Paper not read.'
+  reason: Paper read. Dynamic (thermodynamic) column method at 25 C. The printed standard deviation of 6 runs is
+    used as sigma, not divided by sqrt(n).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-6 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row [Altschuh, 1999 #99], ''Table 1, page 1874'': 2.00E-04, error column 7.90E-05, unit field
-      MPv/(RTCw), KWG, 25 C, status measured. compiler_rel_sigma = 7.9e-5/2.0e-4 = 0.395, which is correct. Sander''s
-      pyrene page lists Altschuh et al. (1999) type M at 2.0 mol/(m3 Pa), which is 1/(Kaw*RT) = 2.02, so it agrees.
-      convert.py gives -5.046 and sigma 0.234, which matches. Tier A matches sources.csv. It is still not known
-      whether the Guthrie error column is the paper''s own uncertainty or the compiler''s. The Guthrie error columns
-      are not always meaningful: the Goldfarb Table 1 row for pyrene carries an error of 9.6e-4 Pa on a 5.4e-4 Pa
-      value. Using the column as a floor only widens sigma, so this is acceptable.'
+    level: primary
+    by: independent blind re-read of the page image (AI agent)
+    date: '2026-12-28'
+    note: All 86 table entries were transcribed twice independently, with no numeric differences. See curation/extractions/altschuh1999henry.csv.
 - id: d3
   source: shiu1997henry
   via: guthriesolv
@@ -360,11 +348,11 @@ determinations:
     status: unverified
   exclusion: superseded
 consensus:
-  value: -4.571
-  sigma: 0.188
+  value: -4.581
+  sigma: 0.191
   method: random_effects_hk
-  birge_ratio: 1.384
-  tau: 0.24
+  birge_ratio: 1.446
+  tau: 0.257
   method_split: null
   floors_applied: []
   tiers:
@@ -372,7 +360,7 @@ consensus:
   - B
   - C
   n: 5
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - solid
 - hydrophobic_adsorption

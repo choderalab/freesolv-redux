@@ -158,37 +158,28 @@ determinations:
       was not read, so this cannot be resolved; read Dewulf 1999 Table 1.'
 - id: d6
   source: altschuh1999henry
-  via: sander2023compilation
-  location: Sander 2023 naphthalene page, type M
+  location: Table 1, p. 1874, entry 3
   method: direct_partition
   tier: A
-  reported: Hscp 1.8e-2 mol/(m3 Pa) at 298.15 K
+  reported: dimensionless H (Kaw) = 2.3e-2 at 25 C (SD 9.5e-3, n = 6)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.018
+    form: Kaw_cc
+    value: 0.023
     T_K: 298.15
-    compiler_rel_sigma: 0.413
-  dg: -2.25
+    rel_sigma: 0.413
+  dg: -2.235
   sigma: 0.245
   used: true
-  reason: 'Sander''s 298 K value (type M); paper not read. Guthrie''s row (Table 1, p. 1874: 0.023 +/- 9.5e-3) carries
-    the unit label ''MPv/(RTCw)'', but Guthrie gives that same label to every one of the paper''s roughly 80 rows
-    (Table 1, pp. 1874-1875, including methanol and the alcohols), so it is the paper''s definition of the dimensionless
-    constant, not evidence that naphthalene''s value was computed from vapor pressure and solubility. Kept as tier
-    A, as in mobley_2577969, mobley_4845722, and mobley_1650157. Guthrie''s error (41%) exceeds the tier default,
-    so it is kept as a floor (compiler_rel_sigma 0.413, v3).'
+  reason: Paper read. Dynamic (thermodynamic) column method at 25 C. The printed standard deviation of 6 runs is
+    used as sigma, not divided by sqrt(n).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander CAS 91-20-3: Altschuh et al. (1999), 1.8x10^-2, type M, no slope. Guthrie: Table 1, page 1874,
-      0.023 +/- 9.50E-03, unit ''MPv/(RTCw)'', KWG, 25 C, measured. I confirmed that all 75 Guthrie rows of this
-      paper carry ''MPv/(RTCw)'' (46 on p. 1874, 29 on p. 1875). convert.py: -2.250 / 0.245 with compiler_rel_sigma
-      0.413 (9.5e-3/0.023). Guthrie''s own 0.023 gives -2.235. No abstract (OpenAlex). Whether naphthalene was measured
-      directly is still open; that label is literally the VP/solubility formula, so the open question is well founded.'
+    level: primary
+    by: independent blind re-read of the page image (AI agent)
+    date: '2026-12-28'
+    note: All 86 table entries were transcribed twice independently, with no numeric differences. See curation/extractions/altschuh1999henry.csv.
 - id: d7
   source: demaagd1998physicochemical
   via: sander2023compilation
@@ -654,13 +645,13 @@ determinations:
       runs, and rel_sigma 0.81 is right (conservative, since it is an SD, not an SE). The text says naphthalene
       shows ''a low exactitude''. convert.py: -2.450 / 0.480. Tier C matches sources.csv.'
 consensus:
-  value: -2.32
+  value: -2.319
   sigma: 0.187
   method: random_effects_hk
-  birge_ratio: 0.749
+  birge_ratio: 0.752
   tau: 0.0
   method_split:
-    direct_partition: -2.301
+    direct_partition: -2.3
     other: -2.675
   floors_applied:
   - method_split

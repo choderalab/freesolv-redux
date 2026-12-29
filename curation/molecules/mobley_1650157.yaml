@@ -101,35 +101,28 @@ determinations:
       −4.407 and σ 0.292, which matches the record. Tier A matches sources.csv and direct_partition.'
 - id: d4
   source: altschuh1999henry
-  via: guthriesolv
-  location: Table 1, p. 1875 (Guthrie row); Sander (2023), type M
+  location: Table 1, p. 1875, entry 57
   method: direct_partition
   tier: A
-  reported: dimensionless H = 3.70E-04 at 25 °C (± 1.85E-04 in the Guthrie row); Sander gives 1.1 mol m-3 Pa-1
+  reported: dimensionless H (Kaw) = 3.7e-4 at 25 C (no SD or run count printed)
   inputs:
     kind: henry
     form: Kaw_cc
     value: 0.00037
     T_K: 298.15
-    compiler_rel_sigma: 0.5
+    compiler_rel_sigma: 0.27
   dg: -4.682
-  sigma: 0.296
+  sigma: 0.16
   used: true
-  reason: Experimental determination; Sander's 1.1 mol m-3 Pa-1 agrees. The Guthrie ± (1.85e-4, 50%) is a compiler
-    value larger than the tier default, so under v3 it is kept as a floor (compiler_rel_sigma 0.5, sigma 0.296).
-    Not read.
+  reason: Paper read. Measured at 25 C, dissolved in water at no more than 200 mg/L. The paper prints no uncertainty
+    for this compound, so the median relative SD of its other compounds (0.27) is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row checked: Altschuh 1999 #99, ''Table 1, page 1875'', 3.70E-04 MPv/(RTCw), i.e. dimensionless
-      gas/water, ± 1.85E-04, 25 °C, measured. Sander lists Altschuh et al. (1999) as type M, 1.1 mol m-3 Pa-1. 1/(3.7e-4
-      × RT) = 1.09, which matches. Crossref confirms Chemosphere 39, 1871-1887 (no abstract). convert.py with Kaw_cc
-      0.00037 and compiler_rel_sigma 0.5 gives −4.682 and σ 0.296, which matches. The ±50% is a compiler value:
-      Guthrie gives exactly 50% on 32 of about 40 Altschuh rows. It is applied as the v3 floor, which is acceptable
-      and conservative. Tier A matches sources.csv.'
+    level: primary
+    by: independent blind re-read of the page image (AI agent)
+    date: '2026-12-28'
+    note: All 86 table entries were transcribed twice independently, with no numeric differences. See curation/extractions/altschuh1999henry.csv.
 - id: d5
   source: koga1990excess
   via: guthriesolv
@@ -372,10 +365,10 @@ provenance:
   date: '2026-12-07'
   verified_by: verify-3 (AI agent)
 consensus:
-  value: -4.513
-  sigma: 0.089
+  value: -4.54
+  sigma: 0.082
   method: random_effects_hk
-  birge_ratio: 0.428
+  birge_ratio: 0.546
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -383,7 +376,7 @@ consensus:
   - A
   - C
   n: 7
-decision: pending_primary
+decision: revised_uncertainty
 systematic: []
 resolution_log:
 - finding: Fenclová et al. (2007) ThermoML set 13 headspace gamma_inf 13.1 at 299.15 K can be entered; tert-butanol
