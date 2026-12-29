@@ -11,7 +11,7 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 
 These are the papers that FreeSolv's numbers for the proposed changes come from, or that lead back to the original
 experiment. None has been read yet. Tried on 2026-12-29: RSC offers Abraham 1994 only for purchase, ACS needs a
-new MSK sign-in, ScienceDirect shows a robot check, and the Springer download of Cabani 1981 did not save a file.
+new MSK sign-in, and the Springer download of Cabani 1981 did not save a file.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
@@ -29,9 +29,8 @@ new MSK sign-in, ScienceDirect shows a robot check, and the Springer download of
 | Fredenhagen and Liebster 1932 | Acetic acid; Butler and Ramchandani (1935) took the number from it | 10.1515/zpch-1932-16234 |
 | Bordner 2002 | Acetonitrile; FreeSolv cites it | 10.1021/jp0264477 |
 | Brower 1969, *J. Phys. Chem.* 73, 207 | Cyclohexanone | 10.1021/j100721a033 |
-| Abraham and Nasehzadeh 1981, *J. Chem. Thermodyn.* 13, 549 | Triethylamine | 10.1016/0021-9614(81)90110-5 |
+| Abraham and Nasehzadeh 1981, *J. Chem. Thermodyn.* 13, 549 | Triethylamine. MSK does not subscribe; the abstract says the Gibbs energies come from literature data | 10.1016/0021-9614(81)90110-5 |
 | de Maré 1973 | Vapor pressure behind benzaldehyde | 10.1016/S0021-9614(73)80044-8 |
-| Gonzalez-Olmos 2008 | Later solubility of 2-isopropoxypropane, seen only in Guthrie's database | 10.1016/j.chemosphere.2008.01.017 |
 | Marsh and Pemberton 1980 | Formaldehyde. National Physical Laboratory, Report Chem. 111 | none; a library request may be needed |
 | Mitchell 1964; Gerber 1998 | Solubility of benzaldehyde; pyrrole | full citations still to be found |
 
@@ -118,4 +117,4 @@ Souchon 2004 came through institutional access, as did Brunner 1990, Dunnivant 1
 Benes 1999, Falabella 2006, Ioffe 1984 and Richon 1985, and on 2026-12-29 Hauff 1998, Du 2017, Zheng 1997, Bakierowska
 2003, Bruneel 2016 and Wieland 2015 (open access). The same day: Kutsuna 2004, 2005 and
 2021, Guo 2007, L. Chen 2003, F. Chen 2012, Bernauer 2009, Brockbank 2013 (article), Feigenbrugel 2004 (metolachlor and
-diazinon) and Gautier 2003. The supplement of Kutsuna 2021 (Tables S5 to S11) is still missing. Park 1997, Tremp 1993 and Watanabe 1993 are open copies.
+diazinon) and Gautier 2003. Gonzalez-Olmos and Iglesias 2008 also came that day. The supplement of Kutsuna 2021 (Tables S5 to S11) is still missing. Park 1997, Tremp 1993 and Watanabe 1993 are open copies.
