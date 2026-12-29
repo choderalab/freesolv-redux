@@ -36,26 +36,30 @@ determinations:
     note: See extractions/altschuh1999henry.csv.
 - id: d2
   source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 907
   method: other_cycle
   tier: C
-  reported: Hscp = 1.1E+00 mol/(m3 Pa) at 298.15 K, temperature slope 8400 K
+  reported: HLC = 108.6 mol/(kg bar) at 298 K (U = 64.0)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.1
+    form: Hcp_mol_kg_atm
+    value: 110.0
     T_K: 298.15
-  dg: -4.687
-  sigma: 0.4
+    rel_sigma: 0.5893
+    compiler_rel_sigma: 0.3
+  dg: -4.678
+  sigma: 0.349
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
 - id: d3
   source: helburn2008henry
   via: sander2023compilation
@@ -359,9 +363,9 @@ consensus:
   n: 14
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.74 kcal/mol with a placeholder uncertainty. 14 measurements were used, 1 of them read
-  in the original paper (Altschuh 1999). They range from -5.07 to -4.31 kcal/mol. The combined value is -4.67 ±
-  0.08 kcal/mol. 1 value far from the rest was set aside.
+rationale: FreeSolv lists -4.74 kcal/mol with a placeholder uncertainty. 14 measurements were used, 2 of them read
+  in the original paper (Altschuh 1999, Hiatt 2013). They range from -5.07 to -4.31 kcal/mol. The combined value
+  is -4.67 ± 0.08 kcal/mol. 1 value far from the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

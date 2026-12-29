@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: hiatt2013determination
+  via: null
+  location: Table 2, p. 907
+  method: other_cycle
+  tier: C
+  reported: HLC = 0.1321 mol/(kg bar) at 298 K (U = 0.039)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 0.1339
+    T_K: 298.15
+    rel_sigma: 0.2952
+    compiler_rel_sigma: 0.3
+  dg: -0.701
+  sigma: 0.178
+  used: true
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+- id: d2
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -32,35 +58,12 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d2
-  source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: other_cycle
-  tier: C
-  reported: Hscp = 1.3E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4600 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0013
-    T_K: 298.15
-  dg: -0.693
-  sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -0.372
-  sigma: 0.259
+  value: -0.503
+  sigma: 0.34
   method: random_effects_hk
-  birge_ratio: 0.827
-  tau: 0.0
+  birge_ratio: 1.594
+  tau: 0.204
   method_split: null
   floors_applied: []
   tiers:
@@ -69,9 +72,9 @@ consensus:
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.45 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Kondoh 1997). They range from -0.69 to -0.33 kcal/mol. The combined value is -0.37 ± 0.26
-  kcal/mol.
+rationale: FreeSolv lists -0.45 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Hiatt 2013, Kondoh 1997). They range from -0.70 to -0.33 kcal/mol. The combined value is
+  -0.50 ± 0.34 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

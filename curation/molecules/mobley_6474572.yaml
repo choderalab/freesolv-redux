@@ -34,6 +34,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/gossett1987measurement.csv.
 - id: d2
+  source: hiatt2013determination
+  via: null
+  location: Table 2, p. 906
+  method: other_cycle
+  tier: C
+  reported: HLC = 0.0393 mol/(kg bar) at 298 K (U = 0.000)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 0.03982
+    T_K: 298.15
+    rel_sigma: 0.0
+    compiler_rel_sigma: 0.3
+  dg: 0.017
+  sigma: 0.178
+  used: false
+  reason: 'Not used. Below about 0.06 mol/(kg bar) this method overstates solubility: the paper''s cyclohexane and
+    methylcyclohexane are three to five times its own reference values.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+  exclusion: physical
+- id: d3
   source: schwardt2021henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -47,28 +74,6 @@ determinations:
     T_K: 298.15
   dg: 0.02
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
-  source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 3.9E-04 mol/(m3 Pa) at 298.15 K, temperature slope 3200 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.00039
-    T_K: 298.15
-  dg: 0.02
-  sigma: 0.4
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
   duplicate_of: null
@@ -147,20 +152,19 @@ determinations:
   exclusion: pending
 consensus:
   value: 0.025
-  sigma: 0.081
+  sigma: 0.086
   method: random_effects_hk
-  birge_ratio: 0.147
+  birge_ratio: 0.17
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  - C
-  n: 5
+  n: 4
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -0.59 kcal/mol with a placeholder uncertainty. 5 measurements were used, 1 of them read
-  in the original paper (Gossett 1987). They range from -0.01 to 0.04 kcal/mol. The combined value is 0.03 ± 0.08
+rationale: FreeSolv lists -0.59 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
+  in the original paper (Gossett 1987). They range from -0.01 to 0.04 kcal/mol. The combined value is 0.03 ± 0.09
   kcal/mol. 1 value far from the rest was set aside.
 open_questions: []
 provenance:

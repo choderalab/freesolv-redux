@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ruth2001interactions
+  via: null
+  location: Table 1, p. 2410
+  method: direct_partition
+  tier: A
+  reported: air/water ratio x 1000 = 1.2 at 37 C (mean CV 3.6%)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0012
+    T_K: 310.15
+    compiler_rel_sigma: 0.15
+    dlnH_dinvT_K: 7700.0
+  dg: -4.553
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Measured at 37 C, although the compilation lists the unchanged number at 25 C. Corrected
+    to 25 C with the median of 3 temperature slopes listed by Sander (7700 K).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ruth2001interactions.csv.
+- id: d2
   source: ammari2019effect
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +57,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: fenclova2010temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -53,7 +79,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -67,15 +93,17 @@ determinations:
     T_K: 298.15
   dg: -3.974
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
+    measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+  exclusion: pending
+- id: d5
   source: ruth2002lactoglobulin
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -89,52 +117,32 @@ determinations:
     T_K: 298.15
   dg: -3.956
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
+    measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
-  source: ruth2001interactions
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.2E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.32
-    T_K: 298.15
-  dg: -3.956
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -4.158
-  sigma: 0.139
+  value: -4.495
+  sigma: 0.128
   method: random_effects_hk
-  birge_ratio: 1.511
-  tau: 0.204
+  birge_ratio: 0.49
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 5
-decision: pending_primary
+  n: 3
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 5 measurements were used, none of them
-  read in the original paper. They range from -4.51 to -3.96 kcal/mol. The combined value is -4.16 ± 0.14 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
+  in the original paper (van Ruth 2001). They range from -4.55 to -4.39 kcal/mol. The combined value is -4.50 ±
+  0.13 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

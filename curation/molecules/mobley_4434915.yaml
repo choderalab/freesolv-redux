@@ -35,26 +35,30 @@ determinations:
     note: See extractions/gossett1987measurement.csv.
 - id: d2
   source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 906
   method: other_cycle
   tier: C
-  reported: Hscp = 7.9E-04 mol/(m3 Pa) at 298.15 K, temperature slope 2400 K
+  reported: HLC = 0.0792 mol/(kg bar) at 298 K (U = 0.006)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.00079
+    form: Hcp_mol_kg_atm
+    value: 0.08025
     T_K: 298.15
+    rel_sigma: 0.0758
+    compiler_rel_sigma: 0.3
   dg: -0.398
-  sigma: 0.4
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
 - id: d3
   source: chen2012henry
   via: sander2023compilation
@@ -254,10 +258,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -0.563
+  value: -0.553
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.529
+  birge_ratio: 0.588
   tau: 0.0
   method_split: null
   floors_applied:
@@ -268,9 +272,9 @@ consensus:
   n: 11
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.55 kcal/mol with a placeholder uncertainty. 11 measurements were used, 1 of them read
-  in the original paper (Gossett 1987). They range from -0.74 to -0.40 kcal/mol. The combined value is -0.56 ± 0.08
-  kcal/mol.
+rationale: FreeSolv lists -0.55 kcal/mol with a placeholder uncertainty. 11 measurements were used, 2 of them read
+  in the original paper (Gossett 1987, Hiatt 2013). They range from -0.74 to -0.40 kcal/mol. The combined value
+  is -0.55 ± 0.08 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

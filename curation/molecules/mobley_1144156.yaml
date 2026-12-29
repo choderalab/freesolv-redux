@@ -11,26 +11,30 @@ freesolv:
 determinations:
 - id: d1
   source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 906
   method: other_cycle
   tier: C
-  reported: Hscp = 1.1E-02 mol/(m3 Pa) at 298.15 K, temperature slope 6600 K
+  reported: HLC = 1.137 mol/(kg bar) at 298 K (U = 0.049)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.011
+    form: Hcp_mol_kg_atm
+    value: 1.152
     T_K: 298.15
-  dg: -1.959
-  sigma: 0.4
+    rel_sigma: 0.0431
+    compiler_rel_sigma: 0.3
+  dg: -1.976
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
 - id: d2
   source: helburn2008henry
   via: sander2023compilation
@@ -254,11 +258,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.716
-  sigma: 0.084
+  value: -1.735
+  sigma: 0.083
   method: random_effects_hk
-  birge_ratio: 1.316
-  tau: 0.162
+  birge_ratio: 1.385
+  tau: 0.173
   method_split: null
   floors_applied: []
   tiers:
@@ -267,10 +271,13 @@ consensus:
   n: 10
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -1.59 kcal/mol with a placeholder uncertainty. 10 measurements were used, none of them
-  read in the original paper. They range from -2.06 to -1.25 kcal/mol. The combined value is -1.72 ± 0.08 kcal/mol.
-  1 value far from the rest was set aside. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -1.59 kcal/mol with a placeholder uncertainty. 10 measurements were used, 1 of them read
+  in the original paper (Hiatt 2013). They range from -2.06 to -1.25 kcal/mol. The combined value is -1.74 ± 0.08
+  kcal/mol. 1 value far from the rest was set aside. FreeSolv's value is kept until more of the original papers
+  are read, because the only paper read is calibrated against compiled values, so it is not independent support.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the only paper read is calibrated against compiled values, so it
+  is not independent support.'

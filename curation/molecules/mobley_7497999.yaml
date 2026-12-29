@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: hiatt2013determination
+  via: null
+  location: Table 2, p. 907
+  method: other_cycle
+  tier: C
+  reported: HLC = 97.41 mol/(kg bar) at 298 K (U = 27.28)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 98.7
+    T_K: 298.15
+    rel_sigma: 0.2801
+    compiler_rel_sigma: 0.3
+  dg: -4.613
+  sigma: 0.178
+  used: true
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+- id: d2
   source: shiu1997henry
   via: null
   location: Table 1, p. 29
@@ -35,28 +61,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d2
-  source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 9.7E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6800 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.97
-    T_K: 298.15
-  dg: -4.613
-  sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d3
   source: ji2008henry
   via: sander2023compilation
@@ -124,10 +128,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.637
-  sigma: 0.088
+  value: -4.634
+  sigma: 0.082
   method: random_effects_hk
-  birge_ratio: 0.391
+  birge_ratio: 0.395
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -137,9 +141,9 @@ consensus:
   n: 5
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.58 kcal/mol with a placeholder uncertainty. 5 measurements were used, 1 of them read
-  in the original paper (Shiu 1997). They range from -4.74 to -4.58 kcal/mol. The combined value is -4.64 ± 0.09
-  kcal/mol.
+rationale: FreeSolv lists -4.58 kcal/mol with a placeholder uncertainty. 5 measurements were used, 2 of them read
+  in the original paper (Hiatt 2013, Shiu 1997). They range from -4.74 to -4.58 kcal/mol. The combined value is
+  -4.63 ± 0.08 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -11,26 +11,30 @@ freesolv:
 determinations:
 - id: d1
   source: mcauliffe1966solubility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table II, p. 1271
   method: direct_partition
   tier: A
-  reported: Hscp = 4.8E-05 mol/(m3 Pa) at 298.15 K
+  reported: solubility of the gas at 1 atm = 263 +/- 23 g per 10^6 g water, 25 +/- 1.5 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.8e-05
+    form: Hcp_mol_kg_atm
+    value: 0.004687
     T_K: 298.15
-  dg: 1.261
-  sigma: 0.15
+    rel_sigma: 0.0875
+    compiler_rel_sigma: 0.06
+  dg: 1.285
+  sigma: 0.052
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. A 6% floor covers the loose temperature control, detector response (5%) and water vapor
+    in the 1 atm of gas (3%).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/mcauliffe1966solubility.csv.
 - id: d2
   source: mackay2006handbook
   via: sander2023compilation
@@ -102,10 +106,10 @@ determinations:
     date: '2026-12-29'
   exclusion: duplicate
 consensus:
-  value: 1.266
-  sigma: 0.358
+  value: 1.285
+  sigma: 0.267
   method: random_effects_hk
-  birge_ratio: 0.062
+  birge_ratio: 0.003
   tau: 0.0
   method_split: null
   floors_applied:
@@ -114,11 +118,11 @@ consensus:
   - A
   - B
   n: 2
-decision: pending_primary
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists 1.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them read
-  in the original paper. They range from 1.26 to 1.29 kcal/mol. The combined value is 1.27 ± 0.36 kcal/mol. FreeSolv's
-  value is kept until an original paper is read.
+rationale: FreeSolv lists 1.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (McAuliffe 1966). They range from 1.28 to 1.29 kcal/mol. The combined value is 1.28 ± 0.27
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -59,6 +59,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/buttery1969food.csv.
 - id: d3
+  source: ruth2001interactions
+  via: null
+  location: Table 1, p. 2410
+  method: direct_partition
+  tier: A
+  reported: air/water ratio x 1000 = 2.4 at 37 C (mean CV 3.6%)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0024
+    T_K: 310.15
+    compiler_rel_sigma: 0.15
+    dlnH_dinvT_K: 6100.0
+  dg: -4.019
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Measured at 37 C, although the compilation lists the unchanged number at 25 C. Corrected
+    to 25 C with the median of 7 temperature slopes listed by Sander (6100 K).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ruth2001interactions.csv.
+- id: d4
   source: shunthirasingham2013large
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -80,7 +106,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: lei2007comparison
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -102,7 +128,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+- id: d6
   source: falabella2006henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -124,7 +150,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+- id: d7
   source: souchon2004liquid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -146,7 +172,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
+- id: d8
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -160,15 +186,17 @@ determinations:
     T_K: 298.15
   dg: -3.809
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
+    measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d8
+  exclusion: pending
+- id: d9
   source: ruth2002lactoglobulin
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -182,36 +210,16 @@ determinations:
     T_K: 298.15
   dg: -4.444
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
+    measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d9
-  source: ruth2001interactions
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.16
-    T_K: 298.15
-  dg: -3.545
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 - id: d10
   source: gupta2000henry
   via: sander2023compilation
@@ -323,27 +331,26 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.18
+  value: -4.231
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 1.586
-  tau: 0.212
+  birge_ratio: 1.123
+  tau: 0.086
   method_split: null
   floors_applied:
   - consensus_floor
   tiers:
   - A
   - C
-  n: 14
+  n: 12
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.40 kcal/mol with a placeholder uncertainty. 14 measurements were used, 2 of them read
-  in the original paper (Altschuh 1999, Buttery 1969). They range from -4.62 to -3.54 kcal/mol. The combined value
-  is -4.18 ± 0.08 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the ones
-  read so far do not support a change.
+rationale: FreeSolv lists -4.40 kcal/mol with a placeholder uncertainty. 12 measurements were used, 3 of them read
+  in the original paper (Altschuh 1999, Buttery 1969, van Ruth 2001). They range from -4.62 to -4.01 kcal/mol. The
+  combined value is -4.23 ± 0.08 kcal/mol. FreeSolv's value is kept until more of the original papers are read,
+  because the papers read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: The values read in papers agree with FreeSolv within 0.1 kcal/mol or point the other way; the
-  change would rest on values not read in their papers.
+decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'

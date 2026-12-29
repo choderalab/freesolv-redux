@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: dohnal1995water
+  via: null
+  location: Table 7, p. 482
+  method: direct_partition
+  tier: A
+  reported: Kaw = (81.6 +/- 4.5)e-6 at 25 C from the authors' fit
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 8.16e-05
+    T_K: 298.15
+    rel_sigma: 0.0551
+    compiler_rel_sigma: 0.1
+  dg: -5.577
+  sigma: 0.059
+  used: true
+  reason: Read in the paper. The fit combines the authors' vapor-liquid measurements at 76-99 C with vapor pressure/solubility
+    data near 25 C, so a 10% relative uncertainty is a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/dohnal1995water.csv.
+- id: d2
   source: sheikheldin2001henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -22,28 +48,6 @@ determinations:
     value: 6.6
     T_K: 298.15
   dg: -5.749
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d2
-  source: dohnal1995water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.9E+00 mol/(m3 Pa) at 298.15 K, temperature slope 6100 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.9
-    T_K: 298.15
-  dg: -5.572
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -78,22 +82,22 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -5.66
-  sigma: 0.234
+  value: -5.617
+  sigma: 0.161
   method: random_effects_hk
-  birge_ratio: 0.694
+  birge_ratio: 0.834
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_value
 flags:
 - ionizable
-rationale: FreeSolv lists -6.01 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -5.75 to -5.57 kcal/mol. The combined value is -5.66 ± 0.23 kcal/mol.
-  1 value far from the rest was set aside. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -6.01 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Dohnal 1995). They range from -5.75 to -5.58 kcal/mol. The combined value is -5.62 ± 0.16
+  kcal/mol. 1 value far from the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

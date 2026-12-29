@@ -35,28 +35,31 @@ determinations:
     note: See extractions/dewulf1999determination.csv.
 - id: d2
   source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 906
   method: other_cycle
   tier: C
-  reported: Hscp = 2.0E-04 mol/(m3 Pa) at 298.15 K, temperature slope 5700 K
+  reported: HLC = 0.0205 mol/(kg bar) at 298 K (U = 0.007)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0002
+    form: Hcp_mol_kg_atm
+    value: 0.02077
     T_K: 298.15
-  dg: 0.416
-  sigma: 0.4
+    rel_sigma: 0.3415
+    compiler_rel_sigma: 0.3
+  dg: 0.403
+  sigma: 0.202
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
-    measurements, and the cause is not known.'
+  reason: 'Not used. Below about 0.06 mol/(kg bar) this method overstates solubility: the paper''s cyclohexane and
+    methylcyclohexane are three to five times its own reference values.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+  exclusion: physical
 - id: d3
   source: bu1995solubility
   via: sander2023compilation
@@ -138,7 +141,7 @@ decision: revised_value
 flags: []
 rationale: FreeSolv lists 1.77 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
   in the original paper (Dewulf 1999). They range from 1.47 to 1.58 kcal/mol. The combined value is 1.54 ± 0.09
-  kcal/mol. 1 value far from the rest was set aside.
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

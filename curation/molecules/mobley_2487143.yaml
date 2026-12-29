@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: hiatt2013determination
+  via: null
+  location: Table 2, p. 906
+  method: other_cycle
+  tier: C
+  reported: HLC = 15.37 mol/(kg bar) at 298 K (U = 2.75)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 15.57
+    T_K: 298.15
+    rel_sigma: 0.1789
+    compiler_rel_sigma: 0.3
+  dg: -3.519
+  sigma: 0.178
+  used: true
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+- id: d2
   source: hovorka2019water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -23,28 +49,6 @@ determinations:
     T_K: 298.15
   dg: -3.26
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d2
-  source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 1.5E-01 mol/(m3 Pa) at 298.15 K, temperature slope 8600 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.15
-    T_K: 298.15
-  dg: -3.507
-  sigma: 0.4
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
   duplicate_of: null
@@ -142,11 +146,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.148
-  sigma: 0.103
+  value: -3.196
+  sigma: 0.114
   method: random_effects_hk
-  birge_ratio: 1.15
-  tau: 0.111
+  birge_ratio: 1.397
+  tau: 0.176
   method_split: null
   floors_applied: []
   tiers:
@@ -155,10 +159,13 @@ consensus:
   n: 6
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.28 kcal/mol with a placeholder uncertainty. 6 measurements were used, none of them
-  read in the original paper. They range from -3.51 to -2.77 kcal/mol. The combined value is -3.15 ± 0.10 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -3.28 kcal/mol with a placeholder uncertainty. 6 measurements were used, 1 of them read
+  in the original paper (Hiatt 2013). They range from -3.52 to -2.77 kcal/mol. The combined value is -3.20 ± 0.11
+  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only paper read is
+  calibrated against compiled values, so it is not independent support.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the only paper read is calibrated against compiled values, so it
+  is not independent support.'

@@ -18,6 +18,14 @@ Each table was transcribed twice from page images by AI agents. The second reade
 | gossett1987measurement.csv, _fit.csv | Tables I and II, p. 205 | 52, 13 | 0 |
 | falabella2008gasoline.csv | Table 2, p. 399 | 20 | 0 |
 | dewulf1999determination.csv, _fit.csv | Tables 1 and 3, pp. 357 and 362 | 100, 20 | 0 |
+| mcauliffe1966solubility.csv | Tables I-IV, pp. 1270-1272 (this work) | 63 | 0 |
+| dohnal1995water.csv | Table 7, p. 482 | 10 | 0 |
+| ruth2001interactions.csv | Table 1, p. 2410 (distilled water) | 20 | 0 |
+| buttery1971considerations.csv | Table II, p. 1047 | 9 | 0 |
+| hiatt2013determination.csv | Table 2, pp. 906-907 (this study) | 90 | 0 |
+
+`freesolv_matches.csv` lists every value from these tables that matches a FreeSolv entry, with conversion inputs,
+whether it is used, and why. `../tools/build_records.py` reads it.
 
 Probable misprints in Kondoh Table 3, kept as printed: regression coefficient A for 1,1,2,2-tetrachloroethane
 (1.395; the paper's own data give about 13.9) and for o-xylene (5.209; about 5.02). Use the measured values, not
@@ -47,3 +55,17 @@ Dewulf H is the gas/water concentration ratio. The paper itself notes that its p
 values are 3-20 times higher than air-stripping results, and its 3-hexanone and ethyl acetate values do not change
 significantly with temperature. Treat these five as doubtful. The second temperature for 1,2,4-trichlorobenzene is
 printed as 6.9 C, probably a misprint for 6.0.
+
+McAuliffe measured gases at 1 atm and liquids at saturation, at 25 +/- 1.5 C. Only the gases give a Henry constant
+directly; the liquids also need a vapor pressure. 2-Pentene and 2-heptene are cis/trans mixtures or unassigned.
+
+Dohnal's Kaw at 25 C comes from a fit that combines measurements at 76-99 C with vapor pressure and solubility data
+near 25 C, some of it from the literature.
+
+Van Ruth 2001 measured at 37 C. Sander's bulk file lists the unchanged numbers at 298.15 K, which would make the
+hydration free energies about 0.5 kcal/mol too positive. The values are corrected to 25 C with Sander's temperature
+slopes. The two 2002 papers by the same group are set aside until their temperature is checked.
+
+Hiatt calibrated against averages from an earlier version of Sander's compilation, so its values are not independent
+of the others listed there. Its most volatile compounds (below about 0.06 mol/(kg bar)) are not used: cyclohexane and
+methylcyclohexane come out three to five times the paper's own reference values.

@@ -11,26 +11,31 @@ freesolv:
 determinations:
 - id: d1
   source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 906
   method: other_cycle
   tier: C
-  reported: Hscp = 3.2E-04 mol/(m3 Pa) at 298.15 K, temperature slope 5300 K
+  reported: HLC = 0.0318 mol/(kg bar) at 298 K (U = 0.007)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.00032
+    form: Hcp_mol_kg_atm
+    value: 0.03222
     T_K: 298.15
-  dg: 0.137
-  sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+    rel_sigma: 0.2201
+    compiler_rel_sigma: 0.3
+  dg: 0.143
+  sigma: 0.178
+  used: false
+  reason: 'Not used. Below about 0.06 mol/(kg bar) this method overstates solubility: the paper''s cyclohexane and
+    methylcyclohexane are three to five times its own reference values.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+  exclusion: physical
 - id: d2
   source: ramachandran1996water
   via: sander2023compilation
@@ -76,21 +81,20 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: 0.645
-  sigma: 0.214
+  value: 0.718
+  sigma: 0.243
   method: random_effects_hk
-  birge_ratio: 1.203
-  tau: 0.152
+  birge_ratio: 1.039
+  tau: 0.051
   method_split: null
   floors_applied: []
   tiers:
   - A
-  - C
-  n: 3
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists 1.70 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them read
-  in the original paper. They range from 0.14 to 0.85 kcal/mol. The combined value is 0.65 ± 0.21 kcal/mol. FreeSolv's
+rationale: FreeSolv lists 1.70 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them read
+  in the original paper. They range from 0.59 to 0.85 kcal/mol. The combined value is 0.72 ± 0.24 kcal/mol. FreeSolv's
   value is kept until an original paper is read.
 open_questions: []
 provenance:

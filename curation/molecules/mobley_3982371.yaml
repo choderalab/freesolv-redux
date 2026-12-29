@@ -34,6 +34,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/buttery1969food.csv.
 - id: d2
+  source: hiatt2013determination
+  via: null
+  location: Table 2, p. 906
+  method: other_cycle
+  tier: C
+  reported: HLC = 11.84 mol/(kg bar) at 298 K (U = 2.71)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 12.0
+    T_K: 298.15
+    rel_sigma: 0.2289
+    compiler_rel_sigma: 0.3
+  dg: -3.365
+  sigma: 0.178
+  used: true
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+- id: d3
   source: fenclova2014temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -47,28 +73,6 @@ determinations:
     T_K: 298.15
   dg: -3.142
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
-  source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 1.2E-01 mol/(m3 Pa) at 298.15 K, temperature slope 7500 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.12
-    T_K: 298.15
-  dg: -3.374
-  sigma: 0.4
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
   duplicate_of: null
@@ -233,14 +237,14 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.103
-  sigma: 0.097
+  value: -3.124
+  sigma: 0.095
   method: random_effects_hk
-  birge_ratio: 0.809
+  birge_ratio: 0.924
   tau: 0.0
   method_split:
     direct_partition: -3.071
-    other: -3.265
+    other: -3.261
   floors_applied:
   - method_split
   tiers:
@@ -249,9 +253,9 @@ consensus:
   n: 9
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.13 kcal/mol with a placeholder uncertainty. 9 measurements were used, 1 of them read
-  in the original paper (Buttery 1969). They range from -3.37 to -2.75 kcal/mol. The combined value is -3.10 ± 0.10
-  kcal/mol.
+rationale: FreeSolv lists -3.13 kcal/mol with a placeholder uncertainty. 9 measurements were used, 2 of them read
+  in the original paper (Buttery 1969, Hiatt 2013). They range from -3.37 to -2.75 kcal/mol. The combined value
+  is -3.12 ± 0.10 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

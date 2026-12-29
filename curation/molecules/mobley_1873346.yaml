@@ -59,6 +59,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/dewulf1999determination.csv.
 - id: d3
+  source: hiatt2013determination
+  via: null
+  location: Table 2, p. 906
+  method: other_cycle
+  tier: C
+  reported: HLC = 0.2129 mol/(kg bar) at 298 K (U = 0.074)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 0.2157
+    T_K: 298.15
+    rel_sigma: 0.3476
+    compiler_rel_sigma: 0.3
+  dg: -0.984
+  sigma: 0.206
+  used: true
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+- id: d4
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -81,7 +107,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d4
+- id: d5
   source: leighton1981distribution
   via: null
   location: Table VI, p. 384
@@ -105,7 +131,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/leighton1981distribution.csv.
-- id: d5
+- id: d6
   source: li1993stripping
   via: null
   location: Table IV, pp. 3217-3218
@@ -128,7 +154,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
-- id: d6
+- id: d7
   source: kutsuna2021henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -150,7 +176,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
+- id: d8
   source: kim2014recent
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -164,28 +190,6 @@ determinations:
     T_K: 298.15
   dg: -0.778
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d8
-  source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 2.1E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4400 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0021
-    T_K: 298.15
-  dg: -0.977
-  sigma: 0.4
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
   duplicate_of: null
@@ -1561,14 +1565,14 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -0.793
+  value: -0.795
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.694
+  birge_ratio: 0.701
   tau: 0.0
   method_split:
     direct_partition: -0.792
-    other: -0.923
+    other: -0.926
   floors_applied:
   - method_split
   - consensus_floor
@@ -1578,13 +1582,12 @@ consensus:
   n: 70
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -0.90 kcal/mol. 70 measurements were used, 5 of them read in the original paper (Altschuh
-  1999, Dewulf 1999, Kondoh 1997, Leighton 1981, Li 1993). They range from -1.31 to -0.36 kcal/mol. The combined
-  value is -0.79 ± 0.08 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the
-  ones read so far do not support a change.
+rationale: FreeSolv lists -0.90 kcal/mol. 70 measurements were used, 6 of them read in the original paper (Altschuh
+  1999, Dewulf 1999, Hiatt 2013, Kondoh 1997, Leighton 1981, Li 1993). They range from -1.31 to -0.36 kcal/mol.
+  The combined value is -0.80 ± 0.08 kcal/mol. FreeSolv's value is kept until more of the original papers are read,
+  because the papers read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: The values read in papers agree with FreeSolv within 0.1 kcal/mol or point the other way; the
-  change would rest on values not read in their papers.
+decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'

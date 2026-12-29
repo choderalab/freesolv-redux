@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ruth2001interactions
+  via: null
+  location: Table 1, p. 2410
+  method: direct_partition
+  tier: A
+  reported: air/water ratio x 1000 = 1.7 at 37 C (mean CV 3.6%)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0017
+    T_K: 310.15
+    compiler_rel_sigma: 0.15
+    dlnH_dinvT_K: 8000.0
+  dg: -4.37
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Measured at 37 C, although the compilation lists the unchanged number at 25 C. Corrected
+    to 25 C with the median of 3 temperature slopes listed by Sander (8000 K).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ruth2001interactions.csv.
+- id: d2
   source: fenclova2010temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
@@ -32,7 +58,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
@@ -47,15 +73,17 @@ determinations:
     T_K: 298.15
   dg: -3.917
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
+    measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+  exclusion: pending
+- id: d4
   source: ruth2002lactoglobulin
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
@@ -70,37 +98,16 @@ determinations:
     T_K: 298.15
   dg: -3.833
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
+    measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
-  source: ruth2001interactions
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.3E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.23
-    T_K: 298.15
-  dg: -3.76
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 - id: d5
   source: merk1997sorption
   via: sander2023compilation
@@ -148,21 +155,21 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.119
-  sigma: 0.142
+  value: -4.391
+  sigma: 0.102
   method: random_effects_hk
-  birge_ratio: 1.74
-  tau: 0.257
+  birge_ratio: 0.145
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 6
-decision: pending_primary
+  n: 4
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 6 measurements were used, none of them
-  read in the original paper. They range from -4.43 to -3.76 kcal/mol. The combined value is -4.12 ± 0.14 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
+  in the original paper (van Ruth 2001). They range from -4.43 to -4.37 kcal/mol. The combined value is -4.39 ±
+  0.10 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

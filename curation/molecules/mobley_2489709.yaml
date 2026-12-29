@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: hiatt2013determination
+  via: null
+  location: Table 2, p. 907
+  method: other_cycle
+  tier: C
+  reported: HLC = 0.8016 mol/(kg bar) at 298 K (U = 0.048)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 0.8122
+    T_K: 298.15
+    rel_sigma: 0.0599
+    compiler_rel_sigma: 0.3
+  dg: -1.769
+  sigma: 0.178
+  used: true
+  reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
+    independent of other listed values; tier C with a 30% floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+- id: d2
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -34,7 +60,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d2
+- id: d3
   source: shiu1997henry
   via: null
   location: Table 1, p. 28
@@ -58,28 +84,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d3
-  source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 8.0E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4200 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.008
-    T_K: 298.15
-  dg: -1.77
-  sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d4
   source: li2008dynamic
   via: sander2023compilation
@@ -367,14 +371,14 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.525
+  value: -1.537
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.75
+  birge_ratio: 0.812
   tau: 0.0
   method_split:
     direct_partition: -1.53
-    other: -1.619
+    other: -1.618
   floors_applied:
   - consensus_floor
   tiers:
@@ -383,9 +387,9 @@ consensus:
   n: 16
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -1.36 kcal/mol with a placeholder uncertainty. 16 measurements were used, 2 of them read
-  in the original paper (Kondoh 1997, Shiu 1997). They range from -1.78 to -1.28 kcal/mol. The combined value is
-  -1.52 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -1.36 kcal/mol with a placeholder uncertainty. 16 measurements were used, 3 of them read
+  in the original paper (Hiatt 2013, Kondoh 1997, Shiu 1997). They range from -1.78 to -1.28 kcal/mol. The combined
+  value is -1.54 ± 0.08 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

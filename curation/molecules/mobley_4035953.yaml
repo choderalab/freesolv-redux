@@ -35,6 +35,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/altschuh1999henry.csv.
 - id: d2
+  source: dohnal1995water
+  via: null
+  location: Table 7, p. 482
+  method: direct_partition
+  tier: A
+  reported: Kaw = (71.7 +/- 1.6)e-6 at 25 C from the authors' fit
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 7.17e-05
+    T_K: 298.15
+    rel_sigma: 0.0223
+    compiler_rel_sigma: 0.1
+  dg: -5.654
+  sigma: 0.059
+  used: true
+  reason: Read in the paper. The fit combines the authors' vapor-liquid measurements at 76-99 C with vapor pressure/solubility
+    data near 25 C, so a 10% relative uncertainty is a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/dohnal1995water.csv.
+- id: d3
   source: chao2017henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -56,7 +82,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: feigenbrugel2004henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -78,7 +104,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: harrison2002experimentally
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -91,28 +117,6 @@ determinations:
     value: 11.0
     T_K: 298.15
   dg: -6.051
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d5
-  source: dohnal1995water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 5.6E+00 mol/(m3 Pa) at 298.15 K, temperature slope 5800 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.6
-    T_K: 298.15
-  dg: -5.651
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -167,11 +171,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -5.758
+  value: -5.737
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.991
-  tau: 0.0
+  birge_ratio: 1.036
+  tau: 0.043
   method_split: null
   floors_applied:
   - consensus_floor
@@ -181,8 +185,8 @@ consensus:
 decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -5.90 kcal/mol. 7 measurements were used, 1 of them read in the original paper (Altschuh
-  1999). They range from -6.05 to -5.48 kcal/mol. The combined value is -5.76 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -5.90 kcal/mol. 7 measurements were used, 2 of them read in the original paper (Altschuh
+  1999, Dohnal 1995). They range from -6.05 to -5.48 kcal/mol. The combined value is -5.74 ± 0.08 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

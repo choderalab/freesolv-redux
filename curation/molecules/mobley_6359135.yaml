@@ -34,6 +34,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/gossett1987measurement.csv.
 - id: d2
+  source: hiatt2013determination
+  via: null
+  location: Table 2, p. 906
+  method: other_cycle
+  tier: C
+  reported: HLC = 0.0497 mol/(kg bar) at 298 K (U = 0.003)
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 0.05036
+    T_K: 298.15
+    rel_sigma: 0.0604
+    compiler_rel_sigma: 0.3
+  dg: -0.122
+  sigma: 0.178
+  used: false
+  reason: 'Not used. Below about 0.06 mol/(kg bar) this method overstates solubility: the paper''s cyclohexane and
+    methylcyclohexane are three to five times its own reference values.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
+  exclusion: physical
+- id: d3
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -56,7 +83,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d3
+- id: d4
   source: leighton1981distribution
   via: null
   location: Table VI, p. 384
@@ -80,7 +107,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/leighton1981distribution.csv.
-- id: d4
+- id: d5
   source: tse1992infinite
   via: null
   location: Table I, p. 2020
@@ -105,28 +132,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/tse1992infinite.csv.
-- id: d5
-  source: hiatt2013determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 5.0E-04 mol/(m3 Pa) at 298.15 K, temperature slope 4500 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0005
-    T_K: 298.15
-  dg: -0.127
-  sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d6
   source: chen2012henry
   via: sander2023compilation
@@ -680,24 +685,25 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: 0.079
+  value: 0.08
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.444
+  birge_ratio: 0.441
   tau: 0.0
   method_split:
     direct_partition: 0.077
-    other: 0.086
+    other: 0.157
   floors_applied:
+  - method_split
   - consensus_floor
   tiers:
   - A
   - C
-  n: 29
+  n: 28
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 0.08 kcal/mol with a placeholder uncertainty. 29 measurements were used, 4 of them read
-  in the original paper (Gossett 1987, Kondoh 1997, Leighton 1981, Tse 1992). They range from -0.13 to 0.33 kcal/mol.
+rationale: FreeSolv lists 0.08 kcal/mol with a placeholder uncertainty. 28 measurements were used, 4 of them read
+  in the original paper (Gossett 1987, Kondoh 1997, Leighton 1981, Tse 1992). They range from -0.07 to 0.33 kcal/mol.
   The combined value is 0.08 ± 0.08 kcal/mol. 1 value far from the rest was set aside.
 open_questions: []
 provenance:

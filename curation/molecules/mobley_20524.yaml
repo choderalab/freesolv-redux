@@ -35,6 +35,32 @@ determinations:
     note: See extractions/altschuh1999henry.csv.
   exclusion: pending
 - id: d2
+  source: dohnal1995water
+  via: null
+  location: Table 7, p. 482
+  method: direct_partition
+  tier: A
+  reported: Kaw = (24.5 +/- 0.5)e-6 at 25 C from the authors' fit
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 2.45e-05
+    T_K: 298.15
+    rel_sigma: 0.0204
+    compiler_rel_sigma: 0.1
+  dg: -6.29
+  sigma: 0.059
+  used: true
+  reason: Read in the paper. The fit combines the authors' vapor-liquid measurements at 76-99 C with vapor pressure/solubility
+    data near 25 C, so a 10% relative uncertainty is a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/dohnal1995water.csv.
+- id: d3
   source: ji2008henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -56,7 +82,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: guo2007henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -78,7 +104,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: feigenbrugel2004henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -100,7 +126,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+- id: d6
   source: harrison2002experimentally
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -122,7 +148,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+- id: d7
   source: sheikheldin2001henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -144,7 +170,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
+- id: d8
   source: tabai1997activity
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -166,7 +192,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d8
+- id: d9
   source: heal1995accommodation
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -179,28 +205,6 @@ determinations:
     value: 4.2
     T_K: 298.15
   dg: -5.481
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d9
-  source: dohnal1995water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.6E+01 mol/(m3 Pa) at 298.15 K, temperature slope 6000 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 16.0
-    T_K: 298.15
-  dg: -6.273
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -277,22 +281,21 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -6.289
+  value: -6.291
   sigma: 0.153
   method: random_effects_hk
-  birge_ratio: 2.681
-  tau: 0.448
+  birge_ratio: 2.68
+  tau: 0.415
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 11
-decision: pending_primary
+decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.60 kcal/mol. 11 measurements were used, none of them read in the original paper. They
-  range from -7.23 to -5.48 kcal/mol. The combined value is -6.29 ± 0.15 kcal/mol. FreeSolv's value is kept until
-  an original paper is read.
+rationale: FreeSolv lists -6.60 kcal/mol. 11 measurements were used, 1 of them read in the original paper (Dohnal
+  1995). They range from -7.23 to -5.48 kcal/mol. The combined value is -6.29 ± 0.15 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

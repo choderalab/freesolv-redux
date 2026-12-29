@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: buttery1971considerations
+  via: null
+  location: Table II, p. 1047
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient = 2e-3 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.002
+    T_K: 298.15
+    compiler_rel_sigma: 0.25
+  dg: -3.682
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Printed to one significant figure with no uncertainty, so a 25% relative uncertainty
+    is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/buttery1971considerations.csv.
+- id: d2
   source: karl2003dynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +56,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: meynier2003partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -53,34 +78,12 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
-  source: buttery1971considerations
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.2
-    T_K: 298.15
-  dg: -3.677
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -3.904
-  sigma: 0.446
+  value: -3.903
+  sigma: 0.444
   method: random_effects_hk
-  birge_ratio: 3.245
-  tau: 0.556
+  birge_ratio: 3.285
+  tau: 0.531
   method_split: null
   floors_applied: []
   tiers:
@@ -88,10 +91,12 @@ consensus:
   n: 3
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.68 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
-  read in the original paper. They range from -4.57 to -3.47 kcal/mol. The combined value is -3.90 ± 0.45 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -3.68 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
+  in the original paper (Buttery 1971). They range from -4.57 to -3.47 kcal/mol. The combined value is -3.90 ± 0.44
+  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers read so far
+  do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'
