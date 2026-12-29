@@ -112,6 +112,7 @@ SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or 
     "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
 }
 
+DATABASES = {"hsdb2015substances", "mackay2006handbook", "mackay1993illustrated", "mackay1995illustrated", "eastcott1988environmentally"}  # collections of numbers from elsewhere, not measurements
 MODELING = {"duchowicz2020henry"}  # prediction-model papers whose tabulated inputs come from elsewhere
 
 NOT_MEASURED = {  # listed by Sander as measurements or cycles, but read and found to quote others
@@ -206,6 +207,7 @@ def main(folder: str) -> None:
         doi = b.get("doi", "")
         k = bydoi.get(doi.lower()) if doi else None
         k = k or next((x for x, c in cite.items() if c == sander.citation(b)), None)
+        k = k or next((s["key"] for s in src if f"bibliography, reference {ref}." in s["notes"]), None)  # citation corrected since
         if not k:
             k = sander.make_key(b, set(tier))
             row = dict(key=k, citation=sander.citation(b), doi=doi, url=f"https://doi.org/{doi}" if doi else "",
@@ -352,6 +354,8 @@ def main(folder: str) -> None:
                     add_sander("V", k, rows)
                     if k in MODELING and read_any:
                         dets[-1].update(used=False, exclusion="superseded", reason=dets[-1]["reason"] + " Not used: this paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.")
+                    if k in DATABASES and read_any:
+                        dets[-1].update(used=False, exclusion="superseded", reason=dets[-1]["reason"] + " Not used: this is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement was read.")
             first = {}
             for d in dets:
                 if d["tier"] == "B" and d["used"] and "value" in d["inputs"]:
@@ -419,7 +423,10 @@ def main(folder: str) -> None:
             elif rec["decision"] in ("revised_value", "revised_within_uncertainty"):
                 delta, own = cv["value"] - fsv, sum(pv) / len(pv) - fsv
                 used_now = [d for d in dets if d["used"]]
-                if len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):
+                own_read = [d for d in used_now if d["verification"]["level"] in READ]
+                if own_read and all("a 30% floor is used" in d["reason"] for d in own_read):
+                    unsupported = "the only measurement read lies outside the range that its own authors call precise"
+                elif len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):
                     unsupported = "a change would rest on one indirect measurement"
                 elif own * delta <= 0 or abs(own) <= 0.1 or (statistics.median(pv) - fsv) * math.copysign(1, delta) <= 0.1:
                     if len(pv) >= 2 and own * delta > 0:

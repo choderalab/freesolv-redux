@@ -35,6 +35,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ashworth1988air.csv.
 - id: d2
+  source: warner1980henry
+  via: null
+  location: Table 3, p. 11
+  method: direct_partition
+  tier: A
+  reported: H = 9.85e-3 m3 atm/mol at 298 K
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.00985
+    T_K: 298.15
+    rel_sigma: 0.06
+  dg: -0.539
+  sigma: 0.036
+  used: true
+  reason: Read in the paper. Gas stripping, mean of two or more runs. Read from the page image of the report.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/warner1980henry.csv.
+- id: d3
   source: munz1987water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -48,15 +72,17 @@ determinations:
     T_K: 298.15
   dg: -1.081
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+  exclusion: pending
+- id: d4
   source: munz1986effects
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -70,51 +96,31 @@ determinations:
     T_K: 298.15
   dg: -1.263
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
-  source: warner1980henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.0E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.001
-    T_K: 298.15
-  dg: -0.538
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -0.846
-  sigma: 0.202
+  value: -0.583
+  sigma: 0.137
   method: random_effects_hk
-  birge_ratio: 1.602
-  tau: 0.255
+  birge_ratio: 0.653
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 4
-decision: revised_uncertainty
+  n: 2
+decision: confirmed
 flags: []
-rationale: FreeSolv lists -0.64 kcal/mol. 4 measurements were used, 1 of them read in the original paper (Ashworth
-  1988). They range from -1.26 to -0.54 kcal/mol. The combined value is -0.85 ± 0.20 kcal/mol.
+rationale: FreeSolv lists -0.64 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Ashworth
+  1988, Warner 1980). They range from -0.64 to -0.54 kcal/mol. The combined value is -0.58 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -143,63 +149,58 @@ explanation:
     uncertainty, 0.10, is a stated value.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −0.85 ± 0.20, is 0.21 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
-      were not read differ. Ashworth 1988 may be the original source of FreeSolv''s value, so it is not independent
-      support.'
+    text: The combined evidence, −0.58 ± 0.14, is 0.06 kcal/mol from FreeSolv's value, so the value is kept. Ashworth
+      1988 may be the original source of FreeSolv's value, so it is not independent support.
   measurements:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.354
+    weight: 0.444
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
       long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
       is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
       compounds (p33-34). Losses were not tested directly.
-  - id: d2
+  - id: d3
     year: 1987
     trust: not assessed
-    weight: 0.215
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
-    year: 1986
-    trust: not assessed
-    weight: 0.215
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
-    year: 1980
+    year: 1986
     trust: not assessed
-    weight: 0.215
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d2
+    year: 1980
+    trust: high
+    weight: 0.556
+    appraisal: The method of Mackay 1979 with a deeper column. It checks gas flow, depth, mixing and adsorption,
+      and reports every value as the mean of repeated runs.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Ashworth 1988 (35%), Munz 1987 (22%) and Munz 1986
-      (22%). The measurements scatter more than their uncertainties explain, so an extra 0.26 kcal/mol was allowed
-      for each and the final uncertainty is wider. Result: −0.85 ± 0.20 kcal/mol. We rate this result provisional,
-      because only one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Warner 1980 (56%) and Ashworth 1988 (44%). They agree
+      within their uncertainties. Result: −0.58 ± 0.14 kcal/mol. We rate this result strong, because 2 of the 2
+      papers used are rated good or better, and no single paper moves the value by more than 0.05.'
+    robustness: strong
     leave_one_out:
-    - -0.961
-    - -0.714
+    - -0.637
+    - -0.539
   references:
     Ashworth 1988: ashworth1988air
     Geballe 2010: geballe2010sampl2
-    Munz 1986: munz1986effects
-    Munz 1987: munz1987water
+    Mackay 1979: mackay1979determination
     Sander 2023: sander2023compilation
+    Warner 1980: warner1980henry
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
-  that were not read differ.'

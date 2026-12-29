@@ -74,14 +74,17 @@ determinations:
     T_K: 298.15
   dg: -9.765
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 - id: d4
   source: mackay2006handbook
   via: sander2023compilation
@@ -96,14 +99,17 @@ determinations:
     T_K: 298.15
   dg: -7.707
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 - id: d5
   source: suntio1988critical
   via: sander2023compilation
@@ -127,26 +133,26 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -7.884
-  sigma: 0.948
+  value: -7.037
+  sigma: 1.697
   method: random_effects_hk
-  birge_ratio: 4.04
-  tau: 1.5
+  birge_ratio: 3.514
+  tau: 1.244
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
   - C
-  n: 4
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -7.78 kcal/mol. 4 measurements were used, 1 of them read in the original paper (Chao 2017).
-  They range from -9.77 to -6.13 kcal/mol. The combined value is -7.88 ± 0.95 kcal/mol. FreeSolv's value is kept
+rationale: FreeSolv lists -7.78 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Chao 2017).
+  They range from -7.97 to -6.13 kcal/mol. The combined value is -7.04 ± 1.70 kcal/mol. FreeSolv's value is kept
   until more of the original papers are read, because the only papers read use methods with a known bias (Altschuh
   1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. The unread values come only from reviews,
-  handbooks, databases or papers quoting others (HSDB 2015, Mackay 2006, Suntio 1988), which repeat or derive numbers
-  from other work, so the original measurements have to be identified first.
+  handbooks, databases or papers quoting others (Suntio 1988), which repeat or derive numbers from other work, so
+  the original measurements have to be identified first.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -168,9 +174,8 @@ explanation:
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
       methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB 2015, Mackay
-      2006, Suntio 1988), which repeat or derive numbers from other work, so the original measurements have to be
-      identified first.
+      The unread values come only from reviews, handbooks, databases or papers quoting others (Suntio 1988), which
+      repeat or derive numbers from other work, so the original measurements have to be identified first.
   measurements:
   - id: d2
     year: 2020
@@ -181,7 +186,7 @@ explanation:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.254
+    weight: 0.508
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -191,39 +196,38 @@ explanation:
   - id: d3
     year: 2015
     trust: not assessed
-    weight: 0.249
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
     year: 2006
     trust: not assessed
-    weight: 0.249
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
     year: 1988
     trust: not assessed
-    weight: 0.249
+    weight: 0.492
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Chao 2017 (25%), HSDB 2015 (25%) and Mackay 2006 (25%).
-      The measurements scatter more than their uncertainties explain, so an extra 1.50 kcal/mol was allowed for
-      each and the final uncertainty is wider. Result: −7.88 ± 0.95 kcal/mol. A further 0.20 was added for an error
-      shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Chao 2017 (51%) and Suntio 1988 (49%). The measurements
+      scatter more than their uncertainties explain, so an extra 1.24 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −7.04 ± 1.70 kcal/mol. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -8.48
-    - -7.252
+    - -7.969
+    - -6.134
   references:
     Altschuh 1999: altschuh1999henry
     Chao 2017: chao2017henry
     Guthrie 2009: guthrie2009blind
     Hiatt 2013: hiatt2013determination
-    Mackay 2006: mackay2006handbook
     Sander 2023: sander2023compilation
     Suntio 1988: suntio1988critical
     van Ruth 2001: ruth2001interactions

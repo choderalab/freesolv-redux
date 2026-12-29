@@ -60,32 +60,34 @@ determinations:
     note: See extractions/cetin2006henry.csv.
 - id: d3
   source: warner1980henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (76-44-8); stereochemistry differs
+  via: null
+  location: Table 3, p. 12
   method: direct_partition
   tier: A
-  reported: Hscp = 6.7E-03 mol/(m3 Pa) at 298.15 K
+  reported: H = 1.48e-3 m3 atm/mol at 298 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0067
+    form: Hpc_atm_m3_mol
+    value: 0.00148
     T_K: 298.15
-  dg: -1.665
-  sigma: 0.15
+    rel_sigma: 0.06
+  dg: -1.662
+  sigma: 0.036
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Gas stripping, mean of two or more runs. Read from the page image of the report.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/warner1980henry.csv.
 consensus:
-  value: -2.124
-  sigma: 0.362
+  value: -2.093
+  sigma: 0.393
   method: random_effects_hk
-  birge_ratio: 1.665
-  tau: 0.378
+  birge_ratio: 2.231
+  tau: 0.455
   method_split: null
   floors_applied: []
   tiers:
@@ -93,8 +95,8 @@ consensus:
   n: 3
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -2.55 kcal/mol. 3 measurements were used, 2 of them read in the original paper (Altschuh
-  1999, Cetin 2006). They range from -2.62 to -1.67 kcal/mol. The combined value is -2.12 ± 0.36 kcal/mol.
+rationale: FreeSolv lists -2.55 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Altschuh
+  1999, Cetin 2006, Warner 1980). They range from -2.62 to -1.66 kcal/mol. The combined value is -2.09 ± 0.39 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -144,14 +146,16 @@ explanation:
   - kind: Newer measurements disagree with it
     confidence: shown
     text: '2 of the 3 measurements used are more positive than FreeSolv''s −2.55, and the combined value differs
-      by 0.43 kcal/mol. 1 of these 2 papers is newer than the 1999 source of FreeSolv''s number. Methods: Cetin
+      by 0.46 kcal/mol. 1 of these 2 papers is newer than the 1999 source of FreeSolv''s number. Methods: Cetin
       2006, gas stripping of a 50 cm water column, 17 pesticides together, air trapped on resin and water sampled,
-      GC-MS. None of the methods used is rated good, so being newer does not by itself make them right.'
+      GC-MS. We trust Warner 1980 most: it reports a controlled temperature, solute purity, a check for losses,
+      dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants. The others
+      carry more doubt.'
   measurements:
   - id: d2
     year: 2006
     trust: limited
-    weight: 0.341
+    weight: 0.313
     appraisal: 'Nitrogen was bubbled through a 50 cm column of deionized water and the pesticide was measured in
       both the gas and the water, so the result does not rest on literature values and was obtained at 25 C itself.
       Gas flow, blanks, recoveries (64-112%) and trap breakthrough were all checked, and 1 h and 3 h sampling gave
@@ -164,7 +168,7 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.295
+    weight: 0.279
     appraisal: 'Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -175,27 +179,27 @@ explanation:
       literature by more than a factor of 5 (p1877).'
   - id: d3
     year: 1980
-    trust: not assessed
-    weight: 0.364
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: high
+    weight: 0.408
+    appraisal: The method of Mackay 1979 with a deeper column. It checks gas flow, depth, mixing and adsorption,
+      and reports every value as the mean of repeated runs.
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Warner 1980b (36%), Cetin 2006 (34%) and Altschuh
-      1999 (30%). The measurements scatter more than their uncertainties explain, so an extra 0.38 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −2.12 ± 0.36 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Warner 1980 (41%), Cetin 2006 (31%) and Altschuh 1999
+      (28%). The measurements scatter more than their uncertainties explain, so an extra 0.46 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −2.09 ± 0.39 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.27.'
     robustness: provisional
     leave_one_out:
     - -2.363
-    - -1.912
+    - -1.861
   references:
     Altschuh 1999: altschuh1999henry
     Cetin 2006: cetin2006henry
     Guthrie 2009: guthrie2009blind
-    Sander 2023: sander2023compilation
-    Warner 1980b: warner1980henry
+    Mackay 1979: mackay1979determination
+    Warner 1980: warner1980henry
 open_questions:
 - Sander gives no stereochemistry.
 provenance:

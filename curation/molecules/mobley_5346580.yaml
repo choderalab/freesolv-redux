@@ -72,32 +72,34 @@ determinations:
     T_K: 298.15
   dg: -2.793
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 consensus:
-  value: -2.728
-  sigma: 0.281
-  method: random_effects_hk
-  birge_ratio: 0.167
-  tau: 0.0
+  value: -2.723
+  sigma: 0.25
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -3.11 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Hovorka 2019). They range from -2.79 to -2.72 kcal/mol. The combined value is -2.73 ± 0.28
-  kcal/mol.
+rationale: FreeSolv lists -3.11 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Hovorka 2019). The combined value is -2.72 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -153,14 +155,12 @@ explanation:
     text: The number was never measured. Abraham 1994a took it from Bagno 1991, whose table footnote says the hydration
       free energy of this compound was estimated by the method of Hine 1975, which adds up contributions from groups
       of atoms. Hovorka 2019’s direct measurement gives −2.72, and vapor pressure and solubility data give −2.79.
-  - kind: Newer measurements disagree with it
+  - kind: A newer measurement disagrees with it
     confidence: shown
-    text: 'Both measurements used are more positive than FreeSolv''s −3.11, and the combined value differs by 0.38
-      kcal/mol. All of them are newer than the 1991 source of FreeSolv''s number. Methods: Hovorka 2019, inert gas
-      stripping. Hovorka 2019 measures the distribution between gas and water itself, while FreeSolv''s number was
-      calculated from other quantities. We trust Hovorka 2019 most: it reports a controlled temperature, solute
-      purity, dilute solutions and a calibration that doesn''t rely on other Henry constants. The others carry more
-      doubt.'
+    text: 'The measurement we use is more positive than FreeSolv''s −3.11, and the combined value differs by 0.39
+      kcal/mol. Method: Hovorka 2019, inert gas stripping. It measures the distribution between gas and water itself,
+      while FreeSolv''s number was calculated from other quantities. We trust Hovorka 2019 most: it reports a controlled
+      temperature, solute purity, dilute solutions and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d2
     year: 2020
@@ -171,7 +171,7 @@ explanation:
   - id: d1
     year: 2019
     trust: good
-    weight: 0.929
+    weight: 1.0
     appraisal: 'Nitrogen was bubbled through a very dilute ketone solution in a 13 mL charge, and the fall in the
       gas chromatographic signal with time gave the partition coefficient (p5766). The method is absolute. Purity
       was checked by the authors (98.7 to 99.8%), the gas was presaturated with water, temperature is known to 0.02
@@ -183,19 +183,16 @@ explanation:
   - id: d3
     year: 2015
     trust: not assessed
-    weight: 0.071
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hovorka 2019 (93%) and HSDB 2015 (7%). They agree
-      within their uncertainties. Result: −2.73 ± 0.28 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
-      one of the papers used was read.'
+    text: 'One measurement was usable, so its value is taken directly: −2.72 ± 0.25 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -2.793
+    - -2.723
     - -2.723
   references:
     Abraham 1990: abraham1990thermodynamics

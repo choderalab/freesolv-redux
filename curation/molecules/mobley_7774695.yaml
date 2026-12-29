@@ -46,14 +46,17 @@ determinations:
     T_K: 298.15
   dg: -4.548
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 - id: d3
   source: schuurmann2000prediction
   via: sander2023compilation
@@ -68,16 +71,14 @@ determinations:
     T_K: 298.15
   dg: -4.548
   sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-  exclusion: duplicate
 consensus:
   value: -4.532
   sigma: 0.626
@@ -96,8 +97,8 @@ rationale: FreeSolv lists -4.69 kcal/mol with a placeholder uncertainty. 2 vapor
   used, 1 of them read in the original paper (Guthrie 1993). They range from -4.55 to -4.50 kcal/mol. The combined
   value is -4.53 ± 0.63 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the
   measurements disagree too much (combined uncertainty above 0.6 kcal/mol). The unread values come only from reviews,
-  handbooks, databases or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so
-  the original measurements have to be identified first.
+  handbooks, databases or papers quoting others (Schuurmann 2000), which repeat or derive numbers from other work,
+  so the original measurements have to be identified first.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -151,19 +152,19 @@ explanation:
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
       too much (combined uncertainty above 0.6 kcal/mol). The unread values come only from reviews, handbooks, databases
-      or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so the original measurements
-      have to be identified first.
+      or papers quoting others (Schuurmann 2000), which repeat or derive numbers from other work, so the original
+      measurements have to be identified first.
   measurements:
   - id: d2
     year: 2015
     trust: not assessed
-    weight: 0.641
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
     year: 2000
     trust: not assessed
-    weight: null
+    weight: 0.641
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
@@ -174,9 +175,9 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are HSDB 2015 (64%) and Guthrie 1993 (36%). They agree
-      within their uncertainties. Result: −4.53 ± 0.63 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
+      have not read, counts for less. The largest weights are Schuurmann 2000 (64%) and Guthrie 1993 (36%). They
+      agree within their uncertainties. Result: −4.53 ± 0.63 kcal/mol. A further 0.20 was added for an error shared
+      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
       of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
@@ -188,6 +189,7 @@ explanation:
     Guthrie 1993: guthrie1993methylformanilide
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Schuurmann 2000: schuurmann2000prediction
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

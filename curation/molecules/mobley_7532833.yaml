@@ -113,16 +113,16 @@ determinations:
 - id: d5
   source: zapata2009measurement
   via: null
-  location: ThermoML v2020-09-30, 10.1016/j.fluid.2008.09.011
+  location: Table 4, p. 49
   method: direct_partition
   tier: A
-  reported: limiting activity coefficient 11.81 at 298.15 K, 12.04 at 298.15 K
+  reported: limiting activity coefficients 12.04 and 11.81 at 23.0 C
   inputs:
     kind: gamma_inf
     gamma:
-    - - 298.15
+    - - 296.15
       - 11.81
-    - - 298.15
+    - - 296.15
       - 12.04
     psat_kPa_298:
     - 11.812
@@ -130,20 +130,21 @@ determinations:
     - 11.8343
     - 12.1373
     - 11.7447
-    rel_sigma: 0.0533
+    rel_sigma: 0.02
     compiler_rel_sigma: 0.05
   dg: -4.074
-  sigma: 0.032
+  sigma: 0.036
   used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (Xin 2019, Safarov 2012, Ewing 2004, Zhang 2013b, Antosik 2004).
+  reason: Read in the paper. Measured at 23.0 +/- 0.5 C, although the NIST file says 25 C. The activity coefficient
+    changes very little over 2 C, so it is combined with the vapor pressure at 25 C, which comes from ThermoML (Xin
+    2019, Safarov 2012, Ewing 2004, Zhang 2013b, Antosik 2004).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: one reading (AI agent); second reading pending
     date: '2026-12-28'
-    note: See extractions/thermoml2020.csv.
+    note: See extractions/zapata2009measurement.csv.
 - id: d6
   source: bebahani2002ostwald
   via: sander2023compilation
@@ -289,10 +290,10 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -4.182
-  sigma: 0.097
+  value: -4.149
+  sigma: 0.081
   method: random_effects_hk
-  birge_ratio: 0.64
+  birge_ratio: 0.729
   tau: 0.0
   method_split:
     direct_partition: -4.102
@@ -306,7 +307,7 @@ decision: revised_value
 flags: []
 rationale: FreeSolv lists -3.88 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
   in the original paper (Hiatt 2013, Ji 2007, Li 1993a, Welke 1998, Zapata 2009). They range from -4.33 to -3.98
-  kcal/mol. The combined value is -4.18 ± 0.10 kcal/mol.
+  kcal/mol. The combined value is -4.15 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -408,19 +409,19 @@ explanation:
       accepted such approximations because errors of this size did not matter for their purpose, reaction equilibria.'
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 5 measurements used are more negative than FreeSolv''s −3.88, and the combined value differs by 0.30
-      kcal/mol. All of them are newer than the 1965 source of FreeSolv''s number. Methods: Ji 2007, headspace GC
-      relative to an internal standard whose constant was measured in the same study; Li 1993a, headspace GC water-hexadecane
-      partition combined with separate gas-hexadecane coefficient; Hiatt 2013, vacuum headspace recovery GC-MS,
-      interpolated on internal standards; Welke 1998, static headspace isotherm slopes. Zapata 2009, Ji 2007 and
-      Welke 1998 measure the distribution between gas and water itself, while FreeSolv''s number was calculated
-      from other quantities. We trust Ji 2007 and Li 1993a most: each reports dilute solutions and repeat measurements.
-      The others carry more doubt.'
+    text: 'All 5 measurements used are more negative than FreeSolv''s −3.88, and the combined value differs by 0.27
+      kcal/mol. All of them are newer than the 1965 source of FreeSolv''s number. Methods: Zapata 2009, gas stripping
+      (dilutor), followed by gas chromatography; Ji 2007, headspace GC relative to an internal standard whose constant
+      was measured in the same study; Li 1993a, headspace GC water-hexadecane partition combined with separate gas-hexadecane
+      coefficient; Hiatt 2013, vacuum headspace recovery GC-MS, interpolated on internal standards. Zapata 2009,
+      Ji 2007 and Welke 1998 measure the distribution between gas and water itself, while FreeSolv''s number was
+      calculated from other quantities. We trust Zapata 2009, Ji 2007 and Li 1993a most: each reports dilute solutions
+      and repeat measurements. The others carry more doubt.'
   measurements:
   - id: d1
     year: 2013
     trust: limited
-    weight: 0.066
+    weight: 0.046
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -431,14 +432,16 @@ explanation:
       authors report wider intervals (p908).'
   - id: d5
     year: 2009
-    trust: not assessed
-    weight: 0.145
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: good
+    weight: 0.405
+    appraisal: A sound method with a check of the gas flow. The fugacity coefficients in Table 3 equal the vapor
+      pressure divided by the total pressure, so they are mislabeled or wrong. Used in the printed equation they
+      would make the results ten times too large, yet the results agree with several other methods, so the table
+      is probably the error.
   - id: d2
     year: 2007
     trust: good
-    weight: 0.582
+    weight: 0.405
     appraisal: 'The compound was mixed with butyronitrile, and the vapor above a dilute water solution was compared
       with a pentane solution of the same mixture, so injection volumes and exact concentrations cancel out. The
       constant of butyronitrile was measured in the same study and checked against a second standard, 2-pentanone
@@ -462,7 +465,7 @@ explanation:
   - id: d4
     year: 1998
     trust: limited
-    weight: 0.162
+    weight: 0.113
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -479,7 +482,7 @@ explanation:
   - id: d3
     year: 1993
     trust: good
-    weight: 0.045
+    weight: 0.031
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -510,15 +513,15 @@ explanation:
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Ji 2007 (58%), Welke 1998 (16%) and Zapata 2009 (14%).
-      They agree within their uncertainties. Result: −4.18 ± 0.10 kcal/mol. As a check that played no part in the
+      have not read, counts for less. The largest weights are Zapata 2009 (40%), Ji 2007 (40%) and Welke 1998 (11%).
+      They agree within their uncertainties. Result: −4.15 ± 0.08 kcal/mol. As a check that played no part in the
       value, 6 direct measurements that we have seen only in compilations have a median of −4.20. We rate this result
-      strong, because 2 of the 5 papers used are rated good or better, and no single paper moves the value by more
-      than 0.09.'
+      strong, because 3 of the 5 papers used are rated good or better, and no single paper moves the value by more
+      than 0.07.'
     robustness: strong
     leave_one_out:
-    - -4.22
-    - -4.091
+    - -4.201
+    - -4.082
   references:
     Abraham 1990: abraham1990thermodynamics
     Antosik 2004: antosik2004vapor

@@ -256,35 +256,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d9
-  source: warner1980determination
-  via: sander2023compilation
-  location: Sander (2023) entry for CAS 118-74-1 (type M)
+  source: warner1980henry
+  via: null
+  location: Table 3, p. 11
   method: direct_partition
   tier: A
-  reported: Hscp 5.8e-3 mol m-3 Pa-1 at 298.15 K
+  reported: H = 1.70e-3 m3 atm/mol at 298 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0058
+    form: Hpc_atm_m3_mol
+    value: 0.0017
     T_K: 298.15
-  dg: -1.579
-  sigma: 0.15
-  used: false
-  reason: 'Measured value in a U.S. EPA report (not read; method and temperature not checked). Shiu & Mackay 1997
-    Table 1 lists 172 Pa m3/mol; Shen & Wania 2005 Table 1 lists 172 at both 23 and 25 °C, so the temperature may
-    be 23 °C (about 0.07 kcal/mol). Pending under the v3 unread-against-read rule: it differs from the abstract-read
-    Jantunen value (-2.524) by 0.95 kcal/mol, more than twice their combined effective sigma (0.47). The record''s
-    systematic term is half this gap, the largest of the three pending values.'
+    rel_sigma: 0.06
+  dg: -1.58
+  sigma: 0.036
+  used: true
+  reason: Read in the report. Gas stripping at 25 °C (± 0.05 °C), mean of two or more runs, with a precision of
+    about 6%.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-2 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander lists Warner et al. (1980) 5.8e-3, type M (= 172 Pa m3/mol). Re-ran convert.py: -1.579 ± 0.150,
-      which matches. The method and temperature are not checked. Shen & Wania (2005) Table 1 (Guthrie rows) lists
-      172 Pa m3/mol at both 23 and 25 °C, so the temperature may be 23 °C.'
-  exclusion: pending
+    level: primary
+    by: read from the page image of the report (AI agent)
+    date: '2026-12-29'
+    note: See extractions/warner1980henry.csv. The second, independent reading is pending.
 - id: d10
   source: wania1994measurement
   via: guthriesolv
@@ -618,17 +613,14 @@ determinations:
 flags:
 - solid
 - hydrophobic_adsorption
-rationale: 'FreeSolv gives -2.33 ± 1.16 kcal/mol from the SAMPL2 overview. The value traces through Shiu & Mackay
-  1997 Table 1 (48.6 Pa m3/mol) to Oliver 1985, 0.00048 atm m3/mol measured at 20 °C, which FreeSolv treats as a
-  25 °C value. Of nine direct or PDMS air-water values, three compilation-level ones (Warner 1980a, Atlas 1982 and
-  1983) disagree with the abstract-read Jantunen 2006 value by more than twice their combined uncertainty and are
-  pending; half the largest gap (0.47 kcal/mol) is added as a systematic term. The six remaining partition values
-  (-1.74 to -2.75) and one solid vapor-pressure/solubility cycle built from three pressures and two solubilities
-  (-1.75) give a random-effects consensus of -2.34 ± 0.50 kcal/mol. The scatter is between laboratories for a very
-  hydrophobic solute, not clearly between techniques. The value moves by less than 0.1 kcal/mol and the sigma shrinks
-  from 1.16, so the rule gives revised_uncertainty. The result depends on which unread values are held pending:
-  with all of them used, the consensus would be about -2.14. Update of 2026-12-28: values from 2 sources were read
-  in the paper or its published data table; the combined value is now -2.34 ± 0.50 kcal/mol.'
+rationale: 'FreeSolv gives -2.33 ± 1.16 kcal/mol from the SAMPL2 overview. The value traces through Shiu 1997a (Table
+  1, 48.6 Pa m3/mol) to Oliver 1985, 0.00048 atm m3/mol measured at 20 °C, which FreeSolv treats as a 25 °C value.
+  The partition measurements fall into two groups: Altschuh 1999, Jantunen 2006, ten Hulscher 1992, Oliver 1985
+  and McPhedran 2013 give -2.1 to -2.8, while Warner 1980 and Lee 2012 give -1.6 and -1.7. Warner 1980 has now been
+  read. It is a careful stripping measurement at 25 °C, so the less negative group cannot be set aside. The two
+  unread Atlas papers are held back, with an added uncertainty of 0.43 kcal/mol. The combined value is -2.18 ± 0.49
+  kcal/mol. It differs from FreeSolv''s value by less than its own uncertainty, so FreeSolv''s value is kept with
+  the smaller uncertainty.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -646,21 +638,21 @@ explanation:
     We traced it to Oliver 1985. The listed uncertainty, 1.16, is a stated value.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −2.34 ± 0.50, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: 'The combined evidence, −2.18 ± 0.49, is 0.15 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d7
     year: 2013
     trust: not assessed
-    weight: 0.154
+    weight: 0.127
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d8
     year: 2012
     trust: not assessed
-    weight: 0.103
+    weight: 0.106
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d13
@@ -672,12 +664,12 @@ explanation:
   - id: d6
     year: 2006
     trust: not assessed
-    weight: 0.154
+    weight: 0.127
     appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
   - id: d5
     year: 1999
     trust: limited
-    weight: 0.2
+    weight: 0.14
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -687,7 +679,7 @@ explanation:
   - id: d10
     year: 1994
     trust: not assessed
-    weight: 0.081
+    weight: 0.094
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d15
@@ -710,7 +702,7 @@ explanation:
   - id: d4
     year: 1992
     trust: not assessed
-    weight: 0.154
+    weight: 0.127
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d14
@@ -722,7 +714,7 @@ explanation:
   - id: d3
     year: 1985
     trust: not assessed
-    weight: 0.154
+    weight: 0.127
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d2
@@ -745,10 +737,10 @@ explanation:
       are unchecked.
   - id: d9
     year: 1980
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: high
+    weight: 0.151
+    appraisal: The method of Mackay 1979 with a deeper column. It checks gas flow, depth, mixing and adsorption,
+      and reports every value as the mean of repeated runs.
   - id: d12
     year: 1949
     trust: not assessed
@@ -756,37 +748,39 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   synthesis:
-    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Altschuh 1999 (20%), McPhedran 2013 (15%) and Jantunen
-      2006 (15%). The measurements scatter more than their uncertainties explain, so an extra 0.26 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −2.34 ± 0.50 kcal/mol. A further 0.47 was added
-      for an error shared by the measurements (pending compilation-level partition values). Read but set aside:
-      Hansen 1993 (1.38, a known problem with the measurement). As a check that played no part in the value, 5 direct
-      measurements that we have seen only in compilations have a median of −2.02. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Warner 1980 (15%), Altschuh 1999 (14%) and McPhedran
+      2013 (13%). The measurements scatter more than their uncertainties explain, so an extra 0.52 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −2.18 ± 0.49 kcal/mol. A further 0.43 was added
+      for an error shared by the measurements (unread partition values held back). Read but set aside: Hansen 1993
+      (1.38, a known problem with the measurement). As a check that played no part in the value, 4 direct measurements
+      that we have seen only in compilations have a median of −2.12. We rate this result moderate, because 1 of
+      the 8 papers used is rated good or better, and leaving out one paper moves the value by up to 0.15.'
+    robustness: moderate
     leave_one_out:
-    - -2.42
-    - -2.251
+    - -2.338
+    - -2.091
   references:
     Altschuh 1999: altschuh1999henry
-    Atlas 1982: atlas1982air
     Farmer 1980: farmer1980hexachlorobenzene
     Geballe 2010: geballe2010sampl2
     Hansen 1993: hansen1993determination
     Jantunen 2006: jantunen2006henry
+    Lee 2012: lee2012determination
+    Mackay 1979: mackay1979determination
     McPhedran 2013: mcphedran2013evaluation
     Oliver 1985: oliver1985desorption
     Sander 2023: sander2023compilation
     Shen 2005: shen2005compilation
+    Shiu 1997a: shiu1997henry
     Wania 1994: wania1994measurement
-    Warner 1980a: warner1980determination
+    Warner 1980: warner1980henry
     Weil 1974: weil1974solubility
     ten Hulscher 1992: tenhulscher1992temperature
 open_questions:
 - Most primary papers were not read (paywalled); values come from the Guthrie database and Sander (2023). The most
-  useful PDFs are Altschuh et al. (1999), ten Hulscher et al. (1992), Warner et al. (1980), and Atlas et al. (1982).
+  useful PDFs are Altschuh et al. (1999), ten Hulscher et al. (1992) and Atlas et al. (1982).
 - 'Atlas et al. (1982): fresh water or sea water? The title says air-sea exchange; if the measurement was in sea
   water it must be excluded (physical).'
 - 'Nizzetto et al. (2011): what method and conditions give 58 ± 2 and 62 ± 6 Pa m3/mol?'
@@ -797,14 +791,11 @@ open_questions:
   as entered in kPa (d15) stays physical as a compilation units error; the units-corrected value (d21) is pending.'
 - 'Oliver (1985): is the Table 1 Henry constant the author''s own measurement or a literature property? It is the
   value behind FreeSolv (d16, d20).'
-- 'Warner et al. (1980): method and temperature (23 or 25 °C). The independent reviewer review says from memory
-  that it is a batch gas-stripping study at about 25 °C; not sourced. If so, the spread in this record is between
-  laboratories, not between techniques.'
 - Lee et al. (2012) 132 Pa m3/mol is close to the Mackay P_sat/S value of 131; ThermoML marks it a direct value.
   Confirm that it is the authors' PDMS result and not a quoted comparison value.
 - 'Sears & Hopke (1949): was the 25 °C pressure measured or extrapolated (and over what range, for P_T_range_K)?'
 - The pending rule here rests on a single abstract-level value (Jantunen 2006). Reading any of Altschuh (1999),
-  ten Hulscher (1992), Warner (1980), or Atlas (1982, 1983) would change which values are pending.
+  ten Hulscher (1992) or Atlas (1982, 1983) would change which values are pending.
 omitted_leads:
 - lead: 'Guthrie database: ten Hulscher et al. (1992) Table 2 points at 14.8, 20.1, 22.1, 34.8, and 50.5 °C, and
     Table 1 (41 ± 4 Pa m3/mol at 20 °C)'
@@ -846,11 +837,11 @@ provenance:
   verified_by: verify-4 (AI agent)
   lead_review: lead review (Claude, 2026-12-07)
 consensus:
-  value: -2.338
-  sigma: 0.498
+  value: -2.184
+  sigma: 0.486
   method: random_effects_hk
-  birge_ratio: 1.415
-  tau: 0.26
+  birge_ratio: 2.608
+  tau: 0.52
   method_split: null
   floors_applied:
   - systematic
@@ -858,16 +849,14 @@ consensus:
   - A
   - B
   - C
-  n: 7
+  n: 8
 decision: revised_uncertainty
 systematic:
-- name: pending compilation-level partition values (Warner 1980, Atlas 1982, Atlas 1983)
-  sigma: 0.473
-  reason: 'Three compilation-level direct values (d9 -1.579, d1 -1.657, d2 -2.025) differ from the abstract-read
-    Jantunen et al. (2006) value (-2.524) by more than twice the combined effective sigma, so they are pending under
-    the v3 unread-against-read rule. One term of half the largest gap (0.945/2) is used, not one term per value,
-    because the three gaps point the same way (toward a less negative value) and are not independent errors. One-sided:
-    if they are valid, the value would be less negative.'
+- name: unread partition values held back (Atlas 1982, Atlas 1983)
+  sigma: 0.433
+  reason: Two unread direct values (d1 -1.657, d2 -2.025) differ from the Jantunen 2006 value (-2.524), known from
+    its abstract, by more than twice the combined effective sigma, so they are held back. One term of half the largest
+    gap (0.867/2) is used, because both gaps point the same way and are not independent errors.
 resolution_log:
 - finding: Sander's type V entries (Mackay 2006b, Lide, Mackay 1992a, Ballschmiter, Calamari, Riederer, McLachlan,
     Suntio, Bobra, Yoshida, Mackay & Shiu 1981) are neither determinations nor omitted_leads.
@@ -937,3 +926,4 @@ resolution_log:
     -> superseded. Hiatt 2013 calibrates against benchmark compounds, so it is grouped as other_cycle (tier C) in
     every record; untraced compilations that are not used because measured data exist are superseded, and pending
     is kept for possible measurements awaiting reading.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'
