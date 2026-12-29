@@ -436,15 +436,19 @@ explanation:
     dg: -1.36
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -1.36 kcal/mol
     dg: -1.36
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 303. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
@@ -452,15 +456,19 @@ explanation:
     dg: -1.36
     basis: read
     link: same_number
-    note: Table 4, p. 1785. Its reference list gives Hine and Mookerjee (1975) as the source
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1785. Its reference list gives Hine 1975 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
     printed: -5.71 kJ/mol
     dg: -1.36
     basis: read
-    link: same_number
-    note: Table VII, p. 589. Its reference list gives Hine and Mookerjee (1975) as the source
+    link: parallel
+    sources:
+    - cabani1981group
+    note: Table VII, p. 589. Its reference list gives Hine 1975 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -468,8 +476,10 @@ explanation:
     dg: -1.36
     basis: read
     link: documented
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 1.78 mmHg (Jordan 1954; Stull 1947) and a solubility
-      of 10^-3.01 M (Deno and Berkheimer 1960; Irmann 1965; Hansch 1968)
+      of 10^-3.01 M (Deno 1960; Irmann 1965; Hansch 1968)
   - work: Jordan; Stull
     year: 1954
     kind: inputs
@@ -477,11 +487,14 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - jordan1954vapor
+    - stull1947vapor
     note: Handbook vapor pressures
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
-    placeholder for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   cause: Wrong input to an indirect estimate
   cause_confidence: likely
   assessment_heading: What is wrong with it
@@ -489,17 +502,18 @@ explanation:
   - kind: Wrong input to an indirect estimate
     confidence: likely
     text: The vapor pressure looks too high. Hine and Mookerjee used 1.78 mmHg (237 Pa) from handbooks of 1947 and
-      1954; Mackay and Shiu (1981) list 196 Pa. That accounts for 0.11 of the 0.19 kcal/mol difference. The solubility
-      they used is close to later values.
-  - kind: Not a gas-water measurement
+      1954; Mackay 1981 lists 196 Pa. That accounts for 0.11 of the 0.19 kcal/mol difference. The solubility they
+      used is close to later values.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
-      into it, and no uncertainty was given for either.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 7 of the 7 measurements used are more negative than FreeSolv's −1.36. They come from 7 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.19 kcal/mol,
-      or 2.3 times its uncertainty.
+    text: 'All 7 measurements used are more negative than FreeSolv''s −1.36, and the combined value differs by 0.19
+      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Shiu 1997, gas stripping;
+      Li 1993a, headspace GC water-hexadecane partition combined with separate gas-hexadecane coefficient; Ashworth
+      1988, headspace of paired bottles (EPICS); Hiatt 2013, vacuum headspace recovery GC-MS, interpolated on internal
+      standards. Ryu 1999, Kondoh 1997, Park 1997 and Shiu 1997 measure the distribution between gas and water itself,
+      while FreeSolv''s number was calculated from other quantities. We trust Shiu 1997, Li 1993a and Ashworth 1988
+      most: each reports a controlled temperature, dilute solutions and repeat measurements. The others carry more
+      doubt.'
   measurements:
   - id: d2
     year: 2013
@@ -639,15 +653,33 @@ explanation:
   synthesis:
     text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Shiu 1997 (henry) (31%), Ashworth 1988 (31%) and Ryu 1999 (14%). They agree within their
-      uncertainties. Result: −1.55 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors
-      shared by several papers can''t be ruled out. As a check that played no part in the value, 9 direct measurements
-      that we have seen only in compilations have a median of −1.53. We rate this result strong, because 3 of the
-      7 papers used are rated good or better, and no single paper moves the value by more than 0.04.'
+      largest weights are Shiu 1997 (31%), Ashworth 1988 (31%) and Ryu 1999 (14%). They agree within their uncertainties.
+      Result: −1.55 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
+      several papers can''t be ruled out. As a check that played no part in the value, 9 direct measurements that
+      we have seen only in compilations have a median of −1.53. We rate this result strong, because 3 of the 7 papers
+      used are rated good or better, and no single paper moves the value by more than 0.04.'
     robustness: strong
     leave_one_out:
     - -1.564
     - -1.51
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Ashworth 1988: ashworth1988air
+    Deno 1960: deno1960activity
+    Hansch 1968: hansch1968linear
+    Hiatt 2013: hiatt2013determination
+    Hine 1975: hine1975structural
+    Irmann 1965: irmann1965einfache
+    Jordan 1954: jordan1954vapor
+    Kondoh 1997: kondoh1997optimization
+    Li 1993a: li1993measurement
+    Mackay 1981: mackay1981critical
+    Park 1997: park1997water
+    Rizzo 2006: rizzo2006estimation
+    Ryu 1999: ryu1999rapid
+    Sander 2023: sander2023compilation
+    Shiu 1997: shiu1997henry
+    Stull 1947: stull1947vapor
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

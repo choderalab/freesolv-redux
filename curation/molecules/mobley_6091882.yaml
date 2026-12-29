@@ -231,23 +231,29 @@ explanation:
     dg: 1.28
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: 1.28 kcal/mol
     dg: 1.28
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 37. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = -0.94
     dg: 1.28
     basis: read
-    link: same_number
-    note: Table 4, p. 1781. Its reference list gives Abraham et al. (1990) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1781. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -255,7 +261,9 @@ explanation:
     dg: 1.28
     basis: read
     link: documented
-    note: Table 1, p. 292. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 292. Its table note gives Abraham; Abraham 1984 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -263,7 +271,9 @@ explanation:
     dg: 1.27
     basis: read
     link: same_number
-    note: Table VII, p. 588. Its reference list gives Wilhelm et al. (1977) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 588. Its reference list gives Wilhelm 1977 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -271,18 +281,20 @@ explanation:
     dg: 1.28
     basis: read
     link: same_number
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a solubility of 10^-2.33 M at 1 atm, taken from other publications
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a gas solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a gas solubility
+    taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
     text: The combined evidence, 1.29 ± 0.18, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only
-      its uncertainty changes. McAuliffe 1966 and Wauchope 1972 (aqueous) may be the original source of FreeSolv's
-      value, so it is not independent support.
+      its uncertainty changes. McAuliffe 1966 and Wauchope 1972 may be the original source of FreeSolv's value,
+      so it is not independent support.
   measurements:
   - id: d3
     year: 1995
@@ -342,14 +354,23 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are McAuliffe 1966 (94%) and Wauchope 1972 (aqueous) (6%). They agree within their uncertainties.
-      Result: 1.29 ± 0.18 kcal/mol. As a check that played no part in the value, 6 direct measurements that we have
-      seen only in compilations have a median of 1.26. We rate this result moderate, because 1 of the 2 papers used
-      is rated good or better, and leaving out one paper moves the value by less than 0.01.'
+      largest weights are McAuliffe 1966 (94%) and Wauchope 1972 (6%). They agree within their uncertainties. Result:
+      1.29 ± 0.18 kcal/mol. As a check that played no part in the value, 6 direct measurements that we have seen
+      only in compilations have a median of 1.26. We rate this result moderate, because 1 of the 2 papers used is
+      rated good or better, and leaving out one paper moves the value by less than 0.01.'
     robustness: moderate
     leave_one_out:
     - 1.277
     - 1.287
+  references:
+    Abraham 1984: abraham1984thermodynamics
+    Abraham 1990: abraham1990thermodynamics
+    Hine 1975: hine1975structural
+    McAuliffe 1966: mcauliffe1966solubility
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Wauchope 1972: wauchope1972aqueous
+    Wilhelm 1977: wilhelm1977low
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -174,15 +174,19 @@ explanation:
     dg: -0.5
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -0.5 kcal/mol
     dg: -0.5
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 530. Reused for testing a solvation model; credits Chambers 1996
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -190,38 +194,52 @@ explanation:
     dg: -0.5
     basis: read
     link: same_number
-    note: Table VII, p. 589. Its reference list gives Wilhelm et al. (1977) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 589. Its reference list gives Wilhelm 1977 as the source
   - work: Wilhelm, Battino and Wilcock
     year: 1977
     kind: compilation
+    printed: 4372 cal/mol at 298.15 K
+    dg: 0.1
+    basis: read
+    link: documented
+    sources:
+    - wilhelm1977low
+    note: Table VII, p. 235. The number Cabani 1981 prints is the 283.15 K entry, 3779 cal/mol. Table I gives Boggs
+      1958 and Parmelee 1953 as the source
+  - work: Boggs and Buck; Parmelee
+    year: 1958
+    kind: measurement
     printed: ''
     dg: null
     basis: cited
     link: documented
-    note: Chem. Rev. 77, 219, a review of gas solubilities; not read
-  trail: no_experiment
-  genealogy_summary: The trail ends at Wilhelm, Battino and Wilcock (1977). We found no original experiment, method
-    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one, not a measured error.
-  cause: Older compiled value, not supported by later direct measurements
+    sources:
+    - boggs1958solubility
+    - parmelee1953water
+    note: Wilhelm calls the data of Parmelee 1953 imprecise
+  trail: copying
+  genealogy_summary: 'The compilations disagree on what their common source says: the number changed when it was
+    copied. The listed uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
+  cause: Value for 10 °C copied as if it were for 25 °C
   cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: No experiment to check
+  - kind: Value for 10 °C copied as if it were for 25 °C
     confidence: shown
-    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
-      but repetition in later compilations is not independent support.
-  - kind: Older compiled value, not supported by later direct measurements
+    text: Cabani 1981 took this value from Table VII of Wilhelm 1977 but used the wrong temperature. The table gives
+      3779 cal/mol at 283.15 K and 4372 at 298.15 K (1 atm gas, mole fraction). Converted to our standard state
+      these are −0.50 and +0.10, and −0.50 is the number Cabani 1981 prints. We checked all 22 gases they took from
+      that paper. Eighteen match the 298.15 K entries. The other four, chlorodifluoromethane, vinyl chloride, tetrafluoroethylene
+      and hexafluoropropene, stand side by side in one block of the table, and all four match 283.15 K.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: FreeSolv's −0.50 conflicts with the older literature as well as the newer. Cabani et al. (1981) took it
-      from the review by Wilhelm et al. (1977), which we have not read, and listed Hine and Mookerjee (1975) as
-      data they did not use. That paper prints log L = −0.08, which is +0.11 kcal/mol, and Boggs and Buck (1958)
-      measured 0.08, as listed by Sander.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 5 of the 5 measurements used are more positive than FreeSolv's −0.50. They come from 5 papers. 1 was read
-      in the paper, its abstract or its published data table. The combined value differs by 0.64 kcal/mol, or 8.0
-      times its uncertainty.
+    text: 'All 5 measurements used are more positive than FreeSolv''s −0.50, and the combined value differs by 0.64
+      kcal/mol. 4 of these 5 papers are newer than the 1958 source of FreeSolv''s number. Methods: Zheng 1997, static
+      gas absorption into degassed water, dissolved amount from pressure, volume and temperature. We trust Zheng
+      1997 most: it reports a controlled temperature, solute purity, dilute solutions and a calibration that doesn''t
+      rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d1
     year: 2011
@@ -275,14 +293,26 @@ explanation:
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Zheng 1997 (45%), Maassen 1995 (14%) and Reichl 1995 (korrelierung) (14%). They agree
-      within their uncertainties. Result: 0.14 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08,
-      because errors shared by several papers can''t be ruled out. Read but set aside: Ooki 2011 (0.20, an unresolved
-      question). We rate this result provisional, because only one of the papers used was read.'
+      largest weights are Zheng 1997 (45%), Maassen 1995 (14%) and Reichl 1995a (14%). They agree within their uncertainties.
+      Result: 0.14 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
+      several papers can''t be ruled out. Read but set aside: Ooki 2011 (0.20, an unresolved question). We rate
+      this result provisional, because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - 0.097
     - 0.166
+  references:
+    Boggs 1958: boggs1958solubility
+    Cabani 1981: cabani1981group
+    Chambers 1996: chambers1996model
+    Maassen 1995: maassen1995experimentelle
+    Ooki 2011: ooki2011determination
+    Parmelee 1953: parmelee1953water
+    Reichl 1995a: reichl1995korrelierung
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Wilhelm 1977: wilhelm1977low
+    Zheng 1997: zheng1997experimental
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

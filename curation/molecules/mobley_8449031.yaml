@@ -83,23 +83,29 @@ explanation:
     dg: -3.22
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -3.22 kcal/mol
     dg: -3.22
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 205. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 2.36
     dg: -3.22
     basis: read
-    link: same_number
-    note: Table 4, p. 1783. Its reference list gives Abraham et al. (1990) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1783. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -107,7 +113,9 @@ explanation:
     dg: -3.22
     basis: read
     link: documented
-    note: Table 1, p. 294. Its footnote gives Abraham and Nasehzadeh (1981) as the source
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 294. Its footnote gives Abraham 1981 as the source
   - work: Abraham and Nasehzadeh
     year: 1981
     kind: compilation
@@ -115,32 +123,35 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - abraham1981triethylamine
     note: J. Chem. Thermodyn. 13, 549; only the abstract was read. It measured enthalpies of solution and took the
       data for Gibbs energies from the literature
   trail: no_experiment
-  genealogy_summary: The trail ends at Abraham and Nasehzadeh (1981). We found no original experiment, method or
-    measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one, not a measured error.
+  genealogy_summary: The trail ends at Abraham 1981. We found no original experiment, method or measurement conditions
+    behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   cause: Older compiled value, not supported by later direct measurements
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
+  - kind: Older compiled value, not supported by later direct measurements
+    confidence: likely
+    text: 'The named source disagrees with an older direct measurement. Christie 1967 measured the partial pressure
+      and corrected for ionization, which gives −3.02; Hine 1975 and Cabani 1981 both carried that value. Leng 2015a
+      gives −2.86. Abraham and Nasehzadeh measured enthalpies, not gas-water partitioning: their abstract says the
+      Gibbs energies come from literature data. The original experiment is therefore older, and we have not found
+      which it is.'
   - kind: No experiment to check
     confidence: shown
     text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
       but repetition in later compilations is not independent support.
-  - kind: Older compiled value, not supported by later direct measurements
-    confidence: likely
-    text: 'The named source disagrees with an older direct measurement. Christie and Crisp (1967) measured the partial
-      pressure and corrected for ionization, which gives −3.02; Hine and Mookerjee (1975) and Cabani et al. (1981)
-      both carried that value. Leng (2015) gives −2.86. Abraham and Nasehzadeh measured enthalpies, not gas-water
-      partitioning: their abstract says the Gibbs energies come from literature data. The original experiment is
-      therefore older, and we have not found which it is.'
-  - kind: Measurements disagree with it
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: 2 of the 2 measurements used are more positive than FreeSolv's −3.22. They come from 2 papers. 1 was read
-      in the paper, its abstract or its published data table. The combined value differs by 0.27 kcal/mol, or 1.3
-      times its uncertainty.
+    text: 'Both measurements used are more positive than FreeSolv''s −3.22, and the combined value differs by 0.27
+      kcal/mol. 1 of these 2 papers is newer than the 1981 source of FreeSolv''s number. We trust Christie 1967
+      most: it reports a controlled temperature, solute purity, a check that equilibrium was reached, a check for
+      losses and dilute solutions. The others carry more doubt.'
   measurements:
   - id: d2
     year: 2015
@@ -165,12 +176,21 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Christie 1967 (59%) and Leng 2015 (effects) (41%). They agree within their uncertainties.
-      Result: −2.95 ± 0.21 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
+      largest weights are Christie 1967 (59%) and Leng 2015a (41%). They agree within their uncertainties. Result:
+      −2.95 ± 0.21 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - -3.021
     - -2.856
+  references:
+    Abraham 1981: abraham1981triethylamine
+    Abraham 1990: abraham1990thermodynamics
+    Cabani 1981: cabani1981group
+    Christie 1967: christie1967activity
+    Hine 1975: hine1975structural
+    Leng 2015a: leng2015effects
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

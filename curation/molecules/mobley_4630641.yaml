@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: cabani1978thermodynamic
+  via: null
+  location: Table 1, p. 2668
+  method: direct_partition
+  tier: A
+  reported: activity coefficient at infinite dilution 4.31 +/- 0.22 and vapor pressure 68.59 mmHg at 25 C
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 4.31
+    psat_kPa_298:
+    - 9.14458
+    rel_sigma: 0.051
+  dg: -4.832
+  sigma: 0.03
+  used: true
+  reason: Read in the paper. Total vapor pressure of solutions at mole fractions 0.005 to 0.1, extrapolated to zero.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/cabani1978thermodynamic.csv.
+- id: d2
   source: ofarrell2010henry
   via: null
   location: ThermoML v2020-09-30, 10.1021/je900711h
@@ -34,7 +60,7 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
-- id: d2
+- id: d3
   source: ondo2007temperature
   via: null
   location: Tables 2 and 6, pp. 125 and 127
@@ -61,21 +87,21 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ondo2007temperature.csv.
 consensus:
-  value: -4.845
-  sigma: 0.176
+  value: -4.839
+  sigma: 0.091
   method: random_effects_hk
-  birge_ratio: 0.053
+  birge_ratio: 0.074
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.84 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (O'Farrell 2010, Ondo 2007). They range from -4.86 to -4.84 kcal/mol. The combined value
-  is -4.84 ± 0.18 kcal/mol.
+rationale: FreeSolv lists -4.84 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Cabani 1978, O'Farrell 2010, Ondo 2007). They range from -4.86 to -4.83 kcal/mol. The combined
+  value is -4.84 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -85,27 +111,30 @@ explanation:
     dg: -4.84
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one, not a measured error.
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
+  trail: candidate
+  genealogy_summary: FreeSolv cites Rizzo 2006, a solvation-model paper that reused published values. The measurement
+    by Cabani 1978 gave nearly the same number, so FreeSolv's value may go back to it. The listed uncertainty, 0.60,
+    is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.84 ± 0.18, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+    text: The combined evidence, −4.84 ± 0.09, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+      Cabani 1978 may be the original source of FreeSolv's value, so it is not independent support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2010
     trust: not assessed
-    weight: 0.086
+    weight: 0.045
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
-  - id: d2
+  - id: d3
     year: 2007
     trust: good
-    weight: 0.914
+    weight: 0.478
     appraisal: 'An inert gas was bubbled through a very dilute ether solution and the fall in ether concentration
       was followed by gas chromatography, at ten temperatures from 0 to 55 C including 25 C. The result is absolute:
       no reference compound was needed, the ether was 99.7% pure, the water was purified, and the gas was presaturated
@@ -113,16 +142,28 @@ explanation:
       equilibrium are not given here. The tabulated 5405 kPa is a fit that also includes 35 literature points and
       calorimetry, so it is not fully independent of those earlier papers; the authors say the fit rests mainly
       on their own data and two other stripping studies.'
+  - id: d1
+    year: 1978
+    trust: good
+    weight: 0.478
+    appraisal: The vapor pressure of degassed solutions of purified compounds was measured at 25 °C and extrapolated
+      to zero concentration. The solutions were fairly concentrated, 0.005 to 0.1 mole fraction, so the result depends
+      on that extrapolation.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Ondo 2007 (91%) and O''Farrell 2010 (9%). They agree within their uncertainties. Result:
-      −4.84 ± 0.18 kcal/mol. We rate this result moderate, because 1 of the 2 papers used is rated good or better,
-      and leaving out one paper moves the value by up to 0.02.'
-    robustness: moderate
+      largest weights are Ondo 2007 (48%), Cabani 1978 (48%) and O''Farrell 2010 (4%). They agree within their uncertainties.
+      Result: −4.84 ± 0.09 kcal/mol. We rate this result strong, because 2 of the 3 papers used are rated good or
+      better, and no single paper moves the value by as much as 0.01.'
+    robustness: strong
     leave_one_out:
-    - -4.861
-    - -4.843
+    - -4.845
+    - -4.834
+  references:
+    Cabani 1978: cabani1978thermodynamic
+    O'Farrell 2010: ofarrell2010henry
+    Ondo 2007: ondo2007temperature
+    Rizzo 2006: rizzo2006estimation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

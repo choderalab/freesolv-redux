@@ -285,15 +285,19 @@ explanation:
     dg: -0.98
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -0.98 kcal/mol
     dg: -0.98
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 304. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
@@ -301,15 +305,19 @@ explanation:
     dg: -0.98
     basis: read
     link: same_number
-    note: Table 4, p. 1785. Its reference list gives Hine and Mookerjee (1975) as the source
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1785. Its reference list gives Hine 1975 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
     printed: -4.11 kJ/mol
     dg: -0.98
     basis: read
-    link: same_number
-    note: Table VII, p. 589. Its reference list gives Hine and Mookerjee (1975) as the source
+    link: parallel
+    sources:
+    - cabani1981group
+    note: Table VII, p. 589. Its reference list gives Hine 1975 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -317,8 +325,10 @@ explanation:
     dg: -0.98
     basis: read
     link: documented
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 2.92 mmHg (Jordan 1954; Stull 1947) and a solubility
-      of 10^-3.08 M (Deno and Berkheimer 1960; Irmann 1965; Hansch 1968)
+      of 10^-3.08 M (Deno 1960; Irmann 1965; Hansch 1968)
   - work: Jordan; Stull
     year: 1954
     kind: inputs
@@ -326,11 +336,14 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - jordan1954vapor
+    - stull1947vapor
     note: Handbook vapor pressures
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
-    placeholder for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   cause: Wrong input to an indirect estimate
   cause_confidence: likely
   assessment_heading: What is wrong with it
@@ -338,17 +351,18 @@ explanation:
   - kind: Wrong input to an indirect estimate
     confidence: likely
     text: The vapor pressure looks too high. Hine and Mookerjee used 2.92 mmHg (389 Pa) from handbooks of 1947 and
-      1954; Mackay and Shiu (1981) list 307 Pa. That accounts for 0.14 of the 0.34 kcal/mol difference; we have
-      not explained the rest.
-  - kind: Not a gas-water measurement
+      1954; Mackay 1981 lists 307 Pa. That accounts for 0.14 of the 0.34 kcal/mol difference; we have not explained
+      the rest.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
-      into it, and no uncertainty was given for either.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 3 of the 3 measurements used are more negative than FreeSolv's −0.98. They come from 3 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.34 kcal/mol,
-      or 3.2 times its uncertainty.
+    text: 'All 3 measurements used are more negative than FreeSolv''s −0.98, and the combined value differs by 0.34
+      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Ashworth 1988, headspace
+      of paired bottles (EPICS); Hiatt 2013, vacuum headspace recovery GC-MS, interpolated on internal standards;
+      Kondoh 1997, headspace of paired bottles (EPICS) with cryofocus headspace GC-MS, 54 compounds together. Kondoh
+      1997 and Ashworth 1988 measure the distribution between gas and water itself, while FreeSolv''s number was
+      calculated from other quantities. We trust Ashworth 1988 most: it reports a controlled temperature, solute
+      purity, a check that equilibrium was reached, dilute solutions, repeat measurements and a calibration that
+      doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d2
     year: 2013
@@ -437,6 +451,20 @@ explanation:
     leave_one_out:
     - -1.397
     - -1.299
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Ashworth 1988: ashworth1988air
+    Deno 1960: deno1960activity
+    Hansch 1968: hansch1968linear
+    Hiatt 2013: hiatt2013determination
+    Hine 1975: hine1975structural
+    Irmann 1965: irmann1965einfache
+    Jordan 1954: jordan1954vapor
+    Kondoh 1997: kondoh1997optimization
+    Mackay 1981: mackay1981critical
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Stull 1947: stull1947vapor
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

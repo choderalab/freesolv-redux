@@ -296,23 +296,29 @@ explanation:
     dg: -0.53
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -0.53 kcal/mol
     dg: -0.53
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 120. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 0.39
     dg: -0.53
     basis: read
-    link: same_number
-    note: Table 4, p. 1782. Its reference list gives Abraham et al. (1990) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1782. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -320,15 +326,19 @@ explanation:
     dg: -0.53
     basis: read
     link: documented
-    note: Table 1, p. 293. Its footnote gives Hine and Mookerjee (1975) as the source
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 293. Its footnote gives Hine 1975 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
     printed: -2.23 kJ/mol
     dg: -0.53
     basis: read
-    link: same_number
-    note: Table VII, p. 588. Its reference list gives Hine and Mookerjee (1975) as the source
+    link: parallel
+    sources:
+    - cabani1981group
+    note: Table VII, p. 588. Its reference list gives Hine 1975 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -336,8 +346,10 @@ explanation:
     dg: -0.53
     basis: read
     link: documented
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 151 mmHg (Jordan 1954; Stull 1947) and a solubility
-      of 10^-1.70 M (Hine and Weimar 1965)
+      of 10^-1.70 M (Hine 1965)
   - work: Hine and Weimar
     year: 1965
     kind: compilation
@@ -345,41 +357,44 @@ explanation:
     dg: -0.53
     basis: read
     link: documented
-    note: 'Table III, p. 3389. Not measured there: the solubility is from Campbell et al. (1952) and the vapor pressure
-      from Nicolini (1951)'
+    sources:
+    - hine1965carbon
+    note: 'Table III, p. 3389. Not measured there: the solubility is from Campbell 1952 and the vapor pressure from
+      Nicolini 1951'
   - work: Campbell, Laurene and Clark
     year: 1952
     kind: inputs
-    printed: ''
+    printed: 0.2 g per 100 g at 20 °C
     dg: null
-    basis: cited
+    basis: read
     link: documented
-    note: J. Am. Chem. Soc. 74, 6193; named as the source of the solubility
+    sources:
+    - campbell1952ternary
+    note: A side remark, to one significant figure, in a paper on extracting HCl with this ether. The authors call
+      the ether analysis in water their main problem
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
-    placeholder for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   cause: Wrong input to an indirect estimate
   cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
   - kind: Wrong input to an indirect estimate
     confidence: shown
-    text: The error is in the solubility. Hine and Mookerjee took 0.02 M from Hine and Weimar (1965), who credit
-      Campbell, Laurene and Clark (1952). Gonzalez-Olmos and Iglesias (2008), which we read, measured 9.0 g/L at
-      25 °C, or 0.088 M, with almost the same vapor pressure (150 against 151 mmHg). Correcting the solubility alone
-      moves the estimate by −0.88 kcal/mol, from −0.53 to −1.41, which is the value the direct measurements give.
-      Their paper also shows that published solubilities at 25 °C run from 2.0 to 9.0 g/L. The low end matches the
-      0.02 M that was used.
-  - kind: Not a gas-water measurement
+    text: The error is in the solubility. The 0.02 M used by Hine and Mookerjee goes back through Hine 1965 to Campbell
+      1952, who mention 0.2 g per 100 g at 20 °C, to one significant figure, in a paper about extracting HCl. They
+      call the ether analysis in water their main problem. Gonzalez-Olmos 2008 measured 9.0 g/L at 25 °C, or 0.088
+      M, with almost the same vapor pressure (150 against 151 mmHg). Correcting the solubility alone moves the estimate
+      from −0.53 to −1.41, which is the value the direct measurements give.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
-      into it, and no uncertainty was given for either.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 4 of the 4 measurements used are more negative than FreeSolv's −0.53. They come from 4 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.88 kcal/mol,
-      or 9.3 times its uncertainty.
+    text: 'All 4 measurements used are more negative than FreeSolv''s −0.53, and the combined value differs by 0.88
+      kcal/mol. All of them are newer than the 1965 source of FreeSolv''s number. Methods: Li 1993a, headspace GC
+      water-hexadecane partition combined with separate gas-hexadecane coefficient; Li 1993b, inert gas stripping,
+      relative to benzene. Atik 2004 and Li 1993b measure the distribution between gas and water itself, while FreeSolv''s
+      number was calculated from other quantities. We trust Li 1993a and Li 1993b most: each reports a controlled
+      temperature, a check that equilibrium was reached and dilute solutions. The others carry more doubt.'
   measurements:
   - id: d5
     year: 2010
@@ -454,15 +469,27 @@ explanation:
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Atik 2004 (63%), Li 1993 (stripping) (28%) and Gonzalez-Olmos 2008 (5%). They agree within
-      their uncertainties. Result: −1.41 ± 0.10 kcal/mol. As a check that played no part in the value, 6 direct
-      measurements that we have seen only in compilations have a median of −1.46. We rate this result moderate,
-      because 2 of the 4 papers used are rated good or better, and leaving out one paper moves the value by less
-      than 0.01.'
+      largest weights are Atik 2004 (63%), Li 1993b (28%) and Gonzalez-Olmos 2008 (5%). They agree within their
+      uncertainties. Result: −1.41 ± 0.10 kcal/mol. As a check that played no part in the value, 6 direct measurements
+      that we have seen only in compilations have a median of −1.46. We rate this result moderate, because 2 of
+      the 4 papers used are rated good or better, and leaving out one paper moves the value by less than 0.01.'
     robustness: moderate
     leave_one_out:
     - -1.416
     - -1.409
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Atik 2004: atik2004measurement
+    Campbell 1952: campbell1952ternary
+    Gonzalez-Olmos 2008: gonzalezolmos2008study
+    Hine 1965: hine1965carbon
+    Hine 1975: hine1975structural
+    Jordan 1954: jordan1954vapor
+    Li 1993a: li1993measurement
+    Li 1993b: li1993stripping
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Stull 1947: stull1947vapor
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

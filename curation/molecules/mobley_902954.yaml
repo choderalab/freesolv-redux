@@ -126,36 +126,48 @@ explanation:
     dg: -2.09
     basis: read
     link: ''
-    note: Cites Guthrie (2009)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Guthrie 2009
   - work: Guthrie (SAMPL1)
     year: 2009
     kind: selection
     printed: -2.09 kcal/mol
     dg: -2.09
-    basis: freesolv
+    basis: read
     link: documented
-    note: Chosen from the literature for a blind challenge; FreeSolv does not record which paper it came from
-  trail: no_experiment
-  genealogy_summary: The trail ends at Guthrie (SAMPL1) (2009). We found no original experiment, method or measurement
-    conditions behind the number. The listed uncertainty, 0.10, is a stated value.
-  cause: Value probably not corrected to 25 °C
+    sources:
+    - guthrie2009blind
+    note: Table 1. 1.42 M/atm; its footnote gives Kames 1992 as the source and no temperature
+  - work: Kames and Schurath
+    year: 1992
+    kind: measurement
+    printed: 1.42 M/atm in Guthrie (2009)
+    dg: -2.1
+    basis: cited
+    link: documented
+    sources:
+    - kames1992alkyl
+    note: Its Henry constant at 25 °C, listed by Sander 2023, becomes Guthrie's number when moved to 20 °C with
+      the listed temperature slope
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Kames 1992, which we have not read. We can't yet check how the number was
+    obtained. The listed uncertainty, 0.10, is a stated value.
+  cause: Value for 20 °C used as if it were for 25 °C
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: No experiment to check
-    confidence: shown
-    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
-      but repetition in later compilations is not independent support.
-  - kind: Value probably not corrected to 25 °C
+  - kind: Value for 20 °C used as if it were for 25 °C
     confidence: likely
-    text: 'Guthrie (2009) selected the value for SAMPL1. It is close to −2.03, which Betterton (1992) quotes from
-      earlier work at 22 °C. At 25 °C the measurements are less negative: about −1.90 (Kames 1992) and −1.64 and
-      −1.81 (Hauff 1998).'
-  - kind: Measurements disagree with it
+    text: Guthrie 2009 lists 1.42 M/atm, credits Kames 1992 and gives no temperature. Sander 2023 lists their Henry
+      constant as 1.01 M/atm at 25 °C with a temperature slope of 5800 K, which gives 1.41 M/atm at 20 °C. The 2-butyl
+      and isobutyl nitrates from the same paper show the same pattern. We have not read Kames 1992 itself. Correcting
+      the temperature alone moves the value from −2.09 to −1.90.
+  - kind: The measurements disagree with it
     confidence: shown
-    text: 4 of the 4 measurements used are more positive than FreeSolv's −2.09. They come from 3 papers. 1 was read
-      in the paper, its abstract or its published data table. The combined value differs by 0.35 kcal/mol, or 3.8
-      times its uncertainty.
+    text: 'All 4 measurements used are more positive than FreeSolv''s −2.09, and the combined value differs by 0.35
+      kcal/mol. 1 of these 3 papers is newer than the 1992 source of FreeSolv''s number. Methods: Hauff 1998, two
+      routes. None of the methods used is rated good, so the new value remains provisional.'
   measurements:
   - id: d1
     year: 1998
@@ -203,6 +215,12 @@ explanation:
     leave_one_out:
     - -1.902
     - -1.706
+  references:
+    Guthrie 2009: guthrie2009blind
+    Hauff 1998: hauff1998alkyl
+    Kames 1992: kames1992alkyl
+    Luke 1989: luke1989direct
+    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

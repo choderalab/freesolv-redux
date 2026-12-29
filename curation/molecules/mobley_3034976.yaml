@@ -427,23 +427,29 @@ explanation:
     dg: -6.69
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -6.69 kcal/mol
     dg: -6.69
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 214. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 4.91
     dg: -6.7
     basis: read
-    link: same_number
-    note: Table 4, p. 1783. Its reference list gives Abraham et al. (1990) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1783. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -451,15 +457,19 @@ explanation:
     dg: -6.7
     basis: read
     link: documented
-    note: Table 1, p. 294. Its footnote gives Butler and Ramchandani (1935) as the source
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 294. Its footnote gives Butler 1935b as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
     printed: -28.05 kJ/mol
     dg: -6.7
     basis: read
-    link: same_number
-    note: Table VII, p. 589. Its reference list gives Butler and Ramchandani (1935) as the source
+    link: parallel
+    sources:
+    - cabani1981group
+    note: Table VII, p. 589. Its reference list gives Butler 1935b as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -467,6 +477,8 @@ explanation:
     dg: -6.7
     basis: read
     link: parallel
+    sources:
+    - hine1975structural
     note: Table IV, p. 297. No source is given for this compound
   - work: Butler and Ramchandani
     year: 1935
@@ -475,40 +487,39 @@ explanation:
     dg: -6.7
     basis: read
     link: documented
-    note: 'p. 953. Not measured there: taken directly from Fredenhagen and Liebster (1932), who corrected for association
-      in the vapor'
+    sources:
+    - butler1935solubility
+    note: 'p. 953. Not measured there: taken directly from Fredenhagen 1932, who corrected for association in the
+      vapor'
   - work: Fredenhagen and Liebster
     year: 1932
     kind: measurement
     printed: ''
     dg: null
     basis: cited
-    link: same_number
+    link: documented
+    sources:
+    - fredenhagen1932teildrucke
     note: Z. Phys. Chem. 162A, 449. By its title, a study of partial pressures of acetic acid over aqueous solutions
       at 25 °C; not read
   trail: measurement_unread
-  genealogy_summary: The trail leads to Fredenhagen and Liebster (1932), which we have not read. We can't yet check
-    how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
-    a measured error.
+  genealogy_summary: The trail leads to Fredenhagen 1932, which we have not read. We can't yet check how the number
+    was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   cause: Older compiled value, not supported by later direct measurements
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: The source has not been checked
-    confidence: likely
-    text: A source is named, but we could not read it. That is a reason for caution, not evidence that the number
-      is wrong.
   - kind: Older compiled value, not supported by later direct measurements
     confidence: likely
-    text: 'The number is not Butler and Ramchandani''s own: they took it from Fredenhagen and Liebster (1932), who
-      corrected for dimers in the gas. We have not read that paper, so we don''t know how it handled ionization
-      in water, which also matters for acetic acid. The later measurements by Khan (1995) and Johnson (1996) are
-      more negative, but we have read only their abstracts.'
-  - kind: Measurements disagree with it
+    text: 'The number is not Butler and Ramchandani''s own: they took it from Fredenhagen 1932, who corrected for
+      dimers in the gas. We have not read that paper, so we don''t know how it handled ionization in water, which
+      also matters for acetic acid. The later measurements by Khan 1995 and Johnson 1996 are more negative, but
+      we have read only their abstracts.'
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: 2 of the 2 measurements used are more negative than FreeSolv's −6.69. They come from 2 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.22 kcal/mol,
-      or 1.2 times its uncertainty.
+    text: Both measurements used are more negative than FreeSolv's −6.69, and the combined value differs by 0.22
+      kcal/mol. All of them are newer than the 1932 source of FreeSolv's number. We have not read these papers in
+      full, so we can't judge the methods.
   measurements:
   - id: d3
     year: 2004
@@ -571,6 +582,14 @@ explanation:
     leave_one_out:
     - -6.995
     - -6.823
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Butler 1935b: butler1935solubility
+    Fredenhagen 1932: fredenhagen1932teildrucke
+    Johnson 1996: johnson1996henry
+    Khan 1995: khan1995solubilities
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
 open_questions:
 - 'Ionization, per source: Khan et al. (1995) measured partial pressures over molal-range solutions, where acetic
   acid is only slightly ionized, and the KH'' symbol suggests the intrinsic constant (not confirmed). Johnson et

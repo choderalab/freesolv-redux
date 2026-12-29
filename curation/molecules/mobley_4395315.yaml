@@ -83,22 +83,28 @@ explanation:
     dg: -6.79
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -6.79 kcal/mol
     dg: -6.79
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 363. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 4.98
     dg: -6.79
     basis: read
-    link: same_number
+    link: parallel
+    sources:
+    - abraham1994hydrogen
     note: 'Table 4, p. 1785. Not a gas-water measurement: Table 2 calculates it from a water-hexadecane partition
       coefficient and a gas-hexadecane one'
   - work: Abraham et al.; Manabe et al.
@@ -108,10 +114,13 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - abraham1990thermodynamics
+    - manabe1975partition
     note: Named as the sources of the partition coefficients
   trail: not_measured
-  genealogy_summary: Abraham et al.; Manabe et al. (1990) calculated this number. It is not a measurement of gas-water
-    partitioning. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
+    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
   shortcomings:
   - kind: Original papers still to be read
@@ -136,14 +145,20 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Duchowicz 2020 (50%) and HSDB Hazardous Substances Data Bank 2015 (substances) (50%).
-      They agree within their uncertainties. Result: −5.46 ± 0.51 kcal/mol. A further 0.20 was added for an error
-      shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
+      largest weights are Duchowicz 2020 (50%) and HSDB Hazardous Substances Data Bank 2015 (50%). They agree within
+      their uncertainties. Result: −5.46 ± 0.51 kcal/mol. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -5.467
     - -5.452
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Abraham 1994a: abraham1994hydrogen
+    Duchowicz 2020: duchowicz2020henry
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

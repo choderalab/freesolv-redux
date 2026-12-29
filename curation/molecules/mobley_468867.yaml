@@ -104,36 +104,49 @@ explanation:
     dg: -2.55
     basis: read
     link: ''
-    note: Cites Guthrie (2009)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Guthrie 2009
   - work: Guthrie (SAMPL1)
     year: 2009
     kind: selection
     printed: -2.55 kcal/mol
     dg: -2.55
-    basis: freesolv
+    basis: read
     link: documented
-    note: Chosen from the literature for a blind challenge; FreeSolv does not record which paper it came from
-  trail: no_experiment
-  genealogy_summary: The trail ends at Guthrie (SAMPL1) (2009). We found no original experiment, method or measurement
-    conditions behind the number. The listed uncertainty, 0.10, is a stated value.
-  cause: Source of FreeSolv's number not found
-  cause_confidence: unknown
+    sources:
+    - guthrie2009blind
+    note: Table 1. A weighted average of four values, −1.51, −1.48, −2.19 and −2.63. The last has the smallest error,
+      ±0.10; its footnote gives Altschuh 1999 as the source
+  - work: Altschuh et al.
+    year: 1999
+    kind: measurement
+    printed: -2.62 kcal/mol as we converted it
+    dg: -2.62
+    basis: read
+    link: documented
+    sources:
+    - altschuh1999henry
+    note: Its value dominates the average
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Altschuh 1999. The listed uncertainty, 0.10,
+    is a stated value.'
+  cause: Average dominated by one paper
+  cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: No experiment to check
+  - kind: Average dominated by one paper
     confidence: shown
-    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
-      but repetition in later compilations is not independent support.
-  - kind: Source of FreeSolv's number not found
-    confidence: unknown
-    text: 'Guthrie (2009) selected the value for SAMPL1, and it is close to Altschuh''s (1999) −2.62. Later measurements
-      disagree with that paper: Cetin (2006) gives −2.19 and Warner (1980) −1.67. The measurements themselves do
-      not agree well, so the new uncertainty is large and the listed 0.10 was much too small.'
-  - kind: Measurements disagree with it
+    text: Guthrie 2009 averaged −1.51, −1.48, −2.19 and −2.63, weighting each by its stated error. The most negative,
+      calculated from Altschuh 1999, has a stated error of only 0.10, so it decides the result. That error covers
+      repeatability within one laboratory. The other papers differ from it by 0.4 to 1.1 kcal/mol, so an uncertainty
+      of 0.10 for the average was much too small.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: 2 of the 3 measurements used are more positive than FreeSolv's −2.55. They come from 3 papers. 2 were
-      read in the paper, its abstract or its published data table. The combined value differs by 0.43 kcal/mol,
-      or 1.2 times its uncertainty.
+    text: '2 of the 3 measurements used are more positive than FreeSolv''s −2.55, and the combined value differs
+      by 0.43 kcal/mol. 1 of these 2 papers is newer than the 1999 source of FreeSolv''s number. Methods: Cetin
+      2006, gas stripping of a 50 cm water column, 17 pesticides together, air trapped on resin and water sampled,
+      GC-MS. None of the methods used is rated good, so being newer does not by itself make them right.'
   measurements:
   - id: d2
     year: 2006
@@ -169,14 +182,20 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Warner 1980 (henry) (37%), Cetin 2006 (34%) and Altschuh 1999 (29%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.42 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −2.12 ± 0.36 kcal/mol. We rate this result provisional, because none of the
-      papers used has a method we rate good or better.'
+      largest weights are Warner 1980b (37%), Cetin 2006 (34%) and Altschuh 1999 (29%). The measurements scatter
+      more than their uncertainties explain, so an extra 0.42 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −2.12 ± 0.36 kcal/mol. We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -2.363
     - -1.905
+  references:
+    Altschuh 1999: altschuh1999henry
+    Cetin 2006: cetin2006henry
+    Guthrie 2009: guthrie2009blind
+    Sander 2023: sander2023compilation
+    Warner 1980b: warner1980henry
 open_questions:
 - Sander gives no stereochemistry.
 provenance:

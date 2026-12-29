@@ -58,14 +58,77 @@ def year(key: str) -> int:
     return int(m[1]) if m else 9999
 
 
+def surname(key: str) -> str:
+    return re.split(r"[,;]", tables()[2].get(key, {}).get("citation", key))[0].strip()
+
+
+@lru_cache
+def labels() -> dict:
+    """Compact label of every source in use: first author and year, with a letter where two sources share both."""
+    used = {k for g in genealogies().values() for r in g for k in r["source"].split(";") if k}
+    for p in (CUR / "molecules").glob("*.yaml"):
+        used |= set(re.findall(r"^  source: (\S+)", p.read_text(), re.M)) | set(re.findall(r"^- .*?\bsource: (\S+)", p.read_text(), re.M))
+    g = defaultdict(list)
+    for k in sorted(used & set(tables()[2])):
+        g[surname(k), year(k)].append(k)
+    return {k: f"{a} {y}" + ("abcdefghijklmnop"[n] if len(ks) > 1 else "") if y != 9999 else a for (a, y), ks in g.items() for n, k in enumerate(ks)}
+
+
 @lru_cache(None)
 def name(key: str) -> str:
-    c = tables()[2].get(key, {}).get("citation", key)
-    who = re.split(r"[,;]", c)[0].strip()
     y = year(key)
-    twin = [k for k in tables()[2] if k != key and re.match(re.escape(re.sub(r"(?<=\d{4}).*", "", key)) + r"\D", k)]
-    word = re.sub(r"^.*?\d{4}", "", key)
-    return who + (f" {y}" if y != 9999 else "") + (f" ({word})" if twin and word else "")
+    return labels().get(key) or surname(key) + (f" {y}" if y != 9999 else "")
+
+
+AUTH = r"(?:(?:van|de|van der|ter|De) )?[A-Z](?:[\w-]|[’'](?!s\b))*[a-zé]"
+LONG = re.compile(rf"\b({AUTH})((?:, {AUTH})*,? and {AUTH}| et al\.)?(’s|'s)? \(((?:1[89]|20)\d\d)[a-z]?(?:, ([^)]*))?\)")
+VERB = "print|list|give|take|credit|say|note|name|cite|describe|measure|mark|warn|call|report|agree"
+
+
+def compact(t: str) -> str:
+    """'Hine and Mookerjee (1975) print' -> 'Hine 1975 prints'."""
+    def f(m):
+        many, tail = m[2], m[5]
+        x = f"{m[1]} {m[4]}" + ("’s" if m[3] else "") + (f" ({tail})" if tail else "")
+        v = re.match(rf" ({VERB})\b", t[m.end():])
+        return x + ("\x00" if many and v and not re.search(r"\band $", t[:m.start()]) else "")
+    t = LONG.sub(f, t)
+    t = re.sub(rf"\x00 ({VERB})\b", r" \1s", t)
+    return re.sub(rf"\b({AUTH})(?:(?:, {AUTH})*,? and {AUTH}| et al\.),? ((?:1[89]|20)\d\d)\b", r"\1 \2", t)
+
+
+def cite(node, rec: dict, refs: dict):
+    """Compact every reference in the text of an explanation, and record which source each label means."""
+    if isinstance(node, dict):
+        return {k: cite(v, rec, refs) if k not in ("work", "printed", "sources") else v for k, v in node.items()}
+    if isinstance(node, list):
+        return [cite(v, rec, refs) for v in node]
+    if not isinstance(node, str):
+        return node
+    here = list(dict.fromkeys([k for r in genealogies().get(rec["mobley_id"], []) for k in r["source"].split(";")] + [d["source"] for d in rec["determinations"]]))
+
+    def f(m):
+        a, y, letter = m[1], m[2], m[3]
+        ks = [k for k in labels() if surname(k).lower() == a.lower() and year(k) == int(y)] or [k for k in tables()[2] if surname(k).lower() == a.lower() and year(k) == int(y)]
+        if letter:
+            ks = [k for k in ks if name(k).endswith(letter)]
+        if len(ks) > 1:
+            ks = [k for k in ks if k in here]
+        if len(ks) > 1:  # the one read as a step of the chain, not one named there as a source of inputs
+            ks = [k for r in genealogies().get(rec["mobley_id"], []) if r["basis"] == "read" for k in r["source"].split(";") if k in ks][:1] or ks
+        if len(ks) != 1:
+            return m[0]
+        refs[name(ks[0])] = ks[0]
+        return name(ks[0])
+    return re.sub(rf"\b({AUTH}) ((?:1[89]|20)\d\d)([a-p])?\b", f, compact(node))
+
+
+def method(key: str) -> str:
+    """Short description of how a paper measured, from its appraisal."""
+    m = re.sub(r"\s*\([^()]*\bp+\.? ?\d[^()]*\)", "", quality().get(key, {}).get("method", ""))
+    m = re.sub(r" \((?:own value|dynamic)\)", "", re.split(r";|: (?=[a-z0-9])", m)[0]).strip().rstrip(".")
+    m = m.replace("EPICS", "headspace of paired bottles (EPICS)", 1).replace("headspace of paired bottles (EPICS) headspace", "headspace of paired bottles (EPICS)")
+    return m[0].lower() + m[1:] if m and not m[:2].isupper() else m
 
 
 def num(v: float) -> str:
@@ -171,17 +234,25 @@ def measurements(rec: dict) -> list[dict]:
     return sorted(out, key=lambda m: (-(m["year"] or 0), m["id"]))
 
 
+def guess(rec: dict, label: str) -> list[str]:
+    """Source key behind a short label such as 'Hine 1975', when only one source fits."""
+    a, y = label.rsplit(" ", 1)
+    ks = [k for k in labels() if surname(k).lower().startswith(a.split()[0].lower()) and year(k) == int(y)]
+    return ks if len(ks) == 1 else [k for k in ks if k in {d["source"] for d in rec["determinations"]}][:1]
+
+
 def lineage(rec: dict) -> tuple[list[dict], str, str]:
     """(steps from FreeSolv back towards the experiment, how the trail ends, the same in words)."""
     fs, rows = rec["freesolv"], genealogies().get(rec["mobley_id"], [])
-    steps = [dict(work="FreeSolv", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
+    steps = [dict(work="FreeSolv", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
     if rows:
         for r in rows:
-            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=r["printed"], dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], note=r["note"]))
+            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"]))
         trail, last = rows[0]["trail"], rows[-1]
-        who = f"{last['work']} ({last['year']})"
-        meas = next((f"{r['work']} ({r['year']})" for r in rows if r["kind"] == "measurement"), who)
-        comp = next((f"{r['work']} ({r['year']})" for r in rows if r["kind"] == "compilation" and r["work"].startswith("Hine")), who)
+        calc = next((r for r in reversed(rows) if r["kind"] != "inputs" and r["dg"]), last)
+        who = join([name(k) for k in (calc if trail == "not_measured" else last)["source"].split(";")])
+        meas = next((name(r["source"].split(";")[0]) for r in rows if r["kind"] == "measurement"), who)
+        comp = next((name(r["source"]) for r in rows if r["kind"] == "compilation" and r["work"].startswith("Hine")), name(calc["source"].split(";")[0]))
         return steps, trail, {
             "measurement_read": f"The original measurement was found and read: {meas}.",
             "measurement_unread": f"The trail leads to {who}, which we have not read. We can't yet check how the number was obtained.",
@@ -197,7 +268,7 @@ def lineage(rec: dict) -> tuple[list[dict], str, str]:
         if k in seen:
             continue
         seen.add(k)
-        steps.append(dict(work=k[:-5] + (" et al." if r["role"] == "compilation" else ""), year=int(k[-4:]), kind="compilation" if r["role"] == "compilation" else "candidate", printed=r["reported"], dg=float(r["dg"]), basis="guthrie_database", link="same_number",
+        steps.append(dict(work=k[:-5] + (" et al." if r["role"] == "compilation" else ""), year=int(k[-4:]), kind="compilation" if r["role"] == "compilation" else "candidate", printed=r["reported"], dg=float(r["dg"]), basis="guthrie_database", link="same_number", sources=guess(rec, r["label"]),
                           note="Lists the same number" if r["role"] == "compilation" else "A measurement that gives nearly the same number; possibly the origin, not proven"))
     return steps, "candidate" if own or any(x["kind"] == "candidate" for x in steps) else "no_experiment", t
 
@@ -269,7 +340,59 @@ def synthesis(rec: dict, ms: list[dict]) -> dict:
     return dict(text=t, robustness=g, leave_one_out=[round(lo, 3), round(hi, 3)])
 
 
+CONTROLS = {"temperature": "a controlled temperature", "purity": "solute purity", "equilibrium": "a check that equilibrium was reached", "losses": "a check for losses",
+            "concentration": "dilute solutions", "replicates_precision": "repeat measurements", "calibration_independence": "a calibration that doesn't rely on other Henry constants"}
+
+
+def against(rec: dict, steps: list[dict], trail: str, ms: list[dict]) -> dict:
+    """How the measurements used differ from FreeSolv, how they were made, and whether being newer makes them better."""
+    e, c = rec["freesolv"]["expt"], rec["consensus"]
+    det = {d["id"]: d for d in rec["determinations"]}
+    used = [(m, det[m["id"]]) for m in ms if m["weight"] is not None]
+    up = c["value"] > e
+    side = [(m, d) for m, d in used if (d["dg"] > e) == up]
+    chain = {k for x in steps for k in x["sources"]}
+    old = [x["year"] for x in steps[1:] if x["kind"] != "inputs"] or [x["year"] for x in steps[1:]]  # the step that measured or calculated the number
+    oy = min(old) if old else 0
+    keys = list(dict.fromkeys(d["source"] for _, d in side))
+    new = [k for k in keys if year(k) > oy and k not in chain] if old else []
+    small = abs(c["value"] - e) <= .15
+    n, word = len(used), "positive" if up else "negative"
+    newer = "newer " if len(new) * 2 >= len(keys) and new else ""
+    kind = (f"The {newer}measurements shift it slightly" if small else f"{newer or 'the '}measurements disagree with it") if n > 1 else f"{'A newer' if newer else 'The'} measurement disagrees with it"
+    kind = kind[0].upper() + kind[1:]
+    t = (f"The measurement we use is more {word}" if n == 1 else ("Both measurements used" if n == 2 else f"All {n} measurements used") + f" are more {word}" if len(side) == n else f"{len(side)} of the {n} measurements used are more {word}") + f" than FreeSolv's {num(e)}, and the combined value differs by {num(abs(c['value'] - e))} kcal/mol. "
+    if new and n > 1:
+        t += ("All of them are" if len(new) == len(keys) else f"{len(new)} of these {len(keys)} papers {'is' if len(new) == 1 else 'are'}") + f" newer than the {oy} source of FreeSolv's number. "
+    trust = {d["source"]: m["trust"] for m, d in used}
+    shown = [k for k in sorted(new or keys, key=lambda k: (-(trust[k] in SOLID), -year(k))) if method(k)][:4]
+    if shown:
+        t += ("Method: " if len(shown) == 1 and n == 1 else "Methods: ") + "; ".join(f"{name(k)}, {method(k)}" for k in shown) + ". "
+    direct = [k for k in keys if any(d["source"] == k and d["tier"] == "A" for _, d in side)]
+    if direct and trail in ("inputs", "not_measured"):
+        t += ("It measures" if n == 1 else "These measure" if len(direct) == len(keys) else f"{join([name(k) for k in direct[:4]])} measure{'s' if len(direct) == 1 else ''}") + " the distribution between gas and water itself, while FreeSolv's number was calculated from other quantities. "
+    good = [k for k in keys if trust[k] in SOLID]
+    if good:
+        has = {k: [w for c_, w in CONTROLS.items() if quality()[k][c_].lower().startswith("yes")] for k in good}
+        both = [w for w in CONTROLS.values() if all(w in has[k] for k in good)]
+        who = join([name(k) for k in good[:5]])
+        t += f"We trust {who} most" + (f": {'it reports' if len(good) == 1 else 'each reports'} {join(both)}." if both else ", from the controls the paper" + (" describes." if len(good) == 1 else "s describe."))
+        if len(good) < len(keys):
+            t += " The others carry more doubt."
+    elif all(trust[k] == "not assessed" for k in keys):
+        t += "We have not read " + ("the full paper" if len(keys) == 1 else "these papers in full") + ", so we can't judge the method" + ("." if len(keys) == 1 else "s.")
+    else:
+        t += ("Its method is not" if n == 1 else "None of the methods used is") + " rated good, so being newer does not by itself make " + ("it" if n == 1 else "them") + " right." if newer else ("Its method is not" if n == 1 else "None of the methods used is") + " rated good, so the new value remains provisional."
+    return dict(kind=kind, confidence="shown", text=t)
+
+
 def explain(rec: dict) -> dict:
+    refs: dict = {}
+    out = cite(justify(rec), rec, refs)
+    return dict(out, references=dict(sorted(refs.items())))
+
+
+def justify(rec: dict) -> dict:
     fs, c, dec = rec["freesolv"], rec["consensus"], rec["decision"]
     e, ms = fs["expt"], measurements(rec)
     steps, trail, words = lineage(rec)
@@ -281,17 +404,10 @@ def explain(rec: dict) -> dict:
     if dec in PROPOSED:
         out.update(cause=hand.get("cause", ""), cause_confidence=hand.get("confidence", ""), assessment_heading="What is wrong with it")
         k, conf, txt = AUDIT[trail]
-        pts = [dict(kind=k, confidence=conf, text=txt)]
-        if hand:
-            pts.insert(1 if trail in ("no_experiment", "measurement_unread") else 0, dict(kind=hand["cause"], confidence=hand["confidence"], text=hand["text"]))
-        side = [d for d in used if (d["dg"] - e) * (c["value"] - e) > 0]
-        gap = c["value"] - e
-        papers = len({d["source"] for d in used})
-        rd = len({d["source"] for d in used if level(d) in READ})
-        txt = (f"{len(side)} of the {len(used)} measurements used are" if len(used) > 1 else "The one measurement used is") + f" more {'negative' if gap < 0 else 'positive'} than FreeSolv's {num(e)}. "
-        txt += f"They come from {papers} papers. " + ("All" if rd == papers else f"{rd}") + (" was" if rd == 1 and papers > 1 else " were") + " read in the paper, its abstract or its published data table. " if papers > 1 else ""
-        txt += f"The combined value differs by {num(gap)} kcal/mol, or {abs(gap) / c['sigma']:.1f} times its uncertainty."
-        pts.append(dict(kind="Measurements disagree with it", confidence="shown", text=txt))
+        pts = [dict(kind=hand["cause"], confidence=hand["confidence"], text=hand["text"])] if hand else []
+        if not hand or trail == "no_experiment":  # the other endings are already the subject of the hand-written cause
+            pts.append(dict(kind=k, confidence=conf, text=txt))
+        pts.append(against(rec, steps, trail, ms))
         out.update(shortcomings=pts, measurements=ms, synthesis=synthesis(rec, ms))
         return out
     if dec in ("revised_uncertainty", "confirmed"):

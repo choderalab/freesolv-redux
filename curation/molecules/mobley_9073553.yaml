@@ -538,15 +538,20 @@ explanation:
     dg: -1.61
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -1.61 kcal/mol
     dg: -1.61
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 419. Reused for testing a solvation model; credits Abraham 1990, which does not list this
+      compound
   - work: Abraham et al.
     year: 1994
     kind: compilation
@@ -554,7 +559,9 @@ explanation:
     dg: -1.61
     basis: read
     link: same_number
-    note: Table 4, p. 1786. Its reference list gives Cabani et al. (1981) as the source
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1786. Its reference list gives Cabani 1981 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -562,30 +569,34 @@ explanation:
     dg: -1.54
     basis: read
     link: documented
-    note: Table VII, p. 589. Its reference list gives Hine and Mookerjee (1975) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 589. Its reference list gives Hine 1975 as the source
   trail: no_experiment
-  genealogy_summary: The trail ends at Cabani et al. (1981). We found no original experiment, method or measurement
-    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
-    a measured error.
+  genealogy_summary: The trail ends at Cabani 1981. We found no original experiment, method or measurement conditions
+    behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   cause: Number changed when it was copied
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
+  - kind: Number changed when it was copied
+    confidence: likely
+    text: Abraham 1994a credits Cabani 1981 as the source but list log L = 1.18, but that paper prints −6.45 kJ/mol,
+      which is log L = 1.13 or −1.54 kcal/mol. The difference, 0.07 kcal/mol, was carried into Rizzo 2006 and FreeSolv.
+      We can't tell why the number changed. The direct measurements at 25 °C that we read, Przyjazny 1983, Straver
+      2005 and Bruneel 2016, give −1.45 to −1.56, close to the original.
   - kind: No experiment to check
     confidence: shown
     text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
       but repetition in later compilations is not independent support.
-  - kind: Number changed when it was copied
-    confidence: likely
-    text: Abraham et al. (1994) credit Cabani et al. (1981) and print log L = 1.18, but that paper prints −6.45
-      kJ/mol, which is log L = 1.13 or −1.54 kcal/mol. The difference, 0.07 kcal/mol, was carried into Rizzo (2006)
-      and FreeSolv. We can't tell why the number changed. The direct measurements at 25 °C that we read, Przyjazny
-      (1983), Straver (2005) and Bruneel (2016), give −1.45 to −1.56, close to the original.
-  - kind: Measurements disagree with it
+  - kind: The newer measurements shift it slightly
     confidence: shown
-    text: 3 of the 5 measurements used are more positive than FreeSolv's −1.61. They come from 5 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by 0.11 kcal/mol,
-      or 1.4 times its uncertainty.
+    text: '3 of the 5 measurements used are more positive than FreeSolv''s −1.61, and the combined value differs
+      by 0.11 kcal/mol. All of them are newer than the 1981 source of FreeSolv''s number. Methods: Bruneel 2016,
+      dynamic absorption; Przyjazny 1983, static headspace GC calibrated with stock solutions. We trust Bruneel
+      2016 and Przyjazny 1983 most: each reports dilute solutions, repeat measurements and a calibration that doesn''t
+      rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d1
     year: 2016
@@ -745,6 +756,16 @@ explanation:
     leave_one_out:
     - -1.532
     - -1.49
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Abraham 1994a: abraham1994hydrogen
+    Bruneel 2016: bruneel2016liquid
+    Cabani 1981: cabani1981group
+    Hine 1975: hine1975structural
+    Przyjazny 1983: przyjazny1983headspace
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Straver 2005: straver2005henry
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.

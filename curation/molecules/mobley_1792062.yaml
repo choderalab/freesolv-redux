@@ -329,23 +329,29 @@ explanation:
     dg: -2.33
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -2.33 kcal/mol
     dg: -2.33
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 99. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 1.71
     dg: -2.33
     basis: read
-    link: same_number
-    note: Table 4, p. 1782. Its reference list gives Abraham et al. (1990) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1782. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -353,7 +359,9 @@ explanation:
     dg: -2.33
     basis: read
     link: documented
-    note: Table 1, p. 296. Its footnote gives Hine and Mookerjee (1975) as the source, but the number there is different
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 296. Its footnote gives Hine 1975 as the source, but the number there is different
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -361,8 +369,10 @@ explanation:
     dg: -2.1
     basis: read
     link: documented
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 11.40 mmHg (Jordan 1954; Stull 1947) and a solubility
-      of 10^-1.67 M (Deno and Berkheimer 1960; Irmann 1965)
+      of 10^-1.67 M (Deno 1960; Irmann 1965)
   trail: copying
   genealogy_summary: 'The compilations disagree on what their common source says: the number changed when it was
     copied. The listed uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
@@ -372,17 +382,18 @@ explanation:
   shortcomings:
   - kind: Number changed when it was copied
     confidence: shown
-    text: Abraham et al. (1990) credit Hine and Mookerjee (1975) and print log L = 1.71, but that paper prints 1.54,
-      which is −2.10 kcal/mol. The difference, 0.23 kcal/mol, was carried into Abraham (1994), Rizzo (2006) and
-      FreeSolv. We can't tell why the number changed. The original −2.10 agrees with the later measurements.
-  - kind: Copying discrepancy
+    text: Abraham 1990 credits Hine 1975 as the source but list log L = 1.71, but that paper prints 1.54, which
+      is −2.10 kcal/mol. The difference, 0.23 kcal/mol, was carried into Abraham 1994a, Rizzo 2006 and FreeSolv.
+      We can't tell why the number changed. The original −2.10 agrees with the later measurements.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number FreeSolv carries is not the one printed in the source its predecessor cites.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 5 of the 5 measurements used are more positive than FreeSolv's −2.33. They come from 5 papers. 4 were
-      read in the paper, its abstract or its published data table. The combined value differs by 0.18 kcal/mol,
-      or 1.9 times its uncertainty.
+    text: 'All 5 measurements used are more positive than FreeSolv''s −2.33, and the combined value differs by 0.18
+      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Ashworth 1988, headspace
+      of paired bottles (EPICS); Hiatt 2013, vacuum headspace recovery GC-MS, interpolated on internal standards;
+      Welke 1998, static headspace isotherm slopes; Kondoh 1997, headspace of paired bottles (EPICS) with cryofocus
+      headspace GC-MS, 54 compounds together. We trust Ashworth 1988 most: it reports a controlled temperature,
+      solute purity, a check that equilibrium was reached, dilute solutions, repeat measurements and a calibration
+      that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d7
     year: 2013
@@ -465,6 +476,20 @@ explanation:
     leave_one_out:
     - -2.194
     - -2.125
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Abraham 1994a: abraham1994hydrogen
+    Ashworth 1988: ashworth1988air
+    Deno 1960: deno1960activity
+    Hiatt 2013: hiatt2013determination
+    Hine 1975: hine1975structural
+    Irmann 1965: irmann1965einfache
+    Jordan 1954: jordan1954vapor
+    Kondoh 1997: kondoh1997optimization
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Stull 1947: stull1947vapor
+    Welke 1998: welke1998sorption
 open_questions:
 - 'Khalfaoui & Newsham (1994, Fluid Phase Equilib. 98, 213): method and the 25 C value (4.44 MPa?) need the paper;
   Guthrie cites J. Chromatogr. A 688, 117 for the same rows.'

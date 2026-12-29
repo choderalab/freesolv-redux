@@ -103,15 +103,19 @@ explanation:
     dg: -6.62
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -6.62 kcal/mol
     dg: -6.62
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 361. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
@@ -119,6 +123,8 @@ explanation:
     dg: -6.62
     basis: read
     link: same_number
+    sources:
+    - abraham1994hydrogen
     note: 'Table 4, p. 1785. Not a gas-water measurement: Table 3 calculates it from a water-alkane partition coefficient
       and a gas-hexadecane one'
   - work: Abraham et al.; Leahy et al.
@@ -128,30 +134,32 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - abraham1994partitioning
+    - leahy1992model
     note: Named as the sources of the water-alkane partition coefficients
   trail: not_measured
-  genealogy_summary: Abraham et al.; Leahy et al. (1994) calculated this number. It is not a measurement of gas-water
-    partitioning. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  cause: Indirect estimate from partition coefficients
+  genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
+    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  cause: Indirect estimate from two partition coefficients that may not be compatible
   cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Indirect estimate from partition coefficients
+  - kind: Indirect estimate from two partition coefficients that may not be compatible
     confidence: shown
-    text: The number was never measured between gas and water. Abraham et al. (1994, Table 3) calculated it from
-      a water-alkane partition coefficient (log P = −0.08) and a gas-hexadecane one (log L = 4.77), so it carries
-      the errors of both, and it treats water-alkane data in different alkanes as interchangeable. Two later measurements
-      in water, Tabai (1997) and Chao (2017), are less negative at −6.10 and −5.80. Published vapor pressures and
-      solubilities scatter too widely to help (−3.6 to −7.8).
-  - kind: Not a gas-water measurement
+    text: 'The number was never measured between gas and water. Abraham 1994a (Table 3) obtained it from two separate
+      steps: gas to dry hexadecane (log L = 4.77), and water to alkane (log P = −0.08). Adding them is only valid
+      if both steps use the same solvent in the same state. The table pools different alkanes, and an alkane shaken
+      with water is not dry, so the two halves may not match, and the errors of both add up. Two later measurements
+      in water, Tabai 1997 and Chao 2017, are less negative at −6.10 and −5.80. Published vapor pressures and solubilities
+      scatter too widely to help (−3.6 to −7.8).'
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number was derived from other quantities, so it carries their errors and has no experimental uncertainty
-      of its own.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 2 of the 2 measurements used are more positive than FreeSolv's −6.62. They come from 2 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by 0.67 kcal/mol,
-      or 1.8 times its uncertainty.
+    text: 'Both measurements used are more positive than FreeSolv''s −6.62, and the combined value differs by 0.67
+      kcal/mol. All of them are newer than the 1994 source of FreeSolv''s number. Methods: Chao 2017, volatilization
+      rate from an open dish; Tabai 1997, ebulliometry. Tabai 1997 measures the distribution between gas and water
+      itself, while FreeSolv''s number was calculated from other quantities. None of the methods used is rated good,
+      so being newer does not by itself make them right.'
   measurements:
   - id: d1
     year: 2017
@@ -188,6 +196,12 @@ explanation:
     leave_one_out:
     - -6.096
     - -5.797
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Abraham 1994a: abraham1994hydrogen
+    Chao 2017: chao2017henry
+    Rizzo 2006: rizzo2006estimation
+    Tabai 1997: tabai1997activity
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

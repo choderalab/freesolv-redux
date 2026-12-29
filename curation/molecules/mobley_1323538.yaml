@@ -57,7 +57,9 @@ explanation:
     dg: -7.5
     basis: read
     link: ''
-    note: Cites Abraham et al. (1990)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Abraham 1990
   - work: Mobley et al.
     year: 2007
     kind: reuse
@@ -65,6 +67,8 @@ explanation:
     dg: -7.5
     basis: guthrie_database
     link: same_number
+    sources:
+    - mobley2007comparison
     note: Simulation paper; lists one decimal
   - work: Abraham et al.
     year: 1994
@@ -73,6 +77,8 @@ explanation:
     dg: -7.54
     basis: read
     link: same_number
+    sources:
+    - abraham1994hydrogen
     note: 'Table 4, p. 1784. Not a gas-water measurement: Table 3 calculates it from a water-alkane partition coefficient
       and a gas-hexadecane one'
   - work: Abraham et al.; Leahy et al.
@@ -82,31 +88,32 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - abraham1994partitioning
+    - leahy1992model
     note: Named as the sources of the water-alkane partition coefficients
   trail: not_measured
-  genealogy_summary: Abraham et al.; Leahy et al. (1994) calculated this number. It is not a measurement of gas-water
-    partitioning. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water to
-    hexadecane, not for hydration.
-  cause: Indirect estimate from partition coefficients
+  genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
+    listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water to hexadecane, not for
+    hydration.
+  cause: Indirect estimate from two partition coefficients that may not be compatible
   cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Indirect estimate from partition coefficients
+  - kind: Indirect estimate from two partition coefficients that may not be compatible
     confidence: shown
-    text: The number was never measured between gas and water. Abraham et al. (1994, Table 3) calculated it from
-      a water-alkane partition coefficient (log P = −0.78) and a gas-hexadecane one (log L = 4.75), so it carries
-      the errors of both, and it treats water-alkane data in different alkanes as interchangeable. Mobley et al.
-      (2007) rounded the result, −7.54, to −7.5. FreeSolv cites Abraham et al. (1990), but our copy of that paper
-      has no entry for this compound. The only gas-water measurement we found is Wolfenden's (1983), which gives
-      −7.95.
-  - kind: Not a gas-water measurement
+    text: 'The number was never measured between gas and water. Abraham 1994a (Table 3) obtained it from two separate
+      steps: gas to dry hexadecane (log L = 4.75), and water to alkane (log P = −0.78). Adding them is only valid
+      if both steps use the same solvent in the same state. The table pools different alkanes, and an alkane shaken
+      with water is not dry, so the two halves may not match, and the errors of both add up. Mobley 2007 rounded
+      the result, −7.54, to −7.5. FreeSolv cites Abraham 1990, but our copy of that paper has no entry for this
+      compound. The only gas-water measurement we found is Wolfenden 1983’s, which gives −7.95.'
+  - kind: The measurement disagrees with it
     confidence: shown
-    text: The number was derived from other quantities, so it carries their errors and has no experimental uncertainty
-      of its own.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: The one measurement used is more negative than FreeSolv's −7.50. The combined value differs by −0.45 kcal/mol,
-      or 3.0 times its uncertainty.
+    text: 'The measurement we use is more negative than FreeSolv''s −7.50, and the combined value differs by 0.45
+      kcal/mol. Method: Wolfenden 1983, dynamic gas transfer. It measures the distribution between gas and water
+      itself, while FreeSolv''s number was calculated from other quantities. Its method is not rated good, so the
+      new value remains provisional.'
   measurements:
   - id: d1
     year: 1983
@@ -129,6 +136,11 @@ explanation:
     leave_one_out:
     - -7.945
     - -7.945
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Abraham 1994a: abraham1994hydrogen
+    Mobley 2007: mobley2007comparison
+    Wolfenden 1983: wolfenden1983affinities
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

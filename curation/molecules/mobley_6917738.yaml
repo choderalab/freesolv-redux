@@ -11,44 +11,47 @@ freesolv:
 determinations:
 - id: d1
   source: cabani1978thermodynamic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type T, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 2.5E+01 mol/(m3 Pa) at 298.15 K, temperature slope 7600 K
+  via: null
+  location: Table 1, p. 2668
+  method: direct_partition
+  tier: A
+  reported: activity coefficient at infinite dilution 0.33 +/- 0.03 and vapor pressure 50.74 mmHg at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 25.0
-    T_K: 298.15
-  dg: -6.538
-  sigma: 0.4
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 0.33
+    psat_kPa_298:
+    - 6.76478
+    rel_sigma: 0.0909
+  dg: -6.533
+  sigma: 0.054
   used: true
-  reason: Free energy of hydration from a thermodynamic cycle, listed by Sander; the original paper was not read.
+  reason: Read in the paper. Total vapor pressure of solutions at mole fractions 0.005 to 0.1, extrapolated to zero.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/cabani1978thermodynamic.csv.
 consensus:
-  value: -6.538
-  sigma: 0.412
+  value: -6.533
+  sigma: 0.15
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - single_determination
   tiers:
-  - C
+  - A
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: 'FreeSolv lists -6.55 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -6.54 ± 0.41 kcal/mol. FreeSolv''s value is kept until an original
-  paper is read. Papers to read next: Cabani 1978 (10.1039/F19787402667). The values found so far agree with FreeSolv
-  within 0.2 kcal/mol.'
+rationale: FreeSolv lists -6.55 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Cabani 1978). The combined value is -6.53 ± 0.15 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -58,15 +61,19 @@ explanation:
     dg: -6.55
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -6.55 kcal/mol
     dg: -6.55
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 517. Reused for testing a solvation model; credits Chambers 1996
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -74,39 +81,49 @@ explanation:
     dg: -6.55
     basis: read
     link: same_number
-    note: Table VII, p. 589. Its reference list gives Cabani et al. (1978) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 589. Its reference list gives Cabani 1978 as the source
   - work: Cabani, Mollica and Lepori
     year: 1978
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -6.53 kcal/mol as we converted it
+    dg: -6.53
+    basis: read
     link: documented
-    note: Not read for this compound
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Cabani, Mollica and Lepori (1978), which we have not read. We can't yet
-    check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one,
-    not a measured error.
-  assessment_heading: Why it is not settled yet
+    sources:
+    - cabani1978thermodynamic
+    note: Table 1, p. 2668
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Cabani 1978. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Cabani 1978 (10.1039/F19787402667).
-      The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −6.53 ± 0.15, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Cabani 1978 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d1
     year: 1978
-    trust: not assessed
+    trust: good
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: The vapor pressure of degassed solutions of purified compounds was measured at 25 °C and extrapolated
+      to zero concentration. The solutions were fairly concentrated, 0.005 to 0.1 mole fraction, so the result depends
+      on that extrapolation.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −6.54 ± 0.41 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −6.53 ± 0.15 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
     robustness: provisional
     leave_one_out:
-    - -6.538
-    - -6.538
+    - -6.533
+    - -6.533
+  references:
+    Cabani 1978: cabani1978thermodynamic
+    Chambers 1996: chambers1996model
+    Rizzo 2006: rizzo2006estimation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

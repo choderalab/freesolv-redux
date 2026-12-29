@@ -318,7 +318,9 @@ explanation:
     dg: -3.88
     basis: read
     link: ''
-    note: Cites Bordner et al. (2002)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Bordner 2002
   - work: Bordner et al.
     year: 2002
     kind: reuse
@@ -326,6 +328,8 @@ explanation:
     dg: -3.88
     basis: freesolv
     link: documented
+    sources:
+    - bordner2002accurate
     note: Solvation-model paper; reused published values
   - work: Abraham et al.
     year: 1994
@@ -334,7 +338,9 @@ explanation:
     dg: -3.89
     basis: read
     link: same_number
-    note: Table 4, p. 1783. Its reference list gives Abraham et al. (1990) as the source
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1783. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -342,15 +348,19 @@ explanation:
     dg: -3.89
     basis: read
     link: documented
-    note: Table 1, p. 295. Its footnote gives Hine and Mookerjee (1975) as the source
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 295. Its footnote gives Hine 1975 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
     printed: -16.26 kJ/mol
     dg: -3.89
     basis: read
-    link: same_number
-    note: Table VII, p. 589. Its reference list gives Hine and Mookerjee (1975) as the source
+    link: parallel
+    sources:
+    - cabani1981group
+    note: Table VII, p. 589. Its reference list gives Hine 1975 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -358,7 +368,9 @@ explanation:
     dg: -3.89
     basis: read
     link: documented
-    note: Table IV, p. 297. Taken directly from Hine and Weimar (1965)
+    sources:
+    - hine1975structural
+    note: Table IV, p. 297. Taken directly from Hine 1965
   - work: Hine and Weimar
     year: 1965
     kind: compilation
@@ -366,6 +378,8 @@ explanation:
     dg: -3.88
     basis: read
     link: documented
+    sources:
+    - hine1965carbon
     note: 'Table III, p. 3389. Not measured there: calculated by interpolating and extrapolating handbook partial
       pressures at 20 and 30 °C, for a concentrated solution'
   - work: Timmermans
@@ -375,32 +389,34 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - timmermans1960physico
     note: Handbook, The Physico-Chemical Constants of Binary Systems, vol. 4; named as the source of the partial
       pressures
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
-    placeholder for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   cause: Wrong input to an indirect estimate
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
   - kind: Wrong input to an indirect estimate
     confidence: likely
-    text: 'The number was not measured directly. Hine and Weimar (1965) calculated it from handbook partial pressures
-      at 20 and 30 °C, by interpolation and extrapolation, for a 1.59 M solution, which is not dilute. Their partial
-      pressure, 42 mmHg, looks too high: our combined value corresponds to about 27 mmHg at that concentration.
-      The authors accepted such approximations because errors of this size did not matter for their purpose, reaction
-      equilibria.'
-  - kind: Not a gas-water measurement
+    text: 'The number was not measured directly. Hine 1965 calculated it from handbook partial pressures at 20 and
+      30 °C, by interpolation and extrapolation, for a 1.59 M solution, which is not dilute. Their partial pressure,
+      42 mmHg, looks too high: our combined value corresponds to about 27 mmHg at that concentration. The authors
+      accepted such approximations because errors of this size did not matter for their purpose, reaction equilibria.'
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
-      into it, and no uncertainty was given for either.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 5 of the 5 measurements used are more negative than FreeSolv's −3.88. They come from 5 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.26 kcal/mol,
-      or 3.2 times its uncertainty.
+    text: 'All 5 measurements used are more negative than FreeSolv''s −3.88, and the combined value differs by 0.26
+      kcal/mol. All of them are newer than the 1965 source of FreeSolv''s number. Methods: Ji 2007, headspace GC
+      relative to an internal standard whose constant was measured in the same study; Li 1993a, headspace GC water-hexadecane
+      partition combined with separate gas-hexadecane coefficient; Hiatt 2013, vacuum headspace recovery GC-MS,
+      interpolated on internal standards; Welke 1998, static headspace isotherm slopes. Zapata 2009, Ji 2007 and
+      Welke 1998 measure the distribution between gas and water itself, while FreeSolv''s number was calculated
+      from other quantities. We trust Ji 2007 and Li 1993a most: each reports dilute solutions and repeat measurements.
+      The others carry more doubt.'
   measurements:
   - id: d1
     year: 2013
@@ -505,6 +521,17 @@ explanation:
     leave_one_out:
     - -4.179
     - -4.071
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Bordner 2002: bordner2002accurate
+    Hiatt 2013: hiatt2013determination
+    Hine 1965: hine1965carbon
+    Hine 1975: hine1975structural
+    Ji 2007: ji2007internal
+    Li 1993a: li1993measurement
+    Sander 2023: sander2023compilation
+    Welke 1998: welke1998sorption
+    Zapata 2009: zapata2009measurement
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

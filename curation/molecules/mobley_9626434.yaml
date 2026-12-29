@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: cabani1978thermodynamic
+  via: null
+  location: Table 1, p. 2668
+  method: direct_partition
+  tier: A
+  reported: activity coefficient at infinite dilution 2.80 +/- 0.24 and vapor pressure 5.32 mmHg at 25 C
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 2.8
+    psat_kPa_298:
+    - 0.70928
+    rel_sigma: 0.0857
+  dg: -6.602
+  sigma: 0.051
+  used: true
+  reason: Read in the paper. Total vapor pressure of solutions at mole fractions 0.005 to 0.1, extrapolated to zero.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/cabani1978thermodynamic.csv.
+- id: d2
   source: johanson1988liquid
   via: null
   location: Table 2, p. 563
@@ -35,20 +61,21 @@ determinations:
     date: '2026-12-28'
     note: See extractions/johanson1988liquid.csv.
 consensus:
-  value: -6.492
-  sigma: 0.36
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -6.594
+  sigma: 0.177
+  method: random_effects_hk
+  birge_ratio: 0.294
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 1
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -6.69 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
-  in the original paper (Johanson 1988). The combined value is -6.49 ± 0.36 kcal/mol.
+rationale: FreeSolv lists -6.69 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Cabani 1978, Johanson 1988). They range from -6.60 to -6.49 kcal/mol. The combined value
+  is -6.59 ± 0.18 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -58,22 +85,28 @@ explanation:
     dg: -6.69
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -6.69 kcal/mol
     dg: -6.69
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 249. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 4.91
     dg: -6.7
     basis: read
-    link: same_number
+    link: parallel
+    sources:
+    - abraham1994hydrogen
     note: 'Table 4, p. 1784. Not a gas-water measurement: Table 2 calculates it from a water-hexadecane partition
       coefficient and a gas-hexadecane one'
   - work: Abraham et al.; Manabe et al.
@@ -83,36 +116,54 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - abraham1990thermodynamics
+    - manabe1975partition
     note: Named as the sources of the partition coefficients
   trail: not_measured
-  genealogy_summary: Abraham et al.; Manabe et al. (1990) calculated this number. It is not a measurement of gas-water
-    partitioning. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
+    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −6.49 ± 0.36, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+    text: The combined evidence, −6.59 ± 0.18, is 0.10 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
-  - id: d1
+  - id: d2
     year: 1988
     trust: good
-    weight: 1.0
+    weight: 0.072
     appraisal: 'A known amount of compound was added to 2 mL of saline in a sealed vial at 37 C, and the vapor was
       measured against standards the authors prepared themselves, so the number is independent of the literature.
       Five replicates agreed to about 6%, and the signal was stable from 20 min to at least 7 h, which supports
       equilibrium. The experiment does not match the wanted conditions: it was run only at 37 C, 12 C too warm,
       and in 0.3 M sodium chloride, not pure water. The paper gives neither a temperature slope nor a salt correction,
       so both must come from elsewhere.'
+  - id: d1
+    year: 1978
+    trust: good
+    weight: 0.928
+    appraisal: The vapor pressure of degassed solutions of purified compounds was measured at 25 °C and extrapolated
+      to zero concentration. The solutions were fairly concentrated, 0.005 to 0.1 mole fraction, so the result depends
+      on that extrapolation.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −6.49 ± 0.36 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
-    robustness: provisional
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Cabani 1978 (93%) and Johanson 1988 (7%). They agree within their uncertainties. Result:
+      −6.59 ± 0.18 kcal/mol. We rate this result moderate, because 2 of the 2 papers used are rated good or better,
+      and leaving out one paper moves the value by up to 0.10.'
+    robustness: moderate
     leave_one_out:
+    - -6.602
     - -6.492
-    - -6.492
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Abraham 1994a: abraham1994hydrogen
+    Cabani 1978: cabani1978thermodynamic
+    Johanson 1988: johanson1988liquid
+    Rizzo 2006: rizzo2006estimation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

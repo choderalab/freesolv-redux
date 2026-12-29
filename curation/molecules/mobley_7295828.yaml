@@ -109,23 +109,29 @@ explanation:
     dg: -2.45
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -2.45 kcal/mol
     dg: -2.45
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 316. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 1.8
     dg: -2.46
     basis: read
-    link: same_number
-    note: Table 4, p. 1785. Its reference list gives Abraham et al. (1990) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1785. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -133,11 +139,13 @@ explanation:
     dg: -2.46
     basis: read
     link: documented
+    sources:
+    - abraham1990thermodynamics
     note: Table 1, p. 293. Its footnote says the number was calculated there from solubilities and vapor pressures
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Abraham et al. (1990) calculated it from
-    a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
-    placeholder for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Abraham 1990 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
@@ -181,13 +189,19 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Dewulf 1999 (66%), Brockbank 2013 (infinite) (30%) and Li 1993 (measurement) (4%). They
-      agree within their uncertainties. Result: −2.50 ± 0.11 kcal/mol. We rate this result strong, because 3 of
-      the 3 papers used are rated good or better, and no single paper moves the value by more than 0.03.'
+      largest weights are Dewulf 1999 (66%), Brockbank 2013b (30%) and Li 1993a (4%). They agree within their uncertainties.
+      Result: −2.50 ± 0.11 kcal/mol. We rate this result strong, because 3 of the 3 papers used are rated good or
+      better, and no single paper moves the value by more than 0.03.'
     robustness: strong
     leave_one_out:
     - -2.538
     - -2.494
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Brockbank 2013b: brockbank2013infinite
+    Dewulf 1999: dewulf1999determination
+    Li 1993a: li1993measurement
+    Rizzo 2006: rizzo2006estimation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

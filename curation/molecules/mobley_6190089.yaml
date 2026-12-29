@@ -265,15 +265,20 @@ explanation:
     dg: -2.37
     basis: read
     link: ''
-    note: Cites Geballe and Guthrie (2012)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Geballe 2012
   - work: Geballe and Guthrie (SAMPL3)
     year: 2012
     kind: selection
     printed: -2.37 kcal/mol
     dg: -2.37
-    basis: freesolv
+    basis: read
     link: documented
-    note: Chosen from the literature for a blind challenge
+    sources:
+    - geballe2012sampl3
+    note: A weighted average of published values, ± 0.10. The values averaged are in a supplementary file we have
+      not read
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -281,7 +286,9 @@ explanation:
     dg: -2.36
     basis: read
     link: same_number
-    note: Table VII, p. 590. Its reference list gives Hine and Mookerjee (1975) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 590. Its reference list gives Hine 1975 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -289,6 +296,8 @@ explanation:
     dg: -2.36
     basis: read
     link: documented
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 5.95 mmHg (Dreisbach 1961; Jordan 1954; Stull 1947)
       and a solubility of 10^-1.76 M (Irmann 1965). The authors note that other published data differ significantly
   - work: Irmann
@@ -298,29 +307,32 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - irmann1965einfache
     note: A compiled solubility
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.10, is a
-    stated value.
-  cause: Indirect estimate from vapor pressure and solubility
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.10, is a stated value.
+  cause: Wrong input to an indirect estimate
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Indirect estimate from vapor pressure and solubility
+  - kind: Wrong input to an indirect estimate
     confidence: likely
     text: The number equals Hine and Mookerjee's indirect estimate, for which they used a solubility from a 1965
       paper (Irmann). They added a note that other published data differ significantly from it. The direct measurements
-      are slightly more negative.
-  - kind: Not a gas-water measurement
+      are slightly more negative. FreeSolv took the number from Geballe 2012, who call it a weighted average of
+      published values but list those values only in a supplementary file that we have not read.
+  - kind: The newer measurements shift it slightly
     confidence: shown
-    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
-      into it, and no uncertainty was given for either.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 5 of the 5 measurements used are more negative than FreeSolv's −2.37. They come from 5 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.14 kcal/mol,
-      or 1.2 times its uncertainty.
+    text: 'All 5 measurements used are more negative than FreeSolv''s −2.37, and the combined value differs by 0.14
+      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Li 1993a, headspace GC
+      water-hexadecane partition combined with separate gas-hexadecane coefficient; Leighton 1981, equilibrium cell
+      with air bubbling, both phases by purge and trap GC; Hiatt 2013, vacuum headspace recovery GC-MS, interpolated
+      on internal standards; Kondoh 1997, headspace of paired bottles (EPICS) with cryofocus headspace GC-MS, 54
+      compounds together. Kondoh 1997 and Leighton 1981 measure the distribution between gas and water itself, while
+      FreeSolv''s number was calculated from other quantities. We trust Li 1993a and Leighton 1981 most: each reports
+      a controlled temperature and dilute solutions. The others carry more doubt.'
   measurements:
   - id: d2
     year: 2013
@@ -425,6 +437,19 @@ explanation:
     leave_one_out:
     - -2.542
     - -2.498
+  references:
+    Ashworth 1988: ashworth1988air
+    Dreisbach 1961: dreisbach1961physical
+    Geballe 2012: geballe2012sampl3
+    Hiatt 2013: hiatt2013determination
+    Hine 1975: hine1975structural
+    Irmann 1965: irmann1965einfache
+    Jordan 1954: jordan1954vapor
+    Kondoh 1997: kondoh1997optimization
+    Leighton 1981: leighton1981distribution
+    Li 1993a: li1993measurement
+    Sander 2023: sander2023compilation
+    Stull 1947: stull1947vapor
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

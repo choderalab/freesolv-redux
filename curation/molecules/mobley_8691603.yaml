@@ -108,15 +108,19 @@ explanation:
     dg: -5.49
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -5.49 kcal/mol
     dg: -5.49
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 503. Reused for testing a solvation model; credits Chambers 1996
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -124,29 +128,32 @@ explanation:
     dg: -5.5
     basis: read
     link: same_number
+    sources:
+    - abraham1990thermodynamics
     note: Table 1, p. 294. Its footnote says the number was calculated from a known partition coefficient and log
       L for hexadecane
   trail: not_measured
-  genealogy_summary: Abraham et al. (1990) calculated this number. It is not a measurement of gas-water partitioning.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  cause: Indirect estimate from partition coefficients
+  genealogy_summary: Abraham 1990 calculated this number. It is not a measurement of gas-water partitioning. The
+    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  cause: Indirect estimate from two partition coefficients
   cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Indirect estimate from partition coefficients
+  - kind: Indirect estimate from two partition coefficients
     confidence: shown
-    text: Abraham et al. (1990) obtained this number from a water-hexadecane partition coefficient and a gas-hexadecane
-      value, so it carries the errors of both. The three direct measurements, by Dohnal (1995), Altschuh (1999)
-      and Feigenbrugel (2004), are all more negative, at −5.86 to −6.09.
-  - kind: Not a gas-water measurement
+    text: The number was never measured between gas and water. A footnote in Abraham 1990 says it combines a water-hexadecane
+      partition coefficient with a gas-hexadecane value, so it carries the errors of both. Hexadecane shaken with
+      water is also not the dry solvent of the gas step. The three direct measurements, by Dohnal 1995, Altschuh
+      1999 and Feigenbrugel 2004a, are all more negative, at −5.86 to −6.09.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number was derived from other quantities, so it carries their errors and has no experimental uncertainty
-      of its own.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 3 of the 3 measurements used are more negative than FreeSolv's −5.49. They come from 3 papers. 2 were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.55 kcal/mol,
-      or 5.0 times its uncertainty.
+    text: 'All 3 measurements used are more negative than FreeSolv''s −5.49, and the combined value differs by 0.55
+      kcal/mol. All of them are newer than the 1990 source of FreeSolv''s number. Methods: Dohnal 1995, circulation
+      still relative volatility at 75.9-98.5 C; Altschuh 1999, concurrent desorption column, generator column for
+      sparingly soluble solutes. These measure the distribution between gas and water itself, while FreeSolv''s
+      number was calculated from other quantities. We trust Dohnal 1995 most: it reports a controlled temperature,
+      solute purity, a check that equilibrium was reached, a check for losses, dilute solutions, repeat measurements
+      and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d3
     year: 2004
@@ -182,13 +189,21 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Dohnal 1995 (70%), Feigenbrugel 2004 (henry) (22%) and Altschuh 1999 (8%). They agree
-      within their uncertainties. Result: −6.04 ± 0.11 kcal/mol. We rate this result moderate, because 1 of the
-      3 papers used is rated good or better, and leaving out one paper moves the value by up to 0.12.'
+      largest weights are Dohnal 1995 (70%), Feigenbrugel 2004a (22%) and Altschuh 1999 (8%). They agree within
+      their uncertainties. Result: −6.04 ± 0.11 kcal/mol. We rate this result moderate, because 1 of the 3 papers
+      used is rated good or better, and leaving out one paper moves the value by up to 0.12.'
     robustness: moderate
     leave_one_out:
     - -6.092
     - -5.916
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Altschuh 1999: altschuh1999henry
+    Chambers 1996: chambers1996model
+    Dohnal 1995: dohnal1995water
+    Feigenbrugel 2004a: feigenbrugel2004henry
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -260,15 +260,19 @@ explanation:
     dg: -0.3
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -0.3 kcal/mol
     dg: -0.3
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 274. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
@@ -276,7 +280,9 @@ explanation:
     dg: -0.3
     basis: read
     link: same_number
-    note: Table 4, p. 1784. Its reference list gives Cabani et al. (1981) as the source
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1784. Its reference list gives Cabani 1981 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -284,7 +290,9 @@ explanation:
     dg: -0.3
     basis: read
     link: documented
-    note: Table VII, p. 588. Its reference list gives Hine and Mookerjee (1975) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 588. Its reference list gives Hine 1975 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -292,8 +300,10 @@ explanation:
     dg: -0.3
     basis: read
     link: documented
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 4.66 mmHg (Dreisbach 1955; Jordan 1954; Stull 1947)
-      and a solubility of 10^-3.38 M (McAuliffe 1966; Deno and Berkheimer 1960; Irmann 1965)
+      and a solubility of 10^-3.38 M (McAuliffe 1966; Deno 1960; Irmann 1965)
   - work: McAuliffe
     year: 1966
     kind: inputs
@@ -301,29 +311,31 @@ explanation:
     dg: null
     basis: read
     link: documented
+    sources:
+    - mcauliffe1966solubility
     note: Table IV, p. 1272. Measured solubility, 50 ± 5 ppm at 25 °C
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
-    placeholder for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   cause: Wrong input to an indirect estimate
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
   - kind: Wrong input to an indirect estimate
     confidence: likely
-    text: The solubility looks too low. Hine and Mookerjee used 10^-3.38 M, which is McAuliffe's (1966) 50 mg/L.
-      Sanemasa (1982) measured 0.51 mM at 25 °C and Andrews (1950) 73 mg/L, both listed in Guthrie's database. Sanemasa's
-      value moves the estimate by −0.12 kcal/mol, half of the gap.
-  - kind: Not a gas-water measurement
+    text: The solubility looks too low. Hine and Mookerjee used 10^-3.38 M, which is McAuliffe 1966’s 50 mg/L. Sanemasa
+      1982 measured 0.51 mM at 25 °C and Andrews 1950 73 mg/L, both listed in Guthrie's database. Sanemasa's value
+      moves the estimate by −0.12 kcal/mol, half of the gap.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
-      into it, and no uncertainty was given for either.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 7 of the 7 measurements used are more negative than FreeSolv's −0.30. They come from 7 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.24 kcal/mol,
-      or 2.9 times its uncertainty.
+    text: 'All 7 measurements used are more negative than FreeSolv''s −0.30, and the combined value differs by 0.24
+      kcal/mol. 6 of these 7 papers are newer than the 1975 source of FreeSolv''s number. Methods: Hansen 1993,
+      headspace of paired bottles (EPICS); Li 1993a, headspace GC water-hexadecane partition combined with separate
+      gas-hexadecane coefficient; Li 1993b, inert gas stripping, relative to benzene; Hiatt 2013, vacuum headspace
+      recovery GC-MS, interpolated on internal standards. Kondoh 1997, Hansen 1993, Li 1993b and Sato 1979a measure
+      the distribution between gas and water itself, while FreeSolv''s number was calculated from other quantities.
+      We trust Hansen 1993, Li 1993a and Li 1993b most: each reports dilute solutions. The others carry more doubt.'
   measurements:
   - id: d2
     year: 2013
@@ -423,14 +435,34 @@ explanation:
   synthesis:
     text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Sato 1979 (partition) (45%), Kondoh 1997 (20%) and Li 1993 (stripping) (20%). They agree
-      within their uncertainties. Result: −0.54 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08,
-      because errors shared by several papers can''t be ruled out. We rate this result strong, because 3 of the
-      7 papers used are rated good or better, and no single paper moves the value by more than 0.02.'
+      largest weights are Sato 1979a (45%), Kondoh 1997 (20%) and Li 1993b (20%). They agree within their uncertainties.
+      Result: −0.54 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
+      several papers can''t be ruled out. We rate this result strong, because 3 of the 7 papers used are rated good
+      or better, and no single paper moves the value by more than 0.02.'
     robustness: strong
     leave_one_out:
     - -0.551
     - -0.519
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Andrews 1950: andrews1950solubility
+    Cabani 1981: cabani1981group
+    Deno 1960: deno1960activity
+    Dreisbach 1955: dreisbach1955physical
+    Hansen 1993: hansen1993determination
+    Hiatt 2013: hiatt2013determination
+    Hine 1975: hine1975structural
+    Irmann 1965: irmann1965einfache
+    Jordan 1954: jordan1954vapor
+    Kondoh 1997: kondoh1997optimization
+    Li 1993a: li1993measurement
+    Li 1993b: li1993stripping
+    McAuliffe 1966: mcauliffe1966solubility
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Sanemasa 1982: sanemasa1982solubility
+    Sato 1979a: sato1979partition
+    Stull 1947: stull1947vapor
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

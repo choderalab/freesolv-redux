@@ -107,15 +107,19 @@ explanation:
     dg: -3.11
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -3.11 kcal/mol
     dg: -3.11
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 412. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
@@ -123,7 +127,9 @@ explanation:
     dg: -3.11
     basis: read
     link: same_number
-    note: Table 4, p. 1786. Its reference list gives Bagno et al. (1991) as the source
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1786. Its reference list gives Bagno 1991 as the source
   - work: Bagno et al.
     year: 1991
     kind: compilation
@@ -131,30 +137,30 @@ explanation:
     dg: -3.1
     basis: read
     link: documented
-    note: Table III, p. 351. Its footnote says the value for this compound was estimated by the method of Hine and
-      Mookerjee (1975), which adds up contributions from groups of atoms
+    sources:
+    - bagno1991thermodynamics
+    note: Table III, p. 351. Its footnote says the value for this compound was estimated by the method of Hine 1975,
+      which adds up contributions from groups of atoms
   trail: not_measured
-  genealogy_summary: Bagno et al. (1991) calculated this number. It is not a measurement of gas-water partitioning.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  genealogy_summary: Bagno 1991 calculated this number. It is not a measurement of gas-water partitioning. The listed
+    uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   cause: Estimated from group contributions, not measured
   cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
   - kind: Estimated from group contributions, not measured
     confidence: shown
-    text: The number was never measured. Abraham et al. (1994) took it from Bagno et al. (1991), whose table footnote
-      says the hydration free energy of this compound was estimated by the method of Hine and Mookerjee (1975),
-      which adds up contributions from groups of atoms. Hovorka's (2019) direct measurement gives −2.72, and vapor
-      pressure and solubility data give −2.79.
-  - kind: Not a gas-water measurement
+    text: The number was never measured. Abraham 1994a took it from Bagno 1991, whose table footnote says the hydration
+      free energy of this compound was estimated by the method of Hine 1975, which adds up contributions from groups
+      of atoms. Hovorka 2019’s direct measurement gives −2.72, and vapor pressure and solubility data give −2.79.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number was derived from other quantities, so it carries their errors and has no experimental uncertainty
-      of its own.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 2 of the 2 measurements used are more positive than FreeSolv's −3.11. They come from 2 papers. 1 was read
-      in the paper, its abstract or its published data table. The combined value differs by 0.38 kcal/mol, or 1.4
-      times its uncertainty.
+    text: 'Both measurements used are more positive than FreeSolv''s −3.11, and the combined value differs by 0.38
+      kcal/mol. All of them are newer than the 1991 source of FreeSolv''s number. Methods: Hovorka 2019, inert gas
+      stripping. Hovorka 2019 measures the distribution between gas and water itself, while FreeSolv''s number was
+      calculated from other quantities. We trust Hovorka 2019 most: it reports a controlled temperature, solute
+      purity, dilute solutions and a calibration that doesn''t rely on other Henry constants. The others carry more
+      doubt.'
   measurements:
   - id: d2
     year: 2020
@@ -190,6 +196,15 @@ explanation:
     leave_one_out:
     - -2.793
     - -2.723
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Abraham 1994a: abraham1994hydrogen
+    Bagno 1991: bagno1991thermodynamics
+    Duchowicz 2020: duchowicz2020henry
+    Hine 1975: hine1975structural
+    Hovorka 2019: hovorka2019water
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.

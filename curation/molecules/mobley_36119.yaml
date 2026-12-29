@@ -204,23 +204,29 @@ explanation:
     dg: -4.09
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -4.09 kcal/mol
     dg: -4.09
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 241. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 3
     dg: -4.09
     basis: read
-    link: same_number
-    note: Table 4, p. 1784. Its reference list gives Abraham et al. (1990) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1784. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -228,15 +234,19 @@ explanation:
     dg: -4.09
     basis: read
     link: documented
-    note: Table 1, p. 294. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 294. Its table note gives Abraham; Abraham 1984 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
-    printed: -17.13  kJ/mol
+    printed: -17.13 kJ/mol
     dg: -4.09
     basis: read
     link: same_number
-    note: Table VII, p. 588. Its reference list gives Butler et al. (1935) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 588. Its reference list gives Butler 1935a as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -244,19 +254,21 @@ explanation:
     dg: -4.11
     basis: read
     link: same_number
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 0.083 mmHg and a solubility of 10^-2.34 M, both
       from other publications
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
-    placeholder for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
     text: The combined evidence, −4.12 ± 0.12, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes. Butler 1935 (hydration) and Buttery 1969 may be the original source of FreeSolv's
-      value, so it is not independent support.
+      only its uncertainty changes. Butler 1935a and Buttery 1969 may be the original source of FreeSolv's value,
+      so it is not independent support.
   measurements:
   - id: d4
     year: 2022
@@ -316,15 +328,23 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Buttery 1969 (84%), Altschuh 1999 (10%) and Butler 1935 (hydration) (7%). They agree within
-      their uncertainties. Result: −4.12 ± 0.12 kcal/mol. As a check that played no part in the value, 4 direct
-      measurements that we have seen only in compilations have a median of −3.68. We rate this result moderate,
-      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.14.'
+      largest weights are Buttery 1969 (84%), Altschuh 1999 (10%) and Butler 1935a (7%). They agree within their
+      uncertainties. Result: −4.12 ± 0.12 kcal/mol. As a check that played no part in the value, 4 direct measurements
+      that we have seen only in compilations have a median of −3.68. We rate this result moderate, because 1 of
+      the 3 papers used is rated good or better, and leaving out one paper moves the value by up to 0.14.'
     robustness: moderate
     leave_one_out:
     - -4.26
     - -4.093
+  references:
+    Abraham 1984: abraham1984thermodynamics
+    Abraham 1990: abraham1990thermodynamics
+    Altschuh 1999: altschuh1999henry
+    Butler 1935a: butler1935hydration
+    Buttery 1969: buttery1969food
+    Hine 1975: hine1975structural
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

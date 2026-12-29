@@ -159,15 +159,19 @@ explanation:
     dg: 1.77
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: 1.77 kcal/mol
     dg: 1.77
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 533. Reused for testing a solvation model; credits Chambers 1996
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -175,15 +179,19 @@ explanation:
     dg: 1.77
     basis: read
     link: same_number
-    note: Table 1, p. 296. Its footnote gives Hine and Mookerjee (1975) as the source
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 296. Its footnote gives Hine 1975 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
     printed: 7.42 kJ/mol
     dg: 1.77
     basis: read
-    link: same_number
-    note: Table VII, p. 590. Its reference list gives Hine and Mookerjee (1975) as the source
+    link: parallel
+    sources:
+    - cabani1981group
+    note: Table VII, p. 590. Its reference list gives Hine 1975 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -191,6 +199,8 @@ explanation:
     dg: 1.77
     basis: read
     link: documented
+    sources:
+    - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 340 mmHg (Stull 1947) and a solubility of 10^-3.04
       M (Irmann 1965)
   - work: Stull; Irmann
@@ -200,11 +210,14 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - stull1947vapor
+    - irmann1965einfache
     note: Handbook vapor pressure and a compiled solubility
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
-    placeholder for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   cause: Indirect estimate from vapor pressure and solubility
   cause_confidence: likely
   assessment_heading: What is wrong with it
@@ -214,15 +227,14 @@ explanation:
     text: Hine and Mookerjee combined a 1947 handbook vapor pressure with a solubility of 10^-3.04 M from a 1965
       paper (Irmann). The solubility of such a sparingly soluble compound is hard to measure, and no error was given.
       We found no independent solubility to test it with, so we can't say which input is off.
-  - kind: Not a gas-water measurement
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
-      into it, and no uncertainty was given for either.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 2 of the 2 measurements used are more negative than FreeSolv's 1.77. They come from 2 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.23 kcal/mol,
-      or 1.3 times its uncertainty.
+    text: 'Both measurements used are more negative than FreeSolv''s 1.77, and the combined value differs by 0.23
+      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Dewulf 1999, headspace
+      of paired bottles (EPICS) with SPME sampling; Ashworth 1988, headspace of paired bottles (EPICS). These measure
+      the distribution between gas and water itself, while FreeSolv''s number was calculated from other quantities.
+      We trust Dewulf 1999 and Ashworth 1988 most: each reports a controlled temperature, dilute solutions, repeat
+      measurements and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d3
     year: 2013
@@ -282,6 +294,16 @@ explanation:
     leave_one_out:
     - 1.521
     - 1.542
+  references:
+    Ashworth 1988: ashworth1988air
+    Chambers 1996: chambers1996model
+    Dewulf 1999: dewulf1999determination
+    Hiatt 2013: hiatt2013determination
+    Hine 1975: hine1975structural
+    Irmann 1965: irmann1965einfache
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Stull 1947: stull1947vapor
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

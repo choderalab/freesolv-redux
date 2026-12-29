@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: rochester1973thermodynamic
+  via: null
+  location: Table 6
+  method: direct_partition
+  tier: A
+  reported: free energy of hydration 487 +/- 200 J/mol at 298 K (1 atm gas, mole fraction solution)
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 1.2171
+    T_K: 298.15
+    rel_sigma: 0.084
+  dg: -4.156
+  sigma: 0.05
+  used: true
+  reason: Read in the paper. Recirculating still at 303 or 308 K; the authors corrected the result to 298 K with
+    measured enthalpies.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/rochester1973thermodynamic.csv.
+- id: d2
   source: i1999minimum
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
@@ -32,35 +57,12 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
-  source: rochester1973thermodynamic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.5E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.45
-    T_K: 298.15
-  dg: -4.158
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -3.79
-  sigma: 0.676
+  value: -3.804
+  sigma: 0.674
   method: random_effects_hk
-  birge_ratio: 2.887
-  tau: 0.488
+  birge_ratio: 3.56
+  tau: 0.498
   method_split: null
   floors_applied: []
   tiers:
@@ -68,10 +70,10 @@ consensus:
   n: 2
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -4.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -4.16 to -3.42 kcal/mol. The combined value is -3.79 ± 0.68 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Eger 1999 (10.1213/00000539-199904000-00035),
-  Rochester 1973 (10.1039/F19736901577).'
+rationale: 'FreeSolv lists -4.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Rochester 1973). They range from -4.16 to -3.42 kcal/mol. The combined value is -3.80 ±
+  0.67 kcal/mol. FreeSolv''s value is kept until more of the original papers are read, because the measurements
+  disagree too much (combined uncertainty above 0.6 kcal/mol). Papers to read next: Eger 1999 (10.1213/00000539-199904000-00035).'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -81,15 +83,19 @@ explanation:
     dg: -4.16
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -4.16 kcal/mol
     dg: -4.16
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 534. Reused for testing a solvation model; credits Chambers 1996
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -97,7 +103,9 @@ explanation:
     dg: -4.16
     basis: read
     link: same_number
-    note: Table IV, p. 296. Taken directly from Rochester and Symonds (1973)
+    sources:
+    - hine1975structural
+    note: Table IV, p. 296. Taken directly from Rochester 1973
   - work: Rochester and Symonds
     year: 1973
     kind: measurement
@@ -105,42 +113,51 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - rochester1973thermodynamic
     note: Not read for this compound
   trail: measurement_unread
-  genealogy_summary: The trail leads to Rochester and Symonds (1973), which we have not read. We can't yet check
-    how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
-    a measured error.
+  genealogy_summary: The trail leads to Rochester 1973, which we have not read. We can't yet check how the number
+    was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Eger 1999 (10.1213/00000539-199904000-00035),
-      Rochester 1973 (10.1039/F19736901577).'
+    text: 'FreeSolv''s value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol). Papers to read next: Eger 1999 (10.1213/00000539-199904000-00035).'
   measurements:
-  - id: d1
+  - id: d2
     year: 1999
     trust: not assessed
-    weight: 0.5
+    weight: 0.479
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d1
     year: 1973
-    trust: not assessed
-    weight: 0.5
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.521
+    appraisal: 'Vapor and liquid compositions were measured in a recirculating still that was checked with propan-2-ol.
+      The measurements were made at 30 or 35 °C and corrected to 25 °C with separately measured enthalpies. For
+      this compound: the mean of five measurements at 303 K and low concentration.'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Eger 1999 (50%) and Rochester 1973 (50%). The measurements scatter more than their uncertainties
-      explain, so an extra 0.49 kcal/mol was allowed for each and the final uncertainty is wider. Result: −3.79
-      ± 0.68 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+      largest weights are Rochester 1973 (52%) and Eger 1999 (48%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.50 kcal/mol was allowed for each and the final uncertainty is wider. Result: −3.80
+      ± 0.67 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
-    - -4.158
+    - -4.156
     - -3.422
+  references:
+    Chambers 1996: chambers1996model
+    Eger 1999: i1999minimum
+    Rizzo 2006: rizzo2006estimation
+    Rochester 1973: rochester1973thermodynamic
+    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'

@@ -64,6 +64,32 @@ determinations:
     note: See extractions/guo2007henry.csv.
   exclusion: pending
 - id: d3
+  source: parsons1971effect
+  via: null
+  location: Table 6, p. 535; Table 3, p. 534
+  method: dg_solution
+  tier: B
+  reported: free energy of hydration -8.76 kcal/mol (1 atm gas, 1 molal solution), from the vapor pressure and a
+    solubility of 0.1124 mol/kg
+  inputs:
+    kind: dg
+    value: -8.76
+    units: kcal
+    standard_state: 1atm/1molal
+    compiler_rel_sigma: 0.2
+  dg: -10.653
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Vapor pressure of the solid by effusion, extrapolated from 305 K; the solubility is
+    the mean of two published values.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/parsons1971effect.csv.
+- id: d4
   source: tremp1993phenols
   via: null
   location: Table 2, p. 118
@@ -89,117 +115,25 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tremp1993phenols.csv.
   exclusion: pending
-- id: d4
-  source: lide1995handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.0E+02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 300.0
-    T_K: 298.15
-  dg: -8.01
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d5
-  source: riederer1990estimating
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.0E+04 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 20000.0
-    T_K: 298.15
-  dg: -10.498
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d6
-  source: schwarzenbach1988compound
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.0E+02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 300.0
-    T_K: 298.15
-  dg: -8.01
-  sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d4
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
-- id: d7
-  source: yoshida1983steady
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 9.4E+04 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 94000.0
-    T_K: 298.15
-  dg: -11.415
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -9.023
-  sigma: 1.5
+  value: -8.418
+  sigma: 4.1
   method: random_effects_hk
-  birge_ratio: 7.2
-  tau: 2.46
+  birge_ratio: 9.736
+  tau: 3.139
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
   - C
-  n: 4
+  n: 2
 decision: pending_primary
 flags:
 - ionizable
-rationale: 'FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
-  in the original paper (Chao 2017). They range from -11.41 to -6.19 kcal/mol. The combined value is -9.02 ± 1.50
-  kcal/mol. FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
-  methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-  Papers to read next: Riederer 1990 (10.1021/ES00076A006), Yoshida 1983 (10.1016/0147-6513(83)90064-7).'
+rationale: FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Chao 2017, Parsons 1971). They range from -10.65 to -6.19 kcal/mol. The combined value
+  is -8.42 ± 4.10 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the measurements
+  disagree too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -209,31 +143,39 @@ explanation:
     dg: -10.64
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -10.64 kcal/mol
     dg: -10.64
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 374. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 7.81
     dg: -10.65
     basis: read
-    link: same_number
-    note: Table 4, p. 1785. Its reference list gives Cabani et al. (1981) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1785. Its reference list gives Cabani 1981 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
     printed: log L = 7.81
     dg: -10.65
     basis: read
-    link: same_number
-    note: Table 1, p. 294. Its footnote gives Parsons et al. (1972) as the source
+    link: documented
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 294. Its footnote gives Parsons 1972 as the source
   - work: Parsons et al.
     year: 1972
     kind: measurement
@@ -241,23 +183,23 @@ explanation:
     dg: null
     basis: cited
     link: documented
+    sources:
+    - parsons1972thermodynamics
     note: Not read for this compound
   trail: measurement_unread
-  genealogy_summary: The trail leads to Parsons et al. (1972), which we have not read. We can't yet check how the
-    number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
-    error.
+  genealogy_summary: The trail leads to Parsons 1972, which we have not read. We can't yet check how the number
+    was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      Papers to read next: Riederer 1990 (10.1021/ES00076A006), Yoshida 1983 (10.1016/0147-6513(83)90064-7).'
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol).
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.251
+    weight: 0.501
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -279,12 +221,6 @@ explanation:
       water (my estimate). The 288 K value of 7.6e4 is an extrapolation with the temperature dependence of 2-nitrophenol
       (p442).'
   - id: d4
-    year: 1995
-    trust: not assessed
-    weight: 0.25
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
     year: 1993
     trust: low
     weight: null
@@ -293,44 +229,37 @@ explanation:
       concentrations, equilibrium tests, losses, repeats and uncertainty are all missing. The value is for 20 C,
       with a second one at 30 C given only as a rounded logarithm. It is a genuine measurement, but how far it can
       be trusted cannot be judged without the thesis.
-  - id: d5
-    year: 1990
-    trust: not assessed
-    weight: 0.25
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d6
-    year: 1988
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d7
-    year: 1983
-    trust: not assessed
-    weight: 0.25
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+  - id: d3
+    year: 1971
+    trust: limited
+    weight: 0.499
+    appraisal: 'The vapor pressure of the solid was measured by effusion, but the solubility came from other papers
+      and the activity coefficient in the saturated solution was assumed to be 1. Few details of the effusion method
+      are given. For this compound: the vapor pressure was extrapolated down from 305 K; the solubility is the mean
+      of two published values that agree within 5%.'
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Chao 2017 (25%), Lide 1995 (25%) and Riederer 1990 (25%). The measurements scatter more
-      than their uncertainties explain, so an extra 2.46 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −9.02 ± 1.50 kcal/mol. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). Read but set aside: Guo 2007 (−8.37, an unresolved question); Tremp
-      1993 (−8.29, an unresolved question). We rate this result provisional, because none of the papers used has
-      a method we rate good or better.'
+      largest weights are Chao 2017 (50%) and Parsons 1971 (50%). The measurements scatter more than their uncertainties
+      explain, so an extra 3.14 kcal/mol was allowed for each and the final uncertainty is wider. Result: −8.42
+      ± 4.10 kcal/mol. Read but set aside: Guo 2007 (−8.37, an unresolved question); Tremp 1993 (−8.29, an unresolved
+      question). We rate this result provisional, because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -9.974
-    - -8.226
+    - -10.653
+    - -6.19
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Cabani 1981: cabani1981group
+    Chao 2017: chao2017henry
+    Guo 2007: guo2007henry
+    Parsons 1971: parsons1971effect
+    Parsons 1972: parsons1972thermodynamics
+    Rizzo 2006: rizzo2006estimation
+    Tremp 1993: tremp1993phenols
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'

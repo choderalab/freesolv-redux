@@ -185,23 +185,29 @@ explanation:
     dg: -0.63
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -0.63 kcal/mol
     dg: -0.63
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 70. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
     printed: log L = 0.46
     dg: -0.63
     basis: read
-    link: same_number
-    note: Table 4, p. 1781. Its reference list gives Abraham et al. (1990) as the source
+    link: parallel
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1781. Its reference list gives Abraham 1990 as the source
   - work: Abraham et al.
     year: 1990
     kind: compilation
@@ -209,7 +215,9 @@ explanation:
     dg: -0.63
     basis: read
     link: documented
-    note: Table 1, p. 295. Its table note gives Abraham (1984) or Abraham and Matteoli (1988) as the source
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 295. Its table note gives Abraham 1984 or Abraham 1988 as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -217,7 +225,9 @@ explanation:
     dg: -0.63
     basis: read
     link: same_number
-    note: Table VII, p. 589. Its reference list gives Hine and Mookerjee (1975) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 589. Its reference list gives Hine 1975 as the source
   - work: Hine and Mookerjee
     year: 1975
     kind: compilation
@@ -225,37 +235,44 @@ explanation:
     dg: -0.63
     basis: read
     link: documented
-    note: Table IV, p. 296. Calculated from a solubility of 10^-0.93 M at 1 atm (Deno and Berkheimer 1960; Irmann
-      1965; Hansch 1968)
+    sources:
+    - hine1975structural
+    note: Table IV, p. 296. Calculated from a solubility of 10^-0.93 M at 1 atm (Deno 1960; Irmann 1965; Hansch
+      1968)
   - work: Deno and Berkheimer
     year: 1960
     kind: inputs
-    printed: ''
+    printed: 10^-0.93 M
     dg: null
-    basis: cited
+    basis: read
     link: documented
-    note: Named as the first source of the solubility
+    sources:
+    - deno1960activity
+    note: 'Not measured there: taken from a 1940 solubility handbook (Seidell)'
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
-    it from a gas solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a gas solubility
+    taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   cause: Wrong input to an indirect estimate
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
   - kind: Wrong input to an indirect estimate
     confidence: likely
-    text: The solubility looks too high. Hine and Mookerjee used 10^-0.93 M (0.117 M) at 1 atm; later compilations
-      list 10^-1.06 M (0.087 M). That difference is worth 0.18 kcal/mol, nearly all of the gap to the direct measurements.
-  - kind: Not a gas-water measurement
+    text: The solubility looks too high. Hine 1975 used 10^-0.93 M (0.117 M) at 1 atm. Their first source, Deno
+      1960, did not measure it but took it from a 1940 handbook. Later compilations list 10^-1.06 M (0.087 M). That
+      difference is worth 0.18 kcal/mol, nearly all of the gap to the direct measurements.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
-      into it, and no uncertainty was given for either.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 4 of the 4 measurements used are more positive than FreeSolv's −0.63. They come from 4 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by 0.21 kcal/mol,
-      or 2.6 times its uncertainty.
+    text: 'All 4 measurements used are more positive than FreeSolv''s −0.63, and the combined value differs by 0.21
+      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Ashworth 1988, headspace
+      of paired bottles (EPICS); Gossett 1987, headspace of paired bottles (EPICS) with gravimetric additions; Hiatt
+      2013, vacuum headspace recovery GC-MS, interpolated on internal standards; Chen 2012, modified headspace of
+      paired bottles (EPICS). Chen 2012, Ashworth 1988 and Gossett 1987 measure the distribution between gas and
+      water itself, while FreeSolv''s number was calculated from other quantities. We trust Ashworth 1988 and Gossett
+      1987 most: each reports a controlled temperature, solute purity, a check that equilibrium was reached, dilute
+      solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants. The others carry
+      more doubt.'
   measurements:
   - id: d4
     year: 2013
@@ -325,6 +342,19 @@ explanation:
     leave_one_out:
     - -0.44
     - -0.401
+  references:
+    Abraham 1984: abraham1984thermodynamics
+    Abraham 1990: abraham1990thermodynamics
+    Ashworth 1988: ashworth1988air
+    Chen 2012: chen2012henry
+    Deno 1960: deno1960activity
+    Gossett 1987: gossett1987measurement
+    Hansch 1968: hansch1968linear
+    Hiatt 2013: hiatt2013determination
+    Hine 1975: hine1975structural
+    Irmann 1965: irmann1965einfache
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

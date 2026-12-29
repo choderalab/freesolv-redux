@@ -107,15 +107,19 @@ explanation:
     dg: -4.78
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: -4.78 kcal/mol
     dg: -4.78
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 536. Reused for testing a solvation model; credits another paper
   - work: Gerber
     year: 1998
     kind: compilation
@@ -123,29 +127,32 @@ explanation:
     dg: -4.78
     basis: guthrie_database
     link: same_number
+    sources:
+    - gerber1998charge
     note: Solvation-model paper; its source was not found
   trail: no_experiment
-  genealogy_summary: The trail ends at Gerber (1998). We found no original experiment, method or measurement conditions
+  genealogy_summary: The trail ends at Gerber 1998. We found no original experiment, method or measurement conditions
     behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
     error.
   cause: Source of FreeSolv's number not found
   cause_confidence: unknown
   assessment_heading: What is wrong with it
   shortcomings:
+  - kind: Source of FreeSolv's number not found
+    confidence: unknown
+    text: The nearest measurement is Wolfenden 1987 at −4.87, listed in Guthrie's database with a temperature of
+      20 °C, but it does not equal FreeSolv's −4.78. Hawthorne 1985’s direct measurement, −4.28, agrees with vapor
+      pressure and solubility data (−4.34).
   - kind: No experiment to check
     confidence: shown
     text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
       but repetition in later compilations is not independent support.
-  - kind: Source of FreeSolv's number not found
-    confidence: unknown
-    text: The nearest measurement is Wolfenden (1987) at −4.87, listed in Guthrie's database with a temperature
-      of 20 °C, but it does not equal FreeSolv's −4.78. Hawthorne's (1985) direct measurement, −4.28, agrees with
-      vapor pressure and solubility data (−4.34).
-  - kind: Measurements disagree with it
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: 2 of the 2 measurements used are more positive than FreeSolv's −4.78. They come from 2 papers. 1 was read
-      in the paper, its abstract or its published data table. The combined value differs by 0.50 kcal/mol, or 1.9
-      times its uncertainty.
+    text: 'Both measurements used are more positive than FreeSolv''s −4.78, and the combined value differs by 0.50
+      kcal/mol. 1 of these 2 papers is newer than the 1998 source of FreeSolv''s number. We trust Hawthorne 1985
+      most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions and a calibration
+      that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d2
     year: 2006
@@ -181,6 +188,13 @@ explanation:
     leave_one_out:
     - -4.338
     - -4.275
+  references:
+    Gerber 1998: gerber1998charge
+    Hawthorne 1985: hawthorne1985organic
+    Mackay 2006: mackay2006handbook
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
+    Wolfenden 1987: wolfenden1987cooperativity
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

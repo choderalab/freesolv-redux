@@ -136,6 +136,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ji2008henry.csv.
 - id: d6
+  source: parsons1971effect
+  via: null
+  location: Table 6, p. 535; Table 3, p. 534
+  method: dg_solution
+  tier: B
+  reported: free energy of hydration -4.72 kcal/mol (1 atm gas, 1 molal solution), from the vapor pressure and a
+    solubility of 1.009 mol/kg
+  inputs:
+    kind: dg
+    value: -4.72
+    units: kcal
+    standard_state: 1atm/1molal
+    compiler_rel_sigma: 0.2
+  dg: -6.613
+  sigma: 0.35
+  used: false
+  reason: Not used. The solubility, 1.0 mol/kg, is not dilute and belongs to a water-rich liquid phase, while the
+    vapor pressure is that of the solid, extrapolated from below 0 C. The two do not refer to the same equilibrium.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/parsons1971effect.csv.
+  exclusion: physical
+- id: d7
   source: tabai1997activity
   via: null
   location: Table 3, p. 1149
@@ -178,7 +205,7 @@ determinations:
     by: read from the page image, then checked by script against the text of the PDF
     date: '2026-12-28'
     note: See extractions/tabai1997activity.csv.
-- id: d7
+- id: d8
   source: tremp1993phenols
   via: null
   location: Table 2, p. 118
@@ -202,7 +229,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/tremp1993phenols.csv.
-- id: d8
+- id: d9
   source: feigenbrugel2004henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -226,7 +253,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d9
+- id: d10
   source: sheikheldin2001henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -250,7 +277,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d10
+- id: d11
   source: heal1995accommodation
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -274,7 +301,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d11
+- id: d12
   source: abdelbary1986henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -298,7 +325,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d12
+- id: d13
   source: warner1980henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -348,7 +375,9 @@ explanation:
     dg: -6.6
     basis: read
     link: ''
-    note: Cites Abraham et al. (1990)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Abraham 1990
   - work: Mobley et al.
     year: 2007
     kind: reuse
@@ -356,6 +385,8 @@ explanation:
     dg: -6.6
     basis: guthrie_database
     link: same_number
+    sources:
+    - mobley2007comparison
     note: Simulation paper; lists one decimal
   - work: Cabani et al.
     year: 1981
@@ -364,37 +395,55 @@ explanation:
     dg: -6.62
     basis: read
     link: same_number
-    note: Table VII, p. 588. Its reference list gives Parsons, Rochester and Wood (1971) as the source
+    sources:
+    - cabani1981group
+    note: Table VII, p. 588. Its reference list gives Parsons 1971 as the source
   - work: Parsons, Rochester and Wood
     year: 1971
-    kind: measurement
+    kind: inputs
+    printed: −4.72 kcal/mol (1 atm, 1 molal)
+    dg: -6.61
+    basis: read
+    link: documented
+    sources:
+    - parsons1971effect
+    note: Table 6, p. 535. Calculated from a vapor pressure of the solid measured below 0 °C and a solubility of
+      1.0 mol/kg from Hill 1926
+  - work: Hill and Malisoff
+    year: 1926
+    kind: inputs
     printed: ''
     dg: null
     basis: cited
     link: documented
-    note: J. Chem. Soc. B, 533; not read
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Parsons, Rochester and Wood (1971), which we have not read. We can't yet
-    check how the number was obtained. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer
-    from water to hexadecane, not for hydration.
-  cause: Differs from the value in the paper FreeSolv cites
+    sources:
+    - hill1926mutual
+    note: Named as the source of the solubility
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Cabani 1981 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.20, is the cited paper's
+    suggested error for transfer from water to hexadecane, not for hydration.
+  cause: Calculated from two quantities that do not belong together
   cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: The source has not been checked
-    confidence: likely
-    text: A source is named, but we could not read it. That is a reason for caution, not evidence that the number
-      is wrong.
-  - kind: Differs from the value in the paper FreeSolv cites
+  - kind: Calculated from two quantities that do not belong together
     confidence: shown
-    text: The paper FreeSolv cites, Abraham et al. (1990), prints log L = 4.60, which is −6.28 and not −6.60. FreeSolv's
-      −6.6 is instead the value in Cabani et al. (1981), −27.68 kJ/mol, which they took from Parsons, Rochester
-      and Wood (1971); we have not read that paper. Most later measurements are less negative than −6.6.
-  - kind: Measurements disagree with it
+    text: FreeSolv cites Abraham 1990, but that paper prints log L = 4.60, which is −6.28. The −6.6 is instead the
+      number in Cabani 1981, taken from Parsons 1971. They measured the vapor pressure of solid phenol between 230
+      and 273 K, extrapolated it to 25 °C, and divided it by a solubility of 1.0 mol/kg from Hill 1926. At that
+      concentration the solution is not dilute, and it is in equilibrium with a water-rich liquid phase, not with
+      the solid.
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: 5 of the 6 measurements used are more positive than FreeSolv's −6.60. They come from 6 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by 0.20 kcal/mol,
-      or 1.7 times its uncertainty.
+    text: '5 of the 6 measurements used are more positive than FreeSolv''s −6.60, and the combined value differs
+      by 0.20 kcal/mol. All of them are newer than the 1981 source of FreeSolv''s number. Methods: Dohnal 1995,
+      circulation still relative volatility at 75.9-98.5 C; Ji 2008, headspace GC relative to benzaldehyde as internal
+      standard, FID or mass detector; Guo 2007, bubble stripping; Tabai 1997, ebulliometry. These measure the distribution
+      between gas and water itself, while FreeSolv''s number was calculated from other quantities. We trust Dohnal
+      1995 most: it reports a controlled temperature, solute purity, a check that equilibrium was reached, a check
+      for losses, dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.
+      The others carry more doubt.'
   measurements:
   - id: d5
     year: 2008
@@ -403,9 +452,9 @@ explanation:
     appraisal: 'The vapor above a water solution of each compound mixed with benzaldehyde was compared with a pentane
       solution of the same mixture, so injection volumes and exact concentrations cancel out. The work was done
       at 298 K among other temperatures, with pure chemicals, treated glass and five replicates. The scale, however,
-      is not the authors'' own: every result is multiplied by a benzaldehyde constant taken from Allen et al. (1998),
-      and the authors say its uncertainty (11% at 298 K) dominates theirs. The results are therefore good ratios
-      to benzaldehyde, not independent constants. For this compound: Lowest-volatility range of the study: the mass
+      is not the authors'' own: every result is multiplied by a benzaldehyde constant taken from Allen 1998, and
+      the authors say its uncertainty (11% at 298 K) dominates theirs. The results are therefore good ratios to
+      benzaldehyde, not independent constants. For this compound: Lowest-volatility range of the study: the mass
       detector was needed (p1095). 1.7 +/- 0.3 x 10^-5 at 298 K, or 18%, and the value is about 1/74 of the benzaldehyde
       constant used to scale it. A dilute phenol solution is effectively not ionized (general chemistry, not discussed
       in the paper).'
@@ -422,7 +471,7 @@ explanation:
       At 298 K in water only about 10% would be stripped in 5 days at the stated flow, and about 6% at 278 K (my
       calculation from p439-440), so the result is sensitive to analytical drift and to any degradation, which would
       make the constant too low.'
-  - id: d8
+  - id: d9
     year: 2004
     trust: not assessed
     weight: null
@@ -441,7 +490,7 @@ explanation:
       about 3 of the method''s stated upper limit of 10,000 M/atm (manuscript p12), so stripping is slow and the
       correction for incomplete equilibrium matters. The fit to all temperatures gives 3180 M/atm at 298 K (manuscript
       p13), in line with the single value. Phenol is effectively not ionized.'
-  - id: d9
+  - id: d10
     year: 2001
     trust: not assessed
     weight: null
@@ -459,7 +508,7 @@ explanation:
       stated, and the equilibrium test is only cited (p1873). For this compound: Only an upper limit, not a value:
       the gas-phase concentration was below the analytical detection limit, and the authors left it out of their
       own analysis (p1874, 1877).'
-  - id: d6
+  - id: d7
     year: 1997
     trust: limited
     weight: 0.134
@@ -474,7 +523,7 @@ explanation:
       extrapolation to 25 C is 15 K. The 363 K row is not consistent: listed H plus water pressure is 125.6 kPa,
       but activity coefficient times vapor pressure is 115.4 kPa (my check). The activity coefficient fit scatters
       by 4% (p1150).'
-  - id: d10
+  - id: d11
     year: 1995
     trust: not assessed
     weight: null
@@ -493,7 +542,7 @@ explanation:
       independent of other work. For this compound: No measurement by the authors below 75.9 C. The low-temperature
       end rests on published vapor-liquid data at 4.0, 18.3 and 27.0 C (p479), which bracket 25 C, so the value
       is an interpolation that depends largely on that other paper. Stated error 2% (p482).'
-  - id: d7
+  - id: d8
     year: 1993
     trust: low
     weight: 0.135
@@ -505,31 +554,54 @@ explanation:
       only -log(ca/cw) = 4.4 is printed (p118), which is rounded to about +/- 12% and so gives only a rough temperature
       correction to 25 C. The authors report that phenols are unstable at high pH (p116); the pH in the stripping
       column is not stated.'
-  - id: d11
+  - id: d12
     year: 1986
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d12
+  - id: d13
     year: 1980
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d6
+    year: 1971
+    trust: limited
+    weight: null
+    appraisal: 'The vapor pressure of the solid was measured by effusion, but the solubility came from other papers
+      and the activity coefficient in the saturated solution was assumed to be 1. Few details of the effusion method
+      are given. For this compound: the vapor pressure was measured only between 230 and 273 K, and the published
+      solubility, 1.0 mol/kg, is far from dilute. At that point phenol is in equilibrium with a water-rich liquid
+      phase, not with the solid whose vapor pressure was used.'
   synthesis:
     text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
       largest weights are Harrison 2002 (23%), Dohnal 1995 (23%) and Guo 2007 (18%). The measurements scatter more
       than their uncertainties explain, so an extra 0.20 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −6.40 ± 0.12 kcal/mol. Read but set aside: Altschuh 1999 (−5.47, an unresolved question).
-      As a check that played no part in the value, 5 direct measurements that we have seen only in compilations
-      have a median of −5.83. We rate this result moderate, because 2 of the 6 papers used are rated good or better,
-      and leaving out one paper moves the value by up to 0.07.'
+      is wider. Result: −6.40 ± 0.12 kcal/mol. Read but set aside: Altschuh 1999 (−5.47, an unresolved question);
+      Parsons 1971 (−6.61, a known problem with the measurement). As a check that played no part in the value, 5
+      direct measurements that we have seen only in compilations have a median of −5.83. We rate this result moderate,
+      because 2 of the 6 papers used are rated good or better, and leaving out one paper moves the value by up to
+      0.07.'
     robustness: moderate
     leave_one_out:
     - -6.466
     - -6.327
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Allen 1998: allen1998henry
+    Altschuh 1999: altschuh1999henry
+    Cabani 1981: cabani1981group
+    Dohnal 1995: dohnal1995water
+    Guo 2007: guo2007henry
+    Harrison 2002: harrison2002experimentally
+    Hill 1926: hill1926mutual
+    Ji 2008: ji2008henry
+    Parsons 1971: parsons1971effect
+    Sander 2023: sander2023compilation
+    Tabai 1997: tabai1997activity
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

@@ -382,23 +382,29 @@ explanation:
     dg: 0.25
     basis: read
     link: ''
-    note: Cites Rizzo et al. (2006)
+    sources:
+    - duarteramosmatos2017approaches
+    note: Cites Rizzo 2006
   - work: Rizzo et al.
     year: 2006
     kind: reuse
     printed: 0.25 kcal/mol
     dg: 0.25
-    basis: guthrie_database
+    basis: read
     link: documented
-    note: Solvation-model paper; reused published values
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 89. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1990
     kind: compilation
     printed: log L = -0.18
     dg: 0.25
     basis: read
-    link: same_number
-    note: Table 1, p. 296. Its footnote gives Leighton and Calo (1981) as the source
+    link: documented
+    sources:
+    - abraham1990thermodynamics
+    note: Table 1, p. 296. Its footnote gives Leighton 1981 as the source
   - work: Leighton and Calo
     year: 1981
     kind: measurement
@@ -406,10 +412,12 @@ explanation:
     dg: 0.25
     basis: read
     link: documented
+    sources:
+    - leighton1981distribution
     note: Equilibration of water with air, 1 to 27 °C
   trail: measurement_read
-  genealogy_summary: 'The original measurement was found and read: Leighton and Calo (1981). The listed uncertainty,
-    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
+  genealogy_summary: 'The original measurement was found and read: Leighton 1981. The listed uncertainty, 0.60,
+    is FreeSolv''s placeholder for a missing one, not a measured error.'
   cause: Rests on a single source that later measurements do not support
   cause_confidence: shown
   assessment_heading: What is wrong with it
@@ -420,14 +428,15 @@ explanation:
       used here give −0.05 to 0.06. The authors warn that the most volatile compounds may not have reached equilibrium,
       but that would make their constant too low, not too high, so it does not explain the difference. We found
       no fault that would exclude the value, so it stays in the average, where it has little weight.
-  - kind: The source can be checked
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: The original experiment was found and read, so it is judged on its method, not set aside for being old.
-  - kind: Measurements disagree with it
-    confidence: shown
-    text: 6 of the 6 measurements used are more negative than FreeSolv's 0.25. They come from 6 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.20 kcal/mol,
-      or 2.5 times its uncertainty.
+    text: 'All 6 measurements used are more negative than FreeSolv''s 0.25, and the combined value differs by 0.20
+      kcal/mol. 5 of these 6 papers are newer than the 1981 source of FreeSolv''s number. Methods: Dewulf 1999,
+      headspace of paired bottles (EPICS) with SPME sampling; Ashworth 1988, headspace of paired bottles (EPICS);
+      Gossett 1987, headspace of paired bottles (EPICS) with gravimetric additions; Kondoh 1997, headspace of paired
+      bottles (EPICS) with cryofocus headspace GC-MS, 54 compounds together. We trust Dewulf 1999, Ashworth 1988,
+      Gossett 1987 and Leighton 1981 most: each reports a controlled temperature, dilute solutions and a calibration
+      that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d8
     year: 2021
@@ -566,6 +575,16 @@ explanation:
     leave_one_out:
     - 0.026
     - 0.065
+  references:
+    Abraham 1990: abraham1990thermodynamics
+    Ashworth 1988: ashworth1988air
+    Dewulf 1999: dewulf1999determination
+    Gossett 1987: gossett1987measurement
+    Hiatt 2013: hiatt2013determination
+    Kondoh 1997: kondoh1997optimization
+    Leighton 1981: leighton1981distribution
+    Rizzo 2006: rizzo2006estimation
+    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
