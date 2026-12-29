@@ -41,8 +41,8 @@ determinations:
     note: See extractions/hiatt2013determination.csv.
 - id: d2
   source: lee2012determination
-  via: sander2023compilation
-  location: ThermoML v2020-09-30, 10.1021/je300954s
+  via: null
+  location: read in the paper (values also in NIST ThermoML)
   method: other_cycle
   tier: C
   reported: 'Henry constant, kPa dm3/mol: 16.7 at 298.15 K'
@@ -56,17 +56,14 @@ determinations:
   dg: -2.963
   sigma: 0.296
   used: true
-  reason: 'PDMS boundary-layer kinetic method: K_aw from PDMS-air and PDMS-water partition coefficients obtained
-    from mass-transfer rate constants (abstract). A kinetic method is tier C (README). Sander''s 298 K value; paper
-    not read. Method group changed to other_cycle (resolve-1), as for this source in mobley_2577969 and mobley_4845722.
-    Now read: Data table read as published by NIST (ThermoML); the paper itself was not read. Values come from two
-    polymer-coating equilibria.'
+  reason: Read in the paper. K_aw from two polymer-coating equilibria, obtained from mass-transfer rates, so the
+    route is indirect and a wide error is allowed.
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
-    date: '2026-12-28'
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
+    date: '2026-12-29'
     note: See extractions/thermoml2020.csv.
 - id: d3
   source: bobadilla2003determination
@@ -524,8 +521,8 @@ determinations:
     Guthrie''s 25 C value, converted by hand from Torr to Pa, a unit factor only). Solubilities in molar units only,
     so that no mass-to-molar conversion is needed (Vesala''s mol/m3 divided by 1000 by hand). Solid phase: all values
     refer to crystalline naphthalene; no hydrate or second polymorph was reported in the sources read (unsourced
-    statement). None of the eight papers was read. Replaces the two arbitrary pairings of pilot 2 (Monte with Schwarz,
-    and Macknick with Bohon).'
+    statement). Of the papers named here, only Monte 2006 has been read for this entry; its fit gives 11.1 Pa at
+    25 °C, as used. Replaces the two arbitrary pairings of pilot 2 (Monte with Schwarz, and Macknick with Bohon).'
   duplicate_of: null
   verification:
     status: verified
@@ -671,10 +668,10 @@ determinations:
     date: '2026-12-28'
     note: See extractions/wauchope1972aqueous.csv.
 consensus:
-  value: -2.317
+  value: -2.318
   sigma: 0.157
   method: random_effects_hk
-  birge_ratio: 0.877
+  birge_ratio: 0.895
   tau: 0.0
   method_split:
     direct_partition: -2.296
@@ -812,10 +809,12 @@ explanation:
       most volatile, the most water-soluble and the highest-boiling compounds (p908).
   - id: d2
     year: 2012
-    trust: not assessed
-    weight: 0.014
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: limited
+    weight: 0.017
+    appraisal: 'An indirect method. Neither air nor water concentrations were measured: the result is the ratio
+      of two transfer rates, multiplied by estimated diffusion coefficients and an assumed thickness of still air.
+      The authors find general agreement with published values, but any error in those estimates shifts all compounds
+      together.'
   - id: d18
     year: 2006
     trust: not assessed
@@ -947,11 +946,11 @@ explanation:
       (15%). They agree within their uncertainties. Result: −2.32 ± 0.16 kcal/mol. The uncertainty covers half the
       gap between direct and indirect methods. Read but set aside: Bobadilla 2003 (−2.72, a known problem with the
       measurement); Zhang 1993 (−2.35, an estimate). We rate this result strong, because 5 of the 17 papers used
-      are rated good or better, and no single paper moves the value by more than 0.04.'
+      are rated good or better, and no single paper moves the value by more than 0.05.'
     robustness: strong
     leave_one_out:
-    - -2.362
-    - -2.306
+    - -2.363
+    - -2.307
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -963,6 +962,7 @@ explanation:
     Lee 2012: lee2012determination
     Mackay 1979: mackay1979determination
     Mackay 1981: mackay1981critical
+    Monte 2006: monte2006new
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Schwarz 1977: schwarz1977fluorescence

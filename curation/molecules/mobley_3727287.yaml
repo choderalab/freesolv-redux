@@ -33,44 +33,34 @@ determinations:
     date: '2026-12-29'
 - id: d2
   source: coolidge1927sublimation
-  via: guthriesolv
-  location: 'Solubility: Granger & Nelson (1921), via Guthrie row. Sublimation pressure: Coolidge & Coolidge (1927,
-    source coolidge1927sublimation) Table I, via Guthrie row'
+  via: null
+  location: Table II, p. 103; solubility in Granger 1921, Table II, p. 1404
   method: vp_solubility
   tier: B
-  reported: sublimation pressure 15.2 mTorr at 5.3 C (Coolidge 1927), with the solubility of solid quinone, 0.1266
-    M at 25 C (Granger 1921, Table II, p. 1404)
+  reported: sublimation pressure 98 microns of mercury at 25 °C, extrapolated by the authors from four points between
+    −13.3 and 5.3 °C (log P = 13.00 − 3280/T); solubility of solid quinone 0.1266 M at 25 °C
   inputs:
     kind: vp_solubility
-    P: 15.2
+    P: 98.0
     P_units: mTorr
-    P_T_K: 278.45
-    dH_phase_kJ: 66.7
+    P_T_K: 298.15
     S: 0.1266
     S_units: M
     S_T_K: 298.15
-    dH_phase_sigma_kJ: 1.6
-    P_T_range_K:
-    - 259.85
-    - 278.45
-  dg: -5.953
-  sigma: 0.356
+  dg: -5.976
+  sigma: 0.35
   used: true
-  reason: The solubility was read in Granger 1921; it corrects a misplaced decimal point in an older paper. The
-    sublimation pressure is known only through the Guthrie database, because Coolidge 1927 has not been read. It
-    is moved from 5.3 to 25 C with a measured sublimation enthalpy (NIST WebBook). Both refer to the same solid.
+  reason: Both papers were read, and both refer to the same solid. The authors give a probable error of 10% for
+    the pressure and 5% for the slope. Extending the line by 20 °C makes the pressure uncertain by about 14%, or
+    0.08 kcal/mol, which the default error of 0.35 for this indirect route covers. The solubility corrects a misplaced
+    decimal point in an older paper.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie rows: Granger 1921, 0.127 M AQSOL at 25 C, measured. Coolidge 1927 Table I, 15.2 mTorr at 5.3
-      C (other points 2.1, 3.2, and 10.2 mTorr at -13.3, -10.8, and 0.5 C). NIST WebBook (C106514): dsubH 66.7 +/-
-      1.6 kJ/mol, DSC, Rojas-Aguilar et al. 2004; Coolidge 62.76 kJ/mol ''based on data from 260 to 278 K'', which
-      matches P_T_range_K [259.85, 278.45]. convert.py: -5.954 / 0.356. Cross-checks: -6.021 with Coolidge''s dH
-      and -5.891 with the 0.5 C point, both as stated in the reason. Tier B vp_solubility is right; sources.csv
-      has no tier for either source. Neither paper was read.'
+    level: primary
+    by: read from the text of the PDF (AI agent)
+    date: '2026-12-29'
+    note: See extractions/coolidge1927sublimation.csv. The second, independent reading is pending.
 - id: d3
   source: lukashenko1969izvestiya
   via: guthriesolv
@@ -147,10 +137,10 @@ determinations:
   verification:
     status: unverified
 consensus:
-  value: -5.75
-  sigma: 0.403
+  value: -5.776
+  sigma: 0.385
   method: random_effects_hk
-  birge_ratio: 0.589
+  birge_ratio: 0.702
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -165,7 +155,7 @@ flags:
 rationale: FreeSolv gives -6.50 ± 0.20 kcal/mol and cites Abraham 1990, which does not list this compound. The direct
   measurement by Wolfenden 1987 was made at 20 °C and is moved to 25 °C here. The solubility of the solid (Granger
   1921) with its sublimation pressure (Coolidge 1927) gives an independent, less certain value. Together they give
-  -5.75 ± 0.40 kcal/mol, 0.76 from FreeSolv.
+  -5.78 ± 0.39 kcal/mol, 0.72 from FreeSolv.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -222,14 +212,16 @@ explanation:
       but repetition in later compilations is not independent support.
   - kind: The measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more positive than FreeSolv''s −6.50, and the combined value differs by 0.75
-      kcal/mol. Methods: Wolfenden 1987, dynamic vapor pressure. None of the methods used is rated good, so the
-      new value remains provisional.'
+    text: 'Both measurements used are more positive than FreeSolv''s −6.50, and the combined value differs by 0.72
+      kcal/mol. Methods: Coolidge 1927, pressure of the vapor over the solid, by quartz fiber gauge calibrated with
+      air; Wolfenden 1987, dynamic vapor pressure. We trust Coolidge 1927 most: it reports a check that equilibrium
+      was reached, dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.
+      The others carry more doubt.'
   measurements:
   - id: d1
     year: 1987
     trust: limited
-    weight: 0.712
+    weight: 0.65
     appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
       with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
       enthalpy.
@@ -241,19 +233,19 @@ explanation:
       are unchecked.
   - id: d2
     year: 1927
-    trust: not assessed
-    weight: 0.288
-    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
-      are unchecked.
+    trust: good
+    weight: 0.35
+    appraisal: A plain account of a simple method with honest error estimates. The highest temperature for benzoquinone
+      is 5.3 °C, so the pressure at 25 °C is an extrapolation of 20 °C.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Wolfenden 1987 (71%) and Coolidge 1927 (29%). They
-      agree within their uncertainties. Result: −5.75 ± 0.40 kcal/mol. We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Wolfenden 1987 (65%) and Coolidge 1927 (35%). They
+      agree within their uncertainties. Result: −5.78 ± 0.39 kcal/mol. We rate this result provisional, because
+      leaving out one paper moves the value by up to 0.20.'
     robustness: provisional
     leave_one_out:
-    - -5.953
+    - -5.976
     - -5.668
   references:
     Abraham 1990: abraham1990thermodynamics

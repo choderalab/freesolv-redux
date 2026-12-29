@@ -10,7 +10,7 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: papers behind the proposed changes
 
 Every unread paper behind a proposed new value: first those that FreeSolv's own number comes from, then those that give a
-value used in the new average. 14 papers, generated from the records on 2026-12-29.
+value used in the new average. 13 papers, generated from the records on 2026-12-29.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
@@ -23,7 +23,6 @@ value used in the new average. 14 papers, generated from the records on 2026-12-
 | Parmelee 1953. Parmelee, H. M. Water solubility of Freon refrigerants. Part I. Refrigerating Engineering 1953, 61, 1341. | Origin of FreeSolv's number: chloro-difluoro-methane | none; a library request may be needed |
 | Signer 1969. Signer, R.; Arm, H.; Daenicker, H. Dampfdrucke, Dichten, thermodynamische Mischfunktionen und Brechungsindices der binaren Systeme Wasser-Tetrahydrofuran und Wasser-Diathylather bei 25 deg. Helv. Chim. Acta 1969, 52, 2347-2351. | Origin of FreeSolv's number: ethoxyethane | 10.1002/HLCA.19690520816 |
 | Timmermans 1960. Timmermans, J. The Physico-Chemical Constants of Binary Systems in Concentrated Solutions, vol. 4. Interscience Publishers: New York, 1960. LCCN 59008839; OCLC 544463 (four-volume set, 1959-1960). | Origin of FreeSolv's number: acetonitrile | none; a library request may be needed |
-| Coolidge 1927. Coolidge, A. S.; Coolidge, M. S. The sublimation pressures of substituted quinones and hydroquinones. J. Am. Chem. Soc. 1927, 49, 100-104. | Value used in the average: cyclohexa-2,5-diene-1,4-dione | 10.1021/ja01400a013 |
 | HSDB 2015. HSDB Hazardous Substances Data Bank, TOXicology data NETwork (TOXNET), National Library of Medicine (US). 2015. | Value used in the average: 3,3-dimethylbutan-2-one | none; a library request may be needed |
 | Kim 2000. Kim, B. R.; Kalis, E. M.; DeWulf, T.; Andrews, K. M. Henry's law constants for paint solvents and their implications on volatile organic compound emissions from automotive painting. Water Environ. Res. 2000, 72, 65-74. | Value used in the average: formaldehyde | 10.2175/106143000X137121 |
 | Warner 1980b. Warner, H. P.; Cohen, J. M.; Ireland, J. C. Determination of Henry's law constants of selected priority pollutants. U.S. EPA, Municipal Environmental Research Laboratory, Wastewater Research Division 1980. | Value used in the average: heptachlor | none; a library request may be needed |

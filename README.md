@@ -6,6 +6,18 @@ database, initially described in JCAMD (10): http://dx.doi.org/10.1007/s10822-01
 Releases are automatically assigned unique DOIs via Zenodo. Latest release: [![DOI](https://zenodo.org/badge/24502203.svg)](https://zenodo.org/badge/latestdoi/24502203)
 
 
+# FreeSolv redux: An agentically assisted re-curation of FreeSolv primary literature
+
+**Authors**
+
+* John D. Chodera - Computational and Systems Biology Program, Sloan Kettering Institute, Memorial Sloan Kettering Cancer Center, john.chodera@choderalab.org [for correspondence]
+
+This curation was driven primarily by Anthropic Claude Opus 5.6, with manual retrieval of primary literature.
+
+Every experimental value in FreeSolv is being checked against the original measurements. The evidence, the reasoning and the proposed
+values are in `curation/`, and `CURATION.md` describes the process. This work is in progress: a proposed value counts only once a
+person has accepted it, and **the database files still hold the v0.52 values**.
+
 # Abstract:
 
 This work provides a curated database of experimental and calculated hydration free energies for small molecules in water, along with experimental values and input files. Experimental values are taken from prior literature and will continue to be curated, with updated experimental references and data added as it becomes available. Calculated values are based on the GAFF small molecule force field in TIP3P water with AM1-BCC charges, as in the provided parameter files. Values were calculated using the GROMACS simulation package, with full details given in references cited within the database itself. This database builds on previous work from the Mobley lab and others, and extends the prior database. With deposition in eScholarship, the database is now versioned, allowing citation of specific versions of the database, and easier updates.

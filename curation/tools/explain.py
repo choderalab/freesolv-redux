@@ -539,28 +539,38 @@ def reviews() -> dict:
     return {r["mobley_id"]: r for r in csv.DictReader(p.open())} if p.exists() else {}
 
 
-def main() -> None:
+def share(keys: set) -> None:
+    global in_use
+    in_use = lambda: keys  # noqa: E731
+
+
+def update(p: Path) -> int:
+    """Rewrite one record if its explanation, status or references changed."""
     from edit_record import save
-    human = reviews()
-    n = 0
-    for p in sorted((CUR / "molecules").glob("*.yaml")):
-        rec = yaml.load(p.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-        old = rec
-        rec = restyle(rec)
-        refs = rec.pop("_refs")
-        new = explain(rec, refs)
-        status = "complete" if human.get(rec["mobley_id"], {}).get("action") == "accepted" else "draft"
-        if rec.get("explanation") != new or rec["status"] != status or any(rec[k] != old[k] for k in ("rationale", "determinations")):
-            rec["status"] = status
-            out = {}
-            for k, v in rec.items():
-                if k != "explanation":
-                    out[k] = v
-                if k == "rationale":
-                    out["explanation"] = new
-            save(out)
-            n += 1
-    print(f"{n} explanations updated")
+    rec = yaml.load(p.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+    old = rec
+    rec = restyle(rec)
+    refs = rec.pop("_refs")
+    new = explain(rec, refs)
+    status = "complete" if reviews().get(rec["mobley_id"], {}).get("action") == "accepted" else "draft"
+    if rec.get("explanation") == new and rec["status"] == status and all(rec[k] == old[k] for k in ("rationale", "determinations")):
+        return 0
+    rec["status"] = status
+    out = {}
+    for k, v in rec.items():
+        if k != "explanation":
+            out[k] = v
+        if k == "rationale":
+            out["explanation"] = new
+    save(out)
+    return 1
+
+
+def main() -> None:
+    from concurrent.futures import ProcessPoolExecutor
+    # The list of sources is read once here, so no worker reads a record that another is rewriting.
+    with ProcessPoolExecutor(4, initializer=share, initargs=(in_use(),)) as pool:
+        print(f"{sum(pool.map(update, sorted((CUR / 'molecules').glob('*.yaml')), chunksize=20))} explanations updated")
 
 
 if __name__ == "__main__":
