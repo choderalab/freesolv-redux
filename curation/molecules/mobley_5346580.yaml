@@ -48,14 +48,16 @@ determinations:
     T_K: 298.15
   dg: -2.793
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 - id: d3
   source: hsdb2015substances
   via: sander2023compilation
@@ -70,16 +72,14 @@ determinations:
     T_K: 298.15
   dg: -2.793
   sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-  exclusion: duplicate
 consensus:
   value: -2.728
   sigma: 0.267
@@ -165,7 +165,7 @@ explanation:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.07
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
@@ -183,15 +183,16 @@ explanation:
   - id: d3
     year: 2015
     trust: not assessed
-    weight: null
+    weight: 0.07
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Hovorka 2019 (93%) and Duchowicz 2020 (7%). They agree within their uncertainties. Result:
-      −2.73 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
-      and solubilities). We rate this result provisional, because only one of the papers used was read.'
+      largest weights are Hovorka 2019 (93%) and HSDB Hazardous Substances Data Bank 2015 (7%). They agree within
+      their uncertainties. Result: −2.73 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because only one of the papers
+      used was read.'
     robustness: provisional
     leave_one_out:
     - -2.793
@@ -200,7 +201,6 @@ explanation:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Bagno 1991: bagno1991thermodynamics
-    Duchowicz 2020: duchowicz2020henry
     Hine 1975: hine1975structural
     Hovorka 2019: hovorka2019water
     Rizzo 2006: rizzo2006estimation

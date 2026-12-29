@@ -48,36 +48,33 @@ determinations:
     T_K: 298.15
   dg: -4.979
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 consensus:
-  value: -4.791
-  sigma: 0.467
-  method: random_effects_hk
-  birge_ratio: 0.667
-  tau: 0.0
+  value: -4.666
+  sigma: 0.357
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
-  - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -4.68 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Ji 2008).
-  They range from -4.98 to -4.67 kcal/mol. The combined value is -4.79 ± 0.47 kcal/mol. FreeSolv's value is kept
-  until more of the original papers are read, because the only papers read use methods with a known bias (Altschuh
-  1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. The unread values come only from reviews,
-  handbooks, databases or papers quoting others (Duchowicz 2020 (10.1016/J.CHERD.2019.12.009)), which repeat or
-  derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -4.68 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Ji 2008).
+  The combined value is -4.67 ± 0.36 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -93,25 +90,23 @@ explanation:
   trail: no_experiment
   genealogy_summary: FreeSolv cites the SAMPL4 set (Guthrie 2014), which collected values from the literature. We
     have not found the measurement behind it. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020 (10.1016/J.CHERD.2019.12.009)),
-      which repeat or derive numbers from other work, so the original measurements have to be identified first.
+    text: The combined evidence, −4.67 ± 0.36, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.398
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 2008
     trust: limited
-    weight: 0.602
+    weight: 1.0
     appraisal: 'The vapor above a water solution of each compound mixed with benzaldehyde was compared with a pentane
       solution of the same mixture, so injection volumes and exact concentrations cancel out. The work was done
       at 298 K among other temperatures, with pure chemicals, treated glass and five replicates. The scale, however,
@@ -119,26 +114,17 @@ explanation:
       the authors say its uncertainty (11% at 298 K) dominates theirs. The results are therefore good ratios to
       benzaldehyde, not independent constants.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Ji 2008 (60%) and Duchowicz 2020 (40%). They agree within their uncertainties. Result:
-      −4.79 ± 0.47 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
-      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+    text: 'One measurement was usable, so its value is taken directly: −4.67 ± 0.36 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -4.979
+    - -4.666
     - -4.666
   references:
     Allen 1998: allen1998henry
-    Altschuh 1999: altschuh1999henry
-    Chao 2017: chao2017henry
-    Duchowicz 2020: duchowicz2020henry
     Guthrie 2014: guthrie2014sampl4
-    Hiatt 2013: hiatt2013determination
-    Ji 2008: ji2008henry
     Sander 2023: sander2023compilation
-    van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -147,5 +133,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

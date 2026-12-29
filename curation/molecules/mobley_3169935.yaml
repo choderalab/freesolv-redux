@@ -50,14 +50,16 @@ determinations:
     T_K: 298.15
   dg: -4.979
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 - id: d3
   source: hsdb2015substances
   via: sander2023compilation
@@ -72,16 +74,14 @@ determinations:
     T_K: 298.15
   dg: -4.979
   sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-  exclusion: duplicate
 - id: d4
   source: mackay2006handbook
   via: sander2023compilation
@@ -193,9 +193,9 @@ rationale: FreeSolv lists -4.91 kcal/mol with a placeholder uncertainty. 4 measu
   in the original paper (Chao 2017). They range from -5.15 to -4.49 kcal/mol. The combined value is -4.81 ± 0.29
   kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only papers read use
   methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020 (10.1016/J.CHERD.2019.12.009),
-  Mackay 2006 (10.1201/9781420044393), Meylan 1991 (10.1002/ETC.5620101007)), which repeat or derive numbers from
-  other work, so the original measurements have to be identified first.
+  The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB Hazardous Substances
+  Data Bank 2015, Mackay 2006 (10.1201/9781420044393), Meylan 1991 (10.1002/ETC.5620101007)), which repeat or derive
+  numbers from other work, so the original measurements have to be identified first.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -249,14 +249,14 @@ explanation:
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
       methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020 (10.1016/J.CHERD.2019.12.009),
-      Mackay 2006 (10.1201/9781420044393), Meylan 1991 (10.1002/ETC.5620101007)), which repeat or derive numbers
-      from other work, so the original measurements have to be identified first.
+      The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB Hazardous Substances
+      Data Bank 2015, Mackay 2006 (10.1201/9781420044393), Meylan 1991 (10.1002/ETC.5620101007)), which repeat or
+      derive numbers from other work, so the original measurements have to be identified first.
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.222
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
@@ -272,7 +272,7 @@ explanation:
   - id: d3
     year: 2015
     trust: not assessed
-    weight: null
+    weight: 0.222
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
@@ -302,10 +302,10 @@ explanation:
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Chao 2017 (34%), Duchowicz 2020 (22%) and Mackay 2006 (22%). They agree within their uncertainties.
-      Result: −4.81 ± 0.29 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor
-      pressures and solubilities). We rate this result provisional, because none of the papers used has a method
-      we rate good or better.'
+      largest weights are Chao 2017 (34%), HSDB Hazardous Substances Data Bank 2015 (22%) and Mackay 2006 (22%).
+      They agree within their uncertainties. Result: −4.81 ± 0.29 kcal/mol. A further 0.20 was added for an error
+      shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because
+      none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -4.971
@@ -315,7 +315,6 @@ explanation:
     Abraham 1994a: abraham1994hydrogen
     Altschuh 1999: altschuh1999henry
     Chao 2017: chao2017henry
-    Duchowicz 2020: duchowicz2020henry
     Hiatt 2013: hiatt2013determination
     Mackay 2006: mackay2006handbook
     Meylan 1991: meylan1991contribution

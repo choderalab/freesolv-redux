@@ -48,14 +48,16 @@ determinations:
     T_K: 298.15
   dg: -2.396
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 - id: d3
   source: mackay2006handbook
   via: sander2023compilation
@@ -101,10 +103,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -2.459
-  sigma: 0.227
+  value: -2.463
+  sigma: 0.235
   method: random_effects_hk
-  birge_ratio: 0.226
+  birge_ratio: 0.246
   tau: 0.0
   method_split: null
   floors_applied:
@@ -112,10 +114,10 @@ consensus:
   tiers:
   - A
   - B
-  n: 4
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.48 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
+rationale: FreeSolv lists -2.48 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
   in the original paper (Kutsuna 2005). They range from -2.49 to -2.34 kcal/mol. The combined value is -2.46 ± 0.23
   kcal/mol.
 explanation:
@@ -195,19 +197,19 @@ explanation:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.062
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
     year: 2006
     trust: not assessed
-    weight: 0.062
+    weight: 0.066
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 2005
     trust: good
-    weight: 0.815
+    weight: 0.869
     appraisal: 'Nitrogen was bubbled through a dilute aqueous solution at five temperatures including 25 C, and
       Henry''s constant was taken from how the decay rate changed with gas flow (p5886-5887). The method is absolute:
       the signal needs no calibration, the flow was calibrated for every run, the temperature was held within 0.5
@@ -217,23 +219,21 @@ explanation:
   - id: d4
     year: 1975
     trust: not assessed
-    weight: 0.062
+    weight: 0.066
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Kutsuna 2005 (82%), Duchowicz 2020 (6%) and Mackay 2006 (6%). They agree within their
-      uncertainties. Result: −2.46 ± 0.23 kcal/mol. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). We rate this result provisional, because only one of the papers
-      used was read.'
+      largest weights are Kutsuna 2005 (87%), Mackay 2006 (7%) and Hine 1975 (7%). They agree within their uncertainties.
+      Result: −2.46 ± 0.23 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor
+      pressures and solubilities). We rate this result provisional, because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
-    - -2.467
-    - -2.41
+    - -2.471
+    - -2.417
   references:
     Abraham 1990: abraham1990thermodynamics
-    Duchowicz 2020: duchowicz2020henry
     Hine 1975: hine1975structural
     Kutsuna 2005: kutsuna2005henry
     Mackay 2006: mackay2006handbook

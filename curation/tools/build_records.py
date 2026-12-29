@@ -27,6 +27,8 @@ Rules applied here (the rest are in convert.py and consensus.py):
 - Papers whose method has a known bias (CALIBRATED) have an uncertainty of at least 0.30 kcal/mol.
 - FreeSolv's value is kept as supported when the combined value is within 0.1 kcal/mol of it and a paper that was read is
   within 0.2, when two or more papers read put the difference at about 0.1 (mean or median at or below it), when a difference is smaller than the uncertainty of the combined value, or when the sound papers read agree with it within 0.1 and only unread values differ.
+- Numbers tabulated in prediction-model papers (MODELING) are set aside once a paper with a measurement was read. This
+  applies whether or not the number agrees with FreeSolv.
 - Values from thermodynamic cycles (Sander type T) are listed only when there is no measured or vapor pressure/solubility value.
 - Aliphatic aldehydes form hydrates in water. Literature values usually include the hydrate, so no value is changed
   without a sourced hydration constant.
@@ -107,6 +109,8 @@ SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or 
     "plyasunov2001semiempirical", "schuurmann2000prediction", "irmann1965einfache", "sacan2005physico", "guthriesolv",
     "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
 }
+
+MODELING = {"duchowicz2020henry"}  # prediction-model papers whose tabulated inputs come from elsewhere
 
 NOT_MEASURED = {  # listed by Sander as measurements or cycles, but read and found to quote others
     "10.1021/ie00007a022": "Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude accuracy",
@@ -332,6 +336,7 @@ def main(folder: str) -> None:
                 d.update(tier="D", method="compiled", used=False, exclusion="superseded",
                          reason="Listed as measured by Sander, but earlier curation found this source reports derived values.")
         sound = {d["source"] for d in dets if d["used"] and trusted(d)}
+        read_any = any(d["used"] and d["verification"]["level"] in ("primary", "transcription", "abstract") for d in dets)
         if len(sound) >= 2:
             # applies whether or not the result agrees with FreeSolv
             for d in dets:
@@ -342,6 +347,8 @@ def main(folder: str) -> None:
             for k, rows in groups["V"].items():
                 if k not in have:
                     add_sander("V", k, rows)
+                    if k in MODELING and read_any:
+                        dets[-1].update(used=False, exclusion="superseded", reason=dets[-1]["reason"] + " Not used: this paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.")
             first = {}
             for d in dets:
                 if d["tier"] == "B" and d["used"] and "value" in d["inputs"]:

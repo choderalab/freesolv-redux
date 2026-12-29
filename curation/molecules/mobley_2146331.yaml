@@ -60,36 +60,29 @@ determinations:
     date: '2026-12-28'
 - id: d3
   source: allou2011henry
-  via: sander2023compilation
-  location: Sander 2023 formaldehyde page, type M
+  location: accepted manuscript, page 8
   method: other_cycle
   tier: C
-  reported: Hscp 3.4e1 mol/(m3 Pa) at 298.15 K
+  reported: H = 3500 +/- 900 M/atm calculated at 298 K from measurements at 273 to 293 K (includes the hydrate)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 34.0
+    form: Hcp_M_atm
+    value: 3500.0
     T_K: 298.15
     hydrate:
       K_h: 1800.0
-  dg: -2.279
+  dg: -2.288
   sigma: 0.4
   used: true
-  reason: 'Effective Henry constant (free HCHO plus CH2(OH)2; Sander note 457), Sander''s 298 K value of a temperature-dependent
-    study (title); method and measured temperature range not read (no abstract on OpenAlex), so no extrapolation
-    term could be set. Corrected to unhydrated HCHO with K_h = [CH2(OH)2]/[HCHO] = 1.8e3 at 25 C, the average Tur''yan
-    (2000) derived from five dilute-solution determinations recalculated to 25 C (Table III: 1.6e3 to 1.9e3, spectrophotometry,
-    voltammetry, chemical scavenging, and polarography; full text read). The K_h uncertainty is shared by every
-    determination, so it is carried once in the record''s systematic block, not in this sigma (v3). Tier C: two
-    measurements combined.'
+  reason: Read in the accepted manuscript. Air passed through a porous tube in the solution. The 298 K value is
+    extrapolated 5 K beyond the measurements. It includes the hydrate and is corrected with the same hydration constant
+    as the others.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander CAS 50-00-0: Allou et al. (2011), 3.4x10^1 mol/(m3 Pa), 6400 K, type M, note 457. OpenAlex has
-      no abstract. convert.py: -2.279 / 0.400. The measured range and medium are unknown, as stated.'
+    level: primary
+    by: first reading by an AI agent; second reading pending
+    date: '2026-12-29'
 - id: d4
   source: liu2015henry
   via: sander2023compilation
@@ -223,9 +216,9 @@ determinations:
     status: unverified
 consensus:
   value: -2.378
-  sigma: 0.214
+  sigma: 0.213
   method: random_effects_hk
-  birge_ratio: 0.485
+  birge_ratio: 0.484
   tau: 0.0
   method_split: null
   floors_applied:
@@ -314,41 +307,42 @@ explanation:
   - kind: Newer measurements disagree with it
     confidence: shown
     text: 'All 6 measurements used are more positive than FreeSolv''s −2.75, and the combined value differs by 0.37
-      kcal/mol. All of them are newer than the 1980 source of FreeSolv''s number. Methods: Zhou 1990, bubble column
-      with two bottles in series, DNPH derivatization and HPLC; Betterton 1988, bubble column; Seyfioglu 2007, gas
-      stripping in a 50 cm bubble column. We trust Zhou 1990 and Betterton 1988 most: each reports a controlled
-      temperature, a check that equilibrium was reached, a check for losses, dilute solutions, repeat measurements
-      and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+      kcal/mol. All of them are newer than the 1980 source of FreeSolv''s number. Methods: Allou 2011, air passed
+      through a porous tube in the solution; Zhou 1990, bubble column with two bottles in series, DNPH derivatization
+      and HPLC; Betterton 1988, bubble column; Seyfioglu 2007, gas stripping in a 50 cm bubble column. We trust
+      Allou 2011, Zhou 1990 and Betterton 1988 most: each reports a controlled temperature, a check that equilibrium
+      was reached, dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.
+      The others carry more doubt.'
   measurements:
   - id: d4
     year: 2015
     trust: not assessed
-    weight: 0.163
+    weight: 0.161
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
     year: 2011
-    trust: not assessed
-    weight: 0.163
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.171
+    appraisal: 'A direct method tested by changing the gas flow and the concentration. The measurements stop at
+      20 °C, so the 25 °C values are extrapolated by 5 °C. For this compound: the value counts the hydrate too.'
   - id: d5
     year: 2007
     trust: limited
-    weight: 0.173
+    weight: 0.171
     appraisal: Formaldehyde was stripped from a bubble column in triplicate at six temperatures. Equilibrium in
       the column was assumed from other studies. The result includes the hydrate, so it depends on a separate hydration
       constant.
   - id: d6
     year: 2000
     trust: not assessed
-    weight: 0.155
+    weight: 0.153
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d2
     year: 1990
     trust: high
-    weight: 0.173
+    weight: 0.171
     appraisal: 'Air was bubbled through two bottles of dilute carbonyl solution at 10 to 45 C, within 0.1 C, and
       both phases were analyzed by liquid chromatography after conversion to hydrazones (p1864-1865). The result
       did not depend on the number of bottles or on flow rates of 100 to 400 mL/min, wall losses were not detectable,
@@ -361,23 +355,24 @@ explanation:
   - id: d1
     year: 1988
     trust: high
-    weight: 0.173
+    weight: 0.171
     appraisal: 'A direct method tested for equilibrium by changing liquid depth and gas flow. The constants count
       the aldehyde and its hydrate together, so formaldehyde and acetaldehyde need a hydration constant. For this
       compound: the 25 °C value has a 23% error, the largest of the volatile compounds.'
   synthesis:
     text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Seyfioglu 2007 (17%), Zhou 1990 (17%) and Betterton 1988 (17%). They agree within their
-      uncertainties. Result: −2.38 ± 0.21 kcal/mol. A further 0.11 was added for an error shared by the measurements
-      (hydration constant k_h). We rate this result strong, because 2 of the 6 papers used are rated good or better,
-      and no single paper moves the value by more than 0.06.'
+      largest weights are Allou 2011 (17%), Seyfioglu 2007 (17%) and Zhou 1990 (17%). They agree within their uncertainties.
+      Result: −2.38 ± 0.21 kcal/mol. A further 0.11 was added for an error shared by the measurements (hydration
+      constant k_h). We rate this result strong, because 3 of the 6 papers used are rated good or better, and no
+      single paper moves the value by more than 0.06.'
     robustness: strong
     leave_one_out:
     - -2.417
-    - -2.317
+    - -2.319
   references:
     Abraham 1990: abraham1990thermodynamics
+    Allou 2011: allou2011henry
     Betterton 1988: betterton1988henry
     Marsh 1980: marsh1980npl
     Rizzo 2006: rizzo2006estimation

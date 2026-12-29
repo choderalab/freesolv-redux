@@ -70,6 +70,8 @@ Each record has an `explanation`, written as a scientific justification by `tool
    work in the chain, so each step has a full citation. Works are written as first author and year ("Abraham 1994"),
    with a letter where two share both; `references` in each explanation says which source a label means. Its `source` column gives the key in `sources.csv` of every
    work in the chain, so each step has a full citation. Works are written as first author and year ("Abraham 1994"),
+   with a letter where two share both; `references` in each explanation says which source a label means. Its `source` column gives the key in `sources.csv` of every
+   work in the chain, so each step has a full citation. Works are written as first author and year ("Abraham 1994"),
    with a letter where two share both; `references` in each explanation says which source a label means.
 2. **Shortcomings** of FreeSolv's value, or why it is kept. Each is marked `shown`, `likely` or `unknown`. A source we could not
    read is a reason for caution, not evidence of an error. A number with no experiment behind it can't be audited, which does not

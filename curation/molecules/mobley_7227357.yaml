@@ -58,32 +58,33 @@ determinations:
     T_K: 298.15
   dg: -4.22
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 consensus:
-  value: -4.346
-  sigma: 0.267
-  method: random_effects_hk
-  birge_ratio: 0.36
-  tau: 0.0
+  value: -4.356
+  sigma: 0.25
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.35 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Fenclova 2010). They range from -4.36 to -4.22 kcal/mol. The combined value is -4.35 ±
-  0.27 kcal/mol.
+rationale: FreeSolv lists -4.35 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Fenclova 2010). The combined value is -4.36 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -144,36 +145,32 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.35 ± 0.27, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+    text: The combined evidence, −4.36 ± 0.25, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.07
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 2010
     trust: not assessed
-    weight: 0.93
+    weight: 1.0
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Fenclova 2010 (93%) and Duchowicz 2020 (7%). They agree within their uncertainties. Result:
-      −4.35 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
-      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+    text: 'One measurement was usable, so its value is taken directly: −4.36 ± 0.25 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -4.356
-    - -4.22
+    - -4.356
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1981: cabani1981group
-    Duchowicz 2020: duchowicz2020henry
-    Fenclova 2010: fenclova2010temperature
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []

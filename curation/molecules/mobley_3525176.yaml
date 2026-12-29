@@ -48,14 +48,16 @@ determinations:
     T_K: 298.15
   dg: 0.02
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 - id: d3
   source: mackay2006handbook
   via: sander2023compilation
@@ -171,8 +173,8 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -0.275
-  sigma: 0.24
+  value: -0.309
+  sigma: 0.248
   method: random_effects_hk
   birge_ratio: 0.855
   tau: 0.0
@@ -182,12 +184,12 @@ consensus:
   tiers:
   - A
   - B
-  n: 5
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.23 kcal/mol with a placeholder uncertainty. 5 measurements were used, 1 of them read
-  in the original paper (Ryu 1999). They range from -0.82 to 0.02 kcal/mol. The combined value is -0.28 ± 0.24 kcal/mol.
-  1 value far from the rest was set aside.
+rationale: FreeSolv lists -0.23 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
+  in the original paper (Ryu 1999). They range from -0.82 to -0.23 kcal/mol. The combined value is -0.31 ± 0.25
+  kcal/mol. 1 value far from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -249,25 +251,25 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −0.28 ± 0.24, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −0.31 ± 0.25, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.101
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
     year: 2006
     trust: not assessed
-    weight: 0.101
+    weight: 0.112
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.596
+    weight: 0.662
     appraisal: Air was recirculated for about an hour through two columns holding different volumes of water, and
       the ratio of headspace concentrations gave the constant without literature calibration. Temperature was held
       at 25 +/- 0.1 C, solutes were above 99.8% pure and additions were weighed. The one-hour equilibration was
@@ -284,13 +286,13 @@ explanation:
   - id: d5
     year: 1988
     trust: not assessed
-    weight: 0.101
+    weight: 0.112
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
     year: 1984
     trust: not assessed
-    weight: 0.101
+    weight: 0.112
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d7
@@ -300,21 +302,21 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Ryu 1999 (60%), Duchowicz 2020 (10%) and Mackay 2006 (10%). They agree within their uncertainties.
-      Result: −0.28 ± 0.24 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor
+      largest weights are Ryu 1999 (66%), Mackay 2006 (11%) and Eastcott 1988 (11%). They agree within their uncertainties.
+      Result: −0.31 ± 0.25 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor
       pressures and solubilities). We rate this result provisional, because none of the papers used has a method
       we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -0.314
-    - -0.214
+    - -0.425
+    - -0.244
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
-    Duchowicz 2020: duchowicz2020henry
+    Eastcott 1988: eastcott1988environmentally
     Mackay 2006: mackay2006handbook
     Park 1997: park1997water
     Rizzo 2006: rizzo2006estimation

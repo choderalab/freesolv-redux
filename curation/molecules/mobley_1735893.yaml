@@ -35,6 +35,32 @@ determinations:
     date: '2026-12-29'
     note: See extractions/khan1995solubilities.csv.
 - id: d2
+  source: kim2016simple
+  via: null
+  location: Table 2, p. 782
+  method: direct_partition
+  tier: A
+  reported: KH = 1000 M/atm at 298.15 K (4200 before correcting for losses in the syringe)
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 1000.0
+    T_K: 298.15
+    compiler_rel_sigma: 0.3
+  dg: -5.987
+  sigma: 0.178
+  used: true
+  reason: Read in the paper. Headspace analysis of water in closed vials. The authors' correction for acid lost
+    on the syringe walls changes the value 4.2-fold, so a 30% error is allowed. The pH is not given; part of the
+    acid may be ionized.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/kim2016simple.csv.
+- id: d3
   source: vonhartungen2004proton
   via: null
   location: Table 2, p. 247
@@ -62,33 +88,11 @@ determinations:
     date: '2026-12-28'
     note: See extractions/vonhartungen2004proton.csv.
   exclusion: physical
-- id: d3
-  source: kim2016simple
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 9.9E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 9.9
-    T_K: 298.15
-  dg: -5.989
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -6.135
-  sigma: 0.161
+  value: -6.134
+  sigma: 0.16
   method: random_effects_hk
-  birge_ratio: 0.926
+  birge_ratio: 0.945
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -98,9 +102,9 @@ consensus:
 decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.21 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Khan 1995). They range from -6.18 to -5.99 kcal/mol. The combined value is -6.13 ± 0.16
-  kcal/mol.
+rationale: FreeSolv lists -6.21 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Khan 1995, Kim 2016). They range from -6.18 to -5.99 kcal/mol. The combined value is -6.13
+  ± 0.16 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -153,13 +157,14 @@ explanation:
     text: The combined evidence, −6.13 ± 0.16, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
-  - id: d3
-    year: 2016
-    trust: not assessed
-    weight: 0.235
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d2
+    year: 2016
+    trust: good
+    weight: 0.24
+    appraisal: 'A headspace method designed for compounds that stick to surfaces. Most of the vapor was lost on
+      the syringe walls and the authors corrected for it, so the result depends on that correction. The pH is not
+      given. For this compound: the correction lowers the constant 4.2-fold.'
+  - id: d3
     year: 2004
     trust: limited
     weight: null
@@ -172,7 +177,7 @@ explanation:
   - id: d1
     year: 1995
     trust: good
-    weight: 0.765
+    weight: 0.76
     appraisal: Partial pressures were measured over dilute solutions acidified so that the acid is not ionized.
       The result did not depend on the nitrogen flow, so equilibrium was reached.
   synthesis:
@@ -180,17 +185,17 @@ explanation:
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
       largest weights are Khan 1995 (76%) and Kim 2016 (24%). They agree within their uncertainties. Result: −6.13
       ± 0.16 kcal/mol. Read but set aside: von Hartungen 2004 (−6.41, a known problem with the measurement). We
-      rate this result provisional, because only one of the papers used was read.'
-    robustness: provisional
+      rate this result moderate, because 2 of the 2 papers used are rated good or better, and leaving out one paper
+      moves the value by up to 0.15.'
+    robustness: moderate
     leave_one_out:
     - -6.18
-    - -5.989
+    - -5.987
   references:
     Abraham 1990: abraham1990thermodynamics
     Khan 1995: khan1995solubilities
     Kim 2016: kim2016simple
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

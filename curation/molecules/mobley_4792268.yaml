@@ -35,6 +35,32 @@ determinations:
     date: '2026-12-29'
     note: See extractions/khan1995solubilities.csv.
 - id: d2
+  source: kim2016simple
+  via: null
+  location: Table 2, p. 782
+  method: direct_partition
+  tier: A
+  reported: KH = 2400 M/atm at 298.15 K (5600 before correcting for losses in the syringe)
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 2400.0
+    T_K: 298.15
+    compiler_rel_sigma: 0.3
+  dg: -6.506
+  sigma: 0.178
+  used: true
+  reason: Read in the paper. Headspace analysis of water in closed vials. The authors' correction for acid lost
+    on the syringe walls changes the value 2.3-fold, so a 30% error is allowed. The pH is not given; part of the
+    acid may be ionized.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/kim2016simple.csv.
+- id: d3
   source: vonhartungen2004proton
   via: null
   location: Table 2, p. 247
@@ -62,33 +88,11 @@ determinations:
     date: '2026-12-28'
     note: See extractions/vonhartungen2004proton.csv.
   exclusion: physical
-- id: d3
-  source: kim2016simple
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.4E+01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 24.0
-    T_K: 298.15
-  dg: -6.514
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -6.473
-  sigma: 0.161
+  value: -6.472
+  sigma: 0.16
   method: random_effects_hk
-  birge_ratio: 0.257
+  birge_ratio: 0.22
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -98,9 +102,9 @@ consensus:
 decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Khan 1995). They range from -6.51 to -6.46 kcal/mol. The combined value is -6.47 ± 0.16
-  kcal/mol.
+rationale: FreeSolv lists -6.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Khan 1995, Kim 2016). They range from -6.51 to -6.46 kcal/mol. The combined value is -6.47
+  ± 0.16 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -158,19 +162,21 @@ explanation:
   - kind: Newer measurements disagree with it
     confidence: shown
     text: 'Both measurements used are more negative than FreeSolv''s −6.16, and the combined value differs by 0.31
-      kcal/mol. All of them are newer than the 1990 source of FreeSolv''s number. Methods: Khan 1995, partial pressure
+      kcal/mol. All of them are newer than the 1990 source of FreeSolv''s number. Methods: Kim 2016, headspace of
+      water in closed vials, trapped on a sorbent tube and analyzed by gas chromatography; Khan 1995, partial pressure
       over acidified solutions, by a nitrogen flow method. These measure the distribution between gas and water
-      itself, while FreeSolv''s number was calculated from other quantities. We trust Khan 1995 most: it reports
-      a controlled temperature, a check that equilibrium was reached, dilute solutions, repeat measurements and
-      a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+      itself, while FreeSolv''s number was calculated from other quantities. We trust Kim 2016 and Khan 1995 most:
+      each reports a controlled temperature, a check that equilibrium was reached, repeat measurements and a calibration
+      that doesn''t rely on other Henry constants.'
   measurements:
-  - id: d3
-    year: 2016
-    trust: not assessed
-    weight: 0.235
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d2
+    year: 2016
+    trust: good
+    weight: 0.24
+    appraisal: 'A headspace method designed for compounds that stick to surfaces. Most of the vapor was lost on
+      the syringe walls and the authors corrected for it, so the result depends on that correction. The pH is not
+      given. For this compound: the correction lowers the constant 2.3-fold.'
+  - id: d3
     year: 2004
     trust: limited
     weight: null
@@ -183,7 +189,7 @@ explanation:
   - id: d1
     year: 1995
     trust: good
-    weight: 0.765
+    weight: 0.76
     appraisal: 'Partial pressures were measured over dilute solutions acidified so that the acid is not ionized.
       The result did not depend on the nitrogen flow, so equilibrium was reached. For this compound: the printed
       pressures for the 35 °C run repeat those of hexanoic acid, probably a printing error; the 25 °C run is not
@@ -193,17 +199,17 @@ explanation:
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
       largest weights are Khan 1995 (76%) and Kim 2016 (24%). They agree within their uncertainties. Result: −6.47
       ± 0.16 kcal/mol. Read but set aside: von Hartungen 2004 (−6.76, a known problem with the measurement). We
-      rate this result provisional, because only one of the papers used was read.'
-    robustness: provisional
+      rate this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves
+      the value by more than 0.03.'
+    robustness: strong
     leave_one_out:
-    - -6.514
+    - -6.506
     - -6.461
   references:
     Abraham 1990: abraham1990thermodynamics
     Khan 1995: khan1995solubilities
     Kim 2016: kim2016simple
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
