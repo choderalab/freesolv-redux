@@ -10,6 +10,56 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ashworth1988air
+  via: null
+  location: Table 1, pp. 28-29
+  method: direct_partition
+  tier: A
+  reported: H = 0.768 atm m3/mol at 25 C, COV 16.6% (EPICS headspace)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.768
+    T_K: 298.15
+    rel_sigma: 0.166
+    compiler_rel_sigma: 0.3
+  dg: 2.042
+  sigma: 0.178
+  used: true
+  reason: Read in the paper. The paper says the method is imprecise below 0.0015 and above 0.2 atm m3/mol, so a
+    30% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ashworth1988air.csv.
+- id: d2
+  source: mcauliffe1966solubility
+  via: rytting1978thermodynamic
+  location: Solubility by McAuliffe, as converted in Rytting 1978, Table I, p. 616
+  method: vp_solubility
+  tier: B
+  reported: H = 7.62e7 mmHg per mole fraction at 25 C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 100300.0
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: 2.551
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. McAuliffe's solubility combined with a vapor pressure from Rytting's paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/rytting1978thermodynamic.csv.
+- id: d3
   source: ryu1999rapid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +81,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d4
   source: park1997water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -53,7 +103,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d5
   source: kolb1992partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -77,51 +127,31 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d4
+- id: d6
   source: guitart1989rapid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 6.7E-06 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 6.7E-06 mol/(m3 Pa) at 310 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 6.7e-06
-    T_K: 298.15
-  dg: 2.428
+    T_K: 310.0
+    dlnH_dinvT_K: 4200.0
+  dg: 2.109
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander's
+    web page; corrected with the median of 7 listed temperature slopes (4200 K).
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
-  source: ashworth1988air
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 9.9E-06 mol/(m3 Pa) at 298.15 K, temperature slope 7500 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 9.9e-06
-    T_K: 298.15
-  dg: 2.197
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d6
+- id: d7
   source: tsonopoulos1983temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -143,7 +173,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
+- id: d8
   source: jonsson1982water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -165,7 +195,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d8
+- id: d9
   source: rytting1978thermodynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -188,22 +218,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: 2.423
+  value: 2.363
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.647
-  tau: 0.0
+  birge_ratio: 1.059
+  tau: 0.066
   method_split: null
   floors_applied:
   - consensus_floor
   tiers:
   - A
-  n: 7
-decision: pending_primary
+  - B
+  n: 8
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists 2.48 kcal/mol with a placeholder uncertainty. 7 measurements were used, none of them read
-  in the original paper. They range from 2.20 to 2.56 kcal/mol. The combined value is 2.42 ± 0.08 kcal/mol. 1 value
-  far from the rest was set aside. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists 2.48 kcal/mol with a placeholder uncertainty. 8 measurements were used, 2 of them read
+  in the original paper (Ashworth 1988, McAuliffe 1966). They range from 2.04 to 2.56 kcal/mol. The combined value
+  is 2.36 ± 0.08 kcal/mol. 1 value far from the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

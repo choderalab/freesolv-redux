@@ -10,6 +10,33 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ashworth1988air
+  via: null
+  location: Table 1, pp. 28-29
+  method: direct_partition
+  tier: A
+  reported: H = 0.0309 atm m3/mol at 25 C, COV 16.0% (EPICS headspace)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.0309
+    T_K: 298.15
+    rel_sigma: 0.16
+    compiler_rel_sigma: 0.1
+  dg: 0.138
+  sigma: 0.095
+  used: false
+  reason: Not used. The paper says the method is imprecise for values below 0.0015 or above 0.2 atm m3/mol; this
+    value scatters too much, or is physically unreasonable for this compound.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ashworth1988air.csv.
+  exclusion: physical
+- id: d2
   source: hiatt2013determination
   via: null
   location: Table 2, p. 907
@@ -35,28 +62,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d2
-  source: ashworth1988air
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.2E-04 mol/(m3 Pa) at 298.15 K, temperature slope -730 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.00022
-    T_K: 298.15
-  dg: 0.359
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d3
   source: johanson1988liquid
   via: sander2023compilation
@@ -80,26 +85,26 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.779
-  sigma: 2.747
+  value: -5.848
+  sigma: 0.635
   method: random_effects_hk
-  birge_ratio: 20.001
-  tau: 3.586
+  birge_ratio: 2.727
+  tau: 0.455
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 3
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -6.62 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Hiatt
-  2013). They range from -6.19 to 0.36 kcal/mol. The combined value is -3.78 ± 2.75 kcal/mol. FreeSolv's value is
-  kept until more of the original papers are read, because the only paper read is calibrated against compiled values,
-  so it is not independent support.
+rationale: FreeSolv lists -6.62 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Hiatt
+  2013). They range from -6.19 to -5.50 kcal/mol. The combined value is -5.85 ± 0.64 kcal/mol. FreeSolv's value
+  is kept until more of the original papers are read, because the only papers read use methods with a known bias
+  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only paper read is calibrated against compiled values, so it
-  is not independent support.'
+decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
+  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

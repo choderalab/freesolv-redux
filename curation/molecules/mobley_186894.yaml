@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: przyjazny1983headspace
+  via: null
+  location: Table I, pp. 254-255
+  method: direct_partition
+  tier: A
+  reported: water/air distribution coefficient 5.99 at 25 C in distilled water (10 ppm)
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 5.99
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -1.061
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Replicates scatter by up to about 10%, which is used as a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/przyjazny1983headspace.csv.
+- id: d2
   source: haimi2006infinite
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +55,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: coquelet2005henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -44,28 +68,6 @@ determinations:
     value: 0.0017
     T_K: 298.15
   dg: -0.852
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
-  source: przyjazny1983headspace
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.4E-03 mol/(m3 Pa) at 298.15 K, temperature slope 3900 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0024
-    T_K: 298.15
-  dg: -1.057
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -98,11 +100,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -0.818
-  sigma: 0.147
+  value: -0.829
+  sigma: 0.15
   method: random_effects_hk
-  birge_ratio: 1.361
-  tau: 0.166
+  birge_ratio: 1.454
+  tau: 0.181
   method_split: null
   floors_applied: []
   tiers:
@@ -110,10 +112,11 @@ consensus:
   n: 4
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -1.10 kcal/mol. 4 measurements were used, none of them read in the original paper. They
-  range from -1.06 to -0.47 kcal/mol. The combined value is -0.82 ± 0.15 kcal/mol. FreeSolv's value is kept until
-  an original paper is read.
+rationale: FreeSolv lists -1.10 kcal/mol. 4 measurements were used, 1 of them read in the original paper (Przyjazny
+  1983). They range from -1.06 to -0.47 kcal/mol. The combined value is -0.83 ± 0.15 kcal/mol. FreeSolv's value
+  is kept until more of the original papers are read, because the papers read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'

@@ -10,6 +10,55 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: butler1935hydration
+  via: null
+  location: Table IV, p. 283
+  method: direct_partition
+  tier: A
+  reported: p/N = 622 mmHg per mole fraction at 25 C (vapor pressure of dilute solution)
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.8184
+    T_K: 298.15
+    compiler_rel_sigma: 0.07
+  dg: -4.391
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. The paper allows an error of 40 cal/mol (7%).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935hydration.csv.
+- id: d2
+  source: merk1997sorption
+  via: welke1998sorption
+  location: Welke 1998, Table 1, p. 1101
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 6.1e-4 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00061
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -4.386
+  sigma: 0.15
+  used: false
+  reason: Not used. The paper takes its alcohol values from Merk & Riederer 1997, which has not been read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/welke1998sorption.csv.
+  exclusion: pending
+- id: d3
   source: ruth2001interactions
   via: null
   location: Table 1, p. 2410
@@ -35,7 +84,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
-- id: d2
+- id: d4
   source: fenclova2010temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
@@ -58,24 +107,26 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d5
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
     free energies
   method: direct_partition
   tier: A
-  reported: Hscp = 3.0E-01 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 3.0E-01 mol/(m3 Pa) at 310 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.3
-    T_K: 298.15
-  dg: -3.917
+    T_K: 310.0
+    dlnH_dinvT_K: 8000.0
+  dg: -4.525
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
-    measured at 37 C, not 25 C, so the temperature must be checked first.'
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
+    web page; corrected with the median of 3 listed temperature slopes (8000 K). Not used: the same group''s 2001
+    paper measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
@@ -83,24 +134,26 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d4
+- id: d6
   source: ruth2002lactoglobulin
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
     free energies
   method: direct_partition
   tier: A
-  reported: Hscp = 2.6E-01 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 2.6E-01 mol/(m3 Pa) at 310 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.26
-    T_K: 298.15
-  dg: -3.833
+    T_K: 310.0
+    dlnH_dinvT_K: 8000.0
+  dg: -4.44
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
-    measured at 37 C, not 25 C, so the temperature must be checked first.'
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
+    web page; corrected with the median of 3 listed temperature slopes (8000 K). Not used: the same group''s 2001
+    paper measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
@@ -108,68 +161,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d5
-  source: merk1997sorption
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.66
-    T_K: 298.15
-  dg: -4.384
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d6
-  source: butler1935hydration
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.7E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.67
-    T_K: 298.15
-  dg: -4.393
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -4.391
-  sigma: 0.102
+  value: -4.393
+  sigma: 0.121
   method: random_effects_hk
-  birge_ratio: 0.145
+  birge_ratio: 0.175
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 4
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
-  in the original paper (van Ruth 2001). They range from -4.43 to -4.37 kcal/mol. The combined value is -4.39 ±
-  0.10 kcal/mol.
+rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 3 measurements were used, 2 of them read
+  in the original paper (Butler 1935, van Ruth 2001). They range from -4.43 to -4.37 kcal/mol. The combined value
+  is -4.39 ± 0.12 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

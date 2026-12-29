@@ -10,96 +10,73 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: christie1967activity
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  source: butler1935solubility
+  via: null
+  location: p. 953
   method: direct_partition
   tier: A
-  reported: Hscp = 8.0E-01 mol/(m3 Pa) at 298.15 K
+  reported: p/N = 421 mmHg per mole fraction at 25 C (vapor pressure of dilute solution)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.8
+    form: Hpx_atm
+    value: 0.5539
     T_K: 298.15
-  dg: -4.498
+    compiler_rel_sigma: 0.15
+  dg: -4.622
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Measured in plain water, where 10-15% of the amine is ionized; a 15% floor covers this.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935solubility.csv.
 - id: d2
-  source: butler1935solubility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: compiled
-  tier: D
-  reported: Hscp = 9.9E-01 mol/(m3 Pa) at 298.15 K
+  source: christie1967activity
+  via: null
+  location: Tables III-V, p. 13
+  method: direct_partition
+  tier: A
+  reported: partial pressure 0.466 mmHg over a solution with mole fraction 9.0e-4 of un-ionized amine, 25 C, pH
+    11.7
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.99
+    form: Hpx_atm
+    value: 0.6813
     T_K: 298.15
-  dg: -4.625
-  sigma: 0.6
-  used: false
-  reason: Listed as measured by Sander, but earlier curation found this source reports derived values.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: superseded
-- id: d3
-  source: hwang1992steam
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.3
-    T_K: 298.15
-  dg: -3.917
-  sigma: 0.35
+    compiler_rel_sigma: 0.1
+  dg: -4.5
+  sigma: 0.15
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in the paper. The authors corrected for ionization, so this is the neutral amine. A 10% floor covers
+    the analysis (3-6%) and the ionization correction.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/christie1967activity.csv.
 consensus:
-  value: -4.294
-  sigma: 0.548
+  value: -4.561
+  sigma: 0.195
   method: random_effects_hk
-  birge_ratio: 1.43
-  tau: 0.294
+  birge_ratio: 0.575
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - A
-  - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -4.50 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -4.50 to -3.92 kcal/mol. The combined value is -4.29 ± 0.55 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -4.50 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Butler 1935, Christie 1967). They range from -4.62 to -4.50 kcal/mol. The combined value
+  is -4.56 ± 0.20 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

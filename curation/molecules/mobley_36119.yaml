@@ -35,6 +35,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/altschuh1999henry.csv.
 - id: d2
+  source: butler1935hydration
+  via: null
+  location: Table IV, p. 283
+  method: vp_solubility
+  tier: B
+  reported: p/N = 1020 mmHg per mole fraction at 25 C (solubility)
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 1.342
+    T_K: 298.15
+    compiler_rel_sigma: 0.07
+  dg: -4.098
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The paper allows an error of 40 cal/mol (7%). From vapor pressure and solubility.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935hydration.csv.
+- id: d3
   source: buttery1969food
   via: null
   location: Table I, p. 387
@@ -58,7 +82,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/buttery1969food.csv.
-- id: d3
+- id: d4
   source: wu2022henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -80,7 +104,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: shunthirasingham2013large
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -102,7 +126,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+- id: d6
   source: lei2007comparison
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -124,7 +148,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+- id: d7
   source: i1999minimum
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -147,22 +171,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.892
-  sigma: 0.139
+  value: -3.909
+  sigma: 0.125
   method: random_effects_hk
-  birge_ratio: 1.911
-  tau: 0.255
+  birge_ratio: 1.753
+  tau: 0.241
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 6
+  - B
+  n: 7
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.09 kcal/mol with a placeholder uncertainty. 6 measurements were used, 2 of them read
-  in the original paper (Altschuh 1999, Buttery 1969). They range from -4.38 to -3.58 kcal/mol. The combined value
-  is -3.89 ± 0.14 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers
-  read so far do not support a change.
+rationale: FreeSolv lists -4.09 kcal/mol with a placeholder uncertainty. 7 measurements were used, 3 of them read
+  in the original paper (Altschuh 1999, Butler 1935, Buttery 1969). They range from -4.38 to -3.58 kcal/mol. The
+  combined value is -3.91 ± 0.12 kcal/mol. FreeSolv's value is kept until more of the original papers are read,
+  because the papers read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

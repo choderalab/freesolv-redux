@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: andon1954phase
+  via: null
+  location: Table 1, p. 3191
+  method: direct_partition
+  tier: A
+  reported: volatility ratio y/x = 11.90 +/- 0.13 at 25 C (transpiration)
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.372
+    T_K: 298.15
+    rel_sigma: 0.0109
+    compiler_rel_sigma: 0.05
+  dg: -4.858
+  sigma: 0.03
+  used: true
+  reason: Read in the paper. Converted with the vapor pressure of water, 23.756 mmHg; this reproduces the free energies
+    in Table 2 of the paper. A 5% floor covers systematic error.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/andon1954phase.csv.
+- id: d2
   source: hawthorne1985organic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,44 +57,22 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
-  source: andon1954phase
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.5E+00 mol/(m3 Pa) at 298.15 K, temperature slope 7100 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.5
-    T_K: 298.15
-  dg: -4.871
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -4.748
-  sigma: 0.234
+  value: -4.79
+  sigma: 0.195
   method: random_effects_hk
-  birge_ratio: 0.965
-  tau: 0.0
+  birge_ratio: 1.13
+  tau: 0.077
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.86 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -4.87 to -4.62 kcal/mol. The combined value is -4.75 ± 0.23 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -4.86 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Andon 1954). They range from -4.86 to -4.62 kcal/mol. The combined value is -4.79 ± 0.20
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

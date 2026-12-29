@@ -34,6 +34,7 @@ import csv
 import datetime
 import json
 import math
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -52,7 +53,21 @@ TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 ALDEHYDE = Chem.MolFromSmarts("[CX4,#1][CX3H1,CX3H2]=O")
 IONIZABLE = [Chem.MolFromSmarts(s) for s in ("C(=O)[OH]", "[NX3;H2,H1,H0;!$(N-C=[O,S,N]);!$(N-S=O);!$(N-[#6;a])]([CX4])", "[OH]c")]
 # Same group as van Ruth 2001, which measured at 37 C and whose values Sander's bulk file lists unchanged at 298 K.
-CALIBRATED = ("hiatt2013determination",)
+# Papers that cannot justify a change by themselves. Compared with the median of the other measured values for the same
+# compounds (not with FreeSolv), Altschuh runs 0.19 and Hiatt 0.15 kcal/mol too negative, and van Ruth 0.25 too positive
+# even after correction from 37 C. Hiatt is also calibrated on compiled values. Chao scatters by more than 0.3.
+CALIBRATED = ("hiatt2013determination", "altschuh1999henry", "chao2017henry", "ruth2001interactions")
+
+
+def surnames(citation):
+    """Author surnames in a citation, to recognise a group that reports the same number twice."""
+    head = re.split(r"\.\s+(?=[A-Z][a-z]{2,}[ -])", citation, maxsplit=1)[0]
+    return {a.split(",")[0].strip().lower() for a in head.split(";") if "," in a}
+
+
+def same_number(a, b):
+    """Equal to about two significant figures, the precision of most listed values."""
+    return a["dg"] is not None and b["dg"] is not None and abs(a["dg"] - b["dg"]) < 0.0035
 TEMPERATURE_SUSPECT = "ruth2002"
 SAME_DATA = {  # reports of the same data: keep the second, drop the first
     "10.21236/ADA188571": "10.1016/0304-3894(88)85057-X",
@@ -132,6 +147,10 @@ def main(folder: str) -> None:
     with open(CUR / "extractions/freesolv_matches.csv", newline="") as f:
         for r in csv.DictReader(f):
             read.setdefault(r["mobley_id"], []).append(r)
+    notes = {}
+    with open(CUR / "extractions/sander2023_notes.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            notes[r["cas"], int(r["row"])] = r
     _, db = read_database()
     n = 0
     for mid, e in db.items():
@@ -149,19 +168,22 @@ def main(folder: str) -> None:
         for r in read.get(mid, []):
             use = r["use"]
             reason = {"y": "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
-                      "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C."}[use]
-            d = add(source=r["source"], via=None, location=r["location"],
-                    method="direct_partition" if r["tier"] == "A" else "other_cycle", tier=r["tier"],
+                      "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "pending": "Not used."}[use]
+            quoted = {"Welke 1998": "welke1998sorption", "Solubility by": "rytting1978thermodynamic"}.get(r["location"][:10 if r["location"].startswith("Welke") else 13])
+            d = add(source=r["source"], via=quoted, location=r["location"],
+                    method={"A": "direct_partition", "B": "vp_solubility"}.get(r["tier"], "other_cycle"), tier=r["tier"],
                     reported=r["reported"], inputs=json.loads(r["inputs"]), dg=0.0, sigma=1.0, used=use == "y",
                     reason=f"{reason} {r['note']}".strip(), duplicate_of=None,
-                    verification=dict(status="verified", level="primary", by="two independent readings (AI agents)",
-                                      date="2026-12-28", note=f"See extractions/{r['source']}.csv."))
+                    verification=dict(status="verified", level="compilation" if quoted == "welke1998sorption" else "primary",
+                                      by="two independent readings (AI agents)", date="2026-12-28",
+                                      note=f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
                 d["exclusion"] = "physical" if use == "physical" else "pending"
         have = {d["source"] for d in dets}
         entry, how = sander_entry(V, skel, mol)
         groups = {"M": {}, "V": {}}
-        for r in (entry or {"rows": []})["rows"]:
+        for i, r in enumerate((entry or {"rows": []})["rows"]):
+            r["note"] = notes.get((entry["cas"], i))
             if r["type"] in groups:
                 groups[r["type"]].setdefault(key_for(r["ref"]), []).append(r)
         present = {bycite.get(r["ref"]) for r in (entry or {"rows": []})["rows"]}
@@ -171,21 +193,39 @@ def main(folder: str) -> None:
                 groups["M"].pop(o)
 
         def add_sander(kind, k, rows):
+            fresh = [r for r in rows if not (r["note"] and r["note"]["seawater"])]
+            sea, rows = not fresh, fresh or rows
+            temps = [float(r["note"]["T_K"]) if r["note"] and r["note"]["T_K"] else 298.15 for r in rows]
+            t_k = min(temps, key=lambda t: abs(t - 298.15))
+            t_k = 298.15 if abs(t_k - 298.15) < 0.5 else t_k
+            rows = [r for r, t in zip(rows, temps) if abs(t - t_k) < 0.5]
             h = math.exp(sum(math.log(r["H"]) for r in rows) / len(rows))
-            inp = dict(kind="henry", form="Hcp_mol_m3_Pa", value=float(f"{h:.3g}"), T_K=298.15)
+            inp = dict(kind="henry", form="Hcp_mol_m3_Pa", value=float(f"{h:.3g}"), T_K=t_k)
+            all_slopes = [r["slope"] for r in entry["rows"] if r["slope"] is not None and r["type"] in "LMV"]
+            how_t = ""
+            if t_k != 298.15:
+                if all_slopes:
+                    inp["dlnH_dinvT_K"] = statistics.median(all_slopes)
+                    how_t = f" Measured at {t_k:.0f} K according to Sander's web page; corrected with the median of {len(all_slopes)} listed temperature slopes ({inp['dlnH_dinvT_K']:.0f} K)."
+                else:
+                    how_t = f" Measured at {t_k:.0f} K according to Sander's web page; corrected with a generic entropy of hydration."
             t = "B" if kind == "V" else tier.get(k) if tier.get(k) in ("A", "C") else "A"
             method = "vp_solubility" if kind == "V" else "other_cycle" if t == "C" else "direct_partition"
             slopes = [r["slope"] for r in rows if r["slope"] is not None]
             add(source=k, via="sander2023compilation", location=f"Sander (2023) v5.0.0 bulk file, type {kind}, {how}",
                 method=method, tier=t,
-                reported="Hscp = " + " and ".join(r["text"] for r in rows) + " mol/(m3 Pa) at 298.15 K"
+                reported="Hscp = " + " and ".join(r["text"] for r in rows) + f" mol/(m3 Pa) at {t_k:g} K"
                          + (f", temperature slope {slopes[0]:.0f} K" if slopes else ""),
                 inputs=inp, dg=0.0, sigma=1.0, used=True,
                 reason=("Measured value listed by Sander" if kind == "M" else "Vapor pressure divided by solubility, listed by Sander")
                        + "; the original paper was not read."
-                       + (" Geometric mean of several entries from the same paper." if len(rows) > 1 else ""),
+                       + (" Geometric mean of several entries from the same paper." if len(rows) > 1 else "") + how_t,
                 duplicate_of=None,
                 verification=dict(status="verified", level="compilation", by="scripted read of the bulk file", date=TODAY))
+            far = abs(t_k - 298.15) > 20
+            if sea or far:
+                dets[-1].update(used=False, exclusion="physical" if sea else "pending",
+                                reason=dets[-1]["reason"] + (" Not used: measured in seawater." if sea else " Not used: too far from 25 C."))
 
         for k, rows in groups["M"].items():
             if k not in have:
@@ -224,6 +264,13 @@ def main(folder: str) -> None:
         for d in out:
             d["used"], d["exclusion"] = False, "pending"
             d["reason"] += " Set aside: it lies far from the other measurements, and the cause is not known."
+        # the same group reporting the same number again is one measurement (Pontolillo & Eganhouse 2001)
+        live = sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] != "primary")
+        for n1, d in enumerate(live):
+            twin = next((x for x in live[:n1] if x["used"] and same_number(x, d) and surnames(cite[x["source"]]) & surnames(cite[d["source"]])), None)
+            if twin and d["verification"]["level"] != "primary":
+                d.update(used=False, exclusion="duplicate", duplicate_of=twin["id"])
+                d["reason"] += " Same number from the same authors as another entry, so taken to be the same data."
         rec["decision"] = refresh(rec)
         aldehyde = mol.HasSubstructMatch(ALDEHYDE)
         if aldehyde:
@@ -236,8 +283,11 @@ def main(folder: str) -> None:
         if not aldehyde and rec["decision"] not in ("insufficient_data", "pending_primary"):
             fsv, cv = rec["freesolv"]["expt"], rec["consensus"]
             pv = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] == "primary" and d["source"] not in CALIBRATED]
+            near = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] == "primary" and d["source"] not in CALIBRATED
+                    and abs((d.get("inputs") or {}).get("T_K", 298.15) - 298.15) < 5]
+            pv = near or pv  # papers that measured near 25 C decide, if there are any
             if not pv:
-                unsupported = "the only paper read is calibrated against compiled values, so it is not independent support"
+                unsupported = "the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed"
             elif rec["decision"].startswith("revised_") and cv["sigma"] > 0.6:
                 unsupported = "the measurements disagree too much (combined uncertainty above 0.6 kcal/mol)"
             elif rec["decision"] in ("revised_value", "revised_within_uncertainty"):
@@ -245,8 +295,18 @@ def main(folder: str) -> None:
                 used_now = [d for d in dets if d["used"]]
                 if len(used_now) == 1 and used_now[0]["tier"] == "C":
                     unsupported = "a change would rest on one indirect measurement"
-                elif own * delta <= 0 or abs(own) <= 0.1:
+                elif own * delta <= 0 or abs(own) <= 0.1 or (statistics.median(pv) - fsv) * math.copysign(1, delta) <= 0.1:
                     unsupported = "the papers read so far do not support a change"
+            if not unsupported and rec["decision"] in ("revised_value", "revised_within_uncertainty"):
+                # would the change survive if every repeated number were a copy?
+                kept = []
+                for d in sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] != "primary"):
+                    if not any(same_number(x, d) for x in kept):
+                        kept.append(d)
+                if len(kept) < sum(d["used"] for d in dets):
+                    once = statistics.median(d["dg"] for d in kept) - fsv
+                    if once * (cv["value"] - fsv) <= 0 or abs(once) <= 0.1:
+                        unsupported = "the change disappears if repeated numbers are counted once, so it may rest on copied values"
             ps = [] if vp else [(k, rows) for k, rows in groups["V"].items() if k not in have]
             if not unsupported and rec["decision"].startswith("revised_") and len(ps) >= 2:
                 # cross-check against vapor pressure / solubility values, which are not used in the combined value

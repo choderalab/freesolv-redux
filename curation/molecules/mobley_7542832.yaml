@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: butler1935solubility
+  via: null
+  location: p. 953
+  method: vp_solubility
+  tier: B
+  reported: p/N = 1.477e+05 mmHg per mole fraction at 25 C (solubility and vapor pressure)
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 194.3
+    T_K: 298.15
+    compiler_rel_sigma: 0.07
+  dg: -1.15
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. A 7% floor is used, as the paper gives for the same method in Part I.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935solubility.csv.
+- id: d2
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -34,7 +58,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d2
+- id: d3
   source: li1993stripping
   via: null
   location: Table IV, pp. 3217-3218
@@ -57,7 +81,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
-- id: d3
+- id: d4
   source: hartkopf1973interfacial
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -80,22 +104,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.105
-  sigma: 0.146
+  value: -1.109
+  sigma: 0.126
   method: random_effects_hk
-  birge_ratio: 0.499
+  birge_ratio: 0.413
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - B
   - C
-  n: 3
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.16 kcal/mol with a placeholder uncertainty. 3 measurements were used, 2 of them read
-  in the original paper (Li 1993, Li 1993). They range from -1.19 to -1.00 kcal/mol. The combined value is -1.10
-  ± 0.15 kcal/mol.
+rationale: FreeSolv lists -1.16 kcal/mol with a placeholder uncertainty. 4 measurements were used, 3 of them read
+  in the original paper (Butler 1935, Li 1993, Li 1993). They range from -1.19 to -1.00 kcal/mol. The combined value
+  is -1.11 ± 0.13 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

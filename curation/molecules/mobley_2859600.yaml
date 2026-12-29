@@ -59,6 +59,31 @@ determinations:
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
 - id: d3
+  source: welke1998sorption
+  via: null
+  location: Table 1, p. 1101
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 1.6e-1 (95% interval 4e-2) at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.16
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+    rel_sigma: 0.128
+  dg: -1.086
+  sigma: 0.076
+  used: true
+  reason: Read in the paper. Printed to two figures, so a 10% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/welke1998sorption.csv.
+- id: d4
   source: kim2014recent
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -80,7 +105,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: dohnal1999exponential
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -93,28 +118,6 @@ determinations:
     value: 0.0034
     T_K: 298.15
   dg: -1.263
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d5
-  source: welke1998sorption
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.5E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0025
-    T_K: 298.15
-  dg: -1.081
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -152,16 +155,18 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 1.8E-03 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 1.8E-03 mol/(m3 Pa) at 310 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.0018
-    T_K: 298.15
-  dg: -0.886
+    T_K: 310.0
+    dlnH_dinvT_K: 4200.0
+  dg: -1.205
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander's
+    web page; corrected with the median of 5 listed temperature slopes (4200 K).
   duplicate_of: null
   verification:
     status: verified
@@ -169,11 +174,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.198
+  value: -1.206
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 1.045
-  tau: 0.053
+  birge_ratio: 0.854
+  tau: 0.0
   method_split: null
   floors_applied:
   - consensus_floor
@@ -183,9 +188,9 @@ consensus:
   n: 7
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 7 measurements were used, 2 of them read
-  in the original paper (Hiatt 2013, Kondoh 1997). They range from -1.42 to -0.89 kcal/mol. The combined value is
-  -1.20 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 7 measurements were used, 3 of them read
+  in the original paper (Hiatt 2013, Kondoh 1997, Welke 1998). They range from -1.42 to -1.09 kcal/mol. The combined
+  value is -1.21 ± 0.08 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

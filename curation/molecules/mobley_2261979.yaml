@@ -34,6 +34,31 @@ determinations:
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
 - id: d2
+  source: wauchope1972aqueous
+  via: null
+  location: Table 2, p. 136
+  method: other_cycle
+  tier: C
+  reported: dG (gas, 1 atm to mole fraction 1) = 912 cal/mol at 25 C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 4.661
+    T_K: 298.15
+    compiler_rel_sigma: 0.3
+  dg: -3.36
+  sigma: 0.4
+  used: true
+  reason: Read in the paper. The authors' fit of published solubilities combined with published vapor pressures,
+    so tier C. Solid vapor pressures are uncertain, so a 30% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/wauchope1972aqueous.csv.
+- id: d3
   source: lee2012determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -55,7 +80,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: bamford1999temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -77,7 +102,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: zhang1993headspace
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -99,7 +124,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+- id: d6
   source: fendinger1990henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -121,7 +146,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+- id: d7
   source: mackay1981critical
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -143,7 +168,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
+- id: d8
   source: warner1980henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -165,7 +190,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d8
+- id: d9
   source: mackay1979determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -188,23 +213,28 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -2.967
-  sigma: 0.245
+  value: -2.999
+  sigma: 0.358
   method: random_effects_hk
-  birge_ratio: 3.258
-  tau: 0.534
-  method_split: null
-  floors_applied: []
+  birge_ratio: 3.072
+  tau: 0.526
+  method_split:
+    direct_partition: -2.881
+    other: -3.596
+  floors_applied:
+  - method_split
   tiers:
   - A
   - C
-  n: 8
-decision: revised_within_uncertainty
+  n: 9
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.15 kcal/mol with a placeholder uncertainty. 8 measurements were used, 1 of them read
-  in the original paper (Shiu 1997). They range from -3.83 to -1.64 kcal/mol. The combined value is -2.97 ± 0.24
-  kcal/mol.
+rationale: FreeSolv lists -3.15 kcal/mol with a placeholder uncertainty. 9 measurements were used, 2 of them read
+  in the original paper (Shiu 1997, Wauchope 1972). They range from -3.83 to -1.64 kcal/mol. The combined value
+  is -3.00 ± 0.36 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers
+  read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'

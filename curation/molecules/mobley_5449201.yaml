@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: mcauliffe1966solubility
+  via: rytting1978thermodynamic
+  location: Solubility by McAuliffe, as converted in Rytting 1978, Table I, p. 616
+  method: vp_solubility
+  tier: B
+  reported: H = 5.33e7 mmHg per mole fraction at 25 C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 70130.0
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: 2.339
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. McAuliffe's solubility combined with a vapor pressure from Rytting's paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/rytting1978thermodynamic.csv.
+- id: d2
   source: jou2000vapor
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +55,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: jonsson1982water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -53,7 +77,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: rytting1978thermodynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -76,21 +100,21 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: 2.306
-  sigma: 0.138
+  value: 2.309
+  sigma: 0.119
   method: random_effects_hk
-  birge_ratio: 0.18
+  birge_ratio: 0.156
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
-decision: pending_primary
+  - B
+  n: 4
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 2.30 kcal/mol. 3 measurements were used, none of them read in the original paper. They
-  range from 2.27 to 2.34 kcal/mol. The combined value is 2.31 ± 0.14 kcal/mol. FreeSolv's value is kept until an
-  original paper is read.
+rationale: FreeSolv lists 2.30 kcal/mol. 4 measurements were used, 1 of them read in the original paper (McAuliffe
+  1966). They range from 2.27 to 2.34 kcal/mol. The combined value is 2.31 ± 0.12 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

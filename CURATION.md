@@ -1,0 +1,64 @@
+# How the experimental values were curated
+
+This describes the audit of the experimental hydration free energies in FreeSolv v0.52. It is a working draft: no value in
+the database files has been changed yet.
+
+## What a value means
+
+Transfer free energy of the neutral molecule drawn in the SMILES, from gas to water, at 298.15 K, with a standard state of
+1 M ideal gas and 1 M ideal dilute solution. A pressure of 1 atm is the condition of the measurement, not the standard
+state of the gas; using a 1 atm gas standard state would shift every value by 1.89 kcal/mol.
+
+## Where the evidence is
+
+| File | Content |
+|---|---|
+| `curation/molecules/*.yaml` | One record per molecule: every measurement, how it was converted, whether it was used and why, the combined value, the decision and its rationale |
+| `curation/experimental_evidence.json` | All records and sources in one file |
+| `curation/sources.csv` | Citations, DOIs, and whether the paper itself was read |
+| `curation/extractions/` | Tables as printed in the papers |
+| `curation/tools/` | Conversion, combination and checking code |
+
+## Process
+
+1. Measured values are located through Sander's 2023 compilation and the references cited by FreeSolv.
+2. Papers are read, and their tables are copied as printed. A second reader who has not seen the first copy reads the page
+   images again. All differences are resolved against the page.
+3. Scripts convert each value to the standard state above. Every stored number is recomputed from its inputs on each check.
+4. Measurements are combined with a random-effects mean. Each measurement has a minimum uncertainty that depends on the
+   kind of evidence, and values known only from a compilation get a larger one.
+5. A FreeSolv value changes only if papers that were read support the change. Otherwise it is kept, and the record says why.
+6. Each batch is reviewed by J. D. Chodera.
+
+The reading, second reading and checking were done with AI agents (Claude), under his direction.
+
+Two things are never used as evidence: calculated values, and agreement with the current FreeSolv value.
+
+## Known ways the literature goes wrong
+
+Pontolillo and Eganhouse (2001, USGS Water-Resources Investigations Report 01-4201) traced every published solubility and
+octanol-water value for DDT and DDE. In the compilations they pooled, repeated, miscited and garbled entries outnumbered
+correctly cited original data by three to one. We checked our process against each problem they describe.
+
+| Problem | What we do | Status |
+|---|---|---|
+| Later papers repeat a number, which then looks like independent agreement | Only entries marked as measured are used. The same number from the same authors counts once. A change must survive counting every repeated number once | In place |
+| Wrong, incomplete or non-existent references | Each DOI is checked against Crossref for existence, year, volume and first page. This found one wrong reference in the compilation (Nelson and Hoff 1968) and one non-existent DOI in FreeSolv (10.1139/v91-2) | In place; sources without a DOI are unchecked |
+| Garbled digits | Two independent readings of each paper. 567 values read in papers were compared with the compilation's listing of the same papers: 530 agree within 0.06 kcal/mol, and the largest difference is 0.35 | In place for papers read |
+| Wrong quantity, isomer, temperature or medium | Structures are matched by InChIKey, not by name. Units are converted explicitly. Temperature and seawater notes missing from the compilation's data file are read from its web pages | In place |
+| Values with no stated origin | Never used | In place |
+| "Recommended" or "selected" values | Never counted as measurements | In place |
+| Averages that hide copies and understate the uncertainty | Repeats are removed, between-laboratory scatter is included, and minimum uncertainties apply | In place |
+| "Good agreement with the literature" taken as proof | Agreement with FreeSolv is not evidence. Method bias is judged against other laboratories | In place |
+| Data judged by a trend within a chemical series | Trends may prompt a second look but never decide a value | In place |
+| Direct, indirect and calculated values mixed together | Evidence is ranked in tiers; calculated values are never used | In place |
+| Poorly documented experiments | Each paper that was read is rated for temperature control, purity, replicates, equilibrium, losses and independence | In progress |
+| Very insoluble compounds, where solubilities can be wrong by orders of magnitude | Vapor pressure/solubility values get a larger uncertainty and cannot justify a change unless read in the paper | Partly in place: no separate rule for the least soluble compounds yet |
+| Incomplete searches | The compilation is supplemented by separate literature searches | In progress |
+
+## Limits
+
+- Most measurements are still known only through Sander's compilation. The records mark these.
+- A copied number that was rounded or converted differently may escape the check for repeats.
+- Many FreeSolv values derive from papers that are also used here as evidence, through earlier compilations. Agreement
+  between FreeSolv and those papers confirms the conversions, not the measurements.

@@ -24,6 +24,15 @@ Each table was transcribed twice from page images by AI agents. The second reade
 | dohnal1995water.csv | Table 7, p. 482 | 10 | 0 |
 | ruth2001interactions.csv | Table 1, p. 2410 (distilled water) | 20 | 0 |
 | buttery1971considerations.csv | Table II, p. 1047 | 9 | 0 |
+| ashworth1988air.csv | Tables 1-2, pp. 28-29 | 45 | 0 |
+| butler1935hydration.csv | Table IV, p. 283 | 15 | 0 |
+| butler1935solubility.csv | Two tables, p. 953 | 20 | 0 |
+| wauchope1972aqueous.csv | Table 2, p. 136 | 21 | 0 |
+| rytting1978thermodynamic.csv | Table I, p. 616 | 19 | 0 |
+| andon1954phase.csv | Tables 1-2, pp. 3191 and 3195 | 13 | 0 |
+| przyjazny1983headspace.csv | Table I, pp. 254-255 (distilled water) | 25 | 0 |
+| welke1998sorption.csv | Table 1, p. 1101 (rows with an air/water value) | 40 | 0 |
+| christie1967activity.csv | Tables III-V, p. 13 (partial pressures) | 12 | 0 |
 | hiatt2013determination.csv | Table 2, pp. 906-907 (this study) | 90 | 0 |
 
 `freesolv_matches.csv` lists every value from these tables that matches a FreeSolv entry, with conversion inputs,
@@ -75,3 +84,9 @@ methylcyclohexane come out three to five times the paper's own reference values.
 Chao 2017 is a kinetic method that needs an estimated air-side transfer coefficient, so it is tier C with a 30% floor.
 Li and Carr 1993 (`li1993measurement`) combines measured water-hexadecane partitioning with published gas-hexadecane
 values, so it is tier C with a 10% floor.
+
+`abraham1990thermodynamics.csv` comes from the PDF text layer and was read once. Only rows whose free energy and log Lw
+agree were kept (289 of 297). It is a compilation, so it is used to trace FreeSolv values, never as evidence.
+
+`sander2023_notes.csv` holds notes shown on Sander's web pages but missing from the bulk file, mainly the temperature of
+the measurement. Values measured away from 25 C are corrected with it.

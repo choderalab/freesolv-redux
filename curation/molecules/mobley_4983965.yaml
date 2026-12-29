@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: przyjazny1983headspace
+  via: null
+  location: Table I, pp. 254-255
+  method: direct_partition
+  tier: A
+  reported: water/air distribution coefficient 11.79, 14.33, 14.54 at 25 C in distilled water (10, 1, 0.1 ppm)
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 13.49
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -1.542
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Geometric mean of the values at different concentrations. Replicates scatter by up
+    to about 10%, which is used as a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/przyjazny1983headspace.csv.
+- id: d2
   source: schuhfried2011measurements
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,34 +56,60 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
-  source: przyjazny1983headspace
+- id: d3
+  source: mackay2006handbook
   via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 5.4E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4900 K
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.1E-01 mol/(m3 Pa) at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
-    value: 0.0054
+    value: 0.51
     T_K: 298.15
-  dg: -1.537
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  dg: -4.232
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
+- id: d4
+  source: hine1975structural
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 4.5E-03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0045
+    T_K: 298.15
+  dg: -1.429
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -1.409
-  sigma: 0.236
+  value: -1.43
+  sigma: 0.238
   method: random_effects_hk
-  birge_ratio: 1.008
-  tau: 0.023
+  birge_ratio: 1.117
+  tau: 0.083
   method_split: null
   floors_applied: []
   tiers:
@@ -66,10 +117,14 @@ consensus:
   n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -1.46 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -1.54 to -1.28 kcal/mol. The combined value is -1.41 ± 0.24 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
-open_questions: []
+rationale: FreeSolv lists -1.46 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Przyjazny 1983). They range from -1.54 to -1.28 kcal/mol. The combined value is -1.43 ±
+  0.24 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because 2 vapor pressure/solubility
+  values (median -2.83) agree better with FreeSolv than with the measurements used, and the conflict is not explained.
+open_questions:
+- Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: 2 vapor pressure/solubility values (median -2.83) agree better with
+  FreeSolv than with the measurements used, and the conflict is not explained.'

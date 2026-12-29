@@ -11,27 +11,30 @@ freesolv:
 determinations:
 - id: d1
   source: butler1935solubility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: compiled
-  tier: D
-  reported: Hscp = 5.8E+02 mol/(m3 Pa) at 298.15 K
+  via: null
+  location: p. 953
+  method: direct_partition
+  tier: A
+  reported: p/N = 0.71 mmHg per mole fraction at 25 C (vapor pressure of dilute solution)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 580.0
+    form: Hpx_atm
+    value: 0.0009342
     T_K: 298.15
-  dg: -8.401
-  sigma: 0.6
+    compiler_rel_sigma: 0.4
+  dg: -8.405
+  sigma: 0.237
   used: false
-  reason: Listed as measured by Sander, but earlier curation found this source reports derived values.
+  reason: Not used. The partial pressure (0.008 mmHg) is at the limit of the 1935 interferometric method, where
+    traces of a more volatile impurity would dominate.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: superseded
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935solubility.csv.
+  exclusion: physical
 - id: d2
   source: compernolle2014henry
   via: sander2023compilation

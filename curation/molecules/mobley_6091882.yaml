@@ -36,6 +36,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/mcauliffe1966solubility.csv.
 - id: d2
+  source: wauchope1972aqueous
+  via: null
+  location: Table 2, p. 136
+  method: other_cycle
+  tier: C
+  reported: dG (gas, 1 atm to mole fraction 1) = 5549.5 cal/mol at 25 C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 11690.0
+    T_K: 298.15
+    compiler_rel_sigma: 0.05
+  dg: 1.277
+  sigma: 0.4
+  used: true
+  reason: Read in the paper. The authors' fit of published solubilities, so tier C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/wauchope1972aqueous.csv.
+- id: d3
   source: maassen1995experimentelle
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -57,7 +81,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: reichl1995korrelierung
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -79,7 +103,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: morrison1952salting
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -101,7 +125,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+- id: d6
   source: orcutt1937method
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -123,29 +147,31 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+- id: d7
   source: grollman1929solubility
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 3.4E-05 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 3.4E-05 mol/(m3 Pa) at 311 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 3.4e-05
-    T_K: 298.15
-  dg: 1.466
+    T_K: 311.0
+    dlnH_dinvT_K: 2000.0
+  dg: 1.302
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 311 K according to Sander's
+    web page; corrected with the median of 13 listed temperature slopes (2000 K).
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
+- id: d8
   source: winkler1906gesetzmassigkeit
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -168,22 +194,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: 1.292
+  value: 1.275
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.426
+  birge_ratio: 0.104
   tau: 0.0
   method_split: null
   floors_applied:
   - consensus_floor
   tiers:
   - A
-  n: 7
+  - C
+  n: 8
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 1.28 kcal/mol with a placeholder uncertainty. 7 measurements were used, 1 of them read
-  in the original paper (McAuliffe 1966). They range from 1.25 to 1.47 kcal/mol. The combined value is 1.29 ± 0.08
-  kcal/mol.
+rationale: FreeSolv lists 1.28 kcal/mol with a placeholder uncertainty. 8 measurements were used, 2 of them read
+  in the original paper (McAuliffe 1966, Wauchope 1972). They range from 1.25 to 1.30 kcal/mol. The combined value
+  is 1.27 ± 0.08 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

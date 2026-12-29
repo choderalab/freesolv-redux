@@ -35,6 +35,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/altschuh1999henry.csv.
 - id: d2
+  source: butler1935hydration
+  via: null
+  location: Table IV, p. 283
+  method: vp_solubility
+  tier: B
+  reported: p/N = 798 mmHg per mole fraction at 25 C (solubility)
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 1.05
+    T_K: 298.15
+    compiler_rel_sigma: 0.07
+  dg: -4.243
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The paper allows an error of 40 cal/mol (7%). From vapor pressure and solubility.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935hydration.csv.
+- id: d3
   source: shiu1997henry
   via: null
   location: Table 1, p. 29
@@ -60,7 +84,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d3
+- id: d4
   source: shunthirasingham2013large
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -82,7 +106,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: lei2007comparison
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -105,21 +129,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.05
-  sigma: 0.257
+  value: -4.076
+  sigma: 0.218
   method: random_effects_hk
-  birge_ratio: 2.734
-  tau: 0.398
+  birge_ratio: 2.397
+  tau: 0.378
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 4
+  - B
+  n: 5
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -4.21 kcal/mol with a placeholder uncertainty. 4 measurements were used, 2 of them read
-  in the original paper (Altschuh 1999, Shiu 1997). They range from -4.54 to -3.61 kcal/mol. The combined value
-  is -4.05 ± 0.26 kcal/mol.
+rationale: FreeSolv lists -4.21 kcal/mol with a placeholder uncertainty. 5 measurements were used, 3 of them read
+  in the original paper (Altschuh 1999, Butler 1935, Shiu 1997). They range from -4.54 to -3.61 kcal/mol. The combined
+  value is -4.08 ± 0.22 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

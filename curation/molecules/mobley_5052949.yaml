@@ -11,26 +11,29 @@ freesolv:
 determinations:
 - id: d1
   source: przyjazny1983headspace
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table I, pp. 254-255
   method: direct_partition
   tier: A
-  reported: Hscp = 3.3E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4500 K
+  reported: water/air distribution coefficient 8.66, 7.55 at 25 C in distilled water (10, 1 ppm)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0033
+    form: Kwa_cc
+    value: 8.086
     T_K: 298.15
-  dg: -1.245
+    compiler_rel_sigma: 0.1
+  dg: -1.238
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Geometric mean of the values at different concentrations. Replicates scatter by up
+    to about 10%, which is used as a floor.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/przyjazny1983headspace.csv.
 - id: d2
   source: yaws2003solubility
   via: sander2023compilation
@@ -55,9 +58,9 @@ determinations:
     date: '2026-12-29'
 consensus:
   value: -1.222
-  sigma: 0.358
+  sigma: 0.324
   method: random_effects_hk
-  birge_ratio: 0.293
+  birge_ratio: 0.284
   tau: 0.0
   method_split: null
   floors_applied:
@@ -66,11 +69,11 @@ consensus:
   - A
   - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.28 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -1.25 to -1.13 kcal/mol. The combined value is -1.22 ± 0.36 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -1.28 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Przyjazny 1983). They range from -1.24 to -1.13 kcal/mol. The combined value is -1.22 ±
+  0.32 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -11,29 +11,33 @@ freesolv:
 determinations:
 - id: d1
   source: christie1967activity
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Tables III-V, p. 13
   method: direct_partition
   tier: A
-  reported: Hscp = 8.9E-01 mol/(m3 Pa) at 298.15 K
+  reported: partial pressure 0.421 mmHg over a solution with mole fraction 9.0e-4 of un-ionized amine, 25 C, pH
+    11.7
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.89
+    form: Hpx_atm
+    value: 0.6155
     T_K: 298.15
-  dg: -4.562
+    compiler_rel_sigma: 0.1
+  dg: -4.56
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. The authors corrected for ionization, so this is the neutral amine. A 10% floor covers
+    the analysis (3-6%) and the ionization correction.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/christie1967activity.csv.
 consensus:
-  value: -4.562
-  sigma: 0.18
+  value: -4.56
+  sigma: 0.15
   method: single
   birge_ratio: null
   tau: null
@@ -42,12 +46,11 @@ consensus:
   tiers:
   - A
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -4.55 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -4.56 ± 0.18 kcal/mol. FreeSolv's value is kept until an original
-  paper is read.
+rationale: FreeSolv lists -4.55 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Christie 1967). The combined value is -4.56 ± 0.15 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

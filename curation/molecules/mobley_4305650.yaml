@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: butler1935solubility
+  via: null
+  location: p. 953
+  method: direct_partition
+  tier: A
+  reported: p/N = 1579 mmHg per mole fraction at 25 C (vapor pressure of dilute solution)
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 2.078
+    T_K: 298.15
+    compiler_rel_sigma: 0.07
+  dg: -3.839
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. A 7% floor is used, as the paper gives for the same method in Part I.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935solubility.csv.
+- id: d2
   source: hiatt2013determination
   via: null
   location: Table 2, p. 906
@@ -35,7 +59,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d2
+- id: d3
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -60,7 +84,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d3
+- id: d4
   source: ji2007internal
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -82,29 +106,31 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: hovorka2002determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: other_cycle
   tier: C
-  reported: Hscp = 1.8E-01 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 1.8E-01 mol/(m3 Pa) at 303 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.18
-    T_K: 298.15
-  dg: -3.615
+    T_K: 303.0
+    dlnH_dinvT_K: 4700.0
+  dg: -3.764
   sigma: 0.4
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 303 K according to Sander's
+    web page; corrected with the median of 4 listed temperature slopes (4700 K).
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+- id: d6
   source: hawthorne1985organic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -126,48 +152,25 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
-  source: butler1935solubility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: compiled
-  tier: D
-  reported: Hscp = 2.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.26
-    T_K: 298.15
-  dg: -3.833
-  sigma: 0.6
-  used: false
-  reason: Listed as measured by Sander, but earlier curation found this source reports derived values.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: superseded
 consensus:
-  value: -3.892
-  sigma: 0.117
+  value: -3.884
+  sigma: 0.091
   method: random_effects_hk
-  birge_ratio: 1.036
-  tau: 0.062
+  birge_ratio: 0.901
+  tau: 0.0
   method_split:
-    direct_partition: -3.811
-    other: -3.849
+    direct_partition: -3.82
+    other: -3.898
   floors_applied: []
   tiers:
   - A
   - C
-  n: 5
+  n: 6
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.84 kcal/mol with a placeholder uncertainty. 5 measurements were used, 2 of them read
-  in the original paper (Hiatt 2013, Li 1993). They range from -4.13 to -3.62 kcal/mol. The combined value is -3.89
-  ± 0.12 kcal/mol.
+rationale: FreeSolv lists -3.84 kcal/mol with a placeholder uncertainty. 6 measurements were used, 3 of them read
+  in the original paper (Butler 1935, Hiatt 2013, Li 1993). They range from -4.13 to -3.65 kcal/mol. The combined
+  value is -3.88 ± 0.09 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
