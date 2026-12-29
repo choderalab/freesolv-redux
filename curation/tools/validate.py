@@ -34,7 +34,7 @@ def load_sources() -> dict[str, dict]:
 
 def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
     errs: list[str] = []
-    rec = yaml.safe_load(path.read_text())
+    rec = yaml.load(path.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
     try:
         jsonschema.validate(rec, schema)
     except jsonschema.ValidationError as e:

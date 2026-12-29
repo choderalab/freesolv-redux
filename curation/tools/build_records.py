@@ -46,6 +46,8 @@ import statistics
 import sys
 from pathlib import Path
 
+from collections import Counter
+
 import yaml
 from rdkit import Chem
 
@@ -221,7 +223,7 @@ def main(folder: str) -> None:
     n = 0
     for mid, e in db.items():
         path = CUR / "molecules" / f"{mid}.yaml"
-        if path.exists() and ME not in yaml.safe_load(path.read_text())["provenance"]["researched_by"]:
+        if path.exists() and ME not in yaml.load(path.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))["provenance"]["researched_by"]:
             continue
         mol = Chem.MolFromSmiles(e["smiles"])
         dets, flags, questions = [], [], []
@@ -449,7 +451,8 @@ def main(folder: str) -> None:
             txt += " " + UNRESOLVED.get(rec["mobley_id"], "")
         else:
             prim = [d for d in used if d["verification"]["level"] in READ]
-            who = ", ".join(cite[d["source"]].split(",")[0].split(";")[0] + " " + "".join(ch for ch in d["source"] if ch.isdigit())[:4] for d in prim)
+            names = Counter(cite[d["source"]].split(",")[0].split(";")[0] + " " + "".join(ch for ch in d["source"] if ch.isdigit())[:4] for d in prim)
+            who = ", ".join(n + (f", {k} values" if k > 1 else "") for n, k in names.items())
             kind = "vapor pressure/solubility values" if all(d["tier"] == "B" for d in used) else "measurements"
             txt += f"{len(used)} {kind if len(used) > 1 else kind[:-1]} " + ("were" if len(used) > 1 else "was") + " used"
             txt += f", {len(prim)} of them read in the original paper ({who})" if prim else ", none of them read in the original paper"

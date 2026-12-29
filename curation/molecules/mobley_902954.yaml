@@ -11,27 +11,53 @@ freesolv:
 determinations:
 - id: d1
   source: hauff1998alkyl
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.3E-03 mol/(m3 Pa) at 298.15 K, temperature slope 5200 K
+  via: null
+  location: Table 4, p. 2608
+  method: vp_solubility
+  tier: B
+  reported: H = 117.4 Pa m3/mol at 298 K from vapor pressure 1107 Pa and solubility 9.43 mmol/L
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0063
-    T_K: 298.15
-  dg: -1.628
-  sigma: 0.15
+    form: Hpc_Pa_m3_mol
+    value: 117.4
+    T_K: 298.0
+  dg: -1.806
+  sigma: 0.35
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Second method in the same paper. The solubility was measured by liquid chromatography;
+    the vapor pressure is quoted from the Schneider thesis (1996).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hauff1998alkyl.csv.
 - id: d2
+  source: hauff1998alkyl
+  via: null
+  location: Table 5, p. 2608
+  method: direct_partition
+  tier: A
+  reported: gas-water partition coefficient 0.063 at 298 K (mean deviation 6.1%, n = 5)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.063
+    T_K: 298.0
+    rel_sigma: 0.061
+  dg: -1.637
+  sigma: 0.036
+  used: true
+  reason: Read in the paper. Headspace gas chromatography, 288 to 308 K.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hauff1998alkyl.csv.
+- id: d3
   source: kames1992alkyl
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -53,7 +79,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: luke1989direct
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -76,22 +102,21 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.811
-  sigma: 0.138
+  value: -1.741
+  sigma: 0.092
   method: random_effects_hk
-  birge_ratio: 0.878
+  birge_ratio: 0.951
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
-decision: pending_primary
+  - B
+  n: 4
+decision: revised_value
 flags: []
-rationale: 'FreeSolv lists -2.09 kcal/mol. 3 measurements were used, none of them read in the original paper. They
-  range from -1.90 to -1.63 kcal/mol. The combined value is -1.81 ± 0.14 kcal/mol. FreeSolv''s value is kept until
-  an original paper is read. Papers to read next: Hauff 1998 (10.1016/S0045-6535(98)00159-3), Kames 1992 (10.1007/BF00053611),
-  Luke 1989 (10.1029/JD094ID12P14905).'
+rationale: FreeSolv lists -2.09 kcal/mol. 4 measurements were used, 2 of them read in the original paper (Hauff
+  1998, 2 values). They range from -1.90 to -1.64 kcal/mol. The combined value is -1.74 ± 0.09 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
