@@ -10,7 +10,7 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: papers behind the proposed changes
 
 Every unread paper behind a proposed new value: first those that FreeSolv's own number comes from, then those that give a
-value used in the new average. 21 papers, generated from the records on 2026-12-29.
+value used in the new average. 20 papers, generated from the records on 2026-12-29.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
@@ -25,7 +25,6 @@ value used in the new average. 21 papers, generated from the records on 2026-12-
 | Parmelee 1953. Parmelee, H. M. Refrig. Eng. 1953, 61, 1341. | Origin of FreeSolv's number: chloro-difluoro-methane | none; a library request may be needed |
 | Signer 1969. Signer, R.; Arm, H.; Daenicker, H. Dampfdrucke, Dichten, thermodynamische Mischfunktionen und Brechungsindices der binaren Systeme Wasser-Tetrahydrofuran und Wasser-Diathylather bei 25 deg. Helv. Chim. Acta 1969, 52, 2347-2351. | Origin of FreeSolv's number: ethoxyethane | 10.1002/HLCA.19690520816 |
 | Timmermans 1960. Timmermans, J. The Physico-Chemical Constants of Binary Systems in Concentrated Solutions, vol. 4. Interscience: New York, 1960. | Origin of FreeSolv's number: acetonitrile | none; a library request may be needed |
-| Yalkowsky 1979. Yalkowsky, S. H.; Orr, R. J.; Valvani, S. C. Solubility and partitioning. 3. The solubility of halobenzenes in water. Industrial & Engineering Chemistry Fundamentals 1979, 18, 351-353. | Origin of FreeSolv's number: 1,2,3-trichlorobenzene | 10.1021/i160072a011 |
 | Atik 2004. Atik, Z.; Gruber, D.; Krummen, M.; Gmehling, J. Measurement of Activity Coefficients at Infinite Dilution of Benzene, Toluene, Ethanol, Esters, Ketones, and Ethers at Various Temperatures in Water Using the Dilutor Technique. J. Chem. Eng. Data 2004, 49, 1429-1432. | Value used in the average: 2-isopropoxypropane, ethoxyethane, pentan-2-one | 10.1021/je049875+ |
 | Lee 2012. Lee, H.; Kim, H.-J.; Kwon, J.-H. Determination of Henry's law constant using diffusion in air and water boundary layers. J. Chem. Eng. Data 2012, 57, 3296-3302. | Value used in the average: 1,2,3-trichlorobenzene, 1,2,4-trichlorobenzene | 10.1021/JE300954S |
 | Straver 2005. Straver, E. J. M.; de Loos, T. W. Determination of Henry's law constants and activity coefficients at infinite dilution of flavor compounds in water at 298 K with a gas-chromatographic method. J. Chem. Eng. Data 2005, 50, 1171-1176. | Value used in the average: methylsulfanylmethane, pentan-2-one | 10.1021/JE0495942 |
