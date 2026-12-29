@@ -1,6 +1,6 @@
 # Papers sought
 
-Literature the audit needs but has not been able to obtain. Last updated 2026-12-28.
+Literature the audit needs but has not been able to obtain. Last updated 2026-12-29.
 
 **If you find one:** save the PDF in `.work/incoming/` under any name. That folder is git-ignored, so papers are never committed.
 
@@ -10,7 +10,8 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: origins of FreeSolv's values for the proposed changes
 
 These are the papers that FreeSolv's numbers for the proposed changes come from, or that lead back to the original
-experiment. None has been read yet.
+experiment. None has been read yet. Tried on 2026-12-29: RSC offers Abraham 1994 only for purchase, ACS needs a
+new MSK sign-in, ScienceDirect shows a robot check, and the Springer download of Cabani 1981 did not save a file.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
@@ -19,7 +20,7 @@ experiment. None has been read yet.
 | Cabani 1981 | Lists 18 of the values; its own sources are unknown to us | 10.1007/BF00646936 |
 | Guthrie 2009 (SAMPL1) | Heptachlor, endosulfan alpha and the two butyl nitrates | 10.1021/jp806724u |
 | Mobley 2007 | Phenol, triethylphosphate and quinone | 10.1021/jp0667442 |
-| Abraham 1985, *J. Med. Chem.* 28, 865 | Tetrachloroethylene and *trans*-1,2-dichloroethylene | being looked up |
+| Abraham 1985, *J. Med. Chem.* 28, 865 | Tetrachloroethylene and *trans*-1,2-dichloroethylene | 10.1021/jm00145a004 |
 | Hine and Weimar 1965 | Acetonitrile, and the solubility behind 2-isopropoxypropane | 10.1021/JA01093A018 |
 | Geballe and Guthrie 2012 (SAMPL3) | 1,1,2,2-tetrachloroethane | 10.1007/s10822-012-9568-8 |
 | Irmann 1965 | Solubilities behind 1,1,2,2-tetrachloroethane and CFC-113 | 10.1002/cite.330370802 |
@@ -27,10 +28,10 @@ experiment. None has been read yet.
 | Rochester and Symonds 1973 | 2,2,2-trifluoroethanol; FreeSolv cites it directly | 10.1039/F19736901577 |
 | Fredenhagen and Liebster 1932 | Acetic acid; Butler and Ramchandani (1935) took the number from it | 10.1515/zpch-1932-16234 |
 | Bordner 2002 | Acetonitrile; FreeSolv cites it | 10.1021/jp0264477 |
-| Brower 1969, *J. Phys. Chem.* 73, 207 | Cyclohexanone | being looked up |
-| Abraham and Nasehzadeh 1981, *J. Chem. Thermodyn.* 13, 549 | Triethylamine | being looked up |
+| Brower 1969, *J. Phys. Chem.* 73, 207 | Cyclohexanone | 10.1021/j100721a033 |
+| Abraham and Nasehzadeh 1981, *J. Chem. Thermodyn.* 13, 549 | Triethylamine | 10.1016/0021-9614(81)90110-5 |
 | de Maré 1973 | Vapor pressure behind benzaldehyde | 10.1016/S0021-9614(73)80044-8 |
-| Gonzalez-Olmos 2008 | Later solubility of 2-isopropoxypropane, seen only in Guthrie's database | being looked up |
+| Gonzalez-Olmos 2008 | Later solubility of 2-isopropoxypropane, seen only in Guthrie's database | 10.1016/j.chemosphere.2008.01.017 |
 | Marsh and Pemberton 1980 | Formaldehyde. National Physical Laboratory, Report Chem. 111 | none; a library request may be needed |
 | Mitchell 1964; Gerber 1998 | Solubility of benzaldehyde; pyrrole | full citations still to be found |
 
