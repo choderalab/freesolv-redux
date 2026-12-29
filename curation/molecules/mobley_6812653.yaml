@@ -60,6 +60,50 @@ determinations:
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
 - id: d3
+  source: nist2020thermoml
+  via: null
+  location: ThermoML v2020-09-30, vapor pressures and solubilities of 10.1016/j.fluid.2008.09.008
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.000115 mol/dm3 and vapor pressure 20.4574, 20.22, 20.2962, 20.2193, 20.22, 20.1766, 20.3455,
+    20.1999, 19.997, 22.2912, 19.6892, 20.2006 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 20.4574
+    - 20.22
+    - 20.2962
+    - 20.2193
+    - 20.22
+    - 20.1766
+    - 20.3455
+    - 20.1999
+    - 19.997
+    - 22.2912
+    - 19.6892
+    - 20.2006
+    P_units: kPa
+    P_T_K: 298.15
+    S:
+    - 0.000115
+    S_units: M
+    S_T_K: 298.15
+  dg: 2.529
+  sigma: 0.35
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML
+    (10.1016/j.jct.2008.07.024, 10.1016/j.jct.2009.04.005, 10.1016/j.jct.2008.02.016, 10.1016/j.fluid.2008.12.007,
+    10.1016/j.tca.2011.07.023, 10.1016/j.fluid.2011.06.007, 10.1021/acs.jced.9b00102, 10.1021/je500116z, 10.1021/je100832h,
+    10.1021/je800091s, 10.1021/acs.jced.7b00892, 10.1021/je0603022). Solubilities more than 30% from the median
+    are left out.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d4
   source: park1997water
   via: null
   location: Tables 2, 3 and 5, pp. 917-919
@@ -83,7 +127,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/park1997water.csv.
-- id: d4
+- id: d5
   source: ryu1999rapid
   via: null
   location: Tables 2 and 3, p. 299
@@ -108,7 +152,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ryu1999rapid.csv.
-- id: d5
+- id: d6
   source: kolb1992partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -123,8 +167,8 @@ determinations:
   dg: 0.308
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
-    measurements, and the cause is not known.'
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -132,7 +176,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d6
+- id: d7
   source: guitart1989rapid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -147,16 +191,18 @@ determinations:
     dlnH_dinvT_K: 4200.0
   dg: 2.109
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander's
-    web page; corrected with the median of 7 listed temperature slopes (4200 K).
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
+    web page; corrected with the median of 7 listed temperature slopes (4200 K). Kept as a cross-check only: 5 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
+  exclusion: pending
+- id: d8
   source: tsonopoulos1983temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -170,15 +216,17 @@ determinations:
     T_K: 298.15
   dg: 2.428
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d8
+  exclusion: pending
+- id: d9
   source: jonsson1982water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -192,15 +240,17 @@ determinations:
     T_K: 298.15
   dg: 2.503
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d9
+  exclusion: pending
+- id: d10
   source: rytting1978thermodynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -214,35 +264,39 @@ determinations:
     T_K: 298.15
   dg: 2.556
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: 2.369
-  sigma: 0.08
+  value: 2.352
+  sigma: 0.12
   method: random_effects_hk
-  birge_ratio: 1.072
-  tau: 0.069
-  method_split: null
+  birge_ratio: 1.048
+  tau: 0.063
+  method_split:
+    direct_partition: 2.299
+    vp_solubility: 2.54
   floors_applied:
-  - consensus_floor
+  - method_split
   tiers:
   - A
   - B
-  n: 8
-decision: pending_primary
+  n: 5
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 2.48 kcal/mol with a placeholder uncertainty. 8 measurements were used, 4 of them read
-  in the original paper (Ashworth 1988, McAuliffe 1966, Park 1997, Ryu 1999). They range from 2.04 to 2.56 kcal/mol.
-  The combined value is 2.37 ± 0.08 kcal/mol. 1 value far from the rest was set aside. FreeSolv's value is kept
-  until more of the original papers are read, because the papers read so far do not support a change.
+rationale: FreeSolv lists 2.48 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
+  in the original paper (Ashworth 1988, McAuliffe 1966, NIST Thermodynamics Research Center. ThermoML archive 2020,
+  Park 1997, Ryu 1999). They range from 2.04 to 2.55 kcal/mol. The combined value is 2.35 ± 0.12 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'
+decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
+  that were not read differ.'

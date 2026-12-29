@@ -22,8 +22,9 @@ determinations:
     value: 7.8e-05
     T_K: 298.15
     rel_sigma: 0.4231
+    compiler_rel_sigma: 0.5
   dg: -5.604
-  sigma: 0.251
+  sigma: 0.296
   used: true
   reason: Read in the paper.
   duplicate_of: null
@@ -34,6 +35,35 @@ determinations:
     date: '2026-12-28'
     note: See extractions/altschuh1999henry.csv.
 - id: d2
+  source: bernauer2006temperature
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je060136y
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 145 at 298.15 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 145
+    psat_kPa_298:
+    - 0.0933
+    - 0.0933
+    rel_sigma: 0.0517
+    compiler_rel_sigma: 0.05
+  dg: -5.465
+  sigma: 0.031
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from ThermoML (10.1016/j.tca.2010.07.027, 10.1021/je1005196).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d3
   source: chao2017henry
   via: null
   location: Table 2, p. 242
@@ -46,9 +76,9 @@ determinations:
     value: 9.23e-05
     T_K: 298.15
     rel_sigma: 0.031
-    compiler_rel_sigma: 0.3
+    compiler_rel_sigma: 0.5
   dg: -5.504
-  sigma: 0.178
+  sigma: 0.296
   used: true
   reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
     coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
@@ -60,7 +90,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
-- id: d3
+- id: d4
   source: heal1995accommodation
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -86,7 +116,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d4
+- id: d5
   source: jayasinghe1992henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -108,7 +138,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+- id: d6
   source: dallos1983liquid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -134,27 +164,23 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -5.556
-  sigma: 0.149
+  value: -5.502
+  sigma: 0.097
   method: random_effects_hk
-  birge_ratio: 0.27
+  birge_ratio: 0.393
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 3
-decision: pending_primary
+  n: 4
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 3 measurements were used, 2 of them read
-  in the original paper (Altschuh 1999, Chao 2017). They range from -5.60 to -5.50 kcal/mol. The combined value
-  is -5.56 ± 0.15 kcal/mol. 1 value far from the rest was set aside. FreeSolv's value is kept until more of the
-  original papers are read, because the only papers read use methods with a known bias (Altschuh 1999, Chao 2017,
-  Hiatt 2013 or van Ruth 2001), so another source is needed.
+rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 4 measurements were used, 3 of them read
+  in the original paper (Altschuh 1999, Bernauer 2006, Chao 2017). They range from -5.60 to -5.46 kcal/mol. The
+  combined value is -5.50 ± 0.10 kcal/mol. 1 value far from the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

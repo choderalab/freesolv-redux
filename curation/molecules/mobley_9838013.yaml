@@ -34,6 +34,46 @@ determinations:
     date: '2026-12-28'
     note: See extractions/butler1935hydration.csv.
 - id: d2
+  source: fenclova2010temperature
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je901063s
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 24.5 at 283.15 K, 31.7 at 293.15 K, 34.6 at 293.15 K, 39.2 at 303.15 K,
+    41.3 at 303.15 K, 46.5 at 313.15 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 283.15
+      - 24.5
+    - - 293.15
+      - 31.7
+    - - 293.15
+      - 34.6
+    - - 303.15
+      - 39.2
+    - - 303.15
+      - 41.3
+    - - 313.15
+      - 46.5
+    psat_kPa_298:
+    - 2.2188
+    - 1.8946
+    rel_sigma: 0.0306
+    compiler_rel_sigma: 0.05
+  dg: -4.463
+  sigma: 0.03
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from ThermoML (10.1021/acs.jced.5b00537, 10.1021/je900050z).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d3
   source: merk1997sorption
   via: welke1998sorption
   location: Welke 1998, Table 1, p. 1101
@@ -58,33 +98,11 @@ determinations:
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
   exclusion: pending
-- id: d3
-  source: fenclova2010temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.2E-01 mol/(m3 Pa) at 298.15 K, temperature slope 8200 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.72
-    T_K: 298.15
-  dg: -4.436
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -4.432
-  sigma: 0.212
+  value: -4.453
+  sigma: 0.153
   method: random_effects_hk
-  birge_ratio: 0.026
+  birge_ratio: 0.183
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -93,9 +111,9 @@ consensus:
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.43 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Butler 1935). They range from -4.44 to -4.43 kcal/mol. The combined value is -4.43 ± 0.21
-  kcal/mol.
+rationale: FreeSolv lists -4.43 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Butler 1935, Fenclova 2010). They range from -4.46 to -4.43 kcal/mol. The combined value
+  is -4.45 ± 0.15 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

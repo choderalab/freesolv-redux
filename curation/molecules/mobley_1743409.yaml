@@ -10,6 +10,36 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: nist2020thermoml
+  via: null
+  location: ThermoML v2020-09-30, vapor pressures and solubilities of 10.1016/j.jct.2007.03.004, 10.1021/je7000733
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.1253, 0.1253 mol/dm3 and vapor pressure 0.0101 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 0.0101
+    P_units: kPa
+    P_T_K: 298.15
+    S:
+    - 0.125343
+    - 0.125343
+    S_units: M
+    S_T_K: 298.15
+  dg: -6.123
+  sigma: 0.35
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML
+    (10.1021/je100231g). Solubilities more than 30% from the median are left out.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -32,22 +62,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -6.375
-  sigma: 0.415
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -6.244
+  sigma: 0.505
+  method: random_effects_hk
+  birge_ratio: 0.499
+  tau: 0.0
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 1
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -5.71 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -6.38 ± 0.41 kcal/mol. FreeSolv's value is kept
-  until an original paper is read.
+rationale: FreeSolv lists -5.71 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
+  used, 1 of them read in the original paper (NIST Thermodynamics Research Center. ThermoML archive 2020). They
+  range from -6.38 to -6.12 kcal/mol. The combined value is -6.24 ± 0.51 kcal/mol. FreeSolv's value is kept until
+  more of the original papers are read, because a change would rest on one indirect measurement.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -56,3 +87,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

@@ -21,9 +21,9 @@ determinations:
     form: Kaw_cc
     value: 0.00036
     T_K: 298.15
-    compiler_rel_sigma: 0.27
+    compiler_rel_sigma: 0.5
   dg: -4.698
-  sigma: 0.16
+  sigma: 0.296
   used: true
   reason: Read in the paper. No SD is printed for this compound, so the median relative SD of the paper (0.27) is
     a floor.
@@ -71,9 +71,9 @@ determinations:
     value: 0.000338
     T_K: 298.15
     rel_sigma: 0.0743
-    compiler_rel_sigma: 0.3
+    compiler_rel_sigma: 0.5
   dg: -4.735
-  sigma: 0.178
+  sigma: 0.296
   used: true
   reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
     coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
@@ -86,6 +86,44 @@ determinations:
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
 - id: d4
+  source: fenclova2007temperature
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je600567z
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 36.8 at 283.15 K, 44.3 at 293.15 K, 47.4 at 298.15 K, 50.3 at 303.15 K,
+    54.1 at 313.15 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 283.15
+      - 36.8
+    - - 293.15
+      - 44.3
+    - - 298.15
+      - 47.4
+    - - 303.15
+      - 50.3
+    - - 313.15
+      - 54.1
+    psat_kPa_298:
+    - 1.5202
+    - 1.5141
+    rel_sigma: 0.0305
+    compiler_rel_sigma: 0.05
+  dg: -4.488
+  sigma: 0.03
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from ThermoML (10.1021/acs.jced.5b00537, 10.1021/je020110g).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d5
   source: hovorka2002determination
   via: null
   location: Table 2, pp. 141-142
@@ -109,7 +147,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hovorka2002determination.csv.
-- id: d5
+- id: d6
   source: kim2014recent
   via: null
   location: Table 3, p. 84
@@ -124,9 +162,9 @@ determinations:
     compiler_rel_sigma: 0.5
   dg: -3.731
   sigma: 0.296
-  used: true
+  used: false
   reason: 'Read in the paper. A 50% floor is used: the paper''s own comparison shows its values for oxygenated compounds
-    29-79% from other laboratories.'
+    29-79% from other laboratories. Set aside: it lies far from the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
@@ -134,7 +172,8 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kim2014recent.csv.
-- id: d6
+  exclusion: pending
+- id: d7
   source: merk1997sorption
   via: welke1998sorption
   location: Welke 1998, Table 1, p. 1101
@@ -159,7 +198,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
   exclusion: pending
-- id: d7
+- id: d8
   source: rytting1978thermodynamic
   via: null
   location: Table I, p. 616
@@ -183,7 +222,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
-- id: d8
+- id: d9
   source: shiu1997henry
   via: null
   location: Table 1, p. 29
@@ -209,7 +248,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d9
+- id: d10
   source: kaneko1994partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -223,15 +262,17 @@ determinations:
     T_K: 298.15
   dg: -4.144
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d10
+  exclusion: pending
+- id: d11
   source: snider1985tropospheric
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -245,31 +286,34 @@ determinations:
     T_K: 298.15
   dg: -4.631
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -4.403
-  sigma: 0.111
+  value: -4.432
+  sigma: 0.098
   method: random_effects_hk
-  birge_ratio: 1.817
-  tau: 0.246
+  birge_ratio: 1.512
+  tau: 0.171
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 9
+  n: 7
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.50 kcal/mol with a placeholder uncertainty. 9 measurements were used, 7 of them read
-  in the original paper (Altschuh 1999, Butler 1935, Chao 2017, Hovorka 2002, Kim 2014, Rytting 1978, Shiu 1997).
-  They range from -4.74 to -3.73 kcal/mol. The combined value is -4.40 ± 0.11 kcal/mol.
+rationale: FreeSolv lists -4.50 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them read
+  in the original paper (Altschuh 1999, Butler 1935, Chao 2017, Fenclová 2007, Hovorka 2002, Rytting 1978, Shiu
+  1997). They range from -4.74 to -4.04 kcal/mol. The combined value is -4.43 ± 0.10 kcal/mol. 1 value far from
+  the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

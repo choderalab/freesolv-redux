@@ -34,6 +34,45 @@ determinations:
     date: '2026-12-28'
     note: See extractions/butler1935hydration.csv.
 - id: d2
+  source: fenclova2010temperature
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je901063s
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 73.9 at 283.15 K, 86.1 at 293.15 K, 89.2 at 293.15 K, 103 at 303.15 K,
+    104 at 303.15 K, 119 at 313.15 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 283.15
+      - 73.9
+    - - 293.15
+      - 86.1
+    - - 293.15
+      - 89.2
+    - - 303.15
+      - 103
+    - - 303.15
+      - 104
+    - - 313.15
+      - 119
+    psat_kPa_298:
+    - 0.8065
+    rel_sigma: 0.0303
+    compiler_rel_sigma: 0.05
+  dg: -4.437
+  sigma: 0.03
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from NIST WebBook Antoine fit (Butler).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d3
   source: merk1997sorption
   via: welke1998sorption
   location: Welke 1998, Table 1, p. 1101
@@ -58,7 +97,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
   exclusion: pending
-- id: d3
+- id: d4
   source: ruth2001interactions
   via: null
   location: Table 1, p. 2410
@@ -70,10 +109,10 @@ determinations:
     form: Kaw_cc
     value: 0.0017
     T_K: 310.15
-    compiler_rel_sigma: 0.15
+    compiler_rel_sigma: 0.5
     dlnH_dinvT_K: 8000.0
   dg: -4.37
-  sigma: 0.15
+  sigma: 0.308
   used: true
   reason: Read in the paper. Measured at 37 C, although the compilation lists the unchanged number at 25 C. Corrected
     to 25 C with the median of 3 temperature slopes listed by Sander (8000 K).
@@ -84,7 +123,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
-- id: d4
+- id: d5
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -97,8 +136,9 @@ determinations:
     value: 0.00148
     T_K: 310.15
     rel_sigma: 0.1
+    compiler_rel_sigma: 0.5
   dg: -4.316
-  sigma: 0.365
+  sigma: 0.474
   used: true
   reason: Read in the paper. Geometric mean of three pH values.
   duplicate_of: null
@@ -108,29 +148,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
-- id: d5
-  source: fenclova2010temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.1E-01 mol/(m3 Pa) at 298.15 K, temperature slope 8000 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.71
-    T_K: 298.15
-  dg: -4.428
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d6
   source: ruth2002influence
   via: sander2023compilation
@@ -159,10 +176,10 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -4.388
-  sigma: 0.106
+  value: -4.416
+  sigma: 0.095
   method: random_effects_hk
-  birge_ratio: 0.185
+  birge_ratio: 0.215
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -171,9 +188,9 @@ consensus:
   n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 4 measurements were used, 3 of them read
-  in the original paper (Butler 1935, van Ruth 2001, van Ruth 2002). They range from -4.43 to -4.32 kcal/mol. The
-  combined value is -4.39 ± 0.11 kcal/mol.
+rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Butler 1935, Fenclova 2010, van Ruth 2001, van Ruth 2002). They range from -4.44 to -4.32
+  kcal/mol. The combined value is -4.42 ± 0.10 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

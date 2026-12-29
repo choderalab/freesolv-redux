@@ -21,9 +21,9 @@ determinations:
     form: Kaw_cc
     value: 0.00017
     T_K: 298.15
-    compiler_rel_sigma: 0.27
+    compiler_rel_sigma: 0.5
   dg: -5.143
-  sigma: 0.16
+  sigma: 0.296
   used: false
   reason: Not used. Aliphatic amine measured in unbuffered water, where it is mostly ionized, so the value is too
     negative for the neutral molecule.
@@ -37,26 +37,35 @@ determinations:
   exclusion: physical
 - id: d2
   source: bernauer2006temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.2E+00 mol/(m3 Pa) at 298.15 K, temperature slope 7800 K
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je060136y
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 19 at 298.15 K, 29.1 at 313.15 K
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.2
-    T_K: 298.15
-  dg: -5.098
-  sigma: 0.35
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 19
+    - - 313.15
+      - 29.1
+    psat_kPa_298:
+    - 1.1977
+    - 1.1944
+    rel_sigma: 0.0526
+    compiler_rel_sigma: 0.05
+  dg: -5.158
+  sigma: 0.031
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from ThermoML (10.1016/j.tca.2015.03.016, 10.1016/j.jct.2011.08.009).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
 - id: d3
   source: amoore1978partition
   via: sander2023compilation
@@ -80,23 +89,24 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.846
-  sigma: 0.513
+  value: -4.985
+  sigma: 0.518
   method: random_effects_hk
-  birge_ratio: 0.979
-  tau: 0.0
+  birge_ratio: 1.494
+  tau: 0.296
   method_split: null
   floors_applied:
   - systematic
   tiers:
+  - A
   - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -4.59 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -5.10 to -4.59 kcal/mol. The combined value is
-  -4.85 ± 0.51 kcal/mol. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -4.59 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Bernauer 2006). They range from -5.16 to -4.59 kcal/mol. The combined value is -4.99 ±
+  0.52 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -105,3 +115,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

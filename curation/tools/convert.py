@@ -141,7 +141,8 @@ def dg_to_298(dg: float, T: float, dh_hyd_kcal: float | None) -> tuple[float, fl
 def dg_from_inputs(inp: dict, tier: str) -> tuple[float, float]:
     """Return (dG_hyd at 298.15 K in kcal/mol, sigma in kcal/mol) for one determination's `inputs`.
 
-    kind: henry | vp_solubility | dg
+    kind: henry | vp_solubility | gamma_inf | dg
+    gamma_inf takes gamma: [[T_K, value], ...] and psat_kPa_298: [independent vapor pressures at 298.15 K].
     Optional keys for all kinds:
       rel_sigma / rel_sigma_95   relative 1-sigma (or 95% half-width) of K or H, as stated by the source
       sigma_kcal / sigma_kcal_95 1-sigma (or 95% half-width) in kcal/mol, as stated by the source
@@ -188,6 +189,21 @@ def dg_from_inputs(inp: dict, tier: str) -> tuple[float, float]:
         if s_m > HIGH_SOLUBILITY_M and not inp.get("high_solubility_ok"):
             raise ValueError(f"solubility {s_m:.2f} M is not ideal-dilute; set high_solubility_ok and give the reason")
         kaw = p / (R_J * T) / (s_m * 1000.0)
+    elif kind == "gamma_inf":
+        # limiting activity coefficient (mole-fraction basis, pure-liquid reference) times the vapor pressure at 25 C
+        pts = sorted((float(t), float(g)) for t, g in inp["gamma"])
+        x = [1 / t - 1 / T0 for t, _ in pts]
+        y = [math.log(g) for _, g in pts]
+        mx, my = sum(x) / len(x), sum(y) / len(y)
+        sxx = sum((a - mx) ** 2 for a in x)
+        slope = sum((a - mx) * (b - my) for a, b in zip(x, y)) / sxx if pts[-1][0] - pts[0][0] > 4 else 0.0
+        ps = [float(p) for p in inp["psat_kPa_298"]]
+        p = math.exp(sum(math.log(v) for v in ps) / len(ps))
+        T = T0
+        kaw = kaw_cc("Hpx_atm", math.exp(my - slope * mx) * p * 1000.0 / ATM, T0)
+        gap = max(0.0, pts[0][0] - T0, T0 - pts[-1][0])
+        extra_phase = 0.01 * gap if gap > 0.5 else 0.0
+        extra_pair = 0.0
     elif kind == "dg":
         dg = float(inp["value"]) / (4.184 if inp.get("units", "kcal") == "kJ" else 1.0)
         ss = inp.get("standard_state", "1M/1M")
@@ -204,7 +220,7 @@ def dg_from_inputs(inp: dict, tier: str) -> tuple[float, float]:
         kaw = math.exp(dg / rt_kcal(T))
     else:
         raise ValueError(f"unknown kind {kind!r}")
-    if kind != "vp_solubility":
+    if kind not in ("vp_solubility", "gamma_inf"):
         extra_phase = extra_pair = 0.0
     if "neutral" in inp:  # apparent c_aq includes ions; neutral c_aq = f_neutral * apparent c_aq
         n = inp["neutral"]

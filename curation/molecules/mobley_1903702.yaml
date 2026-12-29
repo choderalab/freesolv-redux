@@ -34,6 +34,51 @@ determinations:
     date: '2026-12-28'
     note: See extractions/butler1935hydration.csv.
 - id: d2
+  source: fenclova2007temperature
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je600567z
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 17.9 at 283.15 K, 22.5 at 293.15 K, 22.6 at 293.15 K, 26.8 at 303.15 K,
+    30.8 at 313.15 K, 31.3 at 313.15 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 283.15
+      - 17.9
+    - - 293.15
+      - 22.5
+    - - 293.15
+      - 22.6
+    - - 303.15
+      - 26.8
+    - - 313.15
+      - 30.8
+    - - 313.15
+      - 31.3
+    psat_kPa_298:
+    - 2.34
+    - 2.3294
+    - 2.3801
+    - 2.4401
+    - 2.3397
+    - 2.4683
+    rel_sigma: 0.0311
+    compiler_rel_sigma: 0.05
+  dg: -4.604
+  sigma: 0.03
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from ThermoML (10.1016/j.jct.2009.04.005, 10.1021/je020110g, 10.1021/acs.jced.9b00102, 10.1021/je034197x, 10.1021/acs.jced.6b00576,
+    10.1021/acs.jced.7b00892).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d3
   source: merk1997sorption
   via: welke1998sorption
   location: Welke 1998, Table 1, p. 1101
@@ -58,7 +103,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
   exclusion: pending
-- id: d3
+- id: d4
   source: rytting1978thermodynamic
   via: null
   location: Table I, p. 616
@@ -82,7 +127,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
-- id: d4
+- id: d5
   source: snider1985tropospheric
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
@@ -97,19 +142,21 @@ determinations:
     T_K: 298.15
   dg: -4.687
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -4.632
-  sigma: 0.121
+  value: -4.608
+  sigma: 0.096
   method: random_effects_hk
-  birge_ratio: 0.252
+  birge_ratio: 0.055
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -118,9 +165,9 @@ consensus:
   n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.62 kcal/mol with a placeholder uncertainty. 3 measurements were used, 2 of them read
-  in the original paper (Butler 1935, Rytting 1978). They range from -4.69 to -4.61 kcal/mol. The combined value
-  is -4.63 ± 0.12 kcal/mol.
+rationale: FreeSolv lists -4.62 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Butler 1935, Fenclová 2007, Rytting 1978). They range from -4.62 to -4.60 kcal/mol. The
+  combined value is -4.61 ± 0.10 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

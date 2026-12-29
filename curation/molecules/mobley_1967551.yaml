@@ -88,6 +88,43 @@ determinations:
     note: See extractions/richon1985infinite.csv.
   exclusion: pending
 - id: d4
+  source: straver2005henry
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je0495942
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 4.08 at 298.13 K, 4.11 at 298.13 K, 4.13 at 298.13 K, 4.18 at 298.13 K,
+    4.14 at 298.15 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.13
+      - 4.08
+    - - 298.13
+      - 4.11
+    - - 298.13
+      - 4.13
+    - - 298.13
+      - 4.18
+    - - 298.15
+      - 4.14
+    psat_kPa_298:
+    - 119.2742
+    rel_sigma: 0.0233
+    compiler_rel_sigma: 0.05
+  dg: -3.336
+  sigma: 0.03
+  used: false
+  reason: Not used without a hydration constant. Vapor pressure at 25 C from ThermoML (10.1021/acs.jced.8b01196).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+  exclusion: pending
+- id: d5
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -113,7 +150,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
   exclusion: pending
-- id: d5
+- id: d6
   source: wieland2015temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -126,28 +163,6 @@ determinations:
     value: 0.17
     T_K: 298.15
   dg: -3.581
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d6
-  source: straver2005henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.1E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.11
-    T_K: 298.15
-  dg: -3.323
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -312,22 +327,21 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.444
-  sigma: 0.08
+  value: -3.459
+  sigma: 0.081
   method: random_effects_hk
-  birge_ratio: 1.137
-  tau: 0.098
+  birge_ratio: 1.185
+  tau: 0.115
   method_split: null
-  floors_applied:
-  - consensus_floor
+  floors_applied: []
   tiers:
   - A
-  n: 9
+  n: 8
 decision: pending_primary
 flags:
 - hydrates
-rationale: FreeSolv lists -3.50 kcal/mol with a placeholder uncertainty. 9 measurements were used, none of them
-  read in the original paper. They range from -3.81 to -3.06 kcal/mol. The combined value is -3.44 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -3.50 kcal/mol with a placeholder uncertainty. 8 measurements were used, none of them
+  read in the original paper. They range from -3.81 to -3.06 kcal/mol. The combined value is -3.46 ± 0.08 kcal/mol.
   This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
   FreeSolv describes. FreeSolv's value is kept until an original paper is read.
 open_questions:

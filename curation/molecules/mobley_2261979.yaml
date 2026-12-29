@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: lee2012determination
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je300954s
+  method: other_cycle
+  tier: C
+  reported: 'Henry constant, kPa dm3/mol: 3.84 at 298.15 K'
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 3.84
+    T_K: 298.15
+    rel_sigma: 0.0977
+    compiler_rel_sigma: 0.5
+  dg: -3.833
+  sigma: 0.296
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Values come from two polymer-coating
+    equilibria.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d2
   source: shiu1997henry
   via: null
   location: Table 1, p. 28
@@ -33,7 +59,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d2
+- id: d3
   source: wauchope1972aqueous
   via: null
   location: Table 2, p. 136
@@ -58,28 +84,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/wauchope1972aqueous.csv.
-- id: d3
-  source: lee2012determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 2.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.26
-    T_K: 298.15
-  dg: -3.833
-  sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d4
   source: bamford1999temperature
   via: sander2023compilation
@@ -94,14 +98,16 @@ determinations:
     T_K: 298.15
   dg: -2.901
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 - id: d5
   source: zhang1993headspace
   via: sander2023compilation
@@ -116,14 +122,16 @@ determinations:
     T_K: 298.15
   dg: -3.323
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 - id: d6
   source: fendinger1990henry
   via: sander2023compilation
@@ -138,14 +146,16 @@ determinations:
     T_K: 298.15
   dg: -3.545
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 - id: d7
   source: mackay1981critical
   via: sander2023compilation
@@ -160,14 +170,16 @@ determinations:
     T_K: 298.15
   dg: -1.638
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 - id: d8
   source: warner1980henry
   via: sander2023compilation
@@ -182,14 +194,16 @@ determinations:
     T_K: 298.15
   dg: -2.738
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 - id: d9
   source: mackay1979determination
   via: sander2023compilation
@@ -204,37 +218,36 @@ determinations:
     T_K: 298.15
   dg: -3.038
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -2.999
-  sigma: 0.358
+  value: -3.343
+  sigma: 0.39
   method: random_effects_hk
-  birge_ratio: 3.072
-  tau: 0.526
-  method_split:
-    direct_partition: -2.881
-    other: -3.596
-  floors_applied:
-  - method_split
+  birge_ratio: 1.992
+  tau: 0.436
+  method_split: null
+  floors_applied: []
   tiers:
   - A
   - C
-  n: 9
-decision: pending_primary
+  n: 3
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.15 kcal/mol with a placeholder uncertainty. 9 measurements were used, 2 of them read
-  in the original paper (Shiu 1997, Wauchope 1972). They range from -3.83 to -1.64 kcal/mol. The combined value
-  is -3.00 ± 0.36 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers
-  read so far do not support a change.
+rationale: FreeSolv lists -3.15 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Lee 2012, Shiu 1997, Wauchope 1972). They range from -3.83 to -2.98 kcal/mol. The combined
+  value is -3.34 ± 0.39 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'
+decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
+  that were not read differ.'

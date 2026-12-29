@@ -12,29 +12,30 @@ determinations:
 - id: d1
   source: ashworth1988air
   via: guthriesolv
-  location: Table 1 (Guthrie row); Sander type M, note 279
+  location: Table 1, pp. 28-29
   method: direct_partition
   tier: A
-  reported: 'H = 0.00065 atm m3 mol-1 at 25 C (Sander: Hscp 1.5e-2 mol m-3 Pa-1, 3900 K)'
+  reported: H = 0.00065 atm m3/mol at 25 C, COV 5.41% (EPICS headspace)
   inputs:
     kind: henry
     form: Hpc_atm_m3_mol
     value: 0.00065
     T_K: 298.15
+    rel_sigma: 0.0541
+    compiler_rel_sigma: 0.3
   dg: -2.15
-  sigma: 0.15
+  sigma: 0.178
   used: true
-  reason: EPICS measurement; Sander notes the data come from the Howe et al. (1987) report. Not read.
+  reason: 'EPICS measurement; Sander notes the data come from the Howe et al. (1987) report. Not read. Now read:
+    Read in the paper. The paper says the method is imprecise below 0.0015 and above 0.2 atm m3/mol, so a 30% floor
+    is used.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row: Ashworth 1988 Table 1, 0.00065 atm m3/mol, KWG, 25 C, measured. Sander row: 1.5e-2 mol m-3
-      Pa-1, 3900 K, type M, note 279 (data from Howe et al. 1987), which is consistent (1/(0.00065*101325) = 0.0152).
-      convert.py gives -2.150/0.150, which matches. Tier A (EPICS) agrees with sources.csv. The paper is paywalled
-      and was not read.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ashworth1988air.csv.
 - id: d2
   source: hovorka1997determination
   via: guthriesolv
@@ -167,59 +168,58 @@ determinations:
 - id: d6
   source: welke1998sorption
   via: sander2023compilation
-  location: Sander 2023 page, type M
+  location: Table 1, p. 1101
   method: direct_partition
   tier: A
-  reported: Hscp 1.3e-2 mol m-3 Pa-1 at 298.15 K
+  reported: air/water partition coefficient 3.1e-2 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.013
+    form: Kaw_cc
+    value: 0.031
     T_K: 298.15
+    compiler_rel_sigma: 0.1
   dg: -2.058
   sigma: 0.15
   used: true
-  reason: The abstract (index pages; the ACS page returned 403, read by verify-3) states that the air-water partition
+  reason: 'The abstract (index pages; the ACS page returned 403, read by verify-3) states that the air-water partition
     coefficients of 50 reference VOCs were measured directly at 25 C by static headspace GC (K_aw 1.94e-4 to 1.66).
     This supports tier A and 298.15 K. 1,2-Dibromoethane is not named in the abstract; the value is seen only in
-    Sander's two-figure entry (type M). Treated as in the chloropicrin record (mobley_2481002 d3, used). Not read.
+    Sander''s two-figure entry (type M). Treated as in the chloropicrin record (mobley_2481002 d3, used). Not read.
+    Now read: Read in the paper. Printed to two figures, so a 10% floor is used.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander: Welke et al. (1998) 1.3e-2, type M. convert.py gives -2.058/0.150, which matches. The abstract
-      (via index pages; the ACS page returned 403) says the authors measured air-water partition coefficients directly
-      at 25 C by static headspace GC (Kaw from 1.94e-4 to 1.66). This supports tier A on its own evidence. The reason
-      should cite this, not ''as in the chloropicrin record''.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/welke1998sorption.csv.
 - id: d7
   source: hiatt2013determination
   via: sander2023compilation
-  location: Sander 2023 page, type M
+  location: Table 2, p. 906
   method: other_cycle
   tier: C
-  reported: Hscp 1.7e-2 mol m-3 Pa-1 at 298.15 K (5500 K)
+  reported: HLC = 1.732 mol/(kg bar) at 298 K (U = 0.238)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.017
+    form: Hcp_mol_kg_atm
+    value: 1.755
     T_K: 298.15
-  dg: -2.217
-  sigma: 0.4
+    rel_sigma: 0.1374
+    compiler_rel_sigma: 0.5
+  dg: -2.226
+  sigma: 0.296
   used: true
   reason: 'Headspace method calibrated with internal standards of benchmark Henry constants: tier C per curation/README.md.
-    Not read.'
+    Not read. Now read: Read in the paper. Calibrated against averages from an earlier version of Sander''s compilation,
+    so not independent of other listed values; tier C with a 30% floor.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander: Hiatt (2013) 1.7e-2, 5500 K, type M. convert.py gives -2.217/0.400, which matches. Tier C (benchmark-calibrated
-      headspace) follows the README. However, the method field says direct_partition; ''other'' would be more accurate.
-      Tier C also conflicts with the existing records mobley_282648 and mobley_4364398, which use tier A for this
-      source.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
 - id: d8
   source: abraham1990thermodynamics
   via: guthriesolv
@@ -299,10 +299,10 @@ determinations:
     note: 'resolve-2: new determination, not used.'
   exclusion: pending
 consensus:
-  value: -2.161
-  sigma: 0.099
+  value: -2.154
+  sigma: 0.093
   method: random_effects_hk
-  birge_ratio: 0.404
+  birge_ratio: 0.453
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -312,13 +312,14 @@ consensus:
   n: 5
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv gives -2.33 +/- 0.60 kcal/mol from Rizzo et al. (2006), which matches the compiled log K_w =
-  1.71 of Abraham et al. (1990); its primary source is not known. Four direct air-water studies (EPICS, inert gas
-  stripping, static headspace, and the van 't Hoff fit of an EPICS headspace study) and one calibrated-headspace
+rationale: 'FreeSolv gives -2.33 +/- 0.60 kcal/mol from Rizzo et al. (2006), which matches the compiled log K_w
+  = 1.71 of Abraham et al. (1990); its primary source is not known. Four direct air-water studies (EPICS, inert
+  gas stripping, static headspace, and the van ''t Hoff fit of an EPICS headspace study) and one calibrated-headspace
   value give -2.06 to -2.26 kcal/mol; the exponential-saturator value is pending because it may repeat the inert-gas-stripping
-  value. The consensus is -2.16 +/- 0.10 kcal/mol, less negative than FreeSolv but well within its uncertainty,
-  so the value is revised within uncertainty with a much smaller sigma. A vapor pressure + solubility check is pending
-  because no measured vapor pressure near 25 C was read.
+  value. The consensus is -2.15 ± 0.09 kcal/mol, less negative than FreeSolv but well within its uncertainty, so
+  the value is revised within uncertainty with a much smaller sigma. A vapor pressure + solubility check is pending
+  because no measured vapor pressure near 25 C was read. Update of 2026-12-28: values from 3 sources were read in
+  the paper or its published data table; the combined value is now -2.15 ± 0.09 kcal/mol.'
 open_questions:
 - 'Khalfaoui & Newsham (1994, Fluid Phase Equilib. 98, 213): method and the 25 C value (4.44 MPa?) need the paper;
   Guthrie cites J. Chromatogr. A 688, 117 for the same rows.'

@@ -28,11 +28,33 @@ state of the gas; using a 1 atm gas standard state would shift every value by 1.
 4. Measurements are combined with a random-effects mean. Each measurement has a minimum uncertainty that depends on the
    kind of evidence, and values known only from a compilation get a larger one.
 5. A FreeSolv value changes only if papers that were read support the change. Otherwise it is kept, and the record says why.
+   - When two or more papers with sound methods were read, those papers set the value, and numbers known only from a
+     compilation are kept as a cross-check. This applies whether or not the result agrees with FreeSolv.
+   - Papers whose methods have shown consistent offsets can't justify a change alone, and have an uncertainty of at least
+     0.30 kcal/mol.
+   - A single value for one molecule read from an indirect method can't change a FreeSolv value.
+   - No change is made when the difference is smaller than the uncertainty of the combined value.
+   - The record counts as supported, with the value kept, when the combined value is within 0.1 kcal/mol of FreeSolv and a
+     paper that was read is within 0.2, or when the sound papers read average within 0.1 and only unread values differ.
+     Agreement with FreeSolv decides only whether the value is kept. It never decides which measurements are used.
 6. Each batch is reviewed by J. D. Chodera.
 
 The reading, second reading and checking were done with AI agents (Claude), under his direction.
 
 Two things are never used as evidence: calculated values, and agreement with the current FreeSolv value.
+
+Verification levels in the records:
+
+| Level | Meaning |
+|---|---|
+| `primary` | Read in the paper |
+| `transcription` | Read in a published copy of the paper's data table: NIST's ThermoML archive or an IUPAC Solubility Data Series sheet. The paper itself was not read |
+| `abstract` | Read in the paper's abstract |
+| `compilation` | Known only from a compilation |
+
+The first three can support a change. ThermoML values are used only as given in the paper's own units, because NIST's
+unit conversions could not be matched to print for two papers. They are in `extractions/thermoml2020.csv` and come from a
+scripted read of the NIST files, so they have not had a second reading against the papers.
 
 ## Known ways the literature goes wrong
 

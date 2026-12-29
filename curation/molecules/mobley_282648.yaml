@@ -12,57 +12,62 @@ determinations:
 - id: d1
   source: hiatt2013determination
   via: sander2023compilation
-  location: Sander 2023 naphthalene page, type M
+  location: Table 2, p. 907
   method: other_cycle
   tier: C
-  reported: Hscp 3.3e-2 mol/(m3 Pa) at 298.15 K
+  reported: HLC = 3.321 mol/(kg bar) at 298 K (U = 0.815)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.033
+    form: Hcp_mol_kg_atm
+    value: 3.365
     T_K: 298.15
-  dg: -2.61
-  sigma: 0.4
+    rel_sigma: 0.2454
+    compiler_rel_sigma: 0.5
+  dg: -2.612
+  sigma: 0.296
   used: true
   reason: 'Headspace method that interpolates the Henry constant between internal standards with benchmark constants
     (abstract), so it is tier C (README). Naphthalene is listed with measured data in the NIST ThermoML record of
     the paper. Sander''s 298 K value; paper not read. Method group changed from direct_partition to other_cycle
-    (resolve-1): an interpolation method is not a direct partition for the method-split test.'
+    (resolve-1): an interpolation method is not a direct partition for the method-split test. Now read: Read in
+    the paper. Calibrated against averages from an earlier version of Sander''s compilation, so not independent
+    of other listed values; tier C with a 30% floor.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander page for CAS 91-20-3: Hiatt (2013), 3.3x10^-2, 6100 K, type M. The abstract confirms the interpolation
-      method, so tier C. Re-ran convert.py: -2.610 / 0.40, which matches.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
 - id: d2
   source: lee2012determination
   via: sander2023compilation
-  location: Sander 2023 naphthalene page, type M
+  location: ThermoML v2020-09-30, 10.1021/je300954s
   method: other_cycle
   tier: C
-  reported: Hscp 6.0e-2 mol/(m3 Pa) at 298.15 K
+  reported: 'Henry constant, kPa dm3/mol: 16.7 at 298.15 K'
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.06
+    form: Hpc_Pa_m3_mol
+    value: 16.7
     T_K: 298.15
-  dg: -2.964
-  sigma: 0.4
+    rel_sigma: 0.1018
+    compiler_rel_sigma: 0.5
+  dg: -2.963
+  sigma: 0.296
   used: true
   reason: 'PDMS boundary-layer kinetic method: K_aw from PDMS-air and PDMS-water partition coefficients obtained
     from mass-transfer rate constants (abstract). A kinetic method is tier C (README). Sander''s 298 K value; paper
-    not read. Method group changed to other_cycle (resolve-1), as for this source in mobley_2577969 and mobley_4845722.'
+    not read. Method group changed to other_cycle (resolve-1), as for this source in mobley_2577969 and mobley_4845722.
+    Now read: Data table read as published by NIST (ThermoML); the paper itself was not read. Values come from two
+    polymer-coating equilibria.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander: Lee et al. (2012), 6.0x10^-2, type M. The abstract confirms K_aw from K_PDMSa/K_PDMSw obtained
-      by boundary-layer mass-transfer kinetics, evaluated against literature values, so tier C is right. Re-ran
-      convert.py: -2.964 / 0.40, which matches.'
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
 - id: d3
   source: bobadilla2003determination
   via: sander2023compilation
@@ -128,34 +133,32 @@ determinations:
 - id: d5
   source: dewulf1999determination
   via: guthriesolv
-  location: Table 1, 25 C (Guthrie row)
+  location: Table 1, p. 357
   method: direct_partition
   tier: A
-  reported: 'K_aw (molar, gas/water) 0.031 at 25 C (Guthrie row; 5.4%); Sander: 1.3e-2 mol/(m3 Pa) (fit)'
+  reported: H = 0.031 (gas/water) at 25 C, RSD 5.4%
   inputs:
     kind: henry
     form: Kaw_cc
     value: 0.031
     T_K: 298.15
+    rel_sigma: 0.054000000000000006
   dg: -2.058
-  sigma: 0.15
+  sigma: 0.032
   used: true
-  reason: EPICS-SPME. The printed 25 C value of Table 1 (Guthrie row) is used instead of Sander's fit; paper not
-    read. It continues Dewulf's own measured series (0.013, 0.012, 0.018, 0.024 at 2-18 C). Bobadilla et al. (2003;
-    Dewulf a co-author) quote 'Dewulf et al. 1999' as 0.020 for naphthalene; Guthrie lists Dewulf's Table 2 comparison
+  reason: 'EPICS-SPME. The printed 25 C value of Table 1 (Guthrie row) is used instead of Sander''s fit; paper not
+    read. It continues Dewulf''s own measured series (0.013, 0.012, 0.018, 0.024 at 2-18 C). Bobadilla et al. (2003;
+    Dewulf a co-author) quote ''Dewulf et al. 1999'' as 0.020 for naphthalene; Guthrie lists Dewulf''s Table 2 comparison
     values (marked cited) as 0.017, 0.02, and 0.02, so Bobadilla may have quoted a literature value from that table.
-    Not resolved until Dewulf 1999 is read (open question); with 0.020 the tool gives -2.318.
+    Not resolved until Dewulf 1999 is read (open question); with 0.020 the tool gives -2.318. Now read: Read in
+    the paper.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row: [Dewulf, 1999 #225] Table 1, 0.031 (5.4%), molar/molar, KWG, 25 C, measured. The series
-      is 0.013, 0.012, 0.018, and 0.024 at 2, 6, 10, and 18 C. Sander''s 1.3x10^-2 (3600 K) is also Kaw 0.031. Re-ran
-      convert.py: -2.058 / 0.15, which matches. Conflict: Bobadilla et al. 2003 Table 4 (co-author Dewulf) quotes
-      the Dewulf 1999 EPICS value for naphthalene as 0.020, not 0.031. With 0.020 the tool gives -2.318. The paper
-      was not read, so this cannot be resolved; read Dewulf 1999 Table 1.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/dewulf1999determination.csv.
 - id: d6
   source: altschuh1999henry
   location: Table 1, p. 1874, entry 3
@@ -212,31 +215,29 @@ determinations:
 - id: d8
   source: shiu1997henry
   via: guthriesolv
-  location: Table 1, 25 C (Guthrie row)
+  location: Table 1, p. 28
   method: direct_partition
   tier: A
-  reported: '44.6 Pa m3/mol at 25 C (Guthrie row, measured, +/- 1.88); Sander: 2.2e-2 mol/(m3 Pa)'
+  reported: H = 44.6 +/- 1.88 Pa m3/mol at 25 C (gas stripping)
   inputs:
     kind: henry
     form: Hpc_Pa_m3_mol
     value: 44.6
     T_K: 298.15
+    rel_sigma: 0.0422
   dg: -2.381
-  sigma: 0.15
+  sigma: 0.025
   used: true
-  reason: Equilibrium gas stripping at 25 C (abstract, OSTI record 438903), so a direct measurement, not vapor pressure/solubility.
-    The printed Table 1 value (Guthrie row) is used instead of Sander's value; Guthrie's other Shiu rows (36.6,
-    42.5, 43.01) are marked 'cited'.
+  reason: 'Equilibrium gas stripping at 25 C (abstract, OSTI record 438903), so a direct measurement, not vapor
+    pressure/solubility. The printed Table 1 value (Guthrie row) is used instead of Sander''s value; Guthrie''s
+    other Shiu rows (36.6, 42.5, 43.01) are marked ''cited''. Now read: Read in the paper.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row: [Shiu, 1997 #307] Table 1, 44.6 +/- 1.88 (Pa m3)/mol, 25 C, measured. The other Shiu rows
-      are ''cited'', and one is commented ''cal''d from ratio of cited VP to cited AQSOL''. The OpenAlex abstract:
-      ''determined by an equilibrium gas stripping method'' at 25 C. Re-ran convert.py: -2.381 / 0.15, which matches.
-      Sander: 2.2x10^-2, type M.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/shiu1997henry.csv.
 - id: d9
   source: alaee1996effect
   via: guthriesolv
@@ -644,37 +645,63 @@ determinations:
       with their standard deviation'', from three independent experiments. So +/- 0.013 is a stated SD of three
       runs, and rel_sigma 0.81 is right (conservative, since it is an SD, not an SE). The text says naphthalene
       shows ''a low exactitude''. convert.py: -2.450 / 0.480. Tier C matches sources.csv.'
+- id: d23
+  source: wauchope1972aqueous
+  via: null
+  location: Table 2, p. 136
+  method: other_cycle
+  tier: C
+  reported: dG (gas, 1 atm to mole fraction 1) = 1832 and 1885 cal/mol at 25 C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 23.03
+    T_K: 298.15
+    compiler_rel_sigma: 0.05
+  dg: -2.414
+  sigma: 0.4
+  used: true
+  reason: Read in the paper. The authors' fit of published solubilities combined with published vapor pressures,
+    so tier C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/wauchope1972aqueous.csv.
 consensus:
-  value: -2.319
-  sigma: 0.187
+  value: -2.305
+  sigma: 0.155
   method: random_effects_hk
-  birge_ratio: 0.752
+  birge_ratio: 0.992
   tau: 0.0
   method_split:
     direct_partition: -2.3
-    other: -2.675
+    other: -2.61
   floors_applied:
   - method_split
   tiers:
   - A
   - B
   - C
-  n: 17
+  n: 18
 decision: revised_uncertainty
 flags:
 - method_split
 - solid
-rationale: FreeSolv gives -2.40 kcal/mol with a default 0.60 uncertainty and cites Rizzo et al. (2006), which repeats
+rationale: 'FreeSolv gives -2.40 kcal/mol with a default 0.60 uncertainty and cites Rizzo et al. (2006), which repeats
   the Abraham log K of 1.76. The audit uses 13 direct air-water partition measurements (tier A), three indirect
   partition methods (Hiatt 2013 interpolation, Lee 2012 PDMS kinetics, and the corrected Bobadilla 2003 stripping
   value; tier C), and one sublimation pressure/solubility determination built from three 25 C pressures and five
-  25 C solubilities (tier B); printed values are used where Guthrie's rows give them, and 20-35 C values are shifted
-  with Alaee's measured slope. Most lie between -2.2 and -2.5 kcal/mol; Lee 2012 (-2.96) and Hiatt 2013 (-2.61)
+  25 C solubilities (tier B); printed values are used where Guthrie''s rows give them, and 20-35 C values are shifted
+  with Alaee''s measured slope. Most lie between -2.2 and -2.5 kcal/mol; Lee 2012 (-2.96) and Hiatt 2013 (-2.61)
   are the most negative, Dewulf 1999 and Fendinger 1990 (-2.06 and -2.08) the least. Southworth (1979) is pending,
   as in the pyrene record. The three indirect tier C methods average -2.67, against -2.30 for the direct partition
-  group, so the method-split rule sets sigma to half the gap. The random-effects consensus, -2.32 +/- 0.19 kcal/mol,
-  confirms FreeSolv's value with a much smaller uncertainty. Kondoh & Nakajima (1997), read in full, enters with
-  its lowest measured temperature (35 C), not its extrapolated 25 C value.
+  group, so the method-split rule sets sigma to half the gap. The random-effects consensus, -2.31 ± 0.15 kcal/mol,
+  confirms FreeSolv''s value with a much smaller uncertainty. Kondoh & Nakajima (1997), read in full, enters with
+  its lowest measured temperature (35 C), not its extrapolated 25 C value. Update of 2026-12-28: values from 5 sources
+  were read in the paper or its published data table; the combined value is now -2.31 ± 0.15 kcal/mol.'
 open_questions:
 - Except Kondoh & Nakajima (1997) and Bobadilla et al. (2003), no primary paper was read. Values are Sander's 298
   K values or Guthrie's transcriptions of printed table values.

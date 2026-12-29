@@ -79,37 +79,36 @@ determinations:
 - id: d3
   source: welke1998sorption
   via: sander2023compilation
-  location: Sander (2023) entry for CAS 76-06-2 (type M); method and temperature from the paper's abstract
+  location: Table 1, p. 1101
   method: direct_partition
   tier: A
-  reported: Hscp 4.0e-3 mol m-3 Pa-1 at the 298.15 K reference temperature (Sander, two significant figures)
+  reported: air/water partition coefficient 1.0e-1 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.004
+    form: Kaw_cc
+    value: 0.1
     T_K: 298.15
-  dg: -1.359
+    compiler_rel_sigma: 0.1
+  dg: -1.364
   sigma: 0.15
   used: true
-  reason: Third laboratory. The Welke et al. (1998) abstract (ACS figshare record and a mirror) says the authors
+  reason: 'Third laboratory. The Welke et al. (1998) abstract (ACS figshare record and a mirror) says the authors
     measured air-water partition coefficients of 50 reference VOCs directly at 25 °C by static headspace gas chromatography,
     from the slopes of linear isotherms, with K_aw from 1.94e-4 to 1.66. Chloropicrin (K_aw about 0.08) is inside
     that range. Sander (2023) attributes this chloropicrin value to Welke et al. with type M. The abstract does
-    not list the 50 compounds, so that chloropicrin was one of them rests on Sander's per-compound attribution.
+    not list the 50 compounds, so that chloropicrin was one of them rests on Sander''s per-compound attribution.
     The same evidence (abstract method plus Sander type M for the compound) is used for this source in the 1,2-dibromoethane
     record (mobley_1792062), where the verifier accepted it; the pyridine record (mobley_296847) still holds it
     pending, which is inconsistent (see resolution_log). The printed number in the paper is not read (paywalled).
-    Dropping this value moves the consensus by less than 0.05 kcal/mol.
+    Dropping this value moves the consensus by less than 0.05 kcal/mol. Now read: Read in the paper. Printed to
+    two figures, so a 10% floor is used.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-2 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander''s page for CAS 76-06-2 lists Welke et al. (1998) 4.0e-3 mol m-3 Pa-1, type M. The OpenAlex abstract
-      says 50 reference VOCs were partitioned at 25 °C by static headspace GC, with K_aw taken from the slopes of
-      linear isotherms. Chloropicrin is not named in the abstract, so the number is checked against Sander only.
-      Re-ran convert.py: -1.359 ± 0.150, which matches. Crossref matches (ES&T 32, 1099-1104).'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/welke1998sorption.csv.
 - id: d4
   source: suntio1988critical
   via: sander2023compilation
@@ -180,8 +179,10 @@ rationale: 'FreeSolv gives -1.45 ± 0.10 kcal/mol from the SAMPL1 compilation (G
   Worthington & Wade (2007) measurement, which is probably its origin (inferred, not traced). Three direct air-water
   determinations exist: Worthington & Wade (2007, abstract read), Kawamoto & Urano (1989, via Guthrie), and Welke
   et al. (1998, static headspace, via Sander). They give -1.46, -1.47, and -1.36 kcal/mol. The random-effects consensus,
-  -1.44 ± 0.10 kcal/mol, agrees with FreeSolv within 0.1 kcal/mol, so the rule gives confirmed. The value rests
-  mainly on Worthington & Wade; the two compilation-level values change it by less than 0.02 kcal/mol.'
+  -1.43 ± 0.10 kcal/mol, agrees with FreeSolv within 0.1 kcal/mol, so the rule gives confirmed. The value rests
+  mainly on Worthington & Wade; the two compilation-level values change it by less than 0.02 kcal/mol. Update of
+  2026-12-28: values from 1 source were read in the paper or its published data table; the combined value is now
+  -1.43 ± 0.10 kcal/mol.'
 open_questions:
 - The SAMPL1 supporting information (figshare 2865196) could not be downloaded (HTTP 403), so the source of the
   SAMPL1 value is not confirmed; traced_to is left empty.
@@ -210,10 +211,10 @@ provenance:
   date: '2026-12-07'
   verified_by: verify-2 (AI agent)
 consensus:
-  value: -1.439
-  sigma: 0.104
+  value: -1.434
+  sigma: 0.1
   method: random_effects_hk
-  birge_ratio: 0.352
+  birge_ratio: 0.386
   tau: 0.0
   method_split: null
   floors_applied: []

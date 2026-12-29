@@ -22,9 +22,9 @@ determinations:
     value: 0.00125
     T_K: 298.15
     rel_sigma: 0.112
-    compiler_rel_sigma: 0.1
+    compiler_rel_sigma: 0.5
   dg: -3.961
-  sigma: 0.066
+  sigma: 0.296
   used: false
   reason: Not used. Reference value taken from Allen 1998, not measured here.
   duplicate_of: null
@@ -36,6 +36,34 @@ determinations:
     note: See extractions/ji2008henry.csv.
   exclusion: pending
 - id: d2
+  source: martinez2012activity
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je2013878
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 570 at 313.15 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 313.15
+      - 570
+    psat_kPa_298:
+    - 0.1741
+    rel_sigma: 0.0526
+    compiler_rel_sigma: 0.05
+  dg: -4.285
+  sigma: 0.153
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from ThermoML (10.1021/je060406c).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d3
   source: souchon2004liquid
   via: null
   location: Table 2, p. 43
@@ -60,7 +88,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/souchon2004liquid.csv.
-- id: d3
+- id: d4
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -85,7 +113,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
-- id: d4
+- id: d5
   source: allou2011henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -99,15 +127,17 @@ determinations:
     T_K: 298.15
   dg: -3.956
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+  exclusion: pending
+- id: d6
   source: allen1998henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -121,15 +151,17 @@ determinations:
     T_K: 298.15
   dg: -4.009
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+  exclusion: pending
+- id: d7
   source: betterton1988henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -143,79 +175,9 @@ determinations:
     T_K: 298.15
   dg: -4.042
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d7
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.16
-    T_K: 298.15
-  dg: -3.545
-  sigma: 0.35
   used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
-    as a cross-check that conflicts with the measurements used.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d8
-  source: mackay1995illustrated
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.16
-    T_K: 298.15
-  dg: -3.545
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
-    as a cross-check that conflicts with the measurements used.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d9
-  source: hine1975structural
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.36
-    T_K: 298.15
-  dg: -4.025
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
-    as a cross-check that conflicts with the measurements used.'
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -224,27 +186,22 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -4.058
-  sigma: 0.08
+  value: -4.137
+  sigma: 0.097
   method: random_effects_hk
-  birge_ratio: 0.58
+  birge_ratio: 0.991
   tau: 0.0
   method_split: null
-  floors_applied:
-  - consensus_floor
+  floors_applied: []
   tiers:
   - A
-  n: 5
-decision: pending_primary
+  n: 3
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -4.02 kcal/mol with a placeholder uncertainty. 5 measurements were used, 2 of them read
-  in the original paper (Souchon 2004, Zhou 1990). They range from -4.14 to -3.96 kcal/mol. The combined value is
-  -4.06 ± 0.08 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because 3 vapor pressure/solubility
-  values (median -3.54) agree better with FreeSolv than with the measurements used, and the conflict is not explained.
-open_questions:
-- Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?
+rationale: FreeSolv lists -4.02 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Martinez 2012, Souchon 2004, Zhou 1990). They range from -4.29 to -3.98 kcal/mol. The combined
+  value is -4.14 ± 0.10 kcal/mol.
+open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: 3 vapor pressure/solubility values (median -3.54) agree better with
-  FreeSolv than with the measurements used, and the conflict is not explained.'

@@ -12,57 +12,56 @@ determinations:
 - id: d1
   source: butler1935hydration
   via: guthriesolv
-  location: Table IV (Guthrie row); Sander (2023) page for CAS 75-65-0, type M
+  location: Table IV, p. 283
   method: direct_partition
   tier: A
-  reported: p/x = 503 mmHg at 25 °C (Guthrie row); Sander gives 8.3e-1 mol m-3 Pa-1
+  reported: p/N = 503 mmHg per mole fraction at 25 C (vapor pressure of dilute solution)
   inputs:
     kind: henry
     form: Hpx_atm
-    value: 0.66184
+    value: 0.6618
     T_K: 298.15
+    compiler_rel_sigma: 0.07
   dg: -4.517
   sigma: 0.15
   used: true
-  reason: Measured value (Sander type M); the title says free energies of hydration of alcohols, probably from partial
-    vapor pressures over dilute solutions. 503 mmHg was converted by hand to 0.66184 atm (divided by 760). Sander's
-    0.83 mol m-3 Pa-1 agrees. The Guthrie ±10% is a compiler value and is not used. Not read.
+  reason: 'Measured value (Sander type M); the title says free energies of hydration of alcohols, probably from
+    partial vapor pressures over dilute solutions. 503 mmHg was converted by hand to 0.66184 atm (divided by 760).
+    Sander''s 0.83 mol m-3 Pa-1 agrees. The Guthrie ±10% is a compiler value and is not used. Not read. Now read:
+    Read in the paper. The paper allows an error of 40 cal/mol (7%).'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-4 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row: Butler 1935 #155, Table IV, 503 mmHg/mf, 10%, KWG 25, measured. The same table gives a calculated
-      VP of 42.41 mmHg, which implies gamma_inf of about 11.9, in line with the Kojima 25 °C review value. Sander:
-      Butler et al. (1935), type M, 0.83. convert.py with Hpx_atm 503/760 gives -4.517. DOI is OK (J. Chem. Soc.
-      1935, 280).'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935hydration.csv.
 - id: d2
   source: rytting1978thermodynamic
   via: guthriesolv
-  location: Table 1 (Guthrie row); Sander (2023), type M
+  location: Table I, p. 616
   method: direct_partition
   tier: A
-  reported: p/x = 547 mmHg at 25 °C (Guthrie row); Sander gives 7.6e-1 mol m-3 Pa-1
+  reported: H = 547 mmHg per mole fraction at 25 C
   inputs:
     kind: henry
     form: Hpx_atm
-    value: 0.71974
+    value: 0.7197
     T_K: 298.15
+    compiler_rel_sigma: 0.1
   dg: -4.467
   sigma: 0.15
   used: true
-  reason: Measured value (Sander type M; Guthrie 'measured'). 547 mmHg was converted by hand to 0.71974 atm. Sander's
-    0.76 agrees. Not read; the apparatus was not confirmed.
+  reason: 'Measured value (Sander type M; Guthrie ''measured''). 547 mmHg was converted by hand to 0.71974 atm.
+    Sander''s 0.76 agrees. Not read; the apparatus was not confirmed. Now read: Read in the paper. No uncertainty
+    is stated, so a 10% floor is used.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-4 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row: Rytting 1978, Table 1, 547 mmHg/mf, 14%, 25 °C, measured; VP 42.4 mmHg cited. Sander type
-      M 0.76. convert.py gives -4.467. Crossref confirms J. Pharm. Sci. 67(5), 615-618 (1978). Sander''s reference
-      list prints volume 69, which is wrong; sources.csv has 67, which is correct.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/rytting1978thermodynamic.csv.
 - id: d3
   source: snider1985tropospheric
   via: guthriesolv
@@ -183,30 +182,30 @@ determinations:
 - id: d7
   source: hiatt2013determination
   via: sander2023compilation
-  location: Sander (2023) page for CAS 75-65-0, type M, 7900 K
+  location: Table 2, p. 907
   method: other_cycle
   tier: C
-  reported: Hscp 1.4 mol m-3 Pa-1 at 298.15 K
+  reported: HLC = 143.2 mol/(kg bar) at 298 K (U = 73.4)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.4
+    form: Hcp_mol_kg_atm
+    value: 145.1
     T_K: 298.15
-  dg: -4.83
-  sigma: 0.4
+    rel_sigma: 0.5126
+    compiler_rel_sigma: 0.5
+  dg: -4.842
+  sigma: 0.304
   used: true
-  reason: Headspace method calibrated with internal standards of benchmark Henry constants (title), so tier C under
-    the README. Not read.
+  reason: 'Headspace method calibrated with internal standards of benchmark Henry constants (title), so tier C under
+    the README. Not read. Now read: Read in the paper. Calibrated against averages from an earlier version of Sander''s
+    compilation, so not independent of other listed values; tier C with a 30% floor.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-4 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander: Hiatt (2013), type M, 1.4 mol m-3 Pa-1, 7900 K. convert.py gives -4.830 with sigma 0.40 (tier
-      C). Tier C follows the README''s named example (calibration against internal standards with benchmark Henry
-      constants). The repo''s sources.csv tier column for hiatt2013determination is currently blank; the proposed
-      row sets C. DOI is OK (J. Chem. Eng. Data 58(4), 902-908).'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
 - id: d8
   source: fenclova2007temperature
   via: sander2023compilation
@@ -274,48 +273,46 @@ determinations:
 - id: d11
   source: fenclova2007temperature
   via: null
-  location: NIST TRC ThermoML record for doi 10.1021/je600567z, data set 13 ('headspace analysis', tert-butanol
-    in water); Guthrie row Table 2 (13.1 ± 0.4 at 26 °C, measured)
+  location: ThermoML v2020-09-30, 10.1021/je600567z
   method: direct_partition
   tier: A
-  reported: limiting activity coefficient 13.1 at 299.15 K (ThermoML expanded uncertainty 0.8; Guthrie ± 0.4); also
-    14.4 at 303.15 K and 16.9 at 313.15 K in the same set
+  reported: limiting activity coefficient 13.1 at 299.15 K, 14.4 at 303.15 K, 16.9 at 313.15 K
   inputs:
-    kind: henry
-    form: Hpx_atm
-    value: 0.7667
-    T_K: 299.15
-    dlnH_dinvT_K: 7700
-  dg: -4.481
-  sigma: 0.15
+    kind: gamma_inf
+    gamma:
+    - - 299.15
+      - 13.1
+    - - 303.15
+      - 14.4
+    - - 313.15
+      - 16.9
+    psat_kPa_298:
+    - 5.8878
+    - 5.5217
+    rel_sigma: 0.0312
+    compiler_rel_sigma: 0.05
+  dg: -4.459
+  sigma: 0.031
   used: true
-  reason: The authors' own headspace measurement nearest 298 K. H (p/x) = gamma_inf x p0 = 13.1 x 5.931 kPa = 77.69
-    kPa = 0.7667 atm (hand conversion). p0 at 299.15 K is from the NIST WebBook Antoine fit of Brown, Fock, et al.
-    (1969), log10(P/bar) = 4.49774 - 1174.869/(T - 93.92), extrapolated 13.5 K below its 312.66-355.56 K range;
-    the pressure the authors used to derive gamma_inf is not known. tert-Butanol is liquid at 299.15 K (triple point
-    298.96-298.97 K, NIST WebBook), so no supercooled-liquid correction is needed. The 1 K shift uses Sander's slope
-    for this paper's evaluation (7700 K). The tier default covers the 3-6% gamma_inf uncertainty and the p0 extrapolation.
-    This is independent of the recommended correlation (d8), which pools these and literature data.
+  reason: 'The authors'' own headspace measurement nearest 298 K. H (p/x) = gamma_inf x p0 = 13.1 x 5.931 kPa =
+    77.69 kPa = 0.7667 atm (hand conversion). p0 at 299.15 K is from the NIST WebBook Antoine fit of Brown, Fock,
+    et al. (1969), log10(P/bar) = 4.49774 - 1174.869/(T - 93.92), extrapolated 13.5 K below its 312.66-355.56 K
+    range; the pressure the authors used to derive gamma_inf is not known. tert-Butanol is liquid at 299.15 K (triple
+    point 298.96-298.97 K, NIST WebBook), so no supercooled-liquid correction is needed. The 1 K shift uses Sander''s
+    slope for this paper''s evaluation (7700 K). The tier default covers the 3-6% gamma_inf uncertainty and the
+    p0 extrapolation. This is independent of the recommended correlation (d8), which pools these and literature
+    data. Now read: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure
+    at 25 C from ThermoML (10.1016/j.fluid.2004.10.022, 10.1021/je060359o).'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'I re-read the NIST TRC ThermoML XML for 10.1021/je600567z. Set 13, 2-methylpropan-2-ol + water, activity
-      coefficient, ''headspace analysis'': 13.1 at 299.15 K (uncertainty 0.8), 14.4 at 303.15 K and 16.9 at 313.15
-      K. The Guthrie Table 2 row gives 13.1 ± 0.4 at 26 °C, measured. On the NIST WebBook page I confirmed the triple
-      points of 298.96 and 298.97 K (Wilhoit 1985, Oetting 1963) and the Antoine fit of Brown, Fock et al. (1969):
-      312.66-355.56 K, A 4.49774, B 1174.869, C −93.92. That fit gives p0(299.15 K) = 5.9305 kPa, so H = 13.1 ×
-      5.9305 kPa = 77.69 kPa = 0.7667 atm. convert.py with dlnH_dinvT_K 7700 gives −4.481 and σ 0.15, which matches.
-      The 7700 K is Sander''s slope for the Fenclová entry (type V). Cross-check of p0: the Butler 25 °C vapor pressure
-      quoted in the earlier d1 note (42.41 mmHg = 5.654 kPa), shifted to 299.15 K with NIST''s ΔvapH 44.2 kJ/mol,
-      gives about 6.00 kPa, within about 1.2% of 5.93 kPa (about 0.007 kcal/mol). Tier A (headspace, direct_partition)
-      matches sources.csv. Limitation: the ThermoML file does not say whether the headspace method was absolute
-      or relative.'
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
 flags:
 - concentration_dependent
-rationale: FreeSolv gives -4.47 ± 0.60 kcal/mol from Rizzo et al. (2006), which is Abraham et al.'s (1990) compiled
+rationale: 'FreeSolv gives -4.47 ± 0.60 kcal/mol from Rizzo et al. (2006), which is Abraham et al.''s (1990) compiled
   log Kw 3.28 converted to 1 M/1 M. Six direct air-water measurements (Butler et al. 1935, Rytting et al. 1978,
   Snider & Dawson 1985, Merk & Riederer 1997, Altschuh et al. 1999, and the headspace value of Fenclová et al. 2007)
   and one calibrated headspace study (Hiatt 2013) span -4.83 to -4.41 kcal/mol and agree within their uncertainties.
@@ -323,7 +320,8 @@ rationale: FreeSolv gives -4.47 ± 0.60 kcal/mol from Rizzo et al. (2006), which
   is -4.51 ± 0.09 kcal/mol, close to the critical evaluation of Fenclová et al. (-4.50). The value moves by only
   0.04 kcal/mol, but the uncertainty shrinks from 0.60, so the rule gives revised_uncertainty. tert-Butanol self-associates
   in water above a few mM (Koga 1995), so only dilute-solution values describe the hydration free energy; the papers
-  were not read to confirm their concentrations.
+  were not read to confirm their concentrations. Update of 2026-12-28: values from 4 sources were read in the paper
+  or its published data table; the combined value is now -4.52 ± 0.08 kcal/mol.'
 open_questions:
 - Read the primary papers to confirm each value, its temperature, and the solute concentrations; Koga (1995) found
   deviations from Henry's law above 3.8 mM.
@@ -365,13 +363,14 @@ provenance:
   date: '2026-12-07'
   verified_by: verify-3 (AI agent)
 consensus:
-  value: -4.54
-  sigma: 0.082
+  value: -4.519
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.546
+  birge_ratio: 0.681
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
   - C

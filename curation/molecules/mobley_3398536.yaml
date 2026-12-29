@@ -12,34 +12,32 @@ determinations:
 - id: d1
   source: li1993measurement
   via: sander2023compilation
-  location: Sander 2023 iodobenzene page, type M
+  location: Table III, p. 1448
   method: other_cycle
   tier: C
-  reported: Hscp 7.6e-3 mol m-3 Pa-1 at 298.15 K
+  reported: log K (gas to water) = 1.275 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0076
+    form: Kwa_cc
+    value: 18.84
     T_K: 298.15
+    compiler_rel_sigma: 0.1
   dg: -1.74
   sigma: 0.4
   used: true
-  reason: Headspace GC measures the water-hexadecane partition coefficient, which is combined with a gas-hexadecane
+  reason: 'Headspace GC measures the water-hexadecane partition coefficient, which is combined with a gas-hexadecane
     partition coefficient to give the gas-water value (method from abstract fragments on index pages), so tier C.
-    The iodobenzene number is seen only in Sander's two-figure entry. The source of the gas-hexadecane value is
-    not stated in what was read; if it is Abraham's compiled L16, d1 is partly dependent on the data behind FreeSolv's
-    value. Not read.
+    The iodobenzene number is seen only in Sander''s two-figure entry. The source of the gas-hexadecane value is
+    not stated in what was read; if it is Abraham''s compiled L16, d1 is partly dependent on the data behind FreeSolv''s
+    value. Not read. Now read: Read in the paper. Indirect: measured water-hexadecane partitioning combined with
+    gas-hexadecane values from elsewhere, so tier C with a 10% floor.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander: Li & Carr (1993) 7.6e-3, type M (two significant figures). convert.py gives -1.740/0.400, which
-      matches. Abstract fragments (web index) confirm the method: a headspace water-hexadecane partition combined
-      with a gas-hexadecane log K16, so tier C is right. The abstract does not give the iodobenzene number, so the
-      level is compilation. The source of the K16 value is not stated. It may be Abraham''s compiled L16, which
-      would make this value partly dependent on the same data set as d4.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/li1993measurement.csv.
 - id: d2
   source: vesala1974thermodynamics
   via: guthriesolv
@@ -160,7 +158,7 @@ determinations:
   exclusion: duplicate
 consensus:
   value: -1.737
-  sigma: 0.504
+  sigma: 0.498
   method: random_effects_hk
   birge_ratio: 0.009
   tau: 0.0
@@ -170,15 +168,16 @@ consensus:
   - B
   - C
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv gives -1.74 +/- 0.60 kcal/mol from Rizzo et al. (2006), consistent with the compiled log K_w
+rationale: 'FreeSolv gives -1.74 +/- 0.60 kcal/mol from Rizzo et al. (2006), consistent with the compiled log K_w
   = 1.28 of Abraham et al. (1990). No direct air-water measurement was found. A headspace water-hexadecane cycle
   (Li & Carr 1993, tier C) gives -1.74, and one vapor pressure + solubility determination (the transpiration vapor-pressure
   fit of Verevkin et al. 2015 with the solubilities of Vesala et al. 1974 and Tewari et al. 1982) gives -1.74. The
-  consensus, -1.74 +/- 0.50 kcal/mol, confirms the FreeSolv value. Its uncertainty is larger than in the previous
+  consensus, -1.74 ± 0.50 kcal/mol, confirms the FreeSolv value. Its uncertainty is larger than in the previous
   record (0.29) because the two shared-vapor-pressure cycles now count as one determination, and two determinations
-  get a wide Student t multiplier.
+  get a wide Student t multiplier. Update of 2026-12-28: values from 1 source were read in the paper or its published
+  data table; the combined value is now -1.74 ± 0.50 kcal/mol.'
 open_questions:
 - 'Li & Carr (1993): confirm the method (hexadecane cycle), the gas-water value, and the source of the gas-hexadecane
   partition coefficient (if Abraham''s L16, d1 is partly dependent on the data behind FreeSolv).'

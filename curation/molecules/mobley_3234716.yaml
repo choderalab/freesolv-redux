@@ -47,10 +47,10 @@ determinations:
     value: 856.0
     T_K: 300.15
     rel_sigma: 0.0906
-    compiler_rel_sigma: 0.2
+    compiler_rel_sigma: 0.5
     dlnH_dinvT_K: 3072.0
   dg: -0.671
-  sigma: 0.119
+  sigma: 0.298
   used: true
   reason: Read in the paper.
   duplicate_of: null
@@ -72,9 +72,9 @@ determinations:
     form: Hpc_atm_m3_mol
     value: 0.007692
     T_K: 298.15
-    compiler_rel_sigma: 0.2
+    compiler_rel_sigma: 0.5
   dg: -0.686
-  sigma: 0.15
+  sigma: 0.296
   used: true
   reason: Read in the paper. The three ways of evaluating the same vials disagree for this group of compounds, so
     a 20% floor is used.
@@ -157,6 +157,41 @@ determinations:
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
 - id: d7
+  source: nist2020thermoml
+  via: null
+  location: ThermoML v2020-09-30, vapor pressures and solubilities of 10.1016/j.jct.2013.08.001
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.2291 mol/dm3 and vapor pressure 1.1475, 1.117, 1.2498, 1.2482 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 1.1475
+    - 1.117
+    - 1.2498
+    - 1.2482
+    P_units: kPa
+    P_T_K: 298.15
+    S:
+    - 0.229135
+    S_units: M
+    S_T_K: 298.15
+  dg: -3.655
+  sigma: 0.352
+  used: false
+  reason: 'Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML
+    (10.1016/j.fluid.2014.03.003, 10.1016/j.jct.2004.01.001, 10.1021/je050523s, 10.1021/je800091s). Solubilities
+    more than 30% from the median are left out. Set aside: it lies far from the other measurements, and the cause
+    is not known.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+  exclusion: pending
+- id: d8
   source: park1997water
   via: null
   location: Tables 2, 3 and 5, pp. 917-919
@@ -180,7 +215,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/park1997water.csv.
-- id: d8
+- id: d9
   source: ryu1999rapid
   via: null
   location: Tables 2 and 3, p. 299
@@ -205,7 +240,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ryu1999rapid.csv.
-- id: d9
+- id: d10
   source: wauchope1972aqueous
   via: null
   location: Table 2, p. 136
@@ -230,7 +265,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/wauchope1972aqueous.csv.
-- id: d10
+- id: d11
   source: schwardt2021henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -244,15 +279,17 @@ determinations:
     T_K: 298.15
   dg: -0.538
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d11
+  exclusion: pending
+- id: d12
   source: li2008dynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -266,15 +303,17 @@ determinations:
     T_K: 298.15
   dg: -0.737
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d12
+  exclusion: pending
+- id: d13
   source: lin2006temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -288,15 +327,17 @@ determinations:
     T_K: 298.15
   dg: -0.816
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d13
+  exclusion: pending
+- id: d14
   source: bobadilla2003determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -310,15 +351,17 @@ determinations:
     T_K: 298.15
   dg: -0.949
   sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d14
+  exclusion: pending
+- id: d15
   source: mcintosh2000modelling
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -332,15 +375,17 @@ determinations:
     T_K: 298.15
   dg: -0.301
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d15
+  exclusion: pending
+- id: d16
   source: dohnal1999exponential
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -354,15 +399,17 @@ determinations:
     T_K: 298.15
   dg: -0.778
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d16
+  exclusion: pending
+- id: d17
   source: dewulf1995henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -376,15 +423,17 @@ determinations:
     T_K: 298.15
   dg: -0.852
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d17
+  exclusion: pending
+- id: d18
   source: zhang1993headspace
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -398,15 +447,17 @@ determinations:
     T_K: 298.15
   dg: -0.852
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d18
+  exclusion: pending
+- id: d19
   source: bissonette1990henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -420,15 +471,17 @@ determinations:
     T_K: 298.15
   dg: -0.646
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d19
+  exclusion: pending
+- id: d20
   source: sanemasa1982solubility
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -442,15 +495,17 @@ determinations:
     T_K: 298.15
   dg: -0.693
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d20
+  exclusion: pending
+- id: d21
   source: sato1979partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -464,15 +519,17 @@ determinations:
     T_K: 298.15
   dg: -0.245
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d21
+  exclusion: pending
+- id: d22
   source: wasik1970chromatographic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -486,38 +543,38 @@ determinations:
     T_K: 298.15
   dg: -1.031
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 8 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -0.694
+  value: -0.708
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.984
+  birge_ratio: 0.409
   tau: 0.0
   method_split:
-    direct_partition: -0.689
-    other: -0.81
+    direct_partition: -0.701
+    other: -0.741
   floors_applied:
-  - method_split
   - consensus_floor
   tiers:
   - A
   - C
-  n: 21
-decision: pending_primary
+  n: 9
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.80 kcal/mol with a placeholder uncertainty. 21 measurements were used, 9 of them read
+rationale: FreeSolv lists -0.80 kcal/mol with a placeholder uncertainty. 9 measurements were used, 9 of them read
   in the original paper (Ashworth 1988, Hansen 1993, Kim 2014, Kondoh 1997, Li 1993, Li 1993, Park 1997, Ryu 1999,
-  Wauchope 1972). They range from -1.03 to -0.24 kcal/mol. The combined value is -0.69 ± 0.08 kcal/mol. FreeSolv's
-  value is kept until more of the original papers are read, because the papers read so far do not support a change.
+  Wauchope 1972). They range from -0.81 to -0.57 kcal/mol. The combined value is -0.71 ± 0.08 kcal/mol. 1 value
+  far from the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'

@@ -12,32 +12,33 @@ determinations:
 - id: d1
   source: hiatt2013determination
   via: sander2023compilation
-  location: Sander 2023 iodomethane page, type M
+  location: Table 2, p. 906
   method: other_cycle
   tier: C
-  reported: Hscp 1.8e-3 mol/(m3 Pa) at 298.15 K
+  reported: HLC = 0.1815 mol/(kg bar) at 298 K (U = 0.026)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0018
+    form: Hcp_mol_kg_atm
+    value: 0.1839
     T_K: 298.15
-  dg: -0.886
-  sigma: 0.4
+    rel_sigma: 0.1433
+    compiler_rel_sigma: 0.5
+  dg: -0.889
+  sigma: 0.296
   used: true
-  reason: Headspace method that interpolates the Henry constant between internal standards with benchmark constants
+  reason: 'Headspace method that interpolates the Henry constant between internal standards with benchmark constants
     (abstract), so it is tier C (README). Method group changed from direct_partition to other_cycle (resolve-1),
     as for the same source in mobley_282648, so that the method-split test does not count it as a direct partition.
-    Iodomethane is one of the analytes with measured data in the NIST ThermoML record of the paper. Sander's 298
-    K value; the paper was not read.
+    Iodomethane is one of the analytes with measured data in the NIST ThermoML record of the paper. Sander''s 298
+    K value; the paper was not read. Now read: Read in the paper. Calibrated against averages from an earlier version
+    of Sander''s compilation, so not independent of other listed values; tier C with a 30% floor.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander page for CAS 74-88-4: Hiatt (2013), 1.8x10^-3, 3200 K, type M. The OpenAlex abstract confirms
-      that the method interpolates from compounds with known constants, so tier C is right (sources.csv C). Re-ran
-      convert.py: -0.886 / 0.40, which matches.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hiatt2013determination.csv.
 - id: d2
   source: gan1996degradation
   via: sander2023compilation
@@ -345,7 +346,7 @@ determinations:
       14.2 g/L at 0-30 C.'
 consensus:
   value: -0.899
-  sigma: 0.085
+  sigma: 0.083
   method: random_effects_hk
   birge_ratio: 0.252
   tau: 0.0
@@ -356,16 +357,17 @@ consensus:
   - B
   - C
   n: 7
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv gives -0.89 kcal/mol with a default 0.60 uncertainty and cites Rizzo et al. (2006); the value
+rationale: 'FreeSolv gives -0.89 kcal/mol with a default 0.60 uncertainty and cites Rizzo et al. (2006); the value
   matches the compiled vapor pressure/solubility value of Abraham (1984). Five air-water partition studies classified
   by Sander as measured (1953-1996, tier A; the pure-water medium and, for Swain & Thornton and Gan & Yates, the
-  method are not confirmed from the papers), the Hiatt (2013) interpolation method (tier C), and Rex's (1906) solubility
-  combined with Thompson & Linnett's (1936) vapor pressure (tier B) range from -0.95 to -0.81 kcal/mol. The two
+  method are not confirmed from the papers), the Hiatt (2013) interpolation method (tier C), and Rex''s (1906) solubility
+  combined with Thompson & Linnett''s (1936) vapor pressure (tier B) range from -0.95 to -0.81 kcal/mol. The two
   20-21 C values are shifted with a measured slope for iodomethane. Hunter-Smith (1983) repeats Balls (1980) and
   is counted once; the seawater values are excluded. The random-effects mean, -0.90 +/- 0.08 kcal/mol, confirms
-  FreeSolv's value and supports a much smaller uncertainty.
+  FreeSolv''s value and supports a much smaller uncertainty. Update of 2026-12-28: values from 1 source were read
+  in the paper or its published data table; the combined value is now -0.90 ± 0.08 kcal/mol.'
 open_questions:
 - All partition values except Glew & Moelwyn-Hughes (printed value via Guthrie) are Sander's 298.15 K values (two
   significant figures, about +/- 0.03 kcal/mol rounding); no primary paper was read (paywalled or a thesis).

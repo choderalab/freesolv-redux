@@ -22,9 +22,9 @@ determinations:
     value: 0.4514
     T_K: 298.15
     rel_sigma: 0.092
-    compiler_rel_sigma: 0.3
+    compiler_rel_sigma: 0.5
   dg: -1.421
-  sigma: 0.178
+  sigma: 0.296
   used: true
   reason: Read in the paper. Calibrated against averages from an earlier version of Sander's compilation, so not
     independent of other listed values; tier C with a 30% floor.
@@ -47,9 +47,9 @@ determinations:
     form: Hpc_atm_m3_mol
     value: 0.003704
     T_K: 298.15
-    compiler_rel_sigma: 0.2
+    compiler_rel_sigma: 0.5
   dg: -1.119
-  sigma: 0.15
+  sigma: 0.296
   used: true
   reason: Read in the paper. The three ways of evaluating the same vials disagree for this group of compounds, so
     a 20% floor is used.
@@ -122,14 +122,16 @@ determinations:
     T_K: 298.15
   dg: -1.263
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 - id: d6
   source: bissonette1990henry
   via: sander2023compilation
@@ -144,14 +146,16 @@ determinations:
     T_K: 298.15
   dg: -1.169
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 - id: d7
   source: sato1979partition
   via: sander2023compilation
@@ -167,33 +171,34 @@ determinations:
     dlnH_dinvT_K: 4200.0
   dg: -1.205
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander's
-    web page; corrected with the median of 5 listed temperature slopes (4200 K).
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
+    web page; corrected with the median of 5 listed temperature slopes (4200 K). Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -1.202
-  sigma: 0.08
+  value: -1.19
+  sigma: 0.097
   method: random_effects_hk
-  birge_ratio: 0.867
-  tau: 0.0
+  birge_ratio: 1.02
+  tau: 0.036
   method_split: null
-  floors_applied:
-  - consensus_floor
+  floors_applied: []
   tiers:
   - A
   - C
-  n: 7
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 7 measurements were used, 4 of them read
+rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
   in the original paper (Hiatt 2013, Kim 2014, Kondoh 1997, Welke 1998). They range from -1.42 to -1.09 kcal/mol.
-  The combined value is -1.20 ± 0.08 kcal/mol.
+  The combined value is -1.19 ± 0.10 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

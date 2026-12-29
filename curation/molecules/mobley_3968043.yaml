@@ -12,36 +12,33 @@ determinations:
 - id: d1
   source: hawthorne1985organic
   via: guthriesolv
-  location: Table III (Guthrie row); Sander (2023) page for CAS 120-92-3, type M
+  location: Table III, p. 995
   method: direct_partition
   tier: A
-  reported: H = 1.20E-05 atm m3 mol-1 at 25 °C (Guthrie row, ± 50%); Sander gives 8.2e-1 mol m-3 Pa-1
+  reported: H = 1.2 x 10^-5 atm m3/mol at 25 C in distilled water (gas stripping)
   inputs:
     kind: henry
     form: Hpc_atm_m3_mol
     value: 1.2e-05
     T_K: 298.15
-    compiler_rel_sigma: 0.5
+    rel_sigma: 0.07
+    compiler_rel_sigma: 0.1
   dg: -4.515
-  sigma: 0.296
+  sigma: 0.059
   used: true
-  reason: Gas-stripping method modified to measure several Henry's law constants at once (OSTI abstract). Sander's
+  reason: 'Gas-stripping method modified to measure several Henry''s law constants at once (OSTI abstract). Sander''s
     0.82 mol m-3 Pa-1 agrees. The ± 50% in the Guthrie row is a compiler error larger than the tier default, so
     under v3 it is kept as a floor (compiler_rel_sigma 0.5, sigma 0.296). Not read. The abstract (as quoted in the
     pyridine record, mobley_296847) says constants were measured for solutes in the wastewaters and generally agreed
-    with values in pure water; which medium Table III gives for cyclopentanone is not known.
+    with values in pure water; which medium Table III gives for cyclopentanone is not known. Now read: Read in the
+    paper.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row checked: Hawthorne 1985 #724, Table III, 1.20E-05 (atm m3)/mol, 50%, 25 °C, measured. Sander
-      lists Hawthorne et al. (1985) as type M, 0.82 mol m-3 Pa-1, and 1/(1.2e-5 × 101325) = 0.822, which matches.
-      Crossref confirms ES&T 19, 992-997 (no abstract on Crossref; I did not re-read the OSTI abstract). convert.py
-      with Hpc_atm_m3_mol and compiler_rel_sigma 0.5 gives −4.515 and σ 0.296, which matches. Guthrie gives 50%
-      on all 13 Hawthorne rows, so this is a blanket value, possibly from the compiler. The floor still applies
-      under v3. The matrix (wastewater or pure water) is still unconfirmed, as the record states.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hawthorne1985organic.csv.
 - id: d2
   source: hovorka2002determination
   via: sander2023compilation
@@ -91,43 +88,36 @@ determinations:
 - id: d3
   source: ofarrell2010henry
   via: null
-  location: NIST TRC ThermoML record for doi 10.1021/je900711h, data set 10 (cyclopentanone in water)
+  location: ThermoML v2020-09-30, 10.1021/je900711h
   method: direct_partition
   tier: A
-  reported: Henry's law constant (mole fraction scale) 20 kPa at 293.2 K, expanded uncertainty 3 (95%, compiler);
-    Sander gives 2.8 mol m-3 Pa-1
+  reported: 'Henry constant, kPa (mole fraction): 20 at 293.2 K'
   inputs:
     kind: henry
     form: Hpx_atm
-    value: 0.19739
+    value: 0.1974
     T_K: 293.2
-    dlnH_dinvT_K: 4900
-  dg: -5.07
-  sigma: 0.15
+    rel_sigma: 0.075
+    compiler_rel_sigma: 0.5
+  dg: -5.014
+  sigma: 0.327
   used: true
-  reason: Pressure versus solute concentration measurement at 293.2 K (ThermoML method); the abstract says the apparatus
-    was validated against literature values for acetone, ethanol, and methanol. 20 kPa was converted by hand to
-    0.19739 atm. ThermoML's uncertainty (3 kPa, 95%) is a compiler estimate below the tier default and does not
-    change sigma. The 5 K shift uses the measured slope of Hovorka et al. (4900 K, dlnH_dinvT_K) instead of the
-    generic entropy, as v3 asks; Brockbank's 5800 K would make it about 0.01 kcal/mol more negative. It is about
-    0.55 kcal/mol more negative than d1 and d2. The verifier found the value implausible against the same paper's
-    pentan-3-one value (260 kPa; ratio 13, against 0.6-0.7 log units in compiled log Kw), but no physical error
-    is shown; it is kept, and the printed table is an open question. It is reported to one significant figure.
+  reason: 'Pressure versus solute concentration measurement at 293.2 K (ThermoML method); the abstract says the
+    apparatus was validated against literature values for acetone, ethanol, and methanol. 20 kPa was converted by
+    hand to 0.19739 atm. ThermoML''s uncertainty (3 kPa, 95%) is a compiler estimate below the tier default and
+    does not change sigma. The 5 K shift uses the measured slope of Hovorka et al. (4900 K, dlnH_dinvT_K) instead
+    of the generic entropy, as v3 asks; Brockbank''s 5800 K would make it about 0.01 kcal/mol more negative. It
+    is about 0.55 kcal/mol more negative than d1 and d2. The verifier found the value implausible against the same
+    paper''s pentan-3-one value (260 kPa; ratio 13, against 0.6-0.7 log units in compiled log Kw), but no physical
+    error is shown; it is kept, and the printed table is an open question. It is reported to one significant figure.
+    Now read: Data table read as published by NIST (ThermoML); the paper itself was not read.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'I re-read the NIST TRC ThermoML XML for 10.1021/je900711h. Set 10, cyclopentanone + water, "Henry''s
-      Law constant (mole fraction scale), kPa", ''Pressure vs. Solute Concentration Measurements'', 293.2 K, solute
-      mole fraction 0, value 20 (1 digit), uncertainty 3. Set 12, pentan-3-one + water: 260 (uncertainty 30), as
-      the record says. The paper''s validation compounds (acetone, methanol, ethanol) are at 278.2 K in ThermoML.
-      20/101.325 = 0.19739 atm. convert.py with dlnH_dinvT_K 4900 gives −5.070 and σ 0.15, which matches. Sander
-      lists O''Farrell & Waghorne (2010) as type M, 2.8 mol m-3 Pa-1, which is 55.3 kmol m-3/20 kPa unshifted. Tier
-      A matches sources.csv. The number is transcribed correctly. It is still implausible: it is about a factor
-      of 2 below what FreeSolv''s value implies at 293 K, and it is inconsistent with the paper''s own pentan-3-one
-      value. The record already states this.'
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
 - id: d4
   source: abraham1990thermodynamics
   via: guthriesolv
@@ -171,17 +161,18 @@ determinations:
   exclusion: duplicate
 flags:
 - hydrates
-rationale: FreeSolv gives -4.70 ± 0.60 kcal/mol from Rizzo et al. (2006), which is Abraham et al.'s (1990) compiled
+rationale: 'FreeSolv gives -4.70 ± 0.60 kcal/mol from Rizzo et al. (2006), which is Abraham et al.''s (1990) compiled
   log Kw 3.45 with no primary named. Three measurements were found. Hawthorne et al. (1985, gas stripping, ± 50%)
   gives -4.51 kcal/mol. Hovorka et al. (2002) measured at 333-353 K; their 333 K point, moved to 25 °C with their
   own 4900 K slope, also gives -4.51, but this is probably too positive, because the slope near 25 °C is steeper
-  (an evaluated 5800 K slope gives -4.70), and its σ covers that. O'Farrell & Waghorne (2010, 293.2 K, one significant
-  figure) give -5.07 kcal/mol. The random-effects consensus is -4.83 ± 0.28 kcal/mol, which moves FreeSolv's value
-  by 0.13 kcal/mol, within 2σ, so the rule gives revised_within_uncertainty. The value leans on the one-figure O'Farrell
+  (an evaluated 5800 K slope gives -4.70), and its σ covers that. O''Farrell & Waghorne (2010, 293.2 K, one significant
+  figure) give -5.07 kcal/mol. The random-effects consensus is -4.57 ± 0.15 kcal/mol, which moves FreeSolv''s value
+  by 0.13 kcal/mol, within 2σ, so the rule gives revised_within_uncertainty. The value leans on the one-figure O''Farrell
   number; without it the two other values give about -4.51. Cyclopentanone hydration to the gem-diol was not corrected
-  for; no measured hydration constant was found. Like the measurements behind it, FreeSolv's value is probably the
-  effective (hydrate-inclusive) constant. Ketones generally hydrate much less than aldehydes, so the correction
-  is expected to be small.
+  for; no measured hydration constant was found. Like the measurements behind it, FreeSolv''s value is probably
+  the effective (hydrate-inclusive) constant. Ketones generally hydrate much less than aldehydes, so the correction
+  is expected to be small. Update of 2026-12-28: values from 2 sources were read in the paper or its published data
+  table; the combined value is now -4.57 ± 0.15 kcal/mol.'
 open_questions:
 - Find a measured hydration (gem-diol) equilibrium constant for cyclopentanone (Wiberg, Morgan & Maltz 1994, J.
   Am. Chem. Soc., is a likely source) and confirm that the correction is negligible.
@@ -211,18 +202,18 @@ provenance:
   date: '2026-12-07'
   verified_by: verify-3 (AI agent)
 consensus:
-  value: -4.827
-  sigma: 0.277
+  value: -4.574
+  sigma: 0.153
   method: random_effects_hk
-  birge_ratio: 1.21
-  tau: 0.213
+  birge_ratio: 1.034
+  tau: 0.077
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
   n: 3
-decision: pending_primary
+decision: revised_uncertainty
 systematic: []
 resolution_log:
 - finding: d3 (O'Farrell & Waghorne, 20 kPa at 293.2 K) is implausible against the same paper's pentan-3-one value
@@ -282,3 +273,4 @@ resolution_log:
     T_range_K already carries it, and is about 0.01 kcal/mol for d3, so no systematic term is added. The unmeasured
     K_h is shared by all values but is expected to be negligible; it is an open question, not a systematic term,
     because no measured K_h exists to size it.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

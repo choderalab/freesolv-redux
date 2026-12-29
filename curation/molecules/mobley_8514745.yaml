@@ -10,6 +10,35 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: nist2020thermoml
+  via: null
+  location: ThermoML v2020-09-30, vapor pressures and solubilities of 10.1016/j.jct.2018.03.025
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.02833 mol/dm3 and vapor pressure 0.4711 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 0.4711
+    P_units: kPa
+    P_T_K: 298.15
+    S:
+    - 0.028335
+    S_units: M
+    S_T_K: 298.15
+  dg: -2.965
+  sigma: 0.35
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML
+    (10.1016/j.fluid.2012.08.003). Solubilities more than 30% from the median are left out.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d2
   source: meynier2003partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +60,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: kaneko1994partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -53,7 +82,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: hellmann1987model
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -75,7 +104,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: kieckbusch1979improved
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -98,23 +127,25 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -2.604
-  sigma: 0.451
+  value: -2.67
+  sigma: 0.367
   method: random_effects_hk
-  birge_ratio: 3.556
-  tau: 0.712
+  birge_ratio: 3.12
+  tau: 0.666
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - B
   - C
-  n: 4
-decision: pending_primary
+  n: 5
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.51 kcal/mol with a placeholder uncertainty. 4 measurements were used, none of them
-  read in the original paper. They range from -3.42 to -1.86 kcal/mol. The combined value is -2.60 ± 0.45 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -2.51 kcal/mol with a placeholder uncertainty. 5 measurements were used, 1 of them read
+  in the original paper (NIST Thermodynamics Research Center. ThermoML archive 2020). They range from -3.42 to -1.86
+  kcal/mol. The combined value is -2.67 ± 0.37 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

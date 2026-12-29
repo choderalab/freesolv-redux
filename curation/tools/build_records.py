@@ -22,6 +22,11 @@ Rules applied here (the rest are in convert.py and consensus.py):
 - A combined value with an uncertainty above 0.6 kcal/mol (FreeSolv's default) never replaces a value.
 - Stereochemistry: exact InChIKey match, or the same skeleton when the FreeSolv entry has at most one stereocenter and
   no stereo double bond (a racemate and its enantiomers have the same hydration free energy).
+- When two or more papers with sound methods were read, only papers that were read set the value; numbers known only from
+  a compilation are kept as a cross-check. This applies whether or not the result agrees with FreeSolv.
+- Papers whose method has a known bias (CALIBRATED) have an uncertainty of at least 0.30 kcal/mol.
+- FreeSolv's value is kept as supported when the combined value is within 0.1 kcal/mol of it and a paper that was read is
+  within 0.2, when a difference is smaller than the uncertainty of the combined value, or when the sound papers read agree with it within 0.1 and only unread values differ.
 - Values from thermodynamic cycles (Sander type T) are listed only when there is no measured or vapor pressure/solubility value.
 - Aliphatic aldehydes form hydrates in water. Literature values usually include the hydrate, so no value is changed
   without a sourced hydration constant.
@@ -61,9 +66,10 @@ IONIZABLE = [Chem.MolFromSmarts(s) for s in ("C(=O)[OH]", "[NX3;H2,H1,H0;!$(N-C=
 # Van Ruth 2002 also measured at 37 C; Kim's three evaluations of the same vials disagree and its oxygenated compounds
 # are 29-79% from other laboratories by its own comparison; Karl's test compound is off by about half; Hansen's own
 # temperature fits fail for several compounds.
+READ = ("primary", "transcription")  # the paper itself, or its data table as published by NIST (ThermoML)
 CALIBRATED = ("hiatt2013determination", "altschuh1999henry", "chao2017henry", "ruth2001interactions",
               "ruth2002lactoglobulin", "kim2014recent", "karl2003dynamic", "hansen1993determination",
-              "ji2008henry")  # Ji 2008 is relative to a benzaldehyde value taken from another paper
+              "ji2008henry", "lee2012determination", "ofarrell2010henry")  # Ji 2008 is relative to a benzaldehyde value taken from another paper
 
 
 def surnames(citation):
@@ -132,7 +138,7 @@ def sander_entry(V, skel, mol, mid):
 
 def trusted(d):
     """A direct measurement or better-understood route, read in its paper, without a known method bias."""
-    return d["verification"]["level"] == "primary" and d["source"] not in CALIBRATED
+    return d["verification"]["level"] in READ and d["source"] not in CALIBRATED
 
 
 def outliers(ds):
@@ -209,16 +215,20 @@ def main(folder: str) -> None:
 
         for r in read.get(mid, []):
             use = r["use"]
-            reason = {"y": "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
+            reason = {"y": "Data table read as published by NIST (ThermoML); the paper itself was not read." if r["location"].startswith("ThermoML") else "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
                       "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "pending": "Not used."}[use]
+            tml = r["location"].startswith("ThermoML")
             quoted = {"Welke 1998": "welke1998sorption", "Solubility by": "rytting1978thermodynamic"}.get(r["location"][:10 if r["location"].startswith("Welke") else 13])
+            inputs = json.loads(r["inputs"])
+            if r["source"] in CALIBRATED:  # 0.5 in ln K is 0.30 kcal/mol, the size of the offsets seen for these methods
+                inputs["compiler_rel_sigma"] = max(0.5, inputs.get("compiler_rel_sigma", 0))
             d = add(source=r["source"], via=quoted, location=r["location"],
                     method={"A": "direct_partition", "B": "vp_solubility"}.get(r["tier"], "other_cycle"), tier=r["tier"],
-                    reported=r["reported"], inputs=json.loads(r["inputs"]), dg=0.0, sigma=1.0, used=use == "y",
+                    reported=r["reported"], inputs=inputs, dg=0.0, sigma=1.0, used=use == "y",
                     reason=f"{reason} {r['note']}".strip(), duplicate_of=None,
-                    verification=dict(status="verified", level="compilation" if quoted == "welke1998sorption" else "primary",
-                                      by="two independent readings (AI agents)", date="2026-12-28",
-                                      note=f"See extractions/{quoted or r['source']}.csv."))
+                    verification=dict(status="verified", level="transcription" if tml else "compilation" if quoted == "welke1998sorption" else "primary",
+                                      by="scripted read of the NIST file" if tml else "two independent readings (AI agents)", date="2026-12-28",
+                                      note="See extractions/thermoml2020.csv." if tml else f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
                 d["exclusion"] = "physical" if use == "physical" else "pending"
         have = {d["source"] for d in dets}
@@ -281,6 +291,12 @@ def main(folder: str) -> None:
                 d = dets[-1]
                 d.update(tier="D", method="compiled", used=False, exclusion="superseded",
                          reason="Listed as measured by Sander, but earlier curation found this source reports derived values.")
+        sound = {d["source"] for d in dets if d["used"] and trusted(d)}
+        if len(sound) >= 2:
+            # applies whether or not the result agrees with FreeSolv
+            for d in dets:
+                if d["used"] and d["verification"]["level"] == "compilation":
+                    d.update(used=False, exclusion="pending", reason=d["reason"] + f" Kept as a cross-check only: {len(sound)} papers with sound methods were read, and they set the value.")
         vp = sum(d["used"] for d in dets) < 2
         if vp:
             for k, rows in groups["V"].items():
@@ -288,7 +304,7 @@ def main(folder: str) -> None:
                     add_sander("V", k, rows)
             first = {}
             for d in dets:
-                if d["tier"] == "B" and d["used"]:
+                if d["tier"] == "B" and d["used"] and "value" in d["inputs"]:
                     v = d["inputs"]["value"]
                     if v in first:
                         d.update(used=False, exclusion="duplicate", duplicate_of=first[v])
@@ -313,10 +329,10 @@ def main(folder: str) -> None:
             d["used"], d["exclusion"] = False, "pending"
             d["reason"] += " Set aside: it lies far from the other measurements, and the cause is not known."
         # the same group reporting the same number again is one measurement (Pontolillo & Eganhouse 2001)
-        live = sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] != "primary")
+        live = sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] not in READ)
         for n1, d in enumerate(live):
             twin = next((x for x in live[:n1] if x["used"] and same_number(x, d) and surnames(cite[x["source"]]) & surnames(cite[d["source"]])), None)
-            if twin and d["verification"]["level"] != "primary":
+            if twin and d["verification"]["level"] not in READ:
                 d.update(used=False, exclusion="duplicate", duplicate_of=twin["id"])
                 d["reason"] += " Same number from the same authors as another entry, so taken to be the same data."
         rec["decision"] = refresh(rec)
@@ -330,25 +346,37 @@ def main(folder: str) -> None:
         unsupported = ""
         if not aldehyde and rec["decision"] not in ("insufficient_data", "pending_primary"):
             fsv, cv = rec["freesolv"]["expt"], rec["consensus"]
-            pv = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] == "primary" and d["source"] not in CALIBRATED]
-            near = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] == "primary" and d["source"] not in CALIBRATED
+            pv = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ and d["source"] not in CALIBRATED]
+            near = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ and d["source"] not in CALIBRATED
                     and abs((d.get("inputs") or {}).get("T_K", 298.15) - 298.15) < 5]
             pv = near or pv  # papers that measured near 25 C decide, if there are any
-            if not pv:
+            changes = abs(cv["value"] - fsv) > 0.1
+            any_read = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ]
+            agree = ""
+            if not changes and any(abs(v - fsv) <= 0.2 for v in any_read) and cv["sigma"] <= 0.6:
+                pass  # no change is proposed, and at least one paper that was read agrees with FreeSolv
+            elif changes and pv and abs(sum(pv) / len(pv) - fsv) <= 0.1 and abs(statistics.median(pv) - fsv) <= 0.1 and cv["sigma"] <= 0.6:
+                agree = "the papers read agree with it within 0.1 kcal/mol, and only values that were not read differ"
+            elif changes and pv and abs(cv["value"] - fsv) < cv["sigma"] <= 0.6:
+                agree = "the difference is smaller than the uncertainty of the combined value"
+            elif not pv:
                 unsupported = "the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed"
             elif rec["decision"].startswith("revised_") and cv["sigma"] > 0.6:
                 unsupported = "the measurements disagree too much (combined uncertainty above 0.6 kcal/mol)"
             elif rec["decision"] in ("revised_value", "revised_within_uncertainty"):
                 delta, own = cv["value"] - fsv, sum(pv) / len(pv) - fsv
                 used_now = [d for d in dets if d["used"]]
-                if len(used_now) == 1 and used_now[0]["tier"] == "C":
+                if len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):
                     unsupported = "a change would rest on one indirect measurement"
                 elif own * delta <= 0 or abs(own) <= 0.1 or (statistics.median(pv) - fsv) * math.copysign(1, delta) <= 0.1:
                     unsupported = "the papers read so far do not support a change"
+            if agree:
+                rec["decision"] = "revised_uncertainty"
+                rec["decision_override"] = f"FreeSolv's value is kept: {agree}."
             if not unsupported and rec["decision"] in ("revised_value", "revised_within_uncertainty"):
                 # would the change survive if every repeated number were a copy?
                 kept = []
-                for d in sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] != "primary"):
+                for d in sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] not in READ):
                     if not any(same_number(x, d) for x in kept):
                         kept.append(d)
                 if len(kept) < sum(d["used"] for d in dets):
@@ -356,7 +384,7 @@ def main(folder: str) -> None:
                     if once * (cv["value"] - fsv) <= 0 or abs(once) <= 0.1:
                         unsupported = "the change disappears if repeated numbers are counted once, so it may rest on copied values"
             ps = [] if vp else [(k, rows) for k, rows in groups["V"].items() if k not in have]
-            if not unsupported and rec["decision"].startswith("revised_") and len(ps) >= 2:
+            if not unsupported and rec["decision"] in ("revised_value", "revised_within_uncertainty") and len(ps) >= 2 and len(sound) < 3:
                 # cross-check against vapor pressure / solubility values, which are not used in the combined value
                 start = len(dets)
                 for k, rows in ps:
@@ -387,7 +415,7 @@ def main(folder: str) -> None:
         if c is None:
             txt += "No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept."
         else:
-            prim = [d for d in used if d["verification"]["level"] == "primary"]
+            prim = [d for d in used if d["verification"]["level"] in READ]
             who = ", ".join(cite[d["source"]].split(",")[0].split(";")[0] + " " + "".join(ch for ch in d["source"] if ch.isdigit())[:4] for d in prim)
             kind = "vapor pressure/solubility values" if all(d["tier"] == "B" for d in used) else "measurements"
             txt += f"{len(used)} {kind if len(used) > 1 else kind[:-1]} " + ("were" if len(used) > 1 else "was") + " used"

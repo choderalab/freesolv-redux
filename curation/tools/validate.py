@@ -70,7 +70,7 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
         elif d["tier"] in ("A", "B", "C") and d["method"] != "dg_solution":
             errs.append(f"{tag}: tier {d['tier']} needs inputs")
         kind = (d.get("inputs") or {}).get("kind")
-        want = {"direct_partition": "henry", "vp_solubility": "vp_solubility", "dg_solution": "dg"}.get(d["method"])
+        want = {"direct_partition": "gamma_inf" if kind == "gamma_inf" else "henry", "vp_solubility": "vp_solubility", "dg_solution": "dg"}.get(d["method"])
         listed = d["method"] == "vp_solubility" and (d.get("via") or "solubilit" in d["location"] + d["reason"] + str(d["reported"]).lower())  # source gives only the resulting constant
         if kind and want and kind != want and not listed:
             errs.append(f"{tag}: method {d['method']} but inputs.kind {kind} (enter the measurement itself)")
@@ -85,7 +85,7 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
             errs.append(f"{tag}: used determination cannot have an exclusion category")
         v = d["verification"]
         if v["status"] == "verified" and not v.get("level"):
-            errs.append(f"{tag}: verified needs verification.level (primary | abstract | compilation)")
+            errs.append(f"{tag}: verified needs verification.level (primary | transcription | abstract | compilation)")
         if d["tier"] == "E" and d["used"]:
             errs.append(f"{tag}: estimates (tier E) are never used")
         if d["used"] and d["verification"]["status"] != "verified" and not allow_unverified:

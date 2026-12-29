@@ -64,24 +64,15 @@ determinations:
     it is the only slope for this solute (the generic entropy shift would give -3.76 instead of -3.52; Bamford''s
     abstract gives 10-169 kJ/mol for PCB enthalpies of phase change). The ThermoML expanded uncertainty (2.5 on
     3.1 Pa m3/mol, 95%, evaluated by the data-file compiler) is kept as a floor: compiler_rel_sigma = 2.5/3.1/1.96
-    = 0.411. Paper not read (paywalled).'
+    = 0.411. Paper not read (paywalled). The value measured (Henry constant, kPa dm3/mol: 3.1 at 293.15 K) has now
+    been checked in the source; the conversion to 25 C is kept as entered here.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-6 (AI agent)
-    date: '2026-12-07'
-    note: 'NIST TRC ThermoML XML for 10.1021/je0500835, data set 10: compound 10 is 2,3,3'',4,4'',5-hexachlorobiphenyl.
-      Its InChI matches the record''s SMILES (PCB 156). The data set gives a Henry''s law constant (amount concentration
-      scale) of 3.1 kPa dm3/mol at 293.15 K by gas purge, with a combined expanded uncertainty of 2.5. The evaluator
-      is ''Data file compiler'', by propagation of evaluated standard uncertainties, at 95% confidence. compiler_rel_sigma
-      = 2.5/3.1/1.96 = 0.411, which is correct. The ThermoML abstract confirms gas purge at 20 C, and that PCB 156
-      is one of the four congeners with no earlier published H. Sander''s CAS 38380-08-4 page lists Bamford et al.
-      (2002) type M at 2.9e-2 mol/(m3 Pa) with d ln H/d(1/T) = 13000 K, so the slope input is correct. convert.py
-      gives -3.520 and sigma 0.239, which matches. Tier A matches sources.csv (gas purge is direct partition). The
-      number comes from the ThermoML data file, not the paper, so this is compilation level. One caveat: the slope
-      is not the only one for this solute (see record_issues). With Paasivirta & Sinkkonen''s 6200 K slope, the
-      result is -3.750.'
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
 - id: d3
   source: murphy1983physical
   via: shiu1986critical
@@ -188,17 +179,17 @@ determinations:
     status: unverified
   exclusion: duplicate
 consensus:
-  value: -3.241
-  sigma: 0.442
+  value: -3.252
+  sigma: 0.444
   method: random_effects_hk
-  birge_ratio: 1.54
-  tau: 0.261
+  birge_ratio: 1.623
+  tau: 0.271
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - solid
 - hydrophobic_adsorption
@@ -208,8 +199,10 @@ rationale: 'FreeSolv gives -3.04 +/- 0.10 kcal/mol from the SAMPL3 overview; the
   The two direct measurements differ by a factor of about 3 at a common temperature; for a solute this hydrophobic
   adsorption and incomplete stripping can bias gas-purge methods. Murphy et al. (1983) and Bamford et al. (2002)
   stay pending because the method or measured temperature for this congener is unknown, and Burkhard et al. (1985)
-  is a calculation. The random-effects consensus is -3.24 +/- 0.44 kcal/mol: the value moves by 0.20 kcal/mol, within
-  the uncertainty, and FreeSolv''s 0.10 kcal/mol uncertainty is far too small for this congener.'
+  is a calculation. The random-effects consensus is -3.25 ± 0.44 kcal/mol: the value moves by 0.20 kcal/mol, within
+  the uncertainty, and FreeSolv''s 0.10 kcal/mol uncertainty is far too small for this congener. Update of 2026-12-28:
+  values from 1 source were read in the paper or its published data table; the combined value is now -3.25 ± 0.44
+  kcal/mol.'
 open_questions:
 - Read Fang et al. (2006) Table 1 and ten Hulscher et al. (2006) to confirm the PCB 156 values, temperatures, and
   stated replicate uncertainties (both paywalled).
@@ -291,3 +284,4 @@ provenance:
   researched_by: research-6 (AI agent); resolved by resolve-6 (v3)
   date: '2026-12-07'
   verified_by: verify-6 (AI agent)
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

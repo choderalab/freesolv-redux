@@ -233,32 +233,31 @@ determinations:
 - id: d8
   source: lee2012determination
   via: null
-  location: NIST TRC ThermoML record for doi 10.1021/je300954s, data set 16 (hexachlorobenzene)
+  location: ThermoML v2020-09-30, 10.1021/je300954s
   method: other_cycle
   tier: C
-  reported: H = 132 kPa dm3 mol-1 (= Pa m3 mol-1) at 298.15 K, expanded uncertainty 27 (95%, compiler's estimate)
+  reported: 'Henry constant, kPa dm3/mol: 132 at 298.15 K'
   inputs:
     kind: henry
     form: Hpc_Pa_m3_mol
     value: 132.0
     T_K: 298.15
+    rel_sigma: 0.1023
+    compiler_rel_sigma: 0.5
   dg: -1.738
-  sigma: 0.4
+  sigma: 0.296
   used: true
-  reason: H from PDMS-air and PDMS-water partition coefficients derived from boundary-layer mass-transfer rates
+  reason: 'H from PDMS-air and PDMS-water partition coefficients derived from boundary-layer mass-transfer rates
     (a kinetic PDMS method), so tier C, as fixed for this source in sources.csv. The ThermoML uncertainty is the
-    compiler's, so the tier C default sigma is used.
+    compiler''s, so the tier C default sigma is used. Now read: Data table read as published by NIST (ThermoML);
+    the paper itself was not read. Values come from two polymer-coating equilibria.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-2 (AI agent)
-    date: '2026-12-07'
-    note: 'I downloaded the ThermoML XML for 10.1021/je300954s. The hexachlorobenzene dataset (compound 21) gives
-      a Henry''s law constant of 132 kPa dm3/mol at 298.15 K, ''Chromatography'', with expanded uncertainty 27 (95%,
-      from the data file compiler). The OpenAlex abstract confirms PDMS-air and PDMS-water partitioning from boundary-layer
-      mass-transfer rates, so tier C is right. Re-ran convert.py: -1.738 ± 0.400, which matches. Note: 132 is close
-      to the Mackay VP/S value of 131 Pa m3/mol, but ThermoML marks it a direct value.'
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
 - id: d9
   source: warner1980determination
   via: sander2023compilation
@@ -457,28 +456,34 @@ determinations:
 - id: d15
   source: hansen1993determination
   via: guthriesolv
-  location: Guthrie rows (no table given); Sander type M (3.8e-5, 570 K), note 282
+  location: Tables II and III, p. 548
   method: direct_partition
   tier: A
-  reported: H = 26.243 kPa m3 mol-1 at 26 °C and 29.587 kPa m3 mol-1 at 46 °C
+  reported: H = 26.243 kPa m3/mol at 26.0 C, CV 3.50% (EPICS headspace)
   inputs:
     kind: henry
     form: Hpc_Pa_m3_mol
-    value: 26243.0
+    value: 26240.0
     T_K: 299.15
+    rel_sigma: 0.035
+    compiler_rel_sigma: 0.5
   dg: 1.376
-  sigma: 0.153
+  sigma: 0.299
   used: false
   exclusion: physical
-  reason: Units error in the value as entered. Guthrie gives 26.243 and 29.587 kPa m3/mol, but Shen & Wania (2005)
+  reason: 'Units error in the value as entered. Guthrie gives 26.243 and 29.587 kPa m3/mol, but Shen & Wania (2005)
     Table 1 (Guthrie rows) lists the same Hansen data as 26 Pa m3/mol at 26 °C and 30 at 46 °C, so the factor of
     1000 is a compilation units error. As entered, the value is about 200 times P_sat/S (d10), which estimates H
     for a dilute solution. The units-corrected value is entered separately as d21 (pending). Sander note 282 says
-    the same data appear in Hansen et al. (1995).
+    the same data appear in Hansen et al. (1995). Now read: Not used. The value is more than a hundred times the
+    vapor pressure divided by the solubility, and hardly changes with temperature, so it is probably an artifact.'
   duplicate_of: null
   verification:
-    status: unverified
-    level: compilation
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hansen1993determination.csv.
 - id: d16
   source: shiu1997henry
   via: guthriesolv
@@ -623,10 +628,11 @@ rationale: 'FreeSolv gives -2.33 ± 1.16 kcal/mol from the SAMPL2 overview. The 
   and 1983) disagree with the abstract-read Jantunen et al. (2006) value by more than twice their combined uncertainty
   and are pending; half the largest gap (0.47 kcal/mol) is added as a systematic term. The six remaining partition
   values (-1.74 to -2.75) and one solid vapor-pressure/solubility cycle built from three pressures and two solubilities
-  (-1.75) give a random-effects consensus of -2.36 ± 0.49 kcal/mol. The scatter is between laboratories for a very
+  (-1.75) give a random-effects consensus of -2.34 ± 0.50 kcal/mol. The scatter is between laboratories for a very
   hydrophobic solute, not clearly between techniques. The value moves by less than 0.1 kcal/mol and the sigma shrinks
   from 1.16, so the rule gives revised_uncertainty. The result depends on which unread values are held pending:
-  with all of them used, the consensus would be about -2.14.'
+  with all of them used, the consensus would be about -2.14. Update of 2026-12-28: values from 2 sources were read
+  in the paper or its published data table; the combined value is now -2.34 ± 0.50 kcal/mol.'
 open_questions:
 - Most primary papers were not read (paywalled); values come from the Guthrie database and Sander (2023). The most
   useful PDFs are Altschuh et al. (1999), ten Hulscher et al. (1992), Warner et al. (1980), and Atlas et al. (1982).
@@ -689,11 +695,11 @@ provenance:
   verified_by: verify-4 (AI agent)
   lead_review: lead review (Claude, 2026-12-07)
 consensus:
-  value: -2.366
-  sigma: 0.496
+  value: -2.337
+  sigma: 0.498
   method: random_effects_hk
-  birge_ratio: 1.821
-  tau: 0.271
+  birge_ratio: 1.961
+  tau: 0.295
   method_split: null
   floors_applied:
   - systematic

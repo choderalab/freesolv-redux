@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ofarrell2010henry
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je900711h
+  method: direct_partition
+  tier: A
+  reported: 'Henry constant, kPa (mole fraction): 26 at 293.2 K'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.2566
+    T_K: 293.2
+    rel_sigma: 0.02
+    compiler_rel_sigma: 0.5
+  dg: -4.861
+  sigma: 0.327
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d2
   source: ondo2007temperature
   via: null
   location: Tables 2 and 6, pp. 125 and 127
@@ -35,34 +60,12 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ondo2007temperature.csv.
-- id: d2
-  source: ofarrell2010henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.1E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.1
-    T_K: 298.15
-  dg: -5.07
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -4.907
-  sigma: 0.188
+  value: -4.845
+  sigma: 0.176
   method: random_effects_hk
-  birge_ratio: 1.101
-  tau: 0.067
+  birge_ratio: 0.053
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -70,9 +73,9 @@ consensus:
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.84 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Ondo 2007). They range from -5.07 to -4.84 kcal/mol. The combined value is -4.91 ± 0.19
-  kcal/mol.
+rationale: FreeSolv lists -4.84 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (O'Farrell 2010, Ondo 2007). They range from -4.86 to -4.84 kcal/mol. The combined value
+  is -4.84 ± 0.18 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

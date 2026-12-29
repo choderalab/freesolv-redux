@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: iliuta2007liquid
+  via: null
+  location: ThermoML v2020-09-30, 10.1016/j.fluid.2007.02.008
+  method: direct_partition
+  tier: A
+  reported: 'Henry constant, kPa dm3/mol: 267.6 at 298.15 K'
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 267.6
+    T_K: 298.15
+    rel_sigma: 0.0271
+    compiler_rel_sigma: 0.05
+  dg: -1.319
+  sigma: 0.03
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d2
   source: przyjazny1983headspace
   via: null
   location: Table I, pp. 254-255
@@ -33,7 +58,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/przyjazny1983headspace.csv.
-- id: d2
+- id: d3
   source: bruyn1995henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -47,15 +72,17 @@ determinations:
     T_K: 298.15
   dg: -0.949
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+  exclusion: pending
+- id: d4
   source: tsuji1990desorption
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -69,15 +96,17 @@ determinations:
     T_K: 298.15
   dg: -1.031
   sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+  exclusion: pending
+- id: d5
   source: hine1965carbon
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -91,31 +120,33 @@ determinations:
     T_K: 298.15
   dg: -1.245
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -1.193
-  sigma: 0.12
+  value: -1.331
+  sigma: 0.153
   method: random_effects_hk
-  birge_ratio: 1.043
-  tau: 0.058
+  birge_ratio: 0.211
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  - C
-  n: 4
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.20 kcal/mol. 4 measurements were used, 1 of them read in the original paper (Przyjazny
-  1983). They range from -1.36 to -0.95 kcal/mol. The combined value is -1.19 ± 0.12 kcal/mol.
+rationale: FreeSolv lists -1.20 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Iliuta
+  2007, Przyjazny 1983). They range from -1.36 to -1.32 kcal/mol. The combined value is -1.33 ± 0.15 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

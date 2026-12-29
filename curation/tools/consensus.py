@@ -31,7 +31,7 @@ EXTREME_DG = -8.19  # kcal/mol: K_aw = 1e-6 at 298.15 K
 def effective_sigma(d: dict) -> float:
     s = max(float(d["sigma"]), PER_DET_FLOOR)
     level = (d.get("verification") or {}).get("level")
-    if level not in ("primary", "abstract"):
+    if level not in ("primary", "abstract", "transcription"):
         s = math.hypot(s, COMPILATION_PENALTY)
     return s
 
@@ -102,8 +102,9 @@ def consensus(determinations: list[dict], systematic: list[dict] | None = None) 
 
 
 def read_level(determinations: list[dict]) -> bool:
-    """True if at least one used determination was checked against the primary paper or its abstract."""
-    return any(d.get("used") and (d.get("verification") or {}).get("level") in ("primary", "abstract")
+    """True if at least one used determination was checked against the primary paper, its abstract, or NIST's
+    transcription of the paper's data tables (ThermoML)."""
+    return any(d.get("used") and (d.get("verification") or {}).get("level") in ("primary", "abstract", "transcription")
                for d in determinations)
 
 

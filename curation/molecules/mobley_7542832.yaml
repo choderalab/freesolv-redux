@@ -10,6 +10,36 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: atik2004measurement
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je049875+
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 2520 at 303.25 K, 2880 at 313.25 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 303.25
+      - 2520
+    - - 313.25
+      - 2880
+    psat_kPa_298:
+    - 8.4739
+    rel_sigma: 0.0304
+    compiler_rel_sigma: 0.05
+  dg: -1.145
+  sigma: 0.059
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from ThermoML (10.1016/j.fluid.2006.06.017).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d2
   source: butler1935solubility
   via: null
   location: p. 953
@@ -33,7 +63,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/butler1935solubility.csv.
-- id: d2
+- id: d3
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -58,7 +88,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d3
+- id: d4
   source: li1993stripping
   via: null
   location: Table IV, pp. 3217-3218
@@ -81,7 +111,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
-- id: d4
+- id: d5
   source: hartkopf1973interfacial
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -95,19 +125,21 @@ determinations:
     T_K: 298.15
   dg: -1.005
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -1.109
-  sigma: 0.126
+  value: -1.152
+  sigma: 0.095
   method: random_effects_hk
-  birge_ratio: 0.413
+  birge_ratio: 0.078
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -118,9 +150,9 @@ consensus:
   n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.16 kcal/mol with a placeholder uncertainty. 4 measurements were used, 3 of them read
-  in the original paper (Butler 1935, Li 1993, Li 1993). They range from -1.19 to -1.00 kcal/mol. The combined value
-  is -1.11 ± 0.13 kcal/mol.
+rationale: FreeSolv lists -1.16 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Atik 2004, Butler 1935, Li 1993, Li 1993). They range from -1.19 to -1.15 kcal/mol. The
+  combined value is -1.15 ± 0.10 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

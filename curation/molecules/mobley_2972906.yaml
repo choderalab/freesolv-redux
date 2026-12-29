@@ -10,6 +10,43 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: haimi2006infinite
+  via: null
+  location: ThermoML v2020-09-30, 10.1016/j.fluid.2006.02.022
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 1263 at 288.15 K, 1272 at 298.15 K, 1314 at 308.15 K, 1291 at 318.15 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 288.15
+      - 1263
+    - - 298.15
+      - 1272
+    - - 308.15
+      - 1314
+    - - 318.15
+      - 1291
+    psat_kPa_298:
+    - 10.4773
+    - 10.3577
+    - 10.5359
+    - 10.5735
+    rel_sigma: 0.043
+    compiler_rel_sigma: 0.05
+  dg: -1.378
+  sigma: 0.03
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
+    from ThermoML (10.1016/j.jct.2013.12.033, 10.1016/j.fluid.2015.04.031, 10.1021/acs.jced.5b00760, 10.1021/je400510j).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d2
   source: przyjazny1983headspace
   via: null
   location: Table I, pp. 254-255
@@ -34,33 +71,11 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/przyjazny1983headspace.csv.
-- id: d2
-  source: haimi2006infinite
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.1E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0041
-    T_K: 298.15
-  dg: -1.374
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -1.395
-  sigma: 0.212
+  value: -1.388
+  sigma: 0.153
   method: random_effects_hk
-  birge_ratio: 0.149
+  birge_ratio: 0.172
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -69,8 +84,8 @@ consensus:
   n: 2
 decision: confirmed
 flags: []
-rationale: FreeSolv lists -1.40 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Przyjazny
-  1983). They range from -1.41 to -1.37 kcal/mol. The combined value is -1.40 ± 0.21 kcal/mol.
+rationale: FreeSolv lists -1.40 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Haimi
+  2006, Przyjazny 1983). They range from -1.41 to -1.38 kcal/mol. The combined value is -1.39 ± 0.15 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

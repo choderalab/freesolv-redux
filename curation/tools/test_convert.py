@@ -154,3 +154,13 @@ def test_v3_inputs():
 def test_systematic():
     c = consensus([_d(-2.5, 0.1), _d(-2.5, 0.1)], [{"name": "K_h", "sigma": 0.3, "reason": "shared"}])
     assert c["sigma"] >= 0.3 and "systematic" in c["floors_applied"]
+
+
+def test_gamma_inf():
+    # by hand: Kaw = gamma * p / (55.34 mol/dm3 * 1000 * R * T); gamma 100 and 1 kPa give 100000 / 1.37188e8 = 7.289e-4
+    v, s = dg_from_inputs({"kind": "gamma_inf", "gamma": [[T0, 100.0]], "psat_kPa_298": [1.0]}, "A")
+    assert v == pytest.approx(-rt_kcal(T0) * math.log(1 / 7.289e-4) * 1.0, abs=0.003) and s == pytest.approx(0.15)
+    # two temperatures: ln(gamma) is linear in 1/T, so the geometric mean applies midway in 1/T
+    t1, t2 = 1 / (1 / T0 + 1e-4), 1 / (1 / T0 - 1e-4)
+    w = dg_from_inputs({"kind": "gamma_inf", "gamma": [[t1, 50.0], [t2, 200.0]], "psat_kPa_298": [1.0]}, "A")[0]
+    assert w == pytest.approx(v, abs=0.001)
