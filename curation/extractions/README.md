@@ -12,6 +12,8 @@ Each table was transcribed twice from page images by AI agents. The second reade
 | kondoh1997optimization.csv | Table 3, p. 84 | 54 | 0 |
 | buttery1969food.csv | Table I, p. 387 | 24 | 0 |
 | li1993stripping.csv | Tables III and IV, pp. 3217-3218 (this work, and vapor pressure) | 31 | 0 |
+| chao2017henry.csv | Table 2, p. 242 | 45 | 0 |
+| li1993measurement.csv | Table III, p. 1448 (this work) | 37 | 0 |
 | leighton1981distribution.csv, _fit.csv | Tables I-V and Table VI, pp. 383-384 | 200, 23 | 0 |
 | shiu1997henry.csv | Table 1, pp. 28-29 (only compounds measured in that work) | 22 | 0 |
 | tse1992infinite.csv | Table I, pp. 2020-2021 (without chloroform, the reference) | 58 | 0 |
@@ -69,3 +71,7 @@ slopes. The two 2002 papers by the same group are set aside until their temperat
 Hiatt calibrated against averages from an earlier version of Sander's compilation, so its values are not independent
 of the others listed there. Its most volatile compounds (below about 0.06 mol/(kg bar)) are not used: cyclohexane and
 methylcyclohexane come out three to five times the paper's own reference values.
+
+Chao 2017 is a kinetic method that needs an estimated air-side transfer coefficient, so it is tier C with a 30% floor.
+Li and Carr 1993 (`li1993measurement`) combines measured water-hexadecane partitioning with published gas-hexadecane
+values, so it is tier C with a 10% floor.

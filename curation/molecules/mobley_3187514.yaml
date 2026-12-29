@@ -35,43 +35,49 @@ determinations:
     note: See extractions/altschuh1999henry.csv.
 - id: d2
   source: chao2017henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.0E+00 mol/(m3 Pa) at 298.15 K
+  via: null
+  location: Table 2, p. 242
+  method: other_cycle
+  tier: C
+  reported: dimensionless H (gas/water) = 1.33E-04 +/- 6.16E-06 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.0
+    form: Kaw_cc
+    value: 0.000133
     T_K: 298.15
-  dg: -5.282
-  sigma: 0.15
+    rel_sigma: 0.0463
+    compiler_rel_sigma: 0.3
+  dg: -5.288
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
+    coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
+    relative uncertainty is a floor. A later corrigendum changes only a plotted figure.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/chao2017henry.csv.
 consensus:
-  value: -5.406
-  sigma: 0.272
+  value: -5.407
+  sigma: 0.265
   method: random_effects_hk
-  birge_ratio: 1.058
-  tau: 0.069
+  birge_ratio: 1.042
+  tau: 0.058
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - C
   n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -5.53 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Altschuh 1999). They range from -5.58 to -5.28 kcal/mol. The combined value is -5.41 ±
-  0.27 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers read so
-  far do not support a change.
+rationale: FreeSolv lists -5.53 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Altschuh 1999, Chao 2017). They range from -5.58 to -5.29 kcal/mol. The combined value
+  is -5.41 ± 0.27 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers
+  read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

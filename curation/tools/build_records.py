@@ -242,8 +242,33 @@ def main(folder: str) -> None:
                 unsupported = "the measurements disagree too much (combined uncertainty above 0.6 kcal/mol)"
             elif rec["decision"] in ("revised_value", "revised_within_uncertainty"):
                 delta, own = cv["value"] - fsv, sum(pv) / len(pv) - fsv
-                if own * delta <= 0 or abs(own) <= 0.1:
+                used_now = [d for d in dets if d["used"]]
+                if len(used_now) == 1 and used_now[0]["tier"] == "C":
+                    unsupported = "a change would rest on one indirect measurement"
+                elif own * delta <= 0 or abs(own) <= 0.1:
                     unsupported = "the papers read so far do not support a change"
+            ps = [] if vp else [(k, rows) for k, rows in groups["V"].items() if k not in have]
+            if not unsupported and rec["decision"].startswith("revised_") and len(ps) >= 2:
+                # cross-check against vapor pressure / solubility values, which are not used in the combined value
+                start = len(dets)
+                for k, rows in ps:
+                    add_sander("V", k, rows)
+                refresh(rec)
+                mid_ps = statistics.median(d["dg"] for d in dets[start:])
+                if abs(mid_ps - cv["value"]) > 0.5 and abs(mid_ps - fsv) < abs(mid_ps - cv["value"]):
+                    unsupported = (f"{len(ps)} vapor pressure/solubility values (median {mid_ps:.2f}) agree better with FreeSolv "
+                                   "than with the measurements used, and the conflict is not explained")
+                    for d in dets[start:]:
+                        d.update(used=False, exclusion="pending", reason=d["reason"] + " Not used: kept as a cross-check that conflicts with the measurements used.")
+                    decision = rec["decision"]
+                    refresh(rec)
+                    rec["decision"] = decision
+                    questions.append("Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?")
+                else:
+                    del dets[start:]
+                    decision = rec["decision"]
+                    refresh(rec)
+                    rec["decision"] = decision
             if unsupported:
                 rec["decision"] = "pending_primary"
                 rec["decision_override"] = f"FreeSolv's value is kept: {unsupported}."

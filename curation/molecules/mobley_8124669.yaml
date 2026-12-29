@@ -11,26 +11,31 @@ freesolv:
 determinations:
 - id: d1
   source: chao2017henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.4E+00 mol/(m3 Pa) at 298.15 K
+  via: null
+  location: Table 2, p. 242
+  method: other_cycle
+  tier: C
+  reported: dimensionless H (gas/water) = 5.42E-05 +/- 1.55E-06 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 7.4
+    form: Kaw_cc
+    value: 5.42e-05
     T_K: 298.15
-  dg: -5.816
-  sigma: 0.15
+    rel_sigma: 0.0286
+    compiler_rel_sigma: 0.3
+  dg: -5.82
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
+    coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
+    relative uncertainty is a floor. A later corrigendum changes only a plotted figure.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/chao2017henry.csv.
 - id: d2
   source: gautier2003henry
   via: sander2023compilation
@@ -98,22 +103,26 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -7.716
-  sigma: 0.83
+  value: -7.717
+  sigma: 0.833
   method: random_effects_hk
-  birge_ratio: 7.694
-  tau: 1.375
+  birge_ratio: 7.745
+  tau: 1.38
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - C
   n: 4
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -8.21 kcal/mol. 4 measurements were used, none of them read in the original paper. They
-  range from -8.83 to -5.82 kcal/mol. The combined value is -7.72 ± 0.83 kcal/mol. FreeSolv's value is kept until
-  an original paper is read.
+rationale: FreeSolv lists -8.21 kcal/mol. 4 measurements were used, 1 of them read in the original paper (Chao 2017).
+  They range from -8.83 to -5.82 kcal/mol. The combined value is -7.72 ± 0.83 kcal/mol. FreeSolv's value is kept
+  until more of the original papers are read, because the measurements disagree too much (combined uncertainty above
+  0.6 kcal/mol).
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'

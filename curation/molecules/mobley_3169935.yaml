@@ -11,26 +11,31 @@ freesolv:
 determinations:
 - id: d1
   source: chao2017henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.8E-01 mol/(m3 Pa) at 298.15 K
+  via: null
+  location: Table 2, p. 242
+  method: other_cycle
+  tier: C
+  reported: dimensionless H (gas/water) = 5.16E-04 +/- 3.46E-05 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.78
+    form: Kaw_cc
+    value: 0.000516
     T_K: 298.15
-  dg: -4.483
-  sigma: 0.15
+    rel_sigma: 0.0671
+    compiler_rel_sigma: 0.3
+  dg: -4.485
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
+    coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
+    relative uncertainty is a floor. A later corrigendum changes only a plotted figure.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/chao2017henry.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -54,28 +59,6 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 - id: d3
-  source: chao2017henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 7.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.76
-    T_K: 298.15
-  dg: -4.468
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d4
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -99,7 +82,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: duplicate
-- id: d5
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -121,7 +104,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+- id: d5
   source: lide1995handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -138,14 +121,14 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d5
+  duplicate_of: d4
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: duplicate
-- id: d7
+- id: d6
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -162,14 +145,14 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d5
+  duplicate_of: d4
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: duplicate
-- id: d8
+- id: d7
   source: meylan1991contribution
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -192,23 +175,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.663
-  sigma: 0.248
+  value: -4.728
+  sigma: 0.276
   method: random_effects_hk
-  birge_ratio: 0.992
-  tau: 0.0
+  birge_ratio: 1.098
+  tau: 0.137
   method_split: null
   floors_applied:
   - systematic
   tiers:
-  - A
   - B
-  n: 5
-decision: pending_primary
+  - C
+  n: 4
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -4.91 kcal/mol with a placeholder uncertainty. 5 measurements were used, none of them
-  read in the original paper. They range from -5.15 to -4.47 kcal/mol. The combined value is -4.66 ± 0.25 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -4.91 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
+  in the original paper (Chao 2017). They range from -5.15 to -4.49 kcal/mol. The combined value is -4.73 ± 0.28
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -11,27 +11,32 @@ freesolv:
 determinations:
 - id: d1
   source: chao2017henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 9.9E+00 mol/(m3 Pa) at 298.15 K
+  via: null
+  location: Table 2, p. 242
+  method: other_cycle
+  tier: C
+  reported: dimensionless H (gas/water) = 4.08E-05 +/- 9.52E-07 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 9.9
+    form: Kaw_cc
+    value: 4.08e-05
     T_K: 298.15
-  dg: -5.989
-  sigma: 0.15
+    rel_sigma: 0.0233
+    compiler_rel_sigma: 0.3
+  dg: -5.988
+  sigma: 0.178
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
-    measurements, and the cause is not known.'
+  reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
+    coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
+    relative uncertainty is a floor. A later corrigendum changes only a plotted figure. Set aside: it lies far from
+    the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/chao2017henry.csv.
   exclusion: pending
 - id: d2
   source: guo2007henry
