@@ -13,6 +13,8 @@ import re
 import csv
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
 
 import jsonschema
@@ -136,8 +138,9 @@ def main(argv: list[str]) -> int:
     _, db = read_database()
     sources = load_sources()
     bad = 0
-    for p in paths:
-        errs = check(p, schema, db, sources, allow)
+    with ProcessPoolExecutor(max_workers=4) as pool:  # each record is checked on its own
+        results = list(pool.map(partial(check, schema=schema, db=db, sources=sources, allow_unverified=allow), paths, chunksize=40))
+    for p, errs in zip(paths, results):
         for e in errs:
             print(f"{p.name}: {e}")
         bad += bool(errs)
