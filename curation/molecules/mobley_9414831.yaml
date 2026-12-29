@@ -61,6 +61,31 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
 - id: d3
+  source: schwarz1977fluorescence
+  via: null
+  location: Tables I and II, p. 271
+  method: direct_partition
+  tier: A
+  reported: K (water/gas) = 68.5 at 25 C, from the printed fit to measurements at 8.4 to 30.3 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 68.5
+    T_K: 298.15
+    rel_sigma: 0.085
+  dg: -2.504
+  sigma: 0.05
+  used: true
+  reason: Read in the paper. Fluorescence of a dilute solution before and after equilibration with a measured gas
+    space. Cells with different surface areas agreed.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/schwarz1977fluorescence.csv.
+- id: d4
   source: shiu1997henry
   via: null
   location: Table 1, p. 28
@@ -84,7 +109,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d4
+- id: d5
   source: bamford1999temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -98,15 +123,17 @@ determinations:
     T_K: 298.15
   dg: -2.342
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+  exclusion: pending
+- id: d6
   source: fendinger1990henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -120,15 +147,17 @@ determinations:
     T_K: 298.15
   dg: -2.181
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+  exclusion: pending
+- id: d7
   source: mackay1981critical
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -142,53 +171,33 @@ determinations:
     T_K: 298.15
   dg: -2.693
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
-  source: schwarz1977fluorescence
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.8E-02 mol/(m3 Pa) at 298.15 K, temperature slope 4900 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.028
-    T_K: 298.15
-  dg: -2.512
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -2.57
-  sigma: 0.098
+  value: -2.603
+  sigma: 0.103
   method: random_effects_hk
-  birge_ratio: 1.07
-  tau: 0.087
+  birge_ratio: 1.105
+  tau: 0.076
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 7
+  n: 4
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -2.44 kcal/mol with a placeholder uncertainty. 7 measurements were used, 3 of them read
-  in the original paper (Altschuh 1999, Hiatt 2013, Shiu 1997a). They range from -2.78 to -2.18 kcal/mol. The combined
-  value is -2.57 ± 0.10 kcal/mol.
+rationale: FreeSolv lists -2.44 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Altschuh 1999, Hiatt 2013, Schwarz 1977, Shiu 1997a). They range from -2.78 to -2.29 kcal/mol.
+  The combined value is -2.60 ± 0.10 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -224,13 +233,14 @@ explanation:
   - work: Sonnefeld, Zoller and May
     year: 1983
     kind: inputs
-    printed: ''
+    printed: not listed
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - sonnefeld1983dynamic
-    note: Named by Abraham 1994a as a source of the vapor pressure
+    note: Named by Abraham 1994a as a source of the vapor pressure, but 1-methylnaphthalene is not among the compounds
+      in this paper
   - work: Mackay and Shiu
     year: 1981
     kind: compilation
@@ -255,20 +265,20 @@ explanation:
     text: Nothing is clearly wrong. FreeSolv's number is an indirect estimate, from a solubility and a vapor pressure
       taken from other papers. The measurements used here scatter from −2.18 to −2.78 on both sides of it, and their
       average is 0.13 kcal/mol more negative.
-  - kind: The newer measurements shift it slightly
+  - kind: Newer measurements disagree with it
     confidence: shown
-    text: '4 of the 7 measurements used are more negative than FreeSolv''s −2.44, and the combined value differs
-      by 0.13 kcal/mol. 2 of these 4 papers are newer than the 1981 source of FreeSolv''s number. Methods: Shiu
+    text: '3 of the 4 measurements used are more negative than FreeSolv''s −2.44, and the combined value differs
+      by 0.16 kcal/mol. 2 of these 3 papers are newer than the 1981 source of FreeSolv''s number. Methods: Shiu
       1997a, gas stripping; Hiatt 2013, vacuum headspace recovery GC-MS, interpolated on internal standards. Shiu
-      1997a, Mackay 1981 and Schwarz 1977 measure the distribution between gas and water itself, while FreeSolv''s
-      number was calculated from other quantities. We trust Shiu 1997a most: it reports a controlled temperature,
+      1997a and Schwarz 1977 measure the distribution between gas and water itself, while FreeSolv''s number was
+      calculated from other quantities. We trust Shiu 1997a and Schwarz 1977 most: each reports a controlled temperature,
       dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants. The others
       carry more doubt.'
   measurements:
   - id: d2
     year: 2013
     trust: limited
-    weight: 0.069
+    weight: 0.064
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
@@ -278,67 +288,65 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.069
+    weight: 0.064
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
       (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
-  - id: d4
+  - id: d5
     year: 1999
     trust: not assessed
-    weight: 0.115
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d4
     year: 1997
     trust: good
-    weight: 0.402
+    weight: 0.404
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
       (p28-29). Equilibrium between bubbles and water rests on an earlier paper, losses are not discussed, and purity
       is given only as the highest available (p27). A 1 C error in temperature alone would shift the result by several
       percent. The authors report less accuracy below 10 Pa m3/mol (p29).
-  - id: d5
+  - id: d6
     year: 1990
     trust: not assessed
-    weight: 0.115
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d6
-    year: 1981
-    trust: not assessed
-    weight: 0.115
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d7
-    year: 1977
+    year: 1981
     trust: not assessed
-    weight: 0.115
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d3
+    year: 1977
+    trust: high
+    weight: 0.468
+    appraisal: A direct method with checks for equilibrium and for adsorption on the glass, which is the main risk
+      for such compounds.
   synthesis:
-    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Shiu 1997a (40%), Bamford 1999b (12%) and Fendinger
-      1990 (12%). The measurements scatter more than their uncertainties explain, so an extra 0.09 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −2.57 ± 0.10 kcal/mol. We rate this result moderate,
-      because 1 of the 7 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.12.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Schwarz 1977 (47%), Shiu 1997a (40%) and Hiatt 2013
+      (6%). The measurements scatter more than their uncertainties explain, so an extra 0.08 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −2.60 ± 0.10 kcal/mol. As a check that played no part
+      in the value, 3 direct measurements that we have seen only in compilations have a median of −2.34. We rate
+      this result strong, because 2 of the 4 papers used are rated good or better, and no single paper moves the
+      value by more than 0.10.'
+    robustness: strong
     leave_one_out:
-    - -2.641
-    - -2.455
+    - -2.702
+    - -2.509
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Altschuh 1999: altschuh1999henry
-    Bamford 1999b: bamford1999temperature
-    Fendinger 1990: fendinger1990henry
     Hiatt 2013: hiatt2013determination
-    Mackay 1981: mackay1981critical
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Schwarz 1977: schwarz1977fluorescence

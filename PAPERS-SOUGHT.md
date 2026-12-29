@@ -10,39 +10,24 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: papers behind the proposed changes
 
 Every unread paper behind a proposed new value: first those that FreeSolv's own number comes from, then those that give a
-value used in the new average. 29 papers, generated from the records on 2026-12-29.
+value used in the new average. 14 papers, generated from the records on 2026-12-29.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
 | Jordan 1954. Jordan, T. E. Vapor Pressure of Organic Compounds. Interscience Publishers: New York, 1954; 266 pp. LCCN 52011414; OCLC 543188. | Origin of FreeSolv's number: 1,2-dichlorobenzene, 1,3-dichlorobenzene, 1,4-dichlorobenzene | none; a library request may be needed |
-| Sonnefeld 1983. Sonnefeld, W. J.; Zoller, W. H.; May, W. E. Dynamic coupled-column liquid-chromatographic determination of ambient-temperature vapor pressures of polynuclear aromatic hydrocarbons. Analytical Chemistry 1983, 55, 275-280. | Origin of FreeSolv's number: 1-methylnaphthalene, naphthalene | 10.1021/ac00253a022 |
 | Abraham 1974. Abraham, M. H.; Grellier, P. L.; Mana, J. Limiting activity coefficients of triethylamine in 30 solvents by a simple gas-liquid chromatographic method. J. Chem. Thermodyn. 1974, 6, 1175-1179. | Origin of FreeSolv's number: N,N-diethylethanamine | 10.1016/0021-9614(74)90154-2 |
 | Abraham 1976. Abraham, M. H.; Grellier, P. L. Substitution at saturated carbon. Part XX. The effect of 39 solvents on the free energy of Et3N, EtI, and the Et3N-EtI transition state. J. Chem. Soc., Perkin Trans. 2 1976, 1735-1741. | Origin of FreeSolv's number: N,N-diethylethanamine | 10.1039/p29760001735 |
-| Abraham 1987. Abraham, M. H.; Grellier, P. L.; McGill, R. A. Determination of olive oil–gas and hexadecane–gas partition coefficients, and calculation of the corresponding olive oil–water and hexadecane–water partition coefficients. J. Chem. Soc., Perkin Trans. 2 1987, 797-803. | Origin of FreeSolv's number: neopentane | 10.1039/p29870000797 |
 | Fredenhagen 1932. Fredenhagen, K.; Liebster, H. Die Teildrucke und Verteilungszahlen der Essigsäure über ihren wässerigen Lösungen bei 25 °C. Z. Phys. Chem. 1932, 162A, 449-453. | Origin of FreeSolv's number: acetic acid | 10.1515/zpch-1932-16234 |
 | Irmann 1965. Irmann, F. Eine einfache Korrelation zwischen Wasserloslichkeit und Struktur von Kohlenwasserstoffen und Halogenkohlenwasserstoffen. Chem.-Ing.-Tech. 1965, 37, 789-798. | Origin of FreeSolv's number: 1,1,2-trichloro-1,2,2-trifluoro-ethane | 10.1002/CITE.330370802 |
 | Mash 1980. Mash, C. J.; Pemberton, R. C. National Physical Laboratory Report Chem 111. Teddington, UK, July 1980. | Origin of FreeSolv's number: formaldehyde | none; a library request may be needed |
 | Parmelee 1953. Parmelee, H. M. Water solubility of Freon refrigerants. Part I. Refrigerating Engineering 1953, 61, 1341. | Origin of FreeSolv's number: chloro-difluoro-methane | none; a library request may be needed |
 | Signer 1969. Signer, R.; Arm, H.; Daenicker, H. Dampfdrucke, Dichten, thermodynamische Mischfunktionen und Brechungsindices der binaren Systeme Wasser-Tetrahydrofuran und Wasser-Diathylather bei 25 deg. Helv. Chim. Acta 1969, 52, 2347-2351. | Origin of FreeSolv's number: ethoxyethane | 10.1002/HLCA.19690520816 |
 | Timmermans 1960. Timmermans, J. The Physico-Chemical Constants of Binary Systems in Concentrated Solutions, vol. 4. Interscience Publishers: New York, 1960. LCCN 59008839; OCLC 544463 (four-volume set, 1959-1960). | Origin of FreeSolv's number: acetonitrile | none; a library request may be needed |
-| Fendinger 1990. Fendinger, N. J.; Glotfelty, D. E. Henry's law constants for selected pesticides, PAHs and PCBs. Environ. Toxicol. Chem. 1990, 9, 731-735. | Value used in the average: 1-methylnaphthalene, naphthalene | 10.1002/ETC.5620090606 |
-| Schwarz 1977. Schwarz, F. P.; Wasik, S. P. A fluorescence method for the measurement of the partition coefficients of naphthalene, 1-methylnaphthalene, and 1-ethylnaphthalene in water. J. Chem. Eng. Data 1977, 22, 270-273. | Value used in the average: 1-methylnaphthalene, naphthalene | 10.1021/JE60074A009 |
-| Alaee 1996. Alaee, M.; Whittal, R. M.; Strachan, W. M. J. The effect of water temperature and composition on Henry's law constant for various PAH's. Chemosphere 1996, 32, 1153-1164. | Value used in the average: naphthalene | 10.1016/0045-6535(96)00031-8 |
-| Bamford 1999b. Bamford, H. A.; Poster, D. L.; Baker, J. E. Temperature dependence of Henry's law constants of thirteen polycyclic aromatic hydrocarbons between 4 C and 31 C. Environ. Toxicol. Chem. 1999, 18, 1905-1912. | Value used in the average: 1-methylnaphthalene | 10.1002/etc.5620180906 |
 | Coolidge 1927. Coolidge, A. S.; Coolidge, M. S. The sublimation pressures of substituted quinones and hydroquinones. J. Am. Chem. Soc. 1927, 49, 100-104. | Value used in the average: cyclohexa-2,5-diene-1,4-dione | 10.1021/ja01400a013 |
-| de Maagd 1998. de Maagd, P. G.-J.; ten Hulscher, D. T. E. M.; van den Heuvel, H.; Opperhuizen, A.; Sijm, D. T. H. M. Physicochemical properties of polycyclic aromatic hydrocarbons: aqueous solubilities, n-octanol/water partition coefficients, and Henry's law constants. Environ. Toxicol. Chem. 1998, 17, 251-257. | Value used in the average: naphthalene | 10.1002/ETC.5620170216 |
-| Destaillats 2002. Destaillats, H.; Charles, M. J. Henry's law constants of carbonyl-pentafluorobenzyl hydroxylamine (PFBHA) derivatives in aqueous solution. J. Chem. Eng. Data 2002, 47, 1481-1487. | Value used in the average: naphthalene | 10.1021/JE025545I |
 | HSDB 2015. HSDB Hazardous Substances Data Bank, TOXicology data NETwork (TOXNET), National Library of Medicine (US). 2015. | Value used in the average: 3,3-dimethylbutan-2-one | none; a library request may be needed |
 | Kim 2000. Kim, B. R.; Kalis, E. M.; DeWulf, T.; Andrews, K. M. Henry's law constants for paint solvents and their implications on volatile organic compound emissions from automotive painting. Water Environ. Res. 2000, 72, 65-74. | Value used in the average: formaldehyde | 10.2175/106143000X137121 |
-| Mackay 1979. Mackay, D.; Shiu, W. Y.; Sutherland, R. P. Determination of air-water Henry's law constants for hydrophobic pollutants. Environ. Sci. Technol. 1979, 13, 333-337. | Value used in the average: naphthalene | 10.1021/ES60151A012 |
-| Monte 2006. Monte, M. J. S.; Santos, L. M. N. B. F.; Fulem, M.; Fonseca, J. M. S.; Sousa, C. A. D. New static apparatus and vapor pressure of reference materials: naphthalene, benzoic acid, benzophenone, and ferrocene. J. Chem. Eng. Data 2006, 51, 757-766. | Value used in the average: naphthalene | 10.1021/je050502y |
-| Shoor 1969. Shoor, S. K.; Walker, R. D., Jr.; Gubbins, K. E. Salting out of nonpolar gases in aqueous potassium hydroxide solutions. J. Phys. Chem. 1969, 73, 312-317. | Value used in the average: neopentane | 10.1021/J100722A006 |
 | Warner 1980b. Warner, H. P.; Cohen, J. M.; Ireland, J. C. Determination of Henry's law constants of selected priority pollutants. U.S. EPA, Municipal Environmental Research Laboratory, Wastewater Research Division 1980. | Value used in the average: heptachlor | none; a library request may be needed |
-| Webster 1985. Webster, G. R. B.; Friesen, K. J.; Sarna, L. P.; Muir, D. C. G. Environmental fate modelling of chlorodioxins: determination of physical constants. Chemosphere 1985, 14, 609-622. | Value used in the average: naphthalene | 10.1016/0045-6535(85)90169-9 |
-| Wetlaufer 1964. Wetlaufer, D. B.; Malik, S. K.; Stoller, L.; Coffin, R. L. Nonpolar group participation in the denaturation of proteins by urea and guanidinium salts. Model compound studies. J. Am. Chem. Soc. 1964, 86, 508-514. | Value used in the average: neopentane | 10.1021/JA01057A045 |
-| Yurteri 1987. Yurteri, C.; Ryan, D. F.; Callow, J. J.; Gurol, M. D. The effect of chemical composition of water on Henry's law constant. J. Water Pollut. Control Fed. 1987, 59, 950-956. | Value used in the average: naphthalene | none; a library request may be needed |
 | Zapata 2009. Zapata, R. B.; Villa, A. L.; Montes de Correa, C. Measurement of activity coefficients at infinite dilution for acetonitrile, water, limonene, limonene epoxide and their binary pairs. Fluid Phase Equilib. 2009, 275, 46-51. | Value used in the average: acetonitrile | 10.1016/j.fluid.2008.09.011 |
-| Zhang 1993. Zhang, Z.; Pawliszyn, J. Headspace solid-phase microextraction. Anal. Chem. 1993, 65, 1843-1852. | Value used in the average: naphthalene | 10.1021/AC00062A008 |
 
 ## 1. Tried and not available
 
@@ -66,8 +51,6 @@ Several older papers turned out to be free to read in a browser: the six Guthrie
 | Cabani, Conti, Lepori. Aqueous dilute solutions of organic compounds. Part 2. Cyclic ethers. *Trans. Faraday Soc.* 1971, 67, 1943-1950. [10.1039/TF9716701943](https://doi.org/10.1039/TF9716701943) | 5 data |
 | Morrison, Billett. The salting-out of non-electrolytes. Part II. *J. Chem. Soc.* 1952, 3819-3822. [10.1039/JR9520003819](https://doi.org/10.1039/JR9520003819) | 5 data |
 | Cabani, Conti, Lepori. Aqueous dilute solutions of organic compounds. Part 1. Cyclic amines. *Trans. Faraday Soc.* 1971, 67, 1933-1942. [10.1039/TF9716701933](https://doi.org/10.1039/TF9716701933) | 3 data |
-| Rochester, Symonds. Thermodynamic studies of fluoroalcohols. Part 3. *J. Chem. Soc., Faraday Trans. 1* 1973, 69, 1577. [10.1039/F19736901577](https://doi.org/10.1039/F19736901577) | 2 cited |
-| Parsons, Rochester, Wood. Effect of 4-substitution on the thermodynamics of hydration of phenol and the phenoxide anion. *J. Chem. Soc. B* 1971, 533. [10.1039/J29710000533](https://doi.org/10.1039/J29710000533) | 1 cited |
 
 ## 3. Unpublished, or reference unclear
 

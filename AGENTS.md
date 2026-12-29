@@ -42,7 +42,7 @@ as accepted by a person.
 |---|---|
 | `molecules/<id>.yaml` | The record for one molecule, and the source of truth: each measurement as printed, its conversion, whether it was used and why, the combined value, the decision and its rationale |
 | `experimental_evidence.json` | All records and sources in one file. Generated: never edit it |
-| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time; `reviews.csv` holds the values a person accepted |
+| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time; `reviews.csv` holds the values a person accepted; `not_obtained.csv` lists sources we tried and could not get, which count as low confidence (only a person sets `search_closed` to `yes`) |
 | `sources.csv`, `source_quality.csv` | Citations and whether each paper was read; quality ratings of papers read |
 | `schema/`, `baseline/` | JSON Schema for the records; reference copy of the original data |
 | `tools/` | Conversion, combination, building and checking code |

@@ -52,8 +52,9 @@ determinations:
     dlnH_dinvT_K: 5188
   dg: 0.738
   sigma: 0.03
-  used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read.
+  used: false
+  reason: 'Data table read as published by NIST (ThermoML); the paper itself was not read. Set aside: it lies far
+    from the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
@@ -61,30 +62,31 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
+  exclusion: pending
 - id: d3
   source: wetlaufer1964nonpolar
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table I, p. 510
   method: direct_partition
   tier: A
-  reported: Hscp = 9.9E-06 mol/(m3 Pa) at 298.15 K, temperature slope 2700 K
+  reported: solubility 0.94e-3 M at 1 atm and 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 9.9e-06
+    form: Hcp_M_atm
+    value: 0.00094
     T_K: 298.15
-  dg: 2.197
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
+    rel_sigma: 0.02
+  dg: 2.235
+  sigma: 0.012
+  used: true
+  reason: Read in the paper. Van Slyke-Neill analysis of the dissolved gas.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/wetlaufer1964nonpolar.csv.
 - id: d4
   source: mcauliffe1963solubility
   via: sander2023compilation
@@ -100,7 +102,7 @@ determinations:
   dg: 2.287
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -110,22 +112,21 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: 1.532
-  sigma: 1.438
+  value: 2.269
+  sigma: 0.145
   method: random_effects_hk
-  birge_ratio: 6.26
-  tau: 1.092
+  birge_ratio: 0.43
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists 2.30 kcal/mol. 2 measurements were used, 2 of them read in the original paper (McAuliffe
-  1966, Mohebbi 2012). They range from 0.74 to 2.30 kcal/mol. The combined value is 1.53 ± 1.44 kcal/mol. FreeSolv's
-  value is kept until more of the original papers are read, because the measurements disagree too much (combined
-  uncertainty above 0.6 kcal/mol).
+  1966, Wetlaufer 1964). They range from 2.23 to 2.30 kcal/mol. The combined value is 2.27 ± 0.14 kcal/mol. 1 value
+  far from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -172,23 +173,24 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a gas solubility
     taken from other publications. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer
     from water to hexadecane, not for hydration.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
-      too much (combined uncertainty above 0.6 kcal/mol).
+    text: The combined evidence, 2.27 ± 0.14, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes. McAuliffe 1966 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d2
     year: 2012
     trust: not assessed
-    weight: 0.492
+    weight: null
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d1
     year: 1966
     trust: good
-    weight: 0.508
+    weight: 0.5
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -197,10 +199,10 @@ explanation:
       are calculated, not measured (p1270-1275).
   - id: d3
     year: 1964
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.5
+    appraisal: Direct gas solubilities. The authors say that their values are 1 to 1.5% too low because some gas
+      stayed in the water, which is negligible here.
   - id: d4
     year: 1963
     trust: not assessed
@@ -210,13 +212,13 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are McAuliffe 1966 (51%) and Mohebbi 2012 (49%). The measurements
-      scatter more than their uncertainties explain, so an extra 1.09 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: 1.53 ± 1.44 kcal/mol. We rate this result provisional, because leaving out one
-      paper moves the value by up to 0.79.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are McAuliffe 1966 (50%) and Wetlaufer 1964 (50%). They
+      agree within their uncertainties. Result: 2.27 ± 0.14 kcal/mol. Read but set aside: Mohebbi 2012 (0.74, an
+      unresolved question). We rate this result strong, because 2 of the 2 papers used are rated good or better,
+      and no single paper moves the value by more than 0.03.'
+    robustness: strong
     leave_one_out:
-    - 0.738
+    - 2.235
     - 2.303
   references:
     Abraham 1984: abraham1984thermodynamics
@@ -225,9 +227,8 @@ explanation:
     McAuliffe 1966: mcauliffe1966solubility
     Mohebbi 2012: mohebbi2012henry
     Sander 2023: sander2023compilation
+    Wetlaufer 1964: wetlaufer1964nonpolar
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
-  kcal/mol).'

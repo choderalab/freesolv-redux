@@ -11,26 +11,29 @@ freesolv:
 determinations:
 - id: d1
   source: wetlaufer1964nonpolar
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table I, p. 510
   method: direct_partition
   tier: A
-  reported: Hscp = 2.9E-05 mol/(m3 Pa) at 298.15 K, temperature slope -2500 K
+  reported: solubility of the solid in water 2.24e-3 M at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.9e-05
+    form: Hcp_M_atm
+    value: 0.00224
     T_K: 298.15
-  dg: 1.56
+  dg: 1.721
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: Not used. This is the solubility of solid skatole, not a gas-water constant, so it must not be converted
+    as one. Sander lists it as a Henry constant.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/wetlaufer1964nonpolar.csv.
+  exclusion: physical
 - id: d2
   source: hsdb2015substances
   via: sander2023compilation
@@ -54,24 +57,24 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.987
-  sigma: 6.533
-  method: random_effects_hk
-  birge_ratio: 14.985
-  tau: 5.015
+  value: -5.548
+  sigma: 0.45
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
-  - A
   - B
-  n: 2
+  n: 1
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -5.88 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -5.55 to 1.56 kcal/mol. The combined value is -1.99 ± 6.53 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Wetlaufer 1964. The values found
-  so far differ from FreeSolv by 3.89 kcal/mol, so this one deserves priority.'
+rationale: FreeSolv lists -5.88 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  none of them read in the original paper. The combined value is -5.55 ± 0.45 kcal/mol. FreeSolv's value is kept
+  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
+  others (HSDB 2015), which repeat or derive numbers from other work, so the original measurements have to be identified
+  first.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -91,33 +94,31 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Wetlaufer 1964. The values
-      found so far differ from FreeSolv by 3.89 kcal/mol, so this one deserves priority.'
+    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
+      databases or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so the original
+      measurements have to be identified first.
   measurements:
   - id: d2
     year: 2015
     trust: not assessed
-    weight: 0.499
+    weight: 1.0
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1964
-    trust: not assessed
-    weight: 0.501
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: null
+    appraisal: Direct gas solubilities. The authors say that their values are 1 to 1.5% too low because some gas
+      stayed in the water, which is negligible here.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Wetlaufer 1964 (50%) and HSDB 2015 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 5.01 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −1.99 ± 6.53 kcal/mol. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
-      has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −5.55 ± 0.45 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
+      Wetlaufer 1964 (1.72, a known problem with the measurement). We rate this result provisional, because it rests
+      on a single paper.'
     robustness: provisional
     leave_one_out:
     - -5.548
-    - 1.56
+    - -5.548
   references:
     Sander 2023: sander2023compilation
     Wetlaufer 1964: wetlaufer1964nonpolar

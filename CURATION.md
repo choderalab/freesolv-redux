@@ -103,6 +103,13 @@ Two findings came from this:
 - Sander's compilation lists 2-chlorophenol from Sheikheldin (2001) at 298 K, but the paper measured it at 20 °C. Correcting
   that removed a proposed change.
 
+### Sources we could not obtain
+
+Some works in a chain could not be obtained after trying: print-only books, laboratory reports, journals outside the library
+subscription. `extractions/not_obtained.csv` lists each one with the reason. In the chain such a step carries `not_obtained` and has
+**low confidence**: we know only what later works say about it. The dashboard shows it in purple. `search_closed` is `yes` only when a
+person has decided that the work can't be obtained. It then no longer holds up review of the proposal, but keeps its low-confidence mark.
+
 ## How papers are cited
 
 Every paper is named the same way everywhere: first author and year, for example Guthrie 1976, with a letter added when several sources share both. Each label links to the DOI. Works without a DOI carry a complete citation in `sources.csv`. A step in the origin of a FreeSolv value is marked as a dead end when it is a compilation that does not name its primary data.

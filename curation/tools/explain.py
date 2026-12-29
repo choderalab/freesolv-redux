@@ -193,7 +193,7 @@ def restyle(rec: dict) -> dict:
 def cite(node, rec: dict, refs: dict):
     """Compact every reference in the text of an explanation, and record which source each label means."""
     if isinstance(node, dict):
-        return {k: cite(v, rec, refs) if k not in ("work", "sources", "dead_end") else v for k, v in node.items()}
+        return {k: cite(v, rec, refs) if k not in ("work", "sources", "dead_end", "not_obtained") else v for k, v in node.items()}
     if isinstance(node, list):
         return [cite(v, rec, refs) for v in node]
     if not isinstance(node, str):
@@ -335,7 +335,7 @@ def guess(rec: dict, label: str) -> list[str]:
     """Source key behind a short label such as 'Hine 1975', when only one source fits."""
     a, y = label.rsplit(" ", 1)
     ks = [k for k in in_use() if surname(k).lower().startswith(a.split()[0].lower()) and year(k) == int(y)]
-    return ks if len(ks) == 1 else [k for k in ks if k in {d["source"] for d in rec["determinations"]}][:1]
+    return ks if len(ks) == 1 else [d["source"] for d in rec["determinations"] if d["source"] in ks][:1]  # in the order of the record, so every run gives the same answer
 
 
 def lineage(rec: dict) -> tuple[list[dict], str, str]:
@@ -344,7 +344,7 @@ def lineage(rec: dict) -> tuple[list[dict], str, str]:
     steps = [dict(work="FreeSolv", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
     if rows:
         for r in rows:
-            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"], **({"dead_end": r["dead_end"]} if r.get("dead_end") else {})))
+            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"], **{q: r[q] for q in ("dead_end", "not_obtained") if r.get(q)}))
         trail, last = rows[0]["trail"], rows[-1]
         calc = next((r for r in reversed(rows) if r["kind"] != "inputs" and r["dg"]), last)
         who = join([name(k) for k in (calc if trail == "not_measured" else last)["source"].split(";")])
@@ -352,7 +352,7 @@ def lineage(rec: dict) -> tuple[list[dict], str, str]:
         comp = next((name(r["source"]) for r in rows if r["kind"] == "compilation" and r["work"].startswith("Hine")), name(calc["source"].split(";")[0]))
         return steps, trail, {
             "measurement_read": f"The original measurement was found and read: {meas}.",
-            "measurement_unread": f"The trail leads to {who}, which we have not read. We can't yet check how the number was obtained.",
+            "measurement_unread": f"The trail leads to {who}, which we " + ("tried to get and could not, so this step has low confidence" if last.get("not_obtained") else "have not read") + ". We can't check how the number was obtained.",
             "inputs": f"There is no gas-water measurement behind this number. {comp} calculated it from " + ("a gas solubility" if " at 1 atm" in " ".join(r["note"] for r in rows) else "a vapor pressure and a solubility") + " taken from other publications.",
             "copying": "The compilations disagree on what their common source says: the number changed when it was copied.",
             "not_measured": f"{who} calculated this number. It is not a measurement of gas-water partitioning.",
