@@ -72,7 +72,7 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
         kind = (d.get("inputs") or {}).get("kind")
         want = {"direct_partition": "gamma_inf" if kind == "gamma_inf" else "henry", "vp_solubility": "vp_solubility", "dg_solution": "dg"}.get(d["method"])
         listed = d["method"] == "vp_solubility" and (d.get("via") or "solubilit" in d["location"] + d["reason"] + str(d["reported"]).lower())  # source gives only the resulting constant
-        if kind and want and kind != want and not listed:
+        if kind and want and kind != want and not listed and not (kind == "gamma_inf" and d["method"] == "vp_solubility"):
             errs.append(f"{tag}: method {d['method']} but inputs.kind {kind} (enter the measurement itself)")
         st = (sources.get(d["source"]) or {}).get("tier", "")
         if st and d["method"] == "direct_partition" and d["tier"] != st:

@@ -10,6 +10,34 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: guthrie1992methyl
+  via: null
+  location: Table 7, p. 1678
+  method: vp_solubility
+  tier: B
+  reported: solubility 12.4 mM and vapor pressure 0.000404 atm at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 0.000404
+    P_units: atm
+    P_T_K: 298.15
+    S: 0.0124
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.66
+  dg: -3.923
+  sigma: 0.391
+  used: true
+  reason: Read in the paper. The solubility was measured; the vapor pressure was estimated from boiling points and
+    enthalpies.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1992methyl.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -31,7 +59,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -48,14 +76,14 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d1
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: duplicate
-- id: d3
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -72,14 +100,14 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d1
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: duplicate
-- id: d4
+- id: d5
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -96,14 +124,14 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d1
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: duplicate
-- id: d5
+- id: d6
   source: meylan1991contribution
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -125,7 +153,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+- id: d7
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -148,22 +176,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.027
-  sigma: 0.342
+  value: -4.003
+  sigma: 0.298
   method: random_effects_hk
-  birge_ratio: 0.622
+  birge_ratio: 0.525
   tau: 0.0
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 3
-decision: pending_primary
+  n: 4
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.92 kcal/mol with a placeholder uncertainty. 3 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -4.29 to -3.88 kcal/mol. The combined value is
-  -4.03 ± 0.34 kcal/mol. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -3.92 kcal/mol with a placeholder uncertainty. 4 vapor pressure/solubility values were
+  used, 1 of them read in the original paper (Guthrie 1992). They range from -4.29 to -3.88 kcal/mol. The combined
+  value is -4.00 ± 0.30 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

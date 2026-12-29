@@ -8,13 +8,60 @@ freesolv:
   d_expt: 0.1
   expt_reference: SAMPL4_Guthrie
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows
+  method: vp_solubility
+  tier: B
+  reported: 'vapor pressure from nan (8 points, 298 to 331 K, extrapolated to 25 C with the fitted enthalpy 70 kJ/mol).
+    Solubility from Andrews, L. J.; Keefer, R. M., JACS 72 5034         1950 TT 1950.: 0.00066 g/100mL at 25 C'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 0.8244
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 3.662e-05
+    S_units: M
+    S_T_K: 298.15
+    P_T_range_K:
+    - 298.2
+    - 331.4
+  dg: -2.786
+  sigma: 0.35
+  used: true
+  reason: Original papers not read; numbers taken from GuthrieSolv.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+consensus:
+  value: -2.786
+  sigma: 0.415
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -2.78 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -2.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
+  paper. The combined value is -2.79 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

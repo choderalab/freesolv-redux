@@ -10,6 +10,29 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: guthrie1991distant
+  via: null
+  location: Table 7, p. 1901 (from cited data)
+  method: dg_solution
+  tier: B
+  reported: free energy of transfer (1 atm to 1 M) -4.44 kcal/mol
+  inputs:
+    kind: dg
+    value: -4.44
+    standard_state: 1atm/1M
+  dg: -6.334
+  sigma: 0.35
+  used: true
+  reason: Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
+    not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1991distant.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -31,7 +54,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -48,7 +71,7 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d1
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
@@ -56,22 +79,22 @@ determinations:
     date: '2026-12-29'
   exclusion: duplicate
 consensus:
-  value: -7.467
-  sigma: 0.415
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -6.9
+  sigma: 1.06
+  method: random_effects_hk
+  birge_ratio: 2.201
+  tau: 0.714
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 1
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -6.34 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -7.47 ± 0.41 kcal/mol. FreeSolv's value is kept
-  until an original paper is read.
+rationale: FreeSolv lists -6.34 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
+  used, none of them read in the original paper. They range from -7.47 to -6.33 kcal/mol. The combined value is
+  -6.90 ± 1.06 kcal/mol. FreeSolv's value is kept until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

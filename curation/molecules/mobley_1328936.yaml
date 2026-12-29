@@ -8,13 +8,61 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1139/v92-210
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthrie1992methyl
+  via: null
+  location: Table 7, p. 1678
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.922 mM at 25 C; vapor pressure of the crystal 0.0611 Pa at 25 C from NIST ThermoML (10.1021/acs.jced.5b00978,
+    319 to 365 K)
+  inputs:
+    kind: vp_solubility
+    P: 0.0611
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.0009220000000000001
+    S_units: M
+    S_T_K: 298.15
+    P_T_range_K:
+    - 319.0
+    - 364.6
+  dg: -6.239
+  sigma: 0.356
+  used: true
+  reason: Read in the paper. The paper used an estimated vapor pressure (1.72e-7 atm). It is replaced here by the
+    measured one.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1992methyl.csv.
+consensus:
+  value: -6.239
+  sigma: 0.408
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -6.88 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -6.88 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Guthrie 1992). The combined value is -6.24 ± 0.41 kcal/mol. FreeSolv's value
+  is kept until more of the original papers are read, because a change would rest on one indirect measurement.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

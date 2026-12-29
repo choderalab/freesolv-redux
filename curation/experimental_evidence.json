@@ -1439,7 +1439,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -3.82 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -3.82 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. FreeSolv's value comes from J. P. Guthrie. It is cited as unpublished data, so it cannot be checked. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -1489,6 +1489,38 @@
     },
     {
      "id": "d2",
+     "source": "guthrie1980acyl",
+     "via": null,
+     "location": "Table 2, p. 1283",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.81 M and vapor pressure 97.8 Torr at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 97.8,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.81,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66,
+      "high_solubility_ok": true
+     },
+     "dg": -2.984,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility is from an earlier paper (their ref. 40) and the vapor pressure was calculated from the boiling point.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1980acyl.csv."
+     }
+    },
+    {
+     "id": "d3",
      "source": "ioffe1984preparation",
      "via": null,
      "location": "Table I, p. 2502",
@@ -1518,21 +1550,22 @@
     }
    ],
    "consensus": {
-    "value": -2.907,
-    "sigma": 0.13,
+    "value": -2.91,
+    "sigma": 0.092,
     "method": "random_effects_hk",
-    "birge_ratio": 0.332,
+    "birge_ratio": 0.272,
     "tau": 0.0,
     "method_split": null,
     "floors_applied": [],
     "tiers": [
-     "A"
+     "A",
+     "B"
     ],
-    "n": 2
+    "n": 3
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -2.93 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read in the original paper (Buttery 1969, Ioffe 1984). They range from -2.93 to -2.88 kcal/mol. The combined value is -2.91 ± 0.13 kcal/mol.",
+   "rationale": "FreeSolv lists -2.93 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read in the original paper (Buttery 1969, Guthrie 1980, Ioffe 1984). They range from -2.98 to -2.88 kcal/mol. The combined value is -2.91 ± 0.09 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -2652,7 +2685,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -3.75 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -3.75 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. A solubility is known (461 ppm, Weidenhamer 1993, through GuthrieSolv), but no measured vapor pressure was found, so no value can be worked out. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -4181,16 +4214,73 @@
     "expt_reference": "10.1139/v92-210",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1992methyl",
+     "via": null,
+     "location": "Table 7, p. 1678",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.922 mM at 25 C; vapor pressure of the crystal 0.0611 Pa at 25 C from NIST ThermoML (10.1021/acs.jced.5b00978, 319 to 365 K)",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.0611,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.0009220000000000001,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       319.0,
+       364.6
+      ]
+     },
+     "dg": -6.239,
+     "sigma": 0.356,
+     "used": true,
+     "reason": "Read in the paper. The paper used an estimated vapor pressure (1.72e-7 atm). It is replaced here by the measured one.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1992methyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -6.239,
+    "sigma": 0.408,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -6.88 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.88 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1992). The combined value is -6.24 ± 0.41 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because a change would rest on one indirect measurement.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ],
+   "decision_override": "FreeSolv's value is kept: a change would rest on one indirect measurement."
   },
   "mobley_1352110": {
    "mobley_id": "mobley_1352110",
@@ -5557,18 +5647,80 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Perlovich, G. L.; Kurkov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2003, 19, 423-432. (10 points, 342 to 378 K, extrapolated to 25 C with the fitted enthalpy 108 kJ/mol). Solubility from Perlovich, G. L.; Kurkov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2006, 27, 150-157.: 4.97e-07 mf at 25 C; Avdeef, A.; Berger, C. M.; Brownell, C., Pharmaceutical Research 2000, 17, 85-89.: 4.36 (-)log(M) at 25 C; Llinas, A.; Glen, R. C.; Goodman, J. M., Journal of Chemical Information and Modeling 2008, 48, 1289-1303.: 70.5 microM at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       4.732e-05
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       2.75e-05,
+       4.365e-05,
+       7.05e-05
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       341.6,
+       377.6
+      ]
+     },
+     "dg": -8.679,
+     "sigma": 0.466,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. The solubility is that of the un-ionized acid.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -8.679,
+    "sigma": 0.517,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -8.42 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -8.42 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -8.68 ± 0.52 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_1563176": {
    "mobley_id": "mobley_1563176",
@@ -8809,6 +8961,32 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1991distant",
+     "via": null,
+     "location": "Table 7, p. 1901 (from cited data)",
+     "method": "dg_solution",
+     "tier": "B",
+     "reported": "free energy of transfer (1 atm to 1 M) -3.81 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": -3.81,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -5.704,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1991distant.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "nist2020thermoml",
      "via": null,
      "location": "ThermoML v2020-09-30, vapor pressures and solubilities of 10.1016/j.jct.2007.03.004, 10.1021/je7000733",
@@ -8841,65 +9019,30 @@
       "date": "2026-12-28",
       "note": "See extractions/thermoml2020.csv."
      }
-    },
-    {
-     "id": "d2",
-     "source": "duchowicz2020henry",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
-     "method": "vp_solubility",
-     "tier": "B",
-     "reported": "Hscp = 1.9E+01 mol/(m3 Pa) at 298.15 K",
-     "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 19.0,
-      "T_K": 298.15
-     },
-     "dg": -6.375,
-     "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read.",
-     "duplicate_of": null,
-     "verification": {
-      "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2026-12-29"
-     }
     }
    ],
    "consensus": {
-    "value": -6.244,
-    "sigma": 0.505,
+    "value": -5.922,
+    "sigma": 0.464,
     "method": "random_effects_hk",
-    "birge_ratio": 0.499,
+    "birge_ratio": 0.83,
     "tau": 0.0,
     "method_split": null,
-    "floors_applied": [
-     "systematic"
-    ],
+    "floors_applied": [],
     "tiers": [
      "B"
     ],
     "n": 2
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -5.71 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, 1 of them read in the original paper (NIST Thermodynamics Research Center. ThermoML archive 2020). They range from -6.38 to -6.12 kcal/mol. The combined value is -6.24 ± 0.51 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because a change would rest on one indirect measurement.",
+   "rationale": "FreeSolv lists -5.71 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, 1 of them read in the original paper (NIST Thermodynamics Research Center. ThermoML archive 2020). They range from -6.12 to -5.70 kcal/mol. The combined value is -5.92 ± 0.46 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
    },
-   "systematic": [
-    {
-     "name": "shared vapor pressures and solubilities",
-     "sigma": 0.2,
-     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
-    }
-   ],
-   "decision_override": "FreeSolv's value is kept: a change would rest on one indirect measurement."
+   "decision_override": "FreeSolv's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_1755375": {
    "mobley_id": "mobley_1755375",
@@ -14876,7 +15019,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -20.52 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -20.52 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. A solubility (58 g per 100 g) and a sublimation pressure near 98 C are known, but the solution is far from dilute and the sugar changes form in water, so they do not give the value for the drawn form. The reviewed hydration energy of Plyasunov and Shock (2003) is not a direct measurement.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -15285,7 +15428,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -2.38 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -2.38 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -16136,7 +16279,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -9.34 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.34 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. An intrinsic solubility is known (1.13 mM, Llinas 2008, through GuthrieSolv), but no measured vapor pressure was found, so no value can be worked out. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -19047,18 +19190,79 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Perlovich, G. L.; Kurkov, S. V.; Kinchin, A. N.; Bauer-Brandl, A., J. Pharm. Sci. 2003, 92, 2502-2511. (16 points, 341 to 365 K, extrapolated to 25 C with the fitted enthalpy 110 kJ/mol). Solubility from Perlovich, G. L.; Kurkov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2006, 27, 150-157.: 6.11e-06 mf at 25 C; Avdeef, A.; Berger, C. M.; Brownell, C., Pharmaceutical Research 2000, 17, 85-89.: 3.33 (-)log(M) at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       1.06e-05
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.0003381,
+       0.0004677
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       341.1,
+       364.6
+      ]
+     },
+     "dg": -10.871,
+     "sigma": 0.397,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. The solubility is that of the un-ionized acid.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -10.871,
+    "sigma": 0.456,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -10.78 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -10.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -10.87 ± 0.46 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_210639": {
    "mobley_id": "mobley_210639",
@@ -19202,7 +19406,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -10.17 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -10.17 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -21442,18 +21646,80 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Perlovich, G. L.; Kurkov, S. V.; Kinchin, A. N.; Bauer-Brandl, A., European Journal of Pharmaceutics and Biopharmaceutics 2004, 57, 411-420. (15 points, 341 to 397 K, extrapolated to 25 C with the fitted enthalpy 128 kJ/mol). Solubility from Perlovich, G. L.; Kurkov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2006, 27, 150-157.: 1.22e-06 mf at 25 C; Avdeef, A.; Berger, C. M.; Brownell, C., Pharmaceutical Research 2000, 17, 85-89.: 4.21 (-)log(M) at 25 C; Llinas, A.; Glen, R. C.; Goodman, J. M., Journal of Chemical Information and Modeling 2008, 48, 1289-1303.: 31.9 microM at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       5.995e-06
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       6.751e-05,
+       6.166e-05,
+       3.19e-05
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       341.1,
+       397.1
+      ]
+     },
+     "dg": -9.992,
+     "sigma": 0.445,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. The solubility is that of the un-ionized acid.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.992,
+    "sigma": 0.498,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -10.21 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -10.21 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -9.99 ± 0.50 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2279874": {
    "mobley_id": "mobley_2279874",
@@ -21681,18 +21947,80 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows and NIST ThermoML",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from NIST ThermoML, 10.1016/j.jct.2014.06.002 (42 points, 323 to 396 K, extrapolated to 25 C with the fitted enthalpy 107 kJ/mol); Perlovich, G. L.; Rodionov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2005, 24, 25-33. (16 points, 303 to 327 K, extrapolated to 25 C with the fitted enthalpy 99 kJ/mol). Solubility from Alexander, K. S.; Laprade, B.; Mauger, J. W.; Paruta, A. N., J. Pharm. Sci. 1978, 67, 624-627.: 0.00026 mf at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       0.002722,
+       0.003897
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.01439
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       303.1,
+       327.1
+      ]
+     },
+     "dg": -9.604,
+     "sigma": 0.381,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.604,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -9.51 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.51 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -9.60 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2310185": {
    "mobley_id": "mobley_2310185",
@@ -22520,16 +22848,73 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Bradley, R. S.; Bird, C. L.; Jones, F., Trans. Faraday Soc. 1960, 56, 23-28. (25 C). Solubility from Bird, C. L., J. Soc. Dyers Colour. 1954, 70, 68-77.: 4.4 mg/L at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       1.609e-09
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       1.646e-05
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15
+     },
+     "dg": -14.194,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -14.194,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -14.21 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -14.21 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -14.19 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2328633": {
    "mobley_id": "mobley_2328633",
@@ -23400,6 +23785,32 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1991distant",
+     "via": null,
+     "location": "Table 7, p. 1901 (from cited data)",
+     "method": "dg_solution",
+     "tier": "B",
+     "reported": "free energy of transfer (1 atm to 1 M) -4.10 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": -4.1,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -5.994,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1991distant.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "duchowicz2020henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -23426,11 +23837,11 @@
     }
    ],
    "consensus": {
-    "value": -5.548,
-    "sigma": 0.415,
-    "method": "single",
-    "birge_ratio": null,
-    "tau": null,
+    "value": -5.771,
+    "sigma": 0.513,
+    "method": "random_effects_hk",
+    "birge_ratio": 0.866,
+    "tau": 0.0,
     "method_split": null,
     "floors_applied": [
      "systematic"
@@ -23438,11 +23849,11 @@
     "tiers": [
      "B"
     ],
-    "n": 1
+    "n": 2
    },
    "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -6.00 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -5.55 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
+   "rationale": "FreeSolv lists -6.00 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, none of them read in the original paper. They range from -5.99 to -5.55 kcal/mol. The combined value is -5.77 ± 0.51 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -24100,18 +24511,79 @@
     "expt_reference": "10.1021/ct050097l",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from nan (26 points, 303 to 354 K, extrapolated to 25 C with the fitted enthalpy 73 kJ/mol). Solubility from Varhanickova, D.; Shiu, W.; Mackay, D., J. Chem. Eng. Data 1995, 40, 448-451.: 67800 g/m3 at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       2.161
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.5462
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       303.1,
+       354.4
+      ],
+      "high_solubility_ok": true
+     },
+     "dg": -7.908,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. The solution is not dilute (about 0.55 mol/dm3).",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -7.908,
+    "sigma": 0.415,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -7.66 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.66 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -7.91 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2481002": {
    "mobley_id": "mobley_2481002",
@@ -27295,16 +27767,72 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from nan (14 points, 293 to 332 K). Solubility from Lun, R.; Shiu, W.; Mackay, D., J. Chem. Eng. Data 1995, 40, 959-962.: 6690 g/m3 at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       14.79
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.04842
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15
+     },
+     "dg": -5.333,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -5.333,
+    "sigma": 0.415,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -5.33 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -5.33 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -5.33 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2636578": {
    "mobley_id": "mobley_2636578",
@@ -27380,16 +27908,70 @@
     "expt_reference": "10.1021/jm070549+",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1992methyl",
+     "via": null,
+     "location": "Table 7, p. 1678",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 449 mM and vapor pressure 7.89e-07 atm at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 7.89e-07,
+      "P_units": "atm",
+      "P_T_K": 298.15,
+      "S": 0.449,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66
+     },
+     "dg": -9.746,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured; the vapor pressure was estimated from boiling points and enthalpies.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1992methyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.746,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -9.76 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.76 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1992). The combined value is -9.75 ± 0.45 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2661134": {
    "mobley_id": "mobley_2661134",
@@ -27409,7 +27991,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -9.65 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.65 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -28302,16 +28884,76 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from [Szterner, 2002 #438] (12 points, 402 to 415 K, extrapolated to 25 C with the fitted enthalpy 151 kJ/mol). Solubility from Szterner, P., J. Chem. Eng. Data 2008, 53, 1738-1744.: 20.72 mmol/L at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       1.069e-09
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.02072
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       401.6,
+       414.6
+      ]
+     },
+     "dg": -18.665,
+     "sigma": 0.468,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -18.665,
+    "sigma": 0.519,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -18.72 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -18.72 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -18.66 ± 0.52 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2751110": {
    "mobley_id": "mobley_2751110",
@@ -28669,16 +29311,77 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Ribeiro da Silva, M. A. V.; Santos, C. P. F.; Monte, M. J. S.; Sousa, C. A. D., Journal of Thermal Analysis and Calorimetry 2006, 83, 533-539. (30 points, 347 to 365 K, extrapolated to 25 C with the fitted enthalpy 104 kJ/mol). Solubility from [Lunden, 1907 #622]: 0.36 g/L at 25 C; Dehn, W. M., J. Am. Chem. Soc. 1917, 39, 1399-1404.: 0.06 g/100g at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       0.0004551
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.002447,
+       0.004078
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       347.1,
+       365.1
+      ]
+     },
+     "dg": -9.871,
+     "sigma": 0.436,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.871,
+    "sigma": 0.49,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -9.61 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.61 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -9.87 ± 0.49 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2784376": {
    "mobley_id": "mobley_2784376",
@@ -32356,16 +33059,73 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from nan (25 C); 1 (25 C). Solubility from Reza, J.; Trejo, A., Chemosphere 2004, 56, 537-547.: 1.33e-07 mf at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       0.03119,
+       0.0328
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       7.36e-06
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15
+     },
+     "dg": -3.76,
+     "sigma": 0.351,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -3.76,
+    "sigma": 0.416,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -3.78 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -3.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -3.76 ± 0.42 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_2972906": {
    "mobley_id": "mobley_2972906",
@@ -39445,10 +40205,10 @@
      "id": "d7",
      "source": "nist2020thermoml",
      "via": null,
-     "location": "ThermoML v2020-09-30, vapor pressures and solubilities of 10.1016/j.jct.2013.08.001",
+     "location": "ThermoML v2020-09-30, vapor pressures and solubilities of 10.1021/je034033g",
      "method": "vp_solubility",
      "tier": "B",
-     "reported": "solubility 0.2291 mol/dm3 and vapor pressure 1.1475, 1.117, 1.2498, 1.2482 kPa at 25 C",
+     "reported": "solubility 0.001743 mol/dm3 and vapor pressure 1.1475, 1.117, 1.2498, 1.2482 kPa at 25 C",
      "inputs": {
       "kind": "vp_solubility",
       "P": [
@@ -39460,15 +40220,15 @@
       "P_units": "kPa",
       "P_T_K": 298.15,
       "S": [
-       0.229135
+       0.001743
       ],
       "S_units": "M",
       "S_T_K": 298.15
      },
-     "dg": -3.655,
+     "dg": -0.764,
      "sigma": 0.352,
-     "used": false,
-     "reason": "Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML (10.1016/j.fluid.2014.03.003, 10.1016/j.jct.2004.01.001, 10.1021/je050523s, 10.1021/je800091s). Solubilities more than 30% from the median are left out. Set aside: it lies far from the other measurements, and the cause is not known.",
+     "used": true,
+     "reason": "Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML (10.1016/j.fluid.2014.03.003, 10.1016/j.jct.2004.01.001, 10.1021/je050523s, 10.1021/je800091s). Solubilities more than 30% from the median are left out.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -39476,8 +40236,7 @@
       "by": "scripted read of the NIST file",
       "date": "2026-12-28",
       "note": "See extractions/thermoml2020.csv."
-     },
-     "exclusion": "pending"
+     }
     },
     {
      "id": "d8",
@@ -39889,10 +40648,10 @@
     }
    ],
    "consensus": {
-    "value": -0.708,
+    "value": -0.709,
     "sigma": 0.08,
     "method": "random_effects_hk",
-    "birge_ratio": 0.409,
+    "birge_ratio": 0.389,
     "tau": 0.0,
     "method_split": {
      "direct_partition": -0.701,
@@ -39903,13 +40662,14 @@
     ],
     "tiers": [
      "A",
+     "B",
      "C"
     ],
-    "n": 9
+    "n": 10
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -0.80 kcal/mol with a placeholder uncertainty. 9 measurements were used, 9 of them read in the original paper (Ashworth 1988, Hansen 1993, Kim 2014, Kondoh 1997, Li 1993, Li 1993, Park 1997, Ryu 1999, Wauchope 1972). They range from -0.81 to -0.57 kcal/mol. The combined value is -0.71 ± 0.08 kcal/mol. 1 value far from the rest was set aside.",
+   "rationale": "FreeSolv lists -0.80 kcal/mol with a placeholder uncertainty. 10 measurements were used, 10 of them read in the original paper (Ashworth 1988, Hansen 1993, Kim 2014, Kondoh 1997, Li 1993, Li 1993, NIST Thermodynamics Research Center. ThermoML archive 2020, Park 1997, Ryu 1999, Wauchope 1972). They range from -0.81 to -0.57 kcal/mol. The combined value is -0.71 ± 0.08 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -40058,7 +40818,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -7.47 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.47 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Sander gives it as a value taken from another review. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -40150,16 +40910,72 @@
     "expt_reference": "10.1139/v93-262",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1993methylformanilide",
+     "via": null,
+     "location": "p. 2121",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 6.89e-4 M in 0.1 N NaOH and vapor pressure 0.504 Torr at 25 C (fit to nine points, 77.8 to 140 C)",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.504,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.000689,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       351.0,
+       413.2
+      ]
+     },
+     "dg": -1.917,
+     "sigma": 0.384,
+     "used": true,
+     "reason": "Read in the paper. Both quantities were measured in this work. The vapor pressure is a long extrapolation.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1993methylformanilide.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -1.917,
+    "sigma": 0.433,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -1.92 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -1.92 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1993). The combined value is -1.92 ± 0.43 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_3269565": {
    "mobley_id": "mobley_3269565",
@@ -40647,16 +41463,76 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "limiting activity coefficients 8.79 (Benoit and Choux 1968) and 11.97 (Tommila et al. 1969) at 25 C; vapor pressure 1.023 Pa at 25 C (NIST ThermoML, 10.1016/j.fluid.2011.02.002, 19 points, 302 to 308 K)",
+     "inputs": {
+      "kind": "gamma_inf",
+      "gamma": [
+       [
+        298.15,
+        8.788
+       ],
+       [
+        298.15,
+        11.97
+       ]
+      ],
+      "psat_kPa_298": [
+       0.001023
+      ]
+     },
+     "dg": -9.709,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.709,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -8.61 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -8.61 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -9.71 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_3325209": {
    "mobley_id": "mobley_3325209",
@@ -40670,16 +41546,69 @@
     "expt_reference": "10.1139/v80-201",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1980acyl",
+     "via": null,
+     "location": "Table 2, p. 1283",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.012 M and vapor pressure 0.248 Torr at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.248,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.012,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66
+     },
+     "dg": -4.03,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured; the vapor pressure was calculated from the boiling point, so the authors give 0.39 kcal/mol as the uncertainty.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1980acyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -4.03,
+    "sigma": 0.439,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -4.04 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -4.04 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1980). The combined value is -4.03 ± 0.44 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_3359593": {
    "mobley_id": "mobley_3359593",
@@ -40871,16 +41800,77 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows and NIST ThermoML",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from [Szterner, 2002 #438] (12 points, 392 to 405 K, extrapolated to 25 C with the fitted enthalpy 126 kJ/mol); NIST ThermoML, 10.1016/j.jct.2014.02.018 (36 points, 411 to 433 K, extrapolated to 25 C with the fitted enthalpy 130 kJ/mol). Solubility from Szterner, P., J. Chem. Eng. Data 2008, 53, 1738-1744.: 138.22 mmol/L at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       1.476e-07,
+       8.938e-08
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.1382
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       392.2,
+       405.3
+      ]
+     },
+     "dg": -17.018,
+     "sigma": 0.496,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -17.018,
+    "sigma": 0.544,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -16.92 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -16.92 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -17.02 ± 0.54 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_3378420": {
    "mobley_id": "mobley_3378420",
@@ -41858,6 +42848,32 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1991distant",
+     "via": null,
+     "location": "Table 7, p. 1901 (from cited data)",
+     "method": "dg_solution",
+     "tier": "B",
+     "reported": "free energy of transfer (1 atm to 1 M) -4.44 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": -4.44,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -6.334,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1991distant.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "duchowicz2020henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -41883,7 +42899,7 @@
      }
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "hsdb2015substances",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -41900,7 +42916,7 @@
      "sigma": 0.35,
      "used": false,
      "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as another entry, so taken to be the same data.",
-     "duplicate_of": "d1",
+     "duplicate_of": "d2",
      "verification": {
       "status": "verified",
       "level": "compilation",
@@ -41911,11 +42927,11 @@
     }
    ],
    "consensus": {
-    "value": -7.467,
-    "sigma": 0.415,
-    "method": "single",
-    "birge_ratio": null,
-    "tau": null,
+    "value": -6.9,
+    "sigma": 1.06,
+    "method": "random_effects_hk",
+    "birge_ratio": 2.201,
+    "tau": 0.714,
     "method_split": null,
     "floors_applied": [
      "systematic"
@@ -41923,11 +42939,11 @@
     "tiers": [
      "B"
     ],
-    "n": 1
+    "n": 2
    },
    "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -6.34 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -7.47 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
+   "rationale": "FreeSolv lists -6.34 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, none of them read in the original paper. They range from -7.47 to -6.33 kcal/mol. The combined value is -6.90 ± 1.06 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -43059,16 +44075,69 @@
     "expt_reference": "10.1139/v80-201",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1980acyl",
+     "via": null,
+     "location": "Table 2, p. 1283",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.396 M and vapor pressure 3.24 Torr at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 3.24,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.396,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66
+     },
+     "dg": -4.579,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured; the vapor pressure was calculated from the boiling point, so the authors give 0.39 kcal/mol as the uncertainty.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1980acyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -4.579,
+    "sigma": 0.439,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -4.59 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -4.59 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1980). The combined value is -4.58 ± 0.44 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_36119": {
    "mobley_id": "mobley_36119",
@@ -46376,11 +47445,51 @@
     "expt_reference": "10.1021/ct050097l",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "direct_partition",
+     "tier": "A",
+     "reported": "Wolfenden et al. 1987 (J. Am. Chem. Soc. 109, 463): gas/water ratio 6.90E-03 at 20 C",
+     "inputs": {
+      "kind": "henry",
+      "form": "Kaw_cc",
+      "value": 0.0069,
+      "T_K": 293.15
+     },
+     "dg": -2.774,
+     "sigma": 0.212,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -2.774,
+    "sigma": 0.234,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [],
+    "tiers": [
+     "A"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -2.89 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -2.89 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read in the original paper. The combined value is -2.77 ± 0.23 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -47810,6 +48919,37 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1992methyl",
+     "via": null,
+     "location": "Table 7, p. 1678",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 12.4 mM and vapor pressure 0.000404 atm at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.000404,
+      "P_units": "atm",
+      "P_T_K": 298.15,
+      "S": 0.0124,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66
+     },
+     "dg": -3.923,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured; the vapor pressure was estimated from boiling points and enthalpies.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1992methyl.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "duchowicz2020henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -47835,7 +48975,7 @@
      }
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "hsdb2015substances",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -47852,7 +48992,7 @@
      "sigma": 0.35,
      "used": false,
      "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as another entry, so taken to be the same data.",
-     "duplicate_of": "d1",
+     "duplicate_of": "d2",
      "verification": {
       "status": "verified",
       "level": "compilation",
@@ -47862,7 +49002,7 @@
      "exclusion": "duplicate"
     },
     {
-     "id": "d3",
+     "id": "d4",
      "source": "mackay2006handbook",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -47879,7 +49019,7 @@
      "sigma": 0.35,
      "used": false,
      "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as another entry, so taken to be the same data.",
-     "duplicate_of": "d1",
+     "duplicate_of": "d2",
      "verification": {
       "status": "verified",
       "level": "compilation",
@@ -47889,7 +49029,7 @@
      "exclusion": "duplicate"
     },
     {
-     "id": "d4",
+     "id": "d5",
      "source": "mackay1995illustrated",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -47906,7 +49046,7 @@
      "sigma": 0.35,
      "used": false,
      "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as another entry, so taken to be the same data.",
-     "duplicate_of": "d1",
+     "duplicate_of": "d2",
      "verification": {
       "status": "verified",
       "level": "compilation",
@@ -47916,7 +49056,7 @@
      "exclusion": "duplicate"
     },
     {
-     "id": "d5",
+     "id": "d6",
      "source": "meylan1991contribution",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -47942,7 +49082,7 @@
      }
     },
     {
-     "id": "d6",
+     "id": "d7",
      "source": "hine1975structural",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -47969,10 +49109,10 @@
     }
    ],
    "consensus": {
-    "value": -4.027,
-    "sigma": 0.342,
+    "value": -4.003,
+    "sigma": 0.298,
     "method": "random_effects_hk",
-    "birge_ratio": 0.622,
+    "birge_ratio": 0.525,
     "tau": 0.0,
     "method_split": null,
     "floors_applied": [
@@ -47981,11 +49121,11 @@
     "tiers": [
      "B"
     ],
-    "n": 3
+    "n": 4
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -3.92 kcal/mol with a placeholder uncertainty. 3 vapor pressure/solubility values were used, none of them read in the original paper. They range from -4.29 to -3.88 kcal/mol. The combined value is -4.03 ± 0.34 kcal/mol. FreeSolv's value is kept until an original paper is read.",
+   "rationale": "FreeSolv lists -3.92 kcal/mol with a placeholder uncertainty. 4 vapor pressure/solubility values were used, 1 of them read in the original paper (Guthrie 1992). They range from -4.29 to -3.88 kcal/mol. The combined value is -4.00 ± 0.30 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -49987,16 +51127,76 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from [Szterner, 2002 #438] (12 points, 403 to 415 K, extrapolated to 25 C with the fitted enthalpy 147 kJ/mol). Solubility from Szterner, P., J. Chem. Eng. Data 2008, 53, 1738-1744.: 19.08 mmol/L at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       2.192e-09
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.01908
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       403.4,
+       414.7
+      ]
+     },
+     "dg": -18.191,
+     "sigma": 0.471,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -18.191,
+    "sigma": 0.521,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -18.17 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -18.17 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -18.19 ± 0.52 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_4043951": {
    "mobley_id": "mobley_4043951",
@@ -50453,6 +51653,33 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1991distant",
+     "via": null,
+     "location": "Table 7, p. 1900",
+     "method": "dg_solution",
+     "tier": "D",
+     "reported": "free energy of transfer (1 atm to 1 M) -5.68 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": -5.68,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -7.574,
+     "sigma": 0.6,
+     "used": false,
+     "reason": "Not used. The origin is unclear. The table's footnote says it was calculated with the paper's own group scheme, and the observed and calculated values are equal, but the same footnote letter is on another compound whose observed and calculated values differ, so the letter may be a mistake.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1991distant.csv."
+     },
+     "exclusion": "pending"
+    },
+    {
+     "id": "d2",
      "source": "nguyen2013amine",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -50736,16 +51963,70 @@
     "expt_reference": "10.1139/v92-210",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1992methyl",
+     "via": null,
+     "location": "Table 7, p. 1678",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 1490 mM at 25 C; vapor pressure of the crystal 0.6167 Pa at 25 C from NIST ThermoML (10.1021/je100175j, 297 to 315 K)",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.6167,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 1.49,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "high_solubility_ok": true
+     },
+     "dg": -9.246,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Read in the paper. The paper used an estimated vapor pressure (5.76e-6 atm). It is replaced here by the measured one. The solubility is an ideal value the authors worked out from the solubility in dodecane and the dodecane-water partition coefficient.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1992methyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.246,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -9.29 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.29 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1992). The combined value is -9.25 ± 0.45 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_4193752": {
    "mobley_id": "mobley_4193752",
@@ -51909,16 +53190,76 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from [Szterner, 2002 #438] (12 points, 381 to 394 K, extrapolated to 25 C with the fitted enthalpy 133 kJ/mol). Solubility from Szterner, P., J. Chem. Eng. Data 2008, 53, 1738-1744.: 33.5 mmol/L at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       1.652e-07
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.0335
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       380.8,
+       394.1
+      ]
+     },
+     "dg": -15.963,
+     "sigma": 0.429,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. The compound is a fairly strong acid (pKa near 6), so some of what dissolved may be ionized.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -15.963,
+    "sigma": 0.484,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -15.83 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -15.83 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -15.96 ± 0.48 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_4364398": {
    "mobley_id": "mobley_4364398",
@@ -53044,16 +54385,64 @@
     "expt_reference": "10.1139/v91-2",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1991distant",
+     "via": null,
+     "location": "Table 7, p. 1901 (from cited data)",
+     "method": "dg_solution",
+     "tier": "B",
+     "reported": "free energy of transfer (1 atm to 1 M) -3.07 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": -3.07,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -4.964,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1991distant.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -4.964,
+    "sigma": 0.415,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -4.97 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -4.97 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -4.96 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_4465023": {
    "mobley_id": "mobley_4465023",
@@ -53524,16 +54913,76 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from nan (8 points, 298 to 331 K, extrapolated to 25 C with the fitted enthalpy 70 kJ/mol). Solubility from Andrews, L. J.; Keefer, R. M., JACS 72 5034         1950 TT 1950.: 0.00066 g/100mL at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       0.8244
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       3.662e-05
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       298.2,
+       331.4
+      ]
+     },
+     "dg": -2.786,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -2.786,
+    "sigma": 0.415,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -2.78 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -2.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -2.79 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_4483973": {
    "mobley_id": "mobley_4483973",
@@ -54849,18 +56298,79 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Perlovich, G. L.; Rodionov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2005, 24, 25-33. (14 points, 313 to 326 K, extrapolated to 25 C with the fitted enthalpy 101 kJ/mol). Solubility from Alexander, K. S.; Laprade, B.; Mauger, J. W.; Paruta, A. N., J. Pharm. Sci. 1978, 67, 624-627.: 9.6e-05 mf at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       0.002481
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.005313
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       313.1,
+       326.1
+      ]
+     },
+     "dg": -9.175,
+     "sigma": 0.353,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.175,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -9.20 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.20 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -9.18 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_4613090": {
    "mobley_id": "mobley_4613090",
@@ -54874,16 +56384,63 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from [mo, 1999 #636] (6 points, 262 to 282 K, extrapolated to 25 C with the fitted enthalpy 62 kJ/mol). Solubility from Llinas, A.; Glen, R. C.; Goodman, J. M., Journal of Chemical Information and Modeling 2008, 48, 1289-1303.: 5500 microM at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       19.07
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.0055
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       262.0,
+       281.7
+      ]
+     },
+     "dg": -3.894,
+     "sigma": 0.353,
+     "used": false,
+     "reason": "Not used. The listed vapor pressure (19 Pa at 25 C) is much higher than expected for a solid of this size, so its unit may be wrong. The paper has to be read.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     },
+     "exclusion": "pending"
+    }
+   ],
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -7.63 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.63 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. A solubility and a vapor pressure are listed in GuthrieSolv, but the listed vapor pressure (19 Pa at 25 C) is much higher than expected for a solid of this size, so its unit may be wrong. Reading Mo et al. (1999), the source of the vapor pressure, would settle it.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_4620651": {
    "mobley_id": "mobley_4620651",
@@ -55233,11 +56790,50 @@
     "expt_reference": "10.1021/jm070549+",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1991distant",
+     "via": null,
+     "location": "Table 7, p. 1900 (from cited data)",
+     "method": "dg_solution",
+     "tier": "D",
+     "reported": "free energy of transfer (1 atm to 1 M) +2.97 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": 2.97,
+      "standard_state": "1atm/1M"
+     },
+     "dg": 1.076,
+     "sigma": 0.6,
+     "used": true,
+     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read. The vapor pressure (22 Torr) was assumed to equal that of m-fluorotoluene, because the boiling points are the same.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1991distant.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": 1.076,
+    "sigma": 0.608,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [],
+    "tiers": [
+     "D"
+    ],
+    "n": 1
+   },
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists 1.07 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists 1.07 kcal/mol. 1 measurement was used, none of them read in the original paper. The combined value is 1.08 ± 0.61 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -57862,7 +59458,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -4.87 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -4.87 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. FreeSolv cites Guthrie, Stein and Huntington (Can. J. Chem. 1998, 76, 929), which has not been read. Its abstract says the free energies of transfer were calculated, so the paper has to be read to see what was measured.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -58585,7 +60181,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -5.23 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -5.23 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. FreeSolv's value comes from J. P. Guthrie. It is cited as unpublished data, so it cannot be checked. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -58604,18 +60200,78 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from nan (16 points, 357 to 398 K, extrapolated to 25 C with the fitted enthalpy 131 kJ/mol). Solubility from Llinas, A.; Glen, R. C.; Goodman, J. M., Journal of Chemical Information and Modeling 2008, 48, 1289-1303.: 0.183 microM at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       4.848e-06
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       1.83e-07
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       356.7,
+       398.2
+      ]
+     },
+     "dg": -6.782,
+     "sigma": 0.392,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. The solubility is that of the un-ionized acid.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -6.782,
+    "sigma": 0.451,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -6.78 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -6.78 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_4964807": {
    "mobley_id": "mobley_4964807",
@@ -58884,7 +60540,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -4.09 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -4.09 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. A solubility is known (4.2 mM, Ajisaka 2000, through GuthrieSolv), but no measured vapor pressure was found, so no value can be worked out. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. The compound is an aldehyde, though conjugated ones hydrate little.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -58907,7 +60563,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -6.02 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.02 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -60969,7 +62625,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -7.43 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.43 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. Intrinsic solubilities are known (6.5 and 28 micromolar, through GuthrieSolv), but no measured vapor pressure was found, so no value can be worked out. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -64275,16 +65931,71 @@
     "expt_reference": "10.1139/v92-210",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1992methyl",
+     "via": null,
+     "location": "Table 7, p. 1678",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 685 mM and vapor pressure 1.46e-07 atm at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 1.46e-07,
+      "P_units": "atm",
+      "P_T_K": 298.15,
+      "S": 0.685,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66,
+      "high_solubility_ok": true
+     },
+     "dg": -10.996,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured; the vapor pressure was estimated from boiling points and enthalpies. The solubility is an ideal value worked out from the solubility in dodecane and the dodecane-water partition coefficient.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1992methyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -10.996,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -11.01 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -11.01 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1992). The combined value is -11.00 ± 0.45 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_5616693": {
    "mobley_id": "mobley_5616693",
@@ -65723,11 +67434,50 @@
     "expt_reference": "10.1139/v80-201",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1980acyl",
+     "via": null,
+     "location": "Table 2, p. 1283",
+     "method": "dg_solution",
+     "tier": "A",
+     "reported": "free energy of transfer (1 atm to 1 M) -3.78 kcal/mol, from 0.114 Torr above a 0.088 M solution",
+     "inputs": {
+      "kind": "dg",
+      "value": -3.78,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -5.674,
+     "sigma": 0.15,
+     "used": true,
+     "reason": "Read in the paper. The average printed in the paper (-3.83) also includes a value worked out from a related compound with group contributions, which is not used here.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1980acyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -5.674,
+    "sigma": 0.15,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [],
+    "tiers": [
+     "A"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -5.73 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -5.73 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read in the original paper (Guthrie 1980). The combined value is -5.67 ± 0.15 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -66079,16 +67829,69 @@
     "expt_reference": "10.1139/v78-385",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1978oxy",
+     "via": null,
+     "location": "Table 6, p. 2354 (from cited data)",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.22 M and vapor pressure 0.36 Torr",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.36,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.22,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.5
+     },
+     "dg": -5.533,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read. The vapor pressure is an extrapolation. Dimethyl sulfate also reacts slowly with water.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1978oxy.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -5.533,
+    "sigma": 0.415,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -5.10 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -5.10 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -5.53 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_5816127": {
    "mobley_id": "mobley_5816127",
@@ -69039,18 +70842,79 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Perlovich, G. L.; Kurkov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2003, 19, 423-432. (16 points, 349 to 410 K, extrapolated to 25 C with the fitted enthalpy 119 kJ/mol). Solubility from Perlovich, G. L.; Kurkov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2006, 27, 150-157.: 4.45e-07 mf at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       8.106e-06
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       2.463e-05
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       349.1,
+       410.1
+      ]
+     },
+     "dg": -9.382,
+     "sigma": 0.382,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. The solubility is that of the un-ionized acid.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.382,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -9.40 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.40 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -9.38 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_6060301": {
    "mobley_id": "mobley_6060301",
@@ -70248,6 +72112,32 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1991distant",
+     "via": null,
+     "location": "Table 7, p. 1901 (from cited data)",
+     "method": "dg_solution",
+     "tier": "B",
+     "reported": "free energy of transfer (1 atm to 1 M) -6.94 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": -6.94,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -8.834,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1991distant.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "duchowicz2020henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -70273,7 +72163,7 @@
      }
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "hsdb2015substances",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -70300,10 +72190,10 @@
     }
    ],
    "consensus": {
-    "value": -8.598,
-    "sigma": 0.513,
+    "value": -8.677,
+    "sigma": 0.342,
     "method": "random_effects_hk",
-    "birge_ratio": 0.029,
+    "birge_ratio": 0.374,
     "tau": 0.0,
     "method_split": null,
     "floors_applied": [
@@ -70312,11 +72202,11 @@
     "tiers": [
      "B"
     ],
-    "n": 2
+    "n": 3
    },
    "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -8.84 kcal/mol. 2 vapor pressure/solubility values were used, none of them read in the original paper. They range from -8.61 to -8.59 kcal/mol. The combined value is -8.60 ± 0.51 kcal/mol. FreeSolv's value is kept until an original paper is read.",
+   "rationale": "FreeSolv lists -8.84 kcal/mol. 3 vapor pressure/solubility values were used, none of them read in the original paper. They range from -8.83 to -8.59 kcal/mol. The combined value is -8.68 ± 0.34 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -70342,18 +72232,79 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Perlovich, G. L.; Rodionov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2005, 24, 25-33. (15 points, 319 to 333 K, extrapolated to 25 C with the fitted enthalpy 124 kJ/mol). Solubility from Alexander, K. S.; Laprade, B.; Mauger, J. W.; Paruta, A. N., J. Pharm. Sci. 1978, 67, 624-627.: 3.7e-05 mf at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       0.0007003
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.002048
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       319.1,
+       333.1
+      ]
+     },
+     "dg": -9.359,
+     "sigma": 0.356,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -9.359,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -9.37 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.37 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -9.36 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_6232400": {
    "mobley_id": "mobley_6232400",
@@ -70371,7 +72322,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -7.10 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.10 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -70837,7 +72788,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists 0.08 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists 0.08 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. A measured vapor pressure exists (NIST ThermoML, 10.1021/je100398m, 169 Pa at 25 C), so a measured solubility would settle it. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -70957,7 +72908,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -5.56 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -5.56 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The value goes back to work of Cabani and co-workers (Trans. Faraday Soc. 1971), which has not been read. A measured vapor pressure exists (NIST ThermoML, 10.1021/acs.jced.6b00576, 23.3 kPa at 25 C), so the activity coefficient in that paper would settle it.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -71706,7 +73657,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -8.26 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -8.26 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -71729,7 +73680,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists 1.07 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists 1.07 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. No measurement was found for this compound. FreeSolv lists the same value, 1.07 kcal/mol, for the 1,3 isomer, and that value matches Guthrie (1991), which covers only the 1,3 isomer. The value for the 1,2 isomer may be a mix-up. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -75366,7 +77317,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -3.44 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -3.44 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The structure in FreeSolv is not chlordane. It has chlorine on carbons 1 and 3 of the saturated ring, with a CH2 between them, while chlordane has chlorine on two neighboring carbons. Measured values exist for cis- and trans-chlordane (Atlas 1982, Cetin 2006, Jantunen 2006), but none applies to the structure drawn. The structure has to be settled first.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -76106,7 +78057,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -7.62 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.62 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -76585,7 +78536,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -1.29 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -1.29 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. FreeSolv cites the PhD thesis of J. Lu (University of Western Ontario, 1994), which has not been obtained. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -77060,6 +79011,37 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1980acyl",
+     "via": null,
+     "location": "Table 2, p. 1283",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.455 M and vapor pressure 9.96 Torr at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 9.96,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.455,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66
+     },
+     "dg": -3.996,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured; the vapor pressure was calculated from the boiling point, so the authors give 0.39 kcal/mol as the uncertainty.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1980acyl.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "duchowicz2020henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -77085,7 +79067,7 @@
      }
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "hsdb2015substances",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -77100,23 +79082,24 @@
      },
      "dg": -2.738,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read.",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it lies far from the other measurements, and the cause is not known.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2026-12-29"
-     }
+     },
+     "exclusion": "pending"
     }
    ],
    "consensus": {
-    "value": -3.428,
-    "sigma": 1.283,
+    "value": -4.061,
+    "sigma": 0.529,
     "method": "random_effects_hk",
-    "birge_ratio": 2.679,
-    "tau": 0.905,
+    "birge_ratio": 0.227,
+    "tau": 0.0,
     "method_split": null,
     "floors_applied": [
      "systematic"
@@ -77126,9 +79109,9 @@
     ],
     "n": 2
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -4.00 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, none of them read in the original paper. They range from -4.12 to -2.74 kcal/mol. The combined value is -3.43 ± 1.28 kcal/mol. FreeSolv's value is kept until an original paper is read.",
+   "rationale": "FreeSolv lists -4.00 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, 1 of them read in the original paper (Guthrie 1980). They range from -4.12 to -4.00 kcal/mol. The combined value is -4.06 ± 0.53 kcal/mol. 1 value far from the rest was set aside.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -77154,16 +79137,74 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows and NIST ThermoML",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from NIST ThermoML, 10.1016/j.jct.2015.02.015 (25 C); Serpinski, V. V.; Voitkevich, S. A.; Liuvosits, N. I., Trudi Vsesoyuzni Nauchno-Issledovatelskii Institut Sinteticheskikh i Naturalnikh Dushistykh Veshches 1958, 4, 125-130. (8 points, 288 to 317 K). Solubility from nan: 1.4 g/Kg at 25 C; {Cal, 2008 #1166}: 0.054 mg/mL at 20 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       12.2,
+       13.22
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.007132,
+       0.0002751
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15
+     },
+     "dg": -3.324,
+     "sigma": 1.408,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. The two solubilities differ by a factor of about 26, so the value is very uncertain.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -3.324,
+    "sigma": 1.426,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -2.49 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -2.49 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -3.32 ± 1.43 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_6973347": {
    "mobley_id": "mobley_6973347",
@@ -80413,7 +82454,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -5.29 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -5.29 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -80436,7 +82477,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -9.31 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.31 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. FreeSolv's value comes through Rizzo et al. (2006). No measured value is listed for hexanamide, but no solubility or vapor pressure was found, so no value can be worked out. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -81768,16 +83809,69 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1976trifluoroacetic",
+     "via": null,
+     "location": "p. 206",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.0089 +/- 0.0015 M and vapor pressure 40 Torr",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 40.0,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.0089,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66
+     },
+     "dg": -0.841,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The paper does not say how the solubility was found, but gives an uncertainty for it. The vapor pressure was estimated from the boiling point.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1976trifluoroacetic.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -0.841,
+    "sigma": 0.439,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -0.80 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -0.80 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1976). The combined value is -0.84 ± 0.44 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_7364468": {
    "mobley_id": "mobley_7364468",
@@ -82105,16 +84199,69 @@
     "expt_reference": "10.1139/v92-210",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1992methyl",
+     "via": null,
+     "location": "Table 7, p. 1678",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 3.84 mM at 25 C; vapor pressure of the crystal 0.909 Pa at 25 C from NIST ThermoML (10.1016/j.jct.2014.06.002, 292 to 320 K)",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.909,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.0038399999999999997,
+      "S_units": "M",
+      "S_T_K": 298.15
+     },
+     "dg": -5.484,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Read in the paper. The paper used an estimated vapor pressure (1.18e-5 atm). It is replaced here by the measured one.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1992methyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -5.484,
+    "sigma": 0.403,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -5.33 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -5.33 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1992). The combined value is -5.48 ± 0.40 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ],
+   "decision_override": "FreeSolv's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_7415647": {
    "mobley_id": "mobley_7415647",
@@ -82128,16 +84275,71 @@
     "expt_reference": "10.1139/v92-210",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1992methyl",
+     "via": null,
+     "location": "Table 7, p. 1678",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 54.1 mM and vapor pressure 1.35e-09 atm at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 1.35e-09,
+      "P_units": "atm",
+      "P_T_K": 298.15,
+      "S": 0.0541,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66
+     },
+     "dg": -12.267,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured; the vapor pressure was estimated from boiling points and enthalpies.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1992methyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -12.267,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -11.95 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -11.95 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1992). The combined value is -12.27 ± 0.45 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ],
+   "decision_override": "FreeSolv's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_7417968": {
    "mobley_id": "mobley_7417968",
@@ -82607,7 +84809,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -6.92 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.92 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. The one value read (Altschuh 1999) is only a limit. Vapor pressures from 1958 are known, but no solubility. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -83355,7 +85557,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -7.29 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.29 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -86930,7 +89132,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -4.51 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -4.51 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. A solubility is known (2.52 g/L at 20 C, Smyrl 1980, through GuthrieSolv), but no measured vapor pressure was found, so no value can be worked out. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -86955,7 +89157,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -9.52 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -9.52 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Three measured sublimation pressures agree (0.022 Pa at 25 C, NIST ThermoML), so a measured solubility at 25 C would settle it. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -88000,6 +90202,33 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1993methylformanilide",
+     "via": null,
+     "location": "Table 4, p. 2112",
+     "method": "dg_solution",
+     "tier": "B",
+     "reported": "free energy of transfer (1 atm to 1 M) -2.61 +/- 0.50 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": -2.61,
+      "standard_state": "1atm/1M",
+      "sigma_kcal": 0.5
+     },
+     "dg": -4.504,
+     "sigma": 0.5,
+     "used": true,
+     "reason": "Read in the paper. From the solubility measured in this work and a vapor pressure from the literature.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1993methylformanilide.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "hsdb2015substances",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -88025,7 +90254,7 @@
      }
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "schuurmann2000prediction",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -88042,7 +90271,7 @@
      "sigma": 0.35,
      "used": false,
      "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as another entry, so taken to be the same data.",
-     "duplicate_of": "d1",
+     "duplicate_of": "d2",
      "verification": {
       "status": "verified",
       "level": "compilation",
@@ -88053,11 +90282,11 @@
     }
    ],
    "consensus": {
-    "value": -4.548,
-    "sigma": 0.415,
-    "method": "single",
-    "birge_ratio": null,
-    "tau": null,
+    "value": -4.533,
+    "sigma": 0.577,
+    "method": "random_effects_hk",
+    "birge_ratio": 0.071,
+    "tau": 0.0,
     "method_split": null,
     "floors_applied": [
      "systematic"
@@ -88065,11 +90294,11 @@
     "tiers": [
      "B"
     ],
-    "n": 1
+    "n": 2
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -4.69 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -4.55 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
+   "rationale": "FreeSolv lists -4.69 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, 1 of them read in the original paper (Guthrie 1993). They range from -4.55 to -4.50 kcal/mol. The combined value is -4.53 ± 0.58 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -88081,7 +90310,8 @@
      "sigma": 0.2,
      "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
     }
-   ]
+   ],
+   "decision_override": "FreeSolv's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_778352": {
    "mobley_id": "mobley_778352",
@@ -88219,16 +90449,76 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows and NIST ThermoML",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from NIST ThermoML, 10.1021/je030231w (12 points, 373 to 392 K, extrapolated to 25 C with the fitted enthalpy 109 kJ/mol). Solubility from Szterner, P., J. Chem. Eng. Data 2008, 53, 1738-1744.: 149.21 mmol/L at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       1.701e-06
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.1492
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       373.0,
+       392.0
+      ]
+     },
+     "dg": -15.467,
+     "sigma": 0.416,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -15.467,
+    "sigma": 0.472,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -15.46 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -15.46 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -15.47 ± 0.47 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_7814642": {
    "mobley_id": "mobley_7814642",
@@ -89277,18 +91567,79 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from Perlovich, G. L.; Rodionov, S. V.; Bauer-Brandl, A., European Journal of Pharmaceutical Sciences 2005, 24, 25-33. (14 points, 320 to 333 K, extrapolated to 25 C with the fitted enthalpy 108 kJ/mol). Solubility from Alexander, K. S.; Laprade, B.; Mauger, J. W.; Paruta, A. N., J. Pharm. Sci. 1978, 67, 624-627.: 2.3e-05 mf at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       0.001309
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.001273
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       320.1,
+       333.1
+      ]
+     },
+     "dg": -8.707,
+     "sigma": 0.356,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -8.707,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -8.72 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -8.72 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -8.71 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_7913234": {
    "mobley_id": "mobley_7913234",
@@ -89302,11 +91653,56 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "direct_partition",
+     "tier": "A",
+     "reported": "Frank et al. 2007: 0.65 atm at 50 C and 5.0 atm at 80 C (mole-fraction Henry constant)",
+     "inputs": {
+      "kind": "henry",
+      "form": "Hpx_atm",
+      "value": 0.65,
+      "T_K": 323.15,
+      "T_range_K": [
+       323.15,
+       353.15
+      ],
+      "dlnH_dinvT_K": 7761
+     },
+     "dg": -5.715,
+     "sigma": 0.292,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. Measured at 50 and 80 C and extrapolated to 25 C.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -5.715,
+    "sigma": 0.309,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [],
+    "tiers": [
+     "A"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -5.73 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -5.73 kcal/mol. 1 measurement was used, none of them read in the original paper. The combined value is -5.71 ± 0.31 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -93090,16 +95486,75 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows and NIST ThermoML",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from NIST ThermoML, 10.1016/j.jct.2018.11.004 (90 points, 274 to 315 K); nan (25 C). Solubility from nan: 2.7 mmol/L at 25 C; {Ajisaka, 2000 #1169}: 4 mmol/L at 25 C; Weidenhamer, J. D.; Macias, F. A.; Fischer, N. H.; Williamson, G. B., Journal of Chemical Ecology 1993, 19, 1799-1807.: 183 ppm at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       5.262,
+       8.001
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.0027,
+       0.004,
+       0.001171
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15
+     },
+     "dg": -4.024,
+     "sigma": 0.54,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. Some of the solubilities do not say which form of menthol was used.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -4.024,
+    "sigma": 0.584,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -3.20 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -3.20 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -4.02 ± 0.58 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_8337977": {
    "mobley_id": "mobley_8337977",
@@ -94521,7 +96976,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -0.14 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -0.14 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -94546,7 +97001,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -6.19 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.19 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. A measured vapor pressure exists (NIST ThermoML, 10.1016/j.jct.2013.05.047), so a measured solubility at 25 C would settle it. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -94568,6 +97023,33 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1991distant",
+     "via": null,
+     "location": "Table 7, p. 1900",
+     "method": "dg_solution",
+     "tier": "D",
+     "reported": "free energy of transfer (1 atm to 1 M) -4.44 kcal/mol",
+     "inputs": {
+      "kind": "dg",
+      "value": -4.44,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -6.334,
+     "sigma": 0.6,
+     "used": false,
+     "reason": "Not used. The origin is unclear. The table's footnote says it was calculated with the paper's own group scheme, and the observed and calculated values are equal, but the same footnote letter is on another compound whose observed and calculated values differ, so the letter may be a mistake.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1991distant.csv."
+     },
+     "exclusion": "pending"
+    },
+    {
+     "id": "d2",
      "source": "du2017volatility",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -94593,7 +97075,7 @@
      }
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "leng2015temperature",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -96479,7 +98961,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -6.75 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.75 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -96818,16 +99300,71 @@
     "expt_reference": "10.1021/ct050097l",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "Cabani et al. 1971: limiting activity coefficient 118.3 at 25 C; vapor pressure 7.909 kPa at 25 C (NIST ThermoML, 10.1016/j.jct.2018.12.037)",
+     "inputs": {
+      "kind": "gamma_inf",
+      "gamma": [
+       [
+        298.15,
+        118.3
+       ]
+      ],
+      "psat_kPa_298": [
+       7.909
+      ]
+     },
+     "dg": -2.955,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -2.955,
+    "sigma": 0.415,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -2.92 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -2.92 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -2.96 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_8789465": {
    "mobley_id": "mobley_8789465",
@@ -96847,7 +99384,7 @@
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -6.20 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.20 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -96866,16 +99403,70 @@
     "expt_reference": "10.1139/v80-201",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1980acyl",
+     "via": null,
+     "location": "Table 2, p. 1283",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.754 M and vapor pressure 0.29 Torr at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.29,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.754,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.66,
+      "high_solubility_ok": true
+     },
+     "dg": -6.391,
+     "sigma": 0.391,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured; the vapor pressure was calculated from the boiling point, so the authors give 0.39 kcal/mol as the uncertainty.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1980acyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -6.391,
+    "sigma": 0.439,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -6.40 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.40 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Guthrie 1980). The combined value is -6.39 ± 0.44 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_8798016": {
    "mobley_id": "mobley_8798016",
@@ -96893,7 +99484,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -7.00 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.00 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -98920,6 +101511,37 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "guthrie1976trifluoroacetic",
+     "via": null,
+     "location": "p. 206",
+     "method": "other_cycle",
+     "tier": "E",
+     "reported": "solubility 0.16 M and vapor pressure 470 Torr",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 470.0,
+      "P_units": "Torr",
+      "P_T_K": 298.15,
+      "S": 0.16,
+      "S_units": "M",
+      "S_T_K": 298.15
+     },
+     "dg": -1.093,
+     "sigma": 0.6,
+     "used": false,
+     "reason": "Not used: an estimate, not a measurement. The solubility was estimated from that of methyl acetate, because the ester hydrolyzes in about 85 s, and the vapor pressure from the boiling point. FreeSolv lists this estimate as its experimental value.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1976trifluoroacetic.csv."
+     },
+     "exclusion": "estimate"
+    },
+    {
+     "id": "d2",
      "source": "kutsuna2004henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -101162,11 +103784,50 @@
     "expt_reference": "10.1139/v80-201",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthrie1980acyl",
+     "via": null,
+     "location": "Table 2, p. 1283",
+     "method": "dg_solution",
+     "tier": "A",
+     "reported": "free energy of transfer (1 atm to 1 M) -4.84, -4.75 and -4.87 kcal/mol, average -4.82 (0.06)",
+     "inputs": {
+      "kind": "dg",
+      "value": -4.82,
+      "standard_state": "1atm/1M"
+     },
+     "dg": -6.714,
+     "sigma": 0.15,
+     "used": true,
+     "reason": "Read in the paper. Measured by saturating nitrogen with the vapor above solutions of 1.6 to 1.8 M, which are not dilute.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-28",
+      "note": "See extractions/guthrie1980acyl.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -6.714,
+    "sigma": 0.15,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [],
+    "tiers": [
+     "A"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -6.72 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -6.72 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read in the original paper (Guthrie 1980). The combined value is -6.71 ± 0.15 kcal/mol.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -101868,7 +104529,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -4.87 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -4.87 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. FreeSolv cites Guthrie, Stein and Huntington (Can. J. Chem. 1998, 76, 929), which has not been read. Its abstract says the free energies of transfer were calculated, so the paper has to be read to see what was measured.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -102469,18 +105130,74 @@
     "expt_reference": "SAMPL4_Guthrie",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows and NIST ThermoML",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from NIST ThermoML, 10.1021/je060429r (15 points, 291 to 337 K). Solubility from Ma, K.; Shiu, W.; Mackay, D., J. Chem. Eng. Data 1993, 38, 364-366.: 9256 g/m3 at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       0.6486
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.05678
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15
+     },
+     "dg": -7.28,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -7.28,
+    "sigma": 0.415,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -7.29 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -7.29 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -7.28 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_9281946": {
    "mobley_id": "mobley_9281946",
@@ -104451,7 +107168,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -25.47 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -25.47 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. A solubility and sublimation pressures near 122 C are known for glucose, but the solution is far from dilute and the sugar changes form in water, so they do not give the value for the drawn form. The reviewed hydration energy of Plyasunov and Shock (2003) is not a direct measurement.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -104470,16 +107187,76 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "guthriesolv",
+     "via": null,
+     "location": "GuthrieSolv, measured rows",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "vapor pressure from [Szterner, 2002 #438] (12 points, 402 to 413 K, extrapolated to 25 C with the fitted enthalpy 145 kJ/mol). Solubility from Szterner, P., J. Chem. Eng. Data 2008, 53, 1738-1744.: 17.12 mmol/L at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": [
+       3.863e-09
+      ],
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": [
+       0.01712
+      ],
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "P_T_range_K": [
+       401.6,
+       412.8
+      ]
+     },
+     "dg": -17.791,
+     "sigma": 0.468,
+     "used": true,
+     "reason": "Original papers not read; numbers taken from GuthrieSolv.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "compilation",
+      "by": "scripted read of the compilation file",
+      "date": "2026-12-28",
+      "note": "See the papers named in the reported value."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -17.791,
+    "sigma": 0.519,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -17.74 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -17.74 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -17.79 ± 0.52 kcal/mol. FreeSolv's value is kept until an original paper is read.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-29"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_9565165": {
    "mobley_id": "mobley_9565165",
@@ -105330,7 +108107,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -4.44 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.",
+   "rationale": "FreeSolv lists -4.44 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. Solubilities are known (19 mM and 1115 ppm, through GuthrieSolv), but no measured vapor pressure was found, so no value can be worked out. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature.",
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
@@ -110269,6 +113046,66 @@
    "access": "not checked",
    "tier": "",
    "notes": "Citation from Sander (2023) bibliography, reference 794. Paper not read."
+  },
+  "guthrie1976trifluoroacetic": {
+   "citation": "Guthrie, J. P. Thermodynamics of ester and orthoester formation from trifluoroacetic acid. Can. J. Chem. 1976, 54, 202-209.",
+   "doi": "10.1139/v76-032",
+   "url": "https://doi.org/10.1139/v76-032",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "open",
+   "tier": "B",
+   "notes": "The methyl trifluoroacetate value uses an estimated solubility and an estimated vapor pressure, so it is not a measurement."
+  },
+  "guthrie1978oxy": {
+   "citation": "Guthrie, J. P. Hydrolysis of esters of oxy acids: pKa values for strong acids; Bronsted relationship for attack of water at methyl; free energies of hydrolysis of esters of oxy acids; and a linear relationship between free energy of hydrolysis and pKa holding over a range of 20 pK units. Can. J. Chem. 1978, 56, 2342-2354.",
+   "doi": "10.1139/v78-385",
+   "url": "https://doi.org/10.1139/v78-385",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "open",
+   "tier": "B",
+   "notes": "Free energies of transfer in Table 6."
+  },
+  "guthrie1980acyl": {
+   "citation": "Guthrie, J. P.; Cullimore, P. A. Effect of the acyl substituent on the equilibrium constant for hydration of esters. Can. J. Chem. 1980, 58, 1281-1294.",
+   "doi": "10.1139/v80-201",
+   "url": "https://doi.org/10.1139/v80-201",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "open",
+   "tier": "B",
+   "notes": "Measured solubilities, vapor pressures from boiling points; two compounds measured by gas saturation. Gas standard state 1 atm."
+  },
+  "guthrie1991distant": {
+   "citation": "Guthrie, J. P. Concerning the distant polar interaction in free energies of transfer. An explanation and an estimation procedure. Can. J. Chem. 1991, 69, 1893-1903.",
+   "doi": "10.1139/v91-274",
+   "url": "https://doi.org/10.1139/v91-274",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "open",
+   "tier": "B",
+   "notes": "FreeSolv cites 10.1139/v91-2, which does not exist; the values match this paper. The footnotes for N-methylmorpholine and 1,4-dimethylpiperazine say calculated, but may be mistaken."
+  },
+  "guthrie1992methyl": {
+   "citation": "Guthrie, J. P.; Pike, D. C.; Lee, Y.-C. Equilibrium constants and heats of formation of methyl esters and N,N-dimethyl amides of substituted benzoic acids. Can. J. Chem. 1992, 70, 1671-1683.",
+   "doi": "10.1139/v92-210",
+   "url": "https://doi.org/10.1139/v92-210",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "open",
+   "tier": "B",
+   "notes": "Measured solubilities, estimated vapor pressures. Gas standard state 1 atm."
+  },
+  "guthrie1993methylformanilide": {
+   "citation": "Guthrie, J. P.; Barker, J.; Cullimore, P. A.; Lu, J.; Pike, D. C. The tetrahedral intermediate from the hydration of N-methylformanilide. Can. J. Chem. 1993, 71, 2109-2122.",
+   "doi": "10.1139/v93-262",
+   "url": "https://doi.org/10.1139/v93-262",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "open",
+   "tier": "B",
+   "notes": "Measured solubility and vapor pressure for N-methyl-N-(2,2,2-trifluoroethyl)aniline."
   },
   "guthrie2000hydration": {
    "citation": "Guthrie, J. P. Hydration of carbonyl compounds, an analysis in terms of multidimensional Marcus theory. J. Am. Chem. Soc. 2000, 122, 5529-5538.",

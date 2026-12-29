@@ -95,6 +95,7 @@ def load_sources():
 
 
 # Compounds whose stereochemistry is drawn differently in FreeSolv and Sander, matched by name. Each gets an open question.
+UNRESOLVED = {r["mobley_id"]: r["reason"] for r in csv.DictReader((REPO / "curation/extractions/unresolved.csv").open())}
 BY_NAME = {
     "mobley_5616693": ("menthone", "Sander gives no stereochemistry, so the entry may include isomenthone."),
     "mobley_1417007": ("captan", "Sander gives no stereochemistry; the commercial compound is the cis isomer drawn in FreeSolv."),
@@ -216,21 +217,27 @@ def main(folder: str) -> None:
         for r in read.get(mid, []):
             use = r["use"]
             reason = {"y": "Data table read as published by NIST (ThermoML); the paper itself was not read." if r["location"].startswith("ThermoML") else "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
-                      "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "pending": "Not used."}[use]
+                      "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "estimate": "Not used: an estimate, not a measurement.", "pending": "Not used."}[use]
             tml = r["location"].startswith("ThermoML")
+            gut = r["source"] == "guthriesolv"
+            if gut and use == "y":
+                reason = "Original papers not read; numbers taken from GuthrieSolv."
+            cited = r["location"].endswith("(from cited data)")
+            if cited and use == "y":
+                reason = "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read."
             quoted = {"Welke 1998": "welke1998sorption", "Solubility by": "rytting1978thermodynamic"}.get(r["location"][:10 if r["location"].startswith("Welke") else 13])
             inputs = json.loads(r["inputs"])
             if r["source"] in CALIBRATED:  # 0.5 in ln K is 0.30 kcal/mol, the size of the offsets seen for these methods
                 inputs["compiler_rel_sigma"] = max(0.5, inputs.get("compiler_rel_sigma", 0))
             d = add(source=r["source"], via=quoted, location=r["location"],
-                    method={"A": "direct_partition", "B": "vp_solubility"}.get(r["tier"], "other_cycle"), tier=r["tier"],
+                    method="dg_solution" if inputs["kind"] == "dg" else {"A": "direct_partition", "B": "vp_solubility"}.get(r["tier"], "other_cycle"), tier=r["tier"],
                     reported=r["reported"], inputs=inputs, dg=0.0, sigma=1.0, used=use == "y",
                     reason=f"{reason} {r['note']}".strip(), duplicate_of=None,
-                    verification=dict(status="verified", level="transcription" if tml else "compilation" if quoted == "welke1998sorption" else "primary",
-                                      by="scripted read of the NIST file" if tml else "two independent readings (AI agents)", date="2026-12-28",
-                                      note="See extractions/thermoml2020.csv." if tml else f"See extractions/{quoted or r['source']}.csv."))
+                    verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if tml else "compilation" if quoted == "welke1998sorption" else "primary",
+                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file" if tml else "two independent readings (AI agents)", date="2026-12-28",
+                                      note="See the papers named in the reported value." if gut else "See extractions/thermoml2020.csv." if tml else f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
-                d["exclusion"] = "physical" if use == "physical" else "pending"
+                d["exclusion"] = use if use in ("physical", "estimate") else "pending"
         have = {d["source"] for d in dets}
         entry, how = sander_entry(V, skel, mol, mid)
         if entry and mid in BY_NAME:
@@ -414,6 +421,7 @@ def main(folder: str) -> None:
         txt = f"FreeSolv lists {fs['expt']:.2f} kcal/mol" + ("" if sigma_stated(fs["d_expt"]) else " with a placeholder uncertainty") + ". "
         if c is None:
             txt += "No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's value is kept."
+            txt += " " + UNRESOLVED.get(rec["mobley_id"], "")
         else:
             prim = [d for d in used if d["verification"]["level"] in READ]
             who = ", ".join(cite[d["source"]].split(",")[0].split(";")[0] + " " + "".join(ch for ch in d["source"] if ch.isdigit())[:4] for d in prim)

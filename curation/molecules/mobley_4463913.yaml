@@ -8,13 +8,52 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1139/v91-2
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthrie1991distant
+  via: null
+  location: Table 7, p. 1901 (from cited data)
+  method: dg_solution
+  tier: B
+  reported: free energy of transfer (1 atm to 1 M) -3.07 kcal/mol
+  inputs:
+    kind: dg
+    value: -3.07
+    standard_state: 1atm/1M
+  dg: -4.964
+  sigma: 0.35
+  used: true
+  reason: Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
+    not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1991distant.csv.
+consensus:
+  value: -4.964
+  sigma: 0.415
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.97 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -4.97 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  none of them read in the original paper. The combined value is -4.96 ± 0.41 kcal/mol. FreeSolv's value is kept
+  until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

@@ -10,6 +10,34 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: guthrie1980acyl
+  via: null
+  location: Table 2, p. 1283
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.455 M and vapor pressure 9.96 Torr at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 9.96
+    P_units: Torr
+    P_T_K: 298.15
+    S: 0.455
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.66
+  dg: -3.996
+  sigma: 0.391
+  used: true
+  reason: Read in the paper. The solubility was measured; the vapor pressure was calculated from the boiling point,
+    so the authors give 0.39 kcal/mol as the uncertainty.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1980acyl.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -31,7 +59,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -45,31 +73,33 @@ determinations:
     T_K: 298.15
   dg: -2.738
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
+    lies far from the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -3.428
-  sigma: 1.283
+  value: -4.061
+  sigma: 0.529
   method: random_effects_hk
-  birge_ratio: 2.679
-  tau: 0.905
+  birge_ratio: 0.227
+  tau: 0.0
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.00 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -4.12 to -2.74 kcal/mol. The combined value is
-  -3.43 ± 1.28 kcal/mol. FreeSolv's value is kept until an original paper is read.
+  used, 1 of them read in the original paper (Guthrie 1980). They range from -4.12 to -4.00 kcal/mol. The combined
+  value is -4.06 ± 0.53 kcal/mol. 1 value far from the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

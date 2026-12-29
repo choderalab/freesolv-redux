@@ -8,14 +8,68 @@ freesolv:
   d_expt: 0.18
   expt_reference: 10.1007/s10822-010-9350-8
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows
+  method: vp_solubility
+  tier: B
+  reported: 'vapor pressure from Perlovich, G. L.; Kurkov, S. V.; Kinchin, A. N.; Bauer-Brandl, A., European Journal
+    of Pharmaceutics and Biopharmaceutics 2004, 57, 411-420. (15 points, 341 to 397 K, extrapolated to 25 C with
+    the fitted enthalpy 128 kJ/mol). Solubility from Perlovich, G. L.; Kurkov, S. V.; Bauer-Brandl, A., European
+    Journal of Pharmaceutical Sciences 2006, 27, 150-157.: 1.22e-06 mf at 25 C; Avdeef, A.; Berger, C. M.; Brownell,
+    C., Pharmaceutical Research 2000, 17, 85-89.: 4.21 (-)log(M) at 25 C; Llinas, A.; Glen, R. C.; Goodman, J. M.,
+    Journal of Chemical Information and Modeling 2008, 48, 1289-1303.: 31.9 microM at 25 C'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 5.995e-06
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 6.751e-05
+    - 6.166e-05
+    - 3.19e-05
+    S_units: M
+    S_T_K: 298.15
+    P_T_range_K:
+    - 341.1
+    - 397.1
+  dg: -9.992
+  sigma: 0.445
+  used: true
+  reason: Original papers not read; numbers taken from GuthrieSolv. The solubility is that of the un-ionized acid.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+consensus:
+  value: -9.992
+  sigma: 0.498
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags:
 - ionizable
-rationale: FreeSolv lists -10.21 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -10.21 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the
+  original paper. The combined value is -9.99 ± 0.50 kcal/mol. FreeSolv's value is kept until an original paper
+  is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

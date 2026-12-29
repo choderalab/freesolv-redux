@@ -8,13 +8,62 @@ freesolv:
   d_expt: 0.85
   expt_reference: SAMPL4_Guthrie
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows and NIST ThermoML
+  method: vp_solubility
+  tier: B
+  reported: 'vapor pressure from NIST ThermoML, 10.1016/j.jct.2015.02.015 (25 C); Serpinski, V. V.; Voitkevich,
+    S. A.; Liuvosits, N. I., Trudi Vsesoyuzni Nauchno-Issledovatelskii Institut Sinteticheskikh i Naturalnikh Dushistykh
+    Veshches 1958, 4, 125-130. (8 points, 288 to 317 K). Solubility from nan: 1.4 g/Kg at 25 C; {Cal, 2008 #1166}:
+    0.054 mg/mL at 20 C'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 12.2
+    - 13.22
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 0.007132
+    - 0.0002751
+    S_units: M
+    S_T_K: 298.15
+  dg: -3.324
+  sigma: 1.408
+  used: true
+  reason: Original papers not read; numbers taken from GuthrieSolv. The two solubilities differ by a factor of about
+    26, so the value is very uncertain.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+consensus:
+  value: -3.324
+  sigma: 1.426
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -2.49 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -2.49 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
+  paper. The combined value is -3.32 ± 1.43 kcal/mol. FreeSolv's value is kept until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

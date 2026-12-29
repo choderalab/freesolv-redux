@@ -8,13 +8,59 @@ freesolv:
   d_expt: 1.1
   expt_reference: SAMPL4_Guthrie
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows
+  method: vp_solubility
+  tier: B
+  reported: 'vapor pressure from Bradley, R. S.; Bird, C. L.; Jones, F., Trans. Faraday Soc. 1960, 56, 23-28. (25
+    C). Solubility from Bird, C. L., J. Soc. Dyers Colour. 1954, 70, 68-77.: 4.4 mg/L at 25 C'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 1.609e-09
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 1.646e-05
+    S_units: M
+    S_T_K: 298.15
+  dg: -14.194
+  sigma: 0.35
+  used: true
+  reason: Original papers not read; numbers taken from GuthrieSolv.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+consensus:
+  value: -14.194
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - single_determination
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -14.21 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -14.21 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the
+  original paper. The combined value is -14.19 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper
+  is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

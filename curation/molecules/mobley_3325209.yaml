@@ -8,13 +8,56 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1139/v80-201
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthrie1980acyl
+  via: null
+  location: Table 2, p. 1283
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.012 M and vapor pressure 0.248 Torr at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 0.248
+    P_units: Torr
+    P_T_K: 298.15
+    S: 0.012
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.66
+  dg: -4.03
+  sigma: 0.391
+  used: true
+  reason: Read in the paper. The solubility was measured; the vapor pressure was calculated from the boiling point,
+    so the authors give 0.39 kcal/mol as the uncertainty.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1980acyl.csv.
+consensus:
+  value: -4.03
+  sigma: 0.439
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.04 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -4.04 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Guthrie 1980). The combined value is -4.03 ± 0.44 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

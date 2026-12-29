@@ -8,13 +8,62 @@ freesolv:
   d_expt: 0.28
   expt_reference: SAMPL4_Guthrie
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows and NIST ThermoML
+  method: vp_solubility
+  tier: B
+  reported: 'vapor pressure from NIST ThermoML, 10.1016/j.jct.2018.11.004 (90 points, 274 to 315 K); nan (25 C).
+    Solubility from nan: 2.7 mmol/L at 25 C; {Ajisaka, 2000 #1169}: 4 mmol/L at 25 C; Weidenhamer, J. D.; Macias,
+    F. A.; Fischer, N. H.; Williamson, G. B., Journal of Chemical Ecology 1993, 19, 1799-1807.: 183 ppm at 25 C'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 5.262
+    - 8.001
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 0.0027
+    - 0.004
+    - 0.001171
+    S_units: M
+    S_T_K: 298.15
+  dg: -4.024
+  sigma: 0.54
+  used: true
+  reason: Original papers not read; numbers taken from GuthrieSolv. Some of the solubilities do not say which form
+    of menthol was used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+consensus:
+  value: -4.024
+  sigma: 0.584
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.20 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -3.20 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
+  paper. The combined value is -4.02 ± 0.58 kcal/mol. FreeSolv's value is kept until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

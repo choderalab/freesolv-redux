@@ -8,14 +8,64 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1021/ct050097l
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows
+  method: vp_solubility
+  tier: B
+  reported: 'vapor pressure from nan (26 points, 303 to 354 K, extrapolated to 25 C with the fitted enthalpy 73
+    kJ/mol). Solubility from Varhanickova, D.; Shiu, W.; Mackay, D., J. Chem. Eng. Data 1995, 40, 448-451.: 67800
+    g/m3 at 25 C'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 2.161
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 0.5462
+    S_units: M
+    S_T_K: 298.15
+    P_T_range_K:
+    - 303.1
+    - 354.4
+    high_solubility_ok: true
+  dg: -7.908
+  sigma: 0.35
+  used: true
+  reason: Original papers not read; numbers taken from GuthrieSolv. The solution is not dilute (about 0.55 mol/dm3).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+consensus:
+  value: -7.908
+  sigma: 0.415
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags:
 - ionizable
-rationale: FreeSolv lists -7.66 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -7.66 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  none of them read in the original paper. The combined value is -7.91 ± 0.41 kcal/mol. FreeSolv's value is kept
+  until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

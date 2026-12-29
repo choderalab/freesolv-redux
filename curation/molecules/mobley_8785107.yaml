@@ -8,13 +8,55 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1021/ct050097l
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows
+  method: vp_solubility
+  tier: B
+  reported: 'Cabani et al. 1971: limiting activity coefficient 118.3 at 25 C; vapor pressure 7.909 kPa at 25 C (NIST
+    ThermoML, 10.1016/j.jct.2018.12.037)'
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 118.3
+    psat_kPa_298:
+    - 7.909
+  dg: -2.955
+  sigma: 0.35
+  used: true
+  reason: Original papers not read; numbers taken from GuthrieSolv.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+consensus:
+  value: -2.955
+  sigma: 0.415
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -2.92 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -2.92 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  none of them read in the original paper. The combined value is -2.96 ± 0.41 kcal/mol. FreeSolv's value is kept
+  until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

@@ -8,13 +8,57 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1139/v78-385
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthrie1978oxy
+  via: null
+  location: Table 6, p. 2354 (from cited data)
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.22 M and vapor pressure 0.36 Torr
+  inputs:
+    kind: vp_solubility
+    P: 0.36
+    P_units: Torr
+    P_T_K: 298.15
+    S: 0.22
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.5
+  dg: -5.533
+  sigma: 0.35
+  used: true
+  reason: Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
+    not read. The vapor pressure is an extrapolation. Dimethyl sulfate also reacts slowly with water.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1978oxy.csv.
+consensus:
+  value: -5.533
+  sigma: 0.415
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -5.10 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -5.10 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  none of them read in the original paper. The combined value is -5.53 ± 0.41 kcal/mol. FreeSolv's value is kept
+  until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

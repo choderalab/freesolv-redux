@@ -8,13 +8,54 @@ freesolv:
   d_expt: 0.12
   expt_reference: SAMPL4_Guthrie
   traced_to: null
-determinations: []
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows
+  method: vp_solubility
+  tier: B
+  reported: 'vapor pressure from [mo, 1999 #636] (6 points, 262 to 282 K, extrapolated to 25 C with the fitted enthalpy
+    62 kJ/mol). Solubility from Llinas, A.; Glen, R. C.; Goodman, J. M., Journal of Chemical Information and Modeling
+    2008, 48, 1289-1303.: 5500 microM at 25 C'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 19.07
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 0.0055
+    S_units: M
+    S_T_K: 298.15
+    P_T_range_K:
+    - 262.0
+    - 281.7
+  dg: -3.894
+  sigma: 0.353
+  used: false
+  reason: Not used. The listed vapor pressure (19 Pa at 25 C) is much higher than expected for a solid of this size,
+    so its unit may be wrong. The paper has to be read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+  exclusion: pending
 consensus: null
 decision: insufficient_data
 flags: []
 rationale: FreeSolv lists -7.63 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander (2023), so FreeSolv's value is kept.
+  or in Sander (2023), so FreeSolv's value is kept. A solubility and a vapor pressure are listed in GuthrieSolv,
+  but the listed vapor pressure (19 Pa at 25 C) is much higher than expected for a solid of this size, so its unit
+  may be wrong. Reading Mo et al. (1999), the source of the vapor pressure, would settle it.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

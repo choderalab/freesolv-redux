@@ -8,13 +8,58 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1139/v93-262
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthrie1993methylformanilide
+  via: null
+  location: p. 2121
+  method: vp_solubility
+  tier: B
+  reported: solubility 6.89e-4 M in 0.1 N NaOH and vapor pressure 0.504 Torr at 25 C (fit to nine points, 77.8 to
+    140 C)
+  inputs:
+    kind: vp_solubility
+    P: 0.504
+    P_units: Torr
+    P_T_K: 298.15
+    S: 0.000689
+    S_units: M
+    S_T_K: 298.15
+    P_T_range_K:
+    - 351.0
+    - 413.2
+  dg: -1.917
+  sigma: 0.384
+  used: true
+  reason: Read in the paper. Both quantities were measured in this work. The vapor pressure is a long extrapolation.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1993methylformanilide.csv.
+consensus:
+  value: -1.917
+  sigma: 0.433
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.92 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -1.92 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Guthrie 1993). The combined value is -1.92 ± 0.43 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

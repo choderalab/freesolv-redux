@@ -8,13 +8,58 @@ freesolv:
   d_expt: 0.1
   expt_reference: SAMPL4_Guthrie
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthriesolv
+  via: null
+  location: GuthrieSolv, measured rows
+  method: vp_solubility
+  tier: B
+  reported: 'vapor pressure from nan (25 C); 1 (25 C). Solubility from Reza, J.; Trejo, A., Chemosphere 2004, 56,
+    537-547.: 1.33e-07 mf at 25 C'
+  inputs:
+    kind: vp_solubility
+    P:
+    - 0.03119
+    - 0.0328
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 7.36e-06
+    S_units: M
+    S_T_K: 298.15
+  dg: -3.76
+  sigma: 0.351
+  used: true
+  reason: Original papers not read; numbers taken from GuthrieSolv.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the compilation file
+    date: '2026-12-28'
+    note: See the papers named in the reported value.
+consensus:
+  value: -3.76
+  sigma: 0.416
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.78 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -3.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
+  paper. The combined value is -3.76 ± 0.42 kcal/mol. FreeSolv's value is kept until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

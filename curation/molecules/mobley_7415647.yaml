@@ -8,13 +8,58 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1139/v92-210
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthrie1992methyl
+  via: null
+  location: Table 7, p. 1678
+  method: vp_solubility
+  tier: B
+  reported: solubility 54.1 mM and vapor pressure 1.35e-09 atm at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 1.35e-09
+    P_units: atm
+    P_T_K: 298.15
+    S: 0.0541
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.66
+  dg: -12.267
+  sigma: 0.391
+  used: true
+  reason: Read in the paper. The solubility was measured; the vapor pressure was estimated from boiling points and
+    enthalpies.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/guthrie1992methyl.csv.
+consensus:
+  value: -12.267
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - single_determination
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -11.95 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept.
+rationale: FreeSolv lists -11.95 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was
+  used, 1 of them read in the original paper (Guthrie 1992). The combined value is -12.27 ± 0.45 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'
