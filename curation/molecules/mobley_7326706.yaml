@@ -39,16 +39,18 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 3.1E+00 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 3.1E+00 mol/(m3 Pa) at 293.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 3.1
-    T_K: 298.15
-  dg: -5.301
+    T_K: 293.15
+    dlnH_dinvT_K: 7800.0
+  dg: -5.037
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie's
+    database; corrected with the median of 1 listed temperature slopes (7800 K).
   duplicate_of: null
   verification:
     status: verified
@@ -78,11 +80,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.777
-  sigma: 0.598
+  value: -4.69
+  sigma: 0.538
   method: random_effects_hk
-  birge_ratio: 4.099
-  tau: 0.738
+  birge_ratio: 3.693
+  tau: 0.66
   method_split: null
   floors_applied: []
   tiers:
@@ -91,7 +93,17 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -5.04 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Cetin
-  2006). They range from -5.30 to -3.87 kcal/mol. The combined value is -4.78 ± 0.60 kcal/mol.
+  2006). They range from -5.15 to -3.87 kcal/mol. The combined value is -4.69 ± 0.54 kcal/mol.
+explanation:
+  freesolv_origin: FreeSolv cites Guthrie (2009), the SAMPL1 overview, which collected values from the literature.
+    We have not found the measurement behind it. The listed uncertainty, 0.21, is a stated value.
+  assessment_heading: Why the value is kept
+  assessment: 'The combined evidence, −4.69 ± 0.54, is 0.35 kcal/mol from FreeSolv''s value, so the value is kept
+    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  evidence_heading: What supports FreeSolv's value
+  evidence: 'None of the papers read comes within 0.2 kcal/mol of FreeSolv on its own. Read, but further away: Cetin
+    2006 (−3.87, gas-water partition). Also used, but seen only in a compilation: Rice 1997 (−5.04, gas-water partition);
+    Fendinger 1990 (−5.15, gas-water partition).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

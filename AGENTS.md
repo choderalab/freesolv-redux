@@ -59,6 +59,7 @@ values.** Proposed values exist only in `curation/`, all records are drafts, and
 
 ```
 python curation/tools/validate.py            # recomputes every number and checks every record; must report 0 problems
+python curation/tools/explain.py             # rewrites the explanations; run after any change to a record
 python curation/tools/build_evidence.py      # regenerates experimental_evidence.json
 python curation/tools/compare_calc.py        # calculated vs current and proposed experimental values
 (cd curation && python -m pytest tools)      # conversion tests
@@ -78,7 +79,8 @@ its inputs or the rules, not the YAML file.
 5. A value changes only if a paper that was read supports it. Large differences usually mean a unit, temperature, standard
    state or compound mix-up, so check those first.
 6. Watch for species: ionized acids and amines, and aldehydes that form hydrates in water, don't match the drawn molecule.
-7. Keep excluded measurements in the record, with the reason.
+7. Keep excluded measurements in the record, with the reason. **Every proposed change must also explain why and how FreeSolv went
+   wrong**, in `curation/extractions/freesolv_diagnosis.csv`, marked `shown`, `likely` or `unknown`.
 8. Every number copied from a paper needs a second, independent reading.
 9. Don't mark a record as reviewed. Only a person can.
 10. Don't change calculated values, structures, compound IDs or existing field names as part of the experimental audit.

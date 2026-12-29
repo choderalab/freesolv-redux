@@ -105,16 +105,18 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 1.7E-04 mol/(m3 Pa) at 298.15 K, temperature slope 3500 K
+  reported: Hscp = 1.7E-04 mol/(m3 Pa) at 303.15 K, temperature slope 3500 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.00017
-    T_K: 298.15
-  dg: 0.512
+    T_K: 303.15
+    dlnH_dinvT_K: 3000.0
+  dg: 0.414
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 303 K according to Guthrie's
+    database; corrected with the median of 13 listed temperature slopes (3000 K).
   duplicate_of: null
   verification:
     status: verified
@@ -144,11 +146,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: 0.173
-  sigma: 0.097
+  value: 0.153
+  sigma: 0.092
   method: random_effects_hk
-  birge_ratio: 1.052
-  tau: 0.059
+  birge_ratio: 0.809
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -157,10 +159,22 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: 'FreeSolv lists -0.50 kcal/mol with a placeholder uncertainty. 5 measurements were used, none of them
-  read in the original paper. They range from 0.08 to 0.51 kcal/mol. The combined value is 0.17 ± 0.10 kcal/mol.
+  read in the original paper. They range from 0.08 to 0.41 kcal/mol. The combined value is 0.15 ± 0.09 kcal/mol.
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Boggs 1958 (10.1021/J150569A031),
   Chang 1995 (10.1007/BF00702293), Maassen 1995, Reichl 1995, Zheng 1997 (10.1016/S0378-3812(96)03177-9). The values
-  found so far differ from FreeSolv by 0.67 kcal/mol, so this one deserves priority.'
+  found so far differ from FreeSolv by 0.65 kcal/mol, so this one deserves priority.'
+explanation:
+  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+    same number is in Cabani 1981, an older compilation (matched through Guthrie's database). We have not found
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  assessment_heading: Why it is not settled yet
+  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Boggs 1958 (10.1021/J150569A031),
+    Chang 1995 (10.1007/BF00702293), Maassen 1995, Reichl 1995, Zheng 1997 (10.1016/S0378-3812(96)03177-9). The
+    values found so far differ from FreeSolv by 0.65 kcal/mol, so this one deserves priority.'
+  evidence_heading: What we have found so far
+  evidence: 'The values found so far give 0.15 ± 0.09. Seen only in a compilation: Zheng 1997 (0.10, gas-water partition);
+    Maassen 1995 (0.08, gas-water partition); Reichl 1995 (0.08, gas-water partition); Chang 1995 (0.41, gas-water
+    partition); and 1 more.'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

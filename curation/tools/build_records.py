@@ -219,6 +219,10 @@ def main(folder: str) -> None:
     with open(CUR / "extractions/sander2023_notes.csv", newline="") as f:
         for r in csv.DictReader(f):
             notes[r["cas"], int(r["row"])] = r
+    guthrie_t = {}
+    with open(CUR / "extractions/guthrie_temperatures.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            guthrie_t[r["mobley_id"], r["source"]] = float(r["T_K"])
     _, db = read_database()
     n = 0
     for mid, e in db.items():
@@ -283,6 +287,9 @@ def main(folder: str) -> None:
             t_k = min(temps, key=lambda t: abs(t - 298.15))
             t_k = 298.15 if abs(t_k - 298.15) < 0.5 else t_k
             rows = [r for r, t in zip(rows, temps) if abs(t - t_k) < 0.5]
+            says = "Sander's web page"
+            if t_k == 298.15 and kind == "M" and (mid, k) in guthrie_t:  # Sander lists the value without its temperature
+                t_k, says = guthrie_t[mid, k], "Guthrie's database"
             h = math.exp(sum(math.log(r["H"]) for r in rows) / len(rows))
             inp = dict(kind="henry", form="Hcp_mol_m3_Pa", value=float(f"{h:.3g}"), T_K=t_k)
             all_slopes = [r["slope"] for r in entry["rows"] if r["slope"] is not None and r["type"] in "LMV"]
@@ -290,9 +297,9 @@ def main(folder: str) -> None:
             if t_k != 298.15:
                 if all_slopes:
                     inp["dlnH_dinvT_K"] = statistics.median(all_slopes)
-                    how_t = f" Measured at {t_k:.0f} K according to Sander's web page; corrected with the median of {len(all_slopes)} listed temperature slopes ({inp['dlnH_dinvT_K']:.0f} K)."
+                    how_t = f" Measured at {t_k:.0f} K according to {says}; corrected with the median of {len(all_slopes)} listed temperature slopes ({inp['dlnH_dinvT_K']:.0f} K)."
                 else:
-                    how_t = f" Measured at {t_k:.0f} K according to Sander's web page; corrected with a generic entropy of hydration."
+                    how_t = f" Measured at {t_k:.0f} K according to {says}; corrected with a generic entropy of hydration."
             t = "B" if kind == "V" else "C" if kind == "T" else tier.get(k) if tier.get(k) in ("A", "C") else "A"
             method = "vp_solubility" if kind == "V" else "other_cycle" if t == "C" else "direct_partition"
             slopes = [r["slope"] for r in rows if r["slope"] is not None]

@@ -3,7 +3,7 @@
 Checks: JSON Schema; file name = mobley_id; the FreeSolv block matches the v0.52 baseline;
 every source key is in sources.csv; each determination with `inputs` reproduces its recorded dg and sigma within
 0.01 kcal/mol; every used determination is verified (unless --allow-unverified); the consensus block equals what
-consensus.py computes; the decision equals the rule-based suggestion unless `decision_override` gives a reason.
+consensus.py computes; the explanation is current, and every proposed change says why FreeSolv is wrong; the decision equals the rule-based suggestion unless `decision_override` gives a reason.
 
 Usage: python -I curation/tools/validate.py [--allow-unverified] [record.yaml ...]
 """
@@ -21,6 +21,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from consensus import consensus, suggest_decision  # noqa: E402
 from convert import dg_from_inputs  # noqa: E402
+from explain import PROPOSED, explain  # noqa: E402
 from freesolv_io import REPO, read_database  # noqa: E402
 
 AUDIT = REPO / "curation"
@@ -114,6 +115,10 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
     sugg = suggest_decision(fs["expt"], fs["d_expt"], cons, rec["determinations"])
     if rec["decision"] != sugg and not rec.get("decision_override"):
         errs.append(f"decision {rec['decision']} != rule-based {sugg}; add decision_override with the reason")
+    if rec["explanation"] != explain(rec):
+        errs.append("explanation is out of date; run explain.py")
+    if rec["decision"] in PROPOSED and not rec["explanation"].get("cause"):
+        errs.append("a proposed change needs an entry in extractions/freesolv_diagnosis.csv saying why and how FreeSolv went wrong")
     if rec["status"] == "complete":
         for r in rec.get("resolution_log") or []:
             if not r["resolution"].strip():

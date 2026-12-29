@@ -56,6 +56,27 @@ The first three can support a change. ThermoML values are used only as given in 
 unit conversions could not be matched to print for two papers. They are in `extractions/thermoml2020.csv` and come from a
 scripted read of the NIST files, so they have not had a second reading against the papers.
 
+### Explaining each decision
+
+Each record has an `explanation` with three parts: where FreeSolv's value came from, what is wrong with it (or why it is kept),
+and the evidence. `tools/explain.py` writes it from the record.
+
+- **Every proposed change must say why and how FreeSolv went wrong.** The cause is written by hand in
+  `extractions/freesolv_diagnosis.csv` and marked `shown`, `likely` or `unknown`. `validate.py` rejects a proposal without one.
+  Typical causes: an older value that later measurements don't support, an indirect estimate, a value that differs from the
+  paper FreeSolv cites, a measurement at another temperature, or a value outside the range a paper calls reliable.
+- If the origin can't be found, the text says so and gives the measurements that contradict the value.
+- `extractions/freesolv_origins.csv` lists older publications that print FreeSolv's number (`tools/origins.py`). An equal number
+  shows a likely route, not proof of one.
+
+Two findings came from this:
+
+- 22 entries cite Abraham et al. (1990). For 21 of them, FreeSolv's note says the paper was used only for the 0.20 kcal/mol
+  uncertainty, but the paper gives that figure for water-to-hexadecane transfer, not hydration.
+- Sander's bulk file does not flag every value measured away from 25 °C. For 28 values, Guthrie's database lists the same number
+  at another temperature. They are in `extractions/guthrie_temperatures.csv` and are corrected to 25 °C. The temperature is
+  taken from that database, not from the papers, unless a record says otherwise.
+
 ## Known ways the literature goes wrong
 
 Pontolillo and Eganhouse (2001, USGS Water-Resources Investigations Report 01-4201) traced every published solubility and

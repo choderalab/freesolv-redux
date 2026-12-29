@@ -1336,17 +1336,19 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 1.4E-03 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 1.4E-03 mol/(m3 Pa) at 301.65 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.0014
-    T_K: 298.15
-  dg: -0.737
+    T_K: 301.65
+    dlnH_dinvT_K: 4200.0
+  dg: -0.834
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 14 papers
-    with sound methods were read, and they set the value.'
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 302 K according to Guthrie''s
+    database; corrected with the median of 45 listed temperature slopes (4200 K). Kept as a cross-check only: 14
+    papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -1432,17 +1434,19 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 1.5E-03 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 1.5E-03 mol/(m3 Pa) at 296.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.0015
-    T_K: 298.15
-  dg: -0.778
+    T_K: 296.15
+    dlnH_dinvT_K: 4200.0
+  dg: -0.722
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 14 papers
-    with sound methods were read, and they set the value.'
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 296 K according to Guthrie''s
+    database; corrected with the median of 45 listed temperature slopes (4200 K). Kept as a cross-check only: 14
+    papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -1552,17 +1556,19 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 1.7E-03 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 1.7E-03 mol/(m3 Pa) at 293.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.0017
-    T_K: 298.15
-  dg: -0.852
+    T_K: 293.15
+    dlnH_dinvT_K: 4200.0
+  dg: -0.71
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 14 papers
-    with sound methods were read, and they set the value.'
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie''s
+    database; corrected with the median of 45 listed temperature slopes (4200 K). Kept as a cross-check only: 14
+    papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -1882,6 +1888,25 @@ rationale: FreeSolv lists -0.90 kcal/mol. 18 measurements were used, 18 of them 
   1981, Li 1993, 2 values, NIST Thermodynamics Research Center. ThermoML archive 2020, Park 1997, Ryu 1999, Sato
   1979, Wauchope 1972, Welke 1998). They range from -0.98 to -0.64 kcal/mol. The combined value is -0.79 ± 0.08
   kcal/mol.
+explanation:
+  freesolv_origin: FreeSolv cites Abraham et al. (1990), but its own note says the paper was used for the uncertainty.
+    The value matches Mobley et al. (2007), a simulation paper that lists it to one decimal. The same number is
+    in Abraham 1994 and Cabani 1981, older compilations (matched through Guthrie's database). The measurement by
+    Wauchope 1972 gave nearly the same number, so FreeSolv's value may go back to it. The listed uncertainty, 0.20,
+    is the paper's suggested error for transfer from water to hexadecane, not for hydration.
+  cause: Differs from the value in the paper FreeSolv cites
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
+  assessment: The paper FreeSolv cites, Abraham et al. (1990), prints log L = 0.58, which is −0.79 and not −0.90.
+    FreeSolv's −0.9 matches Mobley et al. (2007), rounded from the Cabani et al. (1981) value of −0.89. Most of
+    the many later measurements lie between −0.75 and −0.86, in agreement with the cited paper. FreeSolv's −0.90
+    is 0.11 kcal/mol too negative against the combined evidence, −0.79 ± 0.08. The 18 values used run from −0.98
+    to −0.64, a range that includes FreeSolv's value, but most of the weight lies away from it.
+  evidence_heading: What supports the new value
+  evidence: 'Papers we read: Altschuh 1999 (−0.85, gas-water partition); Ashworth 1988 (−0.79, gas-water partition);
+    Atik 2004 (−0.76, gas-water partition, from a published data table); Dewulf 1999 (−0.78, gas-water partition);
+    Haimi 2006 (−0.83, gas-water partition, from a published data table); Hiatt 2013 (−0.98, indirect cycle); Karl
+    2003 (−0.64, gas-water partition); Kim 2014 (−0.77, gas-water partition); and 10 more.'
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

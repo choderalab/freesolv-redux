@@ -15,16 +15,18 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 1.7E-03 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 1.7E-03 mol/(m3 Pa) at 310.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.0017
-    T_K: 298.15
-  dg: -0.852
+    T_K: 310.15
+    dlnH_dinvT_K: 4100.0
+  dg: -1.167
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Guthrie's
+    database; corrected with the median of 3 listed temperature slopes (4100 K).
   duplicate_of: null
   verification:
     status: verified
@@ -76,10 +78,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -0.969
+  value: -1.074
   sigma: 0.138
   method: random_effects_hk
-  birge_ratio: 0.965
+  birge_ratio: 0.903
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -89,10 +91,22 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: 'FreeSolv lists -1.12 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
-  read in the original paper. They range from -1.17 to -0.85 kcal/mol. The combined value is -0.97 ± 0.14 kcal/mol.
+  read in the original paper. They range from -1.17 to -0.89 kcal/mol. The combined value is -1.07 ± 0.14 kcal/mol.
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Lerman 1983 (10.1097/00000542-198312000-00013),
   Smith 1981, Stoelting 1972 (10.1097/00000542-197205000-00018). The values found so far agree with FreeSolv within
   0.2 kcal/mol.'
+explanation:
+  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
+    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one.
+  assessment_heading: Why it is not settled yet
+  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Lerman 1983 (10.1097/00000542-198312000-00013),
+    Smith 1981, Stoelting 1972 (10.1097/00000542-197205000-00018). The values found so far agree with FreeSolv within
+    0.2 kcal/mol.'
+  evidence_heading: What we have found so far
+  evidence: 'The values found so far give −1.07 ± 0.14. Seen only in a compilation: Lerman 1983 (−1.17, gas-water
+    partition); Smith 1981 (−1.17, gas-water partition); Stoelting 1972 (−0.89, gas-water partition).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

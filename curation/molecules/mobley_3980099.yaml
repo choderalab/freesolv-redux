@@ -190,16 +190,18 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 1.1E-02 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 1.1E-02 mol/(m3 Pa) at 293.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.011
-    T_K: 298.15
-  dg: -1.959
+    T_K: 293.15
+    dlnH_dinvT_K: 4600.0
+  dg: -1.803
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie''s
+    database; corrected with the median of 5 listed temperature slopes (4600 K). Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -251,6 +253,22 @@ flags: []
 rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
   in the original paper (Dewulf 1999, Hiatt 2013, Kondoh 1997, Lee 2012, Shiu 1997). They range from -2.35 to -1.32
   kcal/mol. The combined value is -1.82 ± 0.21 kcal/mol.
+explanation:
+  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+    same number is in Abraham 1994, an older compilation (matched through Guthrie's database). The listed uncertainty,
+    0.60, is FreeSolv's placeholder for a missing one.
+  cause: Indirect estimate from vapor pressure and solubility
+  cause_confidence: likely
+  assessment_heading: What is wrong with it
+  assessment: Abraham et al. (1994) lists the same number. It matches what some published vapor pressures and solubilities
+    give (−1.23 to −1.24), a combination that is very sensitive for this solid. Four of the five later gas-water
+    measurements are more negative than −1.7; Dewulf (1999) is the exception at −1.32. FreeSolv's −1.24 is 0.58
+    kcal/mol too positive against the combined evidence, −1.82 ± 0.21. The 5 values used run from −2.35 to −1.32,
+    and FreeSolv lies outside that range.
+  evidence_heading: What supports the new value
+  evidence: 'Papers we read: Dewulf 1999 (−1.32, gas-water partition); Hiatt 2013 (−2.15, indirect cycle); Kondoh
+    1997 (−2.35, gas-water partition); Lee 2012 (−1.77, indirect cycle, from a published data table); Shiu 1997
+    (−1.76, gas-water partition).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -15,16 +15,18 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 1.9E-01 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 1.9E-01 mol/(m3 Pa) at 293.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 0.19
-    T_K: 298.15
-  dg: -3.647
+    T_K: 293.15
+    dlnH_dinvT_K: 5900.0
+  dg: -3.447
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie's
+    database; corrected with the median of 1 listed temperature slopes (5900 K).
   duplicate_of: null
   verification:
     status: verified
@@ -78,10 +80,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.572
+  value: -3.411
   sigma: 0.358
   method: random_effects_hk
-  birge_ratio: 0.938
+  birge_ratio: 0.446
   tau: 0.0
   method_split: null
   floors_applied:
@@ -93,9 +95,18 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: 'FreeSolv lists -3.61 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -3.65 to -3.27 kcal/mol. The combined value is -3.57 ± 0.36 kcal/mol. 1 value far from the rest was
+  range from -3.45 to -3.27 kcal/mol. The combined value is -3.41 ± 0.36 kcal/mol. 1 value far from the rest was
   set aside. FreeSolv''s value is kept until an original paper is read. Papers to read next: Murphy 1987 (10.1021/ES00156A005).
   The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+explanation:
+  freesolv_origin: FreeSolv cites Geballe and Guthrie (2012), the SAMPL3 overview, which collected values from the
+    literature. We have not found the measurement behind it. The listed uncertainty, 0.13, is a stated value.
+  assessment_heading: Why it is not settled yet
+  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Murphy 1987 (10.1021/ES00156A005).
+    The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  evidence_heading: What we have found so far
+  evidence: 'The values found so far give −3.41 ± 0.36. Seen only in a compilation: Murphy 1987 (−3.45, gas-water
+    partition); Burkhard 1985 (−3.27, vapor pressure and solubility).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

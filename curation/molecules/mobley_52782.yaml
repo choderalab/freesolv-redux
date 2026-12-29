@@ -37,16 +37,17 @@ determinations:
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
-  reported: Hscp = 6.3E+00 mol/(m3 Pa) at 298.15 K
+  reported: Hscp = 6.3E+00 mol/(m3 Pa) at 293.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
     value: 6.3
-    T_K: 298.15
-  dg: -5.721
-  sigma: 0.15
+    T_K: 293.15
+  dg: -5.49
+  sigma: 0.212
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie's
+    database; corrected with a generic entropy of hydration.
   duplicate_of: null
   verification:
     status: verified
@@ -54,11 +55,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -5.158
-  sigma: 1.133
+  value: -5.044
+  sigma: 0.919
   method: random_effects_hk
-  birge_ratio: 2.751
-  tau: 0.816
+  birge_ratio: 2.123
+  tau: 0.628
   method_split: null
   floors_applied: []
   tiers:
@@ -68,9 +69,19 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: 'FreeSolv lists -5.73 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -5.72 to -4.48 kcal/mol. The combined value is -5.16 ± 1.13 kcal/mol. FreeSolv''s value is kept until
+  range from -5.49 to -4.48 kcal/mol. The combined value is -5.04 ± 0.92 kcal/mol. FreeSolv''s value is kept until
   an original paper is read. Papers to read next: Fischer 1998 (10.1007/s002160050803), Kames 1992 (10.1007/BF00053611).
-  The values found so far differ from FreeSolv by 0.57 kcal/mol, so this one deserves priority.'
+  The values found so far differ from FreeSolv by 0.69 kcal/mol, so this one deserves priority.'
+explanation:
+  freesolv_origin: FreeSolv cites Guthrie (2009), the SAMPL1 overview, which collected values from the literature.
+    We have not found the measurement behind it. The listed uncertainty, 0.10, is a stated value.
+  assessment_heading: Why it is not settled yet
+  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Fischer 1998 (10.1007/s002160050803),
+    Kames 1992 (10.1007/BF00053611). The values found so far differ from FreeSolv by 0.69 kcal/mol, so this one
+    deserves priority.'
+  evidence_heading: What we have found so far
+  evidence: 'The values found so far give −5.04 ± 0.92. Seen only in a compilation: Fischer 1998 (−4.48, indirect
+    cycle); Kames 1992 (−5.49, gas-water partition).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
