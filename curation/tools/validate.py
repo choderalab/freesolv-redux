@@ -101,6 +101,9 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
             errs.append(f"consensus {rc['value']}±{rc['sigma']} but rules give {cons['value']:.3f}±{cons['sigma']:.3f}")
         if sorted(rc.get("floors_applied") or []) != sorted(cons["floors_applied"]):
             errs.append(f"consensus floors_applied {rc.get('floors_applied')} but rules give {cons['floors_applied']}")
+    for word in re.findall(r"\b(?:revised_\w+|pending_primary|insufficient_data)\b", rec.get("rationale") or ""):
+        if word != rec["decision"]:  # stale text left over from an earlier rule or value
+            errs.append(f"rationale names the decision {word} but the record says {rec['decision']}")
     if cons is not None:  # numbers in the rationale that look like the consensus must match it (stale text)
         import re
         for m in re.finditer(r"(-?\d+\.\d+)\s*(?:±|\+/-)\s*(\d+\.\d+)", rec["rationale"]):
