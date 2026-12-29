@@ -126,15 +126,81 @@ rationale: FreeSolv lists 3.13 kcal/mol with a placeholder uncertainty. 2 measur
   in the original paper (Park 1997, Ryu 1999). They range from 3.09 to 3.18 kcal/mol. The combined value is 3.13
   ± 0.20 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 3.13 ± 0.6 kcal/mol
+    dg: 3.13
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: -2.3 log(M/M)
+    dg: 3.14
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, 3.13 ± 0.20, equals FreeSolv's value, so it is kept and only its uncertainty
-    changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Park 1997 (3.18, gas-water partition); Ryu 1999 (3.09,
-    gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, 3.13 ± 0.20, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+  measurements:
+  - id: d3
+    year: 1999
+    trust: limited
+    weight: 0.5
+    appraisal: Air was recirculated for about an hour through two columns holding different volumes of water, and
+      the ratio of headspace concentrations gave the constant without literature calibration. Temperature was held
+      at 25 +/- 0.1 C, solutes were above 99.8% pure and additions were weighed. The one-hour equilibration was
+      tested only on p-xylene and some alkanes, and those data are not shown. No scatter or concentrations are reported,
+      and the air loop contained a silicone-rubber septum and a peristaltic pump, materials that can absorb chlorinated
+      solutes, with no test for losses. It comes from the same laboratory as Park 1997, so the two are not fully
+      independent.
+  - id: d2
+    year: 1997
+    trust: limited
+    weight: 0.5
+    appraisal: Weighed amounts of solute were added to two sealed bottles with different water volumes, and the
+      ratio of the headspace peak areas gave the constant directly, without any literature calibration. The bath
+      was held within 0.1 C at 25 C, the solutes were at least 99.7% pure and the water was doubly distilled. The
+      paper gives no replicates, no scatter, no stirring time or equilibrium test, and no concentrations, so the
+      uncertainty cannot be judged from the paper. Its tables and figures also disagree for two compounds, which
+      shows that the printed numbers were not carefully checked.
+  - id: d1
+    year: 1988
+    trust: good
+    weight: null
+    appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
+      headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
+      two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
+      long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
+      is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
+      compounds (p33-34). Losses were not tested directly.
+  - id: d4
+    year: 1982
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Ryu 1999 (50%) and Park 1997 (50%). They agree within their uncertainties. Result: 3.13
+      ± 0.20 kcal/mol. Read but set aside: Ashworth 1988 (1.68, a known problem with the measurement). We rate this
+      result provisional, because none of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - 3.094
+    - 3.176
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -167,18 +167,89 @@ rationale: FreeSolv lists -6.50 kcal/mol with a placeholder uncertainty. 5 measu
   in the original paper (Dohnal 1995). They range from -7.42 to -5.88 kcal/mol. The combined value is -6.69 ± 0.34
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.5 ± 0.6 kcal/mol
+    dg: -6.5
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 4.77 log(M/M)
+    dg: -6.51
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −6.69 ± 0.34, is 0.19 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values
-    that were not read differ.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Dohnal 1995 (−6.51, gas-water partition). Also used,
-    but seen only in a compilation: HSDB Hazardous Substances Data Bank 2015 (−5.88, vapor pressure and solubility);
-    Mackay 2006 (−6.90, vapor pressure and solubility); Mackay 1995 (−6.91, vapor pressure and solubility); Leuenberger
-    1985 (−7.42, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −6.69 ± 0.34, is 0.19 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ.'
+  measurements:
+  - id: d2
+    year: 2015
+    trust: not assessed
+    weight: 0.172
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 2006
+    trust: not assessed
+    weight: 0.172
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1995
+    trust: high
+    weight: 0.314
+    appraisal: Very dilute phenol solutions (mole fraction below 1e-5) were boiled in a circulation still at controlled
+      pressure, and vapor and liquid were compared by ultraviolet absorption (p478-479). Steady state took under
+      3 h and boiling lasted 4 to 5 h; at least three determinations agreed within about 3%, purity was 97 to above
+      99%, and ionization is negligible (p478-479). These direct measurements are of high quality but were made
+      at 75.9 to 98.5 C, not at 25 C. The 25 C values are fits that join the hot data to solubility or literature
+      points near room temperature (p480-482), so they are less certain than the hot measurements and not fully
+      independent of other work.
+  - id: d4
+    year: 1995
+    trust: not assessed
+    weight: 0.172
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1994
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 1985
+    trust: not assessed
+    weight: 0.172
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Dohnal 1995 (31%), HSDB Hazardous Substances Data Bank 2015 (substances) (17%) and Mackay
+      2006 (17%). The measurements scatter more than their uncertainties explain, so an extra 0.37 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −6.69 ± 0.34 kcal/mol. A further 0.20 was added
+      for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
+      because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -6.846
+    - -6.536
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

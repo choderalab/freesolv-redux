@@ -145,17 +145,115 @@ rationale: FreeSolv lists -2.78 kcal/mol with a placeholder uncertainty. 5 measu
   in the original paper (Atik 2004). They range from -2.81 to -2.69 kcal/mol. The combined value is -2.72 ± 0.08
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.78 ± 0.6 kcal/mol
+    dg: -2.78
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.78 kcal/mol
+    dg: -2.78
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.04
+    dg: -2.78
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 2.04
+    dg: -2.78
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -11.64 kJ/mol
+    dg: -2.78
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 2.04
+    dg: -2.78
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Pecsar and Martin (1966)
+  - work: Pecsar and Martin
+    year: 1966
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Pecsar and Martin (1966), which we have not read. We can't yet check how
+    the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −2.72 ± 0.08, is 0.06 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Atik 2004 (−2.69, gas-water partition, from a published
-    data table). Also used, but seen only in a compilation: Kutsuna 2005 (−2.74, gas-water partition); Wittig 2001
-    (−2.81, gas-water partition); Hoff 1993 (−2.74, gas-water partition); Hartkopf 1973 (−2.71, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −2.72 ± 0.08, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d2
+    year: 2005
+    trust: not assessed
+    weight: 0.138
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 2004
+    trust: not assessed
+    weight: 0.448
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d3
+    year: 2001
+    trust: not assessed
+    weight: 0.138
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1993
+    trust: not assessed
+    weight: 0.138
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1973
+    trust: not assessed
+    weight: 0.138
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Atik 2004 (45%), Kutsuna 2005 (14%) and Wittig 2001 (14%). They agree within their uncertainties.
+      Result: −2.72 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
+      several papers can''t be ruled out. We rate this result provisional, because none of the papers used has a
+      method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.748
+    - -2.71
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

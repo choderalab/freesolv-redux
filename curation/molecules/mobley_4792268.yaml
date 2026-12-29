@@ -122,16 +122,87 @@ rationale: 'FreeSolv lists -6.16 kcal/mol with a placeholder uncertainty. 3 meas
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Khan 1992 (10.1016/0021-8502(92)90556-B),
   Khan 1995 (10.1007/BF00696639), Kim 2016 (10.1007/S00216-015-9159-3).'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.16 ± 0.6 kcal/mol
+    dg: -6.16
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -6.16 kcal/mol
+    dg: -6.16
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 4.52
+    dg: -6.17
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 4.52
+    dg: -6.17
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote says the number is partly from partition coefficients
+  trail: not_measured
+  genealogy_summary: Abraham et al. (1990) calculated this number. It is not a measurement of gas-water partitioning.
+    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Khan 1992 (10.1016/0021-8502(92)90556-B),
-    Khan 1995 (10.1007/BF00696639), Kim 2016 (10.1007/S00216-015-9159-3).'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −6.48 ± 0.14. Seen only in a compilation: Kim 2016 (−6.51, gas-water partition);
-    Khan 1995 (−6.49, gas-water partition); Khan 1992 (−6.43, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Khan 1992 (10.1016/0021-8502(92)90556-B),
+      Khan 1995 (10.1007/BF00696639), Kim 2016 (10.1007/S00216-015-9159-3).'
+  measurements:
+  - id: d2
+    year: 2016
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 2004
+    trust: limited
+    weight: null
+    appraisal: Air was blown over dilute acid solutions at 40 C and the acid in the gas was read online by mass
+      spectrometry. Purity was above 99% and four concentrations were used. The authors state that the setup was
+      not at equilibrium and not optimized for Henry constants, and that the values may be too high; the gas scale
+      rests on calculated response factors with an estimated accuracy of 15%, not on a gas standard. The pH was
+      not reported or corrected for, although acetic acid is partly ionized at these concentrations. The only temperature
+      is 40 C, 15 C above the target.
+  - id: d3
+    year: 1995
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1992
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Kim 2016 (33%), Khan 1995 (33%) and Khan 1992 (33%). They agree within their uncertainties.
+      Result: −6.48 ± 0.14 kcal/mol. Read but set aside: von Hartungen 2004 (−6.76, a known problem with the measurement).
+      We rate this result provisional, because none of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -6.501
+    - -6.461
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

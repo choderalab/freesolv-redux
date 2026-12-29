@@ -99,14 +99,52 @@ flags: []
 rationale: FreeSolv lists -2.28 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Brunner
   1990, Dunnivant 1988). They range from -2.85 to -2.25 kcal/mol. The combined value is -2.55 ± 0.56 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Geballe and Guthrie (2012), the SAMPL3 overview, which collected values from the
-    literature. We have not found the measurement behind it. The listed uncertainty, 0.12, is a stated value.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.28 ± 0.12 kcal/mol
+    dg: -2.28
+    basis: read
+    link: ''
+    note: Cites Geballe and Guthrie (2012)
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Geballe and Guthrie (2012), the SAMPL3 overview, which collected values from
+    the literature. We have not found the measurement behind it. The listed uncertainty, 0.12, is a stated value.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −2.55 ± 0.56, is 0.27 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Dunnivant 1988 (−2.25, gas-water partition). Read,
-    but further away: Brunner 1990 (−2.85, gas-water partition).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −2.55 ± 0.56, is 0.27 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d1
+    year: 1990
+    trust: not rated
+    weight: 0.5
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d2
+    year: 1988
+    trust: not rated
+    weight: 0.5
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d3
+    year: 1988
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Brunner 1990 (50%) and Dunnivant 1988 (experimentally) (50%). The measurements scatter
+      more than their uncertainties explain, so an extra 0.41 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −2.55 ± 0.56 kcal/mol. We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.853
+    - -2.249
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

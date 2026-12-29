@@ -97,15 +97,79 @@ rationale: 'FreeSolv lists -0.77 kcal/mol with a placeholder uncertainty. 2 meas
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Boggs 1958 (10.1021/J150569A031).
   The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Cabani 1981, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -0.77 ± 0.6 kcal/mol
+    dg: -0.77
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -0.77 kcal/mol
+    dg: -0.77
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -3.24 kJ/mol
+    dg: -0.77
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 0.57
+    dg: -0.78
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a solubility of 10^-0.82 M at 1 atm, taken from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a gas solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Boggs 1958 (10.1021/J150569A031).
-    The values found so far agree with FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −0.78 ± 0.36. Seen only in a compilation: Boggs 1958 (−0.78, gas-water
-    partition); Duchowicz 2020 (−0.78, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Boggs 1958 (10.1021/J150569A031).
+      The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  measurements:
+  - id: d2
+    year: 2020
+    trust: not assessed
+    weight: 0.197
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1975
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1958
+    trust: not assessed
+    weight: 0.803
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Boggs 1958 (80%) and Duchowicz 2020 (20%). They agree within their uncertainties. Result:
+      −0.78 ± 0.36 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -0.778
+    - -0.778
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

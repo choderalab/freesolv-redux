@@ -99,20 +99,87 @@ rationale: FreeSolv lists -3.11 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Hovorka 2019). They range from -2.79 to -2.72 kcal/mol. The combined value is -2.73 ± 0.27
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, an older compilation (matched through Guthrie's database). The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -3.11 ± 0.6 kcal/mol
+    dg: -3.11
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -3.11 kcal/mol
+    dg: -3.11
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.28
+    dg: -3.11
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham et al. (1994). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   cause: Source of FreeSolv's number not found
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: The only match is Abraham et al. (1994), and we could not trace it to an experiment. Hovorka's (2019)
-    direct measurement gives −2.72, and vapor pressure and solubility data give −2.79. FreeSolv's −3.11 is 0.38
-    kcal/mol too negative against the combined evidence, −2.73 ± 0.27. The 2 values used run from −2.79 to −2.72,
-    and FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Hovorka 2019 (−2.72, gas-water partition). Also used, but seen only in a compilation:
-    Duchowicz 2020 (−2.79, vapor pressure and solubility). This is the only paper behind the new value that we have
-    read, so treat the value as provisional.'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Source of FreeSolv's number not found
+    confidence: likely
+    text: The only match is Abraham et al. (1994), and we could not trace it to an experiment. Hovorka's (2019)
+      direct measurement gives −2.72, and vapor pressure and solubility data give −2.79.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 2 measurements used are more positive than FreeSolv's −3.11. They come from 2 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.38 kcal/mol,
+      or 1.4 times its uncertainty.
+  measurements:
+  - id: d2
+    year: 2020
+    trust: not assessed
+    weight: 0.07
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 2019
+    trust: good
+    weight: 0.93
+    appraisal: 'Nitrogen was bubbled through a very dilute ketone solution in a 13 mL charge, and the fall in the
+      gas chromatographic signal with time gave the partition coefficient (p5766). The method is absolute. Purity
+      was checked by the authors (98.7 to 99.8%), the gas was presaturated with water, temperature is known to 0.02
+      K, and one of the 6 to 13 temperatures is 25 C (p5766-5767). The stated uncertainty is 1 to 2%, but few points
+      were repeated, and the tests of equilibrium are in earlier papers. The values in Table 3 are the measurements;
+      the recommended values in Table 6 are fits that also include literature data (p5768-5769). For this compound:
+      Purity 99.0% (98% as supplied, p5766), lower than for most of the others. The authors found no earlier data
+      for it (p5768), so the recommended value (9.94 x 10^-3, p5769) rests on their own points and thermal data.'
+  - id: d3
+    year: 2015
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hovorka 2019 (93%) and Duchowicz 2020 (7%). They agree within their uncertainties. Result:
+      −2.73 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -2.793
+    - -2.723
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.

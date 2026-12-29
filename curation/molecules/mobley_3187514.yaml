@@ -79,15 +79,65 @@ rationale: FreeSolv lists -5.53 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Altschuh 1999, Chao 2017). They range from -5.58 to -5.29 kcal/mol. The combined value
   is -5.43 ± 0.39 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -5.53 ± 0.6 kcal/mol
+    dg: -5.53
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 4.06 log(M/M)
+    dg: -5.54
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −5.43 ± 0.39, is 0.10 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Altschuh 1999 (−5.58, gas-water partition). Read,
-    but further away: Chao 2017 (−5.29, indirect cycle).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −5.43 ± 0.39, is 0.10 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d2
+    year: 2017
+    trust: limited
+    weight: 0.5
+    appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
+      disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
+      the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
+      sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
+      (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
+      compounds, with constants far above 1e-3 (p243), and pH is not reported.'
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: 0.5
+    appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873).
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Chao 2017 (50%) and Altschuh 1999 (50%). They agree within their uncertainties. Result:
+      −5.43 ± 0.39 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate
+      good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -5.582
+    - -5.288
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

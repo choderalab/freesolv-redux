@@ -94,16 +94,91 @@ flags: []
 rationale: FreeSolv lists -0.33 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
   in the original paper (Li 1993). They range from -0.38 to -0.32 kcal/mol. The combined value is -0.35 ± 0.13 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -0.33 ± 0.6 kcal/mol
+    dg: -0.33
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -0.33 kcal/mol
+    dg: -0.33
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 0.24
+    dg: -0.33
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 0.24
+    dg: -0.33
+    basis: read
+    link: same_number
+    note: Table 1, p. 295. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 0.26
+    dg: -0.35
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a vapor pressure of 348.8 mmHg and a solubility of 10^-1.46 M, both
+      from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −0.35 ± 0.13, is 0.02 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Li 1993 (−0.32, gas-water partition). Also used, but
-    seen only in a compilation: Sato 1979 (−0.38, gas-water partition); Rex 1906 (−0.38, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −0.35 ± 0.13, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d1
+    year: 1993
+    trust: high
+    weight: 0.419
+    appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
+      in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
+      results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
+      to benzene, whose value the authors determined themselves (p3216). Repeat scatter for the other solutes is
+      not given, and purity is described only as the highest available (p3215). The method becomes unreliable for
+      very volatile solutes, at gas-to-water coefficients below about 0.3 to 0.46 (p3217-3218).
+  - id: d2
+    year: 1979
+    trust: not assessed
+    weight: 0.29
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1906
+    trust: not assessed
+    weight: 0.29
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Li 1993 (stripping) (42%), Sato 1979 (structure) (29%) and Rex 1906 (29%). They agree
+      within their uncertainties. Result: −0.35 ± 0.13 kcal/mol. We rate this result provisional, because only one
+      of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -0.379
+    - -0.341
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

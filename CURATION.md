@@ -58,14 +58,33 @@ scripted read of the NIST files, so they have not had a second reading against t
 
 ### Explaining each decision
 
-Each record has an `explanation` with three parts: where FreeSolv's value came from, what is wrong with it (or why it is kept),
-and the evidence. `tools/explain.py` writes it from the record.
+Each record has an `explanation`, written as a scientific justification by `tools/explain.py`:
 
-- **Every proposed change must say why and how FreeSolv went wrong.** The cause is written by hand in
-  `extractions/freesolv_diagnosis.csv` and marked `shown`, `likely` or `unknown`. `validate.py` rejects a proposal without one.
-  Typical causes: an older value that later measurements don't support, an indirect estimate, a value that differs from the
-  paper FreeSolv cites, a measurement at another temperature, or a value outside the range a paper calls reliable.
-- If the origin can't be found, the text says so and gives the measurements that contradict the value.
+1. **Genealogy.** The path from FreeSolv back towards the original experiment, one step per publication: what it prints, whether
+   we read it, saw it in Guthrie's database or only saw it cited, and whether the newer work names it or merely lists the same
+   number. `trail` says how the path ends: a measurement that was read, a measurement that is named but unread, inputs to an
+   indirect estimate, a copying discrepancy, a number that is not a measurement, or no experiment found. Paths for
+   proposed changes were traced by hand. For other molecules they come from Table IV of Hine and Mookerjee (1975) and Table 1
+   of Abraham et al. (1990), transcribed in `extractions/`, when those list FreeSolv's number. All are in
+   `extractions/genealogy.csv`.
+2. **Shortcomings** of FreeSolv's value, or why it is kept. Each is marked `shown`, `likely` or `unknown`. A source we could not
+   read is a reason for caution, not evidence of an error. A number with no experiment behind it can't be audited, which does not
+   prove it wrong either.
+3. **Measurements**, most recent first. Each has a trust grade and an appraisal of how the experiment was done: temperature
+   control, purity, replicates, equilibrium, losses, calibration, and anything specific to the compound. The appraisals come from
+   `source_quality.csv`. They never depend on whether a value agrees with FreeSolv or with other papers. A value known only from a
+   compilation or a data table is marked "not assessed".
+4. **Synthesis.** The weights, the scatter, what was set aside, and the range of results when any one paper is left out. Each
+   result is graded:
+   - `strong`: at least two research groups with papers rated good or better, and no single paper moves the value by more than 0.1.
+   - `moderate`: at least two papers read, one of them rated good or better, and no single paper moves the value by more than 0.2.
+   - `provisional`: anything else, including any value that rests on one paper.
+
+   The grade is a guide for reviewers. It does not change the value, its uncertainty or the decision.
+
+**Every proposed change must say why and how FreeSolv went wrong.** The cause is written by hand in
+`extractions/freesolv_diagnosis.csv`. `validate.py` rejects a proposal without one.
+
 - `extractions/freesolv_origins.csv` lists older publications that print FreeSolv's number (`tools/origins.py`). An equal number
   shows a likely route, not proof of one.
 
@@ -95,7 +114,7 @@ correctly cited original data by three to one. We checked our process against ea
 | "Good agreement with the literature" taken as proof | Agreement with FreeSolv is not evidence. Method bias is judged against other laboratories | In place |
 | Data judged by a trend within a chemical series | Trends may prompt a second look but never decide a value | In place |
 | Direct, indirect and calculated values mixed together | Evidence is ranked in tiers; calculated values are never used | In place |
-| Poorly documented experiments | Papers that were read are rated from 1 (well documented) to 4 for temperature control, purity, water, precision, equilibrium, losses, concentration and independence, in `curation/source_quality.csv`. The rating is a guide for reviewers; it does not set weights | 28 papers rated; the December 2026 batch is still to be rated |
+| Poorly documented experiments | Papers that were read are rated from 1 (well documented) to 4 for temperature control, purity, water, precision, equilibrium, losses, concentration and independence, in `curation/source_quality.csv`. The rating is a guide for reviewers; it does not set weights | 52 papers rated. Ratings were made by one reader and have not been checked by a second |
 | Very insoluble compounds, where solubilities can be wrong by orders of magnitude | Vapor pressure/solubility values get a larger uncertainty and cannot justify a change unless read in the paper | Partly in place: no separate rule for the least soluble compounds yet |
 | Incomplete searches | The compilation is supplemented by separate literature searches | In progress |
 - **A printed "Henry constant" that isn't one.** In Tabai et al. (1997) it equals the activity coefficient times the vapor

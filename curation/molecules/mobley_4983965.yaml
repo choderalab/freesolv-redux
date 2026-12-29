@@ -73,16 +73,85 @@ rationale: FreeSolv lists -1.46 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Przyjazny 1983). They range from -1.54 to -1.28 kcal/mol. The combined value is -1.43 ±
   0.24 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    measurement by Przyjazny 1983 gave nearly the same number, so FreeSolv's value may go back to it. The listed
-    uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -1.46 ± 0.6 kcal/mol
+    dg: -1.46
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -1.46 kcal/mol
+    dg: -1.46
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 1.07
+    dg: -1.46
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.07
+    dg: -1.46
+    basis: read
+    link: same_number
+    note: Table 1, p. 296. Its footnote gives Przyjazny et al. (1983) as the source
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 1.05
+    dg: -1.43
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a vapor pressure of 58.37 mmHg and a solubility of 10^-1.45 M, both
+      from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −1.43 ± 0.24, is 0.03 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Przyjazny 1983 (−1.54, gas-water partition). Also
-    used, but seen only in a compilation: Schuhfried 2011 (−1.28, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −1.43 ± 0.24, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d2
+    year: 2011
+    trust: not assessed
+    weight: 0.427
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1983
+    trust: good
+    weight: 0.573
+    appraisal: Sulfur compounds in water were equilibrated for 90 min at 25, 35, 45 and 70 C, within 0.1 C, and
+      the vapor was analyzed against injections of the stock solution (p250-252). Only glass and Teflon touched
+      the solutions, and results at 0.1, 1 and 10 ppm mostly agree (p250, 255). The scatter is about 5% on average,
+      and 20% at worst (p256-257). The tabulated 25 C values come from a line through the four temperatures (p255).
+      No equilibration time course is shown, and adsorption is suspected for three sulfides (p255). Use the distilled-water
+      rows, not the artificial sea water rows.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Przyjazny 1983 (57%) and Schuhfried 2011 (43%). The measurements scatter more than their
+      uncertainties explain, so an extra 0.08 kcal/mol was allowed for each and the final uncertainty is wider.
+      Result: −1.43 ± 0.24 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -1.542
+    - -1.28
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

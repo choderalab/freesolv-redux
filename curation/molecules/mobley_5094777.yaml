@@ -74,17 +74,60 @@ rationale: FreeSolv lists -1.46 kcal/mol with a placeholder uncertainty. 2 vapor
   which repeat or derive numbers from other work, so the original measurements have to be identified first. The
   values found so far agree with FreeSolv within 0.2 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -1.46 ± 0.6 kcal/mol
+    dg: -1.46
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 1.07 log(M/M)
+    dg: -1.46
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why it is not settled yet
-  assessment: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews,
-    handbooks, databases or papers quoting others (Abraham 1994 (10.1039/p29940001777), Mackay 2006 (10.1201/9781420044393)),
-    which repeat or derive numbers from other work, so the original measurements have to be identified first. The
-    values found so far agree with FreeSolv within 0.2 kcal/mol.
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −1.43 ± 0.51. Seen only in a compilation: Mackay 2006 (−1.40, vapor pressure
-    and solubility); Abraham 1994 (−1.46, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
+      databases or papers quoting others (Abraham 1994 (10.1039/p29940001777), Mackay 2006 (10.1201/9781420044393)),
+      which repeat or derive numbers from other work, so the original measurements have to be identified first.
+      The values found so far agree with FreeSolv within 0.2 kcal/mol.
+  measurements:
+  - id: d1
+    year: 2006
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1994
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Mackay 2006 (50%) and Abraham 1994 (50%). They agree within their uncertainties. Result:
+      −1.43 ± 0.51 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -1.455
+    - -1.402
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

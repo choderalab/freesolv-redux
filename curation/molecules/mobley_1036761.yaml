@@ -108,17 +108,92 @@ rationale: FreeSolv lists -4.59 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Bernauer 2006). They range from -5.16 to -4.59 kcal/mol. The combined value is -4.99 ±
   0.52 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.59 ± 0.6 kcal/mol
+    dg: -4.59
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.59 kcal/mol
+    dg: -4.59
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.37
+    dg: -4.6
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.37
+    dg: -4.6
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Amoore and Buttery (1978) as the source
+  - work: Amoore and Buttery
+    year: 1978
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Amoore and Buttery (1978), which we have not read. We can't yet check how
+    the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −4.99 ± 0.52, is 0.40 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'None of the papers read comes within 0.2 kcal/mol of FreeSolv on its own. Read, but further away: Bernauer
-    2006 (−5.16, gas-water partition, from a published data table). Also used, but seen only in a compilation: Amoore
-    1978 (−4.59, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −4.99 ± 0.52, is 0.40 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d2
+    year: 2006
+    trust: not assessed
+    weight: 0.693
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: null
+    appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873).
+  - id: d3
+    year: 1978
+    trust: not assessed
+    weight: 0.307
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Bernauer 2006 (69%) and Amoore 1978 (31%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.30 kcal/mol was allowed for each and the final uncertainty is wider. Result: −4.99
+      ± 0.52 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). Read but set aside: Altschuh 1999 (−5.14, a known problem with the measurement). We rate
+      this result provisional, because none of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -5.158
+    - -4.594
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

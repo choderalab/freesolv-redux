@@ -124,16 +124,116 @@ rationale: FreeSolv lists -0.83 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Ioffe 1984, Li 1993, 2 values). They range from -1.00 to -0.70 kcal/mol. The combined value
   is -0.89 ± 0.14 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -0.83 ± 0.6 kcal/mol
+    dg: -0.83
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -0.83 kcal/mol
+    dg: -0.83
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 0.61
+    dg: -0.83
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 0.61
+    dg: -0.83
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its footnote gives Hine and Mookerjee (1975) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -3.48 kJ/mol
+    dg: -0.83
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 0.61
+    dg: -0.83
+    basis: read
+    link: documented
+    note: Table IV, p. 296. Taken directly from Pierotti, Deal and Derr (1959)
+  - work: Pierotti, Deal and Derr
+    year: 1959
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Pierotti, Deal and Derr (1959), which we have not read. We can't yet check
+    how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −0.89 ± 0.14, is 0.06 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Ioffe 1984 (−0.99, gas-water partition); Li 1993 (−1.00,
-    indirect cycle); Li 1993 (−0.70, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −0.89 ± 0.14, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d4
+    year: 2010
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1993
+    trust: good
+    weight: 0.067
+    appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
+      signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
+      other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
+      and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
+      the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
+      purity is given only as the highest available (p1446).'
+  - id: d3
+    year: 1993
+    trust: high
+    weight: 0.353
+    appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
+      in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
+      results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
+      to benzene, whose value the authors determined themselves (p3216). Repeat scatter for the other solutes is
+      not given, and purity is described only as the highest available (p3215). The method becomes unreliable for
+      very volatile solutes, at gas-to-water coefficients below about 0.3 to 0.46 (p3217-3218).
+  - id: d1
+    year: 1984
+    trust: not rated
+    weight: 0.58
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Ioffe 1984 (58%), Li 1993 (stripping) (35%) and Li 1993 (measurement) (7%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.10 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −0.89 ± 0.14 kcal/mol. We rate this result moderate, because 2 of the 3 papers
+      used are rated good or better, and leaving out one paper moves the value by up to 0.15.'
+    robustness: moderate
+    leave_one_out:
+    - -0.989
+    - -0.735
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

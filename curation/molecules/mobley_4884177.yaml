@@ -52,16 +52,92 @@ flags: []
 rationale: FreeSolv lists -4.59 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
   in the original paper (Andon 1954). The combined value is -4.60 ± 0.15 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). The measurement by Andon 1954 gave nearly the same number, so FreeSolv's value may go back to it.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.59 ± 0.6 kcal/mol
+    dg: -4.59
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.59 kcal/mol
+    dg: -4.59
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.37
+    dg: -4.6
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.37
+    dg: -4.6
+    basis: read
+    link: same_number
+    note: Table 1, p. 295. Its footnote gives Andon, Cox and Herington (1954) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -19.26 kJ/mol
+    dg: -4.6
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 3.37
+    dg: -4.6
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Andon, Cox and Herington (1954)
+  - work: Andon, Cox and Herington
+    year: 1954
+    kind: measurement
+    printed: -4.60 kcal/mol as we converted it
+    dg: -4.6
+    basis: read
+    link: documented
+    note: Table 1, p. 3191
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Andon, Cox and Herington (1954). The listed uncertainty,
+    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −4.60 ± 0.15, is 0.01 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Andon 1954 (−4.60, gas-water partition). Andon 1954
-    is the original source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −4.60 ± 0.15, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Andon 1954 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d1
+    year: 1954
+    trust: high
+    weight: 1.0
+    appraisal: Nitrogen was passed through very dilute solutions of pyridine bases (mole fraction about 4e-5) at
+      25 and 40 C, and the base carried over was absorbed in acid and analyzed (p3188-3189). The gas was shown to
+      be saturated by tests at two flow rates, the absorbers were tested, and depletion of the solution was below
+      0.5% (p3189-3190). At least three experiments per compound agreed within about 1% (p3190-3191). Purity is
+      given only by reference to earlier papers. The activity coefficients also depend on vapor pressures from other
+      work, some of them estimated, so the measured volatility relative to water is the quantity to use.
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −4.60 ± 0.15 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
+    robustness: provisional
+    leave_one_out:
+    - -4.599
+    - -4.599
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

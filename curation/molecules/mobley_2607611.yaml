@@ -78,16 +78,96 @@ rationale: FreeSolv lists -2.26 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Karl 2003, Souchon 2004). They range from -2.13 to -2.09 kcal/mol. The combined value is
   -2.10 ± 0.25 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.26 ± 0.6 kcal/mol
+    dg: -2.26
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.26 kcal/mol
+    dg: -2.26
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 1.66
+    dg: -2.26
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.66
+    dg: -2.26
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its footnote gives Hine and Mookerjee (1975) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -9.47 kJ/mol
+    dg: -2.26
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 1.66
+    dg: -2.26
+    basis: read
+    link: documented
+    note: Table IV, p. 296. Calculated from a vapor pressure of 3.62 mmHg and a solubility of 10^-2.05 M, both from
+      other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −2.10 ± 0.25, is 0.16 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Karl 2003 (−2.13, gas-water partition); Souchon 2004
-    (−2.09, gas-water partition).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −2.10 ± 0.25, is 0.16 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d2
+    year: 2004
+    trust: low
+    weight: 0.796
+    appraisal: 'The air-water partition coefficient was found by static headspace analysis at 25 C with different
+      ratios of gas to liquid, a method that needs no external calibration (p42-43). Purity is stated (p41). Nothing
+      else can be checked: the paper gives no vial volumes, equilibration time, concentration, number of repeats
+      or uncertainty, because the values only support a membrane extraction study. The number is therefore plausible
+      by method but has no stated error.'
+  - id: d1
+    year: 2003
+    trust: limited
+    weight: 0.204
+    appraisal: Clean air was bubbled through a dilute solution in doubly distilled water at 22 C, and the fall of
+      the gas signal with time gave the Henry constant (p385-386). The method is absolute, because it needs only
+      the gas flow, the liquid volume and relative signals. The authors checked that bubbles reached equilibrium
+      by changing the water depth, but show this only for compounds that are far more soluble than the aromatics
+      (p387). Purity and concentration are not given, and repeats scatter by 4 to 24% depending on the compound
+      (p393).
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Souchon 2004 (80%) and Karl 2003 (20%). They agree within their uncertainties. Result:
+      −2.10 ± 0.25 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate
+      good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.135
+    - -2.088
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

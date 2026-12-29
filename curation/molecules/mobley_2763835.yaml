@@ -120,18 +120,90 @@ flags: []
 rationale: FreeSolv lists -2.22 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
   in the original paper (Li 1993). They range from -2.40 to -2.23 kcal/mol. The combined value is -2.34 ± 0.35 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.22 ± 0.6 kcal/mol
+    dg: -2.22
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.22 kcal/mol
+    dg: -2.22
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 1.63
+    dg: -2.22
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.63
+    dg: -2.22
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its footnote says the number was calculated there from solubilities and vapor pressures
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Abraham et al. (1990) calculated it from
+    a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −2.34 ± 0.35, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values
-    that were not read differ.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Li 1993 (−2.23, indirect cycle). Also used, but seen
-    only in a compilation: Duchowicz 2020 (−2.37, vapor pressure and solubility); Mackay 2006 (−2.40, vapor pressure
-    and solubility).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −2.34 ± 0.35, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ.'
+  measurements:
+  - id: d2
+    year: 2020
+    trust: not assessed
+    weight: 0.354
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 2015
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 2006
+    trust: not assessed
+    weight: 0.354
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1993
+    trust: good
+    weight: 0.293
+    appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
+      signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
+      other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
+      and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
+      the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
+      purity is given only as the highest available (p1446).'
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Duchowicz 2020 (35%), Mackay 2006 (35%) and Li 1993 (measurement) (29%). They agree within
+      their uncertainties. Result: −2.34 ± 0.35 kcal/mol. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because only one of the papers
+      used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -2.383
+    - -2.304
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

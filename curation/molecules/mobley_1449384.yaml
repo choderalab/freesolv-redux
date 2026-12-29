@@ -76,15 +76,66 @@ rationale: FreeSolv lists -0.68 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Hiatt 2013, Kondoh 1997). They range from -0.89 to -0.52 kcal/mol. The combined value is
   -0.61 ± 0.30 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -0.68 ± 0.6 kcal/mol
+    dg: -0.68
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 0.5 log(M/M)
+    dg: -0.68
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −0.61 ± 0.30, is 0.07 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Kondoh 1997 (−0.52, gas-water partition). Read, but
-    further away: Hiatt 2013 (−0.89, indirect cycle).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −0.61 ± 0.30, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d1
+    year: 2013
+    trust: limited
+    weight: 0.259
+    appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
+      recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
+      set with averages from an earlier version of Sander's compilation, so the results are not independent of the
+      older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
+      temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
+      most volatile, the most water-soluble and the highest-boiling compounds (p908).
+  - id: d2
+    year: 1997
+    trust: limited
+    weight: 0.741
+    appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
+      of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
+      four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
+      the dimensionless constant is below about 0.1 (p87). The vials stood for only 30 min without mixing, and this
+      time was tested at 60 C, not at 25 C (p85-86). The water was bottled mineral water, and neither purity nor
+      losses were checked (p82). The scatter of individual compounds is not tabulated.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Kondoh 1997 (74%) and Hiatt 2013 (26%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.11 kcal/mol was allowed for each and the final uncertainty is wider. Result: −0.61
+      ± 0.30 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -0.887
+    - -0.519
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

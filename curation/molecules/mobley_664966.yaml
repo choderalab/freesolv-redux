@@ -73,15 +73,65 @@ rationale: 'FreeSolv lists -2.49 kcal/mol with a placeholder uncertainty. 2 meas
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Moore 1995 (10.1016/0045-6535(95)00009-W).
   The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.49 ± 0.6 kcal/mol
+    dg: -2.49
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.49 kcal/mol
+    dg: -2.49
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.84
+    dg: -2.51
+    basis: read
+    link: same_number
+    note: Table 1, p. 296. Its footnote says the number was calculated there from solubilities and vapor pressures
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Abraham et al. (1990) calculated it from
+    a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Moore 1995 (10.1016/0045-6535(95)00009-W).
-    The values found so far agree with FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −2.45 ± 0.36. Seen only in a compilation: Moore 1995 (−2.42, gas-water
-    partition); Mackay 1993 (−2.59, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Moore 1995 (10.1016/0045-6535(95)00009-W).
+      The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  measurements:
+  - id: d1
+    year: 1995
+    trust: not assessed
+    weight: 0.803
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1993
+    trust: not assessed
+    weight: 0.197
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Moore 1995 (80%) and Mackay 1993 (20%). They agree within their uncertainties. Result:
+      −2.45 ± 0.36 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.591
+    - -2.421
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

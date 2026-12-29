@@ -99,19 +99,88 @@ rationale: FreeSolv lists -4.78 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Hawthorne 1985). They range from -4.34 to -4.28 kcal/mol. The combined value is -4.28 ±
   0.27 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.78 ± 0.6 kcal/mol
+    dg: -4.78
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.78 kcal/mol
+    dg: -4.78
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Gerber
+    year: 1998
+    kind: compilation
+    printed: -4.78 kcal/mol
+    dg: -4.78
+    basis: guthrie_database
+    link: same_number
+    note: Solvation-model paper; its source was not found
+  trail: no_experiment
+  genealogy_summary: The trail ends at Gerber (1998). We found no original experiment, method or measurement conditions
+    behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   cause: Source of FreeSolv's number not found
   cause_confidence: unknown
   assessment_heading: What is wrong with it
-  assessment: The nearest measurement is Wolfenden (1987) at −4.87, listed in Guthrie's database with a temperature
-    of 20 °C, but it does not equal FreeSolv's −4.78. Hawthorne's (1985) direct measurement, −4.28, agrees with
-    vapor pressure and solubility data (−4.34). FreeSolv's −4.78 is 0.50 kcal/mol too negative against the combined
-    evidence, −4.28 ± 0.27. The 2 values used run from −4.34 to −4.28, and FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Hawthorne 1985 (−4.28, gas-water partition). Also used, but seen only in a compilation:
-    Mackay 2006 (−4.34, vapor pressure and solubility). This is the only paper behind the new value that we have
-    read, so treat the value as provisional.'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Source of FreeSolv's number not found
+    confidence: unknown
+    text: The nearest measurement is Wolfenden (1987) at −4.87, listed in Guthrie's database with a temperature
+      of 20 °C, but it does not equal FreeSolv's −4.78. Hawthorne's (1985) direct measurement, −4.28, agrees with
+      vapor pressure and solubility data (−4.34).
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 2 measurements used are more positive than FreeSolv's −4.78. They come from 2 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.50 kcal/mol,
+      or 1.9 times its uncertainty.
+  measurements:
+  - id: d2
+    year: 2006
+    trust: not assessed
+    weight: 0.07
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1985
+    trust: good
+    weight: 0.93
+    appraisal: 'Air was bubbled through a 28 cm column of distilled water held at 25 +/- 0.1 C, and the constant
+      came from how fast the compound disappeared from the water, so no literature value is needed. Two air flows
+      gave nearly the same result, which supports equilibrium between the bubbles and the water. Each slope used
+      15 to 24 points with an error of 2-7%, but there were few repeat runs. The purity of the compounds, humidification
+      of the air and any correction for the water removed by sampling or evaporation are not reported; water loss
+      from a column of only 30 mL would bias the result. For this compound: One determination in pure water, in
+      the mixture at a single air flow of 85 mL/min (p995). Equilibrium was not checked for this compound in pure
+      water.'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hawthorne 1985 (93%) and Mackay 2006 (7%). They agree within their uncertainties. Result:
+      −4.28 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -4.338
+    - -4.275
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

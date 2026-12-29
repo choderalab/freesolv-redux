@@ -94,17 +94,87 @@ rationale: 'FreeSolv lists -2.23 kcal/mol with a placeholder uncertainty. 3 meas
   Landy 1995 (10.1016/0308-8146(95)00069-U), Landy 1996 (10.1021/JF950279G). The values found so far agree with
   FreeSolv within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.23 ± 0.6 kcal/mol
+    dg: -2.23
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.23 kcal/mol
+    dg: -2.23
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 1.64
+    dg: -2.24
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.64
+    dg: -2.24
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Aprea 2007 (10.1016/J.IJMS.2006.10.016),
-    Landy 1995 (10.1016/0308-8146(95)00069-U), Landy 1996 (10.1021/JF950279G). The values found so far agree with
-    FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −2.05 ± 0.14. Seen only in a compilation: Aprea 2007 (−2.10, gas-water
-    partition); Landy 1996 (−2.18, gas-water partition); Landy 1995 (−1.86, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Aprea 2007 (10.1016/J.IJMS.2006.10.016),
+      Landy 1995 (10.1016/0308-8146(95)00069-U), Landy 1996 (10.1021/JF950279G). The values found so far agree with
+      FreeSolv within 0.2 kcal/mol.'
+  measurements:
+  - id: d1
+    year: 2007
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1996
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1995
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Aprea 2007 (33%), Landy 1996 (33%) and Landy 1995 (33%). They agree within their uncertainties.
+      Result: −2.05 ± 0.14 kcal/mol. We rate this result provisional, because none of the papers used has a method
+      we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.141
+    - -1.983
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

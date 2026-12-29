@@ -99,16 +99,93 @@ rationale: 'FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 2 meas
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Butler 1935 (10.1039/JR9350000280),
   Fenclova 2010 (10.1021/JE901063S). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.42 ± 0.6 kcal/mol
+    dg: -4.42
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.42 kcal/mol
+    dg: -4.42
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.24
+    dg: -4.42
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.24
+    dg: -4.42
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Hine and Mookerjee (1975) as the source
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 3.24
+    dg: -4.42
+    basis: read
+    link: documented
+    note: Table IV, p. 296. Taken directly from Butler, Ramchandani and Thomson (1935)
+  - work: Butler, Ramchandani and Thomson
+    year: 1935
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Butler, Ramchandani and Thomson (1935), which we have not read. We can't
+    yet check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Butler 1935 (10.1039/JR9350000280),
-    Fenclova 2010 (10.1021/JE901063S). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −4.45 ± 0.23. Seen only in a compilation: Fenclova 2010 (−4.48, gas-water
-    partition); Butler 1935 (−4.42, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Butler 1935 (10.1039/JR9350000280),
+      Fenclova 2010 (10.1021/JE901063S). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  measurements:
+  - id: d2
+    year: 2010
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1994
+    trust: not rated
+    weight: null
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d3
+    year: 1935
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Fenclova 2010 (50%) and Butler 1935 (hydration) (50%). They agree within their uncertainties.
+      Result: −4.45 ± 0.23 kcal/mol. Read but set aside: Kaneko 1994 (−4.46, an unresolved question). We rate this
+      result provisional, because none of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -4.483
+    - -4.419
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

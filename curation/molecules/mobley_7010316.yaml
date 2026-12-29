@@ -103,17 +103,87 @@ rationale: 'FreeSolv lists -5.46 kcal/mol with a placeholder uncertainty. 3 meas
   papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another
   source is needed. Papers to read next: Hovorka 2002 (10.1016/S0378-3812(02)00087-0).'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -5.46 ± 0.6 kcal/mol
+    dg: -5.46
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -5.46 kcal/mol
+    dg: -5.46
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 4.01
+    dg: -5.47
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 4.01
+    dg: -5.47
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Cabani et al. (1981) as the source
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham et al. (1990). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read
-    use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is
-    needed. Papers to read next: Hovorka 2002 (10.1016/S0378-3812(02)00087-0).'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −5.34 ± 0.18. Papers we read: Altschuh 1999 (−5.11, gas-water partition);
-    Chao 2017 (−5.16, indirect cycle). Seen only in a compilation: Hovorka 2002 (−5.50, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
+      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+      Papers to read next: Hovorka 2002 (10.1016/S0378-3812(02)00087-0).'
+  measurements:
+  - id: d2
+    year: 2017
+    trust: limited
+    weight: 0.213
+    appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
+      disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
+      the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
+      sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
+      (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
+      compounds, with constants far above 1e-3 (p243), and pH is not reported.'
+  - id: d3
+    year: 2002
+    trust: not assessed
+    weight: 0.574
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: 0.213
+    appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873).
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hovorka 2002 (57%), Chao 2017 (21%) and Altschuh 1999 (21%). They agree within their uncertainties.
+      Result: −5.34 ± 0.18 kcal/mol. We rate this result provisional, because none of the papers used has a method
+      we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -5.405
+    - -5.137
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

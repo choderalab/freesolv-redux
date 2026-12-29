@@ -126,17 +126,113 @@ rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Altschuh 1999, Butler 1935, Christie 1967). They range from -4.49 to -4.22 kcal/mol. The
   combined value is -4.41 ± 0.13 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). The measurement by Christie 1967 gave nearly the same number, so FreeSolv's value may go back to
-    it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.39 ± 0.6 kcal/mol
+    dg: -4.39
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.39 kcal/mol
+    dg: -4.39
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.22
+    dg: -4.39
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.22
+    dg: -4.39
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -18.37 kJ/mol
+    dg: -4.39
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −4.41 ± 0.13, is 0.02 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Altschuh 1999 (−4.22, gas-water partition); Butler
-    1935 (−4.49, gas-water partition); Christie 1967 (−4.39, gas-water partition). Christie 1967 is the original
-    source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −4.41 ± 0.13, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Christie 1967 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d4
+    year: 2015
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: 0.114
+    appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873).
+  - id: d3
+    year: 1967
+    trust: good
+    weight: 0.443
+    appraisal: Air was bubbled through amine solutions at 25 +/- 0.05 C and the amine carried over was absorbed
+      in acid and analyzed chemically (p11-12). The result did not depend on the bubbling rate, the solutions were
+      dilute (mole fraction 1e-3 to 1e-4), and the pH was measured so that only the un-ionized amine is counted
+      (p12-13). The maximum error of the chemical analysis is 2.8% for primary and 5.5% for tertiary amines, but
+      the number of repeats is not given (p11). The ionization correction relies on literature pKa values, and the
+      longest amines were obtained from solubility rather than bubbling (p12-13).
+  - id: d2
+    year: 1935
+    trust: low
+    weight: 0.443
+    appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
+      was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
+      (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
+      given (p953). Losses and an independent check are not described, and amines and acids were not corrected for
+      ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
+      hydrocarbon gases come from other people''s data (p953).'
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Christie 1967 (44%), Butler 1935 (solubility) (44%) and Altschuh 1999 (11%). They agree
+      within their uncertainties. Result: −4.41 ± 0.13 kcal/mol. We rate this result moderate, because 1 of the
+      3 papers used is rated good or better, and leaving out one paper moves the value by up to 0.06.'
+    robustness: moderate
+    leave_one_out:
+    - -4.436
+    - -4.352
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

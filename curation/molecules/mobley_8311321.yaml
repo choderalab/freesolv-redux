@@ -166,22 +166,114 @@ flags: []
 rationale: FreeSolv lists -0.50 kcal/mol with a placeholder uncertainty. 5 measurements were used, 1 of them read
   in the original paper (Zheng 1997). They range from 0.08 to 0.41 kcal/mol. The combined value is 0.14 ± 0.08 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Cabani 1981, an older compilation (matched through Guthrie's database). The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -0.5 ± 0.6 kcal/mol
+    dg: -0.5
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -0.5 kcal/mol
+    dg: -0.5
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -2.08 kJ/mol
+    dg: -0.5
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  trail: no_experiment
+  genealogy_summary: The trail ends at Cabani et al. (1981). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   cause: Older compiled value, not supported by later direct measurements
   cause_confidence: shown
   assessment_heading: What is wrong with it
-  assessment: 'Cabani et al. (1981) lists the same −0.50. It does not match the measurement available at the time:
-    Boggs and Buck (1958) gives 0.08, as listed by Sander. Zheng (1997), which we read, gives 0.11, and three other
-    later measurements give 0.08 to 0.41. We could not find how −0.50 was obtained. FreeSolv''s −0.50 is 0.64 kcal/mol
-    too negative against the combined evidence, 0.14 ± 0.08. The 5 values used run from 0.08 to 0.41, and FreeSolv
-    lies outside that range.'
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Zheng 1997 (0.11, gas-water partition). Also used, but seen only in a compilation:
-    Maassen 1995 (0.08, gas-water partition); Reichl 1995 (0.08, gas-water partition); Chang 1995 (0.41, gas-water
-    partition); Boggs 1958 (0.08, gas-water partition). This is the only paper behind the new value that we have
-    read, so treat the value as provisional.'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Older compiled value, not supported by later direct measurements
+    confidence: shown
+    text: FreeSolv's −0.50 conflicts with the older literature as well as the newer. Hine and Mookerjee (1975) print
+      log L = −0.08, which is +0.11 kcal/mol, and Boggs and Buck (1958) measured 0.08, as listed by Sander. We could
+      not find how Cabani et al. arrived at −0.50.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 5 of the 5 measurements used are more positive than FreeSolv's −0.50. They come from 5 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.64 kcal/mol,
+      or 8.0 times its uncertainty.
+  measurements:
+  - id: d1
+    year: 2011
+    trust: good
+    weight: null
+    appraisal: 'Aboard ship, the gas pressure over flowing seawater and the dissolved concentration in bottled seawater
+      were measured separately and divided (e2). Both used gas standards made by weighing, purging was shown to
+      be nearly complete for most compounds, and the 25 C values come from a fit to samples between -1 and 29 C
+      (e2-e4). The main limitation is the liquid: it was natural seawater, in which gases are less soluble than
+      in pure water, and no pure-water series was run. The two samples were also taken separately, a 30 minute gas
+      collection against a single bottle (e2). For this compound: Seawater value, not pure water. Precision +/-
+      3% (e2), purge efficiency nearly 100% (e2) and a temperature fit with R2 = 0.99 (e3). This gas is a refrigerant
+      used on the ship, so contamination was a concern; water from below 3000 m stored the same way was under the
+      detection limit (e2-e3).'
+  - id: d2
+    year: 1997
+    trust: good
+    weight: 0.448
+    appraisal: 'Pure gas was absorbed into degassed, deionised water in an evacuated, stirred cell, and the dissolved
+      amount was worked out from pressure, volume and temperature (p198-200). The method is absolute, gas purity
+      was checked, temperature is known to 0.1 K, and the apparatus was tested with carbon dioxide (p198-201). Each
+      temperature has only two runs, at nearly the same pressure, and neither the equilibration time nor a leak
+      test is reported. No run was made at 25 C, so that value is interpolated between 5 and 35 C. For this compound:
+      Pairs of runs agree within 0.1% at 278 K, 1.5% at 308 K and 2.4% at 338 K (p202, my calculation). The 298.15
+      K value is an interpolation, not a measurement: a three-constant curve through three temperatures fits exactly,
+      so the curve itself gives no estimate of error.'
+  - id: d3
+    year: 1995
+    trust: not assessed
+    weight: 0.138
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1995
+    trust: not assessed
+    weight: 0.138
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1995
+    trust: not assessed
+    weight: 0.138
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 1958
+    trust: not assessed
+    weight: 0.138
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Zheng 1997 (45%), Maassen 1995 (14%) and Reichl 1995 (korrelierung) (14%). They agree
+      within their uncertainties. Result: 0.14 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08,
+      because errors shared by several papers can''t be ruled out. Read but set aside: Ooki 2011 (0.20, an unresolved
+      question). We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - 0.097
+    - 0.166
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

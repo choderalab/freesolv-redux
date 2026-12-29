@@ -185,16 +185,98 @@ rationale: 'FreeSolv gives 2.51 +/- 0.60 kcal/mol from Rizzo et al. (2006), whic
   uncertainty. Update of 2026-12-28: values from 1 source were read in the paper or its published data table; the
   combined value is now 2.60 ± 0.10 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 2.51 ± 0.6 kcal/mol
+    dg: 2.51
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 2.51 kcal/mol
+    dg: 2.51
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = -1.84
+    dg: 2.51
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = -1.84
+    dg: 2.51
+    basis: read
+    link: same_number
+    note: Table 1, p. 292. Its footnote gives Abraham et al. (1987) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: 10.46 kJ/mol
+    dg: 2.5
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1987
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: J. Chem. Soc., Perkin Trans. 2, 797; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham et al. (1987). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, 2.60 ± 0.10, is 0.09 kcal/mol from FreeSolv's value, so the value is kept and
-    only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: McAuliffe 1966 (2.66, gas-water partition). Also used,
-    but seen only in a compilation: Shoor 1969 (2.54, gas-water partition); Wetlaufer 1964 (2.46, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, 2.60 ± 0.10, is 0.09 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes.
+  measurements:
+  - id: d1
+    year: 1969
+    trust: not assessed
+    weight: 0.19
+    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
+      are unchecked.
+  - id: d2
+    year: 1966
+    trust: good
+    weight: 0.619
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
+  - id: d3
+    year: 1964
+    trust: not assessed
+    weight: 0.19
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are McAuliffe 1966 (62%), Shoor 1969 (19%) and Wetlaufer 1964 (19%). They agree within their
+      uncertainties. Result: 2.60 ± 0.10 kcal/mol. We rate this result provisional, because only one of the papers
+      used was read.'
+    robustness: provisional
+    leave_one_out:
+    - 2.503
+    - 2.632
 open_questions:
 - 'de Ligny & van der Veen (1971, Recl. Trav. Chim. Pays-Bas 90, 984): does Table 1 report new measurements? A 1971
   abstract by the same authors on tetraalkyl-carbon solubilities in water-solvent mixtures suggests so; the independent

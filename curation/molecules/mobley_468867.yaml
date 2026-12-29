@@ -96,19 +96,87 @@ flags: []
 rationale: FreeSolv lists -2.55 kcal/mol. 3 measurements were used, 2 of them read in the original paper (Altschuh
   1999, Cetin 2006). They range from -2.62 to -1.67 kcal/mol. The combined value is -2.12 ± 0.36 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Guthrie (2009), the SAMPL1 overview, which collected values from the literature.
-    The listed uncertainty, 0.10, is a stated value.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.55 ± 0.1 kcal/mol
+    dg: -2.55
+    basis: read
+    link: ''
+    note: Cites Guthrie (2009)
+  - work: Guthrie (SAMPL1)
+    year: 2009
+    kind: selection
+    printed: -2.55 kcal/mol
+    dg: -2.55
+    basis: freesolv
+    link: documented
+    note: Chosen from the literature for a blind challenge; FreeSolv does not record which paper it came from
+  trail: no_experiment
+  genealogy_summary: The trail ends at Guthrie (SAMPL1) (2009). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.10, is a stated value.
   cause: Source of FreeSolv's number not found
   cause_confidence: unknown
   assessment_heading: What is wrong with it
-  assessment: 'Guthrie (2009) selected the value for SAMPL1, and it is close to Altschuh''s (1999) −2.62. Later
-    measurements disagree with that paper: Cetin (2006) gives −2.19 and Warner (1980) −1.67. The measurements themselves
-    do not agree well, so the new uncertainty is large and the listed 0.10 was much too small. FreeSolv''s −2.55
-    is 0.43 kcal/mol too negative against the combined evidence, −2.12 ± 0.36. The 3 values used run from −2.62
-    to −1.67, a range that includes FreeSolv''s value, but most of the weight lies away from it.'
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Altschuh 1999 (−2.62, gas-water partition); Cetin 2006 (−2.19, gas-water partition).
-    Also used, but seen only in a compilation: Warner 1980 (−1.67, gas-water partition).'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Source of FreeSolv's number not found
+    confidence: unknown
+    text: 'Guthrie (2009) selected the value for SAMPL1, and it is close to Altschuh''s (1999) −2.62. Later measurements
+      disagree with that paper: Cetin (2006) gives −2.19 and Warner (1980) −1.67. The measurements themselves do
+      not agree well, so the new uncertainty is large and the listed 0.10 was much too small.'
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 3 measurements used are more positive than FreeSolv's −2.55. They come from 3 papers. 2 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.43 kcal/mol,
+      or 1.2 times its uncertainty.
+  measurements:
+  - id: d2
+    year: 2006
+    trust: limited
+    weight: 0.337
+    appraisal: 'Nitrogen was bubbled through a 50 cm column of deionized water and the pesticide was measured in
+      both the gas and the water, so the result does not rest on literature values and was obtained at 25 C itself.
+      Gas flow, blanks, recoveries (64-112%) and trap breakthrough were all checked, and 1 h and 3 h sampling gave
+      consistent results. The main limits are that equilibrium between bubbles and water was assumed from earlier
+      studies rather than tested, that the purity of the pesticides is not given, and that the scatter is large,
+      with standard deviations up to about 30% for most compounds. Some water samples fell below the detection limit,
+      which the authors attribute to stripping or to adsorption on the glass. For this compound: Large scatter:
+      62.0 +/- 24.2 Pa m3/mol, or 39%, at 25 C (p4541). The authors'' own fit over 5-35 C gives about 51 Pa m3/mol
+      at 25 C (my calculation from Table 3, p4544), so the single 25 C value is weaker than the fit.'
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: 0.292
+    appraisal: 'Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873). For this compound: Seven runs, standard deviation
+      17% (p1874). A sparingly soluble compound. The authors list it among three compounds that differ from the
+      literature by more than a factor of 5 (p1877).'
+  - id: d3
+    year: 1980
+    trust: not assessed
+    weight: 0.371
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Warner 1980 (henry) (37%), Cetin 2006 (34%) and Altschuh 1999 (29%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.42 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −2.12 ± 0.36 kcal/mol. We rate this result provisional, because none of the
+      papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.363
+    - -1.905
 open_questions:
 - Sander gives no stereochemistry.
 provenance:

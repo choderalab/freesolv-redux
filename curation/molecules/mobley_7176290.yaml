@@ -75,16 +75,82 @@ rationale: 'FreeSolv lists -9.62 kcal/mol with a placeholder uncertainty. 2 meas
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).
   The values found so far differ from FreeSolv by 3.22 kcal/mol, so this one deserves priority.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -9.62 ± 0.6 kcal/mol
+    dg: -9.62
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -9.62 kcal/mol
+    dg: -9.62
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 7.06
+    dg: -9.63
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 7.06
+    dg: -9.63
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Cabani et al. (1981) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -40.31 kJ/mol
+    dg: -9.63
+    basis: guthrie_database
+    link: documented
+    note: Paper not read, so its source for this compound is unknown
+  trail: no_experiment
+  genealogy_summary: The trail ends at Cabani et al. (1981). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).
-    The values found so far differ from FreeSolv by 3.22 kcal/mol, so this one deserves priority.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −6.40 ± 3.25. Seen only in a compilation: Guo 2007 (−8.16, gas-water partition);
-    Lide 1995 (−4.63, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).
+      The values found so far differ from FreeSolv by 3.22 kcal/mol, so this one deserves priority.'
+  measurements:
+  - id: d1
+    year: 2007
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1995
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Guo 2007 (50%) and Lide 1995 (50%). The measurements scatter more than their uncertainties
+      explain, so an extra 2.47 kcal/mol was allowed for each and the final uncertainty is wider. Result: −6.40
+      ± 3.25 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -8.164
+    - -4.631
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -97,16 +97,80 @@ rationale: 'FreeSolv lists -9.71 kcal/mol with a placeholder uncertainty. 2 meas
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Wolfenden 1976 (10.1021/ja00423a068).
   The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -9.71 ± 0.6 kcal/mol
+    dg: -9.71
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -40.63 kJ/mol
+    dg: -9.71
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  - work: Wolfenden
+    year: 1978
+    kind: candidate
+    printed: 7.60E-08 M/M
+    dg: -9.71
+    basis: guthrie_database
+    link: same_number
+    note: A measurement that gives nearly the same number; possibly the origin, not proven
+  - work: Wolfenden
+    year: 1976
+    kind: candidate
+    printed: 7.60E-08 M/M
+    dg: -9.71
+    basis: guthrie_database
+    link: same_number
+    note: A measurement that gives nearly the same number; possibly the origin, not proven
+  trail: candidate
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Cabani 1981, an older compilation (matched through Guthrie's database). The measurements by
     Wolfenden 1978 and Wolfenden 1976 gave nearly the same number, so FreeSolv's value may go back to one of them.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Wolfenden 1976 (10.1021/ja00423a068).
-    The values found so far agree with FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −9.64 ± 0.36. Seen only in a compilation: Wolfenden 1976 (−9.71, gas-water
-    partition); Mackay 2006 (−9.33, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Wolfenden 1976 (10.1021/ja00423a068).
+      The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  measurements:
+  - id: d2
+    year: 2006
+    trust: not assessed
+    weight: 0.197
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1976
+    trust: not assessed
+    weight: 0.803
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Wolfenden 1976 (80%) and Mackay 2006 (20%). They agree within their uncertainties. Result:
+      −9.64 ± 0.36 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -9.711
+    - -9.333
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -122,17 +122,119 @@ rationale: FreeSolv lists -3.47 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Ondo 2007). They range from -4.33 to -3.49 kcal/mol. The combined value is -3.84 ± 0.33
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -3.47 ± 0.6 kcal/mol
+    dg: -3.47
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -3.47 kcal/mol
+    dg: -3.47
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.55
+    dg: -3.48
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 2.55
+    dg: -3.48
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its footnote gives Cabani et al. (1981) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -14.52 kJ/mol
+    dg: -3.47
+    basis: guthrie_database
+    link: documented
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 2.54
+    dg: -3.47
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Cabani, Conti and Lepori (1971)
+  - work: Cabani, Conti and Lepori
+    year: 1971
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Cabani, Conti and Lepori (1971), which we have not read. We can't yet check
+    how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −3.84 ± 0.33, is 0.37 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values
-    that were not read differ.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Ondo 2007 (−3.49, gas-water partition). Also used,
-    but seen only in a compilation: Pividal 1992 (−4.33, gas-water partition); Signer 1969 (−3.73, gas-water partition).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −3.84 ± 0.33, is 0.37 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ.'
+  measurements:
+  - id: d1
+    year: 2007
+    trust: good
+    weight: 0.361
+    appraisal: 'An inert gas was bubbled through a very dilute ether solution and the fall in ether concentration
+      was followed by gas chromatography, at ten temperatures from 0 to 55 C including 25 C. The result is absolute:
+      no reference compound was needed, the ether was 99.7% pure, the water was purified, and the gas was presaturated
+      with water vapor. The stated uncertainty at 25 C is 1%, but the number of repeats and any flow-rate test of
+      equilibrium are not given here. The tabulated 5405 kPa is a fit that also includes 35 literature points and
+      calorimetry, so it is not fully independent of those earlier papers; the authors say the fit rests mainly
+      on their own data and two other stripping studies.'
+  - id: d2
+    year: 1998
+    trust: limited
+    weight: null
+    appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
+      water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
+      compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
+      check on a known compound are not described here; the reader is referred to an earlier paper. The 14 alcohol
+      values are quoted from that paper. Two rows in the table have visible errors: dichloromethane and tetrahydrofuran
+      (p1101).'
+  - id: d3
+    year: 1992
+    trust: not assessed
+    weight: 0.32
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1969
+    trust: not assessed
+    weight: 0.32
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Ondo 2007 (36%), Pividal 1992 (32%) and Signer 1969 (32%). The measurements scatter more
+      than their uncertainties explain, so an extra 0.41 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −3.84 ± 0.33 kcal/mol. Read but set aside: Welke 1998 (−4.37, a known problem with the measurement).
+      We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -4.031
+    - -3.566
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

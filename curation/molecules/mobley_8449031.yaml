@@ -75,20 +75,100 @@ rationale: FreeSolv lists -3.22 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Christie 1967). They range from -3.02 to -2.86 kcal/mol. The combined value is -2.95 ±
   0.21 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -3.22 ± 0.6 kcal/mol
+    dg: -3.22
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -3.22 kcal/mol
+    dg: -3.22
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.36
+    dg: -3.22
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 2.36
+    dg: -3.22
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Abraham and Nasehzadeh (1981) as the source
+  - work: Abraham and Nasehzadeh
+    year: 1981
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: J. Chem. Thermodyn. 13, 549; not read, so it may itself quote earlier work
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Abraham and Nasehzadeh (1981), which we have not read. We can't yet check
+    how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   cause: Older compiled value, not supported by later direct measurements
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: Abraham et al. (1990) takes this number from Abraham and Nasehzadeh (1981), which we have not read.
-    Cabani et al. (1981) listed −3.02, which is also Christie and Crisp's (1967) measurement once corrected for
-    ionization, and Leng (2015) gives −2.86. FreeSolv's −3.22 is 0.27 kcal/mol too negative against the combined
-    evidence, −2.95 ± 0.21. The 2 values used run from −3.02 to −2.86, and FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Christie 1967 (−3.02, gas-water partition). Also used, but seen only in a compilation:
-    Leng 2015 (−2.86, gas-water partition). This is the only paper behind the new value that we have read, so treat
-    the value as provisional.'
+  shortcomings:
+  - kind: The source has not been checked
+    confidence: likely
+    text: A source is named, but we could not read it. That is a reason for caution, not evidence that the number
+      is wrong.
+  - kind: Older compiled value, not supported by later direct measurements
+    confidence: likely
+    text: The named source disagrees with an older direct measurement. Christie and Crisp (1967) measured the partial
+      pressure and corrected for ionization, which gives −3.02; Hine and Mookerjee (1975) and Cabani et al. (1981)
+      both carried that value. Leng (2015) gives −2.86. We don't know why Abraham and Nasehzadeh preferred a more
+      negative number.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 2 measurements used are more positive than FreeSolv's −3.22. They come from 2 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.27 kcal/mol,
+      or 1.3 times its uncertainty.
+  measurements:
+  - id: d2
+    year: 2015
+    trust: not assessed
+    weight: 0.409
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1967
+    trust: good
+    weight: 0.591
+    appraisal: 'Air was bubbled through amine solutions at 25 +/- 0.05 C and the amine carried over was absorbed
+      in acid and analyzed chemically (p11-12). The result did not depend on the bubbling rate, the solutions were
+      dilute (mole fraction 1e-3 to 1e-4), and the pH was measured so that only the un-ionized amine is counted
+      (p12-13). The maximum error of the chemical analysis is 2.8% for primary and 5.5% for tertiary amines, but
+      the number of repeats is not given (p11). The ionization correction relies on literature pKa values, and the
+      longest amines were obtained from solubility rather than bubbling (p12-13). For this compound: The correction
+      for ionization is large: at pH 11.2 and an assumed pKa of 10.8 only 71% of the amine is neutral (p13). An
+      error of 0.1 in pKa or pH would change the result by about 6 to 7% (my calculation). Measured at one concentration,
+      1e-4 mole fraction (p13). The extrapolated vapor pressure of the pure amine (p12) does not affect the partial
+      pressure used here.'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Christie 1967 (59%) and Leng 2015 (effects) (41%). They agree within their uncertainties.
+      Result: −2.95 ± 0.21 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -3.021
+    - -2.856
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

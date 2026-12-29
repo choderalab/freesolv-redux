@@ -73,16 +73,81 @@ rationale: 'FreeSolv lists 0.10 kcal/mol with a placeholder uncertainty. 2 measu
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Lerman 1983 (10.1097/00000542-198312000-00013),
   Smith 1981. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 0.1 ± 0.6 kcal/mol
+    dg: 0.1
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 0.1 kcal/mol
+    dg: 0.1
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = -0.07
+    dg: 0.1
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = -0.07
+    dg: 0.1
+    basis: read
+    link: same_number
+    note: Table 1, p. 296. Its footnote gives Abraham et al. (1985) as the source
+  - work: Abraham et al.
+    year: 1985
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: J. Med. Chem. 28, 865, a study of anesthetic gases in blood and tissues; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham et al. (1985). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Lerman 1983 (10.1097/00000542-198312000-00013),
-    Smith 1981. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give 0.10 ± 0.38. Seen only in a compilation: Lerman 1983 (0.31, gas-water
-    partition); Smith 1981 (−0.10, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Lerman 1983 (10.1097/00000542-198312000-00013),
+      Smith 1981. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  measurements:
+  - id: d1
+    year: 1983
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1981
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Lerman 1983 (50%) and Smith 1981 (50%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.23 kcal/mol was allowed for each and the final uncertainty is wider. Result: 0.10 ±
+      0.38 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -0.103
+    - 0.308
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

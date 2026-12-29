@@ -52,16 +52,91 @@ flags:
 rationale: FreeSolv lists -4.29 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
   in the original paper (Christie 1967). The combined value is -4.28 ± 0.15 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). The measurement by Christie 1967 gave nearly the same number, so FreeSolv's value may go back to
-    it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.29 ± 0.6 kcal/mol
+    dg: -4.29
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.29 kcal/mol
+    dg: -4.29
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.15
+    dg: -4.3
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.15
+    dg: -4.3
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Arnett and Jones (1974) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -17.93 kJ/mol
+    dg: -4.29
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 3.14
+    dg: -4.28
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Christie and Crisp (1967)
+  - work: Christie and Crisp
+    year: 1967
+    kind: measurement
+    printed: -4.28 kcal/mol as we converted it
+    dg: -4.28
+    basis: read
+    link: documented
+    note: Tables III-V, p. 13
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Christie and Crisp (1967). The listed uncertainty,
+    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −4.28 ± 0.15, is 0.01 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Christie 1967 (−4.28, gas-water partition). Christie
-    1967 is the original source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −4.28 ± 0.15, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Christie 1967 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d1
+    year: 1967
+    trust: good
+    weight: 1.0
+    appraisal: Air was bubbled through amine solutions at 25 +/- 0.05 C and the amine carried over was absorbed
+      in acid and analyzed chemically (p11-12). The result did not depend on the bubbling rate, the solutions were
+      dilute (mole fraction 1e-3 to 1e-4), and the pH was measured so that only the un-ionized amine is counted
+      (p12-13). The maximum error of the chemical analysis is 2.8% for primary and 5.5% for tertiary amines, but
+      the number of repeats is not given (p11). The ionization correction relies on literature pKa values, and the
+      longest amines were obtained from solubility rather than bubbling (p12-13).
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −4.28 ± 0.15 kcal/mol. We rate this result
+      provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -4.283
+    - -4.283
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.

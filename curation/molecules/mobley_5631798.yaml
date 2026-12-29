@@ -272,17 +272,96 @@ rationale: 'FreeSolv gives -4.29 +/- 0.6 kcal/mol and cites Rizzo et al. (2006),
   +/- 0.16 kcal/mol: the value is unchanged within 0.1 kcal/mol, and the uncertainty is smaller than FreeSolv''s
   default.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.29 ± 0.6 kcal/mol
+    dg: -4.29
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.29 kcal/mol
+    dg: -4.29
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.15
+    dg: -4.3
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.15
+    dg: -4.3
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Arnett and Jones (1974) as the source
+  - work: Arnett and Jones
+    year: 1974
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: A review
+  trail: no_experiment
+  genealogy_summary: The trail ends at Arnett and Jones (1974). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −4.32 ± 0.16, is 0.03 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'None of the papers read comes within 0.2 kcal/mol of FreeSolv on its own. Read, but further away: Shi
-    1999 (−3.88, indirect cycle, abstract only). Also used, but seen only in a compilation: Hales 1979 (−4.45, gas-water
-    partition); Dasgupta 1986 (−4.28, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −4.32 ± 0.16, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d4
+    year: 1999
+    trust: not assessed
+    weight: 0.089
+    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
+  - id: d6
+    year: 1990
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1989
+    trust: not assessed
+    weight: null
+    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
+  - id: d2
+    year: 1986
+    trust: not assessed
+    weight: 0.456
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1979
+    trust: not assessed
+    weight: 0.456
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Dasgupta 1986 (46%), Hales 1979 (46%) and Shi 1999 (9%). They agree within their uncertainties.
+      Result: −4.32 ± 0.16 kcal/mol. Read but set aside: Clegg 1989 (−4.33, an unresolved question). We rate this
+      result provisional, because none of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -4.364
+    - -4.211
 open_questions:
 - Read Clegg & Brimblecombe (1989) to see which partial-pressure datasets it fits, and the temperature range of
   the K_H equation (the OSTI abstract prints 'from 372 to 313 K'). If it does not include Hales & Drewes (1979)

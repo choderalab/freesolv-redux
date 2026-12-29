@@ -95,19 +95,91 @@ rationale: FreeSolv lists -7.03 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Chao 2017, Tabai 1997). They range from -6.41 to -5.76 kcal/mol. The combined value is
   -6.08 ± 0.59 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, an older compilation (matched through Guthrie's database). The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -7.03 ± 0.6 kcal/mol
+    dg: -7.03
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -7.03 kcal/mol
+    dg: -7.03
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 5.16
+    dg: -7.04
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham et al. (1994). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   cause: Source of FreeSolv's number not found
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: The only match is Abraham et al. (1994) at −7.04, and we could not trace it further. Published vapor
-    pressures and solubilities never come close to it (−4.33 to −6.38), and the two measurements in water give −5.76
-    and −6.41. These two disagree with each other, so the new uncertainty is large. FreeSolv's −7.03 is 0.95 kcal/mol
-    too negative against the combined evidence, −6.08 ± 0.59. The 2 values used run from −6.41 to −5.76, and FreeSolv
-    lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Chao 2017 (−5.76, indirect cycle); Tabai 1997 (−6.41, gas-water partition).'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Source of FreeSolv's number not found
+    confidence: likely
+    text: The only match is Abraham et al. (1994) at −7.04, and we could not trace it further. Published vapor pressures
+      and solubilities never come close to it (−4.33 to −6.38), and the two measurements in water give −5.76 and
+      −6.41. These two disagree with each other, so the new uncertainty is large.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 2 measurements used are more positive than FreeSolv's −7.03. They come from 2 papers. All were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.95 kcal/mol,
+      or 1.6 times its uncertainty.
+  measurements:
+  - id: d1
+    year: 2017
+    trust: limited
+    weight: 0.496
+    appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
+      disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
+      the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
+      sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
+      (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
+      compounds, with constants far above 1e-3 (p243), and pH is not reported. For this compound: Scatter 4.4% over
+      the stirring rates (p242). The pH is not stated; with a pKa near 9.4 (general knowledge, not in the paper)
+      ionization would be small in neutral water.'
+  - id: d2
+    year: 1997
+    trust: limited
+    weight: 0.504
+    appraisal: 'Small amounts of phenol were added to boiling water and the change in total pressure at fixed temperature
+      was used to infer how much phenol was in the vapor. Temperature control (0.01 K) and the check against the
+      vapor pressure of water are very good, but the phenol in the vapor was never measured directly. For 3- and
+      4-chlorophenol at the lowest temperature the whole pressure change (9 and 2 Pa) is below the stated 10 Pa
+      accuracy. There are no repeat runs, and 25 C must be reached by extrapolating 15 to 25 K below the measurements.
+      The tabulated Henry constants leave out the vapor pressure of water and must not be used as printed; the activity
+      coefficient times the listed vapor pressure is the consistent quantity. For this compound: Very weak. At 323
+      K the pressure rises by only 2 Pa over the whole composition range, against a stated accuracy of 10 Pa (p1147,
+      1149); 10 Pa corresponds to roughly 4 kPa in a Henry constant of 12.8 kPa (my calculation). At 363 K the rise
+      is 65 Pa. Fit scatter is 5% for the activity coefficient and 14.5% for H (Table 4, p1150).'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Tabai 1997 (50%) and Chao 2017 (50%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.35 kcal/mol was allowed for each and the final uncertainty is wider. Result: −6.08
+      ± 0.59 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -6.405
+    - -5.761
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

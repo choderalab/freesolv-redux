@@ -50,16 +50,82 @@ flags: []
 rationale: FreeSolv lists -5.51 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
   in the original paper (Buttery 1971). The combined value is -5.52 ± 0.15 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Cabani 1981, older compilations (matched through Guthrie's database). The
-    measurement by Buttery 1971 gave nearly the same number, so FreeSolv's value may go back to it. The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -5.51 ± 0.6 kcal/mol
+    dg: -5.51
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -5.51 kcal/mol
+    dg: -5.51
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 4.04
+    dg: -5.51
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -23.09 kJ/mol
+    dg: -5.52
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 4.04
+    dg: -5.51
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Buttery et al. (1971)
+  - work: Buttery et al.
+    year: 1971
+    kind: measurement
+    printed: -5.52 kcal/mol as we converted it
+    dg: -5.52
+    basis: read
+    link: documented
+    note: Table II, p. 1047
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Buttery et al. (1971). The listed uncertainty,
+    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −5.52 ± 0.15, is 0.01 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Buttery 1971 (−5.52, gas-water partition). Buttery
-    1971 is the original source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −5.52 ± 0.15, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Buttery 1971 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d1
+    year: 1971
+    trust: low
+    weight: 1.0
+    appraisal: This is mainly a discussion paper; it adds a few new headspace values at 25 C for unsaturated aldehydes
+      and pyrazines, measured as in the authors' 1969 paper (p1046-1047). A 30 min equilibration was found adequate
+      and adsorption was reduced by a heated Teflon system (p1047). The new values are given to one significant
+      figure with no uncertainty, purity, concentration or number of repeats, so they are rough. The alcohol values
+      in Table I are recalculated from Butler (1935) and are not new measurements (p1046).
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −5.52 ± 0.15 kcal/mol. We rate this result
+      provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -5.519
+    - -5.519
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

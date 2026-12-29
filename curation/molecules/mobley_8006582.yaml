@@ -166,18 +166,118 @@ rationale: FreeSolv lists 1.20 kcal/mol with a placeholder uncertainty. 5 measur
   in the original paper (Hansen 1993). They range from 1.06 to 1.21 kcal/mol. The combined value is 1.16 ± 0.27
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 1.2 ± 0.6 kcal/mol
+    dg: 1.2
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 1.2 kcal/mol
+    dg: 1.2
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = -0.88
+    dg: 1.2
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = -0.88
+    dg: 1.2
+    basis: read
+    link: same_number
+    note: Table 1, p. 292. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: 5.02 kJ/mol
+    dg: 1.2
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = -0.88
+    dg: 1.2
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a vapor pressure of 317.5 mmHg and a solubility of 10^-2.65 M, both
+      from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, 1.16 ± 0.27, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
-    only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Hansen 1993 (1.06, gas-water partition). Also used,
-    but seen only in a compilation: Mackay 2006 (1.17, vapor pressure and solubility); Mackay 1993 (1.21, vapor
-    pressure and solubility); Eastcott 1988 (1.19, vapor pressure and solubility); Hine 1975 (1.20, vapor pressure
-    and solubility).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, 1.16 ± 0.27, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes.
+  measurements:
+  - id: d2
+    year: 2006
+    trust: not assessed
+    weight: 0.182
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1993
+    trust: good
+    weight: 0.27
+    appraisal: 'Pairs of sealed bottles received the same amount of compound but different volumes of water, and
+      the constant came from the ratio of the two vapor signals, so no literature value or absolute calibration
+      enters. The compounds were at least 99 mol% pure, the water was distilled, and the bottles stood for at least
+      48 h with shaking. The precision is less certain than it looks: the quoted scatter comes from nine ratios
+      built from only three pairs of bottles, and neither equilibrium time nor leakage was tested. Some figures
+      in the tables are identical for different compounds, which suggests a possible copying error elsewhere in
+      the paper, though not in the rows used here.'
+  - id: d3
+    year: 1993
+    trust: not assessed
+    weight: 0.182
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1988
+    trust: not assessed
+    weight: 0.182
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1975
+    trust: not assessed
+    weight: 0.182
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 1963
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hansen 1993 (27%), Mackay 2006 (18%) and Mackay 1993 (18%). They agree within their uncertainties.
+      Result: 1.16 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor
+      pressures and solubilities). We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - 1.147
+    - 1.194
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

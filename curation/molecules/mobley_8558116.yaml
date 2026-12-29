@@ -99,15 +99,57 @@ flags:
 rationale: FreeSolv lists -6.32 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
   in the original paper (Du 2017). They range from -6.46 to -6.10 kcal/mol. The combined value is -6.29 ± 0.33 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.32 ± 0.6 kcal/mol
+    dg: -6.32
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 4.64 log(M/M)
+    dg: -6.33
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −6.29 ± 0.33, is 0.03 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Du 2017 (−6.46, gas-water partition). Also used, but
-    seen only in a compilation: Leng 2015 (−6.10, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −6.29 ± 0.33, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d1
+    year: 2017
+    trust: not rated
+    weight: 0.54
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d3
+    year: 2015
+    trust: not assessed
+    weight: 0.46
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Du 2017 (54%) and Leng 2015 (temperature) (46%). The measurements scatter more than their
+      uncertainties explain, so an extra 0.19 kcal/mol was allowed for each and the final uncertainty is wider.
+      Result: −6.29 ± 0.33 kcal/mol. We rate this result provisional, because none of the papers used has a method
+      we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -6.458
+    - -6.103
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -321,20 +321,150 @@ rationale: 'FreeSolv gives -2.33 +/- 0.60 kcal/mol from Rizzo et al. (2006), whi
   because no measured vapor pressure near 25 C was read. Update of 2026-12-28: values from 3 sources were read in
   the paper or its published data table; the combined value is now -2.15 ± 0.09 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
-  cause: Older compiled value, not supported by later direct measurements
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.33 ± 0.6 kcal/mol
+    dg: -2.33
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.33 kcal/mol
+    dg: -2.33
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 1.71
+    dg: -2.33
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.71
+    dg: -2.33
+    basis: read
+    link: same_number
+    note: Table 1, p. 296. Its footnote gives Hine and Mookerjee (1975) as the source, but the number there is different
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 1.54
+    dg: -2.1
+    basis: read
+    link: documented
+    note: Table IV, p. 296. Calculated from a vapor pressure of 11.40 mmHg (Jordan 1954; Stull 1947) and a solubility
+      of 10^-1.67 M (Deno and Berkheimer 1960; Irmann 1965)
+  trail: copying
+  genealogy_summary: 'The compilations disagree on what their common source says: the number changed when it was
+    copied. The listed uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
+  cause: Number changed when it was copied
   cause_confidence: shown
   assessment_heading: What is wrong with it
-  assessment: Abraham et al. (1990) takes this number from Hine and Mookerjee (1975), while Cabani et al. (1981)
-    listed −2.10. Five later measurements give −2.06 to −2.26. FreeSolv's −2.33 is 0.18 kcal/mol too negative against
-    the combined evidence, −2.15 ± 0.09. The 5 values used run from −2.26 to −2.06, and FreeSolv lies outside that
-    range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Ashworth 1988 (−2.15, gas-water partition); Kondoh 1997 (−2.26, gas-water partition);
-    Welke 1998 (−2.06, gas-water partition); Hiatt 2013 (−2.23, indirect cycle). Also used, but seen only in a compilation:
-    Hovorka 1997 (−2.16, gas-water partition).'
+  shortcomings:
+  - kind: Number changed when it was copied
+    confidence: shown
+    text: Abraham et al. (1990) credit Hine and Mookerjee (1975) and print log L = 1.71, but that paper prints 1.54,
+      which is −2.10 kcal/mol. The difference, 0.23 kcal/mol, was carried into Abraham (1994), Rizzo (2006) and
+      FreeSolv. We can't tell why the number changed. The original −2.10 agrees with the later measurements.
+  - kind: Copying discrepancy
+    confidence: shown
+    text: The number FreeSolv carries is not the one printed in the source its predecessor cites.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 5 of the 5 measurements used are more positive than FreeSolv's −2.33. They come from 5 papers. 4 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.18 kcal/mol,
+      or 1.9 times its uncertainty.
+  measurements:
+  - id: d7
+    year: 2013
+    trust: limited
+    weight: 0.075
+    appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
+      recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
+      set with averages from an earlier version of Sander''s compilation, so the results are not independent of
+      the older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come
+      from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for
+      the most volatile, the most water-soluble and the highest-boiling compounds (p908). For this compound: Stated
+      uncertainty 14% (p906).'
+  - id: d10
+    year: 1999
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
+      unchecked.
+  - id: d3
+    year: 1999
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 1998
+    trust: limited
+    weight: 0.292
+    appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
+      water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
+      compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
+      check on a known compound are not described here; the reader is referred to an earlier paper. The 14 alcohol
+      values are quoted from that paper. Two rows in the table have visible errors: dichloromethane and tetrahydrofuran
+      (p1101). For this compound: The 95% interval is printed as 0 (p1101), which means only that it was rounded
+      away, not that the error is zero. Given to two figures. The value is consistent with the cuticle-water coefficient
+      in the same row.'
+  - id: d2
+    year: 1997
+    trust: not assessed
+    weight: 0.202
+    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
+      are unchecked.
+  - id: d4
+    year: 1997
+    trust: limited
+    weight: 0.222
+    appraisal: 'Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
+      of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
+      four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
+      the dimensionless constant is below about 0.1 (p87). The vials stood for only 30 min without mixing, and this
+      time was tested at 60 C, not at 25 C (p85-86). The water was bottled mineral water, and neither purity nor
+      losses were checked (p82). The scatter of individual compounds is not tabulated. For this compound: In the
+      range of poor precision (p87). The value rises 3.1-fold from 25.4 to 35 C (p84), too steep to be physical
+      (my judgment), and the fit is among the poorest in the table (r2 0.898), so the 25 C result is uncertain by
+      much more than 10%.'
+  - id: d5
+    year: 1994
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1988
+    trust: good
+    weight: 0.208
+    appraisal: 'Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
+      headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
+      two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
+      long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
+      is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
+      compounds (p33-34). Losses were not tested directly. For this compound: Below the 0.0015 atm m3/mol limit
+      under which the authors report poor precision (p30). Scatter is 5% at 25 C but 33 to 53% at 10 to 20 C (p29).'
+  synthesis:
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Welke 1998 (29%), Kondoh 1997 (22%) and Ashworth 1988 (21%). They agree within their uncertainties.
+      Result: −2.15 ± 0.09 kcal/mol. We rate this result moderate, because 1 of the 5 papers used is rated good
+      or better, and leaving out one paper moves the value by up to 0.04.'
+    robustness: moderate
+    leave_one_out:
+    - -2.194
+    - -2.125
 open_questions:
 - 'Khalfaoui & Newsham (1994, Fluid Phase Equilib. 98, 213): method and the 25 C value (4.44 MPa?) need the paper;
   Guthrie cites J. Chromatogr. A 688, 117 for the same rows.'

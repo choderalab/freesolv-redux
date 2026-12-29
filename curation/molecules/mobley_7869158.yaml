@@ -120,19 +120,93 @@ flags: []
 rationale: FreeSolv lists -1.82 kcal/mol. 4 measurements were used, 2 of them read in the original paper (Hauff
   1998, 2 values). They range from -1.64 to -1.41 kcal/mol. The combined value is -1.50 ± 0.09 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Guthrie (2009), the SAMPL1 overview, which collected values from the literature.
-    The listed uncertainty, 0.10, is a stated value.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -1.82 ± 0.1 kcal/mol
+    dg: -1.82
+    basis: read
+    link: ''
+    note: Cites Guthrie (2009)
+  - work: Guthrie (SAMPL1)
+    year: 2009
+    kind: selection
+    printed: -1.82 kcal/mol
+    dg: -1.82
+    basis: freesolv
+    link: documented
+    note: Chosen from the literature for a blind challenge; FreeSolv does not record which paper it came from
+  trail: no_experiment
+  genealogy_summary: The trail ends at Guthrie (SAMPL1) (2009). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.10, is a stated value.
   cause: Rests on a single source that later measurements do not support
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: Guthrie (2009) selected the value for SAMPL1; it is near Luke's (1989) −1.72, measured at 22 °C. At
-    25 °C, Kames (1992) gives −1.64 and the two methods in Hauff (1998) give −1.41 and −1.64. Part of the difference
-    is therefore temperature. FreeSolv's −1.82 is 0.32 kcal/mol too negative against the combined evidence, −1.50
-    ± 0.09. The 4 values used run from −1.64 to −1.41, and FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Hauff 1998 (−1.64, vapor pressure and solubility; −1.41, gas-water partition). Also
-    used, but seen only in a compilation: Kames 1992 (−1.64, gas-water partition); Luke 1989 (−1.63, gas-water partition).
-    This is the only paper behind the new value that we have read, so treat the value as provisional.'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Rests on a single source that later measurements do not support
+    confidence: likely
+    text: Guthrie (2009) selected the value for SAMPL1; it is near Luke's (1989) −1.72, measured at 22 °C. At 25
+      °C, Kames (1992) gives −1.64 and the two methods in Hauff (1998) give −1.41 and −1.64. Part of the difference
+      is therefore temperature.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 4 of the 4 measurements used are more positive than FreeSolv's −1.82. They come from 3 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.32 kcal/mol,
+      or 3.4 times its uncertainty.
+  measurements:
+  - id: d1
+    year: 1998
+    trust: low
+    weight: 0.048
+    appraisal: 'Partition coefficients at 298 K were obtained in two ways: by headspace gas chromatography, and
+      by dividing a vapor pressure by a water solubility (p2607). The headspace values are the better documented
+      of the two, with five repeats and a mean deviation of 5 to 7% (p2608). The paper does not describe the purity,
+      water, equilibration time, concentrations or temperature control, and refers to a thesis for them (p2607).
+      The two routes differ by 34 to 46% for the butyl nitrates, so the true uncertainty is much larger than the
+      repeatability. For this compound: Headspace 0.092 (6.8%, n = 5) against 0.063 from vapor pressure and solubility,
+      a 46% difference (p2608). It is the only one of the nine nitrates without a temperature fit in Table 5 (p2608).
+      In the environmental samples it was not separated from 2-methyl-1-propyl nitrate (p2602, 2606); whether this
+      matters for the partition measurement is not stated. Stereochemistry is not specified in the paper.'
+  - id: d2
+    year: 1998
+    trust: low
+    weight: 0.589
+    appraisal: 'Partition coefficients at 298 K were obtained in two ways: by headspace gas chromatography, and
+      by dividing a vapor pressure by a water solubility (p2607). The headspace values are the better documented
+      of the two, with five repeats and a mean deviation of 5 to 7% (p2608). The paper does not describe the purity,
+      water, equilibration time, concentrations or temperature control, and refers to a thesis for them (p2607).
+      The two routes differ by 34 to 46% for the butyl nitrates, so the true uncertainty is much larger than the
+      repeatability. For this compound: Headspace 0.092 (6.8%, n = 5) against 0.063 from vapor pressure and solubility,
+      a 46% difference (p2608). It is the only one of the nine nitrates without a temperature fit in Table 5 (p2608).
+      In the environmental samples it was not separated from 2-methyl-1-propyl nitrate (p2602, 2606); whether this
+      matters for the partition measurement is not stated. Stereochemistry is not specified in the paper.'
+  - id: d3
+    year: 1992
+    trust: not assessed
+    weight: 0.181
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1989
+    trust: not assessed
+    weight: 0.181
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 4 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hauff 1998 (59%), Kames 1992 (18%) and Luke 1989 (18%). They agree within their uncertainties.
+      Result: −1.50 ± 0.09 kcal/mol. We rate this result provisional, because none of the papers used has a method
+      we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -1.633
+    - -1.474
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

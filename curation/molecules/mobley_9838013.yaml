@@ -115,17 +115,107 @@ rationale: FreeSolv lists -4.43 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Butler 1935, Fenclova 2010). They range from -4.46 to -4.43 kcal/mol. The combined value
   is -4.45 ± 0.15 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). The measurement by Butler 1935 gave nearly the same number, so FreeSolv's value may go back to it.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.43 ± 0.6 kcal/mol
+    dg: -4.43
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.43 kcal/mol
+    dg: -4.43
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.25
+    dg: -4.43
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.25
+    dg: -4.43
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Hine and Mookerjee (1975) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -18.54  kJ/mol
+    dg: -4.43
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 3.25
+    dg: -4.43
+    basis: read
+    link: documented
+    note: Table IV, p. 296. Taken directly from Butler, Ramchandani and Thomson (1935)
+  - work: Butler, Ramchandani and Thomson
+    year: 1935
+    kind: measurement
+    printed: -4.43 kcal/mol as we converted it
+    dg: -4.43
+    basis: read
+    link: documented
+    note: Table IV, p. 283
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Butler, Ramchandani and Thomson (1935). The listed
+    uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −4.45 ± 0.15, is 0.02 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Butler 1935 (−4.43, gas-water partition); Fenclova
-    2010 (−4.46, gas-water partition, from a published data table). Butler 1935 is the original source, so it is
-    not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −4.45 ± 0.15, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Butler 1935 (hydration) may be the original source of FreeSolv's value, so it
+      is not independent support.
+  measurements:
+  - id: d2
+    year: 2010
+    trust: not assessed
+    weight: 0.692
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d3
+    year: 1997
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Welke 1998, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1935
+    trust: limited
+    weight: 0.308
+    appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
+      at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
+      carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
+      concordant determinations were made, with a spread of up to about 10%, or 40 cal/mol (p283-284). For the higher
+      alcohols the values were calculated from vapor pressure and solubility instead, and several of those vapor
+      pressures were extrapolated to 25 C (p282-283). The water, losses and a check on a known substance are not
+      described.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Fenclova 2010 (69%) and Butler 1935 (hydration) (31%). They agree within their uncertainties.
+      Result: −4.45 ± 0.15 kcal/mol. We rate this result provisional, because none of the papers used has a method
+      we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -4.463
+    - -4.43
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

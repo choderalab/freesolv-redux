@@ -100,20 +100,95 @@ rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Altschuh 1999, Dohnal 1995). They range from -6.09 to -5.86 kcal/mol. The combined value
   is -6.04 ± 0.11 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1990, an older compilation (matched through Guthrie's database). The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -5.49 ± 0.6 kcal/mol
+    dg: -5.49
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -5.49 kcal/mol
+    dg: -5.49
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 4.03
+    dg: -5.5
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote says the number was calculated from a known partition coefficient and log
+      L for hexadecane
+  trail: not_measured
+  genealogy_summary: Abraham et al. (1990) calculated this number. It is not a measurement of gas-water partitioning.
+    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   cause: Indirect estimate from partition coefficients
   cause_confidence: shown
   assessment_heading: What is wrong with it
-  assessment: 'A footnote in Abraham et al. (1990) says this number was not measured: it was calculated from a water-hexadecane
-    partition coefficient and a gas-hexadecane value. The three direct measurements, by Dohnal (1995), Altschuh
-    (1999) and Feigenbrugel (2004), are all more negative, at −5.86 to −6.09. FreeSolv''s −5.49 is 0.55 kcal/mol
-    too positive against the combined evidence, −6.04 ± 0.11. The 3 values used run from −6.09 to −5.86, and FreeSolv
-    lies outside that range.'
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Altschuh 1999 (−6.08, gas-water partition); Dohnal 1995 (−6.09, gas-water partition).
-    Also used, but seen only in a compilation: Feigenbrugel 2004 (−5.86, gas-water partition).'
+  shortcomings:
+  - kind: Indirect estimate from partition coefficients
+    confidence: shown
+    text: Abraham et al. (1990) obtained this number from a water-hexadecane partition coefficient and a gas-hexadecane
+      value, so it carries the errors of both. The three direct measurements, by Dohnal (1995), Altschuh (1999)
+      and Feigenbrugel (2004), are all more negative, at −5.86 to −6.09.
+  - kind: Not a gas-water measurement
+    confidence: shown
+    text: The number was derived from other quantities, so it carries their errors and has no experimental uncertainty
+      of its own.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 3 of the 3 measurements used are more negative than FreeSolv's −5.49. They come from 3 papers. 2 were
+      read in the paper, its abstract or its published data table. The combined value differs by −0.55 kcal/mol,
+      or 5.0 times its uncertainty.
+  measurements:
+  - id: d3
+    year: 2004
+    trust: not assessed
+    weight: 0.216
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: 0.08
+    appraisal: 'Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873). For this compound: A single run with no standard deviation
+      (p1875, 1877). Two other phenols in the same series were below the detection limit (phenol and 4-methylphenol,
+      p1874-1875), so this value may lie near it (my inference).'
+  - id: d2
+    year: 1995
+    trust: high
+    weight: 0.703
+    appraisal: 'Very dilute phenol solutions (mole fraction below 1e-5) were boiled in a circulation still at controlled
+      pressure, and vapor and liquid were compared by ultraviolet absorption (p478-479). Steady state took under
+      3 h and boiling lasted 4 to 5 h; at least three determinations agreed within about 3%, purity was 97 to above
+      99%, and ionization is negligible (p478-479). These direct measurements are of high quality but were made
+      at 75.9 to 98.5 C, not at 25 C. The 25 C values are fits that join the hot data to solubility or literature
+      points near room temperature (p480-482), so they are less certain than the hot measurements and not fully
+      independent of other work. For this compound: No measurement by the authors below 75.9 C. The low-temperature
+      end rests on two literature solubilities near 25 C (p480), which the authors treat as estimates. The vapor
+      pressures used for this compound scatter more than for the others (2.8%, p480). Stated error 2% (p482).'
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Dohnal 1995 (70%), Feigenbrugel 2004 (henry) (22%) and Altschuh 1999 (8%). They agree
+      within their uncertainties. Result: −6.04 ± 0.11 kcal/mol. We rate this result moderate, because 1 of the
+      3 papers used is rated good or better, and leaving out one paper moves the value by up to 0.12.'
+    robustness: moderate
+    leave_one_out:
+    - -6.092
+    - -5.916
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

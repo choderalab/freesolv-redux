@@ -78,18 +78,90 @@ rationale: FreeSolv lists -5.26 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Dohnal 1995, Hawthorne 1985). They range from -5.12 to -4.84 kcal/mol. The combined value
   is -4.98 ± 0.25 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, an older compilation (matched through Guthrie's database). The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -5.26 ± 0.6 kcal/mol
+    dg: -5.26
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -5.26 kcal/mol
+    dg: -5.26
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.86
+    dg: -5.27
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham et al. (1994). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   cause: Indirect estimate from vapor pressure and solubility
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: Abraham et al. (1994) lists the same number. It lies in the range that published vapor pressures and
-    solubilities give (−5.04 to −5.37), so it is probably that kind of estimate. The gas-water measurements by Hawthorne
-    (1985) and Dohnal (1995) are less negative. FreeSolv's −5.26 is 0.28 kcal/mol too negative against the combined
-    evidence, −4.98 ± 0.25. The 2 values used run from −5.12 to −4.84, and FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Dohnal 1995 (−5.12, gas-water partition); Hawthorne 1985 (−4.84, gas-water partition).'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Indirect estimate from vapor pressure and solubility
+    confidence: likely
+    text: Abraham et al. (1994) lists the same number. It lies in the range that published vapor pressures and solubilities
+      give (−5.04 to −5.37), so it is probably that kind of estimate. The gas-water measurements by Hawthorne (1985)
+      and Dohnal (1995) are less negative.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 2 measurements used are more positive than FreeSolv's −5.26. They come from 2 papers. All were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.28 kcal/mol,
+      or 1.1 times its uncertainty.
+  measurements:
+  - id: d1
+    year: 1995
+    trust: high
+    weight: 0.5
+    appraisal: 'Very dilute phenol solutions (mole fraction below 1e-5) were boiled in a circulation still at controlled
+      pressure, and vapor and liquid were compared by ultraviolet absorption (p478-479). Steady state took under
+      3 h and boiling lasted 4 to 5 h; at least three determinations agreed within about 3%, purity was 97 to above
+      99%, and ionization is negligible (p478-479). These direct measurements are of high quality but were made
+      at 75.9 to 98.5 C, not at 25 C. The 25 C values are fits that join the hot data to solubility or literature
+      points near room temperature (p480-482), so they are less certain than the hot measurements and not fully
+      independent of other work. For this compound: The least certain of the four: about 10% scatter about the fit
+      and 9% on the 25 C value (p482). The lower end rests on one point, the authors'' solubility at 20 C combined
+      with a vapor pressure (p480).'
+  - id: d2
+    year: 1985
+    trust: good
+    weight: 0.5
+    appraisal: 'Air was bubbled through a 28 cm column of distilled water held at 25 +/- 0.1 C, and the constant
+      came from how fast the compound disappeared from the water, so no literature value is needed. Two air flows
+      gave nearly the same result, which supports equilibrium between the bubbles and the water. Each slope used
+      15 to 24 points with an error of 2-7%, but there were few repeat runs. The purity of the compounds, humidification
+      of the air and any correction for the water removed by sampling or evaporation are not reported; water loss
+      from a column of only 30 mL would bias the result. For this compound: Three determinations: 0.67 and 0.66
+      alone at two air flows, and 0.76 in the mixture, about 14% higher (p995). The authors suspect a possible unresolved
+      interfering peak in the wastewaters (p996), not in the pure-water runs.'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Dohnal 1995 (50%) and Hawthorne 1985 (50%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.17 kcal/mol was allowed for each and the final uncertainty is wider. Result: −4.98
+      ± 0.25 kcal/mol. We rate this result moderate, because 2 of the 2 papers used are rated good or better, and
+      leaving out one paper moves the value by up to 0.14.'
+    robustness: moderate
+    leave_one_out:
+    - -5.115
+    - -4.838
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

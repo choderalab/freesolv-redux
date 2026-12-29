@@ -198,21 +198,74 @@ rationale: FreeSolv gives -6.50 +/- 0.20 kcal/mol and cites Abraham et al. (1990
   with d1 at 20 C the result is about -5.74 and the decision is the same. p-Benzoquinone takes part in redox and
   addition reactions in water, so the record carries the redox flag; the methods of the two studies were not read.
 explanation:
-  freesolv_origin: FreeSolv cites Abraham et al. (1990), but its own note says the paper was used for the uncertainty.
-    The value matches Mobley et al. (2007), a simulation paper that lists it to one decimal. The listed uncertainty,
-    0.20, is the paper's suggested error for transfer from water to hexadecane, not for hydration.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.5 ± 0.2 kcal/mol
+    dg: -6.5
+    basis: read
+    link: ''
+    note: Cites Abraham et al. (1990)
+  - work: Mobley et al.
+    year: 2007
+    kind: reuse
+    printed: -6.5 kcal/mol
+    dg: -6.5
+    basis: guthrie_database
+    link: same_number
+    note: Simulation paper; lists one decimal
+  trail: no_experiment
+  genealogy_summary: The trail ends at Mobley et al. (2007). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer
+    from water to hexadecane, not for hydration.
   cause: Source of FreeSolv's number not found
   cause_confidence: unknown
   assessment_heading: What is wrong with it
-  assessment: Our copy of the paper FreeSolv cites, Abraham et al. (1990), has no quinone entry, and we could not
-    trace −6.5 to any experiment; Mobley et al. (2007) lists the same number. Wolfenden's (1987) direct measurement
-    gives −5.89, and the solubility and vapor pressure of the solid independently give −5.95. FreeSolv's −6.50 is
-    0.60 kcal/mol too negative against the combined evidence, −5.90 ± 0.28. The 2 values used run from −5.95 to
-    −5.89, and FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Wolfenden 1987 (−5.89, gas-water partition, abstract only). Also used, but seen only
-    in a compilation: Granger 1921 (−5.95, vapor pressure and solubility). This is the only paper behind the new
-    value that we have read, so treat the value as provisional.'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Source of FreeSolv's number not found
+    confidence: unknown
+    text: Our copy of the paper FreeSolv cites, Abraham et al. (1990), has no quinone entry, and we could not trace
+      −6.5 to any experiment; Mobley et al. (2007) lists the same number. Wolfenden's (1987) direct measurement
+      gives −5.89, and the solubility and vapor pressure of the solid independently give −5.95.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 2 measurements used are more positive than FreeSolv's −6.50. They come from 2 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.60 kcal/mol,
+      or 2.1 times its uncertainty.
+  measurements:
+  - id: d1
+    year: 1987
+    trust: not assessed
+    weight: 0.859
+    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
+  - id: d3
+    year: 1969
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
+      are unchecked.
+  - id: d2
+    year: 1921
+    trust: not assessed
+    weight: 0.141
+    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
+      are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Wolfenden 1987 (86%) and Granger 1921 (14%). They agree within their uncertainties. Result:
+      −5.90 ± 0.28 kcal/mol. A further 0.11 was added for an error shared by the measurements (wolfenden 1987 measurement
+      temperature). We rate this result provisional, because none of the papers used has a method we rate good or
+      better.'
+    robustness: provisional
+    leave_one_out:
+    - -5.954
+    - -5.892
 open_questions:
 - How Abraham et al. (1990) obtained log K(water/gas) for p-benzoquinone (corresponding to -6.50 kcal/mol). The
   paper is paywalled (RSC) and was not read.

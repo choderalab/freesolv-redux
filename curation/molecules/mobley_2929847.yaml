@@ -146,17 +146,104 @@ rationale: 'FreeSolv lists -6.09 kcal/mol with a placeholder uncertainty. 3 meas
   Khan 1995 (10.1007/BF00696639), Kim 2016 (10.1007/S00216-015-9159-3). The values found so far agree with FreeSolv
   within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    measurement by Amoore 1978 gave nearly the same number, so FreeSolv's value may go back to it. The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.09 ± 0.6 kcal/mol
+    dg: -6.09
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -6.09 kcal/mol
+    dg: -6.09
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 4.47
+    dg: -6.1
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 4.47
+    dg: -6.1
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Amoore and Buttery (1978) as the source
+  - work: Amoore and Buttery
+    year: 1978
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Amoore and Buttery (1978), which we have not read. We can't yet check how
+    the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Amoore 1978 (10.1093/chemse/3.1.57),
-    Khan 1995 (10.1007/BF00696639), Kim 2016 (10.1007/S00216-015-9159-3). The values found so far agree with FreeSolv
-    within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −6.26 ± 0.21. Seen only in a compilation: Kim 2016 (−6.58, gas-water partition);
-    Khan 1995 (−6.10, gas-water partition); Amoore 1978 (−6.10, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Amoore 1978 (10.1093/chemse/3.1.57),
+      Khan 1995 (10.1007/BF00696639), Kim 2016 (10.1007/S00216-015-9159-3). The values found so far agree with FreeSolv
+      within 0.2 kcal/mol.'
+  measurements:
+  - id: d2
+    year: 2016
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 2004
+    trust: limited
+    weight: null
+    appraisal: Air was blown over dilute acid solutions at 40 C and the acid in the gas was read online by mass
+      spectrometry. Purity was above 99% and four concentrations were used. The authors state that the setup was
+      not at equilibrium and not optimized for Henry constants, and that the values may be too high; the gas scale
+      rests on calculated response factors with an estimated accuracy of 15%, not on a gas standard. The pH was
+      not reported or corrected for, although acetic acid is partly ionized at these concentrations. The only temperature
+      is 40 C, 15 C above the target.
+  - id: d3
+    year: 1995
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1992
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1978
+    trust: not assessed
+    weight: 0.333
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Kim 2016 (33%), Khan 1995 (33%) and Amoore 1978 (33%). The measurements scatter more than
+      their uncertainties explain, so an extra 0.21 kcal/mol was allowed for each and the final uncertainty is wider.
+      Result: −6.26 ± 0.21 kcal/mol. Read but set aside: von Hartungen 2004 (−6.78, a known problem with the measurement).
+      We rate this result provisional, because none of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -6.343
+    - -6.103
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

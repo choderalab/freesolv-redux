@@ -77,16 +77,82 @@ rationale: FreeSolv lists -3.65 kcal/mol with a placeholder uncertainty. 1 measu
   in the original paper (Rytting 1978). The combined value is -3.65 ± 0.25 kcal/mol. 1 value far from the rest was
   set aside.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    measurement by Rytting 1978 gave nearly the same number, so FreeSolv's value may go back to it. The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -3.65 ± 0.6 kcal/mol
+    dg: -3.65
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -3.65 kcal/mol
+    dg: -3.65
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.68
+    dg: -3.66
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 2.68
+    dg: -3.66
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −3.65 ± 0.25, equals FreeSolv's value, so it is kept and only its uncertainty
-    changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Rytting 1978 (−3.65, gas-water partition). Rytting
-    1978 is the original source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −3.65 ± 0.25, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+      Rytting 1978 may be the original source of FreeSolv's value, so it is not independent support.
+  measurements:
+  - id: d2
+    year: 2020
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1978
+    trust: limited
+    weight: 1.0
+    appraisal: 'Alcohols and amines in dilute water were equilibrated in stoppered vials at 25 +/- 0.05 C and the
+      vapor was analyzed by gas chromatography (p615-616). Purity was at least 99.5%, and the amines were kept neutral
+      with 0.01 N sodium hydroxide. No scatter, number of repeats or vapor calibration is given, and the data behind
+      the equilibration time are not shown (p616), so the error of the values cannot be judged from the paper. The
+      alkane values are not measurements: they combine McAuliffe''s solubilities with literature vapor pressures
+      (p616-617).'
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −3.65 ± 0.25 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -3.651
+    - -3.651
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

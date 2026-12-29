@@ -151,19 +151,137 @@ rationale: FreeSolv lists 1.77 kcal/mol with a placeholder uncertainty. 2 measur
   in the original paper (Ashworth 1988, Dewulf 1999). They range from 1.52 to 1.54 kcal/mol. The combined value
   is 1.54 ± 0.17 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's database). The
-    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
-  cause: Older compiled value, not supported by later direct measurements
-  cause_confidence: shown
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 1.77 ± 0.6 kcal/mol
+    dg: 1.77
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 1.77 kcal/mol
+    dg: 1.77
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = -1.3
+    dg: 1.77
+    basis: read
+    link: same_number
+    note: Table 1, p. 296. Its footnote gives Hine and Mookerjee (1975) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: 7.42 kJ/mol
+    dg: 1.77
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = -1.3
+    dg: 1.77
+    basis: read
+    link: documented
+    note: Table IV, p. 296. Calculated from a vapor pressure of 340 mmHg (Stull 1947) and a solubility of 10^-3.04
+      M (Irmann 1965)
+  - work: Stull; Irmann
+    year: 1965
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Handbook vapor pressure and a compiled solubility
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
+  cause: Indirect estimate from vapor pressure and solubility
+  cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: Abraham et al. (1990) takes this number from Hine and Mookerjee (1975). It predates the direct measurements
-    by Ashworth (1988) and Dewulf (1999), which agree with each other at 1.52 and 1.54. FreeSolv's 1.77 is 0.23
-    kcal/mol too positive against the combined evidence, 1.54 ± 0.17. The 2 values used run from 1.52 to 1.54, and
-    FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Ashworth 1988 (1.52, gas-water partition); Dewulf 1999 (1.54, gas-water partition).
-    Read but set aside: Hiatt 2013 (0.40, a known problem with the measurement).'
+  shortcomings:
+  - kind: Indirect estimate from vapor pressure and solubility
+    confidence: likely
+    text: Hine and Mookerjee combined a 1947 handbook vapor pressure with a solubility of 10^-3.04 M from a 1965
+      paper (Irmann). The solubility of such a sparingly soluble compound is hard to measure, and no error was given.
+      We found no independent solubility to test it with, so we can't say which input is off.
+  - kind: Not a gas-water measurement
+    confidence: shown
+    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
+      into it, and no uncertainty was given for either.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 2 measurements used are more negative than FreeSolv's 1.77. They come from 2 papers. All were
+      read in the paper, its abstract or its published data table. The combined value differs by −0.23 kcal/mol,
+      or 1.3 times its uncertainty.
+  measurements:
+  - id: d3
+    year: 2013
+    trust: limited
+    weight: null
+    appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
+      recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
+      set with averages from an earlier version of Sander''s compilation, so the results are not independent of
+      the older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come
+      from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for
+      the most volatile, the most water-soluble and the highest-boiling compounds (p908). For this compound: Stated
+      uncertainty 34% (p906). It is more volatile than every internal standard in Table 1 (lowest 0.031, p904),
+      so the curve was extended beyond its range (my inference), where small changes in recovery have a large effect
+      (p908).'
+  - id: d2
+    year: 1999
+    trust: good
+    weight: 0.713
+    appraisal: 'Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace
+      signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was
+      held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357).
+      The nine values come from only six vials, so they are not independent (p356). Compounds were kept below one
+      tenth of saturation and uptake by the fiber was accounted for. Purity is not stated, and the overnight equilibration
+      rests on earlier studies (p355). For this compound: Scatter 19% at 25 C (p357). The authors say their method
+      is less precise than earlier ones when the ratio is above 10, as it is here (p356).'
+  - id: d4
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1988
+    trust: good
+    weight: 0.287
+    appraisal: 'Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
+      headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
+      two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
+      long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
+      is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
+      compounds (p33-34). Losses were not tested directly. For this compound: Above the 0.2 atm m3/mol limit beyond
+      which the authors report poorer precision (p30), although the scatter here is 5.6% (p29).'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Dewulf 1999 (71%) and Ashworth 1988 (29%). They agree within their uncertainties. Result:
+      1.54 ± 0.17 kcal/mol. Read but set aside: Hiatt 2013 (0.40, a known problem with the measurement). We rate
+      this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves the
+      value by more than 0.02.'
+    robustness: strong
+    leave_one_out:
+    - 1.521
+    - 1.542
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

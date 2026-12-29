@@ -74,18 +74,101 @@ rationale: FreeSolv lists -4.77 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Andon 1954). They range from -4.77 to -4.12 kcal/mol. The combined value is -4.46 ± 0.60
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). The measurement by Andon 1954 gave nearly the same number, so FreeSolv's value may go back to it.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.77 ± 0.6 kcal/mol
+    dg: -4.77
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.77 kcal/mol
+    dg: -4.77
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.5
+    dg: -4.77
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.5
+    dg: -4.77
+    basis: read
+    link: same_number
+    note: Table 1, p. 295. Its footnote gives Andon, Cox and Herington (1954) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -19.97 kJ/mol
+    dg: -4.77
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 3.5
+    dg: -4.77
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Andon, Cox and Herington (1954)
+  - work: Andon, Cox and Herington
+    year: 1954
+    kind: measurement
+    printed: -4.77 kcal/mol as we converted it
+    dg: -4.77
+    basis: read
+    link: documented
+    note: Table 1, p. 3191
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Andon, Cox and Herington (1954). The listed uncertainty,
+    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −4.46 ± 0.60, is 0.31 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values
-    that were not read differ.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Andon 1954 (−4.77, gas-water partition). Also used,
-    but seen only in a compilation: Chaintreau 1995 (−4.12, gas-water partition). Andon 1954 is the original source,
-    so it is not independent support.'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −4.46 ± 0.60, is 0.31 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ. Andon 1954 may be the original source of FreeSolv''s value, so it is not independent
+      support.'
+  measurements:
+  - id: d2
+    year: 1995
+    trust: not assessed
+    weight: 0.473
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1954
+    trust: high
+    weight: 0.527
+    appraisal: Nitrogen was passed through very dilute solutions of pyridine bases (mole fraction about 4e-5) at
+      25 and 40 C, and the base carried over was absorbed in acid and analyzed (p3188-3189). The gas was shown to
+      be saturated by tests at two flow rates, the absorbers were tested, and depletion of the solution was below
+      0.5% (p3189-3190). At least three experiments per compound agreed within about 1% (p3190-3191). Purity is
+      given only by reference to earlier papers. The activity coefficients also depend on vapor pressures from other
+      work, some of them estimated, so the measured volatility relative to water is the quantity to use.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Andon 1954 (53%) and Chaintreau 1995 (47%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.44 kcal/mol was allowed for each and the final uncertainty is wider. Result: −4.46
+      ± 0.60 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -4.769
+    - -4.117
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

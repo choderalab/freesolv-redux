@@ -74,14 +74,50 @@ flags: []
 rationale: FreeSolv lists -5.31 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Hovorka
   2002, Johanson 1988). They range from -5.50 to -5.38 kcal/mol. The combined value is -5.49 ± 0.26 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites the SAMPL4 set (Guthrie 2014), which collected values from the literature. We
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -5.31 ± 0.1 kcal/mol
+    dg: -5.31
+    basis: read
+    link: ''
+    note: Cites the SAMPL4 set (Guthrie 2014)
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites the SAMPL4 set (Guthrie 2014), which collected values from the literature. We
     have not found the measurement behind it. The listed uncertainty, 0.10, is a stated value.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −5.49 ± 0.26, is 0.18 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Hovorka 2002 (−5.50, gas-water partition); Johanson
-    1988 (−5.38, gas-water partition).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −5.49 ± 0.26, is 0.18 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d1
+    year: 2002
+    trust: not rated
+    weight: 0.846
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d2
+    year: 1988
+    trust: good
+    weight: 0.154
+    appraisal: 'A known amount of compound was added to 2 mL of saline in a sealed vial at 37 C, and the vapor was
+      measured against standards the authors prepared themselves, so the number is independent of the literature.
+      Five replicates agreed to about 6%, and the signal was stable from 20 min to at least 7 h, which supports
+      equilibrium. The experiment does not match the wanted conditions: it was run only at 37 C, 12 C too warm,
+      and in 0.3 M sodium chloride, not pure water. The paper gives neither a temperature slope nor a salt correction,
+      so both must come from elsewhere.'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hovorka 2002 (85%) and Johanson 1988 (15%). They agree within their uncertainties. Result:
+      −5.49 ± 0.26 kcal/mol. We rate this result moderate, because 1 of the 2 papers used is rated good or better,
+      and leaving out one paper moves the value by up to 0.10.'
+    robustness: moderate
+    leave_one_out:
+    - -5.503
+    - -5.384
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -51,18 +51,89 @@ rationale: FreeSolv lists -5.03 kcal/mol with a placeholder uncertainty. 1 vapor
   others (Lide 1995), which repeat or derive numbers from other work, so the original measurements have to be identified
   first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -5.03 ± 0.6 kcal/mol
+    dg: -5.03
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -5.03 kcal/mol
+    dg: -5.03
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.69
+    dg: -5.03
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.69
+    dg: -5.03
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Hine and Mookerjee (1975) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -21.06  kJ/mol
+    dg: -5.03
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 3.69
+    dg: -5.03
+    basis: read
+    link: documented
+    note: Table IV, p. 296. Taken directly from Pierotti, Deal and Derr (1959)
+  - work: Pierotti, Deal and Derr
+    year: 1959
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Pierotti, Deal and Derr (1959), which we have not read. We can't yet check
+    how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews,
-    handbooks, databases or papers quoting others (Lide 1995), which repeat or derive numbers from other work, so
-    the original measurements have to be identified first. The values found so far agree with FreeSolv within 0.2
-    kcal/mol.
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −5.04 ± 0.41. Seen only in a compilation: Lide 1995 (−5.04, vapor pressure
-    and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
+      databases or papers quoting others (Lide 1995), which repeat or derive numbers from other work, so the original
+      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+  measurements:
+  - id: d1
+    year: 1995
+    trust: not assessed
+    weight: 1.0
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −5.04 ± 0.41 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -5.041
+    - -5.041
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -96,16 +96,87 @@ rationale: 'FreeSolv lists 0.52 kcal/mol with a placeholder uncertainty. 2 vapor
   ± 0.51 kcal/mol. FreeSolv''s value is kept until an original paper is read. Papers to read next: Sarraute 2004
   (10.1016/J.CHEMOSPHERE.2004.07.046). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 0.52 ± 0.6 kcal/mol
+    dg: 0.52
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 0.52 kcal/mol
+    dg: 0.52
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = -0.38
+    dg: 0.52
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = -0.38
+    dg: 0.52
+    basis: read
+    link: same_number
+    note: Table 1, p. 295. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Sarraute 2004 (10.1016/J.CHEMOSPHERE.2004.07.046).
-    The values found so far agree with FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give 0.41 ± 0.51. Seen only in a compilation: Duchowicz 2020 (0.51, vapor pressure
-    and solubility); Sarraute 2004 (0.31, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Sarraute 2004 (10.1016/J.CHEMOSPHERE.2004.07.046).
+      The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  measurements:
+  - id: d1
+    year: 2020
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 2004
+    trust: not assessed
+    weight: 0.5
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1984
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Duchowicz 2020 (50%) and Sarraute 2004 (50%). They agree within their uncertainties. Result:
+      0.41 ± 0.51 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - 0.308
+    - 0.512
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

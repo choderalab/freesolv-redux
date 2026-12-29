@@ -72,17 +72,83 @@ rationale: FreeSolv lists -2.04 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Buttery 1969). They range from -2.04 to -1.90 kcal/mol. The combined value is -2.00 ± 0.16
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Cabani 1981, an older compilation (matched through Guthrie's database). The measurement by
-    Buttery 1969 gave nearly the same number, so FreeSolv's value may go back to it. The listed uncertainty, 0.60,
-    is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.04 ± 0.6 kcal/mol
+    dg: -2.04
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.04 kcal/mol
+    dg: -2.04
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -8.53 kJ/mol
+    dg: -2.04
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 1.5
+    dg: -2.05
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Buttery et al. (1969)
+  - work: Buttery et al.
+    year: 1969
+    kind: measurement
+    printed: -2.04 kcal/mol as we converted it
+    dg: -2.04
+    basis: read
+    link: documented
+    note: Table I, p. 387
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Buttery et al. (1969). The listed uncertainty,
+    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −2.00 ± 0.16, is 0.04 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Buttery 1969 (−2.04, gas-water partition). Also used,
-    but seen only in a compilation: Aprea 2007 (−1.90, gas-water partition). Buttery 1969 is the original source,
-    so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −2.00 ± 0.16, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Buttery 1969 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d2
+    year: 2007
+    trust: not assessed
+    weight: 0.235
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1969
+    trust: good
+    weight: 0.765
+    appraisal: Vapor and solution samples from a Teflon bottle at 25 C were injected alternately into the same gas
+      chromatograph, so the ratio of peak areas gives the partition coefficient without any calibration (p386).
+      Each value averages 4 to 10 determinations, with standard deviations of about 2 to 15% for most compounds
+      (p386-387). Adsorption was examined, and the ratio did not change with concentration for hexanal and 2-heptanone
+      up to saturation (p387-389). Equilibration was at least 30 min without a time course, and neither the final
+      purity nor the bath tolerance is given (p385-386).
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Buttery 1969 (76%) and Aprea 2007 (24%). They agree within their uncertainties. Result:
+      −2.00 ± 0.16 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -2.039
+    - -1.896
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

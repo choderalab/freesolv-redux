@@ -95,16 +95,87 @@ rationale: 'FreeSolv lists -1.69 kcal/mol with a placeholder uncertainty. 3 meas
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Amoore 1978 (10.1093/chemse/3.1.57).
   The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -1.69 ± 0.6 kcal/mol
+    dg: -1.69
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -1.69 kcal/mol
+    dg: -1.69
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 1.24
+    dg: -1.69
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.24
+    dg: -1.69
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its footnote gives Amoore and Buttery (1978) as the source
+  - work: Amoore and Buttery
+    year: 1978
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Amoore and Buttery (1978), which we have not read. We can't yet check how
+    the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Amoore 1978 (10.1093/chemse/3.1.57).
-    The values found so far agree with FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −1.89 ± 0.28. Seen only in a compilation: Amoore 1978 (−1.90, gas-water
-    partition; −1.71, vapor pressure and solubility); Duchowicz 2020 (−2.01, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Amoore 1978 (10.1093/chemse/3.1.57).
+      The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  measurements:
+  - id: d2
+    year: 2020
+    trust: not assessed
+    weight: 0.165
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1978
+    trust: not assessed
+    weight: 0.671
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1978
+    trust: not assessed
+    weight: 0.165
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Amoore 1978 (67%), Duchowicz 2020 (16%) and Amoore 1978 (16%). They agree within their
+      uncertainties. Result: −1.89 ± 0.28 kcal/mol. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.01
+    - -1.864
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

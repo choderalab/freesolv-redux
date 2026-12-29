@@ -96,16 +96,63 @@ rationale: FreeSolv lists -4.69 kcal/mol with a placeholder uncertainty. 2 vapor
   used, 1 of them read in the original paper (Guthrie 1993). They range from -4.55 to -4.50 kcal/mol. The combined
   value is -4.53 ± 0.58 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.69 ± 0.6 kcal/mol
+    dg: -4.69
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 3.44 log(M/M)
+    dg: -4.69
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −4.53 ± 0.58, is 0.16 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Guthrie 1993 (−4.50, vapor pressure and solubility).
-    Also used, but seen only in a compilation: HSDB Hazardous Substances Data Bank 2015 (−4.55, vapor pressure and
-    solubility).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −4.53 ± 0.58, is 0.16 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d2
+    year: 2015
+    trust: not assessed
+    weight: 0.654
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 2000
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1993
+    trust: not rated
+    weight: 0.346
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are HSDB Hazardous Substances Data Bank 2015 (substances) (65%) and Guthrie 1993 (35%). They
+      agree within their uncertainties. Result: −4.53 ± 0.58 kcal/mol. A further 0.20 was added for an error shared
+      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
+      of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -4.548
+    - -4.504
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -280,22 +280,117 @@ rationale: 'FreeSolv gives -2.75 +/- 0.60 kcal/mol and cites Rizzo et al. (2006)
   0.60, so the rule gives revised_within_uncertainty. The K_h error is one-sided: the lower literature value 1.27e3
   (Winkelman et al. 2002, not read) would move every value about 0.2 kcal/mol more negative, toward FreeSolv.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.75 ± 0.6 kcal/mol
+    dg: -2.75
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.75 kcal/mol
+    dg: -2.75
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.02
+    dg: -2.76
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 2.02
+    dg: -2.76
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its footnote gives a National Physical Laboratory report as the source
+  - work: Marsh and Pemberton
+    year: 1980
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: same_number
+    note: National Physical Laboratory, Report Chem. 111; not obtained
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Marsh and Pemberton (1980), which we have not read. We can't yet check how
+    the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   cause: Rests on a single source that later measurements do not support
   cause_confidence: shown
   assessment_heading: What is wrong with it
-  assessment: Abraham et al. (1990) takes this number from a National Physical Laboratory report by Marsh and Pemberton
-    (1980), which we have not seen. Formaldehyde is almost fully hydrated in water, so the value for the free aldehyde
-    depends on the hydration constant used to correct the measurement. The later measurements, all corrected here
-    with one constant, are less negative on average. FreeSolv's −2.75 is 0.37 kcal/mol too negative against the
-    combined evidence, −2.38 ± 0.22. The 6 values used run from −2.71 to −2.19, and FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Betterton 1988 (−2.19, indirect cycle, abstract only). Also used, but seen only in
-    a compilation: Zhou 1990 (−2.27, indirect cycle); Allou 2011 (−2.28, indirect cycle); Liu 2015 (−2.30, indirect
-    cycle); Seyfioglu 2007 (−2.54, indirect cycle); and 1 more. This is the only paper behind the new value that
-    we have read, so treat the value as provisional.'
+  shortcomings:
+  - kind: The source has not been checked
+    confidence: likely
+    text: A source is named, but we could not read it. That is a reason for caution, not evidence that the number
+      is wrong.
+  - kind: Rests on a single source that later measurements do not support
+    confidence: shown
+    text: Abraham et al. (1990) takes this number from a National Physical Laboratory report by Marsh and Pemberton
+      (1980), which we have not seen. Formaldehyde is almost fully hydrated in water, so the value for the free
+      aldehyde depends on the hydration constant used to correct the measurement. The later measurements, all corrected
+      here with one constant, are less negative on average.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 6 of the 6 measurements used are more positive than FreeSolv's −2.75. They come from 6 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.37 kcal/mol,
+      or 1.7 times its uncertainty.
+  measurements:
+  - id: d4
+    year: 2015
+    trust: not assessed
+    weight: 0.166
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 2011
+    trust: not assessed
+    weight: 0.166
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 2007
+    trust: not assessed
+    weight: 0.166
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 2000
+    trust: not assessed
+    weight: 0.158
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1990
+    trust: not assessed
+    weight: 0.166
+    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
+      are unchecked.
+  - id: d1
+    year: 1988
+    trust: not assessed
+    weight: 0.177
+    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
+  synthesis:
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Betterton 1988 (18%), Liu 2015 (17%) and Allou 2011 (17%). They agree within their uncertainties.
+      Result: −2.38 ± 0.22 kcal/mol. A further 0.11 was added for an error shared by the measurements (hydration
+      constant k_h). We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.416
+    - -2.314
 open_questions:
 - 'K_h: read Winkelman et al. (2002) to see whether 1.27e3-1.3e3 at 25 C is a dilute-solution value and how it relates
   to Tur''yan''s 1.8e3; read Rivlin et al. (2015, NMR, 278-333 K). The independent reviewer quoted Bell (1966) and

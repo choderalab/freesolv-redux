@@ -148,17 +148,95 @@ rationale: FreeSolv lists 1.83 kcal/mol with a placeholder uncertainty. 2 measur
   in the original paper (McAuliffe 1966). They range from 1.83 to 1.84 kcal/mol. The combined value is 1.83 ± 0.27
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Bordner et al. (2002), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Cabani 1981, older compilations (matched through Guthrie's database). The
-    measurement by McAuliffe 1966 gave nearly the same number, so FreeSolv's value may go back to it. The listed
-    uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 1.83 ± 0.6 kcal/mol
+    dg: 1.83
+    basis: read
+    link: ''
+    note: Cites Bordner et al. (2002)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = -1.34
+    dg: 1.83
+    basis: guthrie_database
+    link: documented
+    note: Paper not read, so its source for this compound is unknown
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: 7.65 kJ/mol
+    dg: 1.83
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = -1.34
+    dg: 1.83
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a solubility of 10^-2.73 M at 1 atm, taken from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a gas solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, 1.83 ± 0.27, equals FreeSolv's value, so it is kept and only its uncertainty
-    changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: McAuliffe 1966 (1.83, gas-water partition). Also used,
-    but seen only in a compilation: HSDB Hazardous Substances Data Bank 2015 (1.84, vapor pressure and solubility).
-    McAuliffe 1966 is the original source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, 1.83 ± 0.27, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+      McAuliffe 1966 may be the original source of FreeSolv's value, so it is not independent support.
+  measurements:
+  - id: d2
+    year: 2015
+    trust: not assessed
+    weight: 0.07
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 2006
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1993
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1975
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1966
+    trust: good
+    weight: 0.93
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are McAuliffe 1966 (93%) and HSDB Hazardous Substances Data Bank 2015 (substances) (7%). They
+      agree within their uncertainties. Result: 1.83 ± 0.27 kcal/mol. A further 0.20 was added for an error shared
+      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
+      one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - 1.834
+    - 1.842
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

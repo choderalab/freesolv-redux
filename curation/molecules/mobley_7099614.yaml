@@ -78,16 +78,98 @@ rationale: FreeSolv lists -0.57 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Hiatt 2013, Welke 1998). They range from -1.31 to -0.70 kcal/mol. The combined value is
   -1.06 ± 0.55 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -0.57 ± 0.6 kcal/mol
+    dg: -0.57
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -0.57 kcal/mol
+    dg: -0.57
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 0.42
+    dg: -0.57
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 0.42
+    dg: -0.57
+    basis: read
+    link: same_number
+    note: Table 1, p. 296. Its footnote gives Hine and Mookerjee (1975) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -2.4 kJ/mol
+    dg: -0.57
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 0.42
+    dg: -0.57
+    basis: read
+    link: documented
+    note: Table IV, p. 296. Calculated from a vapor pressure of 366.8 mmHg and a solubility of 10^-1.28 M, both
+      from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −1.06 ± 0.55, is 0.49 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Hiatt 2013 (−0.70, indirect cycle). Read, but further
-    away: Welke 1998 (−1.31, gas-water partition).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −1.06 ± 0.55, is 0.49 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d1
+    year: 2013
+    trust: limited
+    weight: 0.399
+    appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
+      recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
+      set with averages from an earlier version of Sander's compilation, so the results are not independent of the
+      older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
+      temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
+      most volatile, the most water-soluble and the highest-boiling compounds (p908).
+  - id: d2
+    year: 1998
+    trust: limited
+    weight: 0.601
+    appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
+      water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
+      compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
+      check on a known compound are not described here; the reader is referred to an earlier paper. The 14 alcohol
+      values are quoted from that paper. Two rows in the table have visible errors: dichloromethane and tetrahydrofuran
+      (p1101).'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Welke 1998 (60%) and Hiatt 2013 (40%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.37 kcal/mol was allowed for each and the final uncertainty is wider. Result: −1.06
+      ± 0.55 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good
+      or better.'
+    robustness: provisional
+    leave_one_out:
+    - -1.308
+    - -0.696
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

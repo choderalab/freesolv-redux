@@ -104,20 +104,97 @@ rationale: FreeSolv lists -6.01 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Dohnal 1995). They range from -5.58 to -5.56 kcal/mol. The combined value is -5.57 ± 0.16
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, an older compilation (matched through Guthrie's database). The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.01 ± 0.6 kcal/mol
+    dg: -6.01
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -6.01 kcal/mol
+    dg: -6.01
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 4.41
+    dg: -6.02
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham et al. (1994). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   cause: Source of FreeSolv's number not found
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: Abraham et al. (1994) lists −6.02, and we could not trace it further. It is not supported by the gas-water
-    measurements by Dohnal (1995) and Sheikheldin (2001), which agree at −5.58 and −5.56, or by published vapor
-    pressures and solubilities (−5.43 to −5.64). FreeSolv's −6.01 is 0.44 kcal/mol too negative against the combined
-    evidence, −5.57 ± 0.16. The 2 values used run from −5.58 to −5.56, and FreeSolv lies outside that range.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Dohnal 1995 (−5.58, gas-water partition). Also used, but seen only in a compilation:
-    Sheikheldin 2001 (−5.56, gas-water partition). Read but set aside: Ashworth 1988 (−0.95, a known problem with
-    the measurement). This is the only paper behind the new value that we have read, so treat the value as provisional.'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Source of FreeSolv's number not found
+    confidence: likely
+    text: Abraham et al. (1994) lists −6.02, and we could not trace it further. It is not supported by the gas-water
+      measurements by Dohnal (1995) and Sheikheldin (2001), which agree at −5.58 and −5.56, or by published vapor
+      pressures and solubilities (−5.43 to −5.64).
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 2 measurements used are more positive than FreeSolv's −6.01. They come from 2 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.44 kcal/mol,
+      or 2.7 times its uncertainty.
+  measurements:
+  - id: d3
+    year: 2001
+    trust: not assessed
+    weight: 0.235
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1995
+    trust: high
+    weight: 0.765
+    appraisal: 'Very dilute phenol solutions (mole fraction below 1e-5) were boiled in a circulation still at controlled
+      pressure, and vapor and liquid were compared by ultraviolet absorption (p478-479). Steady state took under
+      3 h and boiling lasted 4 to 5 h; at least three determinations agreed within about 3%, purity was 97 to above
+      99%, and ionization is negligible (p478-479). These direct measurements are of high quality but were made
+      at 75.9 to 98.5 C, not at 25 C. The 25 C values are fits that join the hot data to solubility or literature
+      points near room temperature (p480-482), so they are less certain than the hot measurements and not fully
+      independent of other work. For this compound: The authors'' own measurements stop at 75.9 C (p479). The 25
+      C value is held in place by a literature solubility at 25 C combined with a vapor pressure (p480); the authors
+      call values from liquid solubilities estimates, because water dissolves in the phenol (p480). Fit error 6%,
+      and 5.5% on the 25 C value (p482).'
+  - id: d1
+    year: 1988
+    trust: good
+    weight: null
+    appraisal: 'Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
+      headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
+      two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
+      long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
+      is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
+      compounds (p33-34). Losses were not tested directly. For this compound: Not reliable. The constant falls from
+      0.0101 at 20 C to 0.00375 atm m3/mol at 30 C (p29), the wrong direction for a dissolved liquid or solid, and
+      the temperature fit is poor (r2 0.555, p31). The scatter is 8 to 23% (p29). A phenol this involatile gives
+      almost no headspace signal (my reasoning).'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Dohnal 1995 (76%) and Sheikheldin 2001 (24%). They agree within their uncertainties. Result:
+      −5.57 ± 0.16 kcal/mol. Read but set aside: Ashworth 1988 (−0.95, a known problem with the measurement). We
+      rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -5.577
+    - -5.556
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

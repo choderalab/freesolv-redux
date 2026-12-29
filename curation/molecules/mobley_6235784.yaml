@@ -100,17 +100,90 @@ rationale: FreeSolv lists 0.00 kcal/mol with a placeholder uncertainty. 2 measur
   in the original paper (Leighton 1981). They range from -0.16 to -0.01 kcal/mol. The combined value is -0.03 ±
   0.32 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    measurement by Leighton 1981 gave nearly the same number, so FreeSolv's value may go back to it. The listed
-    uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 0.0 ± 0.6 kcal/mol
+    dg: 0.0
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 0 kcal/mol
+    dg: 0.0
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 0.001
+    dg: -0.0
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 0
+    dg: -0.0
+    basis: read
+    link: same_number
+    note: Table 1, p. 295. Its footnote gives Leighton and Calo (1981) as the source
+  - work: Leighton and Calo
+    year: 1981
+    kind: measurement
+    printed: -0.01 kcal/mol as we converted it
+    dg: -0.01
+    basis: read
+    link: documented
+    note: Table VI, p. 384
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Leighton and Calo (1981). The listed uncertainty,
+    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −0.03 ± 0.32, is 0.03 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Leighton 1981 (−0.01, gas-water partition). Also used,
-    but seen only in a compilation: Mackay 2006 (−0.16, vapor pressure and solubility). Leighton 1981 is the original
-    source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −0.03 ± 0.32, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Leighton 1981 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d2
+    year: 2006
+    trust: not assessed
+    weight: 0.145
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1993
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1981
+    trust: good
+    weight: 0.855
+    appraisal: Air was bubbled through a stirred solution (about 5 uL of solute in 2.3 L of distilled water), and
+      the amounts in measured volumes of air and water were compared on the same gas chromatograph (p382-383). The
+      bath held within 0.25 C, though the authors allow 0.5 C for the thermometer (p382-383). Overall errors are
+      2 to 15% depending on the compound (p383-384). Data span about 1 to 27 C, so 25 C lies inside the range but
+      near its end. Purity is not stated. The authors warn that ratios above about 1500 may be low at the higher
+      temperatures because the bubbles do not reach equilibrium (p384).
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Leighton 1981 (86%) and Mackay 2006 (14%). They agree within their uncertainties. Result:
+      −0.03 ± 0.32 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because only one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -0.162
+    - -0.006
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

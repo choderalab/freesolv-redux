@@ -105,17 +105,97 @@ rationale: FreeSolv lists -2.93 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Buttery 1969, Guthrie 1980, Ioffe 1984). They range from -2.98 to -2.88 kcal/mol. The combined
   value is -2.91 ± 0.09 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). The measurement by Buttery 1969 gave nearly the same number, so FreeSolv's value may go back to it.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.93 ± 0.6 kcal/mol
+    dg: -2.93
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.93 kcal/mol
+    dg: -2.93
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.15
+    dg: -2.93
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 2.15
+    dg: -2.93
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -12.27 kJ/mol
+    dg: -2.93
+    basis: guthrie_database
+    link: parallel
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −2.91 ± 0.09, is 0.02 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Buttery 1969 (−2.93, gas-water partition); Guthrie
-    1980 (−2.98, vapor pressure and solubility); Ioffe 1984 (−2.88, gas-water partition). Buttery 1969 is the original
-    source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −2.91 ± 0.09, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Buttery 1969 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d3
+    year: 1984
+    trust: not rated
+    weight: 0.484
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d2
+    year: 1980
+    trust: not rated
+    weight: 0.032
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d1
+    year: 1969
+    trust: good
+    weight: 0.484
+    appraisal: Vapor and solution samples from a Teflon bottle at 25 C were injected alternately into the same gas
+      chromatograph, so the ratio of peak areas gives the partition coefficient without any calibration (p386).
+      Each value averages 4 to 10 determinations, with standard deviations of about 2 to 15% for most compounds
+      (p386-387). Adsorption was examined, and the ratio did not change with concentration for hexanal and 2-heptanone
+      up to saturation (p387-389). Equilibration was at least 30 min without a time course, and neither the final
+      purity nor the bath tolerance is given (p385-386).
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Ioffe 1984 (48%), Buttery 1969 (48%) and Guthrie 1980 (3%). They agree within their uncertainties.
+      Result: −2.91 ± 0.09 kcal/mol. We rate this result moderate, because 1 of the 3 papers used is rated good
+      or better, and leaving out one paper moves the value by up to 0.02.'
+    robustness: moderate
+    leave_one_out:
+    - -2.934
+    - -2.89
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.

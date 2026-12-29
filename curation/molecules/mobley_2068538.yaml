@@ -246,16 +246,114 @@ flags: []
 rationale: FreeSolv lists 2.00 kcal/mol. 2 measurements were used, 2 of them read in the original paper (McAuliffe
   1966, Wauchope 1972). They range from 1.96 to 1.99 kcal/mol. The combined value is 1.99 ± 0.18 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Abraham et al. (1990), but its own note says the paper was used for the uncertainty.
-    The value matches Mobley et al. (2007), a simulation paper that lists it to one decimal. The measurements by
-    McAuliffe 1966 and Rudakov 1979 gave nearly the same number, so FreeSolv's value may go back to one of them.
-    The listed uncertainty, 0.20, is the paper's suggested error for transfer from water to hexadecane, not for
-    hydration.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 2.0 ± 0.2 kcal/mol
+    dg: 2.0
+    basis: read
+    link: ''
+    note: Cites Abraham et al. (1990)
+  - work: Mobley et al.
+    year: 2007
+    kind: reuse
+    printed: 2 kcal/mol
+    dg: 2.0
+    basis: guthrie_database
+    link: same_number
+    note: Simulation paper; lists one decimal
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = -1.46
+    dg: 1.99
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a solubility of 10^-2.85 M at 1 atm, taken from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a gas solubility taken from other publications. The listed uncertainty, 0.20, is the cited paper's suggested
+    error for transfer from water to hexadecane, not for hydration.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, 1.99 ± 0.18, is 0.01 kcal/mol from FreeSolv's value, so the value is kept.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: McAuliffe 1966 (1.99, gas-water partition); Wauchope
-    1972 (1.96, indirect cycle). McAuliffe 1966 is the original source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, 1.99 ± 0.18, is 0.01 kcal/mol from FreeSolv's value, so the value is kept. McAuliffe
+      1966 may be the original source of FreeSolv's value, so it is not independent support.
+  measurements:
+  - id: d3
+    year: 2004
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1989
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 1985
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1972
+    trust: not rated
+    weight: 0.059
+    appraisal: This paper reports no partition measurement. It fits published solubilities as a function of temperature
+      and combines them with published vapor pressures to give free energies at 25 C (p133-135). The printed errors
+      describe only how well the curve fits the points, not the accuracy of the solubilities or vapor pressures.
+      The value should be traced to the original solubility and vapor pressure papers and must not be counted as
+      an independent measurement.
+  - id: d1
+    year: 1966
+    trust: good
+    weight: 0.941
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
+  - id: d7
+    year: 1964
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d8
+    year: 1963
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d9
+    year: 1952
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are McAuliffe 1966 (94%) and Wauchope 1972 (aqueous) (6%). They agree within their uncertainties.
+      Result: 1.99 ± 0.18 kcal/mol. As a check that played no part in the value, 7 direct measurements that we have
+      seen only in compilations have a median of 1.95. We rate this result moderate, because 1 of the 2 papers used
+      is rated good or better, and leaving out one paper moves the value by up to 0.03.'
+    robustness: moderate
+    leave_one_out:
+    - 1.959
+    - 1.994
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

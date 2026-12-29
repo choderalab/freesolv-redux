@@ -118,19 +118,91 @@ flags: []
 rationale: FreeSolv lists -2.09 kcal/mol. 4 measurements were used, 2 of them read in the original paper (Hauff
   1998, 2 values). They range from -1.90 to -1.64 kcal/mol. The combined value is -1.74 ± 0.09 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Guthrie (2009), the SAMPL1 overview, which collected values from the literature.
-    The listed uncertainty, 0.10, is a stated value.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.09 ± 0.1 kcal/mol
+    dg: -2.09
+    basis: read
+    link: ''
+    note: Cites Guthrie (2009)
+  - work: Guthrie (SAMPL1)
+    year: 2009
+    kind: selection
+    printed: -2.09 kcal/mol
+    dg: -2.09
+    basis: freesolv
+    link: documented
+    note: Chosen from the literature for a blind challenge; FreeSolv does not record which paper it came from
+  trail: no_experiment
+  genealogy_summary: The trail ends at Guthrie (SAMPL1) (2009). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.10, is a stated value.
   cause: Value probably not corrected to 25 °C
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: 'Guthrie (2009) selected the value for SAMPL1. It is close to −2.03, which Betterton (1992) quotes
-    from earlier work at 22 °C. At 25 °C the measurements are less negative: about −1.90 (Kames 1992) and −1.64
-    and −1.81 (Hauff 1998). FreeSolv''s −2.09 is 0.35 kcal/mol too negative against the combined evidence, −1.74
-    ± 0.09. The 4 values used run from −1.90 to −1.64, and FreeSolv lies outside that range.'
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Hauff 1998 (−1.81, vapor pressure and solubility; −1.64, gas-water partition). Also
-    used, but seen only in a compilation: Kames 1992 (−1.90, gas-water partition); Luke 1989 (−1.90, gas-water partition).
-    This is the only paper behind the new value that we have read, so treat the value as provisional.'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Value probably not corrected to 25 °C
+    confidence: likely
+    text: 'Guthrie (2009) selected the value for SAMPL1. It is close to −2.03, which Betterton (1992) quotes from
+      earlier work at 22 °C. At 25 °C the measurements are less negative: about −1.90 (Kames 1992) and −1.64 and
+      −1.81 (Hauff 1998).'
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 4 of the 4 measurements used are more positive than FreeSolv's −2.09. They come from 3 papers. 1 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.35 kcal/mol,
+      or 3.8 times its uncertainty.
+  measurements:
+  - id: d1
+    year: 1998
+    trust: low
+    weight: 0.048
+    appraisal: 'Partition coefficients at 298 K were obtained in two ways: by headspace gas chromatography, and
+      by dividing a vapor pressure by a water solubility (p2607). The headspace values are the better documented
+      of the two, with five repeats and a mean deviation of 5 to 7% (p2608). The paper does not describe the purity,
+      water, equilibration time, concentrations or temperature control, and refers to a thesis for them (p2607).
+      The two routes differ by 34 to 46% for the butyl nitrates, so the true uncertainty is much larger than the
+      repeatability. For this compound: Headspace 0.063 (6.1%, n = 5) against 0.047 from vapor pressure and solubility
+      (p2608). The headspace value is consistent with the paper''s own temperature fit over 288-308 K, which gives
+      0.064 (my calculation).'
+  - id: d2
+    year: 1998
+    trust: low
+    weight: 0.589
+    appraisal: 'Partition coefficients at 298 K were obtained in two ways: by headspace gas chromatography, and
+      by dividing a vapor pressure by a water solubility (p2607). The headspace values are the better documented
+      of the two, with five repeats and a mean deviation of 5 to 7% (p2608). The paper does not describe the purity,
+      water, equilibration time, concentrations or temperature control, and refers to a thesis for them (p2607).
+      The two routes differ by 34 to 46% for the butyl nitrates, so the true uncertainty is much larger than the
+      repeatability. For this compound: Headspace 0.063 (6.1%, n = 5) against 0.047 from vapor pressure and solubility
+      (p2608). The headspace value is consistent with the paper''s own temperature fit over 288-308 K, which gives
+      0.064 (my calculation).'
+  - id: d3
+    year: 1992
+    trust: not assessed
+    weight: 0.181
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1989
+    trust: not assessed
+    weight: 0.181
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 4 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hauff 1998 (59%), Kames 1992 (18%) and Luke 1989 (18%). They agree within their uncertainties.
+      Result: −1.74 ± 0.09 kcal/mol. We rate this result provisional, because none of the papers used has a method
+      we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -1.902
+    - -1.706
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

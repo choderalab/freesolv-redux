@@ -100,17 +100,98 @@ rationale: FreeSolv lists -1.14 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Hiatt 2013, Kondoh 1997, Leighton 1981). They range from -1.22 to -1.07 kcal/mol. The combined
   value is -1.12 ± 0.13 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    measurement by Leighton 1981 gave nearly the same number, so FreeSolv's value may go back to it. The listed
-    uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -1.14 ± 0.6 kcal/mol
+    dg: -1.14
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -1.14 kcal/mol
+    dg: -1.14
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 0.84
+    dg: -1.15
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 0.84
+    dg: -1.15
+    basis: read
+    link: same_number
+    note: Table 1, p. 296. Its footnote gives Leighton and Calo (1981) as the source
+  - work: Leighton and Calo
+    year: 1981
+    kind: measurement
+    printed: -1.14 kcal/mol as we converted it
+    dg: -1.14
+    basis: read
+    link: documented
+    note: Table VI, p. 384
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Leighton and Calo (1981). The listed uncertainty,
+    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −1.12 ± 0.13, is 0.02 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Hiatt 2013 (−1.22, indirect cycle); Kondoh 1997 (−1.07,
-    gas-water partition); Leighton 1981 (−1.14, gas-water partition). Leighton 1981 is the original source, so it
-    is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −1.12 ± 0.13, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Leighton 1981 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d1
+    year: 2013
+    trust: limited
+    weight: 0.114
+    appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
+      recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
+      set with averages from an earlier version of Sander's compilation, so the results are not independent of the
+      older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
+      temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
+      most volatile, the most water-soluble and the highest-boiling compounds (p908).
+  - id: d2
+    year: 1997
+    trust: limited
+    weight: 0.443
+    appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
+      of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
+      four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
+      the dimensionless constant is below about 0.1 (p87). The vials stood for only 30 min without mixing, and this
+      time was tested at 60 C, not at 25 C (p85-86). The water was bottled mineral water, and neither purity nor
+      losses were checked (p82). The scatter of individual compounds is not tabulated.
+  - id: d3
+    year: 1981
+    trust: good
+    weight: 0.443
+    appraisal: Air was bubbled through a stirred solution (about 5 uL of solute in 2.3 L of distilled water), and
+      the amounts in measured volumes of air and water were compared on the same gas chromatograph (p382-383). The
+      bath held within 0.25 C, though the authors allow 0.5 C for the thermometer (p382-383). Overall errors are
+      2 to 15% depending on the compound (p383-384). Data span about 1 to 27 C, so 25 C lies inside the range but
+      near its end. Purity is not stated. The authors warn that ratios above about 1500 may be low at the higher
+      temperatures because the bubbles do not reach equilibrium (p384).
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Kondoh 1997 (44%), Leighton 1981 (44%) and Hiatt 2013 (11%). They agree within their uncertainties.
+      Result: −1.12 ± 0.13 kcal/mol. We rate this result moderate, because 1 of the 3 papers used is rated good
+      or better, and leaving out one paper moves the value by up to 0.04.'
+    robustness: moderate
+    leave_one_out:
+    - -1.155
+    - -1.1
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

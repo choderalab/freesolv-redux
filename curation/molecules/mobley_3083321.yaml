@@ -75,15 +75,77 @@ flags: []
 rationale: FreeSolv lists -2.93 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Ondo 2007).
   They range from -2.99 to -2.97 kcal/mol. The combined value is -2.99 ± 0.27 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Nicholls et al. (2008), a blind-prediction paper that collected experimental values.
-    The same number is in Cabani 1981, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.20, is a stated value.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.93 ± 0.2 kcal/mol
+    dg: -2.93
+    basis: read
+    link: ''
+    note: Cites Nicholls et al. (2008)
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -12.27 kJ/mol
+    dg: -2.93
+    basis: guthrie_database
+    link: documented
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 2.15
+    dg: -2.93
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Pierotti, Deal and Derr (1959)
+  - work: Pierotti, Deal and Derr
+    year: 1959
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Pierotti, Deal and Derr (1959), which we have not read. We can't yet check
+    how the number was obtained. The listed uncertainty, 0.20, is a stated value.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −2.99 ± 0.27, is 0.06 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Ondo 2007 (−2.99, gas-water partition). Also used,
-    but seen only in a compilation: HSDB Hazardous Substances Data Bank 2015 (−2.97, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −2.99 ± 0.27, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d2
+    year: 2015
+    trust: not assessed
+    weight: 0.07
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 2007
+    trust: good
+    weight: 0.93
+    appraisal: 'An inert gas was bubbled through a very dilute ether solution and the fall in ether concentration
+      was followed by gas chromatography, at ten temperatures from 0 to 55 C including 25 C. The result is absolute:
+      no reference compound was needed, the ether was 99.7% pure, the water was purified, and the gas was presaturated
+      with water vapor. The stated uncertainty at 25 C is 1%, but the number of repeats and any flow-rate test of
+      equilibrium are not given here. The tabulated 5405 kPa is a fit that also includes 35 literature points and
+      calorimetry, so it is not fully independent of those earlier papers; the authors say the fit rests mainly
+      on their own data and two other stripping studies.'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Ondo 2007 (93%) and HSDB Hazardous Substances Data Bank 2015 (substances) (7%). They agree
+      within their uncertainties. Result: −2.99 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by
+      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
+      one of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -2.994
+    - -2.974
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -99,17 +99,70 @@ flags: []
 rationale: FreeSolv lists -1.93 kcal/mol. 3 measurements were used, 2 of them read in the original paper (Hiatt
   2013, Li 1993). They range from -2.51 to -1.99 kcal/mol. The combined value is -2.40 ± 0.19 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Nicholls et al. (2008), a blind-prediction paper that collected experimental values.
-    The same number is in Abraham 1990, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.20, is a stated value.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -1.93 ± 0.2 kcal/mol
+    dg: -1.93
+    basis: read
+    link: ''
+    note: Cites Nicholls et al. (2008)
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.41
+    dg: -1.92
+    basis: read
+    link: documented
+    note: Table 1, p. 296. Its footnote says the number was calculated there from solubilities and vapor pressures
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Abraham et al. (1990) calculated it from
+    a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.20, is a stated value.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −2.40 ± 0.19, is 0.47 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values
-    that were not read differ.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Li 1993 (−1.99, indirect cycle). Read, but further
-    away: Hiatt 2013 (−2.30, indirect cycle). Also used, but seen only in a compilation: Hovorka 1997 (−2.51, gas-water
-    partition).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −2.40 ± 0.19, is 0.47 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ.'
+  measurements:
+  - id: d1
+    year: 2013
+    trust: limited
+    weight: 0.236
+    appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
+      recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
+      set with averages from an earlier version of Sander's compilation, so the results are not independent of the
+      older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
+      temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
+      most volatile, the most water-soluble and the highest-boiling compounds (p908).
+  - id: d3
+    year: 1997
+    trust: not assessed
+    weight: 0.635
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1993
+    trust: good
+    weight: 0.129
+    appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
+      signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
+      other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
+      and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
+      the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
+      purity is given only as the highest available (p1446).'
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hovorka 1997 (64%), Hiatt 2013 (24%) and Li 1993 (measurement) (13%). They agree within
+      their uncertainties. Result: −2.40 ± 0.19 kcal/mol. We rate this result provisional, because leaving out one
+      paper moves the value by up to 0.20.'
+    robustness: provisional
+    leave_one_out:
+    - -2.454
+    - -2.19
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

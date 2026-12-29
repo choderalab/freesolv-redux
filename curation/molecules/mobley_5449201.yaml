@@ -116,17 +116,88 @@ flags: []
 rationale: FreeSolv lists 2.30 kcal/mol. 4 measurements were used, 1 of them read in the original paper (McAuliffe
   1966). They range from 2.27 to 2.34 kcal/mol. The combined value is 2.31 ± 0.12 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Abraham et al. (1990), but its own note says the paper was used for the uncertainty.
-    The value matches Mobley et al. (2007), a simulation paper that lists it to one decimal. The measurement by
-    Rudakov 1979 gave nearly the same number, so FreeSolv's value may go back to it. The listed uncertainty, 0.20,
-    is the paper's suggested error for transfer from water to hexadecane, not for hydration.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 2.3 ± 0.2 kcal/mol
+    dg: 2.3
+    basis: read
+    link: ''
+    note: Cites Abraham et al. (1990)
+  - work: Mobley et al.
+    year: 2007
+    kind: reuse
+    printed: 2.3 kcal/mol
+    dg: 2.3
+    basis: guthrie_database
+    link: same_number
+    note: Simulation paper; lists one decimal
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = -1.704
+    dg: 2.32
+    basis: read
+    link: same_number
+    note: Table 1, p. 292. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.20, is the cited paper's suggested error
+    for transfer from water to hexadecane, not for hydration.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, 2.31 ± 0.12, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
-    only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: McAuliffe 1966 (2.34, vapor pressure and solubility).
-    Also used, but seen only in a compilation: Jou 2000 (2.27, gas-water partition); AA. Jonsson 1982 (2.31, gas-water
-    partition); Rytting 1978 (2.34, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, 2.31 ± 0.12, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes.
+  measurements:
+  - id: d2
+    year: 2000
+    trust: not assessed
+    weight: 0.306
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1982
+    trust: not assessed
+    weight: 0.306
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1978
+    trust: not assessed
+    weight: 0.306
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1966
+    trust: good
+    weight: 0.081
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
+  synthesis:
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Jou 2000 (31%), AA. Jonsson 1982 (31%) and Rytting 1978 (31%). They agree within their
+      uncertainties. Result: 2.31 ± 0.12 kcal/mol. We rate this result provisional, because only one of the papers
+      used was read.'
+    robustness: provisional
+    leave_one_out:
+    - 2.296
+    - 2.325
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

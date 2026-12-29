@@ -298,33 +298,95 @@
     },
     "explanation": {
       "type": "object",
-      "description": "Plain-language account written by explain.py: where FreeSolv's value came from, what is wrong with it or why it is kept, and the evidence.",
-      "required": [
-        "freesolv_origin",
-        "assessment_heading",
-        "assessment",
-        "evidence_heading",
-        "evidence"
-      ],
       "additionalProperties": false,
+      "required": [
+        "genealogy",
+        "trail",
+        "genealogy_summary",
+        "assessment_heading",
+        "shortcomings",
+        "measurements",
+        "synthesis"
+      ],
       "properties": {
-        "freesolv_origin": {
-          "type": "string",
-          "minLength": 1
+        "genealogy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "work",
+              "year",
+              "kind",
+              "printed",
+              "dg",
+              "basis",
+              "note",
+              "link"
+            ],
+            "properties": {
+              "work": {
+                "type": "string",
+                "minLength": 1
+              },
+              "year": {
+                "type": "integer"
+              },
+              "kind": {
+                "enum": [
+                  "freesolv",
+                  "reuse",
+                  "selection",
+                  "compilation",
+                  "inputs",
+                  "measurement",
+                  "candidate"
+                ]
+              },
+              "printed": {
+                "type": "string"
+              },
+              "dg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "basis": {
+                "enum": [
+                  "read",
+                  "guthrie_database",
+                  "cited",
+                  "freesolv"
+                ]
+              },
+              "note": {
+                "type": "string"
+              },
+              "link": {
+                "enum": [
+                  "",
+                  "documented",
+                  "same_number",
+                  "parallel"
+                ]
+              }
+            }
+          }
         },
-        "assessment_heading": {
-          "type": "string",
-          "minLength": 1
+        "trail": {
+          "enum": [
+            "measurement_read",
+            "measurement_unread",
+            "inputs",
+            "copying",
+            "not_measured",
+            "no_experiment",
+            "candidate"
+          ]
         },
-        "assessment": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_heading": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence": {
+        "genealogy_summary": {
           "type": "string",
           "minLength": 1
         },
@@ -337,8 +399,126 @@
             "likely",
             "unknown"
           ]
+        },
+        "assessment_heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortcomings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "confidence",
+              "text"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "confidence": {
+                "enum": [
+                  "shown",
+                  "likely",
+                  "unknown"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "year",
+              "trust",
+              "weight",
+              "appraisal"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "trust": {
+                "enum": [
+                  "high",
+                  "good",
+                  "limited",
+                  "low",
+                  "not rated",
+                  "not assessed"
+                ]
+              },
+              "weight": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "appraisal": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "synthesis": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "robustness",
+                "leave_one_out"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "robustness": {
+                  "enum": [
+                    "strong",
+                    "moderate",
+                    "provisional"
+                  ]
+                },
+                "leave_one_out": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            }
+          ]
         }
-      }
+      },
+      "description": "Scientific justification written by explain.py: genealogy of FreeSolv's value, its shortcomings (or why it is kept), every measurement with an appraisal of its method (newest first), and how the value was obtained."
     },
     "open_questions": {
       "type": "array",

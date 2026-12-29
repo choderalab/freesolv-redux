@@ -73,16 +73,89 @@ rationale: FreeSolv lists 0.00 kcal/mol with a placeholder uncertainty. 2 measur
   in the original paper (Leighton 1981, Li 1993). They range from -0.00 to 0.15 kcal/mol. The combined value is
   0.07 ± 0.20 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    measurement by Leighton 1981 gave nearly the same number, so FreeSolv's value may go back to it. The listed
-    uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 0.0 ± 0.6 kcal/mol
+    dg: 0.0
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 0 kcal/mol
+    dg: 0.0
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 0.001
+    dg: -0.0
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 0
+    dg: -0.0
+    basis: read
+    link: same_number
+    note: Table 1, p. 295. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, 0.07 ± 0.20, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
-    only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Leighton 1981 (−0.00, gas-water partition); Li 1993
-    (0.15, gas-water partition). Leighton 1981 is the original source, so it is not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, 0.07 ± 0.20, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes. Leighton 1981 may be the original source of FreeSolv's value, so it is not independent
+      support.
+  measurements:
+  - id: d2
+    year: 1993
+    trust: high
+    weight: 0.5
+    appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
+      in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
+      results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
+      to benzene, whose value the authors determined themselves (p3216). Repeat scatter for the other solutes is
+      not given, and purity is described only as the highest available (p3215). The method becomes unreliable for
+      very volatile solutes, at gas-to-water coefficients below about 0.3 to 0.46 (p3217-3218).
+  - id: d1
+    year: 1981
+    trust: good
+    weight: 0.5
+    appraisal: Air was bubbled through a stirred solution (about 5 uL of solute in 2.3 L of distilled water), and
+      the amounts in measured volumes of air and water were compared on the same gas chromatograph (p382-383). The
+      bath held within 0.25 C, though the authors allow 0.5 C for the thermometer (p382-383). Overall errors are
+      2 to 15% depending on the compound (p383-384). Data span about 1 to 27 C, so 25 C lies inside the range but
+      near its end. Purity is not stated. The authors warn that ratios above about 1500 may be low at the higher
+      temperatures because the bubbles do not reach equilibrium (p384).
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Li 1993 (stripping) (50%) and Leighton 1981 (50%). They agree within their uncertainties.
+      Result: 0.07 ± 0.20 kcal/mol. We rate this result strong, because 2 of the 2 papers used are rated good or
+      better, and no single paper moves the value by more than 0.08.'
+    robustness: strong
+    leave_one_out:
+    - -0.004
+    - 0.155
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

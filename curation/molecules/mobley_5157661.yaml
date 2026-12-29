@@ -127,17 +127,89 @@ rationale: FreeSolv lists 2.30 kcal/mol. 2 measurements were used, 2 of them rea
   value is kept until more of the original papers are read, because the measurements disagree too much (combined
   uncertainty above 0.6 kcal/mol).
 explanation:
-  freesolv_origin: FreeSolv cites Abraham et al. (1990), but its own note says the paper was used for the uncertainty.
-    The value matches Mobley et al. (2007), a simulation paper that lists it to one decimal. The measurements by
-    McAuliffe 1966 and Rudakov 1979 gave nearly the same number, so FreeSolv's value may go back to one of them.
-    The listed uncertainty, 0.20, is the paper's suggested error for transfer from water to hexadecane, not for
-    hydration.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 2.3 ± 0.2 kcal/mol
+    dg: 2.3
+    basis: read
+    link: ''
+    note: Cites Abraham et al. (1990)
+  - work: Mobley et al.
+    year: 2007
+    kind: reuse
+    printed: 2.3 kcal/mol
+    dg: 2.3
+    basis: guthrie_database
+    link: same_number
+    note: Simulation paper; lists one decimal
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = -1.7
+    dg: 2.32
+    basis: read
+    link: same_number
+    note: Table 1, p. 292. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = -1.68
+    dg: 2.29
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a solubility of 10^-3.07 M at 1 atm, taken from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a gas solubility taken from other publications. The listed uncertainty, 0.20, is the cited paper's suggested
+    error for transfer from water to hexadecane, not for hydration.
   assessment_heading: Why it is not settled yet
-  assessment: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
-    too much (combined uncertainty above 0.6 kcal/mol).
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give 1.52 ± 1.44. Papers we read: McAuliffe 1966 (2.30, gas-water partition);
-    Mohebbi 2012 (0.74, gas-water partition, from a published data table).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol).
+  measurements:
+  - id: d2
+    year: 2012
+    trust: not assessed
+    weight: 0.5
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d1
+    year: 1966
+    trust: good
+    weight: 0.5
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
+  - id: d3
+    year: 1964
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1963
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Mohebbi 2012 (50%) and McAuliffe 1966 (50%). The measurements scatter more than their
+      uncertainties explain, so an extra 1.10 kcal/mol was allowed for each and the final uncertainty is wider.
+      Result: 1.52 ± 1.44 kcal/mol. We rate this result provisional, because leaving out one paper moves the value
+      by up to 0.78.'
+    robustness: provisional
+    leave_one_out:
+    - 0.738
+    - 2.303
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

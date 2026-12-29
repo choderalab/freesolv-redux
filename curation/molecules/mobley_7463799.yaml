@@ -44,17 +44,49 @@ rationale: 'FreeSolv lists -6.92 kcal/mol with a placeholder uncertainty. No mea
   Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace
   that number to its source or measure the compound.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.92 ± 0.6 kcal/mol
+    dg: -6.92
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 5.08 log(M/M)
+    dg: -6.93
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv''s
-    value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers,
-    then Sander) without saying where it was measured. The one value read (Altschuh 1999) is only a limit. Vapor
-    pressures from 1958 are known, but no solubility. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the
-    open literature. To settle it, someone has to trace that number to its source or measure the compound.'
-  evidence_heading: What we have found so far
-  evidence: 'No measured value could be used. Set aside: Altschuh 1999 (−7.69, an unresolved question).'
+  shortcomings:
+  - kind: No usable measurement
+    confidence: shown
+    text: 'No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv''s
+      value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers,
+      then Sander) without saying where it was measured. The one value read (Altschuh 1999) is only a limit. Vapor
+      pressures from 1958 are known, but no solubility. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and
+      the open literature. To settle it, someone has to trace that number to its source or measure the compound.'
+  measurements:
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: null
+    appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873).
+  synthesis: null
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

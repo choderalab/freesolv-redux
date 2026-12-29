@@ -95,15 +95,59 @@ flags: []
 rationale: FreeSolv lists -5.04 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Cetin
   2006). They range from -5.15 to -3.87 kcal/mol. The combined value is -4.69 ± 0.54 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Guthrie (2009), the SAMPL1 overview, which collected values from the literature.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -5.04 ± 0.21 kcal/mol
+    dg: -5.04
+    basis: read
+    link: ''
+    note: Cites Guthrie (2009)
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Guthrie (2009), the SAMPL1 overview, which collected values from the literature.
     We have not found the measurement behind it. The listed uncertainty, 0.21, is a stated value.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −4.69 ± 0.54, is 0.35 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'None of the papers read comes within 0.2 kcal/mol of FreeSolv on its own. Read, but further away: Cetin
-    2006 (−3.87, gas-water partition). Also used, but seen only in a compilation: Rice 1997 (−5.04, gas-water partition);
-    Fendinger 1990 (−5.15, gas-water partition).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −4.69 ± 0.54, is 0.35 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d1
+    year: 2006
+    trust: limited
+    weight: 0.33
+    appraisal: Nitrogen was bubbled through a 50 cm column of deionized water and the pesticide was measured in
+      both the gas and the water, so the result does not rest on literature values and was obtained at 25 C itself.
+      Gas flow, blanks, recoveries (64-112%) and trap breakthrough were all checked, and 1 h and 3 h sampling gave
+      consistent results. The main limits are that equilibrium between bubbles and water was assumed from earlier
+      studies rather than tested, that the purity of the pesticides is not given, and that the scatter is large,
+      with standard deviations up to about 30% for most compounds. Some water samples fell below the detection limit,
+      which the authors attribute to stripping or to adsorption on the glass.
+  - id: d2
+    year: 1997
+    trust: not assessed
+    weight: 0.335
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1990
+    trust: not assessed
+    weight: 0.335
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Rice 1997 (henry) (34%), Fendinger 1990 (34%) and Cetin 2006 (33%). The measurements scatter
+      more than their uncertainties explain, so an extra 0.66 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −4.69 ± 0.54 kcal/mol. We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -5.093
+    - -4.457
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

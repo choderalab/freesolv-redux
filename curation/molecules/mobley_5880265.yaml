@@ -100,20 +100,105 @@ rationale: FreeSolv lists -6.25 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Hiatt 2013, Johanson 1988). They range from -6.15 to -5.37 kcal/mol. The combined value
   is -5.80 ± 0.34 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, an older compilation (matched through Guthrie's database). The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.25 ± 0.6 kcal/mol
+    dg: -6.25
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -6.25 kcal/mol
+    dg: -6.25
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 4.59
+    dg: -6.26
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: −6.27 kcal/mol after conversion
+    dg: null
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  trail: no_experiment
+  genealogy_summary: The trail ends at Cabani et al. (1981). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
   cause: Source of FreeSolv's number not found
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: 'Cabani et al. (1981) and Abraham et al. (1994) list −6.27, and we could not trace it to a direct
-    measurement. Later measurements are less negative: Johanson (1988) −5.76 after correction from 37 °C, Hiatt
-    (2013) −5.37 and Kim (2000) −6.15. They do not agree well, so the uncertainty stays large. FreeSolv''s −6.25
-    is 0.45 kcal/mol too negative against the combined evidence, −5.80 ± 0.34. The 3 values used run from −6.15
-    to −5.37, and FreeSolv lies outside that range.'
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Hiatt 2013 (−5.37, indirect cycle); Johanson 1988 (−5.76, gas-water partition). Also
-    used, but seen only in a compilation: Kim 2000 (−6.15, gas-water partition).'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Source of FreeSolv's number not found
+    confidence: likely
+    text: 'Cabani et al. (1981) and Abraham et al. (1994) list −6.27, and we could not trace it to a direct measurement.
+      Later measurements are less negative: Johanson (1988) −5.76 after correction from 37 °C, Hiatt (2013) −5.37
+      and Kim (2000) −6.15. They do not agree well, so the uncertainty stays large.'
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 3 of the 3 measurements used are more positive than FreeSolv's −6.25. They come from 3 papers. 2 were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.45 kcal/mol,
+      or 1.3 times its uncertainty.
+  measurements:
+  - id: d1
+    year: 2013
+    trust: limited
+    weight: 0.314
+    appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
+      recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
+      set with averages from an earlier version of Sander''s compilation, so the results are not independent of
+      the older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come
+      from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for
+      the most volatile, the most water-soluble and the highest-boiling compounds (p908). For this compound: Added
+      after the main study and measured at only four temperatures: 0.1, 25, 38 and 59 C (p907). Stated uncertainty
+      11%. It is very soluble in water, where recoveries are low and the calibration rests on only three standards
+      (p905, 908).'
+  - id: d3
+    year: 2000
+    trust: not assessed
+    weight: 0.427
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1988
+    trust: good
+    weight: 0.26
+    appraisal: 'A known amount of compound was added to 2 mL of saline in a sealed vial at 37 C, and the vapor was
+      measured against standards the authors prepared themselves, so the number is independent of the literature.
+      Five replicates agreed to about 6%, and the signal was stable from 20 min to at least 7 h, which supports
+      equilibrium. The experiment does not match the wanted conditions: it was run only at 37 C, 12 C too warm,
+      and in 0.3 M sodium chloride, not pure water. The paper gives neither a temperature slope nor a salt correction,
+      so both must come from elsewhere. For this compound: Weakest standard curve of the six compounds: log slope
+      1.230 and correlation 0.994, where a proportional response would give a slope of 1 (p562). This may mean losses
+      at low vapor levels. The sample vapor, about 0.14 nL/mL (my calculation), lies inside the calibrated range
+      of 0.02-4 nL/mL.'
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Kim 2000 (43%), Hiatt 2013 (31%) and Johanson 1988 (26%). The measurements scatter more
+      than their uncertainties explain, so an extra 0.35 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −5.80 ± 0.34 kcal/mol. We rate this result provisional, because leaving out one paper moves
+      the value by up to 0.28.'
+    robustness: provisional
+    leave_one_out:
+    - -6.073
+    - -5.527
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

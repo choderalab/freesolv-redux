@@ -99,18 +99,95 @@ rationale: FreeSolv lists -3.68 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Buttery 1971, Karl 2003). They range from -4.57 to -3.48 kcal/mol. The combined value is
   -3.93 ± 0.45 kcal/mol.
 explanation:
-  freesolv_origin: 'FreeSolv cites Buttery 1971 and Karl 2003. We read Buttery 1971: it gives −3.68 (gas-water partition).
-    We read Karl 2003: it gives −3.48 (gas-water partition). The same number is in Abraham 1994 and Cabani 1981,
-    older compilations (matched through Guthrie''s database). The listed uncertainty, 0.60, is FreeSolv''s placeholder
-    for a missing one.'
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -3.68 ± 0.6 kcal/mol
+    dg: -3.68
+    basis: read
+    link: ''
+    note: Cites 10.1021/jf60178a004 and 10.1016/S1387-3806(02)00927-2
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.7
+    dg: -3.68
+    basis: guthrie_database
+    link: documented
+    note: Paper not read, so its source for this compound is unknown
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -15.4 kJ/mol
+    dg: -3.68
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 2.7
+    dg: -3.68
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Buttery et al. (1971)
+  - work: Buttery et al.
+    year: 1971
+    kind: measurement
+    printed: -3.68 kcal/mol as we converted it
+    dg: -3.68
+    basis: read
+    link: documented
+    note: Table II, p. 1047
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Buttery et al. (1971). The listed uncertainty,
+    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −3.93 ± 0.45, is 0.25 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values
-    that were not read differ.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Buttery 1971 (−3.68, gas-water partition). Read, but
-    further away: Karl 2003 (−3.48, gas-water partition). Also used, but seen only in a compilation: Meynier 2003
-    (−4.57, gas-water partition). Buttery 1971 is the original source, so it is not independent support.'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −3.93 ± 0.45, is 0.25 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ. Buttery 1971 may be the original source of FreeSolv''s value, so it is not independent
+      support.'
+  measurements:
+  - id: d2
+    year: 2003
+    trust: limited
+    weight: 0.297
+    appraisal: Clean air was bubbled through a dilute solution in doubly distilled water at 22 C, and the fall of
+      the gas signal with time gave the Henry constant (p385-386). The method is absolute, because it needs only
+      the gas flow, the liquid volume and relative signals. The authors checked that bubbles reached equilibrium
+      by changing the water depth, but show this only for compounds that are far more soluble than the aromatics
+      (p387). Purity and concentration are not given, and repeats scatter by 4 to 24% depending on the compound
+      (p393).
+  - id: d3
+    year: 2003
+    trust: not assessed
+    weight: 0.346
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1971
+    trust: low
+    weight: 0.357
+    appraisal: This is mainly a discussion paper; it adds a few new headspace values at 25 C for unsaturated aldehydes
+      and pyrazines, measured as in the authors' 1969 paper (p1046-1047). A 30 min equilibration was found adequate
+      and adsorption was reduced by a heated Teflon system (p1047). The new values are given to one significant
+      figure with no uncertainty, purity, concentration or number of repeats, so they are rough. The alcohol values
+      in Table I are recalculated from Butler (1935) and are not new measurements (p1046).
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Buttery 1971 (36%), Meynier 2003 (35%) and Karl 2003 (30%). The measurements scatter more
+      than their uncertainties explain, so an extra 0.55 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −3.93 ± 0.45 kcal/mol. We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -4.119
+    - -3.641
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

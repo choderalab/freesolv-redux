@@ -178,16 +178,127 @@ rationale: FreeSolv lists -3.45 kcal/mol with a placeholder uncertainty. 3 measu
   different vapor pressure/solubility values (median -3.44) agree better with FreeSolv than with the measurements
   used, and the conflict is not explained.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -3.45 ± 0.6 kcal/mol
+    dg: -3.45
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -3.45 kcal/mol
+    dg: -3.45
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.53
+    dg: -3.45
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 2.53
+    dg: -3.45
+    basis: read
+    link: same_number
+    note: Table 1, p. 295. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -14.44 kJ/mol
+    dg: -3.45
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 2.53
+    dg: -3.45
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a vapor pressure of 0.20 mmHg and a solubility of 10^-2.44 M, both from
+      other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: FreeSolv's value is kept until more of the original papers are read, because 2 different vapor pressure/solubility
-    values (median -3.44) agree better with FreeSolv than with the measurements used, and the conflict is not explained.
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −4.49 ± 0.36. Papers we read: Altschuh 1999 (−4.67, gas-water partition);
-    Chao 2017 (−4.78, indirect cycle); Li 1993 (−3.87, indirect cycle).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: FreeSolv's value is kept until more of the original papers are read, because 2 different vapor pressure/solubility
+      values (median -3.44) agree better with FreeSolv than with the measurements used, and the conflict is not
+      explained.
+  measurements:
+  - id: d2
+    year: 2017
+    trust: limited
+    weight: 0.395
+    appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
+      disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
+      the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
+      sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
+      (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
+      compounds, with constants far above 1e-3 (p243), and pH is not reported.'
+  - id: d4
+    year: 2006
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: 0.322
+    appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873).
+  - id: d5
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1993
+    trust: good
+    weight: 0.283
+    appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
+      signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
+      other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
+      and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
+      the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
+      purity is given only as the highest available (p1446).'
+  - id: d6
+    year: 1975
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Chao 2017 (40%), Altschuh 1999 (32%) and Li 1993 (measurement) (28%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.31 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −4.49 ± 0.36 kcal/mol. We rate this result provisional, because leaving out
+      one paper moves the value by up to 0.25.'
+    robustness: provisional
+    leave_one_out:
+    - -4.733
+    - -4.29
 open_questions:
 - Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?
 provenance:

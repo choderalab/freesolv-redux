@@ -202,19 +202,159 @@ rationale: FreeSolv lists -4.02 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Martinez 2012, Souchon 2004, Zhou 1990). They range from -4.29 to -3.98 kcal/mol. The combined
   value is -4.14 ± 0.10 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
-    database). The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.02 ± 0.6 kcal/mol
+    dg: -4.02
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.02 kcal/mol
+    dg: -4.02
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 2.95
+    dg: -4.02
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 2.95
+    dg: -4.02
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its footnote gives Cabani et al. (1981) as the source
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -16.84 kJ/mol
+    dg: -4.02
+    basis: guthrie_database
+    link: documented
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 2.95
+    dg: -4.02
+    basis: read
+    link: same_number
+    note: Table IV, p. 297. Calculated from a vapor pressure of 1.306 mmHg (de Maré 1973) and a solubility of 10^-1.21
+      M (Mitchell 1964)
+  - work: de Maré; Mitchell
+    year: 1973
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Measured vapor pressures, and a measured solubility of 6.57 g/L
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   cause: Small refinement; no clear error found
   cause_confidence: shown
   assessment_heading: What is wrong with it
-  assessment: The value matches Cabani et al. (1981) and is close to several measurements, so nothing is clearly
-    wrong with it. The later measurements we read average slightly more negative. This is a small refinement. FreeSolv's
-    −4.02 is 0.12 kcal/mol too positive against the combined evidence, −4.14 ± 0.10. The 3 values used run from
-    −4.29 to −3.98, a range that includes FreeSolv's value, but most of the weight lies away from it.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Martinez 2012 (−4.29, gas-water partition, from a published data table); Souchon 2004
-    (−3.98, gas-water partition); Zhou 1990 (−4.14, gas-water partition).'
+  shortcomings:
+  - kind: Small refinement; no clear error found
+    confidence: shown
+    text: 'Both inputs are real measurements: a vapor pressure by de Maré (1973) and a solubility of 6.57 g/L by
+      Mitchell (1964). Nothing is clearly wrong. The indirect estimate is about 0.1 kcal/mol less negative than
+      the combined direct measurements, which is within its likely error.'
+  - kind: Not a gas-water measurement
+    confidence: shown
+    text: The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight
+      into it, and no uncertainty was given for either.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: 2 of the 3 measurements used are more negative than FreeSolv's −4.02. They come from 3 papers. All were
+      read in the paper, its abstract or its published data table. The combined value differs by −0.12 kcal/mol,
+      or 1.2 times its uncertainty.
+  measurements:
+  - id: d2
+    year: 2012
+    trust: not assessed
+    weight: 0.228
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d5
+    year: 2011
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 2008
+    trust: limited
+    weight: null
+    appraisal: 'The vapor above a water solution of each compound mixed with benzaldehyde was compared with a pentane
+      solution of the same mixture, so injection volumes and exact concentrations cancel out. The work was done
+      at 298 K among other temperatures, with pure chemicals, treated glass and five replicates. The scale, however,
+      is not the authors'' own: every result is multiplied by a benzaldehyde constant taken from Allen et al. (1998),
+      and the authors say its uncertainty (11% at 298 K) dominates theirs. The results are therefore good ratios
+      to benzaldehyde, not independent constants. For this compound: NOT A MEASUREMENT FROM THIS PAPER. The value
+      125 +/- 14 x 10^-5 is the reference value from Allen et al. (1998) (Table 1, footnote a, p1094). It must not
+      be counted as a second, independent result.'
+  - id: d3
+    year: 2004
+    trust: low
+    weight: 0.237
+    appraisal: 'The air-water partition coefficient was found by static headspace analysis at 25 C with different
+      ratios of gas to liquid, a method that needs no external calibration (p42-43). Purity is stated (p41). Nothing
+      else can be checked: the paper gives no vial volumes, equilibration time, concentration, number of repeats
+      or uncertainty, because the values only support a membrane extraction study. The number is therefore plausible
+      by method but has no stated error. For this compound: Purity 99% (p41). Printed to two figures, 1.2 x 10^-3,
+      with no uncertainty (p43). At so low a volatility the headspace signal changes little with the gas-to-liquid
+      ratio, so this method determines the value weakly (my reasoning; the ratios used are not given). The authors
+      report poor repeatability for benzaldehyde in the membrane experiments (p44), not in this measurement.'
+  - id: d6
+    year: 1998
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1990
+    trust: high
+    weight: 0.534
+    appraisal: 'Air was bubbled through two bottles of dilute carbonyl solution at 10 to 45 C, within 0.1 C, and
+      both phases were analyzed by liquid chromatography after conversion to hydrazones (p1864-1865). The result
+      did not depend on the number of bottles or on flow rates of 100 to 400 mL/min, wall losses were not detectable,
+      and recovery from the gas was above 98% (p1865-1866). Values average at least four runs with 5 to 10% scatter
+      (p1867), and pH 4 to 8 made no difference (p1866). Purity is not stated. The coefficients are apparent: they
+      count the hydrated form together with the free aldehyde (p1865). For this compound: Fresh water, 25 C, scatter
+      8%, at least four runs (p1867). pH had no effect from 4 to 8 (p1866). Hydration of benzaldehyde is not quantified
+      in the paper; it is generally small (general knowledge).'
+  - id: d7
+    year: 1988
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Zhou 1990 (53%), Souchon 2004 (24%) and Martinez 2012 (23%). They agree within their uncertainties.
+      Result: −4.14 ± 0.10 kcal/mol. Read but set aside: Ji 2008 (−3.96, an unresolved question). As a check that
+      played no part in the value, 3 direct measurements that we have seen only in compilations have a median of
+      −4.01. We rate this result moderate, because 1 of the 3 papers used is rated good or better, and leaving out
+      one paper moves the value by up to 0.05.'
+    robustness: moderate
+    leave_one_out:
+    - -4.185
+    - -4.094
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.

@@ -80,7 +80,9 @@ its inputs or the rules, not the YAML file.
    state or compound mix-up, so check those first.
 6. Watch for species: ionized acids and amines, and aldehydes that form hydrates in water, don't match the drawn molecule.
 7. Keep excluded measurements in the record, with the reason. **Every proposed change must also explain why and how FreeSolv went
-   wrong**, in `curation/extractions/freesolv_diagnosis.csv`, marked `shown`, `likely` or `unknown`.
+   wrong**, in `curation/extractions/freesolv_diagnosis.csv`, marked `shown`, `likely` or `unknown`, and trace the number towards
+   its original experiment in `curation/extractions/genealogy.csv`. Appraise each paper read in `curation/source_quality.csv`, from
+   its methods and never from its agreement with other values. An unread source is a reason for caution, not proof of an error.
 8. Every number copied from a paper needs a second, independent reading. Add the paper to `second_readings.csv` only after
    the two readings have been compared; until then its records say the second reading is pending.
 9. Don't mark a record as reviewed. Only a person can.

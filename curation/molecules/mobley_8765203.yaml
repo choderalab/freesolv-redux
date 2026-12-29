@@ -122,17 +122,102 @@ rationale: 'FreeSolv lists 0.68 kcal/mol with a placeholder uncertainty. 3 measu
   with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers
   to read next: Leng 2013 (10.1021/JP403603Z), Schuhfried 2015 (10.1007/S11270-015-2337-2).'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Cabani 1981, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 0.68 ± 0.6 kcal/mol
+    dg: 0.68
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 0.68 kcal/mol
+    dg: 0.68
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = -0.5
+    dg: 0.68
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: 2.85 kJ/mol
+    dg: 0.68
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = -0.5
+    dg: 0.68
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a vapor pressure of 550 mmHg and a solubility of 10^-2.03 M, both from
+      other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
+    placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read
-    use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is
-    needed. Papers to read next: Leng 2013 (10.1021/JP403603Z), Schuhfried 2015 (10.1007/S11270-015-2337-2).'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give 0.17 ± 0.16. Papers we read: Karl 2003 (0.39, gas-water partition). Seen
-    only in a compilation: Schuhfried 2015 (0.17, gas-water partition); Leng 2013 (0.10, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
+      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+      Papers to read next: Leng 2013 (10.1021/JP403603Z), Schuhfried 2015 (10.1007/S11270-015-2337-2).'
+  measurements:
+  - id: d3
+    year: 2015
+    trust: not assessed
+    weight: 0.443
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 2013
+    trust: not assessed
+    weight: 0.443
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 2011
+    trust: good
+    weight: null
+    appraisal: 'Aboard ship, the gas pressure over flowing seawater and the dissolved concentration in bottled seawater
+      were measured separately and divided (e2). Both used gas standards made by weighing, purging was shown to
+      be nearly complete for most compounds, and the 25 C values come from a fit to samples between -1 and 29 C
+      (e2-e4). The main limitation is the liquid: it was natural seawater, in which gases are less soluble than
+      in pure water, and no pure-water series was run. The two samples were also taken separately, a 30 minute gas
+      collection against a single bottle (e2).'
+  - id: d1
+    year: 2003
+    trust: limited
+    weight: 0.113
+    appraisal: Clean air was bubbled through a dilute solution in doubly distilled water at 22 C, and the fall of
+      the gas signal with time gave the Henry constant (p385-386). The method is absolute, because it needs only
+      the gas flow, the liquid volume and relative signals. The authors checked that bubbles reached equilibrium
+      by changing the water depth, but show this only for compounds that are far more soluble than the aromatics
+      (p387). Purity and concentration are not given, and repeats scatter by 4 to 24% depending on the compound
+      (p393).
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Schuhfried 2015 (44%), Leng 2013 (44%) and Karl 2003 (11%). They agree within their uncertainties.
+      Result: 0.17 ± 0.16 kcal/mol. Read but set aside: Ooki 2011 (0.73, an unresolved question). We rate this result
+      provisional, because none of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - 0.138
+    - 0.218
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

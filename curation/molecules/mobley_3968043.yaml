@@ -174,17 +174,82 @@ rationale: 'FreeSolv gives -4.70 ± 0.60 kcal/mol from Rizzo et al. (2006), whic
   than aldehydes, so the correction is expected to be small. Update of 2026-12-28: values from 2 sources were read
   in the paper or its published data table; the combined value is now -4.57 ± 0.15 kcal/mol.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.7 ± 0.6 kcal/mol
+    dg: -4.7
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.7 kcal/mol
+    dg: -4.7
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.45
+    dg: -4.71
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.45
+    dg: -4.71
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its footnote says the number is an estimate by Guthrie and Cullimore (1979)
+  trail: not_measured
+  genealogy_summary: Abraham et al. (1990) calculated this number. It is not a measurement of gas-water partitioning.
+    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −4.57 ± 0.15, is 0.13 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Hawthorne 1985 (−4.51, gas-water partition). Read,
-    but further away: O''Farrell 2010 (−5.01, gas-water partition, from a published data table). Also used, but
-    seen only in a compilation: Hovorka 2002 (−4.51, indirect cycle).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −4.57 ± 0.15, is 0.13 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d3
+    year: 2010
+    trust: not assessed
+    weight: 0.118
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d2
+    year: 2002
+    trust: not assessed
+    weight: 0.045
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1985
+    trust: good
+    weight: 0.837
+    appraisal: Air was bubbled through a 28 cm column of distilled water held at 25 +/- 0.1 C, and the constant
+      came from how fast the compound disappeared from the water, so no literature value is needed. Two air flows
+      gave nearly the same result, which supports equilibrium between the bubbles and the water. Each slope used
+      15 to 24 points with an error of 2-7%, but there were few repeat runs. The purity of the compounds, humidification
+      of the air and any correction for the water removed by sampling or evaporation are not reported; water loss
+      from a column of only 30 mL would bias the result.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Hawthorne 1985 (84%), O''Farrell 2010 (12%) and Hovorka 2002 (4%). The measurements scatter
+      more than their uncertainties explain, so an extra 0.08 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −4.57 ± 0.15 kcal/mol. We rate this result provisional, because leaving out one paper moves
+      the value by up to 0.30.'
+    robustness: provisional
+    leave_one_out:
+    - -4.879
+    - -4.515
 open_questions:
 - Find a measured hydration (gem-diol) equilibrium constant for cyclopentanone (Wiberg, Morgan & Maltz 1994, J.
   Am. Chem. Soc., is a likely source) and confirm that the correction is negligible.

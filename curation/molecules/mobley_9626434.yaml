@@ -50,14 +50,52 @@ flags: []
 rationale: FreeSolv lists -6.69 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
   in the original paper (Johanson 1988). The combined value is -6.49 ± 0.36 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -6.69 ± 0.6 kcal/mol
+    dg: -6.69
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 4.91 log(M/M)
+    dg: -6.7
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: 'The combined evidence, −6.49 ± 0.36, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept
-    and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Johanson 1988 (−6.49, gas-water partition).'
+  shortcomings:
+  - kind: Difference too small or uncertain to act on
+    confidence: shown
+    text: 'The combined evidence, −6.49 ± 0.36, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+  measurements:
+  - id: d1
+    year: 1988
+    trust: good
+    weight: 1.0
+    appraisal: 'A known amount of compound was added to 2 mL of saline in a sealed vial at 37 C, and the vapor was
+      measured against standards the authors prepared themselves, so the number is independent of the literature.
+      Five replicates agreed to about 6%, and the signal was stable from 20 min to at least 7 h, which supports
+      equilibrium. The experiment does not match the wanted conditions: it was run only at 37 C, 12 C too warm,
+      and in 0.3 M sodium chloride, not pure water. The paper gives neither a temperature slope nor a salt correction,
+      so both must come from elsewhere.'
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −6.49 ± 0.36 kcal/mol. We rate this result
+      provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -6.492
+    - -6.492
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

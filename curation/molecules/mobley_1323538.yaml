@@ -49,19 +49,74 @@ flags: []
 rationale: FreeSolv lists -7.50 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Wolfenden
   1983). The combined value is -7.95 ± 0.15 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Abraham et al. (1990), but its own note says the paper was used for the uncertainty.
-    The value matches Mobley et al. (2007), a simulation paper that lists it to one decimal. The listed uncertainty,
-    0.20, is the paper's suggested error for transfer from water to hexadecane, not for hydration.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -7.5 ± 0.2 kcal/mol
+    dg: -7.5
+    basis: read
+    link: ''
+    note: Cites Abraham et al. (1990)
+  - work: Mobley et al.
+    year: 2007
+    kind: reuse
+    printed: -7.5 kcal/mol
+    dg: -7.5
+    basis: guthrie_database
+    link: same_number
+    note: Simulation paper; lists one decimal
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: −7.54 kcal/mol after conversion
+    dg: null
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham et al. (1994). We found no original experiment, method or measurement
+    conditions behind the number. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer
+    from water to hexadecane, not for hydration.
   cause: Source of FreeSolv's number not found
   cause_confidence: likely
   assessment_heading: What is wrong with it
-  assessment: Abraham et al. (1994) lists −7.54, and Mobley et al. (2007) rounds it to −7.5. Our copy of the cited
-    paper, Abraham et al. (1990), has no triethyl phosphate entry. The only measurement we found is Wolfenden's
-    (1983), which gives −7.95; we could not trace −7.54 to any experiment. FreeSolv's −7.50 is 0.45 kcal/mol too
-    positive against the combined evidence, −7.95 ± 0.15.
-  evidence_heading: What supports the new value
-  evidence: 'Papers we read: Wolfenden 1983 (−7.95, gas-water partition). This is the only paper behind the new
-    value that we have read, so treat the value as provisional.'
+  shortcomings:
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: Source of FreeSolv's number not found
+    confidence: likely
+    text: Abraham et al. (1994) lists −7.54, and Mobley et al. (2007) rounds it to −7.5. Our copy of the cited paper,
+      Abraham et al. (1990), has no triethyl phosphate entry. The only measurement we found is Wolfenden's (1983),
+      which gives −7.95; we could not trace −7.54 to any experiment.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: The one measurement used is more negative than FreeSolv's −7.50. The combined value differs by −0.45 kcal/mol,
+      or 3.0 times its uncertainty.
+  measurements:
+  - id: d1
+    year: 1983
+    trust: limited
+    weight: 1.0
+    appraisal: 'Water-saturated nitrogen was passed through a solution of radioactively labeled ester, and the ester
+      carried over was trapped in water and counted. The label makes a very small vapor concentration measurable,
+      and the authors confirmed that the trapped material was the intact ester and not a volatile impurity. No repeats,
+      uncertainty or flow-rate test are reported, so incomplete saturation of the gas cannot be excluded; it would
+      make the vapor/water ratio too low. The solution contained 0.3 M KCl, and the paper contradicts itself on
+      temperature: 25 C in the text, 20 C in the table title. For this compound: Vapor/water ratio 1.5e-6 (Table
+      I, p1029), one value with two significant figures and no uncertainty. The Methods text gives 25 C for vapor
+      measurements (p1030) and is more specific than the table title (20 C), which appears to describe the solvent-solvent
+      experiments; 25 C is likely but not certain. The 0.3 M salt probably raises the ratio slightly compared with
+      pure water; no correction was made.'
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −7.95 ± 0.15 kcal/mol. We rate this result
+      provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -7.945
+    - -7.945
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

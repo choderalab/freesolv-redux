@@ -106,17 +106,95 @@ rationale: 'FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 2 mea
   methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
   Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -10.64 ± 0.6 kcal/mol
+    dg: -10.64
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -10.64 kcal/mol
+    dg: -10.64
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 7.81
+    dg: -10.65
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 7.81
+    dg: -10.65
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Parsons et al. (1972) as the source
+  - work: Parsons et al.
+    year: 1972
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Not read for this compound
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Parsons et al. (1972), which we have not read. We can't yet check how the
+    number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read
-    use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is
-    needed. Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −7.25 ± 1.97. Papers we read: Chao 2017 (−6.19, indirect cycle). Seen
-    only in a compilation: Guo 2007 (−8.33, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
+      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+      Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).'
+  measurements:
+  - id: d1
+    year: 2017
+    trust: limited
+    weight: 0.504
+    appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
+      disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
+      the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
+      sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
+      (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
+      compounds, with constants far above 1e-3 (p243), and pH is not reported.'
+  - id: d3
+    year: 2007
+    trust: not assessed
+    weight: 0.496
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 1993
+    trust: low
+    weight: null
+    appraisal: Phenol was measured with a stripping column, but this paper is mostly about motor exhaust and gives
+      no experimental details for the Henry constants, referring instead to a Ph.D. thesis. Purity, pH, gas flow,
+      concentrations, equilibrium tests, losses, repeats and uncertainty are all missing. The value is for 20 C,
+      with a second one at 30 C given only as a rounded logarithm. It is a genuine measurement, but how far it can
+      be trusted cannot be judged without the thesis.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Chao 2017 (50%) and Guo 2007 (50%). The measurements scatter more than their uncertainties
+      explain, so an extra 1.48 kcal/mol was allowed for each and the final uncertainty is wider. Result: −7.25
+      ± 1.97 kcal/mol. Read but set aside: Tremp 1993 (−8.29, an unresolved question). We rate this result provisional,
+      because none of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -8.33
+    - -6.19
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

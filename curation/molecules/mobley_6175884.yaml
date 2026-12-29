@@ -72,15 +72,61 @@ flags: []
 rationale: FreeSolv lists -4.27 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
   in the original paper (Ji 2008). They range from -4.20 to -4.17 kcal/mol. The combined value is -4.18 ± 0.28 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.27 ± 0.6 kcal/mol
+    dg: -4.27
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 3.13 log(M/M)
+    dg: -4.27
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −4.18 ± 0.28, is 0.09 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Ji 2008 (−4.20, gas-water partition). Also used, but
-    seen only in a compilation: Wu 2022 (−4.17, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −4.18 ± 0.28, is 0.09 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d2
+    year: 2022
+    trust: not assessed
+    weight: 0.729
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 2008
+    trust: limited
+    weight: 0.271
+    appraisal: 'The vapor above a water solution of each compound mixed with benzaldehyde was compared with a pentane
+      solution of the same mixture, so injection volumes and exact concentrations cancel out. The work was done
+      at 298 K among other temperatures, with pure chemicals, treated glass and five replicates. The scale, however,
+      is not the authors'' own: every result is multiplied by a benzaldehyde constant taken from Allen et al. (1998),
+      and the authors say its uncertainty (11% at 298 K) dominates theirs. The results are therefore good ratios
+      to benzaldehyde, not independent constants.'
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Wu 2022 (indoor) (73%) and Ji 2008 (27%). They agree within their uncertainties. Result:
+      −4.18 ± 0.28 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate
+      good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -4.203
+    - -4.171
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

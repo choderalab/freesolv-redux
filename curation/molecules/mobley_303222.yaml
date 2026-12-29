@@ -96,16 +96,90 @@ rationale: FreeSolv lists 1.32 kcal/mol with a placeholder uncertainty. 3 measur
   in the original paper (McAuliffe 1966). They range from 1.19 to 1.28 kcal/mol. The combined value is 1.24 ± 0.10
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). We
-    have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: 1.32 ± 0.6 kcal/mol
+    dg: 1.32
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: 1.32 kcal/mol
+    dg: 1.32
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = -0.97
+    dg: 1.32
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = -0.97
+    dg: 1.32
+    basis: read
+    link: same_number
+    note: Table 1, p. 292. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, 1.24 ± 0.10, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and
-    only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: McAuliffe 1966 (1.28, gas-water partition). Also used,
-    but seen only in a compilation: Maassen 1995 (1.19, gas-water partition); Reichl 1995 (1.19, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, 1.24 ± 0.10, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes.
+  measurements:
+  - id: d2
+    year: 1995
+    trust: not assessed
+    weight: 0.19
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1995
+    trust: not assessed
+    weight: 0.19
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1966
+    trust: good
+    weight: 0.619
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are McAuliffe 1966 (62%), Maassen 1995 (19%) and Reichl 1995 (korrelierung) (19%). They agree
+      within their uncertainties. Result: 1.24 ± 0.10 kcal/mol. We rate this result provisional, because only one
+      of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - 1.191
+    - 1.257
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

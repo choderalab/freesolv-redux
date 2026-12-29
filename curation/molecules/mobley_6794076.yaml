@@ -18,16 +18,38 @@ rationale: 'FreeSolv lists -7.62 kcal/mol with a placeholder uncertainty. No mea
   measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has
   to trace that number to its source or measure the compound.'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -7.62 ± 0.6 kcal/mol
+    dg: -7.62
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 5.59 log(M/M)
+    dg: -7.63
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv''s
-    value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers,
-    then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and the
-    open literature. To settle it, someone has to trace that number to its source or measure the compound.'
-  evidence_heading: What we have found so far
-  evidence: No measured value could be used.
+  shortcomings:
+  - kind: No usable measurement
+    confidence: shown
+    text: 'No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv''s
+      value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers,
+      then Sander) without saying where it was measured. Searched: Sander (2023), GuthrieSolv, NIST ThermoML and
+      the open literature. To settle it, someone has to trace that number to its source or measure the compound.'
+  measurements: []
+  synthesis: null
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

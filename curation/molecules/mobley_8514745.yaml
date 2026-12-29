@@ -158,17 +158,98 @@ rationale: FreeSolv lists -2.51 kcal/mol with a placeholder uncertainty. 2 measu
   -2.96 to -2.26 kcal/mol. The combined value is -2.62 ± 0.65 kcal/mol. FreeSolv's value is kept until more of the
   original papers are read, because the measurements disagree too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    measurement by Kieckbusch 1979 gave nearly the same number, so FreeSolv's value may go back to it. The listed
-    uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -2.51 ± 0.6 kcal/mol
+    dg: -2.51
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.51 kcal/mol
+    dg: -2.51
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 1.84
+    dg: -2.51
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 1.84
+    dg: -2.51
+    basis: read
+    link: same_number
+    note: Table 1, p. 293. Its table note gives Abraham; Abraham and Matteoli (1984) as the source
+  - work: Abraham; Abraham and Matteoli
+    year: 1984
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    note: Papers of 1984 and 1988 on series of solutes; not read
+  trail: no_experiment
+  genealogy_summary: The trail ends at Abraham; Abraham and Matteoli (1984). We found no original experiment, method
+    or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
   assessment_heading: Why it is not settled yet
-  assessment: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
-    too much (combined uncertainty above 0.6 kcal/mol).
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −2.62 ± 0.65. Papers we read: Kaneko 1994 (−2.26, gas-water partition);
-    NIST Thermodynamics Research Center. ThermoML archive 2020 (−2.96, vapor pressure and solubility, from a published
-    data table).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol).
+  measurements:
+  - id: d3
+    year: 2020
+    trust: not assessed
+    weight: 0.509
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d2
+    year: 2003
+    trust: not rated
+    weight: null
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d1
+    year: 1994
+    trust: not rated
+    weight: 0.491
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d4
+    year: 1987
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1979
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are NIST Thermodynamics Research Center. ThermoML archive 2020 (51%) and Kaneko 1994 (49%).
+      The measurements scatter more than their uncertainties explain, so an extra 0.35 kcal/mol was allowed for
+      each and the final uncertainty is wider. Result: −2.62 ± 0.65 kcal/mol. Read but set aside: Meynier 2003 (−3.60,
+      an unresolved question). We rate this result provisional, because none of the papers used has a method we
+      rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.965
+    - -2.259
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

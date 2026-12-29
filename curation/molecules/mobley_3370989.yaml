@@ -96,15 +96,81 @@ rationale: FreeSolv lists -0.11 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Zheng 1997). They range from -0.13 to -0.12 kcal/mol. The combined value is -0.12 ± 0.10
   kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Cabani 1981, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -0.11 ± 0.6 kcal/mol
+    dg: -0.11
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -0.11 kcal/mol
+    dg: -0.11
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Cabani et al.
+    year: 1981
+    kind: compilation
+    printed: -0.46 kJ/mol
+    dg: -0.11
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 0.08
+    dg: -0.11
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Calculated from a solubility of 10^-1.31 M at 1 atm, taken from other publications
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
+    it from a gas solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −0.12 ± 0.10, is 0.01 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Zheng 1997 (−0.12, gas-water partition). Also used,
-    but seen only in a compilation: Maassen 1995 (−0.13, gas-water partition); Reichl 1995 (−0.12, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −0.12 ± 0.10, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d1
+    year: 1997
+    trust: good
+    weight: 0.619
+    appraisal: Pure gas was absorbed into degassed, deionised water in an evacuated, stirred cell, and the dissolved
+      amount was worked out from pressure, volume and temperature (p198-200). The method is absolute, gas purity
+      was checked, temperature is known to 0.1 K, and the apparatus was tested with carbon dioxide (p198-201). Each
+      temperature has only two runs, at nearly the same pressure, and neither the equilibration time nor a leak
+      test is reported. No run was made at 25 C, so that value is interpolated between 5 and 35 C.
+  - id: d2
+    year: 1995
+    trust: not assessed
+    weight: 0.19
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d3
+    year: 1995
+    trust: not assessed
+    weight: 0.19
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Zheng 1997 (62%), Maassen 1995 (19%) and Reichl 1995 (korrelierung) (19%). They agree
+      within their uncertainties. Result: −0.12 ± 0.10 kcal/mol. We rate this result provisional, because only one
+      of the papers used was read.'
+    robustness: provisional
+    leave_one_out:
+    - -0.121
+    - -0.118
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

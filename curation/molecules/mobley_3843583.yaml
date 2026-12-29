@@ -79,18 +79,66 @@ rationale: FreeSolv lists -7.28 kcal/mol with a placeholder uncertainty. 2 measu
   Data Bank 2015), which repeat or derive numbers from other work, so the original measurements have to be identified
   first.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -7.28 ± 0.6 kcal/mol
+    dg: -7.28
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 5.34 log(M/M)
+    dg: -7.29
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why it is not settled yet
-  assessment: FreeSolv's value is kept until more of the original papers are read, because the only papers read
-    use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is
-    needed. The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB Hazardous
-    Substances Data Bank 2015), which repeat or derive numbers from other work, so the original measurements have
-    to be identified first.
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −7.06 ± 1.13. Papers we read: Altschuh 1999 (−7.64, gas-water partition).
-    Seen only in a compilation: HSDB Hazardous Substances Data Bank 2015 (−6.43, vapor pressure and solubility).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
+      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+      The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB Hazardous Substances
+      Data Bank 2015), which repeat or derive numbers from other work, so the original measurements have to be identified
+      first.
+  measurements:
+  - id: d2
+    year: 2015
+    trust: not assessed
+    weight: 0.485
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: 0.515
+    appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
+      both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
+      (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
+      (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
+      aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
+      stated, and the equilibrium test is only cited (p1873).
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Altschuh 1999 (52%) and HSDB Hazardous Substances Data Bank 2015 (substances) (48%). The
+      measurements scatter more than their uncertainties explain, so an extra 0.79 kcal/mol was allowed for each
+      and the final uncertainty is wider. Result: −7.06 ± 1.13 kcal/mol. A further 0.20 was added for an error shared
+      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
+      of the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -7.643
+    - -6.434
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -169,17 +169,115 @@ rationale: FreeSolv lists -4.62 kcal/mol with a placeholder uncertainty. 3 measu
   in the original paper (Butler 1935, Fenclová 2007, Rytting 1978). They range from -4.62 to -4.60 kcal/mol. The
   combined value is -4.61 ± 0.10 kcal/mol.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
-    same number is in Abraham 1994 and Abraham 1990, older compilations (matched through Guthrie's database). The
-    measurements by Butler 1935 and Rytting 1978 gave nearly the same number, so FreeSolv's value may go back to
-    one of them. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.62 ± 0.6 kcal/mol
+    dg: -4.62
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -4.62 kcal/mol
+    dg: -4.62
+    basis: guthrie_database
+    link: documented
+    note: Solvation-model paper; reused published values
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 3.39
+    dg: -4.62
+    basis: guthrie_database
+    link: same_number
+    note: Paper not read, so its source for this compound is unknown
+  - work: Abraham et al.
+    year: 1990
+    kind: compilation
+    printed: log L = 3.39
+    dg: -4.62
+    basis: read
+    link: same_number
+    note: Table 1, p. 294. Its footnote gives Rytting et al. (1978) as the source
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = 3.38
+    dg: -4.61
+    basis: read
+    link: same_number
+    note: Table IV, p. 296. Taken directly from Butler, Ramchandani and Thomson (1935)
+  - work: Butler, Ramchandani and Thomson
+    year: 1935
+    kind: measurement
+    printed: -4.61 kcal/mol as we converted it
+    dg: -4.61
+    basis: read
+    link: documented
+    note: Table IV, p. 283
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Butler, Ramchandani and Thomson (1935). The listed
+    uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −4.61 ± 0.10, is 0.01 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Butler 1935 (−4.61, gas-water partition); Fenclová
-    2007 (−4.60, gas-water partition, from a published data table); Rytting 1978 (−4.62, gas-water partition). Butler
-    1935 and Rytting 1978 are the original source, so they are not independent support.'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −4.61 ± 0.10, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Butler 1935 (hydration) and Rytting 1978 may be the original source of FreeSolv's
+      value, so it is not independent support.
+  measurements:
+  - id: d2
+    year: 2007
+    trust: not assessed
+    weight: 0.529
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d3
+    year: 1997
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Welke 1998, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 1985
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 1978
+    trust: limited
+    weight: 0.235
+    appraisal: 'Alcohols and amines in dilute water were equilibrated in stoppered vials at 25 +/- 0.05 C and the
+      vapor was analyzed by gas chromatography (p615-616). Purity was at least 99.5%, and the amines were kept neutral
+      with 0.01 N sodium hydroxide. No scatter, number of repeats or vapor calibration is given, and the data behind
+      the equilibration time are not shown (p616), so the error of the values cannot be judged from the paper. The
+      alkane values are not measurements: they combine McAuliffe''s solubilities with literature vapor pressures
+      (p616-617).'
+  - id: d1
+    year: 1935
+    trust: limited
+    weight: 0.235
+    appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
+      at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
+      carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
+      concordant determinations were made, with a spread of up to about 10%, or 40 cal/mol (p283-284). For the higher
+      alcohols the values were calculated from vapor pressure and solubility instead, and several of those vapor
+      pressures were extrapolated to 25 C (p282-283). The water, losses and a check on a known substance are not
+      described.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Fenclová 2007 (53%), Rytting 1978 (24%) and Butler 1935 (hydration) (24%). They agree
+      within their uncertainties. Result: −4.61 ± 0.10 kcal/mol. We rate this result provisional, because none of
+      the papers used has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -4.613
+    - -4.605
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

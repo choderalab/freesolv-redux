@@ -156,15 +156,86 @@ rationale: FreeSolv lists -4.58 kcal/mol with a placeholder uncertainty. 2 measu
   in the original paper (Harrison 2002, Muller 2001). They range from -4.53 to -4.50 kcal/mol. The combined value
   is -4.51 ± 0.13 kcal/mol. 1 value far from the rest was set aside.
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -4.58 ± 0.6 kcal/mol
+    dg: -4.58
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 3.36 log(M/M)
+    dg: -4.58
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why the value is kept
-  assessment: The combined evidence, −4.51 ± 0.13, is 0.07 kcal/mol from FreeSolv's value, so the value is kept
-    and only its uncertainty changes.
-  evidence_heading: What supports FreeSolv's value
-  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Harrison 2002 (−4.53, gas-water partition); Muller
-    2001 (−4.50, gas-water partition).'
+  shortcomings:
+  - kind: Evidence agrees with FreeSolv
+    confidence: shown
+    text: The combined evidence, −4.51 ± 0.13, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
+  measurements:
+  - id: d1
+    year: 2017
+    trust: limited
+    weight: null
+    appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
+      disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
+      the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
+      sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
+      (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
+      compounds, with constants far above 1e-3 (p243), and pH is not reported.'
+  - id: d5
+    year: 2007
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d2
+    year: 2002
+    trust: good
+    weight: 0.5
+    appraisal: Helium was bubbled through a phenol solution and the slow loss of phenol from the water was followed
+      by its UV absorbance. The rate was measured at ten or more water depths, which allowed the authors to correct
+      for bubbles leaving before reaching equilibrium instead of assuming that they did. The gas flow was calibrated,
+      the gas was humidified, and the value was measured at 298 K itself, with five other temperatures in support.
+      The limits are that the purity of the phenol and the temperature tolerance are not given, and that the quoted
+      interval covers only the statistical fit.
+  - id: d3
+    year: 2001
+    trust: not rated
+    weight: 0.5
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d4
+    year: 1993
+    trust: low
+    weight: null
+    appraisal: Phenol was measured with a stripping column, but this paper is mostly about motor exhaust and gives
+      no experimental details for the Henry constants, referring instead to a Ph.D. thesis. Purity, pH, gas flow,
+      concentrations, equilibrium tests, losses, repeats and uncertainty are all missing. The value is for 20 C,
+      with a second one at 30 C given only as a rounded logarithm. It is a genuine measurement, but how far it can
+      be trusted cannot be judged without the thesis.
+  synthesis:
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Harrison 2002 (50%) and Muller 2001 (50%). They agree within their uncertainties. Result:
+      −4.51 ± 0.13 kcal/mol. Read but set aside: Chao 2017 (−5.99, an unresolved question); Tremp 1993 (−4.26, an
+      unresolved question). We rate this result moderate, because 1 of the 2 papers used is rated good or better,
+      and leaving out one paper moves the value by up to 0.02.'
+    robustness: moderate
+    leave_one_out:
+    - -4.531
+    - -4.495
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

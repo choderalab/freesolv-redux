@@ -100,17 +100,65 @@ rationale: 'FreeSolv lists -1.34 kcal/mol with a placeholder uncertainty. 3 meas
   methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
   Papers to read next: McPhedran 2013 (10.1016/j.chemosphere.2012.12.017), Oliver 1985 (10.1016/0045-6535(85)90029-3).'
 explanation:
-  freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
+  genealogy:
+  - work: FreeSolv
+    year: 2017
+    kind: freesolv
+    printed: -1.34 ± 0.6 kcal/mol
+    dg: -1.34
+    basis: read
+    link: ''
+    note: Cites Rizzo et al. (2006)
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: 0.98 log(M/M)
+    dg: -1.34
+    basis: guthrie_database
+    link: same_number
+    note: Lists the same number
+  trail: no_experiment
+  genealogy_summary: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
-    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
+    the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read
-    use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is
-    needed. Papers to read next: McPhedran 2013 (10.1016/j.chemosphere.2012.12.017), Oliver 1985 (10.1016/0045-6535(85)90029-3).'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −1.92 ± 0.27. Papers we read: Lee 2012 (−1.65, indirect cycle, from a
-    published data table). Seen only in a compilation: McPhedran 2013 (−2.25, gas-water partition); Oliver 1985
-    (−1.73, gas-water partition).'
+  shortcomings:
+  - kind: Original papers still to be read
+    confidence: shown
+    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
+      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+      Papers to read next: McPhedran 2013 (10.1016/j.chemosphere.2012.12.017), Oliver 1985 (10.1016/0045-6535(85)90029-3).'
+  measurements:
+  - id: d2
+    year: 2013
+    trust: not assessed
+    weight: 0.405
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 2012
+    trust: not assessed
+    weight: 0.263
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d3
+    year: 1985
+    trust: not assessed
+    weight: 0.332
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are McPhedran 2013 (40%), Oliver 1985 (33%) and Lee 2012 (26%). The measurements scatter more
+      than their uncertainties explain, so an extra 0.27 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −1.92 ± 0.27 kcal/mol. We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
+    robustness: provisional
+    leave_one_out:
+    - -2.012
+    - -1.701
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
