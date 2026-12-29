@@ -139,23 +139,47 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tremp1993phenols.csv.
   exclusion: pending
+- id: d6
+  source: wolfenden1987cooperativity
+  via: null
+  location: Table II, p. 464
+  method: direct_partition
+  tier: A
+  reported: vapor/water distribution coefficient 0.00023 at 20 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00023
+    T_K: 293.15
+  dg: -4.755
+  sigma: 0.212
+  used: true
+  reason: Read in the paper. Dynamic vapor pressure method at 20 C, moved to 25 C with a typical entropy of hydration.
+    The result did not change with concentration (0.5-10 mM).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/wolfenden1987cooperativity.csv.
 consensus:
-  value: -4.595
-  sigma: 0.135
+  value: -4.611
+  sigma: 0.099
   method: random_effects_hk
-  birge_ratio: 1.436
-  tau: 0.117
+  birge_ratio: 1.264
+  tau: 0.099
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
+  n: 4
 decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -4.58 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Guo 2007, Harrison 2002, Muller 2001). They range from -4.85 to -4.50 kcal/mol. The combined
-  value is -4.59 ± 0.14 kcal/mol. 1 value far from the rest was set aside.
+rationale: FreeSolv lists -4.58 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Guo 2007, Harrison 2002, Muller 2001, Wolfenden 1987). They range from -4.85 to -4.50 kcal/mol.
+  The combined value is -4.61 ± 0.10 kcal/mol. 1 value far from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -189,7 +213,7 @@ explanation:
     - abraham1994hydrogen
     note: 'Table 4, p. 1785. Not a gas-water measurement: Table 3 calculates it from a water-alkane partition coefficient
       and a gas-hexadecane one'
-  - work: Abraham et al.; Leahy et al.
+  - work: Abraham et al.
     year: 1994
     kind: inputs
     printed: ''
@@ -198,8 +222,8 @@ explanation:
     link: documented
     sources:
     - abraham1994partitioning
-    - leahy1992model
-    note: Named as the sources of the partition coefficients
+    note: Named, with Leahy 1992, as the source of the partition coefficients. Leahy 1992, which we read, does not
+      list this compound
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
@@ -207,7 +231,7 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.59 ± 0.14, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.61 ± 0.10, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d1
@@ -223,7 +247,7 @@ explanation:
   - id: d2
     year: 2007
     trust: limited
-    weight: 0.247
+    weight: 0.206
     appraisal: 'Nitrogen was bubbled through half a liter of dilute solution for hours to days, and Henry''s constant
       was taken from the slow fall of the aqueous concentration (p438-439). The method is absolute, purities are
       99% or better, and for 2-nitrophenol the result did not depend on liquid depth (p439). For the less volatile
@@ -235,7 +259,7 @@ explanation:
   - id: d3
     year: 2002
     trust: good
-    weight: 0.377
+    weight: 0.336
     appraisal: Helium was bubbled through a phenol solution and the slow loss of phenol from the water was followed
       by its UV absorbance. The rate was measured at ten or more water depths, which allowed the authors to correct
       for bubbles leaving before reaching equilibrium instead of assuming that they did. The gas flow was calibrated,
@@ -245,7 +269,7 @@ explanation:
   - id: d4
     year: 2001
     trust: not rated
-    weight: 0.377
+    weight: 0.336
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d5
     year: 1993
@@ -256,24 +280,32 @@ explanation:
       concentrations, equilibrium tests, losses, repeats and uncertainty are all missing. The value is for 20 C,
       with a second one at 30 C given only as a rounded logarithm. It is a genuine measurement, but how far it can
       be trusted cannot be judged without the thesis.
+  - id: d6
+    year: 1987
+    trust: limited
+    weight: 0.122
+    appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
+      with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
+      enthalpy.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Harrison 2002 (38%), Muller 2001 (38%) and Guo 2007 (25%). The measurements scatter more
-      than their uncertainties explain, so an extra 0.12 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −4.59 ± 0.14 kcal/mol. Read but set aside: Chao 2017 (−5.99, an unresolved question); Tremp
-      1993 (−4.26, an unresolved question). We rate this result moderate, because 1 of the 3 papers used is rated
-      good or better, and leaving out one paper moves the value by up to 0.08.'
+      largest weights are Harrison 2002 (34%), Muller 2001 (34%) and Guo 2007 (21%). The measurements scatter more
+      than their uncertainties explain, so an extra 0.10 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −4.61 ± 0.10 kcal/mol. Read but set aside: Chao 2017 (−5.99, an unresolved question); Tremp
+      1993 (−4.26, an unresolved question). We rate this result moderate, because 1 of the 4 papers used is rated
+      good or better, and leaving out one paper moves the value by up to 0.07.'
     robustness: moderate
     leave_one_out:
-    - -4.669
-    - -4.513
+    - -4.677
+    - -4.537
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Chao 2017: chao2017henry
     Guo 2007: guo2007henry
     Harrison 2002: harrison2002experimentally
+    Leahy 1992: leahy1992model
     Muller 2001: muller2001henry
     Rizzo 2006: rizzo2006estimation
     Tremp 1993: tremp1993phenols

@@ -268,11 +268,11 @@ explanation:
     kind: reuse
     printed: -0.9 kcal/mol
     dg: -0.9
-    basis: guthrie_database
+    basis: read
     link: documented
     sources:
     - rizzo2006estimation
-    note: Solvation-model paper; reused published values
+    note: Table S1, no. 277. Reused for testing a solvation model; credits Abraham 1990
   - work: Abraham et al.
     year: 1994
     kind: compilation
@@ -283,31 +283,52 @@ explanation:
     sources:
     - abraham1994hydrogen
     note: Table 4, p. 1784. Calculated in Table 1 from a solubility and a vapor pressure, both from other publications
-  - work: Amidon and Anik; Mackay and Shiu; Stephenson and Malanowski
-    year: 1987
+  - work: Mackay and Shiu
+    year: 1981
+    kind: inputs
+    printed: 97.0 and 48.2 g/m³; 0.328 kPa
+    dg: null
+    basis: read
+    link: documented
+    sources:
+    - mackay1981critical
+    note: Table 9, p. 1187. Two published solubilities that differ by a factor of two. The 72.4 g/m³ Abraham used
+      is their average
+  - work: Andrews and Keefer
+    year: 1950
+    kind: inputs
+    printed: 9.7 × 10⁻³ g per 100 cc
+    dg: null
+    basis: read
+    link: documented
+    sources:
+    - andrews1950solubility
+    note: Table I, p. 5035, at 25 °C, which is 97 g/m³. Extraction into hexane and ultraviolet absorption. The value
+      is a by-product of a study of silver complexes and has no error
+  - work: Sutton and Calder
+    year: 1975
     kind: inputs
     printed: ''
     dg: null
     basis: cited
     link: documented
     sources:
-    - amidon1981application
-    - mackay1981critical
-    - stephenson1987handbook
-    note: Named as the sources of the solubility, 10^-3.22 M, and of the vapor pressure, a handbook
+    - sutton1975solubility
+    note: Named as the source of the solubility 48.2 g/m³
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Abraham 1994a calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
-  cause: Indirect estimate from vapor pressure and solubility
+  cause: Average of two solubilities that differ by a factor of two
   cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Indirect estimate from vapor pressure and solubility
+  - kind: Average of two solubilities that differ by a factor of two
     confidence: shown
-    text: 'Abraham 1994a (Table 1) calculated the number from a published solubility, 10^-3.22 M, and a handbook
-      vapor pressure; it is not a gas-water measurement. Abraham 1990 had listed −0.68, so the authors'' own two
-      values differ by 0.22 kcal/mol. The later measurements average between them: most give −0.69 to −0.85.'
+    text: 'Abraham 1994a (Table 1) divided a vapor pressure by a solubility of 72.4 g/m³. That is the average of
+      the two values in Table 9 of Mackay 1981: 97.0 g/m³ from Andrews 1950 and 48.2 g/m³ from Sutton 1975. Which
+      of the two is chosen changes the result by 0.41 kcal/mol. The later gas-water measurements lie between them,
+      mostly from −0.69 to −0.85.'
   - kind: The measurements shift it slightly
     confidence: shown
     text: '5 of the 6 measurements used are more positive than FreeSolv''s −0.90, and the combined value differs
@@ -418,13 +439,16 @@ explanation:
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
+    Andrews 1950: andrews1950solubility
     Ashworth 1988: ashworth1988air
     Karl 2003: karl2003dynamic
     Kondoh 1997: kondoh1997optimization
     Li 1993a: li1993measurement
     Li 1993b: li1993stripping
+    Mackay 1981: mackay1981critical
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Sutton 1975: sutton1975solubility
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

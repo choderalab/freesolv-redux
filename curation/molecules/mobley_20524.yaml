@@ -163,6 +163,33 @@ determinations:
     note: See extractions/parsons1971effect.csv.
   exclusion: physical
 - id: d7
+  source: sheikheldin2001henry
+  via: null
+  location: Table 2, p. 180
+  method: direct_partition
+  tier: A
+  reported: HLC = 2.20 +/- 0.58 x 10^-5 (gas/water) at 20 C, 90% interval
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 2.2e-05
+    T_K: 293.15
+    rel_sigma: 0.1603
+    compiler_rel_sigma: 0.15
+    dlnH_dinvT_K: 6100.0
+  dg: -6.157
+  sigma: 0.093
+  used: true
+  reason: Read in the paper. Static equilibrium in a closed bottle; the gas-phase amount is found from the loss
+    of solute from the water. Measured at 20 C and brought to 25 C with the median of the listed temperature slopes.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/sheikheldin2001henry.csv.
+- id: d8
   source: tabai1997activity
   via: null
   location: Table 3, p. 1149
@@ -205,7 +232,7 @@ determinations:
     by: read from the page image, then checked by script against the text of the PDF
     date: '2026-12-28'
     note: See extractions/tabai1997activity.csv.
-- id: d8
+- id: d9
   source: tremp1993phenols
   via: null
   location: Table 2, p. 118
@@ -229,7 +256,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/tremp1993phenols.csv.
-- id: d9
+- id: d10
   source: feigenbrugel2004henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -244,31 +271,7 @@ determinations:
   dg: -5.73
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d10
-  source: sheikheldin2001henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.9E+01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 19.0
-    T_K: 298.15
-  dg: -6.375
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -292,7 +295,7 @@ determinations:
   dg: -5.481
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -316,7 +319,7 @@ determinations:
   dg: -6.309
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -340,7 +343,7 @@ determinations:
   dg: -5.832
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -350,22 +353,22 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -6.402
-  sigma: 0.119
+  value: -6.356
+  sigma: 0.109
   method: random_effects_hk
-  birge_ratio: 1.668
-  tau: 0.2
+  birge_ratio: 1.826
+  tau: 0.21
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 6
+  n: 7
 decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.60 kcal/mol. 6 measurements were used, 6 of them read in the original paper (Dohnal
-  1995, Guo 2007, Harrison 2002, Ji 2008, Tabai 1997, Tremp 1993). They range from -6.67 to -6.01 kcal/mol. The
-  combined value is -6.40 ± 0.12 kcal/mol.
+rationale: FreeSolv lists -6.60 kcal/mol. 7 measurements were used, 7 of them read in the original paper (Dohnal
+  1995, Guo 2007, Harrison 2002, Ji 2008, Sheikheldin 2001, Tabai 1997, Tremp 1993). They range from -6.67 to -6.01
+  kcal/mol. The combined value is -6.36 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -383,11 +386,12 @@ explanation:
     kind: reuse
     printed: -6.6 kcal/mol
     dg: -6.6
-    basis: guthrie_database
+    basis: read
     link: same_number
     sources:
     - mobley2007comparison
-    note: Simulation paper; lists one decimal
+    note: Fig. 2, p. 2248, plots the value. The molecules were taken from Bordner 2002, the likely source of the
+      number
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -412,13 +416,14 @@ explanation:
   - work: Hill and Malisoff
     year: 1926
     kind: inputs
-    printed: ''
+    printed: about 8.5% phenol by weight at 25 °C
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - hill1926mutual
-    note: Named as the source of the solubility
+    note: Fig. 1, p. 923. Measured from the volumes of the two liquid layers. The solution is in equilibrium with
+      water-rich liquid phenol, not with the solid whose vapor pressure was used
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Cabani 1981 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.20, is the cited paper's
@@ -436,19 +441,19 @@ explanation:
       the solid.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: '5 of the 6 measurements used are more positive than FreeSolv''s −6.60, and the combined value differs
-      by 0.20 kcal/mol. All of them are newer than the 1981 source of FreeSolv''s number. Methods: Dohnal 1995,
+    text: '6 of the 7 measurements used are more positive than FreeSolv''s −6.60, and the combined value differs
+      by 0.24 kcal/mol. All of them are newer than the 1981 source of FreeSolv''s number. Methods: Sheikheldin 2001,
+      loss of solute from 2 mL of water after equilibration in a closed 4 L bottle, by flow injection; Dohnal 1995,
       circulation still relative volatility at 75.9-98.5 C; Ji 2008, headspace GC relative to benzaldehyde as internal
-      standard, FID or mass detector; Guo 2007, bubble stripping; Tabai 1997, ebulliometry. These measure the distribution
-      between gas and water itself, while FreeSolv''s number was calculated from other quantities. We trust Dohnal
-      1995 most: it reports a controlled temperature, solute purity, a check that equilibrium was reached, a check
-      for losses, dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.
-      The others carry more doubt.'
+      standard, FID or mass detector; Guo 2007, bubble stripping. These measure the distribution between gas and
+      water itself, while FreeSolv''s number was calculated from other quantities. We trust Sheikheldin 2001 and
+      Dohnal 1995 most: each reports a controlled temperature, solute purity, a check that equilibrium was reached,
+      dilute solutions and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d5
     year: 2008
     trust: limited
-    weight: 0.09
+    weight: 0.076
     appraisal: 'The vapor above a water solution of each compound mixed with benzaldehyde was compared with a pentane
       solution of the same mixture, so injection volumes and exact concentrations cancel out. The work was done
       at 298 K among other temperatures, with pure chemicals, treated glass and five replicates. The scale, however,
@@ -461,7 +466,7 @@ explanation:
   - id: d3
     year: 2007
     trust: limited
-    weight: 0.183
+    weight: 0.149
     appraisal: 'Nitrogen was bubbled through half a liter of dilute solution for hours to days, and Henry''s constant
       was taken from the slow fall of the aqueous concentration (p438-439). The method is absolute, purities are
       99% or better, and for 2-nitrophenol the result did not depend on liquid depth (p439). For the less volatile
@@ -471,7 +476,7 @@ explanation:
       At 298 K in water only about 10% would be stripped in 5 days at the stated flow, and about 6% at 278 K (my
       calculation from p439-440), so the result is sensitive to analytical drift and to any degradation, which would
       make the constant too low.'
-  - id: d9
+  - id: d10
     year: 2004
     trust: not assessed
     weight: null
@@ -480,7 +485,7 @@ explanation:
   - id: d4
     year: 2002
     trust: good
-    weight: 0.229
+    weight: 0.184
     appraisal: 'Helium was bubbled through a phenol solution and the slow loss of phenol from the water was followed
       by its UV absorbance. The rate was measured at ten or more water depths, which allowed the authors to correct
       for bubbles leaving before reaching equilibrium instead of assuming that they did. The gas flow was calibrated,
@@ -490,12 +495,14 @@ explanation:
       about 3 of the method''s stated upper limit of 10,000 M/atm (manuscript p12), so stripping is slow and the
       correction for incomplete equilibrium matters. The fit to all temperatures gives 3180 M/atm at 298 K (manuscript
       p13), in line with the single value. Phenol is effectively not ionized.'
-  - id: d10
+  - id: d7
     year: 2001
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.184
+    appraisal: 'A simple static method. The gas is never analyzed: its content is the difference between two water
+      concentrations, so adsorption on the glass would make the compound look too volatile. The authors give wide
+      intervals. Measured at 20 °C. For this compound: only about 4% of the phenol leaves the water, so the difference
+      is small and uncertain.'
   - id: d1
     year: 1999
     trust: limited
@@ -508,10 +515,10 @@ explanation:
       stated, and the equilibrium test is only cited (p1873). For this compound: Only an upper limit, not a value:
       the gas-phase concentration was below the analytical detection limit, and the authors left it out of their
       own analysis (p1874, 1877).'
-  - id: d7
+  - id: d8
     year: 1997
     trust: limited
-    weight: 0.134
+    weight: 0.111
     appraisal: 'Small amounts of phenol were added to boiling water and the change in total pressure at fixed temperature
       was used to infer how much phenol was in the vapor. Temperature control (0.01 K) and the check against the
       vapor pressure of water are very good, but the phenol in the vapor was never measured directly. For 3- and
@@ -532,7 +539,7 @@ explanation:
   - id: d2
     year: 1995
     trust: high
-    weight: 0.229
+    weight: 0.184
     appraisal: 'Very dilute phenol solutions (mole fraction below 1e-5) were boiled in a circulation still at controlled
       pressure, and vapor and liquid were compared by ultraviolet absorption (p478-479). Steady state took under
       3 h and boiling lasted 4 to 5 h; at least three determinations agreed within about 3%, purity was 97 to above
@@ -542,10 +549,10 @@ explanation:
       independent of other work. For this compound: No measurement by the authors below 75.9 C. The low-temperature
       end rests on published vapor-liquid data at 4.0, 18.3 and 27.0 C (p479), which bracket 25 C, so the value
       is an interpolation that depends largely on that other paper. Stated error 2% (p482).'
-  - id: d8
+  - id: d9
     year: 1993
     trust: low
-    weight: 0.135
+    weight: 0.112
     appraisal: 'Phenol was measured with a stripping column, but this paper is mostly about motor exhaust and gives
       no experimental details for the Henry constants, referring instead to a Ph.D. thesis. Purity, pH, gas flow,
       concentrations, equilibrium tests, losses, repeats and uncertainty are all missing. The value is for 20 C,
@@ -576,23 +583,24 @@ explanation:
       solubility, 1.0 mol/kg, is far from dilute. At that point phenol is in equilibrium with a water-rich liquid
       phase, not with the solid whose vapor pressure was used.'
   synthesis:
-    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Harrison 2002 (23%), Dohnal 1995 (23%) and Guo 2007 (18%). The measurements scatter more
-      than their uncertainties explain, so an extra 0.20 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −6.40 ± 0.12 kcal/mol. Read but set aside: Altschuh 1999 (−5.47, an unresolved question);
-      Parsons 1971 (−6.61, a known problem with the measurement). As a check that played no part in the value, 5
-      direct measurements that we have seen only in compilations have a median of −5.83. We rate this result moderate,
-      because 2 of the 6 papers used are rated good or better, and leaving out one paper moves the value by up to
+      largest weights are Harrison 2002 (18%), Sheikheldin 2001 (18%) and Dohnal 1995 (18%). The measurements scatter
+      more than their uncertainties explain, so an extra 0.21 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −6.36 ± 0.11 kcal/mol. Read but set aside: Altschuh 1999 (−5.47, an unresolved question);
+      Parsons 1971 (−6.61, a known problem with the measurement). As a check that played no part in the value, 4
+      direct measurements that we have seen only in compilations have a median of −5.78. We rate this result moderate,
+      because 3 of the 7 papers used are rated good or better, and leaving out one paper moves the value by up to
       0.07.'
     robustness: moderate
     leave_one_out:
-    - -6.466
-    - -6.327
+    - -6.402
+    - -6.282
   references:
     Abraham 1990: abraham1990thermodynamics
     Allen 1998: allen1998henry
     Altschuh 1999: altschuh1999henry
+    Bordner 2002: bordner2002accurate
     Cabani 1981: cabani1981group
     Dohnal 1995: dohnal1995water
     Guo 2007: guo2007henry
@@ -601,7 +609,7 @@ explanation:
     Ji 2008: ji2008henry
     Parsons 1971: parsons1971effect
     Sander 2023: sander2023compilation
-    Tabai 1997: tabai1997activity
+    Sheikheldin 2001: sheikheldin2001henry
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

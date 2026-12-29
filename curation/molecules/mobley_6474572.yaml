@@ -1,7 +1,7 @@
 mobley_id: mobley_6474572
 iupac: chloroethylene
 smiles: C=CCl
-status: draft
+status: complete
 cas: 75-01-4
 freesolv:
   expt: -0.59
@@ -85,6 +85,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/gossett1987measurement.csv.
 - id: d4
+  source: hayduk1974vinyl
+  via: null
+  location: Table II, p. 256
+  method: direct_partition
+  tier: A
+  reported: Ostwald coefficient (water/gas) 1.07 at 25 C and 1 atm total pressure
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 1.07
+    T_K: 298.15
+    rel_sigma: 0.02
+  dg: -0.04
+  sigma: 0.012
+  used: true
+  reason: Read in the paper. Volume of gas taken up by a steady flow of degassed water. The Henry constant printed
+    beside it, 1284 atm, is 3% too high because it uses the total pressure; the entries at the other temperatures
+    use the partial pressure, so the coefficient itself is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/hayduk1974vinyl.csv.
+- id: d5
   source: hiatt2013determination
   via: null
   location: Table 2, p. 906
@@ -111,7 +137,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
   exclusion: physical
-- id: d5
+- id: d6
   source: schwardt2021henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -126,7 +152,7 @@ determinations:
   dg: 0.02
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -135,7 +161,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d6
+- id: d7
   source: pearson1975chlorinated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -152,7 +178,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 283 K according to Sander''s
-    web page; corrected with the median of 13 listed temperature slopes (3100 K). Kept as a cross-check only: 3
+    web page; corrected with the median of 13 listed temperature slopes (3100 K). Kept as a cross-check only: 4
     papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -162,22 +188,22 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: 0.046
+  value: 0.024
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.017
+  birge_ratio: 0.43
   tau: 0.0
   method_split: null
   floors_applied:
   - consensus_floor
   tiers:
   - A
-  n: 3
+  n: 4
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -0.59 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Ashworth 1988, Chen 2012, Gossett 1987). They range from 0.04 to 0.05 kcal/mol. The combined
-  value is 0.05 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -0.59 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Ashworth 1988, Chen 2012, Gossett 1987, Hayduk 1974). They range from -0.04 to 0.05 kcal/mol.
+  The combined value is 0.02 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -224,13 +250,13 @@ explanation:
   - work: Hayduk and Laudie
     year: 1974
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: Ostwald coefficient 1.07 at 25 °C
+    dg: -0.04
+    basis: read
     link: documented
     sources:
     - hayduk1974vinyl
-    note: ''
+    note: Table II, p. 256. A direct measurement of gas uptake by flowing water
   trail: copying
   genealogy_summary: 'The compilations disagree on what their common source says: the number changed when it was
     copied. The listed uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
@@ -247,20 +273,20 @@ explanation:
       and hexafluoropropene, stand side by side in one block of the table, and all four match 283.15 K.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 3 measurements used are more positive than FreeSolv''s −0.59, and the combined value differs by 0.64
-      kcal/mol. All of them are newer than the 1974 source of FreeSolv''s number. Methods: Ashworth 1988, headspace
-      of paired bottles (EPICS); Gossett 1987, headspace of paired bottles (EPICS) with gravimetric additions; Chen
-      2012, modified headspace of paired bottles (EPICS). We trust Ashworth 1988 and Gossett 1987 most: each reports
-      a controlled temperature, solute purity, a check that equilibrium was reached, dilute solutions, repeat measurements
-      and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+    text: 'All 4 measurements used are more positive than FreeSolv''s −0.59, and the combined value differs by 0.61
+      kcal/mol. 3 of these 4 papers are newer than the 1974 source of FreeSolv''s number. Methods: Ashworth 1988,
+      headspace of paired bottles (EPICS); Gossett 1987, headspace of paired bottles (EPICS) with gravimetric additions;
+      Chen 2012, modified headspace of paired bottles (EPICS). We trust Ashworth 1988, Gossett 1987 and Hayduk 1974
+      most: each reports a controlled temperature, solute purity, dilute solutions and a calibration that doesn''t
+      rely on other Henry constants. The others carry more doubt.'
   measurements:
-  - id: d5
+  - id: d6
     year: 2021
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 2013
     trust: limited
     weight: null
@@ -275,7 +301,7 @@ explanation:
   - id: d2
     year: 2012
     trust: limited
-    weight: 0.333
+    weight: 0.25
     appraisal: 'Weighed amounts of the solvents, dissolved in methanol, were added to sealed bottles holding either
       100 or 25 mL of water, and the ratio of the headspace GC signals gave the partition constant (p159-160). The
       method needs no literature calibration, and three bottles of each kind gave standard deviations of 2 to 7%
@@ -286,7 +312,7 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.333
+    weight: 0.25
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
@@ -296,7 +322,7 @@ explanation:
   - id: d3
     year: 1987
     trust: high
-    weight: 0.333
+    weight: 0.25
     appraisal: 'Weighed additions of solute were made to sealed bottles with 25 and 100 mL of water, and the ratio
       of the headspace signals gave the constant without calibration on literature values (p203-204). Temperature
       was held within 0.1 C at four points from about 10 to 35 C, one of them at 24.8 C (p204). Equilibrium was
@@ -305,24 +331,30 @@ explanation:
       from six bottles; dichloromethane is much worse (p204-205). For this compound: Scatter 4.4% at 24.8 C (p205).
       The author repeated it at 34.6 C with a gas standard in pure water and obtained 1.29 against 1.42, 9% lower,
       and considered the two in substantial agreement (p205-206). This is a fair guide to the real uncertainty.'
-  - id: d6
+  - id: d7
     year: 1975
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d4
+    year: 1974
+    trust: good
+    weight: 0.25
+    appraisal: Gas of 99.9% purity was dissolved in degassed water and its volume measured directly. A second apparatus
+      gave nearly the same result. No uncertainty is stated.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Chen 2012 (33%), Ashworth 1988 (33%) and Gossett 1987 (33%). They agree within their uncertainties.
-      Result: 0.05 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
+      largest weights are Chen 2012 (25%), Ashworth 1988 (25%) and Gossett 1987 (25%). They agree within their uncertainties.
+      Result: 0.02 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
       several papers can''t be ruled out. Read but set aside: Hiatt 2013 (0.02, a known problem with the measurement).
-      We rate this result strong, because 2 of the 3 papers used are rated good or better, and no single paper moves
-      the value by as much as 0.01.'
+      We rate this result strong, because 3 of the 4 papers used are rated good or better, and no single paper moves
+      the value by more than 0.02.'
     robustness: strong
     leave_one_out:
-    - 0.045
-    - 0.047
+    - 0.017
+    - 0.046
   references:
     Ashworth 1988: ashworth1988air
     Cabani 1981: cabani1981group

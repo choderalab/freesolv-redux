@@ -63,6 +63,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
 - id: d3
+  source: hovorka1997determination
+  via: null
+  location: Table 2, p. 928
+  method: direct_partition
+  tier: A
+  reported: air-water partition coefficient 14.1 x 10^-3 at 293.15 K, relative standard error 2%
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0141
+    T_K: 293.15
+    rel_sigma: 0.02
+    dlnH_dinvT_K: 4800.0
+  dg: -2.372
+  sigma: 0.012
+  used: true
+  reason: Read in the paper. Inert gas stripping, checked against benzene and by changing the gas flow. Measured
+    at 20 C and brought to 25 C with the median of the listed temperature slopes.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/hovorka1997determination.csv.
+- id: d4
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -87,7 +113,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d4
+- id: d5
   source: leighton1981distribution
   via: null
   location: Table VI, p. 384
@@ -111,7 +137,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/leighton1981distribution.csv.
-- id: d5
+- id: d6
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -136,7 +162,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d6
+- id: d7
   source: tse1992infinite
   via: null
   location: Table I, p. 2021
@@ -161,32 +187,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/tse1992infinite.csv.
-- id: d7
-  source: hovorka1997determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.0E-02 mol/(m3 Pa) at 293 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.03
-    T_K: 293.0
-    dlnH_dinvT_K: 4800.0
-  dg: -2.385
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Sander''s
-    web page; corrected with the median of 12 listed temperature slopes (4800 K). Kept as a cross-check only: 4
-    papers with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 - id: d8
   source: wright1992infinite
   via: sander2023compilation
@@ -202,7 +202,7 @@ determinations:
   dg: -2.369
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -228,7 +228,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
-    web page; corrected with the median of 12 listed temperature slopes (4800 K). Kept as a cross-check only: 4
+    web page; corrected with the median of 12 listed temperature slopes (4800 K). Kept as a cross-check only: 5
     papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -238,24 +238,24 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -2.514
-  sigma: 0.123
+  value: -2.438
+  sigma: 0.081
   method: random_effects_hk
-  birge_ratio: 0.21
+  birge_ratio: 0.47
   tau: 0.0
   method_split:
-    direct_partition: -2.51
+    direct_partition: -2.464
     other: -2.531
   floors_applied: []
   tiers:
   - A
   - C
-  n: 5
-decision: revised_within_uncertainty
+  n: 6
+decision: confirmed
 flags: []
-rationale: FreeSolv lists -2.37 kcal/mol. 5 measurements were used, 5 of them read in the original paper (Hiatt
-  2013, Kondoh 1997, Leighton 1981, Li 1993, Tse 1992). They range from -2.61 to -2.45 kcal/mol. The combined value
-  is -2.51 ± 0.12 kcal/mol.
+rationale: FreeSolv lists -2.37 kcal/mol. 6 measurements were used, 6 of them read in the original paper (Hiatt
+  2013, Hovorka 1997, Kondoh 1997, Leighton 1981, Li 1993, Tse 1992). They range from -2.61 to -2.37 kcal/mol. The
+  combined value is -2.44 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -277,67 +277,37 @@ explanation:
     link: documented
     sources:
     - geballe2012sampl3
-    note: A weighted average of published values, ± 0.10. The values averaged are in a supplementary file we have
-      not read
-  - work: Cabani et al.
-    year: 1981
-    kind: compilation
-    printed: -9.87 kJ/mol
-    dg: -2.36
-    basis: read
-    link: same_number
-    sources:
-    - cabani1981group
-    note: Table VII, p. 590. Its reference list gives Hine 1975 as the source
-  - work: Hine and Mookerjee
-    year: 1975
-    kind: compilation
-    printed: log L = 1.73
+    note: 'Supplementary table of chlorinated ethanes: direct value −2.37, final value −2.38 ± 0.1. Many values
+      are cited there, but by its own rule only measured ones are averaged, and it lists one direct measurement,
+      Ashworth 1988, as the source'
+  - work: Ashworth et al.
+    year: 1988
+    kind: measurement
+    printed: ln H = 1.726 − 2810/T
     dg: -2.36
     basis: read
     link: documented
     sources:
-    - hine1975structural
-    note: Table IV, p. 296. Calculated from a vapor pressure of 5.95 mmHg (Dreisbach 1961; Jordan 1954; Stull 1947)
-      and a solubility of 10^-1.76 M (Irmann 1965). The authors note that other published data differ significantly
-  - work: Irmann
-    year: 1965
-    kind: inputs
-    printed: ''
-    dg: null
-    basis: cited
-    link: documented
-    sources:
-    - irmann1965einfache
-    note: A compiled solubility
-  trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. The listed uncertainty, 0.10, is a stated value.
-  cause: Wrong input to an indirect estimate
-  cause_confidence: likely
-  assessment_heading: What is wrong with it
+    - ashworth1988air
+    note: Fit to headspace measurements at 10 to 30 °C, r² = 0.194. The point at 25 °C has a coefficient of variation
+      of 86%
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Ashworth 1988. The listed uncertainty, 0.10,
+    is a stated value.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Wrong input to an indirect estimate
-    confidence: likely
-    text: The number equals Hine and Mookerjee's indirect estimate, for which they used a solubility from a 1965
-      paper (Irmann). They added a note that other published data differ significantly from it. The direct measurements
-      are slightly more negative. FreeSolv took the number from Geballe 2012, who call it a weighted average of
-      published values but list those values only in a supplementary file that we have not read.
-  - kind: The newer measurements shift it slightly
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'All 5 measurements used are more negative than FreeSolv''s −2.37, and the combined value differs by 0.14
-      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Li 1993a, headspace GC
-      water-hexadecane partition combined with separate gas-hexadecane coefficient; Leighton 1981, equilibrium cell
-      with air bubbling, both phases by purge and trap GC; Hiatt 2013, vacuum headspace recovery GC-MS, interpolated
-      on internal standards; Kondoh 1997, headspace of paired bottles (EPICS) with cryofocus headspace GC-MS, 54
-      compounds together. Kondoh 1997 and Leighton 1981 measure the distribution between gas and water itself, while
-      FreeSolv''s number was calculated from other quantities. We trust Li 1993a and Leighton 1981 most: each reports
-      a controlled temperature and dilute solutions. The others carry more doubt.'
+    text: The combined evidence, −2.44 ± 0.08, is 0.07 kcal/mol from FreeSolv's value, so the value is kept. FreeSolv
+      took the number from Geballe 2012. Their supplementary table shows that the direct value, −2.37, rests on
+      one paper, Ashworth 1988. Its temperature fit gives −2.36 at 25 °C, but that fit has an r² of 0.194, and the
+      point measured at 25 °C has a coefficient of variation of 86%. The authors say their method is imprecise for
+      compounds this soluble (below 0.0015 atm m³/mol). Five other papers give −2.45 to −2.61.
   measurements:
   - id: d2
     year: 2013
     trust: limited
-    weight: 0.132
+    weight: 0.061
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -348,8 +318,15 @@ explanation:
       values did not meet the authors'' acceptance criteria (p905), so the result is partly circular.'
   - id: d3
     year: 1997
+    trust: high
+    weight: 0.537
+    appraisal: 'A careful direct method. Results were constant at low gas flow, and benzene agreed with an independent
+      static measurement within 3%. Measured at 20 °C, so a temperature correction is needed. For this compound:
+      the sample was 98% pure and the error is 2%.'
+  - id: d4
+    year: 1997
     trust: limited
-    weight: 0.207
+    weight: 0.096
     appraisal: 'Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -359,16 +336,10 @@ explanation:
       measured constant in the table at 25.4 C, in the range of poor precision (p84, 87). The value rises 3.1-fold
       from 25.4 to 35 C (p84), too steep to be physical (my judgment). The printed regression constant A (1.395)
       is probably a misprint for 13.95.'
-  - id: d7
-    year: 1997
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
+  - id: d6
     year: 1993
     trust: good
-    weight: 0.073
+    weight: 0.034
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -376,10 +347,10 @@ explanation:
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446). For this compound: No compound-specific problem is
       reported.'
-  - id: d6
+  - id: d7
     year: 1992
     trust: limited
-    weight: 0.073
+    weight: 0.034
     appraisal: 'The volatility of each compound was obtained from its retention time on a water-coated gas chromatography
       column relative to chloroform, at 20 to 40 C (p2018-2019). The ratio stayed constant as the water evaporated,
       and at least eight measurements were made at each temperature, but the estimated error is still 10 to 14%
@@ -406,10 +377,10 @@ explanation:
       is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
       compounds (p33-34). Losses were not tested directly. For this compound: Not reliable. Scatter 86% at 25 C
       and 35 to 57% at the other temperatures, with no regular trend (r2 0.194) (p29, 31).'
-  - id: d4
+  - id: d5
     year: 1981
     trust: good
-    weight: 0.516
+    weight: 0.239
     appraisal: 'Air was bubbled through a stirred solution (about 5 uL of solute in 2.3 L of distilled water), and
       the amounts in measured volumes of air and water were compared on the same gas chromatograph (p382-383). The
       bath held within 0.25 C, though the authors allow 0.5 C for the thermometer (p382-383). Overall errors are
@@ -426,30 +397,23 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Leighton 1981 (52%), Kondoh 1997 (21%) and Hiatt 2013 (13%). They agree within their uncertainties.
-      Result: −2.51 ± 0.12 kcal/mol. Read but set aside: Ashworth 1988 (−2.72, a known problem with the measurement).
-      As a check that played no part in the value, 3 direct measurements that we have seen only in compilations
-      have a median of −2.38. We rate this result strong, because 2 of the 5 papers used are rated good or better,
-      and no single paper moves the value by more than 0.03.'
+      largest weights are Hovorka 1997 (54%), Leighton 1981 (24%) and Kondoh 1997 (10%). They agree within their
+      uncertainties. Result: −2.44 ± 0.08 kcal/mol. Read but set aside: Ashworth 1988 (−2.72, a known problem with
+      the measurement). We rate this result strong, because 3 of the 6 papers used are rated good or better, and
+      no single paper moves the value by more than 0.08.'
     robustness: strong
     leave_one_out:
-    - -2.542
-    - -2.498
+    - -2.514
+    - -2.422
   references:
     Ashworth 1988: ashworth1988air
-    Dreisbach 1961: dreisbach1961physical
     Geballe 2012: geballe2012sampl3
-    Hiatt 2013: hiatt2013determination
-    Hine 1975: hine1975structural
-    Irmann 1965: irmann1965einfache
-    Jordan 1954: jordan1954vapor
+    Hovorka 1997: hovorka1997determination
     Kondoh 1997: kondoh1997optimization
     Leighton 1981: leighton1981distribution
-    Li 1993a: li1993measurement
     Sander 2023: sander2023compilation
-    Stull 1947: stull1947vapor
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

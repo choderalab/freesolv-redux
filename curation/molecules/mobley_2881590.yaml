@@ -11,39 +11,27 @@ freesolv:
 determinations:
 - id: d1
   source: kames1992alkyl
-  via: sander2023compilation
-  location: Sander (2023) page for CAS 543-29-3 (type M, no temperature note); Guthrie row cites Table 2, p. 87
+  location: Table II, p. 87
   method: direct_partition
   tier: A
-  reported: Hscp 7.0e-3 mol m-3 Pa-1 at 298.15 K, d ln H / d(1/T) = 5200 K (Sander's rendering of the Kames & Schurath
-    temperature fit)
+  reported: H = 0.96 M/atm at 293 K; enthalpy of solution -43.62 +/- 1.24 kJ/mol
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.007
-    T_K: 298.15
-  dg: -1.691
+    form: Hcp_M_atm
+    value: 0.96
+    T_K: 293.0
+    dh_hyd_kcal: -10.425
+  dg: -1.687
   sigma: 0.15
   used: true
-  reason: Laboratory Henry's law measurement with a fitted temperature dependence (title of the paper; Sander type
-    M with a slope of 5200 K). The paper is paywalled and was not read, so the measured temperature range is not
-    known and no T_range_K is entered. The 298.15 K value of the source's van 't Hoff fit is used, as the README
-    asks. Guthrie's own row carries the same 298 K value (DGT -0.201 kcal/mol = RT ln(0.712 M/atm)), so two compilations
-    agree on it. The apparatus was not confirmed, so the tier A assignment rests on the title and Sander.
+  reason: Gas-phase concentration over water in a rotating thermostatted bulb, moved to 25 °C with the enthalpy
+    measured in the same paper.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-4 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander page for CAS 543-29-3 read today: Kames & Schurath (1992), type M, Hscp 7.0e-3 mol m-3 Pa-1, 5200
-      K, no temperature note. The Guthrie row (Kames 1992, ''Table 2, Page 87'', DGT -0.201147 kcal/mol, final -1.86)
-      supports it independently: DGT equals RT ln(H/[M atm-1]) at 298.15 K with H = 0.712 M/atm = 7.03e-3 mol m-3
-      Pa-1, which is Sander''s 298.15 K value. convert.py reproduces -1.691 with sigma 0.15. The 293.15 K value
-      of the same fit, scaled with dh_hyd_kcal = 0, gives -1.855, which matches the Guthrie final of -1.86 and supports
-      the record''s ''20 °C value'' explanation. The paper is paywalled and no PDF is in primary-pdfs, so the printed
-      table, the method, and the temperature range were not checked. DOI matches on Crossref (J. Atmos. Chem. 15(1),
-      79-95, 1992). Tier A matches sources.csv but rests on an unconfirmed apparatus.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
 - id: d2
   source: guthrie2009blind
   via: guthriesolv
@@ -118,15 +106,9 @@ determinations:
     level: abstract
   exclusion: pending
 flags: []
-rationale: FreeSolv gives -1.88 ± 0.10 kcal/mol (default uncertainty) from the SAMPL1 overview; it traces to the
-  Henry's law measurement of Kames & Schurath (1992). Sander (2023) renders that study as 7.0e-3 mol m-3 Pa-1 at
-  298.15 K with 5200 K, which gives -1.69 kcal/mol, and Guthrie's own row carries the same 298 K value (DGT -0.201
-  kcal/mol). Guthrie's final value (-1.86) instead matches the 20 °C value of the same fit scaled by T, so FreeSolv
-  probably carries a 20 °C value treated as 25 °C; the same offset appears for the other Kames alkyl nitrates. A
-  second direct measurement, Buss et al. (2026, bubble-column stripping at 284.65-309.65 K), is held pending because
-  its printed H_aq was not read; a value inferred from its abstract (-1.71) agrees with Kames. The consensus is
-  the single Kames value, -1.69 ± 0.18 kcal/mol (tier A floor plus the compilation penalty); the 0.19 kcal/mol shift
-  is within 2σ, but FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv gives -1.88 ± 0.10 kcal/mol from Guthrie (2009). That is the Henry constant of Kames and Schurath
+  (1992), 0.96 M/atm, used as if it had been measured at 25 °C. The paper gives 20 °C. Moved to 25 °C with the measured
+  enthalpy it gives -1.69 ± 0.15 kcal/mol, 0.19 from FreeSolv.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -152,22 +134,31 @@ explanation:
   - work: Kames and Schurath
     year: 1992
     kind: measurement
-    printed: 0.96 M/atm in Guthrie (2009)
+    printed: 0.96 M/atm at 293 K
     dg: -1.87
-    basis: cited
+    basis: read
     link: documented
     sources:
     - kames1992alkyl
-    note: Its Henry constant at 25 °C, listed by Sander 2023, becomes Guthrie's number when moved to 20 °C with
-      the listed temperature slope
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Kames 1992, which we have not read. We can't yet check how the number was
-    obtained. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
+    note: Table II, p. 87. The column is headed "H at 293 K". FreeSolv uses the number as if it were for 298 K
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Kames 1992. The listed uncertainty, 0.10, is
+    a stated value.'
+  cause: Value for 20 °C used as if it were for 25 °C
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Value for 20 °C used as if it were for 25 °C
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read.
+    text: Guthrie 2009 lists 0.96 M/atm and credits Kames 1992 without a temperature. Their Table II (p. 87) gives
+      that same number, in a column headed “H at 293 K”. Seven nitrates in FreeSolv come from this paper and all
+      seven are 20 °C values. With the enthalpy measured in the same paper the value becomes −1.69 at 25 °C.
+  - kind: The measurement disagrees with it
+    confidence: shown
+    text: 'The measurement we use is more positive than FreeSolv''s −1.88, and the combined value differs by 0.19
+      kcal/mol. Method: Kames 1992, gas-phase concentration over water in a rotating thermostatted bulb. We trust
+      Kames 1992 most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions,
+      repeat measurements and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d4
     year: 2026
@@ -176,22 +167,21 @@ explanation:
     appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
   - id: d1
     year: 1992
-    trust: not assessed
+    trust: good
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: The gas over a known volume of water was sampled in a rotating bulb with good temperature control.
+      Only concentration ratios are needed, so calibration errors cancel.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −1.69 ± 0.18 kcal/mol. Read but set aside:
+    text: 'One measurement was usable, so its value is taken directly: −1.69 ± 0.15 kcal/mol. Read but set aside:
       Buss 2026 (−1.71, an unresolved question). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -1.691
-    - -1.691
+    - -1.687
+    - -1.687
   references:
     Buss 2026: buss2026measurement
     Guthrie 2009: guthrie2009blind
     Kames 1992: kames1992alkyl
-    Sander 2023: sander2023compilation
 open_questions:
 - Read Kames & Schurath (1992), Table 2, p. 87 - the printed constants, temperatures, and method (bubble column
   or stripping), and whether 7.0e-3 mol m-3 Pa-1 at 298.15 K is the printed fit.
@@ -213,8 +203,8 @@ provenance:
   date: '2026-12-07'
   verified_by: verify-4 (AI agent)
 consensus:
-  value: -1.691
-  sigma: 0.18
+  value: -1.687
+  sigma: 0.15
   method: single
   birge_ratio: null
   tau: null
@@ -223,7 +213,7 @@ consensus:
   tiers:
   - A
   n: 1
-decision: pending_primary
+decision: revised_within_uncertainty
 systematic: []
 resolution_log:
 - finding: Buss et al. (2026, doi:10.1039/d5em00940e) measured H_aq of isobutyl nitrate by bubble-column stripping

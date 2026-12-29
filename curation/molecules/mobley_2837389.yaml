@@ -35,69 +35,45 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hawthorne1985organic.csv.
 - id: d2
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 6.1E-01 mol/(m3 Pa) at 298.15 K
+  source: wolfenden1987cooperativity
+  via: null
+  location: Table I, p. 464
+  method: direct_partition
+  tier: A
+  reported: vapor/water distribution coefficient 0.00027 at 20 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.61
-    T_K: 298.15
-  dg: -4.338
-  sigma: 0.35
+    form: Kaw_cc
+    value: 0.00027
+    T_K: 293.15
+  dg: -4.662
+  sigma: 0.212
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in the paper. Dynamic vapor pressure method at 20 C, moved to 25 C with a typical entropy of hydration.
+    The result did not change with concentration (0.1-0.5 M).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
-- id: d3
-  source: mackay1995illustrated
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 6.1E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.61
-    T_K: 298.15
-  dg: -4.338
-  sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    note: See extractions/wolfenden1987cooperativity.csv.
 consensus:
-  value: -4.279
-  sigma: 0.267
+  value: -4.423
+  sigma: 0.346
   method: random_effects_hk
-  birge_ratio: 0.167
-  tau: 0.0
+  birge_ratio: 1.651
+  tau: 0.218
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - A
-  - B
   n: 2
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -4.78 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Hawthorne 1985). They range from -4.34 to -4.28 kcal/mol. The combined value is -4.28 ±
-  0.27 kcal/mol.
+rationale: FreeSolv lists -4.78 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Hawthorne 1985, Wolfenden 1987). They range from -4.66 to -4.28 kcal/mol. The combined
+  value is -4.42 ± 0.35 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -119,57 +95,60 @@ explanation:
     link: documented
     sources:
     - rizzo2006estimation
-    note: Table S1, no. 536. Reused for testing a solvation model; credits another paper
+    note: Table S1, no. 536. Reused for testing a solvation model; credits Gerber 1998
   - work: Gerber
     year: 1998
     kind: compilation
-    printed: -4.78 kcal/mol
+    printed: -20 kJ/mol
     dg: -4.78
-    basis: guthrie_database
-    link: same_number
+    basis: read
+    link: documented
     sources:
     - gerber1998charge
-    note: Solvation-model paper; its source was not found
-  trail: no_experiment
-  genealogy_summary: The trail ends at Gerber 1998. We found no original experiment, method or measurement conditions
-    behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
-    error.
-  cause: Source of FreeSolv's number not found
-  cause_confidence: unknown
+    note: Table of hydration energies, used to fit a charge model. Its reference list gives Wolfenden 1987 as the
+      source
+  - work: Wolfenden et al.
+    year: 1987
+    kind: measurement
+    printed: vapor/water ratio 0.00027 at 20 °C
+    dg: -4.79
+    basis: read
+    link: documented
+    sources:
+    - wolfenden1987cooperativity
+    note: Table I, p. 464. Measured at 20 °C. FreeSolv uses the number as if it were for 25 °C
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Wolfenden 1987. The listed uncertainty, 0.60,
+    is FreeSolv''s placeholder for a missing one, not a measured error.'
+  cause: Value for 20 °C used as if it were for 25 °C
+  cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Source of FreeSolv's number not found
-    confidence: unknown
-    text: The nearest measurement is Wolfenden 1987 at −4.87, listed in Guthrie's database with a temperature of
-      20 °C, but it does not equal FreeSolv's −4.78. Hawthorne 1985’s direct measurement, −4.28, agrees with vapor
-      pressure and solubility data (−4.34).
-  - kind: No experiment to check
+  - kind: Value for 20 °C used as if it were for 25 °C
     confidence: shown
-    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
-      but repetition in later compilations is not independent support.
-  - kind: Newer measurements disagree with it
+    text: 'The number goes back through Rizzo 2006 and Gerber 1998 to Wolfenden 1987, who measured a vapor/water
+      ratio of 2.7 × 10^-4 at 20 °C. Converted at 20 °C this is exactly FreeSolv''s −4.78. Nobody moved it to 25
+      °C. Imidazole, 1-methylimidazole, pyrrole and 1-methylpyrrole all share this error. Temperature explains only
+      a small part of the difference: the direct measurement by Hawthorne 1985 is weaker still.'
+  - kind: The measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more positive than FreeSolv''s −4.78, and the combined value differs by 0.50
-      kcal/mol. 1 of these 2 papers is newer than the 1998 source of FreeSolv''s number. We trust Hawthorne 1985
-      most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions and a calibration
-      that doesn''t rely on other Henry constants. The others carry more doubt.'
+    text: 'Both measurements used are more positive than FreeSolv''s −4.78, and the combined value differs by 0.36
+      kcal/mol. Methods: Hawthorne 1985, gas stripping of a 30 mL, 28 cm water column, loss from water followed
+      by purge-and-trap GC; Wolfenden 1987, dynamic vapor pressure. We trust Hawthorne 1985 most: it reports a controlled
+      temperature, a check that equilibrium was reached, dilute solutions and a calibration that doesn''t rely on
+      other Henry constants. The others carry more doubt.'
   measurements:
   - id: d2
-    year: 2006
-    trust: not assessed
-    weight: 0.07
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
-    year: 1995
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    year: 1987
+    trust: limited
+    weight: 0.384
+    appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
+      with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
+      enthalpy.
   - id: d1
     year: 1985
     trust: good
-    weight: 0.93
+    weight: 0.616
     appraisal: 'Air was bubbled through a 28 cm column of distilled water held at 25 +/- 0.1 C, and the constant
       came from how fast the compound disappeared from the water, so no literature value is needed. Two air flows
       gave nearly the same result, which supports equilibrium between the bubbles and the water. Each slope used
@@ -181,25 +160,20 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Hawthorne 1985 (93%) and Mackay 2006 (7%). They agree within their uncertainties. Result:
-      −4.28 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
-      and solubilities). We rate this result provisional, because only one of the papers used was read.'
+      largest weights are Hawthorne 1985 (62%) and Wolfenden 1987 (38%). The measurements scatter more than their
+      uncertainties explain, so an extra 0.22 kcal/mol was allowed for each and the final uncertainty is wider.
+      Result: −4.42 ± 0.35 kcal/mol. We rate this result provisional, because leaving out one paper moves the value
+      by up to 0.24.'
     robustness: provisional
     leave_one_out:
-    - -4.338
+    - -4.662
     - -4.275
   references:
     Gerber 1998: gerber1998charge
     Hawthorne 1985: hawthorne1985organic
-    Mackay 2006: mackay2006handbook
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Wolfenden 1987: wolfenden1987cooperativity
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

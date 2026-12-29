@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: betterton1988henry
+  via: null
+  location: Table I, p. 1417
+  method: direct_partition
+  tier: A
+  reported: H* = 37.4 +/- 4.4 M/atm at 25 C, enthalpy -42.2 kJ/mol
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 37.4
+    T_K: 298.15
+    rel_sigma: 0.1176
+  dg: -4.04
+  sigma: 0.07
+  used: true
+  reason: 'Read in the paper. Bubble column: rate of loss from the water. The result did not depend on liquid depth
+    or gas flow. The value counts the hydrate too, which is under 1% for benzaldehyde.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/betterton1988henry.csv.
+- id: d2
   source: ji2008henry
   via: null
   location: Tables 1 and 2, p. 1094
@@ -35,7 +60,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ji2008henry.csv.
   exclusion: pending
-- id: d2
+- id: d3
   source: martinez2012activity
   via: null
   location: ThermoML v2020-09-30, 10.1021/je2013878
@@ -63,7 +88,7 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
-- id: d3
+- id: d4
   source: souchon2004liquid
   via: null
   location: Table 2, p. 43
@@ -88,7 +113,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/souchon2004liquid.csv.
-- id: d4
+- id: d5
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -113,7 +138,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
-- id: d5
+- id: d6
   source: allou2011henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -128,7 +153,7 @@ determinations:
   dg: -3.956
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -137,7 +162,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d6
+- id: d7
   source: allen1998henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -152,31 +177,7 @@ determinations:
   dg: -4.009
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d7
-  source: betterton1988henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.7E-01 mol/(m3 Pa) at 298.15 K, temperature slope 5100 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.37
-    T_K: 298.15
-  dg: -4.042
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -186,21 +187,22 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -4.137
-  sigma: 0.097
+  value: -4.103
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.991
+  birge_ratio: 0.928
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
-  n: 3
-decision: revised_within_uncertainty
+  n: 4
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.02 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Martinez 2012, Souchon 2004, Zhou 1990). They range from -4.29 to -3.98 kcal/mol. The combined
-  value is -4.14 ± 0.10 kcal/mol.
+rationale: FreeSolv lists -4.02 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Betterton 1988, Martinez 2012, Souchon 2004, Zhou 1990). They range from -4.29 to -3.98
+  kcal/mol. The combined value is -4.10 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -279,37 +281,28 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
-  cause: Small refinement; no clear error found
-  cause_confidence: shown
-  assessment_heading: What is wrong with it
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Small refinement; no clear error found
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'Both inputs are real measurements: a vapor pressure by De Maré 1973 and a solubility of 6.57 g/L by Mitchell
-      1964. Nothing is clearly wrong. The indirect estimate is about 0.1 kcal/mol less negative than the combined
-      direct measurements, which is within its likely error.'
-  - kind: The newer measurements shift it slightly
-    confidence: shown
-    text: '2 of the 3 measurements used are more negative than FreeSolv''s −4.02, and the combined value differs
-      by 0.12 kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Zhou 1990, bubble
-      column with two bottles in series, DNPH derivatization and HPLC. These measure the distribution between gas
-      and water itself, while FreeSolv''s number was calculated from other quantities. We trust Zhou 1990 most:
-      it reports a controlled temperature, a check that equilibrium was reached, a check for losses, dilute solutions,
-      repeat measurements and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+    text: 'The combined evidence, −4.10 ± 0.08, is 0.08 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Both inputs are real measurements: a vapor pressure by De Maré 1973 and a solubility
+      of 6.57 g/L by Mitchell 1964. Nothing is clearly wrong. The indirect estimate is about 0.1 kcal/mol less negative
+      than the combined direct measurements, which is within its likely error.'
   measurements:
-  - id: d2
+  - id: d3
     year: 2012
     trust: not assessed
-    weight: 0.228
+    weight: 0.149
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
-  - id: d5
+  - id: d6
     year: 2011
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d1
+  - id: d2
     year: 2008
     trust: limited
     weight: null
@@ -321,10 +314,10 @@ explanation:
       benzaldehyde, not independent constants. For this compound: NOT A MEASUREMENT FROM THIS PAPER. The value 125
       +/- 14 x 10^-5 is the reference value from Allen 1998 (Table 1, footnote a, p1094). It must not be counted
       as a second, independent result.'
-  - id: d3
+  - id: d4
     year: 2004
     trust: low
-    weight: 0.237
+    weight: 0.155
     appraisal: 'The air-water partition coefficient was found by static headspace analysis at 25 C with different
       ratios of gas to liquid, a method that needs no external calibration (p42-43). Purity is stated (p41). Nothing
       else can be checked: the paper gives no vial volumes, equilibration time, concentration, number of repeats
@@ -333,16 +326,16 @@ explanation:
       with no uncertainty (p43). At so low a volatility the headspace signal changes little with the gas-to-liquid
       ratio, so this method determines the value weakly (my reasoning; the ratios used are not given). The authors
       report poor repeatability for benzaldehyde in the membrane experiments (p44), not in this measurement.'
-  - id: d6
+  - id: d7
     year: 1998
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 1990
     trust: high
-    weight: 0.534
+    weight: 0.348
     appraisal: 'Air was bubbled through two bottles of dilute carbonyl solution at 10 to 45 C, within 0.1 C, and
       both phases were analyzed by liquid chromatography after conversion to hydrazones (p1864-1865). The result
       did not depend on the number of bottles or on flow rates of 100 to 400 mL/min, wall losses were not detectable,
@@ -351,32 +344,32 @@ explanation:
       count the hydrated form together with the free aldehyde (p1865). For this compound: Fresh water, 25 C, scatter
       8%, at least four runs (p1867). pH had no effect from 4 to 8 (p1866). Hydration of benzaldehyde is not quantified
       in the paper; it is generally small (general knowledge).'
-  - id: d7
+  - id: d1
     year: 1988
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: high
+    weight: 0.348
+    appraisal: A direct method tested for equilibrium by changing liquid depth and gas flow. The constants count
+      the aldehyde and its hydrate together, so formaldehyde and acetaldehyde need a hydration constant.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Zhou 1990 (53%), Souchon 2004 (24%) and Martinez 2012 (23%). They agree within their uncertainties.
-      Result: −4.14 ± 0.10 kcal/mol. Read but set aside: Ji 2008 (−3.96, an unresolved question). As a check that
-      played no part in the value, 3 direct measurements that we have seen only in compilations have a median of
-      −4.01. We rate this result moderate, because 1 of the 3 papers used is rated good or better, and leaving out
-      one paper moves the value by up to 0.05.'
-    robustness: moderate
+      largest weights are Zhou 1990 (35%), Betterton 1988 (35%) and Souchon 2004 (16%). They agree within their
+      uncertainties. Result: −4.10 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors
+      shared by several papers can''t be ruled out. Read but set aside: Ji 2008 (−3.96, an unresolved question).
+      We rate this result strong, because 2 of the 4 papers used are rated good or better, and no single paper moves
+      the value by more than 0.03.'
+    robustness: strong
     leave_one_out:
-    - -4.185
-    - -4.094
+    - -4.137
+    - -4.072
   references:
     Abraham 1990: abraham1990thermodynamics
     Allen 1998: allen1998henry
+    Betterton 1988: betterton1988henry
     Cabani 1981: cabani1981group
     De Maré 1973: demare1973vapour
     Hine 1975: hine1975structural
     Ji 2008: ji2008henry
-    Martinez 2012: martinez2012activity
     Mitchell 1964: mitchell1964solubility
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation

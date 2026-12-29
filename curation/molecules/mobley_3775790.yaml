@@ -32,24 +32,46 @@ determinations:
     by: scripted read of the compilation file
     date: '2026-12-28'
     note: See the papers named in the reported value.
+- id: d2
+  source: wolfenden1987cooperativity
+  via: null
+  location: Table I, p. 464
+  method: direct_partition
+  tier: A
+  reported: vapor/water distribution coefficient 0.0069 at 20 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0069
+    T_K: 293.15
+  dg: -2.774
+  sigma: 0.212
+  used: true
+  reason: Read in the paper. Dynamic vapor pressure method at 20 C, moved to 25 C with a typical entropy of hydration.
+    The result did not change with concentration (0.01-0.05 M).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/wolfenden1987cooperativity.csv.
 consensus:
   value: -2.774
-  sigma: 0.234
-  method: single
-  birge_ratio: null
-  tau: null
+  sigma: 0.289
+  method: random_effects_hk
+  birge_ratio: 0.0
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 1
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.89 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -2.77 ± 0.23 kcal/mol. FreeSolv's value is kept until an original
-  paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie
-  ), which repeat or derive numbers from other work, so the original measurements have to be identified first. The
-  values found so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -2.89 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Wolfenden 1987). They range from -2.77 to -2.77 kcal/mol. The combined value is -2.77 ±
+  0.29 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -62,34 +84,79 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Rizzo 2006
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Rizzo 2006, a solvation-model paper that reused published values. We have not
-    found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one,
-    not a measured error.
-  assessment_heading: Why it is not settled yet
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -2.89 kcal/mol
+    dg: -2.89
+    basis: read
+    link: documented
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 537. Reused for testing a solvation model; credits Gerber 1998
+  - work: Gerber
+    year: 1998
+    kind: compilation
+    printed: -12.1 kJ/mol
+    dg: -2.89
+    basis: read
+    link: documented
+    sources:
+    - gerber1998charge
+    note: Table of hydration energies, used to fit a charge model. Its reference list gives Wolfenden 1987 as the
+      source
+  - work: Wolfenden et al.
+    year: 1987
+    kind: measurement
+    printed: vapor/water ratio 0.0069 at 20 °C
+    dg: -2.9
+    basis: read
+    link: documented
+    sources:
+    - wolfenden1987cooperativity
+    note: Table I, p. 464. Measured at 20 °C. FreeSolv uses the number as if it were for 25 °C
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Wolfenden 1987. The listed uncertainty, 0.60,
+    is FreeSolv''s placeholder for a missing one, not a measured error.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Guthrie ), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: 'The combined evidence, −2.77 ± 0.29, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
+      The number goes back through Rizzo 2006 and Gerber 1998 to Wolfenden 1987, who measured a vapor/water ratio
+      of 6.9 × 10^-3 at 20 °C. Converted at 20 °C this is exactly FreeSolv''s −2.89. Nobody moved it to 25 °C. Imidazole,
+      1-methylimidazole, pyrrole and 1-methylpyrrole all share this error. '
   measurements:
+  - id: d2
+    year: 1987
+    trust: limited
+    weight: 0.55
+    appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
+      with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
+      enthalpy.
   - id: d1
     year: null
     trust: not assessed
-    weight: 1.0
+    weight: 0.45
     appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
       unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −2.77 ± 0.23 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Wolfenden 1987 (55%) and Guthrie (45%). They agree within their uncertainties. Result:
+      −2.77 ± 0.29 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate
+      good or better.'
     robustness: provisional
     leave_one_out:
     - -2.774
     - -2.774
   references:
+    Gerber 1998: gerber1998charge
     Rizzo 2006: rizzo2006estimation
+    Wolfenden 1987: wolfenden1987cooperativity
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

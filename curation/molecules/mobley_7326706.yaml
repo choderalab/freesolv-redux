@@ -35,28 +35,31 @@ determinations:
     note: See extractions/cetin2006henry.csv.
 - id: d2
   source: rice1997henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 2293
   method: direct_partition
   tier: A
-  reported: Hscp = 3.1E+00 mol/(m3 Pa) at 293.15 K
+  reported: HLC = 1.30E-04 +/- 0.13E-04 (gas/water) at 20 C in distilled water
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.1
+    form: Kaw_cc
+    value: 0.00013
     T_K: 293.15
+    rel_sigma: 0.1
+    compiler_rel_sigma: 0.15
     dlnH_dinvT_K: 7800.0
-  dg: -5.037
-  sigma: 0.15
+  dg: -5.047
+  sigma: 0.087
   used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie's
-    database; corrected with the median of 1 listed temperature slopes (7800 K).
+  reason: Read in the paper. Wetted-wall column. Measured at 20 C and brought to 25 C with the median of the listed
+    temperature slopes.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/rice1997henry.csv.
 - id: d3
   source: fendinger1990henry
   via: sander2023compilation
@@ -71,29 +74,33 @@ determinations:
     T_K: 298.15
   dg: -5.149
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -4.69
-  sigma: 0.538
+  value: -4.472
+  sigma: 1.079
   method: random_effects_hk
-  birge_ratio: 3.693
-  tau: 0.66
+  birge_ratio: 5.318
+  tau: 0.816
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
-decision: revised_uncertainty
+  n: 2
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -5.04 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Cetin
-  2006). They range from -5.15 to -3.87 kcal/mol. The combined value is -4.69 ± 0.54 kcal/mol.
+rationale: FreeSolv lists -5.04 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Cetin
+  2006, Rice 1997). They range from -5.05 to -3.87 kcal/mol. The combined value is -4.47 ± 1.08 kcal/mol. FreeSolv's
+  value is kept until more of the original papers are read, because the measurements disagree too much (combined
+  uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -106,20 +113,21 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Guthrie 2009
-  trail: no_experiment
+  trail: candidate
   genealogy_summary: FreeSolv cites Guthrie 2009, the SAMPL1 overview, which collected values from the literature.
-    We have not found the measurement behind it. The listed uncertainty, 0.21, is a stated value.
-  assessment_heading: Why the value is kept
+    The measurement by Rice 1997a gave nearly the same number, so FreeSolv's value may go back to it. The listed
+    uncertainty, 0.21, is a stated value.
+  assessment_heading: Why it is not settled yet
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Original papers still to be read
     confidence: shown
-    text: 'The combined evidence, −4.69 ± 0.54, is 0.35 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol).
   measurements:
   - id: d1
     year: 2006
     trust: limited
-    weight: 0.33
+    weight: 0.49
     appraisal: Nitrogen was bubbled through a 50 cm column of deionized water and the pesticide was measured in
       both the gas and the water, so the result does not rest on literature values and was obtained at 25 C itself.
       Gas flow, blanks, recoveries (64-112%) and trap breakthrough were all checked, and 1 h and 3 h sampling gave
@@ -129,30 +137,28 @@ explanation:
       which the authors attribute to stripping or to adsorption on the glass.
   - id: d2
     year: 1997
-    trust: not assessed
-    weight: 0.335
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.51
+    appraisal: A direct method that analyzes both phases, checked by loading the compound from the air as well as
+      from the water. Purity is not given. Measured at 20 °C.
   - id: d3
     year: 1990
     trust: not assessed
-    weight: 0.335
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Rice 1997a (34%), Fendinger 1990 (34%) and Cetin 2006 (33%). The measurements scatter
-      more than their uncertainties explain, so an extra 0.66 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −4.69 ± 0.54 kcal/mol. We rate this result provisional, because none of the papers used
-      has a method we rate good or better.'
+      largest weights are Rice 1997a (51%) and Cetin 2006 (49%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.82 kcal/mol was allowed for each and the final uncertainty is wider. Result: −4.47
+      ± 1.08 kcal/mol. We rate this result provisional, because leaving out one paper moves the value by up to 0.60.'
     robustness: provisional
     leave_one_out:
-    - -5.093
-    - -4.457
+    - -5.047
+    - -3.872
   references:
     Cetin 2006: cetin2006henry
-    Fendinger 1990: fendinger1990henry
     Guthrie 2009: guthrie2009blind
     Rice 1997a: rice1997henry
     Sander 2023: sander2023compilation
@@ -160,4 +166,5 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'

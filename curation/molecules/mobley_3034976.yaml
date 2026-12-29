@@ -11,12 +11,10 @@ freesolv:
 determinations:
 - id: d1
   source: johnson1996henry
-  via: null
-  location: Abstract (University of Arizona repository and Springer listing; full text paywalled)
+  location: Table I, p. 117
   method: direct_partition
   tier: A
-  reported: K_H = (4.1 ± 0.4) × 10^3 M atm^-1 at 25 °C; enthalpy -52 ± 1 kJ/mol; counterflow packed column, dilute
-    solutions over a range of concentrations and temperatures
+  reported: K_H = 4.1 +/- 0.4 x 10^3 M/atm at 25 C, from a line through 31 observations at 2-35 C
   inputs:
     kind: henry
     form: Hcp_M_atm
@@ -26,51 +24,37 @@ determinations:
   dg: -6.823
   sigma: 0.058
   used: true
-  reason: Direct measurement with a stated uncertainty (0.4/4.1; taken as 1 sigma). The number is the one printed
-    in the abstract; Sander's 4.0e1 mol m-3 Pa-1 (type M) is consistent. Ionization and gas dimerization are not
-    addressed in the abstract; see open_questions.
+  reason: Counterflow packed column at pH 1.84, where the acid is not ionized. The result does not depend on concentration
+    between 2.5 and 25 mM.
   duplicate_of: null
   verification:
     status: verified
-    level: abstract
-    by: verify-2 (AI agent)
-    date: '2026-12-07'
-    note: 'I read the abstract on experts.arizona.edu: ''K(H) was found to be (8.91 ± 1.3) x 10^3 and (4.1 ± 0.4)
-      x 10^3 M atm-1 at 25°C for HCOOH and CH3COOH, respectively''. The method is a counterflow packed column over
-      a range of concentrations and temperatures, and ΔH is -52 ± 1 kJ/mol for acetic acid. Re-ran convert.py: -6.823
-      ± 0.058, which matches. Sander lists 4.0e1 with 6300 K (type M), and Crossref matches. The abstract does not
-      say whether the value was corrected for dissociation.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
 - id: d2
   source: khan1995solubilities
-  via: null
-  location: Abstract (as quoted by a web search result; full text paywalled)
+  location: Table I, p. 289
   method: direct_partition
   tier: A
-  reported: KH' = 5.50 ± 0.29 × 10^3 mol kg^-1 atm^-1 at 298.15 K (equilibrium vapour pressures above aqueous solutions)
+  reported: K_H = 5502 +/- 290 mol/kg/atm at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_kg_atm
-    value: 5500.0
+    value: 5502.0
     T_K: 298.15
     rel_sigma: 0.0527
-  dg: -6.995
+  dg: -6.996
   sigma: 0.031
   used: true
-  reason: Direct measurement of the equilibrium partial pressure over aqueous solutions, with a stated uncertainty
-    (0.29/5.50; taken as 1 sigma). The printed molal constant is entered with the molal Henry form (convert.py converts
-    with the density of water), replacing the earlier hand conversion. Sander lists 5.4e1 mol m-3 Pa-1 (type M).
-    The symbol KH' suggests the constant for the undissociated acid, but this is not confirmed; see open_questions.
+  reason: Partial pressures over dilute solutions with HCl added to suppress ionization. The result did not depend
+    on the gas flow.
   duplicate_of: null
   verification:
     status: verified
-    level: abstract
-    by: verify-2 (AI agent)
-    date: '2026-12-07'
-    note: 'I saw the abstract only through a web-search rendering of a mirror; the Springer page returned a bot
-      challenge. It gives K''H 5.50 ± 0.29 × 10^3 mol kg-1 atm-1 at 298.15 K for acetic acid. Sander lists Khan
-      et al. (1995) 5.4e1 (type M), and the Guthrie rows for Khan 1992 and Brimblecombe 1992 give 5500. Re-ran convert.py
-      with Hcp_mol_kg_atm 5500 and rel_sigma 0.0527: -6.995 ± 0.031, which matches. Crossref matches (J. Atmos.
-      Chem. 22, 285-302). Level abstract is borderline because I did not open an abstract page directly.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
 - id: d3
   source: vonhartungen2004proton
   via: null
@@ -408,16 +392,11 @@ flags:
 - ionizable
 - gas_dimerization
 - concentration_dependent
-rationale: 'FreeSolv gives -6.69 ± 0.60 kcal/mol from the Rizzo et al. (2006) compilation. That value equals log
-  K_w = 4.91, which goes back at least to Butler & Ramchandani (1935) and was repeated by Hine & Mookerjee (1975)
-  and Wolfenden et al. (1981); its primary measurement was not found. Two independent direct measurements give more
-  negative values: Johnson et al. (1996, -6.82) and Khan et al. (1995, -7.00), both read only as abstracts. Their
-  random-effects consensus is -6.91 ± 0.18 kcal/mol; the sigma includes a shared term of 0.08 because it is not
-  known whether Johnson corrected for dissociation. A third, von Hartungen et al. (2004, 40 °C, -6.80 after the
-  shift to 25 °C), was read and set aside, because its headspace was not at equilibrium by the authors'' own account.
-  The value differs from FreeSolv by more than 0.1 kcal/mol but within the combined uncertainty, so the rule gives
-  revised_within_uncertainty. The evaluated value of Plyasunov & Shock (2003) and a possible Wolfenden (1976) measurement
-  (pending) lie in the same range.'
+rationale: 'FreeSolv gives -6.69 ± 0.60 kcal/mol. The number goes back through several compilations to Butler and
+  Ramchandani (1935), who took it from Fredenhagen and Liebster (1932). Two direct measurements, both read in full,
+  give more negative values: Johnson et al. (1996) and Khan et al. (1995). Both acidified the solution so that the
+  acid was not ionized. A third, von Hartungen et al. (2004), was set aside because its headspace was not at equilibrium
+  by the authors'' own account. The combined value is -6.91 ± 0.16 kcal/mol, 0.22 from FreeSolv.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -512,14 +491,16 @@ explanation:
   - kind: Older compiled value, not supported by later direct measurements
     confidence: likely
     text: 'The number is not Butler and Ramchandani''s own: they took it from Fredenhagen 1932, who corrected for
-      dimers in the gas. We have not read that paper, so we don''t know how it handled ionization in water, which
-      also matters for acetic acid. The later measurements by Khan 1995 and Johnson 1996 are more negative, but
-      we have read only their abstracts.'
+      dimers in the gas. We have not read that paper, so we don''t know how it handled ionization in water. Khan
+      1995 and Johnson 1996, both now read, acidified their solutions to suppress ionization, and both find a more
+      negative value.'
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: Both measurements used are more negative than FreeSolv's −6.69, and the combined value differs by 0.22
-      kcal/mol. All of them are newer than the 1932 source of FreeSolv's number. We have not read these papers in
-      full, so we can't judge the methods.
+    text: 'Both measurements used are more negative than FreeSolv''s −6.69, and the combined value differs by 0.22
+      kcal/mol. All of them are newer than the 1932 source of FreeSolv''s number. Methods: Johnson 1996, packed
+      column with nitrogen counterflow; Khan 1995, partial pressure over acidified solutions, by a nitrogen flow
+      method. We trust Johnson 1996 and Khan 1995 most: each reports a controlled temperature, a check that equilibrium
+      was reached, dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d3
     year: 2004
@@ -537,14 +518,16 @@ explanation:
       at +/- 15% (p246); this does not cover either effect.'
   - id: d1
     year: 1996
-    trust: not assessed
+    trust: high
     weight: 0.5
-    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
+    appraisal: The solution was held at pH 1.84, so ionization is not an issue. Two concentrations ten-fold apart
+      agree, trap recovery was tested and 31 runs were fitted together.
   - id: d2
     year: 1995
-    trust: not assessed
+    trust: good
     weight: 0.5
-    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
+    appraisal: Partial pressures were measured over dilute solutions acidified so that the acid is not ionized.
+      The result did not depend on the nitrogen flow, so equilibrium was reached.
   - id: d4
     year: 1992
     trust: not assessed
@@ -574,13 +557,12 @@ explanation:
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
       largest weights are Johnson 1996 (50%) and Khan 1995 (50%). The measurements scatter more than their uncertainties
       explain, so an extra 0.07 kcal/mol was allowed for each and the final uncertainty is wider. Result: −6.91
-      ± 0.18 kcal/mol. A further 0.08 was added for an error shared by the measurements (dissociation treatment
-      of the dilute-solution measurements). Read but set aside: von Hartungen 2004 (−6.80, a known problem with
-      the measurement). We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
-    robustness: provisional
+      ± 0.16 kcal/mol. Read but set aside: von Hartungen 2004 (−6.80, a known problem with the measurement). We
+      rate this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves
+      the value by more than 0.09.'
+    robustness: strong
     leave_one_out:
-    - -6.995
+    - -6.996
     - -6.823
   references:
     Abraham 1990: abraham1990thermodynamics
@@ -590,30 +572,7 @@ explanation:
     Khan 1995: khan1995solubilities
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-open_questions:
-- 'Ionization, per source: Khan et al. (1995) measured partial pressures over molal-range solutions, where acetic
-  acid is only slightly ionized, and the KH'' symbol suggests the intrinsic constant (not confirmed). Johnson et
-  al. (1996) worked with dilute solutions over a range of concentrations; whether they corrected for dissociation
-  is not stated in the abstract. von Hartungen et al. (2004): 10 to 150 ppm, pH not stated; not used. Servant et
-  al. (1991): about 55 µM, where self-ionization matters; pH unknown (d6 pending). Read Johnson 1996 to settle this.'
-- 'Gas-phase dimerization, per source: in dilute-solution measurements (Johnson, Khan, von Hartungen) the acid partial
-  pressure is low, so dimerization should be small, but none of the abstracts says whether the gas-phase concentration
-  was corrected. It matters most for vapor-pressure-based cycles (pure acetic acid vapor is strongly dimerized),
-  which is one reason no tier B or C cycle from pure-liquid data (McDonald 1959; Kojima 1997) was built.'
-- 'Wolfenden (1976): is the acetic acid entry in Table I a measurement (1.10e-5, as Guthrie says) or a quotation
-  of log 4.91? Add the PDF as primary-pdfs/wolfenden1976free.pdf. If it is a measurement, it would join Johnson
-  and Khan in the consensus. Earlier estimate with d3 also used: about -6.88, close to the independent reviewer
-  review''s suggested -6.88 ± 0.12.'
-- Johnson and Khan disagree by 0.17 kcal/mol. With these two alone the Birge ratio is 1.2, and the Hartung-Knapp
-  sigma covers the spread.
-- Fredenhagen & Liebster (1932, Z. Phys. Chem. 162A, 449) measured partial pressures of acetic acid over aqueous
-  solutions at 25 °C; Sander notes the constant depends on concentration and gives no value. Paper not read.
-- 'Johnson et al. (1996) abstract: the ''best'' experimental values ''appear to be'' about (7 ± 3) x 10^3 M/atm
-  for acetic acid, and the measured K_H is lower than two calculated thermochemical values. The (7 ± 3) x 10^3 is
-  an assessment of earlier data, not a new measurement, and is not used.'
-- 'independent reviewer review (pilot 2), from memory and not checked: Khan et al. (1995) K''H is the molal constant
-  of the undissociated acid from partial pressures over 1-10 molal solutions with activity corrections, and gas-phase
-  dimerization is negligible at the ppm partial pressures of the three used studies. Confirm when the paper is read.'
+open_questions: []
 omitted_leads:
 - lead: 'Guthrie database: McDonald, Shrader & Stull (1959) Table I, measured vapor pressures of pure acetic acid
     at 52-118 °C'
@@ -640,26 +599,18 @@ provenance:
   date: '2026-12-07'
   verified_by: verify-4 (AI agent)
 consensus:
-  value: -6.909
-  sigma: 0.177
+  value: -6.91
+  sigma: 0.159
   method: random_effects_hk
-  birge_ratio: 1.216
-  tau: 0.069
+  birge_ratio: 1.223
+  tau: 0.07
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - A
   n: 2
 decision: revised_within_uncertainty
-systematic:
-- name: dissociation treatment of the dilute-solution measurements
-  sigma: 0.08
-  reason: Whether Johnson et al. (1996) and von Hartungen et al. (2004) corrected their apparent constants for dissociation
-    of the acid is not known (abstracts only). An uncorrected dilute measurement overstates c_aq, so its dG is too
-    negative; the error is one-sided and shared by d1 and d3. Its size depends on concentrations that were not read.
-    0.08 kcal/mol corresponds to about 13% ionization (a factor 1.14 in K) and brings the consensus sigma to about
-    the 0.12 the independent reviewer review recommended; it is a judgment, not a computed bound.
+systematic: []
 resolution_log:
 - finding: Sander type V/R entries for Abraham (1984) (temperature dependence only) and a second, type C citation
     of Johnson et al. (1996) (5.1e1) are not recorded.

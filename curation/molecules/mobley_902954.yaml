@@ -59,26 +59,29 @@ determinations:
     note: See extractions/hauff1998alkyl.csv.
 - id: d3
   source: kames1992alkyl
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table II, p. 87
   method: direct_partition
   tier: A
-  reported: Hscp = 1.0E-02 mol/(m3 Pa) at 298.15 K, temperature slope 5800 K
+  reported: H = 1.42 M/atm at 293 K; enthalpy of solution -48.11 kJ/mol
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.01
-    T_K: 298.15
-  dg: -1.902
+    form: Hcp_M_atm
+    value: 1.42
+    T_K: 293.0
+    dh_hyd_kcal: -11.499
+  dg: -1.9
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Gas-phase concentration over water in a rotating thermostatted bulb. Moved to 298.15
+    K with the measured enthalpy.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/kames1992alkyl.csv.
 - id: d4
   source: luke1989direct
   via: sander2023compilation
@@ -93,30 +96,32 @@ determinations:
     T_K: 298.15
   dg: -1.902
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -1.741
-  sigma: 0.092
+  value: -1.73
+  sigma: 0.117
   method: random_effects_hk
-  birge_ratio: 0.951
-  tau: 0.0
+  birge_ratio: 1.046
+  tau: 0.051
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 4
+  n: 3
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -2.09 kcal/mol. 4 measurements were used, 2 of them read in the original paper (Hauff
-  1998, 2 values). They range from -1.90 to -1.64 kcal/mol. The combined value is -1.74 ± 0.09 kcal/mol.
+rationale: FreeSolv lists -2.09 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Hauff
+  1998, 2 values, Kames 1992). They range from -1.90 to -1.64 kcal/mol. The combined value is -1.73 ± 0.12 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -142,37 +147,37 @@ explanation:
   - work: Kames and Schurath
     year: 1992
     kind: measurement
-    printed: 1.42 M/atm in Guthrie (2009)
+    printed: 1.42 M/atm at 293 K
     dg: -2.1
-    basis: cited
+    basis: read
     link: documented
     sources:
     - kames1992alkyl
-    note: Its Henry constant at 25 °C, listed by Sander 2023, becomes Guthrie's number when moved to 20 °C with
-      the listed temperature slope
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Kames 1992, which we have not read. We can't yet check how the number was
-    obtained. The listed uncertainty, 0.10, is a stated value.
+    note: Table II, p. 87. The column is headed "H at 293 K". FreeSolv uses the number as if it were for 298 K
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Kames 1992. The listed uncertainty, 0.10, is
+    a stated value.'
   cause: Value for 20 °C used as if it were for 25 °C
-  cause_confidence: likely
+  cause_confidence: shown
   assessment_heading: What is wrong with it
   shortcomings:
   - kind: Value for 20 °C used as if it were for 25 °C
-    confidence: likely
-    text: Guthrie 2009 lists 1.42 M/atm, credits Kames 1992 and gives no temperature. Sander 2023 lists their Henry
-      constant as 1.01 M/atm at 25 °C with a temperature slope of 5800 K, which gives 1.41 M/atm at 20 °C. The 2-butyl
-      and isobutyl nitrates from the same paper show the same pattern. We have not read Kames 1992 itself. Correcting
-      the temperature alone moves the value from −2.09 to −1.90.
-  - kind: The measurements disagree with it
     confidence: shown
-    text: 'All 4 measurements used are more positive than FreeSolv''s −2.09, and the combined value differs by 0.35
-      kcal/mol. 1 of these 3 papers is newer than the 1992 source of FreeSolv''s number. Methods: Hauff 1998, two
-      routes. None of the methods used is rated good, so the new value remains provisional.'
+    text: Guthrie 2009 lists 1.42 M/atm and credits Kames 1992 without a temperature. Their Table II (p. 87) gives
+      that same number, in a column headed “H at 293 K”. Seven nitrates in FreeSolv come from this paper and all
+      seven are 20 °C values. With the enthalpy measured in the same paper the value becomes −1.90 at 25 °C.
+  - kind: Newer measurements disagree with it
+    confidence: shown
+    text: 'All 3 measurements used are more positive than FreeSolv''s −2.09, and the combined value differs by 0.36
+      kcal/mol. 1 of these 2 papers is newer than the 1992 source of FreeSolv''s number. Methods: Hauff 1998, two
+      routes. We trust Kames 1992 most: it reports a controlled temperature, a check that equilibrium was reached,
+      dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants. The others
+      carry more doubt.'
   measurements:
   - id: d1
     year: 1998
     trust: low
-    weight: 0.048
+    weight: 0.063
     appraisal: 'Partition coefficients at 298 K were obtained in two ways: by headspace gas chromatography, and
       by dividing a vapor pressure by a water solubility (p2607). The headspace values are the better documented
       of the two, with five repeats and a mean deviation of 5 to 7% (p2608). The paper does not describe the purity,
@@ -184,7 +189,7 @@ explanation:
   - id: d2
     year: 1998
     trust: low
-    weight: 0.589
+    weight: 0.624
     appraisal: 'Partition coefficients at 298 K were obtained in two ways: by headspace gas chromatography, and
       by dividing a vapor pressure by a water solubility (p2607). The headspace values are the better documented
       of the two, with five repeats and a mean deviation of 5 to 7% (p2608). The paper does not describe the purity,
@@ -195,31 +200,31 @@ explanation:
       0.064 (my calculation).'
   - id: d3
     year: 1992
-    trust: not assessed
-    weight: 0.181
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.313
+    appraisal: The gas over a known volume of water was sampled in a rotating bulb with good temperature control.
+      Only concentration ratios are needed, so calibration errors cancel.
   - id: d4
     year: 1989
     trust: not assessed
-    weight: 0.181
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 4 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Hauff 1998 (59%), Kames 1992 (18%) and Luke 1989 (18%). They agree within their uncertainties.
-      Result: −1.74 ± 0.09 kcal/mol. We rate this result provisional, because none of the papers used has a method
-      we rate good or better.'
-    robustness: provisional
+      largest weights are Hauff 1998 (62%), Kames 1992 (31%) and Hauff 1998 (6%). The measurements scatter more
+      than their uncertainties explain, so an extra 0.05 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −1.73 ± 0.12 kcal/mol. We rate this result moderate, because 1 of the 2 papers used is rated
+      good or better, and leaving out one paper moves the value by up to 0.17.'
+    robustness: moderate
     leave_one_out:
-    - -1.902
-    - -1.706
+    - -1.9
+    - -1.65
   references:
     Guthrie 2009: guthrie2009blind
     Hauff 1998: hauff1998alkyl
     Kames 1992: kames1992alkyl
-    Luke 1989: luke1989direct
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:

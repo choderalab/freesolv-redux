@@ -73,51 +73,26 @@ determinations:
     level: primary
 - id: d3
   source: wolfenden1987cooperativity
-  via: guthriesolv
-  location: Table I (as given by the Guthrie database row)
+  location: Table I, p. 464
   method: direct_partition
   tier: A
-  reported: K (vapor/water) 7.00E-08 (M/M) at 20 °C (Guthrie row; status measured)
+  reported: vapor/water distribution coefficient 7.0e-8 at 20 C (1-5 M)
   inputs:
     kind: henry
     form: Kaw_cc
     value: 7.0e-08
-    T_K: 298.15
-  dg: -9.761
-  sigma: 0.15
-  used: false
-  reason: 'Second value from the same laboratory, in a paper on the solvation of imidazoles. The abstract (OSTI
-    6970303) says the equilibrium constants were determined by dynamic vapor pressure measurements and gives imidazole
-    log K(v/w) = -7.2; the 4-methylimidazole value is not in the abstract. Temperature: entered at 298.15 K, not
-    the 20 °C of the Guthrie row. Every Wolfenden 1987 row in Guthrie is stamped 20 °C, including the 25 °C literature
-    comparison values in the same table (benzene 0.22, phenol 1.6e-5, nitrobenzene 9.5e-4, anisole 0.17), and the
-    laboratory''s dynamic method ran at 25.0 °C (Wolfenden 1981, Methods); the temperature is still not confirmed
-    in the paper. At 298.15 K it gives -9.76 kcal/mol. Pending under the v3 unread-against-read rule: this compilation-level
-    value differs from the primary-read d1 (-10.24) by 0.48 kcal/mol, more than twice their combined effective sigma
-    (2 x 0.21 = 0.41). Half the gap is carried in the record''s systematic block. Whether it is a new measurement,
-    at what pH, and whether the paper comments on the 1981 value are unknown (paywalled).'
+    T_K: 293.15
+  dg: -9.472
+  sigma: 0.212
+  used: true
+  reason: Dynamic vapor pressure method at 20 °C, moved to 25 °C with a typical entropy of hydration. The pH is
+    not stated; a 1 to 5 M solution of this base is alkaline, so little of it is protonated.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-2 (AI agent)
-    date: '2026-12-07'
-    note: 'The Guthrie row gives [Wolfenden, 1987 #479], Table I, 7.00E-08 M/M, KWG, 20, measured; I located the
-      number there. The 20 °C temperature is probably a Guthrie artifact. Every Wolfenden 1987 row has the 20 stamp.
-      The ''cited'' comparison values in the same paper (benzene 0.22, phenol 1.6e-5, nitrobenzene 9.5e-4, anisole
-      0.17) are the usual 25 °C literature K_aw values. The lab''s dynamic method runs at 25.0 ± 0.1 °C (Wolfenden
-      1981, Methods). With T_K 298.15, convert.py gives -9.761 ± 0.150, not -9.472 ± 0.212, and the consensus becomes
-      -10.026 ± 0.441 (still revised_within_uncertainty). Other checks: the imidazole row 6.6e-8 (log -7.18) and
-      p-nitrophenol 2.35e-9 (log -8.63) agree with the abstract (log -7.2 and -8.6), so the Guthrie transcription
-      of this table looks sound. Whether 4-methylimidazole is a new measurement, and at what pH, is not confirmed.
-      Also, Radzicka & Wolfenden (1988, Biochemistry 27, 1664) cite the 1987 paper but still use the 1981 value
-      (-10.27) for histidine. In the record, d3 is used: true while its verification is ''unverified'', which validate.py
-      rejects. Lead review 2026-12-07: number located in the Guthrie row (Table I/II); verified at compilation level.
-      The 20 C stamp may be a Guthrie artifact (the lab''s dynamic method ran at 25.0 C in 1981); kept at 293.15
-      K as the only stated temperature; the default shift covers half the difference and the added sigma covers
-      the rest. resolve-4 (v3): T_K changed to 298.15 as this note recommends; dg -9.761 ± 0.150 matches the value
-      computed here. Now unused (pending).'
-  exclusion: pending
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
 - id: d4
   source: hsdb2015hazardous
   via: sander2023compilation
@@ -142,15 +117,11 @@ determinations:
 flags:
 - ionizable
 - tautomers
-rationale: FreeSolv gives -10.27 ± 0.60 kcal/mol from Wolfenden et al. (1981). That number is the paper's pH 7 'hydration
-  potential', which includes a small ionization correction made with histidine's side-chain pKa (6.00). The measured
-  quantity is the water-to-vapor distribution coefficient of the neutral base at pH 10 (in 0.3 M KCl), 3.1 (±0.4)
-  × 10^-8 at 25 °C, which gives -10.24 kcal/mol. A later value from the same laboratory (Wolfenden et al. 1987,
-  via the Guthrie database, probably at 25 °C) gives -9.76; that paper was not read, and it disagrees with the read
-  1981 value by more than twice their combined uncertainty, so it is pending and half the gap is added as a systematic
-  term. The audited value is the 1981 measurement, -10.24 ± 0.47 kcal/mol; the sigma combines the 0.40 floor for
-  a single value at very low K_aw with the 0.24 systematic term. The value moves by less than 0.1 kcal/mol and the
-  sigma shrinks from 0.60, so the rule gives revised_uncertainty.
+rationale: FreeSolv gives -10.27 ± 0.60 kcal/mol from Wolfenden et al. (1981), which is that paper's value at pH
+  7. The neutral base was measured at pH 10 and gives -10.24 kcal/mol at 25 °C. A later measurement from the same
+  laboratory (Wolfenden et al. 1987, 20 °C) is less negative by more than the stated errors explain, and we could
+  not find why. The two together give -9.88 ± 0.71 kcal/mol, 0.39 from FreeSolv. The wide uncertainty reflects the
+  disagreement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -179,58 +150,40 @@ explanation:
     not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −10.24 ± 0.47, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes. Wolfenden 1981 may be the original source of FreeSolv's value, so it is not
-      independent support.
+    text: 'The combined evidence, −9.88 ± 0.71, is 0.39 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
+      Wolfenden 1981 may be the original source of FreeSolv''s value, so it is not independent support.'
   measurements:
   - id: d3
     year: 1987
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
-      are unchecked.
+    trust: limited
+    weight: 0.471
+    appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
+      with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
+      enthalpy.
   - id: d1
     year: 1981
     trust: not rated
-    weight: 1.0
+    weight: 0.529
     appraisal: The value was read in the paper, but its method has not been described here yet.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −10.24 ± 0.47 kcal/mol. The uncertainty was
-      raised to our minimum for a single measurement. A further 0.24 was added for an error shared by the measurements
-      (unread wolfenden et al.). We rate this result provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
+      largest weights are Wolfenden 1981 (53%) and Wolfenden 1987 (47%). The measurements scatter more than their
+      uncertainties explain, so an extra 0.52 kcal/mol was allowed for each and the final uncertainty is wider.
+      Result: −9.88 ± 0.71 kcal/mol. We rate this result provisional, because none of the papers used has a method
+      we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -10.244
-    - -10.244
+    - -9.472
   references:
     Wolfenden 1981: wolfenden1981affinities
+    Wolfenden 1987: wolfenden1987cooperativity
 open_questions:
-- Wolfenden et al. (1987, J. Am. Chem. Soc. 109, 463; paywalled) Table I gives 4-methylimidazole 7.0 × 10^-8 per
-  the Guthrie row. Is it a new measurement, at what temperature (20 °C per Guthrie, probably 25 °C) and pH, and
-  does the paper comment on the difference from the 1981 value (3.1 × 10^-8)? Add the PDF to primary-pdfs/ as wolfenden1987cooperativity.pdf.
-  If it is a 25 °C measurement of the neutral base, the record has two values 0.48 kcal/mol apart and needs a new
-  consensus.
-- As a plausibility check only (not used), the 1987 abstract gives imidazole log K(v/w) = -7.2. A methyl group usually
-  makes a solute more volatile from water, which fits the 1987 4-methylimidazole value (log -7.15) better than the
-  1981 value (log -7.51). This is an argument, not a measurement.
-- Wolfenden et al. (1981) say some hydration potentials appeared in a preliminary report (Wolfenden, Cullis & Southgate
-  1979). If that report gives the 4-methylimidazole value, it is the same measurement as d1 and should be recorded
-  as a duplicate. Not found online.
-- 'independent reviewer review: the pKa 6.00 in the paper is histidine''s (confirmed from Table I footnote a); the
-  4-methylimidazole pKa (about 7.5, from the reviewer''s memory, not checked here) does not matter at pH 10, so
-  no neutral correction is applied.'
-- 'independent reviewer review: the tautomer term (up to about 0.4 kcal/mol, reviewer''s estimate) is not in sigma.
-  The measurement is of the 4(5)-methyl tautomer mixture; the SMILES names the 4-methyl-1H tautomer. The difference
-  is a modeling question for whoever simulates the SMILES; the tautomers flag records it.'
-- 'independent reviewer review (sigma 0.15 too small for a single radiotracer value at K_aw about 3e-8; use 0.4):
-  the revised rules apply the 0.40 floor for a single determination with K_aw < 1e-6. With d3 included the consensus
-  sigma is larger still. The reviewer expected decision confirmed; the rule gives revised_uncertainty for the single
-  value because sigma moves from 0.60 to 0.40.'
-- 'Salting-out in 0.3 M KCl (d1): the independent reviewer review estimates 0.04-0.06 kcal/mol from a typical Setschenow
-  constant of 0.1-0.15 (reviewer''s estimate, not sourced). A measured Setschenow constant for 4-methylimidazole
-  or imidazole in KCl would allow a correction.'
+- Why the 1981 and 1987 values from the same laboratory differ.
 omitted_leads:
 - lead: Radzicka & Wolfenden (1988), Biochemistry 27, 1664-1670 (histidine side chain = 4-methylimidazole)
   reason: Per the verifier, who read the paper (MIT course PDF), it cites the 1987 JACS paper but still uses the
@@ -242,26 +195,18 @@ provenance:
   verified_by: verify-2 (AI agent)
   lead_review: Claude (lead reviewer), 2026-12-07
 consensus:
-  value: -10.244
-  sigma: 0.468
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -9.881
+  sigma: 0.708
+  method: random_effects_hk
+  birge_ratio: 3.293
+  tau: 0.52
   method_split: null
-  floors_applied:
-  - single_determination
-  - systematic
+  floors_applied: []
   tiers:
   - A
-  n: 1
+  n: 2
 decision: revised_uncertainty
-systematic:
-- name: unread Wolfenden et al. (1987) value
-  sigma: 0.242
-  reason: 'Half the 0.483 kcal/mol gap between the pending compilation-level Wolfenden 1987 value (d3, -9.761 at
-    298.15 K) and the primary-read 1981 value (d1, -10.244), per the v3 unread-against-read rule. One-sided: if
-    d3 is a valid measurement, the value would be less negative. If d3 were at 20 °C as Guthrie says, the gap would
-    be about 0.77; this term uses the 25 °C reading, which the evidence favors.'
+systematic: []
 resolution_log:
 - finding: Radzicka & Wolfenden (1988) is a later paper from the same lab that still uses the 1981 value; record
     it as a duplicate of d2.
@@ -300,3 +245,4 @@ resolution_log:
   by: independent reviewer
   resolution: 'No numeric change: the Setschenow estimate is unsourced (open question added). The neutral-fraction
     point needs no pKa because the paper itself says the base is uncharged at pH 10. Tautomer flag kept.'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

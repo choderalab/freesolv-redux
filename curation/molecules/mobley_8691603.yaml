@@ -61,6 +61,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/dohnal1995water.csv.
 - id: d3
+  source: sheikheldin2001henry
+  via: null
+  location: Table 3, p. 181
+  method: direct_partition
+  tier: A
+  reported: HLC = 3.30 +/- 0.53 x 10^-5 (gas/water) at 20 C, 90% interval
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 3.3e-05
+    T_K: 293.15
+    rel_sigma: 0.0976
+    compiler_rel_sigma: 0.15
+    dlnH_dinvT_K: 6950.0
+  dg: -5.888
+  sigma: 0.087
+  used: true
+  reason: Read in the paper. Static equilibrium in a closed bottle; the gas-phase amount is found from the loss
+    of solute from the water. Measured at 20 C and brought to 25 C with the median of the listed temperature slopes.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/sheikheldin2001henry.csv.
+- id: d4
   source: feigenbrugel2004henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -74,20 +101,22 @@ determinations:
     T_K: 298.15
   dg: -5.855
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -6.04
-  sigma: 0.111
+  value: -5.996
+  sigma: 0.098
   method: random_effects_hk
-  birge_ratio: 0.822
-  tau: 0.0
+  birge_ratio: 1.045
+  tau: 0.04
   method_split: null
   floors_applied: []
   tiers:
@@ -96,9 +125,9 @@ consensus:
 decision: revised_value
 flags:
 - ionizable
-rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 3 measurements were used, 2 of them read
-  in the original paper (Altschuh 1999, Dohnal 1995). They range from -6.09 to -5.86 kcal/mol. The combined value
-  is -6.04 ± 0.11 kcal/mol.
+rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Altschuh 1999, Dohnal 1995, Sheikheldin 2001). They range from -6.09 to -5.89 kcal/mol.
+  The combined value is -6.00 ± 0.10 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -147,24 +176,32 @@ explanation:
       1999 and Feigenbrugel 2004a, are all more negative, at −5.86 to −6.09.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 3 measurements used are more negative than FreeSolv''s −5.49, and the combined value differs by 0.55
-      kcal/mol. All of them are newer than the 1990 source of FreeSolv''s number. Methods: Dohnal 1995, circulation
+    text: 'All 3 measurements used are more negative than FreeSolv''s −5.49, and the combined value differs by 0.51
+      kcal/mol. All of them are newer than the 1990 source of FreeSolv''s number. Methods: Sheikheldin 2001, loss
+      of solute from 2 mL of water after equilibration in a closed 4 L bottle, by flow injection; Dohnal 1995, circulation
       still relative volatility at 75.9-98.5 C; Altschuh 1999, concurrent desorption column, generator column for
       sparingly soluble solutes. These measure the distribution between gas and water itself, while FreeSolv''s
-      number was calculated from other quantities. We trust Dohnal 1995 most: it reports a controlled temperature,
-      solute purity, a check that equilibrium was reached, a check for losses, dilute solutions, repeat measurements
-      and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+      number was calculated from other quantities. We trust Sheikheldin 2001 and Dohnal 1995 most: each reports
+      a controlled temperature, solute purity, a check that equilibrium was reached, dilute solutions and a calibration
+      that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
-  - id: d3
+  - id: d4
     year: 2004
     trust: not assessed
-    weight: 0.216
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d3
+    year: 2001
+    trust: good
+    weight: 0.469
+    appraisal: 'A simple static method. The gas is never analyzed: its content is the difference between two water
+      concentrations, so adsorption on the glass would make the compound look too volatile. The authors give wide
+      intervals. Measured at 20 °C.'
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.08
+    weight: 0.061
     appraisal: 'Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -176,7 +213,7 @@ explanation:
   - id: d2
     year: 1995
     trust: high
-    weight: 0.703
+    weight: 0.469
     appraisal: 'Very dilute phenol solutions (mole fraction below 1e-5) were boiled in a circulation still at controlled
       pressure, and vapor and liquid were compared by ultraviolet absorption (p478-479). Steady state took under
       3 h and boiling lasted 4 to 5 h; at least three determinations agreed within about 3%, purity was 97 to above
@@ -189,13 +226,14 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Dohnal 1995 (70%), Feigenbrugel 2004a (22%) and Altschuh 1999 (8%). They agree within
-      their uncertainties. Result: −6.04 ± 0.11 kcal/mol. We rate this result moderate, because 1 of the 3 papers
-      used is rated good or better, and leaving out one paper moves the value by up to 0.12.'
-    robustness: moderate
+      largest weights are Sheikheldin 2001 (47%), Dohnal 1995 (47%) and Altschuh 1999 (6%). The measurements scatter
+      more than their uncertainties explain, so an extra 0.04 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −6.00 ± 0.10 kcal/mol. We rate this result strong, because 2 of the 3 papers used are rated
+      good or better, and no single paper moves the value by more than 0.10.'
+    robustness: strong
     leave_one_out:
     - -6.092
-    - -5.916
+    - -5.908
   references:
     Abraham 1990: abraham1990thermodynamics
     Altschuh 1999: altschuh1999henry
@@ -204,6 +242,7 @@ explanation:
     Feigenbrugel 2004a: feigenbrugel2004henry
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Sheikheldin 2001: sheikheldin2001henry
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

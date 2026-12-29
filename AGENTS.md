@@ -35,13 +35,14 @@ ones, and `expt_reference` the source of the experimental value. That source is 
 ## The experimental audit
 
 Every experimental value is being checked against the original measurements. **The database files still hold the v0.52
-values.** Proposed values exist only in `curation/`, all records are drafts, and none has been reviewed by a person yet.
+values.** Proposed values exist only in `curation/`. A record is a draft unless `curation/extractions/reviews.csv` lists it
+as accepted by a person.
 
 | Path in `curation/` | Content |
 |---|---|
 | `molecules/<id>.yaml` | The record for one molecule, and the source of truth: each measurement as printed, its conversion, whether it was used and why, the combined value, the decision and its rationale |
 | `experimental_evidence.json` | All records and sources in one file. Generated: never edit it |
-| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time |
+| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time; `reviews.csv` holds the values a person accepted |
 | `sources.csv`, `source_quality.csv` | Citations and whether each paper was read; quality ratings of papers read |
 | `schema/`, `baseline/` | JSON Schema for the records; reference copy of the original data |
 | `tools/` | Conversion, combination, building and checking code |
@@ -85,7 +86,9 @@ its inputs or the rules, not the YAML file.
    its methods and never from its agreement with other values. An unread source is a reason for caution, not proof of an error.
 8. Every number copied from a paper needs a second, independent reading. Add the paper to `second_readings.csv` only after
    the two readings have been compared; until then its records say the second reading is pending.
-9. Don't mark a record as reviewed. Only a person can.
+9. Don't mark a record as reviewed. Only a person can. An acceptance in `reviews.csv` lapses, and `validate.py` fails, if the
+   value later moves by more than 0.03 kcal/mol. A proposal is ready for review only when every paper behind FreeSolv's
+   number, and every measurement used, has been read or shown not to exist.
 10. Don't change calculated values, structures, compound IDs or existing field names as part of the experimental audit.
 11. When database values are changed, update `.txt`, `.json` and `.pickle` together, and log each change with the old and new
     value, reason, citation and UTC time.

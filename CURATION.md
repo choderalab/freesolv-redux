@@ -68,6 +68,8 @@ Each record has an `explanation`, written as a scientific justification by `tool
    of Abraham et al. (1990), transcribed in `extractions/`, when those list FreeSolv's number. All are in
    `extractions/genealogy.csv`. Its `source` column gives the key in `sources.csv` of every
    work in the chain, so each step has a full citation. Works are written as first author and year ("Abraham 1994"),
+   with a letter where two share both; `references` in each explanation says which source a label means. Its `source` column gives the key in `sources.csv` of every
+   work in the chain, so each step has a full citation. Works are written as first author and year ("Abraham 1994"),
    with a letter where two share both; `references` in each explanation says which source a label means.
 2. **Shortcomings** of FreeSolv's value, or why it is kept. Each is marked `shown`, `likely` or `unknown`. A source we could not
    read is a reason for caution, not evidence of an error. A number with no experiment behind it can't be audited, which does not
@@ -97,6 +99,18 @@ Two findings came from this:
 - Sander's bulk file does not flag every value measured away from 25 °C. For 28 values, Guthrie's database lists the same number
   at another temperature. They are in `extractions/guthrie_temperatures.csv` and are corrected to 25 °C. The temperature is
   taken from that database, not from the papers, unless a record says otherwise.
+
+- Eleven FreeSolv values turned out to be measurements at 20 °C listed as if made at 25 °C: seven nitrates from Kames and
+  Schurath (1992) and four heterocycles from Wolfenden (1987). The papers state 20 °C, and the values are now corrected.
+- Sander's compilation lists 2-chlorophenol from Sheikheldin (2001) at 298 K, but the paper measured it at 20 °C. Correcting
+  that removed a proposed change.
+
+## Review by a person
+
+A proposed change is offered for review only when every paper behind FreeSolv's number, and every measurement used for the
+new value, has been read or shown not to exist. Until then the missing papers are listed with the proposal. Each acceptance
+is logged in `extractions/reviews.csv` with the value, the reviewer and the UTC time. It lapses if the value later moves by
+more than 0.03 kcal/mol.
 
 ## Known ways the literature goes wrong
 

@@ -38,11 +38,11 @@ determinations:
     note: See extractions/ashworth1988air.csv.
 - id: d2
   source: hovorka1997determination
-  via: guthriesolv
-  location: Table 2 (Guthrie row); Sander type M, note 12 (293 K)
+  location: Table 2, p. 928
   method: direct_partition
   tier: A
-  reported: 'Henry constant 2.87 MPa (mole-fraction basis) at 20 C (Sander: Hscp 1.9e-2 mol m-3 Pa-1 at 293 K)'
+  reported: Henry constant H12 = 2.87 MPa (mole-fraction basis) and Kaw = 21.6 x 10^-3 at 293.15 K, relative standard
+    error about 1%
   inputs:
     kind: henry
     form: Hpx_atm
@@ -55,18 +55,14 @@ determinations:
   reason: Inert gas stripping. Input is 2.87 MPa / 101325 Pa per atm = 28.32 atm (hand unit conversion). Moved from
     293.15 K to 298.15 K with a measured slope for this solute, d ln H/d(1/T) = 3900 K (Ashworth et al. 1988 EPICS,
     Sander page CAS 106-93-4), not the generic entropy (method v3). The steeper slopes on Sander's page (5500 K
-    for Hiatt 2013 and Kondoh & Nakajima 1997) give -2.105, 0.055 less negative; this is inside sigma. Not read.
+    for Hiatt 2013 and Kondoh & Nakajima 1997) give -2.105, 0.055 less negative; this is inside sigma. Read in the
+    paper.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-2 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row: Hovorka 1997, Table 2, 2.87 MPa/mf, KWG, 20 C, measured. Sander row: 1.9e-2, type M, note
-      12 (''Value at T = 293 K''). 2.87e6/101325 = 28.3247 atm. On Sander''s page, Ashworth et al. (1988) carries
-      the slope 3900 K (Burkholder 2015 also gives 3900). Hiatt and Kondoh carry 5500. convert.py gives -2.1597/0.150
-      with 3900 K and -2.1055 with 5500 K; both match the reason. Tier A agrees with sources.csv. The paper was
-      not read, so the level is compilation.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
 - id: d3
   source: dohnal1999exponential
   via: sander2023compilation
@@ -299,8 +295,8 @@ determinations:
     note: 'resolve-2: new determination, not used.'
   exclusion: pending
 consensus:
-  value: -2.154
-  sigma: 0.093
+  value: -2.155
+  sigma: 0.089
   method: random_effects_hk
   birge_ratio: 0.453
   tau: 0.0
@@ -388,17 +384,17 @@ explanation:
   - kind: Newer measurements disagree with it
     confidence: shown
     text: 'All 5 measurements used are more positive than FreeSolv''s −2.33, and the combined value differs by 0.18
-      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Ashworth 1988, headspace
-      of paired bottles (EPICS); Hiatt 2013, vacuum headspace recovery GC-MS, interpolated on internal standards;
-      Welke 1998, static headspace isotherm slopes; Kondoh 1997, headspace of paired bottles (EPICS) with cryofocus
-      headspace GC-MS, 54 compounds together. We trust Ashworth 1988 most: it reports a controlled temperature,
+      kcal/mol. All of them are newer than the 1975 source of FreeSolv''s number. Methods: Hovorka 1997, inert gas
+      stripping of a very dilute solution, followed by gas chromatography; Ashworth 1988, headspace of paired bottles
+      (EPICS); Hiatt 2013, vacuum headspace recovery GC-MS, interpolated on internal standards; Welke 1998, static
+      headspace isotherm slopes. We trust Hovorka 1997 and Ashworth 1988 most: each reports a controlled temperature,
       solute purity, a check that equilibrium was reached, dilute solutions, repeat measurements and a calibration
       that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d7
     year: 2013
     trust: limited
-    weight: 0.075
+    weight: 0.069
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -421,7 +417,7 @@ explanation:
   - id: d6
     year: 1998
     trust: limited
-    weight: 0.292
+    weight: 0.268
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -432,14 +428,14 @@ explanation:
       in the same row.'
   - id: d2
     year: 1997
-    trust: not assessed
-    weight: 0.202
-    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
-      are unchecked.
+    trust: high
+    weight: 0.268
+    appraisal: A careful direct method. Results were constant at low gas flow, and benzene agreed with an independent
+      static measurement within 3%. Measured at 20 °C, so a temperature correction is needed.
   - id: d4
     year: 1997
     trust: limited
-    weight: 0.222
+    weight: 0.204
     appraisal: 'Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -458,7 +454,7 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.208
+    weight: 0.191
     appraisal: 'Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
@@ -469,13 +465,13 @@ explanation:
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Welke 1998 (29%), Kondoh 1997 (22%) and Ashworth 1988 (21%). They agree within their uncertainties.
-      Result: −2.15 ± 0.09 kcal/mol. We rate this result moderate, because 1 of the 5 papers used is rated good
-      or better, and leaving out one paper moves the value by up to 0.04.'
-    robustness: moderate
+      largest weights are Welke 1998 (27%), Hovorka 1997 (27%) and Kondoh 1997 (20%). They agree within their uncertainties.
+      Result: −2.15 ± 0.09 kcal/mol. We rate this result strong, because 2 of the 5 papers used are rated good or
+      better, and no single paper moves the value by more than 0.04.'
+    robustness: strong
     leave_one_out:
-    - -2.194
-    - -2.125
+    - -2.19
+    - -2.129
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -483,6 +479,7 @@ explanation:
     Deno 1960: deno1960activity
     Hiatt 2013: hiatt2013determination
     Hine 1975: hine1975structural
+    Hovorka 1997: hovorka1997determination
     Irmann 1965: irmann1965einfache
     Jordan 1954: jordan1954vapor
     Kondoh 1997: kondoh1997optimization

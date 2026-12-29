@@ -35,6 +35,31 @@ determinations:
     date: '2026-12-28'
     note: See extractions/butler1935solubility.csv.
 - id: d2
+  source: khan1995solubilities
+  via: null
+  location: Table I, p. 289
+  method: direct_partition
+  tier: A
+  reported: K_H = 4727 +/- 178 mol/kg/atm at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 4727.0
+    T_K: 298.15
+    rel_sigma: 0.0377
+  dg: -6.906
+  sigma: 0.022
+  used: true
+  reason: Read in the paper. Partial pressure over solutions up to 0.3 mol/kg, acidified to suppress ionization.
+    No trend with concentration. Two outlying points were left out by the authors.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/khan1995solubilities.csv.
+- id: d3
   source: vonhartungen2004proton
   via: null
   location: Table 2, p. 247
@@ -61,7 +86,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/vonhartungen2004proton.csv.
   exclusion: physical
-- id: d3
+- id: d4
   source: kim2016simple
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -75,75 +100,33 @@ determinations:
     T_K: 298.15
   dg: -6.859
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
-  source: khan1995solubilities
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.7E+01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 47.0
-    T_K: 298.15
-  dg: -6.912
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d5
-  source: khan1992henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.5E+01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 45.0
-    T_K: 298.15
-  dg: -6.886
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -6.741
-  sigma: 0.172
+  value: -6.643
+  sigma: 0.503
   method: random_effects_hk
-  birge_ratio: 1.673
-  tau: 0.231
+  birge_ratio: 3.04
+  tau: 0.366
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 4
+  n: 2
 decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.35 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
-  in the original paper (Butler 1935). They range from -6.91 to -6.36 kcal/mol. The combined value is -6.74 ± 0.17
-  kcal/mol.
+rationale: FreeSolv lists -6.35 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Butler 1935, Khan 1995). They range from -6.91 to -6.36 kcal/mol. The combined value is
+  -6.64 ± 0.50 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -223,18 +206,17 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −6.74 ± 0.17, is 0.39 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
-      were not read differ. Butler 1935b may be the original source of FreeSolv''s value, so it is not independent
-      support.'
+    text: 'The combined evidence, −6.64 ± 0.50, is 0.29 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
+      Butler 1935b may be the original source of FreeSolv''s value, so it is not independent support.'
   measurements:
-  - id: d3
+  - id: d4
     year: 2016
     trust: not assessed
-    weight: 0.242
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 2004
     trust: limited
     weight: null
@@ -244,22 +226,16 @@ explanation:
       rests on calculated response factors with an estimated accuracy of 15%, not on a gas standard. The pH was
       not reported or corrected for, although acetic acid is partly ionized at these concentrations. The only temperature
       is 40 C, 15 C above the target.
-  - id: d4
+  - id: d2
     year: 1995
-    trust: not assessed
-    weight: 0.242
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
-    year: 1992
-    trust: not assessed
-    weight: 0.242
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.521
+    appraisal: Partial pressures were measured over dilute solutions acidified so that the acid is not ionized.
+      The result did not depend on the nitrogen flow, so equilibrium was reached.
   - id: d1
     year: 1935
     trust: low
-    weight: 0.274
+    weight: 0.479
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
@@ -267,22 +243,20 @@ explanation:
       ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Butler 1935b (27%), Kim 2016 (24%) and Khan 1995 (24%). The measurements scatter more
-      than their uncertainties explain, so an extra 0.23 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −6.74 ± 0.17 kcal/mol. Read but set aside: von Hartungen 2004 (−6.68, a known problem with
-      the measurement). We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+      largest weights are Khan 1995 (52%) and Butler 1935b (48%). The measurements scatter more than their uncertainties
+      explain, so an extra 0.37 kcal/mol was allowed for each and the final uncertainty is wider. Result: −6.64
+      ± 0.50 kcal/mol. Read but set aside: von Hartungen 2004 (−6.68, a known problem with the measurement). We
+      rate this result provisional, because leaving out one paper moves the value by up to 0.29.'
     robustness: provisional
     leave_one_out:
-    - -6.886
-    - -6.689
+    - -6.906
+    - -6.358
   references:
     Abraham 1990: abraham1990thermodynamics
     Butler 1935b: butler1935solubility
     Khan 1995: khan1995solubilities
-    Kim 2016: kim2016simple
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions:
@@ -291,5 +265,4 @@ open_questions:
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
-  that were not read differ.'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

@@ -11,26 +11,29 @@ freesolv:
 determinations:
 - id: d1
   source: boggs1958solubility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table I, p. 1460
   method: direct_partition
   tier: A
-  reported: Hscp = 1.5E-03 mol/(m3 Pa) at 298.15 K, temperature slope 2300 K
+  reported: K = 0.244 M/atm at 283.4 K and 0.116 at 307.6 K; 0.1529 at 298.15 K, interpolated in ln K against 1/T
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0015
+    form: Hcp_M_atm
+    value: 0.1529
     T_K: 298.15
-  dg: -0.778
-  sigma: 0.15
+    rel_sigma: 0.02
+  dg: -0.782
+  sigma: 0.012
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Pressure drop of a known amount of gas shaken with boiled water in a closed flask.
+    Two to five runs per temperature agree within about 1%.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/boggs1958solubility.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -78,10 +81,10 @@ determinations:
     date: '2026-12-29'
   exclusion: duplicate
 consensus:
-  value: -0.778
-  sigma: 0.358
+  value: -0.782
+  sigma: 0.267
   method: random_effects_hk
-  birge_ratio: 0.0
+  birge_ratio: 0.011
   tau: 0.0
   method_split: null
   floors_applied:
@@ -90,12 +93,11 @@ consensus:
   - A
   - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -0.77 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -0.78 to -0.78 kcal/mol. The combined value is -0.78 ± 0.36 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Boggs 1958 (10.1021/J150569A031).
-  The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -0.77 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Boggs 1958). They range from -0.78 to -0.78 kcal/mol. The combined value is -0.78 ± 0.27
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -142,17 +144,18 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a gas solubility
     taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
     a measured error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Boggs 1958 (10.1021/J150569A031).
-      The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −0.78 ± 0.27, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Boggs 1958 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.197
+    weight: 0.07
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
@@ -163,20 +166,20 @@ explanation:
       conditions are unchecked.
   - id: d1
     year: 1958
-    trust: not assessed
-    weight: 0.803
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.93
+    appraisal: 'A sound direct method: the pressure of a known amount of gas was followed until it stopped changing
+      over degassed water. Repeat runs agree within about 1%. The purity of the gases is not given. For this compound:
+      the 25 °C value is interpolated between 283 and 308 K.'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Boggs 1958 (80%) and Duchowicz 2020 (20%). They agree within their uncertainties. Result:
-      −0.78 ± 0.36 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
-      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+      largest weights are Boggs 1958 (93%) and Duchowicz 2020 (7%). They agree within their uncertainties. Result:
+      −0.78 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
-    - -0.778
+    - -0.782
     - -0.778
   references:
     Boggs 1958: boggs1958solubility

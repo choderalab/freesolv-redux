@@ -11,45 +11,26 @@ freesolv:
 determinations:
 - id: d1
   source: wolfenden1987cooperativity
-  via: guthriesolv
-  location: Table II (value per Guthrie's database row); abstract (OSTI 6970303) gives log K(v/w) = -4.3
+  location: Table II, p. 464
   method: direct_partition
   tier: A
-  reported: 'vapor/water distribution coefficient (molar) 4.80e-5 (Guthrie row, Table II, stamped 20 C); abstract:
-    log K(v/w) = -4.3, by dynamic vapor pressure measurement, no temperature stated'
+  reported: vapor/water distribution coefficient 4.8e-5 at 20 C (20-150 mM)
   inputs:
     kind: henry
     form: Kaw_cc
     value: 4.8e-05
-    T_K: 298.15
-  dg: -5.892
-  sigma: 0.15
+    T_K: 293.15
+  dg: -5.668
+  sigma: 0.212
   used: true
-  reason: 'Direct vapor-water equilibrium measurement (dynamic vapor pressure method, per the abstract); the abstract''s
-    log K(v/w) = -4.3 agrees with Guthrie''s 4.80e-5 (log -4.32). Entered at 25 C (resolve-1, v3). Guthrie stamps
-    every Wolfenden 1987 row with 20 C, including the paper''s cited comparison values, and those cited values are
-    25 C values: benzene 0.22 (Sander: Hcp 1.6e-3 to 1.8e-3 mol/(m3 Pa) at 298.15 K, K_aw 0.22-0.25; about 0.18
-    at 20 C) and phenol 1.6e-5 (Sander, Brockbank 2013: 2.2e1 mol/(m3 Pa), 8900 K, K_aw 1.8e-5 at 25 C and about
-    1.1e-5 at 20 C). The same laboratory''s dynamic method ran at 25.0 C in 1981 (Wolfenden 1981 methods, as read
-    by verify-2 for mobley_5732611). The temperature is still not confirmed from the 1987 paper, so half of the
-    20-vs-25 C difference (0.22 kcal/mol) is carried in the record''s systematic block. Guthrie''s error column
-    (14%, the same for every row of the paper) is the compiler''s and is below the tier default, so the tier default
-    sigma is used.'
+  reason: Dynamic vapor pressure method. The paper states 20 °C for the whole table, so the value is moved to 25
+    °C with a typical entropy of hydration. The ratio did not change with concentration.
   duplicate_of: null
   verification:
     status: verified
-    level: abstract
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'I read the OSTI 6970303 abstract. It gives p-benzoquinone log K(v/w) = -4.3 by dynamic vapor pressure
-      measurement, with no temperature stated. Guthrie''s row is Table II, 4.80E-05 M/M, KWG, 20 C, measured, error
-      6.72E-06 (14%). Kaw_cc is the right form. convert.py: -5.892 / 0.150 at 298.15 K and -5.668 / 0.212 at 293.15
-      K. The temperature is still not confirmed from the paper. My own check against Sander supports 25 C for the
-      cited comparison rows Guthrie stamps 20 C. Benzene 0.22 vs K_aw 0.224 at 25 C and 0.184 at 20 C (Brockbank
-      1.8e-3, 3700 K). Phenol 1.6e-5 vs 1.83e-5 at 25 C and 1.12e-5 at 20 C. Nitrobenzene 9.5e-4 vs 8.6e-4 at 25
-      C and 6.2e-4 at 20 C. Anisole 0.17 does not fit at either temperature (Sander K_aw about 0.014), so it is
-      probably a Guthrie transcription anomaly. The 0.112 systematic term covers the open question. Tier A matches
-      sources.csv.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
 - id: d2
   source: granger1921oxidation
   via: guthriesolv
@@ -171,14 +152,13 @@ determinations:
   verification:
     status: unverified
 consensus:
-  value: -5.901
-  sigma: 0.279
+  value: -5.739
+  sigma: 0.338
   method: random_effects_hk
-  birge_ratio: 0.155
+  birge_ratio: 0.671
   tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - A
   - B
@@ -187,16 +167,10 @@ decision: revised_within_uncertainty
 flags:
 - redox
 - solid
-rationale: FreeSolv gives -6.50 +/- 0.20 kcal/mol and cites Abraham et al. (1990), a compilation whose primary source
-  for quinone was not found. The one direct measurement, the vapor-water distribution of Wolfenden et al. (1987,
-  log K(v/w) = -4.3 in the abstract), gives -5.89 kcal/mol at 25 C, the temperature its cited comparison values
-  indicate; Guthrie's 20 C stamp would give -5.67, and half that difference is carried as a systematic uncertainty.
-  The solubility of solid quinone (Granger & Nelson 1921) with the sublimation pressure of Coolidge & Coolidge (1927),
-  moved to 25 C with the DSC enthalpy of sublimation, gives -5.95 kcal/mol. The two independent determinations agree;
-  their random-effects mean is -5.90 +/- 0.28 kcal/mol, 0.60 kcal/mol less negative than FreeSolv. No measurement
-  reproduces -6.50. The change is inside twice the combined uncertainty, so the rule gives revised_within_uncertainty;
-  with d1 at 20 C the result is about -5.74 and the decision is the same. p-Benzoquinone takes part in redox and
-  addition reactions in water, so the record carries the redox flag; the methods of the two studies were not read.
+rationale: FreeSolv gives -6.50 ± 0.20 kcal/mol and cites Abraham et al. (1990), which does not list this compound.
+  The direct measurement by Wolfenden et al. (1987) was made at 20 °C and is moved to 25 °C here. The solubility
+  of the solid (Granger and Nelson 1921) with its sublimation pressure (Coolidge and Coolidge 1927) gives an independent,
+  less certain value. Together they give -5.74 ± 0.34 kcal/mol, 0.76 from FreeSolv.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -214,38 +188,49 @@ explanation:
     kind: reuse
     printed: -6.5 kcal/mol
     dg: -6.5
-    basis: guthrie_database
+    basis: read
     link: same_number
     sources:
     - mobley2007comparison
-    note: Simulation paper; lists one decimal
-  trail: no_experiment
-  genealogy_summary: The trail ends at Mobley 2007. We found no original experiment, method or measurement conditions
-    behind the number. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water
-    to hexadecane, not for hydration.
+    note: Fig. 2, p. 2248, plots the value. The molecules were taken from Bordner 2002, the likely source of the
+      number
+  - work: Bordner et al.
+    year: 2002
+    kind: compilation
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    sources:
+    - bordner2002accurate
+    note: The paper was read but prints no values. They are in a supplementary file that we have not obtained yet
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Bordner 2002, which we have not read. We can't yet check how the number
+    was obtained. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water to
+    hexadecane, not for hydration.
   cause: Source of FreeSolv's number not found
   cause_confidence: unknown
   assessment_heading: What is wrong with it
   shortcomings:
   - kind: Source of FreeSolv's number not found
     confidence: unknown
-    text: Our copy of the paper FreeSolv cites, Abraham 1990, has no quinone entry, and we could not trace −6.5
-      to any experiment; Mobley 2007 lists the same number. Wolfenden 1987’s direct measurement gives −5.89, and
-      the solubility and vapor pressure of the solid independently give −5.95.
-  - kind: No experiment to check
-    confidence: shown
-    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
-      but repetition in later compilations is not independent support.
+    text: The paper FreeSolv cites, Abraham 1990, has no entry for quinone. The number first appears in Fig. 2 of
+      Mobley 2007, who took their molecules from Bordner 2002. That paper keeps its experimental values in a supplementary
+      file, which we still have to get. Wolfenden 1987 measured the vapor/water ratio directly at 20 °C, which gives
+      −5.67 at 25 °C, and the solubility and vapor pressure of the solid give −5.95. Neither supports −6.5.
   - kind: The measurements disagree with it
     confidence: shown
-    text: Both measurements used are more positive than FreeSolv's −6.50, and the combined value differs by 0.60
-      kcal/mol. We have not read these papers in full, so we can't judge the methods.
+    text: 'Both measurements used are more positive than FreeSolv''s −6.50, and the combined value differs by 0.76
+      kcal/mol. Methods: Wolfenden 1987, dynamic vapor pressure. None of the methods used is rated good, so the
+      new value remains provisional.'
   measurements:
   - id: d1
     year: 1987
-    trust: not assessed
-    weight: 0.859
-    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
+    trust: limited
+    weight: 0.753
+    appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
+      with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
+      enthalpy.
   - id: d3
     year: 1969
     trust: not assessed
@@ -255,41 +240,27 @@ explanation:
   - id: d2
     year: 1921
     trust: not assessed
-    weight: 0.141
+    weight: 0.247
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Wolfenden 1987 (86%) and Granger 1921 (14%). They agree within their uncertainties. Result:
-      −5.90 ± 0.28 kcal/mol. A further 0.11 was added for an error shared by the measurements (wolfenden 1987 measurement
-      temperature). We rate this result provisional, because none of the papers used has a method we rate good or
-      better.'
+      largest weights are Wolfenden 1987 (75%) and Granger 1921 (25%). They agree within their uncertainties. Result:
+      −5.74 ± 0.34 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate
+      good or better.'
     robustness: provisional
     leave_one_out:
     - -5.954
-    - -5.892
+    - -5.668
   references:
     Abraham 1990: abraham1990thermodynamics
+    Bordner 2002: bordner2002accurate
     Granger 1921: granger1921oxidation
     Mobley 2007: mobley2007comparison
     Wolfenden 1987: wolfenden1987cooperativity
 open_questions:
-- How Abraham et al. (1990) obtained log K(water/gas) for p-benzoquinone (corresponding to -6.50 kcal/mol). The
-  paper is paywalled (RSC) and was not read.
-- 'Wolfenden et al. (1987): read Table II to confirm the measurement temperature (entered at 25 C; Guthrie says
-  20 C), the pH, and any stated uncertainty. The same question applies to the Wolfenden 1987 value in mobley_5732611;
-  treat both the same.'
-- Neither the Wolfenden (1987) nor the Granger & Nelson (1921) method was checked for decomposition of quinone (redox
-  with hydroquinone, hydroxylation, light). The independent reviewer suggested, from memory and without a source,
-  that quinone slowly hydroxylates in neutral water and that a stripping run against a nominal concentration would
-  bias K_aw low; this is recorded as a question and not acted on.
-- A handbook solubility of about 80 g/L (attributed to a 1936 study in earlier notes; primary source not identified,
-  not recorded) would give -7.00 kcal/mol with d2's pressure and dH_sub (convert.py, high_solubility_ok). 80 g/L
-  is 0.74 M, above the 0.5 M ideal-dilute limit, so the cycle would not be valid even if the source were found.
-- 'Lukashenko & Pogodaev (1969): read Table 2 to see which of the three sublimation pressures is in error (d3 pending).'
-- de Kruif et al. (1981) sublimation pressures near 262 K (paywalled) would give a modern pressure to pair with
-  the solubility in d2's P list.
+- Neither method was checked for decomposition of quinone in water.
 omitted_leads:
 - lead: Coolidge & Coolidge 1927 Table I sublimation pressures at -13.3, -10.8, and 0.5 C (2.1, 3.2, 10.2 mTorr;
     Guthrie rows)
@@ -307,12 +278,7 @@ provenance:
   date: '2026-12-07'
   verified_by: verify-1 (AI agent)
   lead_review: Claude (lead reviewer), 2026-12-07
-systematic:
-- name: Wolfenden 1987 measurement temperature (d1)
-  sigma: 0.112
-  reason: 'd1 is entered at 25 C, but Guthrie''s row says 20 C and the paper was not read. At 20 C convert.py gives
-    -5.668 instead of -5.892; half of that 0.224 kcal/mol difference is carried here. One-sided: if the measurement
-    was at 20 C, d1 is less negative.'
+systematic: []
 resolution_log:
 - finding: d3 (Lukashenko) has exclusion 'duplicate' but duplicate_of null; 'duplicate' fits a repeated report,
     not a second pressure paired with the same solubility.

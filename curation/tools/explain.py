@@ -48,7 +48,9 @@ def tables():
     o = defaultdict(list)
     for r in csv.DictReader(open(CUR / "extractions/freesolv_origins.csv")):
         o[r["mobley_id"]].append(r)
-    d = {r["mobley_id"]: r for r in csv.DictReader(open(CUR / "extractions/freesolv_diagnosis.csv"))}
+    d = {}
+    for r in csv.DictReader(open(CUR / "extractions/freesolv_diagnosis.csv")):  # the first row is the cause; later rows are further weaknesses
+        d.setdefault(r["mobley_id"], dict(r, more=[]))["more"].append(r)
     s = {r["key"]: r for r in csv.DictReader(open(CUR / "sources.csv"))}
     return o, d, s
 
@@ -274,6 +276,7 @@ def lineage(rec: dict) -> tuple[list[dict], str, str]:
 
 
 AUDIT = {
+    "candidate": ("The source is only presumed", "likely", "A published measurement gives nearly the same number, but nothing states that FreeSolv's value came from it."),
     "measurement_read": ("The source can be checked", "shown", "The original experiment was found and read, so it is judged on its method, not set aside for being old."),
     "measurement_unread": ("The source has not been checked", "likely", "A source is named, but we could not read it. That is a reason for caution, not evidence that the number is wrong."),
     "inputs": ("Not a gas-water measurement", "shown", "The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight into it, and no uncertainty was given for either."),
@@ -404,7 +407,7 @@ def justify(rec: dict) -> dict:
     if dec in PROPOSED:
         out.update(cause=hand.get("cause", ""), cause_confidence=hand.get("confidence", ""), assessment_heading="What is wrong with it")
         k, conf, txt = AUDIT[trail]
-        pts = [dict(kind=hand["cause"], confidence=hand["confidence"], text=hand["text"])] if hand else []
+        pts = [dict(kind=r["cause"], confidence=r["confidence"], text=r["text"]) for r in hand.get("more", [])]
         if not hand or trail == "no_experiment":  # the other endings are already the subject of the hand-written cause
             pts.append(dict(kind=k, confidence=conf, text=txt))
         pts.append(against(rec, steps, trail, ms))
@@ -435,13 +438,22 @@ def justify(rec: dict) -> dict:
     return out
 
 
+def reviews() -> dict:
+    """Decisions made by a person. Kept in one file so that rebuilding the records can't lose them."""
+    p = CUR / "extractions/reviews.csv"
+    return {r["mobley_id"]: r for r in csv.DictReader(p.open())} if p.exists() else {}
+
+
 def main() -> None:
     from edit_record import save
+    human = reviews()
     n = 0
     for p in sorted((CUR / "molecules").glob("*.yaml")):
         rec = yaml.load(p.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         new = explain(rec)
-        if rec.get("explanation") != new:
+        status = "complete" if human.get(rec["mobley_id"], {}).get("action") == "accepted" else "draft"
+        if rec.get("explanation") != new or rec["status"] != status:
+            rec["status"] = status
             out = {}
             for k, v in rec.items():
                 if k != "explanation":

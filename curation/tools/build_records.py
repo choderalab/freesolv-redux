@@ -85,6 +85,7 @@ def same_number(a, b):
     return a["dg"] is not None and b["dg"] is not None and abs(a["dg"] - b["dg"]) < 0.0035
 TEMPERATURE_SUSPECT = "ruth2002"
 SAME_DATA = {  # reports of the same data: keep the second, drop the first
+    "10.1016/0021-8502(92)90556-B": "10.1007/BF00696639",
     "10.21236/ADA188571": "10.1016/0304-3894(88)85057-X",
 }
 

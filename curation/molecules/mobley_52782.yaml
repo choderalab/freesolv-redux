@@ -10,6 +10,34 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: kames1992alkyl
+  via: null
+  location: Table IV, p. 92
+  method: direct_partition
+  tier: A
+  reported: H = 640 M/atm at 293 K; enthalpy of solution -51.4 kJ/mol
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 640.0
+    T_K: 293.0
+    dh_hyd_kcal: -12.285
+    rel_sigma: 0.0125
+    compiler_rel_sigma: 0.2
+  dg: -5.507
+  sigma: 0.116
+  used: true
+  reason: Read in the paper. Gas-phase concentration over water in a rotating thermostatted bulb. Moved to 298.15
+    K with the measured enthalpy. Adsorption in the syringe made these bifunctional nitrates harder to measure,
+    and the printed error is statistical only, so a 20% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/kames1992alkyl.csv.
+- id: d2
   source: fischer1998prediction
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -23,55 +51,32 @@ determinations:
     T_K: 298.15
   dg: -4.483
   sigma: 0.4
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
+    measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
-  source: kames1992alkyl
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.3E+00 mol/(m3 Pa) at 293.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 6.3
-    T_K: 293.15
-  dg: -5.49
-  sigma: 0.212
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie's
-    database; corrected with a generic entropy of hydration.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -5.044
-  sigma: 0.919
-  method: random_effects_hk
-  birge_ratio: 2.123
-  tau: 0.628
+  value: -5.507
+  sigma: 0.15
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - single_determination
   tiers:
   - A
-  - C
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_within_uncertainty
 flags: []
-rationale: 'FreeSolv lists -5.73 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -5.49 to -4.48 kcal/mol. The combined value is -5.04 ± 0.92 kcal/mol. FreeSolv''s value is kept until
-  an original paper is read. Papers to read next: Fischer 1998 (10.1007/s002160050803), Kames 1992 (10.1007/BF00053611).
-  The values found so far differ from FreeSolv by 0.69 kcal/mol, so this one deserves priority.'
+rationale: FreeSolv lists -5.73 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Kames 1992).
+  The combined value is -5.51 ± 0.15 kcal/mol. 1 value far from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -97,49 +102,54 @@ explanation:
   - work: Kames and Schurath
     year: 1992
     kind: measurement
-    printed: 640 M/atm in Guthrie (2009)
+    printed: 640 M/atm at 293 K
     dg: -5.72
-    basis: cited
+    basis: read
     link: documented
     sources:
     - kames1992alkyl
-    note: ''
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Kames 1992, which we have not read. We can't yet check how the number was
-    obtained. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
+    note: Table IV, p. 92. The column is headed "H at 293 K". FreeSolv uses the number as if it were for 298 K
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Kames 1992. The listed uncertainty, 0.10, is
+    a stated value.'
+  cause: Value for 20 °C used as if it were for 25 °C
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Value for 20 °C used as if it were for 25 °C
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Fischer 1998b (10.1007/s002160050803),
-      Kames 1992 (10.1007/BF00053611). The values found so far differ from FreeSolv by 0.69 kcal/mol, so this one
-      deserves priority.'
+    text: Guthrie 2009 lists 640 M/atm and credits Kames 1992 without a temperature. Their Table IV (p. 92) gives
+      that same number, in a column headed “H at 293 K”. Seven nitrates in FreeSolv come from this paper and all
+      seven are 20 °C values. The paper gives an approximate enthalpy, which we used for the correction.
+  - kind: The measurement disagrees with it
+    confidence: shown
+    text: 'The measurement we use is more positive than FreeSolv''s −5.73, and the combined value differs by 0.22
+      kcal/mol. Method: Kames 1992, gas-phase concentration over water in a rotating thermostatted bulb. We trust
+      Kames 1992 most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions,
+      repeat measurements and a calibration that doesn''t rely on other Henry constants.'
   measurements:
-  - id: d1
+  - id: d2
     year: 1998
     trust: not assessed
-    weight: 0.443
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d1
     year: 1992
-    trust: not assessed
-    weight: 0.557
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 1.0
+    appraisal: 'The gas over a known volume of water was sampled in a rotating bulb with good temperature control.
+      Only concentration ratios are needed, so calibration errors cancel. For this compound: it adsorbed in the
+      sampling syringe, and the printed error is statistical only.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Kames 1992 (56%) and Fischer 1998b (44%). The measurements scatter more than their uncertainties
-      explain, so an extra 0.63 kcal/mol was allowed for each and the final uncertainty is wider. Result: −5.04
-      ± 0.92 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+    text: 'One measurement was usable, so its value is taken directly: −5.51 ± 0.15 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
     robustness: provisional
     leave_one_out:
-    - -5.49
-    - -4.483
+    - -5.507
+    - -5.507
   references:
-    Fischer 1998b: fischer1998prediction
     Guthrie 2009: guthrie2009blind
     Kames 1992: kames1992alkyl
     Sander 2023: sander2023compilation

@@ -115,25 +115,50 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tremp1993phenols.csv.
   exclusion: pending
+- id: d5
+  source: wolfenden1987cooperativity
+  via: null
+  location: Table II, p. 464
+  method: direct_partition
+  tier: A
+  reported: vapor/water distribution coefficient 2.35e-09 at 20 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 2.35e-09
+    T_K: 293.15
+  dg: -11.45
+  sigma: 0.212
+  used: true
+  reason: Read in the paper. Dynamic vapor pressure method at 20 C, moved to 25 C with a typical entropy of hydration.
+    The result did not change with concentration (10-80 mM).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/wolfenden1987cooperativity.csv.
 consensus:
-  value: -8.418
-  sigma: 4.1
+  value: -9.433
+  sigma: 2.226
   method: random_effects_hk
-  birge_ratio: 9.736
-  tau: 3.139
+  birge_ratio: 10.371
+  tau: 2.903
   method_split: null
   floors_applied: []
   tiers:
+  - A
   - B
   - C
-  n: 2
+  n: 3
 decision: pending_primary
 flags:
 - ionizable
-rationale: FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Chao 2017, Parsons 1971). They range from -10.65 to -6.19 kcal/mol. The combined value
-  is -8.42 ± 4.10 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the measurements
-  disagree too much (combined uncertainty above 0.6 kcal/mol).
+rationale: FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Chao 2017, Parsons 1971, Wolfenden 1987). They range from -11.45 to -6.19 kcal/mol. The
+  combined value is -9.43 ± 2.23 kcal/mol. FreeSolv's value is kept until more of the original papers are read,
+  because the measurements disagree too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -199,7 +224,7 @@ explanation:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.501
+    weight: 0.333
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -229,25 +254,33 @@ explanation:
       concentrations, equilibrium tests, losses, repeats and uncertainty are all missing. The value is for 20 C,
       with a second one at 30 C given only as a rounded logarithm. It is a genuine measurement, but how far it can
       be trusted cannot be judged without the thesis.
+  - id: d5
+    year: 1987
+    trust: limited
+    weight: 0.335
+    appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
+      with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
+      enthalpy.
   - id: d3
     year: 1971
     trust: limited
-    weight: 0.499
+    weight: 0.332
     appraisal: 'The vapor pressure of the solid was measured by effusion, but the solubility came from other papers
       and the activity coefficient in the saturated solution was assumed to be 1. Few details of the effusion method
       are given. For this compound: the vapor pressure was extrapolated down from 305 K; the solubility is the mean
       of two published values that agree within 5%.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Chao 2017 (50%) and Parsons 1971 (50%). The measurements scatter more than their uncertainties
-      explain, so an extra 3.14 kcal/mol was allowed for each and the final uncertainty is wider. Result: −8.42
-      ± 4.10 kcal/mol. Read but set aside: Guo 2007 (−8.37, an unresolved question); Tremp 1993 (−8.29, an unresolved
-      question). We rate this result provisional, because none of the papers used has a method we rate good or better.'
+      largest weights are Wolfenden 1987 (34%), Chao 2017 (33%) and Parsons 1971 (33%). The measurements scatter
+      more than their uncertainties explain, so an extra 2.90 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −9.43 ± 2.23 kcal/mol. Read but set aside: Guo 2007 (−8.37, an unresolved question); Tremp
+      1993 (−8.29, an unresolved question). We rate this result provisional, because none of the papers used has
+      a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -10.653
-    - -6.19
+    - -11.1
+    - -8.418
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1981: cabani1981group
@@ -257,6 +290,7 @@ explanation:
     Parsons 1972: parsons1972thermodynamics
     Rizzo 2006: rizzo2006estimation
     Tremp 1993: tremp1993phenols
+    Wolfenden 1987: wolfenden1987cooperativity
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

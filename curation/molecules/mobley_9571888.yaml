@@ -87,29 +87,30 @@ determinations:
     note: See extractions/chao2017henry.csv.
 - id: d4
   source: rice1997henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (959-98-8); stereochemistry differs
+  via: null
+  location: Table 1, p. 2293
   method: direct_partition
   tier: A
-  reported: Hscp = 1.5E-01 mol/(m3 Pa) at 293.15 K
+  reported: HLC = 2.72E-03 +/- 0.10E-03 (gas/water) at 20 C in distilled water
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.15
+    form: Kaw_cc
+    value: 0.00272
     T_K: 293.15
-    dlnH_dinvT_K: 3250.0
-  dg: -3.396
-  sigma: 0.15
+    rel_sigma: 0.0368
+    compiler_rel_sigma: 0.15
+  dg: -3.316
+  sigma: 0.174
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie''s
-    database; corrected with the median of 2 listed temperature slopes (3250 K). Set aside: it lies far from the
-    other measurements, and the cause is not known.'
+  reason: 'Read in the paper. Wetted-wall column. Measured at 20 C and brought to 25 C with the median of the listed
+    temperature slopes. Set aside: it lies far from the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/rice1997henry.csv.
   exclusion: pending
 - id: d5
   source: rice1997water
@@ -126,8 +127,8 @@ determinations:
   dg: -3.422
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
-    measurements, and the cause is not known.'
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -151,7 +152,7 @@ decision: revised_within_uncertainty
 flags: []
 rationale: FreeSolv lists -4.23 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Altschuh
   1999, Cetin 2006, Chao 2017). They range from -4.83 to -4.74 kcal/mol. The combined value is -4.76 ± 0.16 kcal/mol.
-  2 values far from the rest were set aside.
+  1 value far from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -173,7 +174,7 @@ explanation:
     link: documented
     sources:
     - guthrie2009blind
-    note: Table 1. An average weighted by stated error. Its footnotes give Rice 1997 and Cetin 2006 as the source
+    note: Table 1. An average weighted by stated error. Its footnotes give Rice 1997a and Cetin 2006 as the source
       of the two values that dominate it, −3.70 and −4.75
   - work: Cetin et al.
     year: 2006
@@ -188,13 +189,14 @@ explanation:
   - work: Rice et al.
     year: 1997
     kind: measurement
-    printed: −3.70 kcal/mol in Guthrie (2009)
+    printed: H = 2.72 × 10⁻³ (gas/water)
     dg: -3.7
-    basis: cited
+    basis: read
     link: documented
     sources:
     - rice1997henry
-    note: Stated error 0.02
+    note: Table 1, p. 2293, in distilled water at 20 °C, which we convert to −3.44 at 20 °C. Guthrie 2009 quotes
+      the same 2.72 × 10⁻³ and lists it as −3.70 ± 0.02. We could not reproduce that step
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Cetin 2006. The listed uncertainty, 0.26, is
     a stated value.'
@@ -204,7 +206,7 @@ explanation:
   shortcomings:
   - kind: Average of measurements that disagree
     confidence: shown
-    text: Guthrie 2009 averaged several values weighted by their stated errors. Two of them, −3.70 from Rice 1997
+    text: Guthrie 2009 averaged several values weighted by their stated errors. Two of them, −3.70 from Rice 1997a
       and −4.75 from Cetin 2006, have errors of 0.02 and outweigh the rest, so FreeSolv's −4.23 is simply their
       midpoint. They differ by 1.05 kcal/mol, so at least one is wrong, and the midpoint matches neither.
   - kind: Newer measurements disagree with it
@@ -252,10 +254,11 @@ explanation:
       18% (p1874). No compound-specific problem is reported.'
   - id: d4
     year: 1997
-    trust: not assessed
+    trust: good
     weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: 'A direct method that analyzes both phases, checked by loading the compound from the air as well
+      as from the water. Purity is not given. Measured at 20 °C. For this compound: the paper reports that the other
+      isomer turns into this one in the column, and its value is about ten times those of three later studies.'
   - id: d5
     year: 1997
     trust: not assessed
@@ -266,8 +269,8 @@ explanation:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
       largest weights are Cetin 2006 (66%), Chao 2017 (17%) and Altschuh 1999 (17%). They agree within their uncertainties.
-      Result: −4.76 ± 0.16 kcal/mol. We rate this result provisional, because none of the papers used has a method
-      we rate good or better.'
+      Result: −4.76 ± 0.16 kcal/mol. Read but set aside: Rice 1997a (−3.32, an unresolved question). We rate this
+      result provisional, because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -4.784
@@ -277,6 +280,7 @@ explanation:
     Cetin 2006: cetin2006henry
     Chao 2017: chao2017henry
     Guthrie 2009: guthrie2009blind
+    Rice 1997a: rice1997henry
     Sander 2023: sander2023compilation
 open_questions:
 - FreeSolv's drawing does not match alpha- or beta-endosulfan in Sander exactly. Is the drawn structure right?

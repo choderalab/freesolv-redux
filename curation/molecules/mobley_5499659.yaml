@@ -35,14 +35,46 @@ determinations:
     date: '2026-12-29'
     note: See extractions/du2017volatility.csv.
   exclusion: pending
-consensus: null
-decision: insufficient_data
+- id: d2
+  source: wolfenden1987cooperativity
+  via: null
+  location: Table I, p. 464
+  method: direct_partition
+  tier: A
+  reported: vapor/water distribution coefficient 5.3e-07 at 20 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 5.3e-07
+    T_K: 293.15
+  dg: -8.293
+  sigma: 0.212
+  used: true
+  reason: Read in the paper. Dynamic vapor pressure method at 20 C, moved to 25 C with a typical entropy of hydration.
+    The result did not change with concentration (0.5-5 M).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/wolfenden1987cooperativity.csv.
+consensus:
+  value: -8.293
+  sigma: 0.4
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - single_determination
+  tiers:
+  - A
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -8.41 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only measurement found,
-  Du (2017), was made at 40 °C, and no temperature dependence is available to correct it to 25 °C. A rough correction
-  with a typical entropy gives about −7.9 ± 0.5. Sander (2023) lists the 40 °C number as a 25 °C value. A measured
-  enthalpy of hydration would settle this.
+rationale: FreeSolv lists -8.41 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Wolfenden 1987). The combined value is -8.29 ± 0.40 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -55,30 +87,77 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Rizzo 2006
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Rizzo 2006, a solvation-model paper that reused published values. We have not
-    found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one,
-    not a measured error.
-  assessment_heading: Why it is not settled yet
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -8.41 kcal/mol
+    dg: -8.41
+    basis: read
+    link: documented
+    sources:
+    - rizzo2006estimation
+    note: Table S1, no. 538. Reused for testing a solvation model; credits Gerber 1998
+  - work: Gerber
+    year: 1998
+    kind: compilation
+    printed: -35.2 kJ/mol
+    dg: -8.41
+    basis: read
+    link: documented
+    sources:
+    - gerber1998charge
+    note: Table of hydration energies, used to fit a charge model. Its reference list gives Wolfenden 1987 as the
+      source
+  - work: Wolfenden et al.
+    year: 1987
+    kind: measurement
+    printed: vapor/water ratio 5.3e-7 at 20 °C
+    dg: -8.42
+    basis: read
+    link: documented
+    sources:
+    - wolfenden1987cooperativity
+    note: Table I, p. 464. Measured at 20 °C. FreeSolv uses the number as if it were for 25 °C
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Wolfenden 1987. The listed uncertainty, 0.60,
+    is FreeSolv''s placeholder for a missing one, not a measured error.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: No usable measurement
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's
-      value is kept. The only measurement found, Du 2017, was made at 40 °C, and no temperature dependence is available
-      to correct it to 25 °C. A rough correction with a typical entropy gives about −7.9 ± 0.5. Sander 2023 lists
-      the 40 °C number as a 25 °C value. A measured enthalpy of hydration would settle this.
+    text: 'The combined evidence, −8.29 ± 0.40, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
+      The number goes back through Rizzo 2006 and Gerber 1998 to Wolfenden 1987, who measured a vapor/water ratio
+      of 5.3 × 10^-7 at 20 °C. Converted at 20 °C this is exactly FreeSolv''s −8.41. Nobody moved it to 25 °C. Imidazole,
+      1-methylimidazole, pyrrole and 1-methylpyrrole all share this error. '
   measurements:
   - id: d1
     year: 2017
     trust: not rated
     weight: null
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  synthesis: null
+  - id: d2
+    year: 1987
+    trust: limited
+    weight: 1.0
+    appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
+      with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
+      enthalpy.
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −8.29 ± 0.40 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. Read but set aside: Du 2017 (−7.90, an unresolved question).
+      We rate this result provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -8.293
+    - -8.293
   references:
     Du 2017: du2017volatility
+    Gerber 1998: gerber1998charge
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
+    Wolfenden 1987: wolfenden1987cooperativity
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

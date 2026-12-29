@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: betterton1988henry
+  via: null
+  location: Table I, p. 1417
+  method: direct_partition
+  tier: A
+  reported: H* = 11.4 +/- 0.4 M/atm at 25 C (aldehyde plus hydrate)
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 11.4
+    T_K: 298.15
+    rel_sigma: 0.0351
+  dg: -3.336
+  sigma: 0.021
+  used: false
+  reason: Not used without a hydration constant. Bubble column. The value includes the hydrate.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/betterton1988henry.csv.
+  exclusion: pending
+- id: d2
   source: buttery1969food
   via: null
   location: Table I, p. 387
@@ -34,7 +59,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/buttery1969food.csv.
   exclusion: pending
-- id: d2
+- id: d3
   source: ji2007internal
   via: null
   location: Table 2, p. 234
@@ -61,7 +86,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ji2007internal.csv.
   exclusion: pending
-- id: d3
+- id: d4
   source: richon1985infinite
   via: null
   location: Table VI, p. 1163
@@ -87,7 +112,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/richon1985infinite.csv.
   exclusion: pending
-- id: d4
+- id: d5
   source: straver2005henry
   via: null
   location: ThermoML v2020-09-30, 10.1021/je0495942
@@ -124,7 +149,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
   exclusion: pending
-- id: d5
+- id: d6
   source: wieland2015temperature
   via: null
   location: Table 2, p. 75
@@ -149,7 +174,7 @@ determinations:
     date: '2026-12-29'
     note: See extractions/wieland2015temperature.csv.
   exclusion: pending
-- id: d6
+- id: d7
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -175,7 +200,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
   exclusion: pending
-- id: d7
+- id: d8
   source: marin1999volatile
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -197,7 +222,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d8
+- id: d9
   source: benkelberg1995henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -219,7 +244,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d9
+- id: d10
   source: guitart1989rapid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -232,28 +257,6 @@ determinations:
     value: 0.071
     T_K: 298.15
   dg: -3.063
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d10
-  source: betterton1988henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.2E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.12
-    T_K: 298.15
-  dg: -3.374
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -330,26 +333,25 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.442
-  sigma: 0.093
+  value: -3.453
+  sigma: 0.111
   method: random_effects_hk
-  birge_ratio: 1.246
-  tau: 0.134
+  birge_ratio: 1.353
+  tau: 0.164
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 7
+  n: 6
 decision: pending_primary
 flags:
 - hydrates
-rationale: 'FreeSolv lists -3.50 kcal/mol with a placeholder uncertainty. 7 measurements were used, none of them
-  read in the original paper. They range from -3.81 to -3.06 kcal/mol. The combined value is -3.44 ± 0.09 kcal/mol.
+rationale: 'FreeSolv lists -3.50 kcal/mol with a placeholder uncertainty. 6 measurements were used, none of them
+  read in the original paper. They range from -3.81 to -3.06 kcal/mol. The combined value is -3.45 ± 0.11 kcal/mol.
   This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
   FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next: Benkelberg
-  1995 (10.1007/BF01099916), Betterton 1988 (10.1021/ES00177A004), Guitart 1989 (10.1016/S0378-4347(00)82845-5),
-  Marin 1999 (10.1021/JF990470G), Mazza 1980 (10.1111/J.1365-2621.1980.TB00916.X), Snider 1985 (10.1029/JD090iD02p03797),
-  Vitenberg 1974 (10.1007/BF02269053).'
+  1995 (10.1007/BF01099916), Guitart 1989 (10.1016/S0378-4347(00)82845-5), Marin 1999 (10.1021/JF990470G), Mazza
+  1980 (10.1111/J.1365-2621.1980.TB00916.X), Snider 1985 (10.1029/JD090iD02p03797), Vitenberg 1974 (10.1007/BF02269053).'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -431,16 +433,15 @@ explanation:
     confidence: shown
     text: 'This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the
       molecule FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next:
-      Benkelberg 1995 (10.1007/BF01099916), Betterton 1988 (10.1021/ES00177A004), Guitart 1989 (10.1016/S0378-4347(00)82845-5),
-      Marin 1999 (10.1021/JF990470G), Mazza 1980 (10.1111/J.1365-2621.1980.TB00916.X), Snider 1985 (10.1029/JD090iD02p03797),
-      Vitenberg 1974 (10.1007/BF02269053).'
+      Benkelberg 1995 (10.1007/BF01099916), Guitart 1989 (10.1016/S0378-4347(00)82845-5), Marin 1999 (10.1021/JF990470G),
+      Mazza 1980 (10.1111/J.1365-2621.1980.TB00916.X), Snider 1985 (10.1029/JD090iD02p03797), Vitenberg 1974 (10.1007/BF02269053).'
   measurements:
-  - id: d5
+  - id: d6
     year: 2015
     trust: not rated
     weight: null
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d2
+  - id: d3
     year: 2007
     trust: good
     weight: null
@@ -451,25 +452,25 @@ explanation:
       five vials and a measurement at 25 C itself support the number. The limits are that any error in the butyronitrile
       value passes straight to the result, and that the 30 min equilibration time and the bath tolerance were not
       documented by a test.
-  - id: d4
+  - id: d5
     year: 2005
     trust: not assessed
     weight: null
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
-  - id: d7
+  - id: d8
     year: 1999
     trust: not assessed
-    weight: 0.143
+    weight: 0.167
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d8
+  - id: d9
     year: 1995
     trust: not assessed
-    weight: 0.143
+    weight: 0.167
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d6
+  - id: d7
     year: 1990
     trust: high
     weight: null
@@ -479,25 +480,25 @@ explanation:
       and recovery from the gas was above 98% (p1865-1866). Values average at least four runs with 5 to 10% scatter
       (p1867), and pH 4 to 8 made no difference (p1866). Purity is not stated. The coefficients are apparent: they
       count the hydrated form together with the free aldehyde (p1865).'
-  - id: d9
+  - id: d10
     year: 1989
     trust: not assessed
-    weight: 0.143
+    weight: 0.167
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d10
+  - id: d1
     year: 1988
-    trust: not assessed
-    weight: 0.143
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: high
+    weight: null
+    appraisal: A direct method tested for equilibrium by changing liquid depth and gas flow. The constants count
+      the aldehyde and its hydrate together, so formaldehyde and acetaldehyde need a hydration constant.
   - id: d11
     year: 1985
     trust: not assessed
-    weight: 0.143
+    weight: 0.167
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d4
     year: 1985
     trust: not rated
     weight: null
@@ -505,16 +506,16 @@ explanation:
   - id: d12
     year: 1980
     trust: not assessed
-    weight: 0.143
+    weight: 0.167
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d13
     year: 1974
     trust: not assessed
-    weight: 0.143
+    weight: 0.167
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d1
+  - id: d2
     year: 1969
     trust: good
     weight: null
@@ -525,18 +526,18 @@ explanation:
       up to saturation (p387-389). Equilibration was at least 30 min without a time course, and neither the final
       purity nor the bath tolerance is given (p385-386).
   synthesis:
-    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Marin 1999 (14%), Benkelberg 1995 (14%) and Guitart 1989 (14%). The measurements scatter
-      more than their uncertainties explain, so an extra 0.13 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −3.44 ± 0.09 kcal/mol. Read but set aside: Buttery 1969 (−3.50, an unresolved question);
-      Ji 2007 (−3.51, an unresolved question); Richon 1985 (−3.34, an unresolved question); Straver 2005 (−3.34,
-      an unresolved question); Wieland 2015 (−3.58, an unresolved question). We rate this result provisional, because
+      largest weights are Marin 1999 (17%), Benkelberg 1995 (17%) and Guitart 1989 (17%). The measurements scatter
+      more than their uncertainties explain, so an extra 0.16 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −3.45 ± 0.11 kcal/mol. Read but set aside: Betterton 1988 (−3.34, an unresolved question);
+      Buttery 1969 (−3.50, an unresolved question); Ji 2007 (−3.51, an unresolved question); Richon 1985 (−3.34,
+      an unresolved question); Straver 2005 (−3.34, an unresolved question). We rate this result provisional, because
       none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -3.505
-    - -3.381
+    - -3.531
+    - -3.382
   references:
     Abraham 1990: abraham1990thermodynamics
     Benkelberg 1995: benkelberg1995henry
@@ -552,7 +553,6 @@ explanation:
     Snider 1985: snider1985tropospheric
     Straver 2005: straver2005henry
     Vitenberg 1974: vitenberg1974application
-    Wieland 2015: wieland2015temperature
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.
