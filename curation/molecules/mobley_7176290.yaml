@@ -11,27 +11,30 @@ freesolv:
 determinations:
 - id: d1
   source: guo2007henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 440
   method: direct_partition
   tier: A
-  reported: Hscp = 1.6E+02 mol/(m3 Pa) at 308.15 K
+  reported: KH = 1.6 x 10^4 mol/(kg atm) at 308 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 160.0
-    T_K: 308.15
-  dg: -8.164
-  sigma: 0.335
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 308 K according to Guthrie's
-    database; corrected with a generic entropy of hydration.
+    form: Hcp_mol_kg_atm
+    value: 16000.0
+    T_K: 308.0
+    compiler_rel_sigma: 0.3
+  dg: -8.145
+  sigma: 0.348
+  used: false
+  reason: Not used until corrected to 25 C. Not used. The only measurement is at 308 K, at the stated flow less
+    than 2% of the solute would be stripped in five days, and the pH and ionization are not discussed.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/guo2007henry.csv.
+  exclusion: pending
 - id: d2
   source: lide1995handbook
   via: sander2023compilation
@@ -55,25 +58,25 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -6.399
-  sigma: 3.252
-  method: random_effects_hk
-  birge_ratio: 7.0
-  tau: 2.473
+  value: -4.631
+  sigma: 0.415
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
-  - A
   - B
-  n: 2
+  n: 1
 decision: pending_primary
 flags:
 - ionizable
-rationale: 'FreeSolv lists -9.62 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -8.16 to -4.63 kcal/mol. The combined value is -6.40 ± 3.25 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).
-  The values found so far differ from FreeSolv by 3.22 kcal/mol, so this one deserves priority.'
+rationale: FreeSolv lists -9.62 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  none of them read in the original paper. The combined value is -4.63 ± 0.41 kcal/mol. FreeSolv's value is kept
+  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
+  others (Lide 1995), which repeat or derive numbers from other work, so the original measurements have to be identified
+  first. The values found so far differ from FreeSolv by 4.99 kcal/mol, so this one deserves priority.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -124,32 +127,36 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).
-      The values found so far differ from FreeSolv by 3.22 kcal/mol, so this one deserves priority.'
+    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
+      databases or papers quoting others (Lide 1995), which repeat or derive numbers from other work, so the original
+      measurements have to be identified first. The values found so far differ from FreeSolv by 4.99 kcal/mol, so
+      this one deserves priority.
   measurements:
   - id: d1
     year: 2007
-    trust: not assessed
-    weight: 0.5
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: null
+    appraisal: 'Nitrogen was bubbled through half a liter of dilute solution for hours to days, and Henry''s constant
+      was taken from the slow fall of the aqueous concentration (p438-439). The method is absolute, purities are
+      99% or better, and for 2-nitrophenol the result did not depend on liquid depth (p439). For the less volatile
+      compounds very little is removed: in the example shown, about 17% of the phenol in 5 days (p440), so any other
+      loss would be mistaken for stripping, and no blank is reported. Replicates, bath tolerance and pH are not
+      stated, and the 11% uncertainty is an overall estimate, not the scatter of repeats (p439). For this compound:
+      One temperature only, 308 K, no 25 C value (p440). At the stated flow under 2% would be stripped in 5 days
+      (my calculation), far below the 11% uncertainty claimed, so the number is weakly supported. pH not stated.'
   - id: d2
     year: 1995
     trust: not assessed
-    weight: 0.5
+    weight: 1.0
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Guo 2007 (50%) and Lide 1995 (50%). The measurements scatter more than their uncertainties
-      explain, so an extra 2.47 kcal/mol was allowed for each and the final uncertainty is wider. Result: −6.40
-      ± 3.25 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
-      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+    text: 'One measurement was usable, so its value is taken directly: −4.63 ± 0.41 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
+      Guo 2007 (−8.14, an unresolved question). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -8.164
+    - -4.631
     - -4.631
 open_questions: []
 provenance:

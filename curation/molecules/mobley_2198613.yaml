@@ -35,6 +35,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ashworth1988air.csv.
 - id: d2
+  source: chen2012henry
+  via: null
+  location: Table 1, p. 158
+  method: direct_partition
+  tier: A
+  reported: dimensionless H = 0.511 (SD 7.06%) at 24.0 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.511
+    T_K: 297.15
+    rel_sigma: 0.1234
+    dlnH_dinvT_K: 2950.0
+  dg: -0.38
+  sigma: 0.073
+  used: true
+  reason: Read in the paper. Headspace of bottle pairs. The table says 24 C but the methods say 21 C, so the effect
+    of 3 C (about 0.06 kcal/mol) is added to the uncertainty.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/chen2012henry.csv.
+- id: d3
   source: gossett1987measurement
   via: null
   location: Table II, p. 205
@@ -58,7 +84,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/gossett1987measurement.csv.
-- id: d3
+- id: d4
   source: hiatt2013determination
   via: null
   location: Table 2, p. 906
@@ -84,30 +110,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d4
-  source: chen2012henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.6E-04 mol/(m3 Pa) at 298.15 K, temperature slope 3100 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.00076
-    T_K: 298.15
-  dg: -0.375
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 - id: d5
   source: maassen1995experimentelle
   via: sander2023compilation
@@ -123,7 +125,7 @@ determinations:
   dg: -0.469
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -147,7 +149,7 @@ determinations:
   dg: -0.495
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -157,22 +159,23 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -0.44
-  sigma: 0.091
+  value: -0.421
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.225
+  birge_ratio: 0.339
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
   - C
-  n: 3
+  n: 4
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -0.63 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Ashworth 1988, Gossett 1987, Hiatt 2013). They range from -0.46 to -0.42 kcal/mol. The
-  combined value is -0.44 ± 0.09 kcal/mol.
+rationale: FreeSolv lists -0.63 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Ashworth 1988, Chen 2012, Gossett 1987, Hiatt 2013). They range from -0.46 to -0.38 kcal/mol.
+  The combined value is -0.42 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -250,14 +253,14 @@ explanation:
       into it, and no uncertainty was given for either.
   - kind: Measurements disagree with it
     confidence: shown
-    text: 3 of the 3 measurements used are more positive than FreeSolv's −0.63. They come from 3 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by 0.19 kcal/mol,
-      or 2.1 times its uncertainty.
+    text: 4 of the 4 measurements used are more positive than FreeSolv's −0.63. They come from 4 papers. All were
+      read in the paper, its abstract or its published data table. The combined value differs by 0.21 kcal/mol,
+      or 2.6 times its uncertainty.
   measurements:
-  - id: d3
+  - id: d4
     year: 2013
     trust: limited
-    weight: 0.054
+    weight: 0.037
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -266,12 +269,17 @@ explanation:
       the most volatile, the most water-soluble and the highest-boiling compounds (p908). For this compound: The
       stated uncertainty of about 1% (p906) is much smaller than the 10 to 15% that the authors give for the interpolation
       (p908), so it is not realistic.'
-  - id: d4
+  - id: d2
     year: 2012
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.321
+    appraisal: 'Weighed amounts of the solvents, dissolved in methanol, were added to sealed bottles holding either
+      100 or 25 mL of water, and the ratio of the headspace GC signals gave the partition constant (p159-160). The
+      method needs no literature calibration, and three bottles of each kind gave standard deviations of 2 to 7%
+      near room temperature for most of the compounds (p157-158). The main weakness is the temperature: the table
+      says 24.0 C but the methods say these bottles were shaken overnight at 21 C, and no tolerance is given (p157,
+      160). Equilibration time, losses and detector linearity were not tested, and there is no run at exactly 25
+      C. For this compound: SD 7.06% at 24.0 C and 29.7% at 38 C (p158).'
   - id: d5
     year: 1995
     trust: not assessed
@@ -287,17 +295,17 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.473
+    weight: 0.321
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
       long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
       is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
       compounds (p33-34). Losses were not tested directly.
-  - id: d2
+  - id: d3
     year: 1987
     trust: high
-    weight: 0.473
+    weight: 0.321
     appraisal: 'Weighed additions of solute were made to sealed bottles with 25 and 100 mL of water, and the ratio
       of the headspace signals gave the constant without calibration on literature values (p203-204). Temperature
       was held within 0.1 C at four points from about 10 to 35 C, one of them at 24.8 C (p204). Equilibrium was
@@ -307,16 +315,16 @@ explanation:
       3.6 to 4.4% elsewhere, among the larger values in the set (p205). Added at a low level, 0.042 mg/L, from a
       methanol standard (p204).'
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Ashworth 1988 (47%), Gossett 1987 (47%) and Hiatt 2013 (5%). They agree within their uncertainties.
-      Result: −0.44 ± 0.09 kcal/mol. As a check that played no part in the value, 3 direct measurements that we
-      have seen only in compilations have a median of −0.47. We rate this result strong, because 2 of the 3 papers
-      used are rated good or better, and no single paper moves the value by more than 0.02.'
+      largest weights are Chen 2012 (32%), Ashworth 1988 (32%) and Gossett 1987 (32%). They agree within their uncertainties.
+      Result: −0.42 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
+      several papers can''t be ruled out. We rate this result strong, because 2 of the 4 papers used are rated good
+      or better, and no single paper moves the value by more than 0.02.'
     robustness: strong
     leave_one_out:
-    - -0.46
-    - -0.42
+    - -0.44
+    - -0.401
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

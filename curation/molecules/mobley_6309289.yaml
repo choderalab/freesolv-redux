@@ -11,26 +11,28 @@ freesolv:
 determinations:
 - id: d1
   source: bernauer2009temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 8, p. 106
   method: other_cycle
   tier: C
-  reported: Hscp = 2.8E+00 mol/(m3 Pa) at 298.15 K, temperature slope 7900 K
+  reported: kH = 19.5 kPa at 298.15 K, recommended by the authors
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.8
+    form: Hpx_atm
+    value: 0.1925
     T_K: 298.15
-  dg: -5.241
+  dg: -5.249
   sigma: 0.4
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Not measured at 25 C. The authors measured activity coefficients at 333 to 373 K and
+    extrapolated using published calorimetry and activity coefficients, so it is treated as an indirect value.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/bernauer2009temperature.csv.
 - id: d2
   source: amoore1978partition
   via: sander2023compilation
@@ -54,10 +56,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -5.129
-  sigma: 0.54
+  value: -5.135
+  sigma: 0.534
   method: random_effects_hk
-  birge_ratio: 0.364
+  birge_ratio: 0.385
   tau: 0.0
   method_split: null
   floors_applied:
@@ -66,13 +68,12 @@ consensus:
   - B
   - C
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: 'FreeSolv lists -5.11 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -5.24 to -5.04 kcal/mol. The combined value is -5.13 ± 0.54 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Amoore 1978 (10.1093/chemse/3.1.57),
-  Bernauer 2009 (10.1016/j.fluid.2009.05.005). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -5.11 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Bernauer 2009). They range from -5.25 to -5.04 kcal/mol. The combined value is -5.13 ±
+  0.53 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -119,35 +120,43 @@ explanation:
   genealogy_summary: The trail leads to Cabani, Conti and Lepori (1971), which we have not read. We can't yet check
     how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
     a measured error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Amoore 1978 (10.1093/chemse/3.1.57),
-      Bernauer 2009 (10.1016/j.fluid.2009.05.005). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −5.13 ± 0.53, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d1
     year: 2009
-    trust: not assessed
-    weight: 0.438
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.453
+    appraisal: 'Dilute solutions of pure, dried solute were distilled slowly, or boiled for a day or more in a circulating
+      still, and the enrichment of the vapor gave the activity coefficient at 333 to 373 K (p100-102). Purity was
+      checked, no concentration calibration is needed for pyridine, and the loss of neutral base by reaction with
+      water was corrected for (p101-102). Nothing was measured at 25 C: the 298.15 K values come from a weighted
+      fit of these runs together with literature activity coefficients and calorimetric enthalpies, and the calorimetry
+      almost entirely sets the temperature dependence (p104-106). The stated 2 to 3% is a combined standard uncertainty
+      that partly rests on weights the authors adjusted until all the data agreed statistically (p104, 106). For
+      this compound: Own runs at 333.15, 343.15, 353.15 and 372.60 K (p102). The only 298.15 K activity coefficient
+      in the fit is a literature value given a 20% uncertainty (p102), so the 298.15 K result is in effect an extrapolation
+      over 35 K guided by calorimetry. 13 to 15% of the base was hydrolyzed in the runs and was corrected for (p101-102);
+      the vapor pressure equation was fitted by the authors to literature data (p102-103).'
   - id: d2
     year: 1978
     trust: not assessed
-    weight: 0.562
+    weight: 0.547
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Amoore 1978 (56%) and Bernauer 2009 (44%). They agree within their uncertainties. Result:
-      −5.13 ± 0.54 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
-      and solubilities). We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+      largest weights are Amoore 1978 (55%) and Bernauer 2009 (45%). They agree within their uncertainties. Result:
+      −5.13 ± 0.53 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures
+      and solubilities). We rate this result provisional, because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
-    - -5.241
+    - -5.249
     - -5.041
 open_questions: []
 provenance:

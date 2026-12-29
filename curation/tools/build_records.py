@@ -26,7 +26,7 @@ Rules applied here (the rest are in convert.py and consensus.py):
   a compilation are kept as a cross-check. This applies whether or not the result agrees with FreeSolv.
 - Papers whose method has a known bias (CALIBRATED) have an uncertainty of at least 0.30 kcal/mol.
 - FreeSolv's value is kept as supported when the combined value is within 0.1 kcal/mol of it and a paper that was read is
-  within 0.2, when a difference is smaller than the uncertainty of the combined value, or when the sound papers read agree with it within 0.1 and only unread values differ.
+  within 0.2, when two or more papers read put the difference at about 0.1 (mean or median at or below it), when a difference is smaller than the uncertainty of the combined value, or when the sound papers read agree with it within 0.1 and only unread values differ.
 - Values from thermodynamic cycles (Sander type T) are listed only when there is no measured or vapor pressure/solubility value.
 - Aliphatic aldehydes form hydrates in water. Literature values usually include the hydrate, so no value is changed
   without a sourced hydration constant.
@@ -408,7 +408,11 @@ def main(folder: str) -> None:
                 if len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):
                     unsupported = "a change would rest on one indirect measurement"
                 elif own * delta <= 0 or abs(own) <= 0.1 or (statistics.median(pv) - fsv) * math.copysign(1, delta) <= 0.1:
-                    unsupported = "the papers read so far do not support a change"
+                    if len(pv) >= 2 and own * delta > 0:
+                        agree = ("the difference is close to 0.1 kcal/mol, the smallest change that is proposed, and the mean or median "
+                                 "of the papers read falls below it")
+                    else:
+                        unsupported = "the papers read so far do not support a change"
             if agree:
                 rec["decision"] = "revised_uncertainty"
                 rec["decision_override"] = f"FreeSolv's value is kept: {agree}."

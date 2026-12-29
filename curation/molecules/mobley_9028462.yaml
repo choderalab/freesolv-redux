@@ -40,42 +40,47 @@ determinations:
   exclusion: estimate
 - id: d2
   source: kutsuna2004henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 728
   method: direct_partition
   tier: A
-  reported: Hscp = 1.2E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4900 K
+  reported: H = 0.10 +/- 0.02 M/atm at 298 K (95% interval)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0012
-    T_K: 298.15
-  dg: -0.646
-  sigma: 0.15
+    form: Hcp_M_atm
+    value: 0.1
+    T_K: 298.0
+    rel_sigma: 0.102
+    compiler_rel_sigma: 0.2
+  dg: -0.53
+  sigma: 0.118
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Bubble column with mass spectrometry. The compound hydrolyzes during the run and equilibrium
+    was not reached at the smallest volume, so a 20% floor is used. The fitted values of 0.12 (this paper) and 0.09
+    (Kutsuna 2005) come from the same data and are not counted separately.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/kutsuna2004henry.csv.
 consensus:
-  value: -0.646
-  sigma: 0.18
+  value: -0.53
+  sigma: 0.15
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - single_determination
   tiers:
   - A
   n: 1
-decision: pending_primary
+decision: revised_value
 flags: []
-rationale: 'FreeSolv lists -1.10 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -0.65 ± 0.18 kcal/mol. FreeSolv''s value is kept until an original
-  paper is read. Papers to read next: Kutsuna 2004 (10.1016/J.ATMOSENV.2003.10.019).'
+rationale: FreeSolv lists -1.10 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Kutsuna 2004). The combined value is -0.53 ± 0.15 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -86,28 +91,57 @@ explanation:
     basis: read
     link: ''
     note: Cites 10.1139/v76-032
-  trail: no_experiment
-  genealogy_summary: 'FreeSolv cites Guthrie 1976. We read Guthrie 1976: it gives −1.09 (estimate). The listed uncertainty,
-    0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
-  assessment_heading: Why it is not settled yet
+  - work: Guthrie
+    year: 1976
+    kind: compilation
+    printed: 0.16 M and 470 Torr
+    dg: null
+    basis: read
+    link: documented
+    note: FreeSolv cites this paper directly. The solubility was estimated from that of methyl acetate, because
+      the ester hydrolyzes too quickly in water to measure it, and the vapor pressure from the boiling point
+  trail: not_measured
+  genealogy_summary: Guthrie (1976) calculated this number. It is not a measurement of gas-water partitioning. The
+    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  cause: Indirect estimate from vapor pressure and solubility
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Indirect estimate from vapor pressure and solubility
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Kutsuna 2004 (10.1016/J.ATMOSENV.2003.10.019).'
+    text: FreeSolv's number is an estimate. Guthrie (1976) could not measure the solubility, because the ester hydrolyzes
+      in water within minutes, so it was estimated as 0.16 M from the solubility of methyl acetate. Kutsuna (2004)
+      measured gas-water partitioning directly while following the hydrolysis, and found −0.53 kcal/mol. With Guthrie's
+      vapor pressure of 470 Torr, which was itself estimated from the boiling point, that corresponds to a solubility
+      of about 0.06 M, so the estimated solubility appears to be about 2.6 times too high. The new value rests on
+      one measurement with a 20% uncertainty.
+  - kind: Not a gas-water measurement
+    confidence: shown
+    text: The number was derived from other quantities, so it carries their errors and has no experimental uncertainty
+      of its own.
+  - kind: Measurements disagree with it
+    confidence: shown
+    text: The one measurement used is more positive than FreeSolv's −1.10. The combined value differs by 0.57 kcal/mol,
+      or 3.8 times its uncertainty.
   measurements:
   - id: d2
     year: 2004
-    trust: not assessed
+    trust: limited
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: 'Helium was bubbled through a dilute solution at five temperatures from 5 to 25 C, and the decay
+      of the outlet signal was split into stripping, which depends on gas flow, and hydrolysis, which does not (p726-727).
+      The method is absolute and the flow was calibrated for each run (p726). For methyl trifluoroacetate the split
+      is hard: at 25 C hydrolysis accounts for more than half of the total loss at every flow (Fig. 1B, p727-728),
+      the signal came close to the detection limit (p728), and bubbles did not reach equilibrium in the smallest
+      liquid volume (p729). The 95% limits are 20% at 25 C and up to about 60% at other temperatures (p728).'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −0.65 ± 0.18 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −0.53 ± 0.15 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
     robustness: provisional
     leave_one_out:
-    - -0.646
-    - -0.646
+    - -0.53
+    - -0.53
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

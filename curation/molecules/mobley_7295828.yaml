@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: brockbank2013infinite
+  via: null
+  location: Table 5, p. 50
+  method: direct_partition
+  tier: A
+  reported: kH = 8.35e2, 1.48e3, 2.95e3, 5.72e3 kPa at 280.95, 293.16, 308.15, 322.90 K; 1919 kPa at 298.15 K from
+    a straight line of ln kH against 1/T
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 18.94
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -2.53
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Inert gas stripping. Not measured at 298.15 K, so the value is interpolated.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/brockbank2013infinite.csv.
+- id: d2
   source: dewulf1999determination
   via: null
   location: Table 1, p. 357
@@ -33,7 +58,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/dewulf1999determination.csv.
-- id: d2
+- id: d3
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -58,47 +83,23 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d3
-  source: brockbank2013infinite
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.9E-02 mol/(m3 Pa) at 298.15 K, temperature slope 4200 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.029
-    T_K: 298.15
-  dg: -2.533
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 consensus:
-  value: -2.494
-  sigma: 0.178
+  value: -2.505
+  sigma: 0.108
   method: random_effects_hk
-  birge_ratio: 0.255
+  birge_ratio: 0.229
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.45 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Dewulf 1999, Li 1993). They range from -2.59 to -2.49 kcal/mol. The combined value is -2.49
-  ± 0.18 kcal/mol.
+rationale: FreeSolv lists -2.45 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Brockbank 2013, Dewulf 1999, Li 1993). They range from -2.59 to -2.49 kcal/mol. The combined
+  value is -2.50 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -141,29 +142,36 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −2.49 ± 0.18, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −2.50 ± 0.11, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
-  - id: d3
-    year: 2013
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d1
+    year: 2013
+    trust: good
+    weight: 0.295
+    appraisal: 'Nitrogen already saturated with water was bubbled through a dilute solution, and the rate at which
+      the solute signal fell gave the Henry constant without any concentration calibration (p46-47). The bath was
+      held within 0.1 K, runs were repeated and randomized, and the flow was varied for each compound to show that
+      the bubbles reached equilibrium (p47-48). The standard deviations of 2 to 12% cover repeatability only: an
+      error in the gas flow, up to about 7.5% at 40 mL/min from the controller specification (my calculation), would
+      shift all runs together. Adsorption at very low concentration lowered some results, and the authors used the
+      drift of the slope to recognize it (p48-49). For this compound: No run at 298.15 K: interpolated between 293.16
+      K (6 runs, 4.4%) and 308.15 K (4 runs, 5.6%) (p50). Needed a high flow; 160 mL/min was used because 200 mL/min
+      did not reach equilibrium (p48), which leaves little margin.'
+  - id: d2
     year: 1999
     trust: good
-    weight: 0.941
+    weight: 0.664
     appraisal: Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace
       signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was
       held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357).
       The nine values come from only six vials, so they are not independent (p356). Compounds were kept below one
       tenth of saturation and uptake by the fiber was accounted for. Purity is not stated, and the overnight equilibration
       rests on earlier studies (p355).
-  - id: d2
+  - id: d3
     year: 1993
     trust: good
-    weight: 0.059
+    weight: 0.041
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -171,15 +179,15 @@ explanation:
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Dewulf 1999 (94%) and Li 1993 (measurement) (6%). They agree within their uncertainties.
-      Result: −2.49 ± 0.18 kcal/mol. We rate this result strong, because 2 of the 2 papers used are rated good or
-      better, and no single paper moves the value by more than 0.10.'
+      largest weights are Dewulf 1999 (66%), Brockbank 2013 (infinite) (30%) and Li 1993 (measurement) (4%). They
+      agree within their uncertainties. Result: −2.50 ± 0.11 kcal/mol. We rate this result strong, because 3 of
+      the 3 papers used are rated good or better, and no single paper moves the value by more than 0.03.'
     robustness: strong
     leave_one_out:
-    - -2.593
-    - -2.488
+    - -2.538
+    - -2.494
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -37,6 +37,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
 - id: d2
+  source: guo2007henry
+  via: null
+  location: Table 2, p. 440
+  method: direct_partition
+  tier: A
+  reported: KH = 2.1 x 10^4 mol/(kg atm) at 308 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 21000.0
+    T_K: 308.0
+    compiler_rel_sigma: 0.3
+    dlnH_dinvT_K: 9100.0
+  dg: -8.366
+  sigma: 0.184
+  used: false
+  reason: Not used until corrected to 25 C. Not used. The only measurement is at 308 K, at the stated flow less
+    than 2% of the solute would be stripped in five days, and the pH and ionization are not discussed.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/guo2007henry.csv.
+  exclusion: pending
+- id: d3
   source: tremp1993phenols
   via: null
   location: Table 2, p. 118
@@ -62,23 +89,90 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tremp1993phenols.csv.
   exclusion: pending
-- id: d3
-  source: guo2007henry
+- id: d4
+  source: lide1995handbook
   via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.1E+02 mol/(m3 Pa) at 308.15 K
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.0E+02 mol/(m3 Pa) at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
-    value: 210.0
-    T_K: 308.15
-  dg: -8.33
-  sigma: 0.335
+    value: 300.0
+    T_K: 298.15
+  dg: -8.01
+  sigma: 0.35
   used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 308 K according to Guthrie's
-    database; corrected with a generic entropy of hydration.
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d5
+  source: riederer1990estimating
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.0E+04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 20000.0
+    T_K: 298.15
+  dg: -10.498
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d6
+  source: schwarzenbach1988compound
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.0E+02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 300.0
+    T_K: 298.15
+  dg: -8.01
+  sigma: 0.35
+  used: false
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
+    another entry, so taken to be the same data.
+  duplicate_of: d4
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: duplicate
+- id: d7
+  source: yoshida1983steady
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 9.4E+04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 94000.0
+    T_K: 298.15
+  dg: -11.415
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
   duplicate_of: null
   verification:
     status: verified
@@ -86,25 +180,26 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -7.252
-  sigma: 1.966
+  value: -9.023
+  sigma: 1.5
   method: random_effects_hk
-  birge_ratio: 4.672
-  tau: 1.478
+  birge_ratio: 7.2
+  tau: 2.46
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - systematic
   tiers:
-  - A
+  - B
   - C
-  n: 2
+  n: 4
 decision: pending_primary
 flags:
 - ionizable
-rationale: 'FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Chao 2017). They range from -8.33 to -6.19 kcal/mol. The combined value is -7.25 ± 1.97
+rationale: 'FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
+  in the original paper (Chao 2017). They range from -11.41 to -6.19 kcal/mol. The combined value is -9.02 ± 1.50
   kcal/mol. FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
   methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-  Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).'
+  Papers to read next: Riederer 1990 (10.1021/ES00076A006), Yoshida 1983 (10.1016/0147-6513(83)90064-7).'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -157,25 +252,39 @@ explanation:
     confidence: shown
     text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
       methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      Papers to read next: Guo 2007 (10.1016/J.CHEMOSPHERE.2007.01.011).'
+      Papers to read next: Riederer 1990 (10.1021/ES00076A006), Yoshida 1983 (10.1016/0147-6513(83)90064-7).'
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.504
+    weight: 0.251
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
       sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
-  - id: d3
+  - id: d2
     year: 2007
+    trust: limited
+    weight: null
+    appraisal: 'Nitrogen was bubbled through half a liter of dilute solution for hours to days, and Henry''s constant
+      was taken from the slow fall of the aqueous concentration (p438-439). The method is absolute, purities are
+      99% or better, and for 2-nitrophenol the result did not depend on liquid depth (p439). For the less volatile
+      compounds very little is removed: in the example shown, about 17% of the phenol in 5 days (p440), so any other
+      loss would be mistaken for stripping, and no blank is reported. Replicates, bath tolerance and pH are not
+      stated, and the 11% uncertainty is an overall estimate, not the scatter of repeats (p439). For this compound:
+      In water one temperature only, 308 K (p440). At the stated flow about 1.3% would be stripped in 5 days (my
+      calculation), so the number is weakly supported. pH not stated; several percent could be ionized in unbuffered
+      water (my estimate). The 288 K value of 7.6e4 is an extrapolation with the temperature dependence of 2-nitrophenol
+      (p442).'
+  - id: d4
+    year: 1995
     trust: not assessed
-    weight: 0.496
+    weight: 0.25
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 1993
     trust: low
     weight: null
@@ -184,20 +293,44 @@ explanation:
       concentrations, equilibrium tests, losses, repeats and uncertainty are all missing. The value is for 20 C,
       with a second one at 30 C given only as a rounded logarithm. It is a genuine measurement, but how far it can
       be trusted cannot be judged without the thesis.
+  - id: d5
+    year: 1990
+    trust: not assessed
+    weight: 0.25
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 1988
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d7
+    year: 1983
+    trust: not assessed
+    weight: 0.25
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Chao 2017 (50%) and Guo 2007 (50%). The measurements scatter more than their uncertainties
-      explain, so an extra 1.48 kcal/mol was allowed for each and the final uncertainty is wider. Result: −7.25
-      ± 1.97 kcal/mol. Read but set aside: Tremp 1993 (−8.29, an unresolved question). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      largest weights are Chao 2017 (25%), Lide 1995 (25%) and Riederer 1990 (25%). The measurements scatter more
+      than their uncertainties explain, so an extra 2.46 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −9.02 ± 1.50 kcal/mol. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). Read but set aside: Guo 2007 (−8.37, an unresolved question); Tremp
+      1993 (−8.29, an unresolved question). We rate this result provisional, because none of the papers used has
+      a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -8.33
-    - -6.19
+    - -9.974
+    - -8.226
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.
 decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
   Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

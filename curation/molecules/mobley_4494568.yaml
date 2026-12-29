@@ -11,26 +11,30 @@ freesolv:
 determinations:
 - id: d1
   source: brockbank2013infinite
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 5, p. 50
   method: direct_partition
   tier: A
-  reported: Hscp = 3.4E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4600 K
+  reported: kH = 1.71e4 kPa (6.0%) at 298.16 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0034
+    form: Hpx_atm
+    value: 168.8
     T_K: 298.15
-  dg: -1.263
-  sigma: 0.15
+    rel_sigma: 0.06
+    compiler_rel_sigma: 0.1
+  dg: -1.234
+  sigma: 0.059
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Inert gas stripping. The printed error is repeatability only and leaves out the gas
+    flow, so a 10% floor is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
+    note: See extractions/brockbank2013infinite.csv.
 - id: d2
   source: hine1975structural
   via: sander2023compilation
@@ -54,10 +58,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.288
-  sigma: 0.358
+  value: -1.245
+  sigma: 0.267
   method: random_effects_hk
-  birge_ratio: 0.308
+  birge_ratio: 0.408
   tau: 0.0
   method_split: null
   floors_applied:
@@ -66,12 +70,11 @@ consensus:
   - A
   - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -1.39 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -1.39 to -1.26 kcal/mol. The combined value is -1.29 ± 0.36 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Brockbank 2013 (10.1016/J.FLUID.2013.03.023).
-  The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -1.39 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Brockbank 2013). They range from -1.39 to -1.23 kcal/mol. The combined value is -1.25 ±
+  0.27 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -127,36 +130,40 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Hine and Mookerjee (1975) calculated
     it from a vapor pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's
     placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Brockbank 2013 (10.1016/J.FLUID.2013.03.023).
-      The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: 'The combined evidence, −1.25 ± 0.27, is 0.14 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d1
     year: 2013
-    trust: not assessed
-    weight: 0.803
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.93
+    appraisal: 'Nitrogen already saturated with water was bubbled through a dilute solution, and the rate at which
+      the solute signal fell gave the Henry constant without any concentration calibration (p46-47). The bath was
+      held within 0.1 K, runs were repeated and randomized, and the flow was varied for each compound to show that
+      the bubbles reached equilibrium (p47-48). The standard deviations of 2 to 12% cover repeatability only: an
+      error in the gas flow, up to about 7.5% at 40 mL/min from the controller specification (my calculation), would
+      shift all runs together. Adsorption at very low concentration lowered some results, and the authors used the
+      drift of the slope to recognize it (p48-49).'
   - id: d2
     year: 1975
     trust: not assessed
-    weight: 0.197
+    weight: 0.07
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Brockbank 2013 (infinite) (80%) and Hine 1975 (20%). They agree within their uncertainties.
-      Result: −1.29 ± 0.36 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor
-      pressures and solubilities). We rate this result provisional, because none of the papers used has a method
-      we rate good or better.'
+      largest weights are Brockbank 2013 (infinite) (93%) and Hine 1975 (7%). They agree within their uncertainties.
+      Result: −1.25 ± 0.27 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor
+      pressures and solubilities). We rate this result provisional, because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - -1.388
-    - -1.263
+    - -1.234
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -165,3 +172,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

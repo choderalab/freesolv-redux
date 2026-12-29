@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: brockbank2013infinite
+  via: null
+  location: Table 5, p. 50
+  method: direct_partition
+  tier: A
+  reported: kH = 3.36e3, 6.84e3, 1.44e4, 2.81e4 kPa at 280.95, 293.06, 308.14, 322.99 K; 8729 kPa at 298.15 K from
+    a straight line of ln kH against 1/T
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 86.15
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -1.632
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Inert gas stripping. Not measured at 298.15 K, so the value is interpolated.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/brockbank2013infinite.csv.
+- id: d2
   source: dewulf1999determination
   via: null
   location: Table 1, p. 357
@@ -33,7 +58,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/dewulf1999determination.csv.
-- id: d2
+- id: d3
   source: hiatt2013determination
   via: null
   location: Table 2, p. 907
@@ -59,7 +84,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d3
+- id: d4
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -84,7 +109,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d4
+- id: d5
   source: lee2012determination
   via: null
   location: ThermoML v2020-09-30, 10.1021/je300954s
@@ -110,7 +135,7 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
-- id: d5
+- id: d6
   source: shiu1997henry
   via: null
   location: Table 1, p. 28
@@ -134,30 +159,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d6
-  source: brockbank2013infinite
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.3E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4600 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0063
-    T_K: 298.15
-  dg: -1.628
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 - id: d7
   source: tenhulscher1992temperature
   via: sander2023compilation
@@ -175,7 +176,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Sander''s
-    web page; corrected with the median of 5 listed temperature slopes (4600 K). Kept as a cross-check only: 3 papers
+    web page; corrected with the median of 5 listed temperature slopes (4600 K). Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -201,7 +202,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie''s
-    database; corrected with the median of 5 listed temperature slopes (4600 K). Kept as a cross-check only: 3 papers
+    database; corrected with the median of 5 listed temperature slopes (4600 K). Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -225,7 +226,7 @@ determinations:
   dg: -1.762
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -235,24 +236,24 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -1.825
-  sigma: 0.212
+  value: -1.778
+  sigma: 0.168
   method: random_effects_hk
-  birge_ratio: 2.449
-  tau: 0.359
+  birge_ratio: 2.19
+  tau: 0.304
   method_split:
-    direct_partition: -1.81
+    direct_partition: -1.766
     other: -1.962
   floors_applied: []
   tiers:
   - A
   - C
-  n: 5
+  n: 6
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Dewulf 1999, Hiatt 2013, Kondoh 1997, Lee 2012, Shiu 1997). They range from -2.35 to -1.32
-  kcal/mol. The combined value is -1.82 ± 0.21 kcal/mol.
+rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 6 measurements were used, 6 of them read
+  in the original paper (Brockbank 2013, Dewulf 1999, Hiatt 2013, Kondoh 1997, Lee 2012, Shiu 1997). They range
+  from -2.35 to -1.32 kcal/mol. The combined value is -1.78 ± 0.17 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -298,14 +299,27 @@ explanation:
       measurements are more negative than −1.7; Dewulf (1999) is the exception at −1.32.
   - kind: Measurements disagree with it
     confidence: shown
-    text: 5 of the 5 measurements used are more negative than FreeSolv's −1.24. They come from 5 papers. All were
-      read in the paper, its abstract or its published data table. The combined value differs by −0.58 kcal/mol,
-      or 2.8 times its uncertainty.
+    text: 6 of the 6 measurements used are more negative than FreeSolv's −1.24. They come from 6 papers. All were
+      read in the paper, its abstract or its published data table. The combined value differs by −0.54 kcal/mol,
+      or 3.2 times its uncertainty.
   measurements:
-  - id: d2
+  - id: d1
+    year: 2013
+    trust: good
+    weight: 0.189
+    appraisal: 'Nitrogen already saturated with water was bubbled through a dilute solution, and the rate at which
+      the solute signal fell gave the Henry constant without any concentration calibration (p46-47). The bath was
+      held within 0.1 K, runs were repeated and randomized, and the flow was varied for each compound to show that
+      the bubbles reached equilibrium (p47-48). The standard deviations of 2 to 12% cover repeatability only: an
+      error in the gas flow, up to about 7.5% at 40 mL/min from the controller specification (my calculation), would
+      shift all runs together. Adsorption at very low concentration lowered some results, and the authors used the
+      drift of the slope to recognize it (p48-49). For this compound: No run at 298.15 K: interpolated between 293.06
+      K (4 runs, 5.0%) and 308.14 K (5 runs, 6.4%) (p50). Equilibrium was reached only at 20 mL/min at 281 K and
+      at 20 to 40 mL/min at 293 K (p48).'
+  - id: d3
     year: 2013
     trust: limited
-    weight: 0.159
+    weight: 0.121
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -314,22 +328,16 @@ explanation:
       the most volatile, the most water-soluble and the highest-boiling compounds (p908). For this compound: Stated
       uncertainty 6% (p907), but the deuterated form has 33% (p904). High-boiling compounds carried over and were
       more prone to transfer losses (p908).'
-  - id: d6
-    year: 2013
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 2012
     trust: not assessed
-    weight: 0.159
+    weight: 0.121
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
-  - id: d1
+  - id: d2
     year: 1999
     trust: good
-    weight: 0.248
+    weight: 0.212
     appraisal: 'Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace
       signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was
       held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357).
@@ -337,10 +345,10 @@ explanation:
       tenth of saturation and uptake by the fiber was accounted for. Purity is not stated, and the overnight equilibration
       rests on earlier studies (p355). For this compound: Scatter 9.4% at 25 C, larger than at the lower temperatures
       (p357); the temperature trend is regular.'
-  - id: d3
+  - id: d4
     year: 1997
     trust: limited
-    weight: 0.186
+    weight: 0.146
     appraisal: 'Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -349,10 +357,10 @@ explanation:
       losses were checked (p82). The scatter of individual compounds is not tabulated. For this compound: In the
       range of poor precision (p87). The value rises 4.4-fold from 25.4 to 35 C (p84), too steep to be physical
       (my judgment), with r2 0.901. The 25.4 C value is probably too low.'
-  - id: d5
+  - id: d6
     year: 1997
     trust: good
-    weight: 0.248
+    weight: 0.212
     appraisal: 'Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
@@ -379,17 +387,18 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Dewulf 1999 (25%), Shiu 1997 (henry) (25%) and Kondoh 1997 (19%). The measurements scatter
-      more than their uncertainties explain, so an extra 0.36 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −1.82 ± 0.21 kcal/mol. As a check that played no part in the value, 4 direct measurements
-      that we have seen only in compilations have a median of −1.78. We rate this result moderate, because 2 of
-      the 5 papers used are rated good or better, and leaving out one paper moves the value by up to 0.15.'
+      largest weights are Dewulf 1999 (21%), Shiu 1997 (henry) (21%) and Brockbank 2013 (infinite) (19%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.30 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −1.78 ± 0.17 kcal/mol. As a check that played no part in the value, 3 direct
+      measurements that we have seen only in compilations have a median of −1.80. We rate this result moderate,
+      because 3 of the 6 papers used are rated good or better, and leaving out one paper moves the value by up to
+      0.11.'
     robustness: moderate
     leave_one_out:
-    - -1.971
-    - -1.69
+    - -1.874
+    - -1.664
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -88,4 +88,6 @@ Later on 2026-12-28 J. D. Chodera also supplied Hovorka 2019, Zhou 1990, Ji 2007
 Eganhouse (2001). Ryu 1999, Karl 2003, Kim 2014, van Ruth 2002, Hansen 1993, Hawthorne 1985, Hovorka 2002, Ondo 2007 and
 Souchon 2004 came through institutional access, as did Brunner 1990, Dunnivant 1988 (*Environ. Sci. Technol.*), Ji 2008,
 Benes 1999, Falabella 2006, Ioffe 1984 and Richon 1985, and on 2026-12-29 Hauff 1998, Du 2017, Zheng 1997, Bakierowska
-2003, Bruneel 2016 and Wieland 2015 (open access). Park 1997, Tremp 1993 and Watanabe 1993 are open copies.
+2003, Bruneel 2016 and Wieland 2015 (open access). The same day: Kutsuna 2004, 2005 and
+2021, Guo 2007, L. Chen 2003, F. Chen 2012, Bernauer 2009, Brockbank 2013 (article), Feigenbrugel 2004 (metolachlor and
+diazinon) and Gautier 2003. The supplement of Kutsuna 2021 (Tables S5 to S11) is still missing. Park 1997, Tremp 1993 and Watanabe 1993 are open copies.

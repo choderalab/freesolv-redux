@@ -25,11 +25,10 @@ determinations:
     compiler_rel_sigma: 0.5
   dg: -5.82
   sigma: 0.296
-  used: false
+  used: true
   reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
     coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
-    relative uncertainty is a floor. A later corrigendum changes only a plotted figure. Set aside: it lies far from
-    the other measurements, and the cause is not known.'
+    relative uncertainty is a floor. A later corrigendum changes only a plotted figure.'
   duplicate_of: null
   verification:
     status: verified
@@ -37,7 +36,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
-  exclusion: pending
 - id: d2
   source: fendinger1988laboratory
   via: null
@@ -89,118 +87,48 @@ determinations:
     note: See extractions/fendinger1989comparison.csv.
 - id: d4
   source: gautier2003henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 2350
   method: direct_partition
   tier: A
-  reported: Hscp = 1.4E+02 mol/(m3 Pa) at 298.15 K, temperature slope 9200 K
+  reported: 13 measurements from 283.15 to 298.15 K; 1.76e+04 M/atm at 298.15 K from a straight line of ln H against
+    1/T
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 140.0
+    form: Hcp_M_atm
+    value: 17600.0
     T_K: 298.15
-  dg: -7.558
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
+    compiler_rel_sigma: 0.26
+  dg: -7.686
+  sigma: 0.154
+  used: true
+  reason: Read in the paper. Dynamic equilibration across a porous tube. The paper gives 14e3 in the abstract and
+    20e3 in its table for 298 K, and the material was only 88% pure, so the scatter of the runs (26%) is the uncertainty.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
-  exclusion: pending
-- id: d5
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 4.5E+02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 450.0
-    T_K: 298.15
-  dg: -8.25
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
-    as a cross-check that conflicts with the measurements used.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d6
-  source: suntio1988critical
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.6E+02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 160.0
-    T_K: 298.15
-  dg: -7.638
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
-    as a cross-check that conflicts with the measurements used.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d7
-  source: glotfelty1987pesticides
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.1E+02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 310.0
-    T_K: 298.15
-  dg: -8.029
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
-    as a cross-check that conflicts with the measurements used.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
+    note: See extractions/gautier2003henry.csv.
 consensus:
-  value: -8.692
-  sigma: 0.168
+  value: -7.741
+  sigma: 0.793
   method: random_effects_hk
-  birge_ratio: 0.445
-  tau: 0.0
+  birge_ratio: 5.898
+  tau: 0.961
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  - C
+  n: 4
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -8.21 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Fendinger
-  1988, Fendinger 1989). They range from -8.71 to -8.62 kcal/mol. The combined value is -8.69 ± 0.17 kcal/mol. 1
-  value far from the rest was set aside. FreeSolv's value is kept until more of the original papers are read, because
-  3 different vapor pressure/solubility values (median -8.03) agree better with FreeSolv than with the measurements
-  used, and the conflict is not explained.
+rationale: FreeSolv lists -8.21 kcal/mol. 4 measurements were used, 4 of them read in the original paper (Chao 2017,
+  Fendinger 1988, Fendinger 1989, Gautier 2003). They range from -8.71 to -5.82 kcal/mol. The combined value is
+  -7.74 ± 0.79 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the measurements
+  disagree too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -218,68 +146,57 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because 3 different vapor pressure/solubility
-      values (median -8.03) agree better with FreeSolv than with the measurements used, and the conflict is not
-      explained.
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol).
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: null
+    weight: 0.238
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
       sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
-  - id: d5
-    year: 2006
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d4
     year: 2003
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.254
+    appraisal: 'Air was passed through a porous tube immersed in the solution, and the alachlor vapor was collected
+      for up to 4 days and measured by GC-MS against the authors'' own standards (p2348-2349). The compound was
+      technical grade, only 88% pure, and hard to dissolve reproducibly, so the true aqueous concentration is uncertain
+      (p2348). The 13 runs scatter by about 26% around a straight line (my calculation), more than the 15% error
+      the authors estimate by summing calibration, extraction, flow and concentration errors (p2349-2350). The four
+      runs at the lowest concentration all lie above the line (my observation), which casts doubt on the statement
+      that concentration has no effect. For this compound: Two runs at 298.15 K gave 16.0 and 12.0 x 10^3 M/atm
+      (p2350), while the authors'' fit gives 20 x 10^3 at 298 K (p2351), so the choice between them changes the
+      result by about 40%. My unweighted refit of ln HLC gives 17.6 x 10^3 at 298.15 K. The four runs at about 5
+      mg/L lie 8 to 53% above that line (my calculation). Purity 88% (p2348).'
   - id: d3
     year: 1989
     trust: not rated
-    weight: 0.242
+    weight: 0.251
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d2
     year: 1988
     trust: not rated
-    weight: 0.758
+    weight: 0.257
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d6
-    year: 1988
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d7
-    year: 1987
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Fendinger 1988 (76%) and Fendinger 1989 (24%). They agree within their uncertainties.
-      Result: −8.69 ± 0.17 kcal/mol. Read but set aside: Chao 2017 (−5.82, an unresolved question). We rate this
-      result provisional, because none of the papers used has a method we rate good or better.'
+      largest weights are Fendinger 1988 (26%), Gautier 2003 (25%) and Fendinger 1989 (25%). The measurements scatter
+      more than their uncertainties explain, so an extra 0.96 kcal/mol was allowed for each and the final uncertainty
+      is wider. Result: −7.74 ± 0.79 kcal/mol. We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -8.715
-    - -8.62
-open_questions:
-- Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?
+    - -8.342
+    - -7.397
+open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: 3 different vapor pressure/solubility values (median -8.03) agree
-  better with FreeSolv than with the measurements used, and the conflict is not explained.'
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'
