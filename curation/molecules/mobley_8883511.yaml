@@ -11,42 +11,50 @@ freesolv:
 determinations:
 - id: d1
   source: ji2008henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Tables 1 and 2, p. 1094
   method: direct_partition
   tier: A
-  reported: Hscp = 3.1E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6900 K
+  reported: kH = (136 +/- 15) x 10^-5 at 298 K, relative to benzaldehyde
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.31
+    form: Kaw_cc
+    value: 0.00136
     T_K: 298.15
-  dg: -3.937
-  sigma: 0.15
+    rel_sigma: 0.1103
+    compiler_rel_sigma: 0.1
+  dg: -3.911
+  sigma: 0.065
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Headspace measurement relative to benzaldehyde, whose value comes from Allen 1998.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ji2008henry.csv.
 consensus:
-  value: -3.937
-  sigma: 0.18
+  value: -3.911
+  sigma: 0.15
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - single_determination
   tiers:
   - A
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.93 kcal/mol. 1 measurement was used, none of them read in the original paper. The combined
-  value is -3.94 ± 0.18 kcal/mol. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -3.93 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Ji 2008).
+  The combined value is -3.91 ± 0.15 kcal/mol. FreeSolv's value is kept until more of the original papers are read,
+  because the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001),
+  so another source is needed.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
+  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

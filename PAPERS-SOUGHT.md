@@ -74,6 +74,14 @@ Guitart 1989 ([10.1016/S0378-4347(00)82845-5](https://doi.org/10.1016/S0378-4347
 
 Springer Nature papers are not listed as missing. Its site returned errors on 2026-12-28 and will be retried.
 
+## Also needed
+
+- Guthrie & Gallant 2000, [10.1139/v00-134](https://doi.org/10.1139/v00-134): reportedly revises the values of Guthrie 1998
+  (issue #54), so both papers are needed.
+- von Hartungen 2004, [10.1016/j.ijms.2004.09.009](https://doi.org/10.1016/j.ijms.2004.09.009), Haimi 2006,
+  [10.1016/j.fluid.2006.02.022](https://doi.org/10.1016/j.fluid.2006.02.022), and Dunnivant 1988 (*Chemosphere*),
+  [10.1016/0045-6535(88)90028-8](https://doi.org/10.1016/0045-6535(88)90028-8): ScienceDirect asked for a robot check.
+
 ## Received
 
 Copies supplied by J. D. Chodera on 2026-12-28 and removed from the lists above: Ashworth 1988 and Howe 1987 (the same
@@ -82,4 +90,5 @@ and Christie 1967.
 
 Later on 2026-12-28 J. D. Chodera also supplied Hovorka 2019, Zhou 1990, Ji 2007 and the USGS review by Pontolillo and
 Eganhouse (2001). Ryu 1999, Karl 2003, Kim 2014, van Ruth 2002, Hansen 1993, Hawthorne 1985, Hovorka 2002, Ondo 2007 and
-Souchon 2004 came through institutional access. Park 1997, Tremp 1993 and Watanabe 1993 are open copies.
+Souchon 2004 came through institutional access, as did Brunner 1990, Dunnivant 1988 (*Environ. Sci. Technol.*), Ji 2008,
+Benes 1999, Falabella 2006, Ioffe 1984 and Richon 1985. Park 1997, Tremp 1993 and Watanabe 1993 are open copies.

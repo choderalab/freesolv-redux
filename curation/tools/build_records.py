@@ -12,7 +12,8 @@ Rules applied here (the rest are in convert.py and consensus.py):
 - A compilation entry is dropped when the same paper was read directly.
 - Outliers: with four or more values, one further than max(0.6, 3.5 x 1.4826 x MAD) kcal/mol from the median is set
   aside as pending; with three, one that is more than 1.0 from two others that agree within 0.4. Nothing is deleted.
-- With two values, one read in its paper and one not, that differ by more than 1.0, the unread one is set aside.
+- With two values, one read in its paper and one not, that differ by more than 1.0, the unread one is set aside,
+  unless the paper that was read uses a method with a known bias (CALIBRATED); then both stay and the disagreement shows.
 - Identical type V numbers are taken to be copies: the first is used and the rest are marked as duplicates.
 - A change of value needs support from the papers read here: their mean must differ from FreeSolv in the same direction
   by more than 0.1 kcal/mol. Otherwise FreeSolv's value is kept and the record waits for more papers to be read.
@@ -60,7 +61,8 @@ IONIZABLE = [Chem.MolFromSmarts(s) for s in ("C(=O)[OH]", "[NX3;H2,H1,H0;!$(N-C=
 # are 29-79% from other laboratories by its own comparison; Karl's test compound is off by about half; Hansen's own
 # temperature fits fail for several compounds.
 CALIBRATED = ("hiatt2013determination", "altschuh1999henry", "chao2017henry", "ruth2001interactions",
-              "ruth2002lactoglobulin", "kim2014recent", "karl2003dynamic", "hansen1993determination")
+              "ruth2002lactoglobulin", "kim2014recent", "karl2003dynamic", "hansen1993determination",
+              "ji2008henry")  # Ji 2008 is relative to a benzaldehyde value taken from another paper
 
 
 def surnames(citation):
@@ -98,6 +100,11 @@ def sander_entry(V, skel, mol):
     return None, None
 
 
+def trusted(d):
+    """A direct measurement or better-understood route, read in its paper, without a known method bias."""
+    return d["verification"]["level"] == "primary" and d["source"] not in CALIBRATED
+
+
 def outliers(ds):
     vals = [d["dg"] for d in ds]
     if len(vals) >= 4:
@@ -108,10 +115,11 @@ def outliers(ds):
         for d in ds:
             a, b = (x["dg"] for x in ds if x is not d)
             if abs(a - b) < 0.4 and min(abs(d["dg"] - a), abs(d["dg"] - b)) > 1.0:
-                return [d]
+                # a direct measurement read in its paper is not dropped in favor of two unread values
+                return [] if trusted(d) and not any(trusted(x) for x in ds if x is not d) else [d]
     if len(vals) == 2 and abs(vals[0] - vals[1]) > 1.0:
         unread = [d for d in ds if d["verification"]["level"] == "compilation"]
-        if len(unread) == 1:
+        if len(unread) == 1 and any(trusted(d) for d in ds):
             return unread
     return []
 

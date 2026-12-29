@@ -1,0 +1,89 @@
+# Guide for agents working in FreeSolv
+
+FreeSolv is a database of experimental and calculated hydration free energies for 642 small neutral molecules. People use
+it to test force fields, free energy methods and machine-learned models, so one wrong experimental value affects many
+published comparisons. `README.md` is the user documentation. This file is for AI agents and other automated tools.
+
+## What a value means
+
+- Transfer free energy of the neutral molecule drawn in the SMILES, from gas to water, in kcal/mol, at 298.15 K.
+- Standard state: 1 M ideal gas to 1 M ideal dilute solution. 1 atm is the pressure, **not** the gas standard state. Using
+  a 1 atm gas standard state would shift every value by 1.89 kcal/mol.
+- More negative means more soluble relative to the gas.
+- An experimental uncertainty of 0.60 is usually a placeholder for "not available". It isn't a measured uncertainty.
+- Compounds are identified by ID (`mobley_<number>`). Match on the ID, not the name or SMILES string,
+  because both can be written in several ways.
+
+## What is here
+
+| Path | Content |
+|---|---|
+| `database.txt` | Main table, semicolon-delimited; the header describes the fields |
+| `database.json`, `database.pickle` | The same data with extra fields: groups, PubChem IDs, enthalpies and their components |
+| `primary-data/primary-data.pickle` | Data from which the database files can be regenerated |
+| `groups.txt`, `iupac_to_cid.*`, `smiles_to_cid.*` | Functional groups, and lookups from name or SMILES to compound ID |
+| `*.tar.gz` | Structures, and simulation input files for several packages |
+| `gromacs_mdpfiles/`, `gromacs_analysis/`, `simulation_comparison_input/` | Simulation settings, plots and conversion checks |
+| `scripts/` | Scripts that build the database and its files; several need OpenEye tools |
+| `CURATION.md` | How the experimental values are being audited. Read it before touching `curation/` |
+| `curation/` | The evidence behind each experimental value (below) |
+| `PAPERS-SOUGHT.md` | Papers the audit still needs |
+
+In `database.json`, `expt` and `d_expt` are the experimental value and its uncertainty, `calc` and `d_calc` the calculated
+ones, and `expt_reference` the source of the experimental value. That source is often a compilation, not the measurement.
+
+## The experimental audit
+
+Every experimental value is being checked against the original measurements. **The database files still hold the v0.52
+values.** Proposed values exist only in `curation/`, all records are drafts, and none has been reviewed by a person yet.
+
+| Path in `curation/` | Content |
+|---|---|
+| `molecules/<id>.yaml` | The record for one molecule, and the source of truth: each measurement as printed, its conversion, whether it was used and why, the combined value, the decision and its rationale |
+| `experimental_evidence.json` | All records and sources in one file. Generated: never edit it |
+| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs |
+| `sources.csv`, `source_quality.csv` | Citations and whether each paper was read; quality ratings of papers read |
+| `schema/`, `baseline/` | JSON Schema for the records; reference copy of the original data |
+| `tools/` | Conversion, combination, building and checking code |
+
+`decision` in a record is one of:
+
+- `revised_value`, `revised_within_uncertainty`: a new value is proposed.
+- `revised_uncertainty`, `confirmed`: the value is kept, and papers that were read support it.
+- `pending_primary`: the value is kept until original papers are read. Its `consensus` is **not** a proposed value and can
+  be badly wrong.
+- `insufficient_data`: no usable measurement found yet.
+- `unreliable`: may only be set by a person.
+
+## Commands
+
+```
+python curation/tools/validate.py            # recomputes every number and checks every record; must report 0 problems
+python curation/tools/build_evidence.py      # regenerates experimental_evidence.json
+python curation/tools/compare_calc.py        # calculated vs current and proposed experimental values
+(cd curation && python -m pytest tools)      # conversion tests
+python curation/tools/build_records.py DIR   # rebuilds the scripted records; DIR holds HscpSI.f90 and henry.bib from Sander 2023
+```
+
+`build_records.py` overwrites the records it created and leaves hand-curated ones alone. To change a scripted record, change
+its inputs or the rules, not the YAML file.
+
+## Rules
+
+1. **Never invent or fill in a number, citation or DOI.** If a source wasn't read, say so in the record.
+2. **Don't use calculated values, predictions or agreement with FreeSolv to choose, weight or exclude a measurement.**
+3. Copy numbers as printed, with table and page, then convert with `convert.py`. Never type in a converted value.
+4. A compilation shows where to look. It isn't an independent measurement, and the same number in several compilations is
+   one measurement.
+5. A value changes only if a paper that was read supports it. Large differences usually mean a unit, temperature, standard
+   state or compound mix-up, so check those first.
+6. Watch for species: ionized acids and amines, and aldehydes that form hydrates in water, don't match the drawn molecule.
+7. Keep excluded measurements in the record, with the reason.
+8. Every number copied from a paper needs a second, independent reading.
+9. Don't mark a record as reviewed. Only a person can.
+10. Don't change calculated values, structures, compound IDs or existing field names as part of the experimental audit.
+11. When database values are changed, update `.txt`, `.json` and `.pickle` together, and log each change with the old and new
+    value, reason, citation and UTC time.
+12. Don't commit copies of papers. Extracted numbers and citations are fine.
+
+Data are licensed under CC-BY 4.0 (`LICENSE`) and code under MIT (`LICENSE_code`).

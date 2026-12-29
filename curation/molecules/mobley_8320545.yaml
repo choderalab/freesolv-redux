@@ -11,26 +11,28 @@ freesolv:
 determinations:
 - id: d1
   source: benes1999limiting
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 4, p. 1100
   method: direct_partition
   tier: A
-  reported: Hscp = 2.2E-01 mol/(m3 Pa) at 298.15 K, temperature slope 4400 K
+  reported: Kaw = 1.47 and 2.4 x 10^-3 at 293.15 and 303.15 K (inert gas stripping)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.22
+    form: Kaw_cc
+    value: 0.001878
     T_K: 298.15
-  dg: -3.734
+    compiler_rel_sigma: 0.03
+  dg: -3.719
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Geometric mean of 20 and 30 C, which is the value at 25 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/benes1999limiting.csv.
 - id: d2
   source: friant1979interactive
   via: sander2023compilation
@@ -54,22 +56,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.6
-  sigma: 0.246
+  value: -3.612
+  sigma: 0.23
   method: random_effects_hk
-  birge_ratio: 1.051
-  tau: 0.058
+  birge_ratio: 1.079
+  tau: 0.067
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -3.71 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -3.73 to -3.47 kcal/mol. The combined value is -3.60 ± 0.25 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -3.71 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Benes 1999). They range from -3.72 to -3.47 kcal/mol. The combined value is -3.61 ± 0.23
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

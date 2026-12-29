@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: brunner1990henry
+  via: null
+  location: Table I, p. 1753
+  method: direct_partition
+  tier: A
+  reported: K = (0.38 +/- 0.18) x 10^-3 at 25 C (concurrent desorption column)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00038
+    T_K: 298.15
+    rel_sigma: 0.4737
+    compiler_rel_sigma: 0.2
+  dg: -4.666
+  sigma: 0.281
+  used: true
+  reason: Read in the paper. The table gives no temperature; the ratio of its two columns corresponds to 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/brunner1990henry.csv.
+- id: d2
   source: bamford2000henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -33,28 +58,6 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d2
-  source: brunner1990henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.1E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.1
-    T_K: 298.15
-  dg: -4.687
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d3
   source: murphy1987equilibration
   via: sander2023compilation
@@ -77,12 +80,60 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+- id: d4
+  source: paasivirta2009environmentally
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 7.8E-03 mol/(m3 Pa) at 298.15 K, temperature slope 6600 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0078
+    T_K: 298.15
+  dg: -1.755
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
+- id: d5
+  source: burkhard1985henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.2E-02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.052
+    T_K: 298.15
+  dg: -2.879
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -4.536
-  sigma: 0.278
+  value: -4.466
+  sigma: 0.279
   method: random_effects_hk
-  birge_ratio: 1.188
-  tau: 0.116
+  birge_ratio: 0.845
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -90,10 +141,14 @@ consensus:
   n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.40 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -4.69 to -4.38 kcal/mol. The combined value is -4.54 ± 0.28 kcal/mol. 1 value far from the rest was
-  set aside. FreeSolv's value is kept until an original paper is read.
-open_questions: []
+rationale: FreeSolv lists -4.40 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Brunner
+  1990). They range from -4.67 to -4.38 kcal/mol. The combined value is -4.47 ± 0.28 kcal/mol. 1 value far from
+  the rest was set aside. FreeSolv's value is kept until more of the original papers are read, because 2 vapor pressure/solubility
+  values (median -2.32) agree better with FreeSolv than with the measurements used, and the conflict is not explained.
+open_questions:
+- Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: 2 vapor pressure/solubility values (median -2.32) agree better with
+  FreeSolv than with the measurements used, and the conflict is not explained.'

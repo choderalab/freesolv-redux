@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ioffe1984preparation
+  via: null
+  location: Table I, p. 2502
+  method: direct_partition
+  tier: A
+  reported: liquid-gas partition coefficient 5.3 at 25 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 5.3
+    T_K: 298.15
+    rel_sigma: 0.027999999999999997
+    compiler_rel_sigma: 0.05
+  dg: -0.988
+  sigma: 0.03
+  used: true
+  reason: Read in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ioffe1984preparation.csv.
+- id: d2
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -34,7 +59,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d2
+- id: d3
   source: li1993stripping
   via: null
   location: Table IV, pp. 3217-3218
@@ -57,7 +82,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
-- id: d3
+- id: d4
   source: hwang2010prediction
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -79,34 +104,12 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
-  source: ioffe1984preparation
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.1E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0021
-    T_K: 298.15
-  dg: -0.977
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -1.1
-  sigma: 0.304
+  value: -1.099
+  sigma: 0.266
   method: random_effects_hk
-  birge_ratio: 2.514
-  tau: 0.454
+  birge_ratio: 2.53
+  tau: 0.384
   method_split: null
   floors_applied: []
   tiers:
@@ -115,10 +118,10 @@ consensus:
   n: 4
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -0.83 kcal/mol with a placeholder uncertainty. 4 measurements were used, 2 of them read
-  in the original paper (Li 1993, Li 1993). They range from -1.71 to -0.70 kcal/mol. The combined value is -1.10
-  ± 0.30 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers read
-  so far do not support a change.
+rationale: FreeSolv lists -0.83 kcal/mol with a placeholder uncertainty. 4 measurements were used, 3 of them read
+  in the original paper (Ioffe 1984, Li 1993, Li 1993). They range from -1.71 to -0.70 kcal/mol. The combined value
+  is -1.10 ± 0.27 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers
+  read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

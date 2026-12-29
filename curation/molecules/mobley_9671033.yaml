@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: benes1999limiting
+  via: null
+  location: Table 4, p. 1100
+  method: direct_partition
+  tier: A
+  reported: Kaw = 2.39 and 4.09 x 10^-3 at 293.15 and 303.15 K (inert gas stripping)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.003127
+    T_K: 298.15
+    compiler_rel_sigma: 0.03
+  dg: -3.417
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Geometric mean of 20 and 30 C, which is the value at 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/benes1999limiting.csv.
+- id: d2
   source: welke1998sorption
   via: null
   location: Table 1, p. 1101
@@ -33,33 +57,11 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
-- id: d2
-  source: benes1999limiting
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K, temperature slope 4700 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.13
-    T_K: 298.15
-  dg: -3.422
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -3.498
-  sigma: 0.212
+  value: -3.483
+  sigma: 0.195
   method: random_effects_hk
-  birge_ratio: 0.546
+  birge_ratio: 0.627
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -69,9 +71,9 @@ consensus:
 decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -3.34 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Welke 1998). They range from -3.55 to -3.42 kcal/mol. The combined value is -3.50 ± 0.21
-  kcal/mol.
+rationale: FreeSolv lists -3.34 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Benes 1999, Welke 1998). They range from -3.55 to -3.42 kcal/mol. The combined value is
+  -3.48 ± 0.20 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

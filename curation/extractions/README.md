@@ -47,6 +47,13 @@ Each table was transcribed twice from page images by AI agents. The second reade
 | souchon2004liquid.csv | Table 2, p. 43 (water/air) | 10 | 0 |
 | ji2007internal.csv | Table 2, p. 234 (25 °C) | 11 | 0 |
 | park1997water.csv | Tables 2, 3 and 5, pp. 917-919 | 18 | 0 |
+| brunner1990henry.csv | Table I, p. 1753 (entries 1-55) | 55 | 0 |
+| dunnivant1988experimentally.csv | Table II, p. 451 (own values, 25 °C) | 17 | 0 |
+| ji2008henry.csv | Tables 1-2, p. 1094 | 17 | 0 |
+| benes1999limiting.csv | Table 4, p. 1100 | 16 | 0 |
+| falabella2006henry.csv | Table 2, p. 1941 (pure water) | 15 | 0 |
+| ioffe1984preparation.csv | Table I, p. 2502 (water) | 12 | 0 |
+| richon1985infinite.csv | Table VI, p. 1163 (pure water) | 10 | 0 |
 | hiatt2013determination.csv | Table 2, pp. 906-907 (this study) | 90 | 0 |
 
 `freesolv_matches.csv` lists every value from these tables that matches a FreeSolv entry, with conversion inputs,
