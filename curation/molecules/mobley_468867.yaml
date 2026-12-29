@@ -2,7 +2,7 @@ mobley_id: mobley_468867
 iupac: heptachlor
 smiles: C1=C[C@@H]([C@@H]2[C@H]1[C@@]3(C(=C([C@]2(C3(Cl)Cl)Cl)Cl)Cl)Cl)Cl
 status: draft
-cas: null
+cas: 76-44-8
 freesolv:
   expt: -2.55
   d_expt: 0.1
@@ -33,25 +33,69 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/altschuh1999henry.csv.
-consensus:
-  value: -2.62
+- id: d2
+  source: cetin2006henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (76-44-8); stereochemistry differs
+  method: direct_partition
+  tier: A
+  reported: Hscp = 1.9E-02 mol/(m3 Pa) at 298.15 K, temperature slope 4300 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.019
+    T_K: 298.15
+  dg: -2.282
   sigma: 0.15
-  method: single
-  birge_ratio: null
-  tau: null
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d3
+  source: warner1980henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (76-44-8); stereochemistry differs
+  method: direct_partition
+  tier: A
+  reported: Hscp = 6.7E-03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0067
+    T_K: 298.15
+  dg: -1.665
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -2.202
+  sigma: 0.381
+  method: random_effects_hk
+  birge_ratio: 3.3
+  tau: 0.474
   method_split: null
-  floors_applied:
-  - single_determination
+  floors_applied: []
   tiers:
   - A
-  n: 1
+  n: 3
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -2.55 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Altschuh
-  1999). The combined value is -2.62 ± 0.15 kcal/mol. FreeSolv's value is kept until more of the original papers
-  are read, because the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or
-  van Ruth 2001), so another source is needed.
-open_questions: []
+rationale: FreeSolv lists -2.55 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Altschuh
+  1999). They range from -2.62 to -1.67 kcal/mol. The combined value is -2.20 ± 0.38 kcal/mol. FreeSolv's value
+  is kept until more of the original papers are read, because the only papers read use methods with a known bias
+  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+open_questions:
+- Sander gives no stereochemistry.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'

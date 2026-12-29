@@ -2,7 +2,7 @@ mobley_id: mobley_9571888
 iupac: endosulfan alpha
 smiles: C1[C@@H]2[C@H](COS(=O)O1)[C@@]3(C(=C([C@]2(C3(Cl)Cl)Cl)Cl)Cl)Cl
 status: draft
-cas: null
+cas: 959-98-8
 freesolv:
   expt: -4.23
   d_expt: 0.26
@@ -60,25 +60,97 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
+- id: d3
+  source: cetin2006henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (959-98-8); stereochemistry differs
+  method: direct_partition
+  tier: A
+  reported: Hscp = 1.3E+00 mol/(m3 Pa) at 298.15 K, temperature slope 4200 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 1.3
+    T_K: 298.15
+  dg: -4.786
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d4
+  source: rice1997henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (959-98-8); stereochemistry differs
+  method: direct_partition
+  tier: A
+  reported: Hscp = 1.5E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.15
+    T_K: 298.15
+  dg: -3.507
+  sigma: 0.15
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
+    measurements, and the cause is not known.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
+- id: d5
+  source: rice1997water
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (959-98-8); stereochemistry differs
+  method: direct_partition
+  tier: A
+  reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K, temperature slope 2300 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.13
+    T_K: 298.15
+  dg: -3.422
+  sigma: 0.15
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
+    measurements, and the cause is not known.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -4.803
-  sigma: 0.17
+  value: -4.8
+  sigma: 0.109
   method: random_effects_hk
-  birge_ratio: 0.403
+  birge_ratio: 0.292
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 2
+  n: 3
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.23 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Altschuh
-  1999, Chao 2017). They range from -4.83 to -4.74 kcal/mol. The combined value is -4.80 ± 0.17 kcal/mol. FreeSolv's
-  value is kept until more of the original papers are read, because the only papers read use methods with a known
-  bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-open_questions: []
+rationale: FreeSolv lists -4.23 kcal/mol. 3 measurements were used, 2 of them read in the original paper (Altschuh
+  1999, Chao 2017). They range from -4.83 to -4.74 kcal/mol. The combined value is -4.80 ± 0.11 kcal/mol. 2 values
+  far from the rest were set aside. FreeSolv's value is kept until more of the original papers are read, because
+  the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so
+  another source is needed.
+open_questions:
+- FreeSolv's drawing does not match alpha- or beta-endosulfan in Sander exactly. Is the drawn structure right?
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'

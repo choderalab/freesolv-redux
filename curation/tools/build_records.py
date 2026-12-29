@@ -22,6 +22,7 @@ Rules applied here (the rest are in convert.py and consensus.py):
 - A combined value with an uncertainty above 0.6 kcal/mol (FreeSolv's default) never replaces a value.
 - Stereochemistry: exact InChIKey match, or the same skeleton when the FreeSolv entry has at most one stereocenter and
   no stereo double bond (a racemate and its enantiomers have the same hydration free energy).
+- Values from thermodynamic cycles (Sander type T) are listed only when there is no measured or vapor pressure/solubility value.
 - Aliphatic aldehydes form hydrates in water. Literature values usually include the hydrate, so no value is changed
   without a sourced hydration constant.
 - FreeSolv's value is kept (pending_primary) unless at least one used value was read in its paper or abstract.
@@ -87,16 +88,45 @@ def load_sources():
     return rows, ("\r\n" if "\r\n" in text else "\n")
 
 
-def sander_entry(V, skel, mol):
+# Compounds whose stereochemistry is drawn differently in FreeSolv and Sander, matched by name. Each gets an open question.
+BY_NAME = {
+    "mobley_5616693": ("menthone", "Sander gives no stereochemistry, so the entry may include isomenthone."),
+    "mobley_1417007": ("captan", "Sander gives no stereochemistry; the commercial compound is the cis isomer drawn in FreeSolv."),
+    "mobley_5200358": ("aldicarb", "FreeSolv and Sander draw opposite C=N geometry. Which isomer was measured?"),
+    "mobley_468867": ("heptachlor", "Sander gives no stereochemistry."),
+    "mobley_8117218": ("endrin", "FreeSolv's drawing matches neither endrin nor dieldrin in Sander exactly. Is the drawn structure right?"),
+    "mobley_9571888": ("$\\alpha$-endosulfan", "FreeSolv's drawing does not match alpha- or beta-endosulfan in Sander exactly. Is the drawn structure right?"),
+    "mobley_9139060": ("{\\it trans}-1,4-dimethylcyclohexane", "FreeSolv does not say which isomer it means; the listed values are for the trans isomer."),
+}
+
+
+def tagged(entry):
+    """Copy of an entry whose rows remember where they came from, so that notes can still be found after merging."""
+    return dict(entry, rows=[dict(r, cas=entry.get("cas"), row=i) for i, r in enumerate(entry["rows"])])
+
+
+def sander_entry(V, skel, mol, mid):
+    if mid in BY_NAME:
+        name = BY_NAME[mid][0]
+        key = next(k for k in skel[Chem.MolToInchiKey(mol)[:14]] if V[k]["name"] == name)
+        return tagged(V[key]), f"matched by name ({V[key]['cas']}); stereochemistry differs"
     key = Chem.MolToInchiKey(mol)
-    if key in V:
-        return V[key], "exact structure"
     centers = Chem.FindMolChiralCenters(mol, includeUnassigned=True, useLegacyImplementation=False)
     ez = any(b.GetStereo() > Chem.BondStereo.STEREOANY for b in mol.GetBonds())
+    if len(centers) == 1 and not ez:
+        # racemate and enantiomers are listed separately; deuterated compounds (another stereo layer without a center) are not merged
+        same = [k for k in skel.get(key[:14], []) if k.endswith(key[-1]) and not re.search(r"\bd\d*\b|deuter|H_?\d*D", V[k]["name"])]
+        if same:
+            out = tagged(V[max(same, key=lambda k: len(V[k]["rows"]))])
+            out["rows"] = [r for k in same for r in tagged(V[k])["rows"]]
+            exact = same == [key]
+            return out, "exact structure" if exact else "same skeleton; racemate and enantiomers have equal hydration free energies"
+    if key in V:
+        return tagged(V[key]), "exact structure"
     same = [k for k in skel.get(key[:14], []) if k.endswith(key[-1])]
-    if len(centers) <= 1 and not ez and same:
+    if not centers and not ez and same:
         k = max(same, key=lambda k: len(V[k]["rows"]))
-        return V[k], "same skeleton; racemate and enantiomers have equal hydration free energies"
+        return tagged(V[k]), "same skeleton"
     return None, None
 
 
@@ -192,10 +222,12 @@ def main(folder: str) -> None:
             if use != "y":
                 d["exclusion"] = "physical" if use == "physical" else "pending"
         have = {d["source"] for d in dets}
-        entry, how = sander_entry(V, skel, mol)
-        groups = {"M": {}, "V": {}}
-        for i, r in enumerate((entry or {"rows": []})["rows"]):
-            r["note"] = notes.get((entry["cas"], i))
+        entry, how = sander_entry(V, skel, mol, mid)
+        if entry and mid in BY_NAME:
+            questions.append(BY_NAME[mid][1])
+        groups = {"M": {}, "V": {}, "T": {}}
+        for r in (entry or {"rows": []})["rows"]:
+            r["note"] = notes.get((r["cas"], r["row"]))
             if r["type"] in groups:
                 groups[r["type"]].setdefault(key_for(r["ref"]), []).append(r)
         present = {bycite.get(r["ref"]) for r in (entry or {"rows": []})["rows"]}
@@ -221,7 +253,7 @@ def main(folder: str) -> None:
                     how_t = f" Measured at {t_k:.0f} K according to Sander's web page; corrected with the median of {len(all_slopes)} listed temperature slopes ({inp['dlnH_dinvT_K']:.0f} K)."
                 else:
                     how_t = f" Measured at {t_k:.0f} K according to Sander's web page; corrected with a generic entropy of hydration."
-            t = "B" if kind == "V" else tier.get(k) if tier.get(k) in ("A", "C") else "A"
+            t = "B" if kind == "V" else "C" if kind == "T" else tier.get(k) if tier.get(k) in ("A", "C") else "A"
             method = "vp_solubility" if kind == "V" else "other_cycle" if t == "C" else "direct_partition"
             slopes = [r["slope"] for r in rows if r["slope"] is not None]
             add(source=k, via="sander2023compilation", location=f"Sander (2023) v5.0.0 bulk file, type {kind}, {how}",
@@ -229,7 +261,7 @@ def main(folder: str) -> None:
                 reported="Hscp = " + " and ".join(r["text"] for r in rows) + f" mol/(m3 Pa) at {t_k:g} K"
                          + (f", temperature slope {slopes[0]:.0f} K" if slopes else ""),
                 inputs=inp, dg=0.0, sigma=1.0, used=True,
-                reason=("Measured value listed by Sander" if kind == "M" else "Vapor pressure divided by solubility, listed by Sander")
+                reason=("Measured value listed by Sander" if kind == "M" else "Free energy of hydration from a thermodynamic cycle, listed by Sander" if kind == "T" else "Vapor pressure divided by solubility, listed by Sander")
                        + "; the original paper was not read."
                        + (" Geometric mean of several entries from the same paper." if len(rows) > 1 else "") + how_t,
                 duplicate_of=None,
@@ -263,6 +295,10 @@ def main(folder: str) -> None:
                         d["reason"] += " Same number as another entry, so taken to be the same data."
                     else:
                         first[v] = d["id"]
+        if not any(d["used"] for d in dets):
+            for k, rows in groups["T"].items():
+                if k not in have:
+                    add_sander("T", k, rows)
         rec = dict(mobley_id=mid, iupac=e["iupac"], smiles=e["smiles"], status="draft", cas=(entry or {}).get("cas") or None,
                    freesolv=dict(expt=float(e["expt"]), d_expt=float(e["d_expt"]), expt_reference=e["expt_reference"],
                                  traced_to=None),

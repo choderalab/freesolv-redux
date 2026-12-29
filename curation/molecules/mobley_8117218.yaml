@@ -2,7 +2,7 @@ mobley_id: mobley_8117218
 iupac: endrin
 smiles: C1[C@@H]2[C@H]3[C@@H]([C@H]1[C@H]4[C@@H]2O4)[C@@]5(C(=C([C@]3(C5(Cl)Cl)Cl)Cl)Cl)Cl
 status: draft
-cas: null
+cas: 72-20-8
 freesolv:
   expt: -4.82
   d_expt: 0.1
@@ -60,25 +60,48 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
+- id: d3
+  source: cetin2006henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (72-20-8); stereochemistry differs
+  method: direct_partition
+  tier: A
+  reported: Hscp = 1.8E+00 mol/(m3 Pa) at 298.15 K, temperature slope 4600 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 1.8
+    T_K: 298.15
+  dg: -4.979
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
 consensus:
-  value: -4.879
-  sigma: 0.203
+  value: -4.906
+  sigma: 0.125
   method: random_effects_hk
-  birge_ratio: 0.137
+  birge_ratio: 0.348
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 2
+  n: 3
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.82 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Altschuh
-  1999, Chao 2017). They range from -4.89 to -4.86 kcal/mol. The combined value is -4.88 ± 0.20 kcal/mol. FreeSolv's
+rationale: FreeSolv lists -4.82 kcal/mol. 3 measurements were used, 2 of them read in the original paper (Altschuh
+  1999, Chao 2017). They range from -4.98 to -4.86 kcal/mol. The combined value is -4.91 ± 0.12 kcal/mol. FreeSolv's
   value is kept until more of the original papers are read, because the only papers read use methods with a known
   bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-open_questions: []
+open_questions:
+- FreeSolv's drawing matches neither endrin nor dieldrin in Sander exactly. Is the drawn structure right?
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
