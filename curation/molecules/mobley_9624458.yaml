@@ -1,0 +1,125 @@
+mobley_id: mobley_9624458
+iupac: 1,3-dichloropropane
+smiles: C(CCl)CCl
+status: draft
+cas: 142-28-9
+freesolv:
+  expt: -1.89
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: kondoh1997optimization
+  via: null
+  location: Table 3, p. 84
+  method: direct_partition
+  tier: A
+  reported: dimensionless Hc = 0.032 at 25.4 C (mineral water)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.032
+    T_K: 298.55
+    compiler_rel_sigma: 0.4
+  dg: -2.042
+  sigma: 0.237
+  used: true
+  reason: Read in the paper. The paper reports poor precision below Hc of about 0.1, so a 40% relative uncertainty
+    is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kondoh1997optimization.csv.
+- id: d2
+  source: leighton1981distribution
+  via: null
+  location: Table VI, p. 384
+  method: direct_partition
+  tier: A
+  reported: 'mole-fraction ratio y/x: ln K = 17.13 - 3917/T, so K = 54.18 at 25 C and 1 atm (measured 1-27 C)'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 54.18
+    T_K: 298.15
+    compiler_rel_sigma: 0.05
+  dg: -1.907
+  sigma: 0.15
+  used: true
+  reason: Read in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/leighton1981distribution.csv.
+- id: d3
+  source: hiatt2013determination
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: other_cycle
+  tier: C
+  reported: Hscp = 1.3E-02 mol/(m3 Pa) at 298.15 K, temperature slope 5300 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.013
+    T_K: 298.15
+  dg: -2.058
+  sigma: 0.4
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d4
+  source: albanese1987etude
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 8.5E-03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0085
+    T_K: 298.15
+  dg: -1.806
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -1.909
+  sigma: 0.12
+  method: random_effects_hk
+  birge_ratio: 0.507
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  - C
+  n: 4
+decision: revised_uncertainty
+flags: []
+rationale: FreeSolv lists -1.89 kcal/mol with a placeholder uncertainty. 4 measurements were used, 2 of them read
+  in the original paper (Kondoh 1997, Leighton 1981). They range from -2.06 to -1.81 kcal/mol. The combined value
+  is -1.91 ± 0.12 kcal/mol.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'

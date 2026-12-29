@@ -1,0 +1,122 @@
+mobley_id: mobley_3639400
+iupac: 1-chlorobutane
+smiles: CCCCCl
+status: draft
+cas: 109-69-3
+freesolv:
+  expt: -0.16
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: leighton1981distribution
+  via: null
+  location: Table VI, p. 384
+  method: direct_partition
+  tier: A
+  reported: 'mole-fraction ratio y/x: ln K = 18.51 - 3482/T, so K = 926.4 at 25 C and 1 atm (measured 1-27 C)'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 926.41
+    T_K: 298.15
+    compiler_rel_sigma: 0.021
+  dg: -0.225
+  sigma: 0.15
+  used: true
+  reason: Read in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/leighton1981distribution.csv.
+- id: d2
+  source: li1993stripping
+  via: null
+  location: Table IV, pp. 3217-3218
+  method: direct_partition
+  tier: A
+  reported: gas-to-water partition coefficient K = 1.32 at 25 C (inert gas stripping)
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 1.32
+    T_K: 298.15
+  dg: -0.164
+  sigma: 0.15
+  used: true
+  reason: Read in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/li1993stripping.csv.
+- id: d3
+  source: dohnal1999exponential
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 6.7E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00067
+    T_K: 298.15
+  dg: -0.301
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d4
+  source: sato1979structure
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 3.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00033
+    T_K: 298.15
+  dg: 0.119
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -0.152
+  sigma: 0.101
+  method: random_effects_hk
+  birge_ratio: 1.031
+  tau: 0.041
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 4
+decision: revised_uncertainty
+flags: []
+rationale: FreeSolv lists -0.16 kcal/mol with a placeholder uncertainty. 4 measurements were used, 2 of them read
+  in the original paper (Leighton 1981, Li 1993). They range from -0.30 to 0.12 kcal/mol. The combined value is
+  -0.15 ± 0.10 kcal/mol.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'

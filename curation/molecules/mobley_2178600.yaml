@@ -1,0 +1,102 @@
+mobley_id: mobley_2178600
+iupac: 1-chloro-pentane
+smiles: CCCCCCl
+status: draft
+cas: 543-59-9
+freesolv:
+  expt: -0.1
+  d_expt: 0.2
+  expt_reference: 10.1039/P29900000291
+  traced_to: null
+determinations:
+- id: d1
+  source: leighton1981distribution
+  via: null
+  location: Table VI, p. 384
+  method: direct_partition
+  tier: A
+  reported: 'mole-fraction ratio y/x: ln K = 23.04 - 4727/T, so K = 1320 at 25 C and 1 atm (measured 1-27 C)'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 1320.23
+    T_K: 298.15
+    compiler_rel_sigma: 0.033
+  dg: -0.015
+  sigma: 0.15
+  used: true
+  reason: Read in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/leighton1981distribution.csv.
+- id: d2
+  source: li1993stripping
+  via: null
+  location: Table IV, pp. 3217-3218
+  method: direct_partition
+  tier: A
+  reported: gas-to-water partition coefficient K = 1.03 at 25 C (inert gas stripping)
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 1.03
+    T_K: 298.15
+  dg: -0.018
+  sigma: 0.15
+  used: true
+  reason: Read in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/li1993stripping.csv.
+- id: d3
+  source: sato1979structure
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 2.7E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00027
+    T_K: 298.15
+  dg: 0.238
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: 0.049
+  sigma: 0.121
+  method: random_effects_hk
+  birge_ratio: 0.86
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 3
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -0.10 kcal/mol. 3 measurements were used, 2 of them read in the original paper (Leighton
+  1981, Li 1993). They range from -0.02 to 0.24 kcal/mol. The combined value is 0.05 ± 0.12 kcal/mol. FreeSolv's
+  value is kept until more of the original papers are read, because the ones read so far do not support a change.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+decision_override: The values read in papers agree with FreeSolv within 0.1 kcal/mol or point the other way; the
+  change would rest on values not read in their papers.

@@ -1,0 +1,81 @@
+mobley_id: mobley_7227357
+iupac: pentan-3-ol
+smiles: CCC(CC)O
+status: draft
+cas: 584-02-1
+freesolv:
+  expt: -4.35
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: fenclova2010temperature
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 6.4E-01 mol/(m3 Pa) at 298.15 K, temperature slope 8000 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.64
+    T_K: 298.15
+  dg: -4.366
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d2
+  source: duchowicz2020henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.0E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.5
+    T_K: 298.15
+  dg: -4.22
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -4.337
+  sigma: 0.358
+  method: random_effects_hk
+  birge_ratio: 0.359
+  tau: 0.0
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  - B
+  n: 2
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -4.35 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
+  read in the original paper. They range from -4.37 to -4.22 kcal/mol. The combined value is -4.34 ± 0.36 kcal/mol.
+  FreeSolv's value is kept until an original paper is read.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

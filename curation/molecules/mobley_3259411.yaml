@@ -1,0 +1,103 @@
+mobley_id: mobley_3259411
+iupac: glycerol
+smiles: C(C(CO)O)O
+status: draft
+cas: 56-81-5
+freesolv:
+  expt: -13.43
+  d_expt: 1.0
+  expt_reference: 10.1007/s10822-010-9350-8
+  traced_to: null
+determinations:
+- id: d1
+  source: butler1935solubility
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: compiled
+  tier: D
+  reported: Hscp = 5.8E+02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 580.0
+    T_K: 298.15
+  dg: -8.401
+  sigma: 0.6
+  used: false
+  reason: Listed as measured by Sander, but earlier curation found this source reports derived values.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: superseded
+- id: d2
+  source: compernolle2014henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 4.7E+06 mol/(m3 Pa) at 298.15 K, temperature slope 11000 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 4700000.0
+    T_K: 298.15
+  dg: -13.733
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d3
+  source: hwang1992steam
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.0E+06 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 5000000.0
+    T_K: 298.15
+  dg: -13.77
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -13.752
+  sigma: 0.513
+  method: random_effects_hk
+  birge_ratio: 0.072
+  tau: 0.0
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 2
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -13.43 kcal/mol. 2 vapor pressure/solubility values were used, none of them read in the
+  original paper. They range from -13.77 to -13.73 kcal/mol. The combined value is -13.75 ± 0.51 kcal/mol. FreeSolv's
+  value is kept until an original paper is read.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

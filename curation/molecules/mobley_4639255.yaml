@@ -1,0 +1,150 @@
+mobley_id: mobley_4639255
+iupac: ethylene glycol
+smiles: C(CO)O
+status: draft
+cas: 107-21-1
+freesolv:
+  expt: -9.3
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: bone1983solvent
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 4.0E+03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 4000.0
+    T_K: 298.15
+  dg: -9.545
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d2
+  source: butler1935solubility
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: compiled
+  tier: D
+  reported: Hscp = 1.6E+02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 160.0
+    T_K: 298.15
+  dg: -7.638
+  sigma: 0.6
+  used: false
+  reason: Listed as measured by Sander, but earlier curation found this source reports derived values.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: superseded
+- id: d3
+  source: hsdb2015substances
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 4.7E+00 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 4.7
+    T_K: 298.15
+  dg: -5.548
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
+    lies far from the other measurements, and the cause is not known.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
+- id: d4
+  source: compernolle2014henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 6.5E+03 mol/(m3 Pa) at 298.15 K, temperature slope 8800 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 6500.0
+    T_K: 298.15
+  dg: -9.832
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d5
+  source: hwang1992steam
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.0E+03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 5000.0
+    T_K: 298.15
+  dg: -9.677
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -9.614
+  sigma: 0.279
+  method: random_effects_hk
+  birge_ratio: 0.517
+  tau: 0.0
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  - B
+  n: 3
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -9.30 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
+  read in the original paper. They range from -9.83 to -9.54 kcal/mol. The combined value is -9.61 ± 0.28 kcal/mol.
+  1 value far from the rest was set aside. FreeSolv's value is kept until an original paper is read.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

@@ -1,0 +1,128 @@
+mobley_id: mobley_2523689
+iupac: 5-Amino-4-chloro-2-phenylpyridazin-3(2H)-one
+smiles: c1ccc(cc1)n2c(=O)c(c(cn2)N)Cl
+status: draft
+cas: 1698-60-8
+freesolv:
+  expt: -16.43
+  d_expt: 1.93
+  expt_reference: 10.1021/jp806724u
+  traced_to: null
+determinations:
+- id: d1
+  source: duchowicz2020henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.0E+04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 30000.0
+    T_K: 298.15
+  dg: -10.739
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d2
+  source: hsdb2015substances
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.0E+04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 30000.0
+    T_K: 298.15
+  dg: -10.739
+  sigma: 0.35
+  used: false
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
+    another entry, so taken to be the same data.
+  duplicate_of: d1
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: duplicate
+- id: d3
+  source: mackay2006handbook
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.3E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.23
+    T_K: 298.15
+  dg: -3.76
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d4
+  source: suntio1988critical
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.3E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.23
+    T_K: 298.15
+  dg: -3.76
+  sigma: 0.35
+  used: false
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
+    another entry, so taken to be the same data.
+  duplicate_of: d3
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: duplicate
+consensus:
+  value: -7.25
+  sigma: 6.415
+  method: random_effects_hk
+  birge_ratio: 13.557
+  tau: 4.921
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 2
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -16.43 kcal/mol. 2 vapor pressure/solubility values were used, none of them read in the
+  original paper. They range from -10.74 to -3.76 kcal/mol. The combined value is -7.25 ± 6.42 kcal/mol. FreeSolv's
+  value is kept until an original paper is read.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

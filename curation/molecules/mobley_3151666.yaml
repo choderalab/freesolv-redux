@@ -1,0 +1,103 @@
+mobley_id: mobley_3151666
+iupac: decan-1-ol
+smiles: CCCCCCCCCCO
+status: draft
+cas: 112-30-1
+freesolv:
+  expt: -3.64
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: altschuh1999henry
+  via: null
+  location: Table 1, p. 1875, entry 61
+  method: direct_partition
+  tier: A
+  reported: dimensionless H (gas/water) = 1.3e-3 at 25 C (no SD printed)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0013
+    T_K: 298.15
+    compiler_rel_sigma: 0.27
+  dg: -3.937
+  sigma: 0.16
+  used: true
+  reason: Read in the paper. No SD is printed for this compound, so the median relative SD of the paper (0.27) is
+    a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/altschuh1999henry.csv.
+- id: d2
+  source: shunthirasingham2013large
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 7.6E-02 mol/(m3 Pa) at 298.15 K, temperature slope 6600 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.076
+    T_K: 298.15
+  dg: -3.104
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d3
+  source: lei2007comparison
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 6.5E-02 mol/(m3 Pa) at 298.15 K, temperature slope 5300 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.065
+    T_K: 298.15
+  dg: -3.011
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -3.356
+  sigma: 0.403
+  method: random_effects_hk
+  birge_ratio: 3.051
+  tau: 0.499
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 3
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -3.64 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
+  in the original paper (Altschuh 1999). They range from -3.94 to -3.01 kcal/mol. The combined value is -3.36 ±
+  0.40 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the ones read so far
+  do not support a change.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+decision_override: The values read in papers agree with FreeSolv within 0.1 kcal/mol or point the other way; the
+  change would rest on values not read in their papers.

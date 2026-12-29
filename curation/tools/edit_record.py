@@ -39,10 +39,11 @@ def refresh(rec: dict) -> str:
             v, s = dg_from_inputs(d["inputs"], d["tier"] if d["tier"] in "ABCD" else "D")
             d["dg"], d["sigma"] = round(v, 3), max(round(s, 3), 0.001)  # sigma must stay positive
     c = consensus(rec["determinations"], rec.get("systematic"))
+    decision = suggest_decision(rec["freesolv"]["expt"], rec["freesolv"]["d_expt"], c, rec["determinations"])
     if c:
         c = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in c.items()}
     rec["consensus"] = c
-    return suggest_decision(rec["freesolv"]["expt"], rec["freesolv"]["d_expt"], c, rec["determinations"])
+    return decision
 
 
 def save(rec: dict) -> None:

@@ -71,7 +71,8 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
             errs.append(f"{tag}: tier {d['tier']} needs inputs")
         kind = (d.get("inputs") or {}).get("kind")
         want = {"direct_partition": "henry", "vp_solubility": "vp_solubility", "dg_solution": "dg"}.get(d["method"])
-        if kind and want and kind != want:
+        listed = d["method"] == "vp_solubility" and d.get("via")  # a compilation gives only the resulting constant
+        if kind and want and kind != want and not listed:
             errs.append(f"{tag}: method {d['method']} but inputs.kind {kind} (enter the measurement itself)")
         st = (sources.get(d["source"]) or {}).get("tier", "")
         if st and d["method"] == "direct_partition" and d["tier"] != st:

@@ -1,0 +1,109 @@
+mobley_id: mobley_6235784
+iupac: 2-chlorobutane
+smiles: CC[C@H](C)Cl
+status: draft
+cas: 78-86-4
+freesolv:
+  expt: 0.0
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: leighton1981distribution
+  via: null
+  location: Table VI, p. 384
+  method: direct_partition
+  tier: A
+  reported: 'mole-fraction ratio y/x: ln K = 22.29 - 4499/T, so K = 1340 at 25 C and 1 atm (measured 1-27 C)'
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 1339.81
+    T_K: 298.15
+    compiler_rel_sigma: 0.033
+  dg: -0.006
+  sigma: 0.15
+  used: true
+  reason: Read in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/leighton1981distribution.csv.
+- id: d2
+  source: mackay2006handbook
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
+    free energies
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00053
+    T_K: 298.15
+  dg: -0.162
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d3
+  source: mackay1993illustrated
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
+    free energies
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00053
+    T_K: 298.15
+  dg: -0.162
+  sigma: 0.35
+  used: false
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
+    another entry, so taken to be the same data.
+  duplicate_of: d2
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: duplicate
+consensus:
+  value: -0.029
+  sigma: 0.324
+  method: random_effects_hk
+  birge_ratio: 0.396
+  tau: 0.0
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  - B
+  n: 2
+decision: revised_uncertainty
+flags: []
+rationale: FreeSolv lists 0.00 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Leighton 1981). They range from -0.16 to -0.01 kcal/mol. The combined value is -0.03 ±
+  0.32 kcal/mol.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

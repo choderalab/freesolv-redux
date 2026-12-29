@@ -1,0 +1,75 @@
+mobley_id: mobley_1231151
+iupac: 2-chloropropane
+smiles: CC(C)Cl
+status: draft
+cas: 75-29-6
+freesolv:
+  expt: -0.25
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: li1993stripping
+  via: null
+  location: Table IV, pp. 3217-3218
+  method: direct_partition
+  tier: A
+  reported: gas-to-water partition coefficient K = 1.35 at 25 C (inert gas stripping)
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 1.35
+    T_K: 298.15
+  dg: -0.178
+  sigma: 0.15
+  used: true
+  reason: Read in the paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/li1993stripping.csv.
+- id: d2
+  source: rex1906loslichkeit
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 5.6E-04 mol/(m3 Pa) at 298.15 K, temperature slope 4300 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00056
+    T_K: 298.15
+  dg: -0.194
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -0.185
+  sigma: 0.212
+  method: random_effects_hk
+  birge_ratio: 0.068
+  tau: 0.0
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 2
+decision: revised_uncertainty
+flags: []
+rationale: FreeSolv lists -0.25 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Li 1993). They range from -0.19 to -0.18 kcal/mol. The combined value is -0.18 ± 0.21 kcal/mol.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'

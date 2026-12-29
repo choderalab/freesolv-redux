@@ -1,0 +1,81 @@
+mobley_id: mobley_1821184
+iupac: 3-methyl-1H-indole
+smiles: Cc1c[nH]c2c1cccc2
+status: draft
+cas: 83-34-1
+freesolv:
+  expt: -5.88
+  d_expt: 0.6
+  expt_reference: 10.1021/bi00507a030
+  traced_to: null
+determinations:
+- id: d1
+  source: wetlaufer1964nonpolar
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 2.9E-05 mol/(m3 Pa) at 298.15 K, temperature slope -2500 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 2.9e-05
+    T_K: 298.15
+  dg: 1.56
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d2
+  source: hsdb2015substances
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 4.7E+00 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 4.7
+    T_K: 298.15
+  dg: -5.548
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -1.987
+  sigma: 6.533
+  method: random_effects_hk
+  birge_ratio: 17.499
+  tau: 5.018
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  - B
+  n: 2
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -5.88 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
+  read in the original paper. They range from -5.55 to 1.56 kcal/mol. The combined value is -1.99 ± 6.53 kcal/mol.
+  FreeSolv's value is kept until an original paper is read.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

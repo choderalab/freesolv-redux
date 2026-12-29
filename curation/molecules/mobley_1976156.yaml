@@ -1,0 +1,103 @@
+mobley_id: mobley_1976156
+iupac: nonanal
+smiles: CCCCCCCCC=O
+status: draft
+cas: 124-19-6
+freesolv:
+  expt: -2.07
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: buttery1969food
+  via: null
+  location: Table I, p. 387
+  method: direct_partition
+  tier: A
+  reported: air/water ratio = 30e-3 (+/- 4e-3) at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.03
+    T_K: 298.15
+    rel_sigma: 0.1333
+  dg: -2.078
+  sigma: 0.079
+  used: false
+  reason: Not used without a hydration constant. Total solute in water, including the hydrated form.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/buttery1969food.csv.
+  exclusion: pending
+- id: d2
+  source: zhou1990apparent
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 1.0E-02 mol/(m3 Pa) at 298.15 K, temperature slope 6700 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.01
+    T_K: 298.15
+  dg: -1.902
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d3
+  source: buttery1965water
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 7.1E-02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.071
+    T_K: 298.15
+  dg: -3.063
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -2.482
+  sigma: 1.067
+  method: random_effects_hk
+  birge_ratio: 4.554
+  tau: 0.801
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 2
+decision: pending_primary
+flags:
+- hydrates
+rationale: FreeSolv lists -2.07 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
+  read in the original paper. They range from -3.06 to -1.90 kcal/mol. The combined value is -2.48 ± 1.07 kcal/mol.
+  This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
+  FreeSolv describes. FreeSolv's value is kept until an original paper is read.
+open_questions:
+- Literature values probably include the hydrate. A sourced hydration constant is needed to correct them.
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'

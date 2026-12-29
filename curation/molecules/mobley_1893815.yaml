@@ -1,0 +1,174 @@
+mobley_id: mobley_1893815
+iupac: 1,1,1,2-tetrachloroethane
+smiles: C(C(Cl)(Cl)Cl)Cl
+status: draft
+cas: 630-20-6
+freesolv:
+  expt: -1.43
+  d_expt: 0.1
+  expt_reference: 10.1007/s10822-012-9568-8
+  traced_to: null
+determinations:
+- id: d1
+  source: kondoh1997optimization
+  via: null
+  location: Table 3, p. 84
+  method: direct_partition
+  tier: A
+  reported: dimensionless Hc = 0.088 at 25.4 C (mineral water)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.088
+    T_K: 298.55
+    compiler_rel_sigma: 0.4
+  dg: -1.442
+  sigma: 0.237
+  used: true
+  reason: Read in the paper. The paper reports poor precision below Hc of about 0.1, so a 40% relative uncertainty
+    is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kondoh1997optimization.csv.
+- id: d2
+  source: tse1992infinite
+  via: null
+  location: Table I, p. 2021
+  method: other_cycle
+  tier: C
+  reported: activity coefficients at 20-40 C times vapor pressure; 0.002148 atm m3/mol at 25 C from a van't Hoff
+    fit
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.002148
+    T_K: 298.15
+  dg: -1.441
+  sigma: 0.4
+  used: true
+  reason: Read in the paper. Measured relative to chloroform by gas chromatography, using vapor pressures from elsewhere,
+    so tier C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/tse1992infinite.csv.
+- id: d3
+  source: schwardt2021henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 4.5E-03 mol/(m3 Pa) at 298.15 K, temperature slope 11000 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0045
+    T_K: 298.15
+  dg: -1.429
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d4
+  source: hiatt2013determination
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: other_cycle
+  tier: C
+  reported: Hscp = 4.8E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4800 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0048
+    T_K: 298.15
+  dg: -1.467
+  sigma: 0.4
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d5
+  source: wright1992infinite
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 4.0E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4400 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.004
+    T_K: 298.15
+  dg: -1.359
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d6
+  source: sato1979structure
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 2.1E-03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.0021
+    T_K: 298.15
+  dg: -0.977
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -1.302
+  sigma: 0.1
+  method: random_effects_hk
+  birge_ratio: 0.946
+  tau: 0.0
+  method_split:
+    direct_partition: -1.302
+    other: -1.454
+  floors_applied: []
+  tiers:
+  - A
+  - C
+  n: 6
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -1.43 kcal/mol. 6 measurements were used, 2 of them read in the original paper (Kondoh
+  1997, Tse 1992). They range from -1.47 to -0.98 kcal/mol. The combined value is -1.30 ± 0.10 kcal/mol. FreeSolv's
+  value is kept until more of the original papers are read, because the ones read so far do not support a change.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+decision_override: The values read in papers agree with FreeSolv within 0.1 kcal/mol or point the other way; the
+  change would rest on values not read in their papers.

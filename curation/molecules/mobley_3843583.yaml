@@ -1,0 +1,85 @@
+mobley_id: mobley_3843583
+iupac: naphthalen-1-amine
+smiles: c1ccc2c(c1)cccc2N
+status: draft
+cas: 134-32-7
+freesolv:
+  expt: -7.28
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: altschuh1999henry
+  via: null
+  location: Table 1, p. 1875, entry 85
+  method: direct_partition
+  tier: A
+  reported: dimensionless H (gas/water) = 2.5e-6 at 25 C (no SD printed)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 2.5e-06
+    T_K: 298.15
+    compiler_rel_sigma: 0.27
+  dg: -7.643
+  sigma: 0.16
+  used: true
+  reason: Read in the paper. No SD is printed for this compound, so the median relative SD of the paper (0.27) is
+    a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/altschuh1999henry.csv.
+- id: d2
+  source: hsdb2015substances
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.1E+01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 21.0
+    T_K: 298.15
+  dg: -6.434
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
+    lies far from the other measurements, and the cause is not known.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
+consensus:
+  value: -7.643
+  sigma: 0.256
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  n: 1
+decision: revised_within_uncertainty
+flags: []
+rationale: FreeSolv lists -7.28 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Altschuh 1999). The combined value is -7.64 ± 0.26 kcal/mol. 1 value far from the rest
+  was set aside.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

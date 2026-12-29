@@ -1,0 +1,58 @@
+mobley_id: mobley_8052240
+iupac: 1-amino-9,10-anthracenedione
+smiles: c1ccc2c(c1)C(=O)c3cccc(c3C2=O)N
+status: draft
+cas: 82-45-1
+freesolv:
+  expt: -9.44
+  d_expt: 0.74
+  expt_reference: SAMPL4_Guthrie
+  traced_to: null
+determinations:
+- id: d1
+  source: duchowicz2020henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.0E+03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 2000.0
+    T_K: 298.15
+  dg: -9.134
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -9.134
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - single_determination
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
+flags: []
+rationale: FreeSolv lists -9.44 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
+  paper. The combined value is -9.13 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

@@ -1,0 +1,126 @@
+mobley_id: mobley_5079234
+iupac: heptan-1-ol
+smiles: CCCCCCCO
+status: draft
+cas: 111-70-6
+freesolv:
+  expt: -4.21
+  d_expt: 0.6
+  expt_reference: 10.1021/ct050097l
+  traced_to: null
+determinations:
+- id: d1
+  source: altschuh1999henry
+  via: null
+  location: Table 1, p. 1875, entry 59
+  method: direct_partition
+  tier: A
+  reported: dimensionless H (gas/water) = 4.7e-4 at 25 C (no SD printed)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00047
+    T_K: 298.15
+    compiler_rel_sigma: 0.27
+  dg: -4.54
+  sigma: 0.16
+  used: true
+  reason: Read in the paper. No SD is printed for this compound, so the median relative SD of the paper (0.27) is
+    a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/altschuh1999henry.csv.
+- id: d2
+  source: shiu1997henry
+  via: null
+  location: Table 1, p. 29
+  method: direct_partition
+  tier: A
+  reported: H = 5.62 +/- 0.4 Pa m3/mol at 25 C (gas stripping)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 5.62
+    T_K: 298.15
+    rel_sigma: 0.0712
+    compiler_rel_sigma: 0.2
+  dg: -3.608
+  sigma: 0.118
+  used: true
+  reason: Read in the paper. The paper warns of reduced accuracy below 10 Pa m3/mol, so a 20% relative uncertainty
+    is a floor.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/shiu1997henry.csv.
+- id: d3
+  source: shunthirasingham2013large
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 3.8E-01 mol/(m3 Pa) at 298.15 K, temperature slope 7200 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.38
+    T_K: 298.15
+  dg: -4.057
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d4
+  source: lei2007comparison
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  method: direct_partition
+  tier: A
+  reported: Hscp = 3.6E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6300 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.36
+    T_K: 298.15
+  dg: -4.025
+  sigma: 0.15
+  used: true
+  reason: Measured value listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+consensus:
+  value: -4.05
+  sigma: 0.257
+  method: random_effects_hk
+  birge_ratio: 2.734
+  tau: 0.398
+  method_split: null
+  floors_applied: []
+  tiers:
+  - A
+  n: 4
+decision: revised_within_uncertainty
+flags: []
+rationale: FreeSolv lists -4.21 kcal/mol with a placeholder uncertainty. 4 measurements were used, 2 of them read
+  in the original paper (Altschuh 1999, Shiu 1997). They range from -4.54 to -3.61 kcal/mol. The combined value
+  is -4.05 ± 0.26 kcal/mol.
+open_questions: []
+provenance:
+  researched_by: build_records.py (scripted by an AI agent)
+  date: '2026-12-29'
