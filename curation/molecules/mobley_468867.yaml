@@ -36,26 +36,28 @@ determinations:
     note: See extractions/altschuh1999henry.csv.
 - id: d2
   source: cetin2006henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, matched by name (76-44-8); stereochemistry differs
+  via: null
+  location: Table 1, p. 4541
   method: direct_partition
   tier: A
-  reported: Hscp = 1.9E-02 mol/(m3 Pa) at 298.15 K, temperature slope 4300 K
+  reported: H = 62.0 +/- 24.2 Pa m3/mol at 25 C in deionized water
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.019
+    form: Hpc_Pa_m3_mol
+    value: 62.0
     T_K: 298.15
-  dg: -2.282
-  sigma: 0.15
+    rel_sigma: 0.3903
+  dg: -2.185
+  sigma: 0.231
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Gas stripping at five temperatures. Read in the repository copy of the article.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/cetin2006henry.csv.
 - id: d3
   source: warner1980henry
   via: sander2023compilation
@@ -79,26 +81,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -2.156
-  sigma: 0.366
+  value: -2.119
+  sigma: 0.365
   method: random_effects_hk
-  birge_ratio: 2.223
-  tau: 0.418
+  birge_ratio: 2.059
+  tau: 0.416
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 3
-decision: pending_primary
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -2.55 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Altschuh
-  1999). They range from -2.62 to -1.67 kcal/mol. The combined value is -2.16 ± 0.37 kcal/mol. FreeSolv's value
-  is kept until more of the original papers are read, because the only papers read use methods with a known bias
-  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+rationale: FreeSolv lists -2.55 kcal/mol. 3 measurements were used, 2 of them read in the original paper (Altschuh
+  1999, Cetin 2006). They range from -2.62 to -1.67 kcal/mol. The combined value is -2.12 ± 0.36 kcal/mol.
 open_questions:
 - Sander gives no stereochemistry.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

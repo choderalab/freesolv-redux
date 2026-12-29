@@ -77,9 +77,22 @@ correctly cited original data by three to one. We checked our process against ea
 | Poorly documented experiments | Papers that were read are rated from 1 (well documented) to 4 for temperature control, purity, water, precision, equilibrium, losses, concentration and independence, in `curation/source_quality.csv`. The rating is a guide for reviewers; it does not set weights | 28 papers rated; the December 2026 batch is still to be rated |
 | Very insoluble compounds, where solubilities can be wrong by orders of magnitude | Vapor pressure/solubility values get a larger uncertainty and cannot justify a change unless read in the paper | Partly in place: no separate rule for the least soluble compounds yet |
 | Incomplete searches | The compilation is supplemented by separate literature searches | In progress |
+- **A printed "Henry constant" that isn't one.** In Tabai et al. (1997) it equals the activity coefficient times the vapor
+  pressure *minus* the vapor pressure of water, and compilations copied it. Check a printed Henry constant against the
+  activity coefficient and vapor pressure in the same table.
+- **Gas standard state of 1 atm.** Guthrie's free energies of transfer go from 1 atm to 1 M, so 1.89 kcal/mol is subtracted.
+- **Estimates listed as experiments.** Some values in FreeSolv come from papers that estimated the solubility, the vapor
+  pressure or both, for example methyl trifluoroacetate in Guthrie (1976).
+- **Papers that quote rather than measure.** Compilations sometimes list a paper as the source of a measurement when it took
+  the number from elsewhere, for example Bagno et al. (1991). These are not counted.
+- **Wrong isomer in a compilation.** Sander files the iso-pentyl alcohol of Kaneko et al. (1994) under 2-methyl-1-butanol.
+- **Seawater or saline.** Values in seawater are not used. Values in 0.3 M salt are used, with a note.
 
 ## Limits
 
+- A record marked `pending_primary` names the papers to read next. When the only unread values come from reviews, handbooks or
+  databases, it says so: the original measurements then have to be identified first.
+- A record marked `insufficient_data` carries a reason from `curation/extractions/unresolved.csv`.
 - Most measurements are still known only through Sander's compilation. The records mark these.
 - A copied number that was rounded or converted differently may escape the check for repeats.
 - Many FreeSolv values derive from papers that are also used here as evidence, through earlier compilations. Agreement

@@ -164,3 +164,11 @@ def test_gamma_inf():
     t1, t2 = 1 / (1 / T0 + 1e-4), 1 / (1 / T0 - 1e-4)
     w = dg_from_inputs({"kind": "gamma_inf", "gamma": [[t1, 50.0], [t2, 200.0]], "psat_kPa_298": [1.0]}, "A")[0]
     assert w == pytest.approx(v, abs=0.001)
+
+
+def test_gamma_inf_with_pressures_at_the_same_temperatures():
+    # ln(gamma * p) is linear in 1/T: points mirrored about 1/T0 give the geometric mean of 50 * 1 and 200 * 1
+    t1, t2 = 1 / (1 / T0 + 1e-4), 1 / (1 / T0 - 1e-4)
+    a = dg_from_inputs({"kind": "gamma_inf", "gamma": [[t1, 100.0], [t2, 100.0]], "psat_kPa": [0.5, 2.0]}, "A")[0]
+    b = dg_from_inputs({"kind": "gamma_inf", "gamma": [[T0, 100.0]], "psat_kPa_298": [1.0]}, "A")[0]
+    assert abs(a - b) < 1e-6

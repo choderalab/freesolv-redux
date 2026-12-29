@@ -19,13 +19,8 @@ Not tried one by one. MSK was not found in either publisher's institution list.
 
 ### Canadian Journal of Chemistry (Canadian Science Publishing)
 
-| Paper | Molecules |
-|---|---|
-| Guthrie, Cullimore. Effect of the acyl substituent on the equilibrium constant for hydration of esters. 1980, 58, 1281-1294. [10.1139/v80-201](https://doi.org/10.1139/v80-201) | 6 cited |
-| Guthrie, Pike, Lee. Equilibrium constants and heats of formation of methyl esters and N,N-dimethyl amides of substituted benzoic acids. 1992, 70, 1671-1683. [10.1139/v92-210](https://doi.org/10.1139/v92-210) | 5 cited |
-| Guthrie. Thermodynamics of ester and orthoester formation from trifluoroacetic acid. 1976, 54, 202-209. [10.1139/v76-032](https://doi.org/10.1139/v76-032) | 1 cited |
-| Guthrie. Hydrolysis of esters of oxy acids: pKa values for strong acids. 1978, 56, 2342-2354. [10.1139/v78-385](https://doi.org/10.1139/v78-385) | 1 cited |
-| Guthrie, Barker, Cullimore, Lu, Pike. The tetrahedral intermediate from the hydration of N-methylformanilide. 1993, 71, 2109-2122. [10.1139/v93-262](https://doi.org/10.1139/v93-262) | 1 cited |
+Several older papers turned out to be free to read in a browser: the six Guthrie papers from 1976 to 1993 have been read. The
+1998 paper in section 1 is not free.
 
 ### Royal Society of Chemistry
 
@@ -57,7 +52,6 @@ These are free to read, but the sites block automated downloads. Opening them in
 | Sato, Nakajima. Partition coefficients of some aromatic hydrocarbons and ketones in water, blood and oil. *Br. J. Ind. Med.* 1979, 36, 231 | [PMC1008570](https://pmc.ncbi.nlm.nih.gov/articles/PMC1008570/) |
 | Kaneko, Wang, Sato. *Occup. Environ. Med.* 1994, 51, 68 | [PMC1127905](https://pmc.ncbi.nlm.nih.gov/articles/PMC1127905/) |
 | Johanson, Dynesius. *Br. J. Ind. Med.* 1988, 45, 561 | [PMC1009652](https://pmc.ncbi.nlm.nih.gov/articles/PMC1009652/) |
-| Guthrie, Cullimore. *Can. J. Chem.* 1980, 58, 1281 | [10.1139/v80-201](https://cdnsciencepub.com/doi/pdf/10.1139/v80-201) |
 | Meynier et al. *Lait* 2003 | [hal-00895497](https://hal.science/hal-00895497) |
 | Bobadilla et al. *J. Chil. Chem. Soc.* 2003 | [SciELO](http://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0717-97072003000300001&lng=en&nrm=iso&tlng=en) |
 | Yu, M.S. thesis, New Jersey Institute of Technology, 1992 | [theses/1276](https://digitalcommons.njit.edu/theses/1276) |

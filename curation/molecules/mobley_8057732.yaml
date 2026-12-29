@@ -38,48 +38,63 @@ determinations:
     note: See extractions/chao2017henry.csv.
 - id: d2
   source: tabai1997activity
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 3, p. 1149
   method: direct_partition
   tier: A
-  reported: Hscp = 3.4E+01 mol/(m3 Pa) at 298.15 K, temperature slope 6400 K
+  reported: activity coefficient at infinite dilution 108.8 to 91.9 and vapor pressure 0.191 to 1.599 kPa, 323.18
+    to 363.22 K
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 34.0
-    T_K: 298.15
-  dg: -6.72
-  sigma: 0.15
+    kind: gamma_inf
+    gamma:
+    - - 323.18
+      - 108.8
+    - - 333.52
+      - 103.5
+    - - 343.17
+      - 99.6
+    - - 353.22
+      - 94.7
+    - - 363.22
+      - 91.9
+    psat_kPa:
+    - 0.191
+    - 0.344
+    - 0.595
+    - 0.99
+    - 1.599
+  dg: -6.096
+  sigma: 0.292
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. The paper also prints 'Henry constants', but they equal the activity coefficient times
+    the vapor pressure minus the vapor pressure of water, so they are too small. Sander's compilation repeats them.
+    The product itself is used here, extrapolated to 25 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: read from the page image, then checked by script against the text of the PDF
+    date: '2026-12-28'
+    note: See extractions/tabai1997activity.csv.
 consensus:
-  value: -6.288
-  sigma: 0.846
+  value: -5.949
+  sigma: 0.382
   method: random_effects_hk
-  birge_ratio: 2.663
-  tau: 0.605
+  birge_ratio: 0.719
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
   n: 2
-decision: pending_primary
+decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.62 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Chao 2017). They range from -6.72 to -5.80 kcal/mol. The combined value is -6.29 ± 0.85
-  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-  methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+rationale: FreeSolv lists -6.62 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Chao 2017, Tabai 1997). They range from -6.10 to -5.80 kcal/mol. The combined value is
+  -5.95 ± 0.38 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

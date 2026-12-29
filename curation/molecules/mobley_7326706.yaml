@@ -11,28 +11,28 @@ freesolv:
 determinations:
 - id: d1
   source: cetin2006henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 4541
   method: direct_partition
   tier: A
-  reported: Hscp = 2.2E-01 mol/(m3 Pa) at 298.15 K, temperature slope 7800 K
+  reported: H = 3.6 +/- 1.2 Pa m3/mol at 25 C in deionized water
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.22
+    form: Hpc_Pa_m3_mol
+    value: 3.6
     T_K: 298.15
-  dg: -3.734
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
-    measurements, and the cause is not known.'
+    rel_sigma: 0.3333
+  dg: -3.872
+  sigma: 0.197
+  used: true
+  reason: Read in the paper. Gas stripping at five temperatures. Read in the repository copy of the article.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/cetin2006henry.csv.
 - id: d2
   source: rice1997henry
   via: sander2023compilation
@@ -78,22 +78,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -5.225
-  sigma: 0.234
+  value: -4.777
+  sigma: 0.598
   method: random_effects_hk
-  birge_ratio: 0.596
-  tau: 0.0
+  birge_ratio: 4.099
+  tau: 0.738
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
-decision: pending_primary
+  n: 3
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.04 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -5.30 to -5.15 kcal/mol. The combined value is -5.22 ± 0.23 kcal/mol. 1 value far from the rest was
-  set aside. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -5.04 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Cetin
+  2006). They range from -5.30 to -3.87 kcal/mol. The combined value is -4.78 ± 0.60 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

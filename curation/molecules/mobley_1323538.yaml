@@ -11,29 +11,31 @@ freesolv:
 determinations:
 - id: d1
   source: wolfenden1983affinities
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table I, p. 1029
   method: direct_partition
   tier: A
-  reported: Hscp = 2.7E+02 mol/(m3 Pa) at 298.15 K
+  reported: vapor/water distribution coefficient 1.5e-6 in 0.3 M KCl
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 270.0
+    form: Kaw_cc
+    value: 1.5e-06
     T_K: 298.15
-  dg: -7.948
+  dg: -7.945
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Measured with radioactive phosphorus and a gas stream. The table heading says 20 C,
+    but the text says the vapor measurements were made at 25 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: read from the page image, then checked by script against the text of the PDF
+    date: '2026-12-28'
+    note: See extractions/wolfenden1983affinities.csv.
 consensus:
-  value: -7.948
-  sigma: 0.18
+  value: -7.945
+  sigma: 0.15
   method: single
   birge_ratio: null
   tau: null
@@ -42,10 +44,10 @@ consensus:
   tiers:
   - A
   n: 1
-decision: pending_primary
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -7.50 kcal/mol. 1 measurement was used, none of them read in the original paper. The combined
-  value is -7.95 ± 0.18 kcal/mol. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -7.50 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Wolfenden
+  1983). The combined value is -7.95 ± 0.15 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

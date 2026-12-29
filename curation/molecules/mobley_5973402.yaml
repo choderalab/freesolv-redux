@@ -34,6 +34,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/butler1935hydration.csv.
 - id: d2
+  source: kaneko1994partition
+  via: null
+  location: Table 3, p. 71
+  method: direct_partition
+  tier: A
+  reported: water/air partition coefficient 850 (SD 50) at 37 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 850.0
+    T_K: 310.15
+    rel_sigma: 0.0588
+    dlnH_dinvT_K: 7700.0
+  dg: -4.565
+  sigma: 0.036
+  used: true
+  reason: Read in the paper. Headspace gas chromatography at 37 C only, corrected to 25 C with the temperature slope
+    Sander (2023) lists.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kaneko1994partition.csv.
+- id: d3
   source: ruth2001interactions
   via: null
   location: Table 1, p. 2410
@@ -59,7 +85,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
-- id: d3
+- id: d4
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -84,7 +110,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
-- id: d4
+- id: d5
   source: ammari2019effect
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -98,15 +124,17 @@ determinations:
     T_K: 298.15
   dg: -4.393
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+  exclusion: pending
+- id: d6
   source: fenclova2010temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -120,15 +148,17 @@ determinations:
     T_K: 298.15
   dg: -4.513
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d6
+  exclusion: pending
+- id: d7
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -155,21 +185,21 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -4.449
-  sigma: 0.104
+  value: -4.52
+  sigma: 0.095
   method: random_effects_hk
-  birge_ratio: 0.307
+  birge_ratio: 0.482
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 5
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 5 measurements were used, 3 of them read
-  in the original paper (Butler 1935, van Ruth 2001, van Ruth 2002). They range from -4.55 to -4.39 kcal/mol. The
-  combined value is -4.45 ± 0.10 kcal/mol.
+rationale: FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Butler 1935, Kaneko 1994, van Ruth 2001, van Ruth 2002). They range from -4.57 to -4.42
+  kcal/mol. The combined value is -4.52 ± 0.10 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

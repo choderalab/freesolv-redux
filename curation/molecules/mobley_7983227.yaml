@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: kaneko1994partition
+  via: null
+  location: Table 3, p. 71
+  method: direct_partition
+  tier: A
+  reported: water/air partition coefficient 850 (SD 50) at 37 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 850.0
+    T_K: 310.15
+    rel_sigma: 0.0588
+  dg: -4.457
+  sigma: 0.362
+  used: false
+  reason: Not used. Sander (2023) files this value under 2-methyl-1-butanol, but the paper measured iso-pentyl alcohol,
+    which is 3-methyl-1-butanol.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kaneko1994partition.csv.
+  exclusion: pending
+- id: d2
   source: fenclova2010temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
@@ -23,29 +49,6 @@ determinations:
     value: 0.78
     T_K: 298.15
   dg: -4.483
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d2
-  source: kaneko1994partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.3E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.33
-    T_K: 298.15
-  dg: -3.974
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -79,21 +82,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.292
-  sigma: 0.212
+  value: -4.451
+  sigma: 0.234
   method: random_effects_hk
-  birge_ratio: 1.538
-  tau: 0.211
+  birge_ratio: 0.251
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
-  read in the original paper. They range from -4.48 to -3.97 kcal/mol. The combined value is -4.29 ± 0.21 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: 'FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
+  read in the original paper. They range from -4.48 to -4.42 kcal/mol. The combined value is -4.45 ± 0.23 kcal/mol.
+  FreeSolv''s value is kept until an original paper is read. Papers to read next: Butler 1935 (10.1039/JR9350000280),
+  Fenclova 2010 (10.1021/JE901063S). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

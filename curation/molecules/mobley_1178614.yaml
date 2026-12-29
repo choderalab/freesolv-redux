@@ -10,6 +10,46 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: tabai1997activity
+  via: null
+  location: Table 3, p. 1149
+  method: direct_partition
+  tier: A
+  reported: activity coefficient at infinite dilution 107.0 to 89.2 and vapor pressure 0.737 to 5.907 kPa, 323.15
+    to 363.09 K
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 323.15
+      - 107.0
+    - - 333.39
+      - 100.2
+    - - 343.09
+      - 98.3
+    - - 353.08
+      - 93.6
+    - - 363.09
+      - 89.2
+    psat_kPa:
+    - 0.737
+    - 1.329
+    - 2.278
+    - 3.736
+    - 5.907
+  dg: -5.282
+  sigma: 0.292
+  used: true
+  reason: Read in the paper. The paper also prints 'Henry constants', but they equal the activity coefficient times
+    the vapor pressure minus the vapor pressure of water, so they are too small. Sander's compilation repeats them.
+    The product itself is used here, extrapolated to 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read from the page image, then checked by script against the text of the PDF
+    date: '2026-12-28'
+    note: See extractions/tabai1997activity.csv.
+- id: d2
   source: sheikheldin2001henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,45 +71,23 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
-  source: tabai1997activity
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.6E+00 mol/(m3 Pa) at 298.15 K, temperature slope 5700 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.6
-    T_K: 298.15
-  dg: -5.39
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -5.131
-  sigma: 0.477
+  value: -5.012
+  sigma: 0.359
   method: random_effects_hk
-  birge_ratio: 2.036
-  tau: 0.32
+  birge_ratio: 1.198
+  tau: 0.16
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -4.55 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -5.39 to -4.87 kcal/mol. The combined value is -5.13 ± 0.48 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -4.55 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Tabai 1997). They range from -5.28 to -4.87 kcal/mol. The combined value is -5.01 ± 0.36
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

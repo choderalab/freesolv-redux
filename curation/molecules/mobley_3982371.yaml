@@ -166,6 +166,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ioffe1984preparation.csv.
 - id: d7
+  source: kaneko1994partition
+  via: null
+  location: Table 1, p. 70
+  method: direct_partition
+  tier: A
+  reported: water/air partition coefficient 108 (SD 5) at 37 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 108.0
+    T_K: 310.15
+    rel_sigma: 0.0463
+    dlnH_dinvT_K: 4900.0
+  dg: -3.127
+  sigma: 0.029
+  used: true
+  reason: Read in the paper. Headspace gas chromatography at 37 C only, corrected to 25 C with the temperature slope
+    Sander (2023) lists.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kaneko1994partition.csv.
+- id: d8
   source: fenclova2014temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -180,7 +206,7 @@ determinations:
   dg: -3.142
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -189,7 +215,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d8
+- id: d9
   source: arp2004water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -204,34 +230,8 @@ determinations:
   dg: -3.02
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d9
-  source: kaneko1994partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.2E-02 mol/(m3 Pa) at 310 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.042
-    T_K: 310.0
-    dlnH_dinvT_K: 4900.0
-  dg: -3.124
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
-    web page; corrected with the median of 11 listed temperature slopes (4900 K). Kept as a cross-check only: 5
-    papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -254,7 +254,7 @@ determinations:
   dg: -3.112
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -278,7 +278,7 @@ determinations:
   dg: -3.184
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -288,10 +288,10 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -3.159
+  value: -3.153
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.662
+  birge_ratio: 0.616
   tau: 0.0
   method_split: null
   floors_applied:
@@ -299,13 +299,15 @@ consensus:
   tiers:
   - A
   - C
-  n: 6
+  n: 7
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.13 kcal/mol with a placeholder uncertainty. 6 measurements were used, 6 of them read
-  in the original paper (Atik 2004, Butler 1935, Buttery 1969, Hiatt 2013, Hovorka 2002, Ioffe 1984). They range
-  from -3.37 to -3.10 kcal/mol. The combined value is -3.16 ± 0.08 kcal/mol.
-open_questions: []
+rationale: FreeSolv lists -3.13 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them read
+  in the original paper (Atik 2004, Butler 1935, Buttery 1969, Hiatt 2013, Hovorka 2002, Ioffe 1984, Kaneko 1994).
+  They range from -3.37 to -3.10 kcal/mol. The combined value is -3.15 ± 0.08 kcal/mol.
+open_questions:
+- Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
+  and measured none, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'

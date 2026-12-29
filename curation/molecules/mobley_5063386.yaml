@@ -39,6 +39,56 @@ determinations:
     note: See extractions/chao2017henry.csv.
   exclusion: pending
 - id: d2
+  source: harrison2002experimentally
+  via: null
+  location: Table 1
+  method: direct_partition
+  tier: A
+  reported: H = 86 +/- 3 M/atm at 298 K (95% interval)
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 86.0
+    T_K: 298.0
+    rel_sigma: 0.0178
+  dg: -4.531
+  sigma: 0.011
+  used: true
+  reason: Read in the paper. Bubble column at several depths, extrapolated to equilibrium. Read in the accepted
+    manuscript.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/harrison2002experimentally.csv.
+- id: d3
+  source: muller2001henry
+  via: null
+  location: Table 1
+  method: direct_partition
+  tier: A
+  reported: H = 81 +/- 4 M/atm at 298 K
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 81.0
+    T_K: 298.0
+    rel_sigma: 0.0252
+  dg: -4.495
+  sigma: 0.015
+  used: true
+  reason: Read in the paper. Bubble column at several depths, extrapolated to equilibrium. Read in the accepted
+    manuscript.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/muller2001henry.csv.
+- id: d4
   source: tremp1993phenols
   via: null
   location: Table 2, p. 118
@@ -64,7 +114,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tremp1993phenols.csv.
   exclusion: pending
-- id: d3
+- id: d5
   source: guo2007henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -78,75 +128,33 @@ determinations:
     T_K: 298.15
   dg: -4.83
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
-  source: harrison2002experimentally
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 8.3E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.83
-    T_K: 298.15
-  dg: -4.52
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d5
-  source: muller2001henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 8.9E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.89
-    T_K: 298.15
-  dg: -4.562
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -4.637
-  sigma: 0.138
+  value: -4.513
+  sigma: 0.13
   method: random_effects_hk
-  birge_ratio: 0.933
+  birge_ratio: 0.255
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -4.58 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
-  read in the original paper. They range from -4.83 to -4.52 kcal/mol. The combined value is -4.64 ± 0.14 kcal/mol.
-  1 value far from the rest was set aside. FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -4.58 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Harrison 2002, Muller 2001). They range from -4.53 to -4.50 kcal/mol. The combined value
+  is -4.51 ± 0.13 kcal/mol. 1 value far from the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

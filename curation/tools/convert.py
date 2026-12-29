@@ -142,7 +142,8 @@ def dg_from_inputs(inp: dict, tier: str) -> tuple[float, float]:
     """Return (dG_hyd at 298.15 K in kcal/mol, sigma in kcal/mol) for one determination's `inputs`.
 
     kind: henry | vp_solubility | gamma_inf | dg
-    gamma_inf takes gamma: [[T_K, value], ...] and psat_kPa_298: [independent vapor pressures at 298.15 K].
+    gamma_inf takes gamma: [[T_K, value], ...] and psat_kPa_298: [independent vapor pressures at 298.15 K],
+    or psat_kPa: [one vapor pressure per gamma, same temperatures], when gamma * p is extrapolated to 298.15 K.
     Optional keys for all kinds:
       rel_sigma / rel_sigma_95   relative 1-sigma (or 95% half-width) of K or H, as stated by the source
       sigma_kcal / sigma_kcal_95 1-sigma (or 95% half-width) in kcal/mol, as stated by the source
@@ -193,11 +194,16 @@ def dg_from_inputs(inp: dict, tier: str) -> tuple[float, float]:
         # limiting activity coefficient (mole-fraction basis, pure-liquid reference) times the vapor pressure at 25 C
         pts = sorted((float(t), float(g)) for t, g in inp["gamma"])
         x = [1 / t - 1 / T0 for t, _ in pts]
+        own = inp.get("psat_kPa")  # vapor pressures at the same temperatures: extrapolate gamma * p, the Henry constant
+        if own:
+            if len(own) != len(pts) or [float(t) for t, _ in inp["gamma"]] != [t for t, _ in pts]:
+                raise ValueError("psat_kPa needs one value for each gamma, in order of increasing temperature")
+            pts = [(t, g * float(p)) for (t, g), p in zip(pts, own)]
         y = [math.log(g) for _, g in pts]
         mx, my = sum(x) / len(x), sum(y) / len(y)
         sxx = sum((a - mx) ** 2 for a in x)
         slope = sum((a - mx) * (b - my) for a, b in zip(x, y)) / sxx if pts[-1][0] - pts[0][0] > 4 else 0.0
-        ps = [float(p) for p in inp["psat_kPa_298"]]
+        ps = [1.0] if own else [float(p) for p in inp["psat_kPa_298"]]
         p = math.exp(sum(math.log(v) for v in ps) / len(ps))
         T = T0
         kaw = kaw_cc("Hpx_atm", math.exp(my - slope * mx) * p * 1000.0 / ATM, T0)

@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: kaneko1994partition
+  via: null
+  location: Table 1, p. 70
+  method: direct_partition
+  tier: A
+  reported: water/air partition coefficient 25.9 (SD 2.1) at 37 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 25.9
+    T_K: 310.15
+    rel_sigma: 0.0811
+  dg: -2.306
+  sigma: 0.363
+  used: true
+  reason: Read in the paper. Headspace gas chromatography at 37 C only, corrected to 25 C with a typical enthalpy.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kaneko1994partition.csv.
+- id: d2
   source: nist2020thermoml
   via: null
   location: ThermoML v2020-09-30, vapor pressures and solubilities of 10.1016/j.jct.2012.10.028
@@ -38,34 +62,12 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
-- id: d2
-  source: kaneko1994partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.0E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.01
-    T_K: 298.15
-  dg: -1.902
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -2.16
-  sigma: 0.586
+  value: -2.435
+  sigma: 0.463
   method: random_effects_hk
-  birge_ratio: 1.659
-  tau: 0.368
+  birge_ratio: 0.494
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -74,11 +76,10 @@ consensus:
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.36 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (NIST Thermodynamics Research Center. ThermoML archive 2020). They range from -2.56 to -1.90
-  kcal/mol. The combined value is -2.16 ± 0.59 kcal/mol.
+rationale: FreeSolv lists -2.36 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Kaneko 1994, NIST Thermodynamics Research Center. ThermoML archive 2020). They range from
+  -2.56 to -2.31 kcal/mol. The combined value is -2.44 ± 0.46 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

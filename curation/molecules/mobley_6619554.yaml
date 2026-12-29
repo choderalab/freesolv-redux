@@ -11,27 +11,32 @@ freesolv:
 determinations:
 - id: d1
   source: meynier2003partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Tables III and IV
   method: direct_partition
   tier: A
-  reported: Hscp = 1.4E-01 mol/(m3 Pa) at 298.15 K, temperature slope 4800 K
+  reported: air/water partition coefficient 2.8e-3 (SD 0.1e-3) at 30 C, enthalpy 40.3 kJ/mol
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.14
-    T_K: 298.15
-  dg: -3.466
-  sigma: 0.15
+    form: Kaw_cc
+    value: 0.0028
+    T_K: 303.15
+    rel_sigma: 0.0357
+    dh_hyd_kcal: -9.632
+    dh_basis: Kaw
+  dg: -3.642
+  sigma: 0.022
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
-    measurements, and the cause is not known.'
+  reason: Not used. All four of the values in this paper that can be compared are about 1 kcal/mol more negative
+    than those of other papers, including hexanal, which six other papers measured. The gas was calibrated with
+    liquid injections, which may be the cause.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/meynier2003partition.csv.
   exclusion: pending
 - id: d2
   source: duchowicz2020henry
@@ -139,8 +144,11 @@ decision: pending_primary
 flags: []
 rationale: FreeSolv lists -2.49 kcal/mol with a placeholder uncertainty. 3 vapor pressure/solubility values were
   used, none of them read in the original paper. They range from -2.53 to -2.49 kcal/mol. The combined value is
-  -2.51 ± 0.34 kcal/mol. 1 value far from the rest was set aside. FreeSolv's value is kept until an original paper
-  is read.
+  -2.51 ± 0.34 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from
+  reviews, handbooks, databases or papers quoting others (Duchowicz 2020 (10.1016/J.CHERD.2019.12.009), Hine 1975
+  (10.1021/jo00891a006), Meylan 1991 (10.1002/ETC.5620101007)), which repeat or derive numbers from other work,
+  so the original measurements have to be identified first. The values found so far agree with FreeSolv within 0.2
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -96,6 +96,20 @@ def load_sources():
 
 # Compounds whose stereochemistry is drawn differently in FreeSolv and Sander, matched by name. Each gets an open question.
 UNRESOLVED = {r["mobley_id"]: r["reason"] for r in csv.DictReader((REPO / "curation/extractions/unresolved.csv").open())}
+SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or derive values, so reading them settles nothing
+    "duchowicz2020henry", "mackay2006handbook", "mackay1992illustrated", "mackay1993illustrated", "mackay1995illustrated",
+    "hsdb2015substances", "suntio1988critical", "meylan1991contribution", "eastcott1988environmentally", "cabani1981group",
+    "shiu1988physical", "burkhard1985henry", "compernolle2014henry", "lide1995handbook", "abraham1984thermodynamics",
+    "abraham1994hydrogen", "paasivirta2009environmentally", "govers1998partition", "yaws2003solubility",
+    "plyasunov2001semiempirical", "schuurmann2000prediction", "irmann1965einfache", "sacan2005physico", "guthriesolv",
+    "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
+}
+
+NOT_MEASURED = {  # listed by Sander as measurements or cycles, but read and found to quote others
+    "10.1021/j100154a063": "Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations and measured none",
+    "10.5194/acp-21-12141-2021": "Qin et al. (2021), but that paper studied outdoor air particles, and its values for pure water are predictions",
+}
+
 BY_NAME = {
     "mobley_5616693": ("menthone", "Sander gives no stereochemistry, so the entry may include isomenthone."),
     "mobley_1417007": ("captan", "Sander gives no stereochemistry; the commercial compound is the cis isomer drawn in FreeSolv."),
@@ -171,6 +185,7 @@ def main(folder: str) -> None:
     bydoi = {s["doi"].lower(): s["key"] for s in src if s["doi"]}
     tier = {s["key"]: s["tier"] for s in src}
     cite = {s["key"]: s["citation"] for s in src}
+    doi_of = {s["key"]: s["doi"] for s in src}
     bycite, new = {}, []
 
     def key_for(ref):
@@ -187,6 +202,7 @@ def main(folder: str) -> None:
                        notes=f"Citation from Sander (2023) bibliography, reference {ref}. Paper not read.")
             new.append(row)
             tier[k], cite[k] = "", row["citation"]
+            doi_of[k] = row["doi"]
             if doi:
                 bydoi[doi.lower()] = k
         bycite[ref] = k
@@ -234,7 +250,7 @@ def main(folder: str) -> None:
                     reported=r["reported"], inputs=inputs, dg=0.0, sigma=1.0, used=use == "y",
                     reason=f"{reason} {r['note']}".strip(), duplicate_of=None,
                     verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if tml else "compilation" if quoted == "welke1998sorption" else "primary",
-                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file" if tml else "two independent readings (AI agents)", date="2026-12-28",
+                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file" if tml else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "two independent readings (AI agents)", date="2026-12-28",
                                       note="See the papers named in the reported value." if gut else "See extractions/thermoml2020.csv." if tml else f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
                 d["exclusion"] = use if use in ("physical", "estimate") else "pending"
@@ -247,6 +263,10 @@ def main(folder: str) -> None:
             r["note"] = notes.get((r["cas"], r["row"]))
             if r["type"] in groups:
                 groups[r["type"]].setdefault(key_for(r["ref"]), []).append(r)
+        for doi in NOT_MEASURED:
+            for g in groups.values():
+                if g.pop(bydoi.get(doi), None):
+                    questions.append(f"Sander also lists {NOT_MEASURED[doi]}, so it is not counted.")
         present = {bycite.get(r["ref"]) for r in (entry or {"rows": []})["rows"]}
         for old, keep in SAME_DATA.items():
             o, k = bydoi.get(old.lower()), bydoi.get(keep.lower())
@@ -438,6 +458,18 @@ def main(folder: str) -> None:
             if rec["decision"] == "pending_primary":
                 txt += "FreeSolv's value is kept until " + (f"more of the original papers are read, because {unsupported}." if unsupported
                                                              else "a hydration constant is found." if rec.get("decision_override") else "an original paper is read.")
+                unread = sorted({d["source"] for d in used if d["verification"]["level"] == "compilation"})
+                name = lambda k: cite[k].split(",")[0].split(";")[0] + " " + "".join(ch for ch in k if ch.isdigit())[:4] + (f" ({doi_of[k]})" if doi_of.get(k) else "")
+                direct, second = [k for k in unread if k not in SECONDARY], [k for k in unread if k in SECONDARY]
+                if direct:
+                    txt += f" Papers to read next: {', '.join(name(k) for k in direct)}."
+                elif second:
+                    txt += (f" The unread values come only from reviews, handbooks, databases or papers quoting others ({', '.join(name(k) for k in second)}), which repeat or"
+                            " derive numbers from other work, so the original measurements have to be identified first.")
+                gap = abs(c["value"] - fs["expt"])
+                if not unsupported and not aldehyde:
+                    txt += (" The values found so far agree with FreeSolv within 0.2 kcal/mol." if gap <= 0.2 else
+                            f" The values found so far differ from FreeSolv by {gap:.2f} kcal/mol, so this one deserves priority." if gap > 0.5 else "")
         rec["rationale"] = txt.strip()
         save(rec)
         n += 1

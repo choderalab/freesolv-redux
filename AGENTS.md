@@ -52,7 +52,7 @@ values.** Proposed values exist only in `curation/`, all records are drafts, and
 - `revised_uncertainty`, `confirmed`: the value is kept, and papers that were read support it.
 - `pending_primary`: the value is kept until original papers are read. Its `consensus` is **not** a proposed value and can
   be badly wrong.
-- `insufficient_data`: no usable measurement found yet.
+- `insufficient_data`: no usable measurement found yet. The reason is in `curation/extractions/unresolved.csv`.
 - `unreliable`: may only be set by a person.
 
 ## Commands
