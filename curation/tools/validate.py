@@ -9,6 +9,7 @@ Usage: python -I curation/tools/validate.py [--allow-unverified] [record.yaml ..
 """
 from __future__ import annotations
 
+import re
 import csv
 import json
 import sys
@@ -105,7 +106,6 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
         if word != rec["decision"]:  # stale text left over from an earlier rule or value
             errs.append(f"rationale names the decision {word} but the record says {rec['decision']}")
     if cons is not None:  # numbers in the rationale that look like the consensus must match it (stale text)
-        import re
         for m in re.finditer(r"(-?\d+\.\d+)\s*(?:±|\+/-)\s*(\d+\.\d+)", rec["rationale"]):
             v, s_ = float(m.group(1)), float(m.group(2))
             if abs(v - cons["value"]) < 0.3 and (abs(v - cons["value"]) > 0.015 or abs(s_ - cons["sigma"]) > 0.015):
