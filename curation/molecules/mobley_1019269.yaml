@@ -186,6 +186,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
 - id: d8
+  source: ruth2002lactoglobulin
+  via: null
+  location: Table 1, p. 159
+  method: direct_partition
+  tier: A
+  reported: air/liquid partition coefficient 0.89, 0.86, 0.89 x 10^-3 at pH 3, 6 and 9 without protein, 37 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0008799
+    T_K: 310.15
+    rel_sigma: 0.1
+  dg: -4.636
+  sigma: 0.365
+  used: true
+  reason: Read in the paper. Geometric mean of three pH values.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ruth2002lactoglobulin.csv.
+- id: d9
   source: rytting1978thermodynamic
   via: null
   location: Table I, p. 616
@@ -209,7 +233,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
-- id: d9
+- id: d10
   source: wu2022henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -231,7 +255,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d10
+- id: d11
   source: shunthirasingham2013large
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -253,7 +277,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d11
+- id: d12
   source: vitenberg2008chromatographic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -275,7 +299,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d12
+- id: d13
   source: lei2007comparison
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -297,7 +321,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d13
+- id: d14
   source: falabella2006henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -320,12 +344,12 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: physical
-- id: d14
+- id: d15
   source: hovorka2002determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
+  method: direct_partition
+  tier: A
   reported: Hscp = 9.4E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6100 K
   inputs:
     kind: henry
@@ -333,7 +357,7 @@ determinations:
     value: 0.94
     T_K: 298.15
   dg: -4.594
-  sigma: 0.4
+  sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
   duplicate_of: null
@@ -342,7 +366,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d15
+- id: d16
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -356,32 +380,6 @@ determinations:
     T_K: 310.0
     dlnH_dinvT_K: 7000.0
   dg: -4.689
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
-    web page; corrected with the median of 17 listed temperature slopes (7000 K). Not used: the same group''s 2001
-    paper measured at 37 C, not 25 C, so the temperature must be checked first.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d16
-  source: ruth2002lactoglobulin
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.4E-01 mol/(m3 Pa) at 310 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.44
-    T_K: 310.0
-    dlnH_dinvT_K: 7000.0
-  dg: -4.675
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
@@ -623,27 +621,26 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.697
-  sigma: 0.08
+  value: -4.693
+  sigma: 0.102
   method: random_effects_hk
-  birge_ratio: 0.776
+  birge_ratio: 0.766
   tau: 0.0
   method_split:
-    direct_partition: -4.676
-    other: -4.781
+    direct_partition: -4.67
+    other: -4.874
   floors_applied:
   - method_split
-  - consensus_floor
   tiers:
   - A
   - C
-  n: 21
+  n: 22
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.72 kcal/mol with a placeholder uncertainty. 21 measurements were used, 7 of them read
-  in the original paper (Altschuh 1999, Butler 1935, Buttery 1969, Chao 2017, Li 1993, van Ruth 2001, Rytting 1978).
-  They range from -5.04 to -4.34 kcal/mol. The combined value is -4.70 ± 0.08 kcal/mol. 1 value far from the rest
-  was set aside.
+rationale: FreeSolv lists -4.72 kcal/mol with a placeholder uncertainty. 22 measurements were used, 8 of them read
+  in the original paper (Altschuh 1999, Butler 1935, Buttery 1969, Chao 2017, Li 1993, van Ruth 2001, van Ruth 2002,
+  Rytting 1978). They range from -5.04 to -4.34 kcal/mol. The combined value is -4.69 ± 0.10 kcal/mol. 1 value far
+  from the rest was set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

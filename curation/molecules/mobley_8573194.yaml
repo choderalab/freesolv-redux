@@ -35,71 +35,85 @@ determinations:
     note: See extractions/buttery1969food.csv.
   exclusion: pending
 - id: d2
-  source: kim2014recent
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.1E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.061
-    T_K: 298.15
-  dg: -2.974
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
   source: ji2007internal
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 234
   method: direct_partition
   tier: A
-  reported: Hscp = 8.9E-02 mol/(m3 Pa) at 298.15 K, temperature slope 6200 K
+  reported: H = (4.51 +/- 0.23) x 10^-3 at 25 C, relative to 2-pentanone
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.089
+    form: Kaw_cc
+    value: 0.00451
     T_K: 298.15
-  dg: -3.197
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+    rel_sigma: 0.051
+    compiler_rel_sigma: 0.1
+  dg: -3.2
+  sigma: 0.059
+  used: false
+  reason: Not used without a hydration constant. Headspace measurement relative to an internal standard whose own
+    Henry constant is known. The measured value counts the hydrate (gem-diol) as dissolved aldehyde.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ji2007internal.csv.
+  exclusion: pending
+- id: d3
+  source: kim2014recent
+  via: null
+  location: Table 3, p. 84
+  method: direct_partition
+  tier: A
+  reported: H = 6.19 M/atm at 25 C (authors' best estimate; headspace 6.19, liquid 5.87, both phases 6.21)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.0001616
+    T_K: 298.15
+    compiler_rel_sigma: 0.5
+  dg: -2.974
+  sigma: 0.296
+  used: false
+  reason: 'Not used without a hydration constant. A 50% floor is used: the paper''s own comparison shows its values
+    for oxygenated compounds 29-79% from other laboratories. The measured value counts the hydrate (gem-diol) as
+    dissolved aldehyde.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kim2014recent.csv.
+  exclusion: pending
 - id: d4
   source: zhou1990apparent
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table I, p. 1867
   method: direct_partition
   tier: A
-  reported: Hscp = 9.5E-02 mol/(m3 Pa) at 298.15 K, temperature slope 6200 K
+  reported: apparent partition coefficient 8.7 +/- 0.4 M/atm at 25 C in fresh water
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.095
+    form: Hpc_atm_m3_mol
+    value: 0.0001149
     T_K: 298.15
-  dg: -3.236
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+    rel_sigma: 0.046
+    compiler_rel_sigma: 0.07
+  dg: -3.176
+  sigma: 0.041
+  used: false
+  reason: Not used without a hydration constant. The measured value counts the hydrate (gem-diol) as dissolved aldehyde.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/zhou1990apparent.csv.
+  exclusion: pending
 - id: d5
   source: buttery1965water
   via: sander2023compilation
@@ -122,22 +136,136 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+- id: d6
+  source: mackay2006handbook
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 6.5E-02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.065
+    T_K: 298.15
+  dg: -3.011
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d7
+  source: mackay1995illustrated
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 6.5E-02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.065
+    T_K: 298.15
+  dg: -3.011
+  sigma: 0.35
+  used: false
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
+    another entry, so taken to be the same data.
+  duplicate_of: d6
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: duplicate
+- id: d8
+  source: hwang1992steam
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.0E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.1
+    T_K: 298.15
+  dg: -3.266
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d9
+  source: djerki1988solute
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 8.7E-02 mol/(m3 Pa) at 298.15 K, temperature slope 3500 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.087
+    T_K: 298.15
+  dg: -3.184
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+- id: d10
+  source: amoore1978partition
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 6.7E-02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.067
+    T_K: 298.15
+  dg: -3.029
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
 consensus:
-  value: -3.102
-  sigma: 0.108
+  value: -3.062
+  sigma: 0.248
   method: random_effects_hk
-  birge_ratio: 0.74
+  birge_ratio: 0.376
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - systematic
   tiers:
   - A
-  n: 4
+  - B
+  n: 5
 decision: pending_primary
 flags:
 - hydrates
-rationale: FreeSolv lists -3.18 kcal/mol with a placeholder uncertainty. 4 measurements were used, none of them
-  read in the original paper. They range from -3.24 to -2.97 kcal/mol. The combined value is -3.10 ± 0.11 kcal/mol.
+rationale: FreeSolv lists -3.18 kcal/mol with a placeholder uncertainty. 5 measurements were used, none of them
+  read in the original paper. They range from -3.27 to -3.00 kcal/mol. The combined value is -3.06 ± 0.25 kcal/mol.
   This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
   FreeSolv describes. FreeSolv's value is kept until an original paper is read.
 open_questions:
@@ -145,3 +273,7 @@ open_questions:
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

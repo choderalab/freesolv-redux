@@ -11,26 +11,29 @@ freesolv:
 determinations:
 - id: d1
   source: hovorka2019water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 3, p. 5767
   method: direct_partition
   tier: A
-  reported: Hscp = 9.3E-02 mol/(m3 Pa) at 298.15 K, temperature slope 5600 K
+  reported: Kaw = 4.58 x 10^-3 at 298.15 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.093
+    form: Kaw_cc
+    value: 0.00458
     T_K: 298.15
-  dg: -3.223
-  sigma: 0.15
+    rel_sigma: 0.02
+  dg: -3.191
+  sigma: 0.012
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Measured value from Table 3; the recommended value in Table 6 also draws on other papers
+    and is not used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hovorka2019water.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -98,10 +101,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.226
-  sigma: 0.259
+  value: -3.198
+  sigma: 0.227
   method: random_effects_hk
-  birge_ratio: 0.096
+  birge_ratio: 0.136
   tau: 0.0
   method_split: null
   floors_applied:
@@ -110,11 +113,11 @@ consensus:
   - A
   - B
   n: 4
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.24 kcal/mol with a placeholder uncertainty. 4 measurements were used, none of them
-  read in the original paper. They range from -3.27 to -3.18 kcal/mol. The combined value is -3.23 ± 0.26 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -3.24 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
+  in the original paper (Hovorka 2019). They range from -3.27 to -3.18 kcal/mol. The combined value is -3.20 ± 0.23
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

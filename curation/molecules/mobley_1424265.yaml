@@ -35,6 +35,57 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ashworth1988air.csv.
 - id: d2
+  source: karl2003dynamic
+  via: null
+  location: Table 2, p. 393
+  method: direct_partition
+  tier: A
+  reported: H = 0.136 M/atm at 22 C, error 4% (dynamic stripping with PTR-MS)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.007353
+    T_K: 295.15
+    rel_sigma: 0.04
+    compiler_rel_sigma: 0.3
+  dg: -0.624
+  sigma: 0.198
+  used: true
+  reason: Read in the paper. A 30% floor is used because the butanone value, the test compound of the paper, is
+    about half that of most laboratories.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/karl2003dynamic.csv.
+- id: d3
+  source: kim2014recent
+  via: null
+  location: Table 3, p. 84
+  method: direct_partition
+  tier: A
+  reported: H = 0.13 M/atm at 25 C (authors' best estimate; headspace 0.72, liquid 0.13, both phases 0.26)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.007692
+    T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -0.686
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. The three ways of evaluating the same vials disagree for this group of compounds, so
+    a 20% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kim2014recent.csv.
+- id: d4
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -57,7 +108,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d3
+- id: d5
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -82,7 +133,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d4
+- id: d6
   source: li1993stripping
   via: null
   location: Table IV, pp. 3217-3218
@@ -105,7 +156,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
-- id: d5
+- id: d7
   source: wauchope1972aqueous
   via: null
   location: Table 2, p. 136
@@ -130,29 +181,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/wauchope1972aqueous.csv.
-- id: d6
-  source: kim2014recent
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.3E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0013
-    T_K: 298.15
-  dg: -0.693
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d7
+- id: d8
   source: li2008dynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -165,28 +194,6 @@ determinations:
     value: 0.0014
     T_K: 298.15
   dg: -0.737
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d8
-  source: karl2003dynamic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.3E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0013
-    T_K: 298.15
-  dg: -0.693
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -351,13 +358,13 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -0.694
+  value: -0.69
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.97
+  birge_ratio: 0.974
   tau: 0.0
   method_split:
-    direct_partition: -0.685
+    direct_partition: -0.679
     other: -0.759
   floors_applied:
   - consensus_floor
@@ -367,10 +374,10 @@ consensus:
   n: 15
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -0.83 kcal/mol with a placeholder uncertainty. 15 measurements were used, 5 of them read
-  in the original paper (Ashworth 1988, Kondoh 1997, Li 1993, Li 1993, Wauchope 1972). They range from -0.89 to
-  -0.27 kcal/mol. The combined value is -0.69 ± 0.08 kcal/mol. FreeSolv's value is kept until more of the original
-  papers are read, because the papers read so far do not support a change.
+rationale: FreeSolv lists -0.83 kcal/mol with a placeholder uncertainty. 15 measurements were used, 7 of them read
+  in the original paper (Ashworth 1988, Karl 2003, Kim 2014, Kondoh 1997, Li 1993, Li 1993, Wauchope 1972). They
+  range from -0.89 to -0.27 kcal/mol. The combined value is -0.69 ± 0.08 kcal/mol. FreeSolv's value is kept until
+  more of the original papers are read, because the papers read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

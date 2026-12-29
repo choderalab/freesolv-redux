@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: karl2003dynamic
+  via: null
+  location: Table 2, p. 393
+  method: direct_partition
+  tier: A
+  reported: H = 0.029 M/atm at 18 C, error 11% (dynamic stripping with PTR-MS)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.03448
+    T_K: 291.15
+    rel_sigma: 0.11
+    compiler_rel_sigma: 0.3
+  dg: 0.387
+  sigma: 0.272
+  used: true
+  reason: Read in the paper. A 30% floor is used because the butanone value, the test compound of the paper, is
+    about half that of most laboratories.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/karl2003dynamic.csv.
+- id: d2
   source: schuhfried2015refined
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +57,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: leng2013temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -53,7 +79,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: ooki2011determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -75,34 +101,12 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
-  source: karl2003dynamic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.9E-04 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.00029
-    T_K: 298.15
-  dg: 0.196
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: 0.297
-  sigma: 0.17
+  value: 0.342
+  sigma: 0.182
   method: random_effects_hk
-  birge_ratio: 1.571
-  tau: 0.219
+  birge_ratio: 1.53
+  tau: 0.228
   method_split: null
   floors_applied: []
   tiers:
@@ -110,10 +114,13 @@ consensus:
   n: 4
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists 0.68 kcal/mol with a placeholder uncertainty. 4 measurements were used, none of them read
-  in the original paper. They range from 0.10 to 0.72 kcal/mol. The combined value is 0.30 ± 0.17 kcal/mol. FreeSolv's
-  value is kept until an original paper is read.
+rationale: FreeSolv lists 0.68 kcal/mol with a placeholder uncertainty. 4 measurements were used, 1 of them read
+  in the original paper (Karl 2003). They range from 0.10 to 0.72 kcal/mol. The combined value is 0.34 ± 0.18 kcal/mol.
+  FreeSolv's value is kept until more of the original papers are read, because the only papers read use methods
+  with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
+  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

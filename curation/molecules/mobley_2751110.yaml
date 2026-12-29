@@ -37,6 +37,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
 - id: d2
+  source: tremp1993phenols
+  via: null
+  location: Table 2, p. 118
+  method: direct_partition
+  tier: A
+  reported: H = 1.3e-3 Pa m3/mol at 293 K (stripping column)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 0.0013
+    T_K: 293.15
+    compiler_rel_sigma: 0.2
+  dg: -8.289
+  sigma: 0.212
+  used: false
+  reason: Not used. The paper does not state the pH of the solutions, and nitrophenols are partly ionized in plain
+    water.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/tremp1993phenols.csv.
+  exclusion: pending
+- id: d3
   source: guo2007henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -50,54 +76,34 @@ determinations:
     T_K: 298.15
   dg: -7.799
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
+    measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
-  source: tremp1993phenols
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.7E+02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 770.0
-    T_K: 298.15
-  dg: -8.569
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -7.519
-  sigma: 0.929
-  method: random_effects_hk
-  birge_ratio: 6.785
-  tau: 1.205
+  value: -6.19
+  sigma: 0.4
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - single_determination
   tiers:
-  - A
   - C
-  n: 3
+  n: 1
 decision: pending_primary
 flags:
 - ionizable
-rationale: FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
-  in the original paper (Chao 2017). They range from -8.57 to -6.19 kcal/mol. The combined value is -7.52 ± 0.93
-  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only papers read use
+rationale: FreeSolv lists -10.64 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Chao 2017). The combined value is -6.19 ± 0.40 kcal/mol. 1 value far from the rest was
+  set aside. FreeSolv's value is kept until more of the original papers are read, because the only papers read use
   methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
 open_questions: []
 provenance:

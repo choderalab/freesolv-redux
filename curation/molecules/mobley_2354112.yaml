@@ -11,29 +11,34 @@ freesolv:
 determinations:
 - id: d1
   source: karl2003dynamic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 393
   method: direct_partition
   tier: A
-  reported: Hscp = 4.9E+00 mol/(m3 Pa) at 298.15 K
+  reported: H = 500 M/atm at 25 C, error 10% (dynamic stripping with PTR-MS)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.9
+    form: Hpc_atm_m3_mol
+    value: 2.0e-06
     T_K: 298.15
-  dg: -5.572
-  sigma: 0.15
+    rel_sigma: 0.1
+    compiler_rel_sigma: 0.3
+    dlnH_dinvT_K: 3440.0
+  dg: -5.576
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. A 30% floor is used because the butanone value, the test compound of the paper, is
+    about half that of most laboratories.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/karl2003dynamic.csv.
 consensus:
-  value: -5.572
-  sigma: 0.18
+  value: -5.576
+  sigma: 0.178
   method: single
   birge_ratio: null
   tau: null
@@ -45,10 +50,13 @@ consensus:
 decision: pending_primary
 flags:
 - ionizable
-rationale: FreeSolv lists -6.25 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -5.57 ± 0.18 kcal/mol. FreeSolv's value is kept until an original
-  paper is read.
+rationale: FreeSolv lists -6.25 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Karl 2003). The combined value is -5.58 ± 0.18 kcal/mol. FreeSolv's value is kept until
+  more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999,
+  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
+  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

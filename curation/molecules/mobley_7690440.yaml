@@ -35,6 +35,31 @@ determinations:
     date: '2026-12-28'
     note: See extractions/przyjazny1983headspace.csv.
 - id: d2
+  source: souchon2004liquid
+  via: null
+  location: Table 2, p. 43
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 51.4 x 10^-3 at 25 C (headspace, phase ratio variation)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0514
+    T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -1.759
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. The table heads the column water/air, but the size of the values shows they are air/water.
+    No error is given, so a 20% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/souchon2004liquid.csv.
+- id: d3
   source: bruneel2016liquid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -56,7 +81,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
+- id: d4
   source: schuhfried2011measurements
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -78,7 +103,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
+- id: d5
   source: falabella2007water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -100,7 +125,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d5
+- id: d6
   source: iliuta2005solubility
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -113,28 +138,6 @@ determinations:
     value: 0.0091
     T_K: 298.15
   dg: -1.846
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d6
-  source: souchon2004liquid
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.8E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0078
-    T_K: 298.15
-  dg: -1.755
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -233,10 +236,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.693
+  value: -1.696
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.977
+  birge_ratio: 0.981
   tau: 0.0
   method_split: null
   floors_applied:
@@ -246,10 +249,10 @@ consensus:
   n: 10
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -1.83 kcal/mol with a placeholder uncertainty. 10 measurements were used, 1 of them read
-  in the original paper (Przyjazny 1983). They range from -1.87 to -1.30 kcal/mol. The combined value is -1.69 ±
-  0.08 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers read so
-  far do not support a change.
+rationale: FreeSolv lists -1.83 kcal/mol with a placeholder uncertainty. 10 measurements were used, 2 of them read
+  in the original paper (Przyjazny 1983, Souchon 2004). They range from -1.87 to -1.30 kcal/mol. The combined value
+  is -1.70 ± 0.08 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers
+  read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -56,7 +56,11 @@ IONIZABLE = [Chem.MolFromSmarts(s) for s in ("C(=O)[OH]", "[NX3;H2,H1,H0;!$(N-C=
 # Papers that cannot justify a change by themselves. Compared with the median of the other measured values for the same
 # compounds (not with FreeSolv), Altschuh runs 0.19 and Hiatt 0.15 kcal/mol too negative, and van Ruth 0.25 too positive
 # even after correction from 37 C. Hiatt is also calibrated on compiled values. Chao scatters by more than 0.3.
-CALIBRATED = ("hiatt2013determination", "altschuh1999henry", "chao2017henry", "ruth2001interactions")
+# Van Ruth 2002 also measured at 37 C; Kim's three evaluations of the same vials disagree and its oxygenated compounds
+# are 29-79% from other laboratories by its own comparison; Karl's test compound is off by about half; Hansen's own
+# temperature fits fail for several compounds.
+CALIBRATED = ("hiatt2013determination", "altschuh1999henry", "chao2017henry", "ruth2001interactions",
+              "ruth2002lactoglobulin", "kim2014recent", "karl2003dynamic", "hansen1993determination")
 
 
 def surnames(citation):

@@ -11,27 +11,30 @@ freesolv:
 determinations:
 - id: d1
   source: tremp1993phenols
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
+  via: null
+  location: Table 2, p. 118
   method: direct_partition
   tier: A
-  reported: Hscp = 2.2E+00 mol/(m3 Pa) at 298.15 K
+  reported: H = 4.5e-1 Pa m3/mol at 293 K (stripping column)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.2
-    T_K: 298.15
-  dg: -5.098
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+    form: Hpc_Pa_m3_mol
+    value: 0.45
+    T_K: 293.15
+    compiler_rel_sigma: 0.2
+  dg: -4.883
+  sigma: 0.212
+  used: false
+  reason: Not used. The paper does not state the pH of the solutions, and nitrophenols are partly ionized in plain
+    water.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/tremp1993phenols.csv.
+  exclusion: pending
 - id: d2
   source: suntio1988critical
   via: sander2023compilation
@@ -56,24 +59,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.723
-  sigma: 2.566
-  method: random_effects_hk
-  birge_ratio: 6.856
-  tau: 1.948
+  value: -2.313
+  sigma: 0.415
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
-  - A
   - B
-  n: 2
+  n: 1
 decision: pending_primary
 flags:
 - ionizable
-rationale: FreeSolv lists -6.23 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -5.10 to -2.31 kcal/mol. The combined value is -3.72 ± 2.57 kcal/mol. FreeSolv's value is kept until
-  an original paper is read.
+rationale: FreeSolv lists -6.23 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
+  paper. The combined value is -2.31 ± 0.41 kcal/mol. FreeSolv's value is kept until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

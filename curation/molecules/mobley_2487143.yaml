@@ -37,26 +37,29 @@ determinations:
     note: See extractions/hiatt2013determination.csv.
 - id: d2
   source: hovorka2019water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 3, p. 5767
   method: direct_partition
   tier: A
-  reported: Hscp = 9.9E-02 mol/(m3 Pa) at 298.15 K, temperature slope 6300 K
+  reported: Kaw = 4.40 x 10^-3 at 298.15 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.099
+    form: Kaw_cc
+    value: 0.0044
     T_K: 298.15
-  dg: -3.26
-  sigma: 0.15
+    rel_sigma: 0.02
+  dg: -3.215
+  sigma: 0.012
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Measured value from Table 3; the recommended value in Table 6 also draws on other papers
+    and is not used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hovorka2019water.csv.
 - id: d3
   source: falabella2006henry
   via: sander2023compilation
@@ -146,26 +149,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.196
-  sigma: 0.114
+  value: -3.191
+  sigma: 0.107
   method: random_effects_hk
-  birge_ratio: 1.397
-  tau: 0.176
+  birge_ratio: 1.391
+  tau: 0.154
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
   n: 6
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.28 kcal/mol with a placeholder uncertainty. 6 measurements were used, 1 of them read
-  in the original paper (Hiatt 2013). They range from -3.52 to -2.77 kcal/mol. The combined value is -3.20 ± 0.11
-  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-  methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+rationale: FreeSolv lists -3.28 kcal/mol with a placeholder uncertainty. 6 measurements were used, 2 of them read
+  in the original paper (Hiatt 2013, Hovorka 2019). They range from -3.52 to -2.77 kcal/mol. The combined value
+  is -3.19 ± 0.11 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

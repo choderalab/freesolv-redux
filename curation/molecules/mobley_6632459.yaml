@@ -35,78 +35,92 @@ determinations:
     note: See extractions/buttery1969food.csv.
   exclusion: pending
 - id: d2
+  source: ji2007internal
+  via: null
+  location: Table 2, p. 234
+  method: direct_partition
+  tier: A
+  reported: H = (3.15 +/- 0.17) x 10^-3 at 25 C, relative to 2-pentanone
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00315
+    T_K: 298.15
+    rel_sigma: 0.054
+    compiler_rel_sigma: 0.1
+  dg: -3.413
+  sigma: 0.059
+  used: false
+  reason: Not used without a hydration constant. Headspace measurement relative to an internal standard whose own
+    Henry constant is known. The measured value counts the hydrate (gem-diol) as dissolved aldehyde.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ji2007internal.csv.
+  exclusion: pending
+- id: d3
+  source: kim2014recent
+  via: null
+  location: Table 3, p. 84
+  method: direct_partition
+  tier: A
+  reported: H = 9.26 M/atm at 25 C (authors' best estimate; headspace 9.26, liquid 9.36, both phases 9.24)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.000108
+    T_K: 298.15
+    compiler_rel_sigma: 0.5
+  dg: -3.213
+  sigma: 0.296
+  used: false
+  reason: 'Not used without a hydration constant. A 50% floor is used: the paper''s own comparison shows its values
+    for oxygenated compounds 29-79% from other laboratories. The measured value counts the hydrate (gem-diol) as
+    dissolved aldehyde.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kim2014recent.csv.
+  exclusion: pending
+- id: d4
+  source: zhou1990apparent
+  via: null
+  location: Table I, p. 1867
+  method: direct_partition
+  tier: A
+  reported: apparent partition coefficient 12.2 +/- 0.8 M/atm at 25 C in fresh water
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 8.197e-05
+    T_K: 298.15
+    rel_sigma: 0.0656
+    compiler_rel_sigma: 0.07
+  dg: -3.376
+  sigma: 0.041
+  used: false
+  reason: Not used without a hydration constant. The measured value counts the hydrate (gem-diol) as dissolved aldehyde.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/zhou1990apparent.csv.
+  exclusion: pending
+- id: d5
   source: liu2015henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
   method: direct_partition
   tier: A
   reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.13
-    T_K: 298.15
-  dg: -3.422
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
-  source: kim2014recent
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 9.1E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.091
-    T_K: 298.15
-  dg: -3.21
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d4
-  source: ji2007internal
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K, temperature slope 5800 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.13
-    T_K: 298.15
-  dg: -3.422
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d5
-  source: zhou1990apparent
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K, temperature slope 5700 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
@@ -189,22 +203,21 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.274
-  sigma: 0.08
+  value: -3.216
+  sigma: 0.129
   method: random_effects_hk
-  birge_ratio: 1.017
-  tau: 0.033
+  birge_ratio: 1.2
+  tau: 0.12
   method_split: null
-  floors_applied:
-  - consensus_floor
+  floors_applied: []
   tiers:
   - A
-  n: 7
+  n: 4
 decision: pending_primary
 flags:
 - hydrates
-rationale: FreeSolv lists -3.43 kcal/mol with a placeholder uncertainty. 7 measurements were used, none of them
-  read in the original paper. They range from -3.42 to -2.97 kcal/mol. The combined value is -3.27 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -3.43 kcal/mol with a placeholder uncertainty. 4 measurements were used, none of them
+  read in the original paper. They range from -3.42 to -2.97 kcal/mol. The combined value is -3.22 ± 0.13 kcal/mol.
   This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
   FreeSolv describes. FreeSolv's value is kept until an original paper is read.
 open_questions:

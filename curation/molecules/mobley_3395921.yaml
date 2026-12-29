@@ -11,26 +11,30 @@ freesolv:
 determinations:
 - id: d1
   source: ondo2007temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Tables 2 and 6, pp. 125 and 127
   method: direct_partition
   tier: A
-  reported: Hscp = 8.3E-02 mol/(m3 Pa) at 298.15 K, temperature slope 5900 K
+  reported: KH = 668 kPa at 298.15 K (measured limiting activity coefficient 70.5, IGS)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.083
+    form: Hpx_atm
+    value: 6.593
     T_K: 298.15
-  dg: -3.156
-  sigma: 0.15
+    rel_sigma: 0.02
+    compiler_rel_sigma: 0.05
+  dg: -3.155
+  sigma: 0.03
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. KH comes from the authors' fit, which also includes literature data; the vapor pressure
+    constants printed in Table 1 do not reproduce it for this compound.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ondo2007temperature.csv.
 - id: d2
   source: mackay2006handbook
   via: sander2023compilation
@@ -78,10 +82,10 @@ determinations:
     date: '2026-12-29'
   exclusion: duplicate
 consensus:
-  value: -3.178
-  sigma: 0.358
+  value: -3.163
+  sigma: 0.267
   method: random_effects_hk
-  birge_ratio: 0.271
+  birge_ratio: 0.294
   tau: 0.0
   method_split: null
   floors_applied:
@@ -90,11 +94,11 @@ consensus:
   - A
   - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.12 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -3.27 to -3.16 kcal/mol. The combined value is -3.18 ± 0.36 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -3.12 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Ondo 2007). They range from -3.27 to -3.15 kcal/mol. The combined value is -3.16 ± 0.27
+  kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

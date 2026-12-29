@@ -111,6 +111,55 @@ determinations:
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
 - id: d5
+  source: park1997water
+  via: null
+  location: Tables 2, 3 and 5, pp. 917-919
+  method: direct_partition
+  tier: A
+  reported: H = 0.2125 kPa m3/mol at 25 C (EPICS headspace)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 212.5
+    T_K: 298.15
+    compiler_rel_sigma: 0.15
+  dg: -1.456
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. A 15% floor is used because no replicate scatter is given.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/park1997water.csv.
+- id: d6
+  source: ryu1999rapid
+  via: null
+  location: Tables 2 and 3, p. 299
+  method: direct_partition
+  tier: A
+  reported: Kaw = 0.0874, H = 0.2127 kPa m3/mol at 25 C (EPICS headspace)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0874
+    T_K: 298.15
+    compiler_rel_sigma: 0.15
+  dg: -1.444
+  sigma: 0.15
+  used: true
+  reason: 'Read in the paper. A 15% floor is used: the paper gives no replicate scatter and its own check on alkanes
+    differs by up to 20%.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ryu1999rapid.csv.
+- id: d7
   source: shiu1997henry
   via: null
   location: Table 1, p. 28
@@ -134,7 +183,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d6
+- id: d8
   source: li2008dynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -156,29 +205,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d7
-  source: ryu1999rapid
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.7E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0047
-    T_K: 298.15
-  dg: -1.455
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d8
+- id: d9
   source: hovorka1997determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -196,28 +223,6 @@ determinations:
   used: true
   reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Sander's
     web page; corrected with the median of 11 listed temperature slopes (5100 K).
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d9
-  source: park1997water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.9E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4400 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0049
-    T_K: 298.15
-  dg: -1.479
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
   duplicate_of: null
   verification:
     status: verified
@@ -383,13 +388,13 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.554
+  value: -1.548
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.892
+  birge_ratio: 0.909
   tau: 0.0
   method_split:
-    direct_partition: -1.54
+    direct_partition: -1.537
     other: -1.615
   floors_applied:
   - consensus_floor
@@ -399,9 +404,9 @@ consensus:
   n: 16
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -1.36 kcal/mol with a placeholder uncertainty. 16 measurements were used, 5 of them read
-  in the original paper (Ashworth 1988, Hiatt 2013, Kondoh 1997, Li 1993, Shiu 1997). They range from -1.78 to -1.10
-  kcal/mol. The combined value is -1.55 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -1.36 kcal/mol with a placeholder uncertainty. 16 measurements were used, 7 of them read
+  in the original paper (Ashworth 1988, Hiatt 2013, Kondoh 1997, Li 1993, Park 1997, Ryu 1999, Shiu 1997). They
+  range from -1.78 to -1.10 kcal/mol. The combined value is -1.55 ± 0.08 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

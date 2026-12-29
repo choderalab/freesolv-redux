@@ -10,65 +10,73 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: souchon2004liquid
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.4E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.014
-    T_K: 298.15
-  dg: -2.101
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d2
   source: karl2003dynamic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 393
   method: direct_partition
   tier: A
-  reported: Hscp = 1.5E-02 mol/(m3 Pa) at 298.15 K
+  reported: H = 1.5 M/atm at 25 C, error 12% (dynamic stripping with PTR-MS)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.015
+    form: Hpc_atm_m3_mol
+    value: 0.0006667
     T_K: 298.15
-  dg: -2.142
-  sigma: 0.15
+    rel_sigma: 0.12
+    compiler_rel_sigma: 0.3
+    dlnH_dinvT_K: 6960.0
+  dg: -2.135
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. A 30% floor is used because the butanone value, the test compound of the paper, is
+    about half that of most laboratories.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/karl2003dynamic.csv.
+- id: d2
+  source: souchon2004liquid
+  via: null
+  location: Table 2, p. 43
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 29.5 x 10^-3 at 25 C (headspace, phase ratio variation)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0295
+    T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -2.088
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. The table heads the column water/air, but the size of the values shows they are air/water.
+    No error is given, so a 20% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/souchon2004liquid.csv.
 consensus:
-  value: -2.121
-  sigma: 0.234
+  value: -2.108
+  sigma: 0.211
   method: random_effects_hk
-  birge_ratio: 0.161
+  birge_ratio: 0.202
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -2.26 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -2.14 to -2.10 kcal/mol. The combined value is -2.12 ± 0.23 kcal/mol.
-  FreeSolv's value is kept until an original paper is read.
+rationale: FreeSolv lists -2.26 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Karl 2003, Souchon 2004). They range from -2.13 to -2.09 kcal/mol. The combined value is
+  -2.11 ± 0.21 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

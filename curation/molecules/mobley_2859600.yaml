@@ -36,6 +36,31 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
 - id: d2
+  source: kim2014recent
+  via: null
+  location: Table 3, p. 84
+  method: direct_partition
+  tier: A
+  reported: H = 0.27 M/atm at 25 C (authors' best estimate; headspace 1.06, liquid 0.27, both phases 0.55)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.003704
+    T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -1.119
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. The three ways of evaluating the same vials disagree for this group of compounds, so
+    a 20% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/kim2014recent.csv.
+- id: d3
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -58,7 +83,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d3
+- id: d4
   source: welke1998sorption
   via: null
   location: Table 1, p. 1101
@@ -83,28 +108,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
-- id: d4
-  source: kim2014recent
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.7E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0027
-    T_K: 298.15
-  dg: -1.126
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d5
   source: dohnal1999exponential
   via: sander2023compilation
@@ -174,10 +177,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.206
+  value: -1.202
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.854
+  birge_ratio: 0.867
   tau: 0.0
   method_split: null
   floors_applied:
@@ -188,9 +191,9 @@ consensus:
   n: 7
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 7 measurements were used, 3 of them read
-  in the original paper (Hiatt 2013, Kondoh 1997, Welke 1998). They range from -1.42 to -1.09 kcal/mol. The combined
-  value is -1.21 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 7 measurements were used, 4 of them read
+  in the original paper (Hiatt 2013, Kim 2014, Kondoh 1997, Welke 1998). They range from -1.42 to -1.09 kcal/mol.
+  The combined value is -1.20 ± 0.08 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -11,26 +11,28 @@ freesolv:
 determinations:
 - id: d1
   source: hovorka2002determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 3.0E+00 mol/(m3 Pa) at 298.15 K
+  via: null
+  location: Table 2, pp. 141-142
+  method: direct_partition
+  tier: A
+  reported: H12 = 18.5 kPa at 303.15 K (HSA)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.0
-    T_K: 298.15
-  dg: -5.282
-  sigma: 0.4
+    form: Hpx_atm
+    value: 0.1826
+    T_K: 303.15
+    rel_sigma: 0.06
+  dg: -5.503
+  sigma: 0.154
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hovorka2002determination.csv.
 - id: d2
   source: johanson1988liquid
   via: sander2023compilation
@@ -54,23 +56,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.937
-  sigma: 0.304
+  value: -5.194
+  sigma: 0.58
   method: random_effects_hk
-  birge_ratio: 0.913
-  tau: 0.0
+  birge_ratio: 2.666
+  tau: 0.414
   method_split: null
   floors_applied: []
   tiers:
   - A
-  - C
   n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -5.31 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -5.28 to -4.87 kcal/mol. The combined value is -4.94 ± 0.30 kcal/mol. FreeSolv's value is kept until
-  an original paper is read.
+rationale: FreeSolv lists -5.31 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Hovorka
+  2002). They range from -5.50 to -4.87 kcal/mol. The combined value is -5.19 ± 0.58 kcal/mol. FreeSolv's value
+  is kept until more of the original papers are read, because the papers read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the papers read so far do not support a change.'

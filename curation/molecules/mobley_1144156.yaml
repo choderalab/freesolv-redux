@@ -60,6 +60,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
 - id: d3
+  source: ondo2007temperature
+  via: null
+  location: Tables 2 and 6, pp. 125 and 127
+  method: direct_partition
+  tier: A
+  reported: KH = 5405 kPa at 298.15 K (measured limiting activity coefficient 77.1, IGS)
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 53.34
+    T_K: 298.15
+    rel_sigma: 0.01
+    compiler_rel_sigma: 0.05
+  dg: -1.916
+  sigma: 0.03
+  used: true
+  reason: Read in the paper. KH comes from the authors' fit, which also includes literature data; their own 25 C
+    measurement reproduces it within 7%.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ondo2007temperature.csv.
+- id: d4
   source: helburn2008henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -83,28 +109,6 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d4
-  source: ondo2007temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.0E-02 mol/(m3 Pa) at 298.15 K, temperature slope 5700 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.01
-    T_K: 298.15
-  dg: -1.902
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d5
   source: nielsen1994henry
   via: sander2023compilation
@@ -292,10 +296,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.938
+  value: -1.935
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.71
+  birge_ratio: 0.711
   tau: 0.0
   method_split: null
   floors_applied:
@@ -307,9 +311,9 @@ consensus:
   n: 10
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -1.59 kcal/mol with a placeholder uncertainty. 10 measurements were used, 2 of them read
-  in the original paper (Butler 1935, Hiatt 2013). They range from -2.07 to -1.69 kcal/mol. The combined value is
-  -1.94 ± 0.08 kcal/mol. 2 values far from the rest were set aside.
+rationale: FreeSolv lists -1.59 kcal/mol with a placeholder uncertainty. 10 measurements were used, 3 of them read
+  in the original paper (Butler 1935, Hiatt 2013, Ondo 2007). They range from -2.07 to -1.69 kcal/mol. The combined
+  value is -1.94 ± 0.08 kcal/mol. 2 values far from the rest were set aside.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

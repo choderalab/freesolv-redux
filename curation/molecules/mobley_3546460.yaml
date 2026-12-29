@@ -159,6 +159,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
 - id: d7
+  source: ruth2002lactoglobulin
+  via: null
+  location: Table 1, p. 159
+  method: direct_partition
+  tier: A
+  reported: air/liquid partition coefficient 0.53, 0.48, 0.48 x 10^-3 at pH 3, 6 and 9 without protein, 37 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0004961
+    T_K: 310.15
+    rel_sigma: 0.1
+  dg: -4.99
+  sigma: 0.365
+  used: true
+  reason: Read in the paper. Geometric mean of three pH values.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ruth2002lactoglobulin.csv.
+- id: d8
   source: rytting1978thermodynamic
   via: null
   location: Table I, p. 616
@@ -182,7 +206,32 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
-- id: d8
+- id: d9
+  source: souchon2004liquid
+  via: null
+  location: Table 2, p. 43
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 1.06 x 10^-3 at 25 C (headspace, phase ratio variation)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00106
+    T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -4.058
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. The table heads the column water/air, but the size of the values shows they are air/water.
+    No error is given, so a 20% floor is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/souchon2004liquid.csv.
+- id: d10
   source: shunthirasingham2013large
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -204,7 +253,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d9
+- id: d11
   source: lei2007comparison
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -226,7 +275,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d10
+- id: d12
   source: falabella2006henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -248,29 +297,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d11
-  source: souchon2004liquid
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.8E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.38
-    T_K: 298.15
-  dg: -4.057
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d12
+- id: d13
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -283,30 +310,6 @@ determinations:
     value: 0.25
     T_K: 298.15
   dg: -3.809
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
-    measured at 37 C, not 25 C, so the temperature must be checked first.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d13
-  source: ruth2002lactoglobulin
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.3E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.73
-    T_K: 298.15
-  dg: -4.444
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
@@ -335,7 +338,7 @@ determinations:
   used: false
   reason: Measured value listed by Sander; the original paper was not read. Same number from the same authors as
     another entry, so taken to be the same data.
-  duplicate_of: d10
+  duplicate_of: d12
   verification:
     status: verified
     level: compilation
@@ -365,11 +368,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -4.246
+  value: -4.262
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 1.157
-  tau: 0.099
+  birge_ratio: 1.277
+  tau: 0.138
   method_split: null
   floors_applied:
   - consensus_floor
@@ -377,13 +380,13 @@ consensus:
   - A
   - B
   - C
-  n: 11
+  n: 12
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.40 kcal/mol with a placeholder uncertainty. 11 measurements were used, 6 of them read
-  in the original paper (Altschuh 1999, Butler 1935, Buttery 1969, Li 1993, van Ruth 2001, Rytting 1978). They range
-  from -4.62 to -4.01 kcal/mol. The combined value is -4.25 ± 0.08 kcal/mol. FreeSolv's value is kept until more
-  of the original papers are read, because the papers read so far do not support a change.
+rationale: FreeSolv lists -4.40 kcal/mol with a placeholder uncertainty. 12 measurements were used, 8 of them read
+  in the original paper (Altschuh 1999, Butler 1935, Buttery 1969, Li 1993, van Ruth 2001, van Ruth 2002, Rytting
+  1978, Souchon 2004). They range from -4.99 to -4.01 kcal/mol. The combined value is -4.26 ± 0.08 kcal/mol. FreeSolv's
+  value is kept until more of the original papers are read, because the papers read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

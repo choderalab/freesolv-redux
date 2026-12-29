@@ -33,6 +33,20 @@ Each table was transcribed twice from page images by AI agents. The second reade
 | przyjazny1983headspace.csv | Table I, pp. 254-255 (distilled water) | 25 | 0 |
 | welke1998sorption.csv | Table 1, p. 1101 (rows with an air/water value) | 40 | 0 |
 | christie1967activity.csv | Tables III-V, p. 13 (partial pressures) | 12 | 0 |
+| zhou1990apparent.csv | Table I, p. 1867 (fresh water, 25 °C) | 13 | 0 |
+| hovorka2019water.csv | Table 3, p. 5767 (298.15 K) | 10 | 0 |
+| ryu1999rapid.csv | Tables 2-3, p. 299 | 21 | 0 |
+| hansen1993determination.csv | Tables II-III, p. 548 (lowest temperature) | 15 | 0 |
+| karl2003dynamic.csv | Table 2, p. 393 | 18 | 0 |
+| kim2014recent.csv | Table 3, p. 84 (this work) | 14 | 0 |
+| hovorka2002determination.csv | Table 2, pp. 141-142 (20-30 °C) | 11 | 0 |
+| hawthorne1985organic.csv | Table III, p. 995 (distilled water) | 11 | 0 |
+| tremp1993phenols.csv | Table 2, p. 118 | 17 | 0 |
+| ruth2002lactoglobulin.csv | Table 1, p. 159 (no protein) | 20 | 0 |
+| ondo2007temperature.csv | Tables 2 and 6, pp. 125 and 127 (298.15 K) | 7 | 0 |
+| souchon2004liquid.csv | Table 2, p. 43 (water/air) | 10 | 0 |
+| ji2007internal.csv | Table 2, p. 234 (25 °C) | 11 | 0 |
+| park1997water.csv | Tables 2, 3 and 5, pp. 917-919 | 18 | 0 |
 | hiatt2013determination.csv | Table 2, pp. 906-907 (this study) | 90 | 0 |
 
 `freesolv_matches.csv` lists every value from these tables that matches a FreeSolv entry, with conversion inputs,
@@ -90,3 +104,11 @@ agree were kept (289 of 297). It is a compilation, so it is used to trace FreeSo
 
 `sander2023_notes.csv` holds notes shown on Sander's web pages but missing from the bulk file, mainly the temperature of
 the measurement. Values measured away from 25 C are corrected with it.
+
+Park 1997 and Ryu 1999 come from one group. Park's table gives Kaw = 0.30 for cis-1,2-dichloroethylene while its Figs. 1
+and 4 show about 0.16, and both papers reverse the order of the cis and trans isomers. Park prints log Kaw = -0.0269
+for tetrachloromethane, but its H gives +0.027, so H is used. Ryu's Kaw and H for ethylbenzene disagree by 16%.
+
+Ondo prints vapor pressure constants (Table 1) that do not reproduce its own Henry constants for tetrahydropyran and
+1,2-dimethoxyethane. The Henry constants of Table 6 are used for all seven ethers. The other five agree with the measured
+activity coefficients within 7%.

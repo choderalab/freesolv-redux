@@ -60,6 +60,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
 - id: d3
+  source: ruth2002lactoglobulin
+  via: null
+  location: Table 1, p. 159
+  method: direct_partition
+  tier: A
+  reported: air/liquid partition coefficient 12.36, 12.51, 12.47 x 10^-3 at pH 3, 6 and 9 without protein, 37 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.01245
+    T_K: 310.15
+    rel_sigma: 0.1
+  dg: -3.003
+  sigma: 0.365
+  used: true
+  reason: Read in the paper. Geometric mean of three pH values.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/ruth2002lactoglobulin.csv.
+- id: d4
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -85,48 +109,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
   exclusion: pending
-- id: d4
-  source: ruth2002lactoglobulin
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.1E-02 mol/(m3 Pa) at 310 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.031
-    T_K: 310.0
-    dlnH_dinvT_K: 7500.0
-  dg: -3.142
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
-    web page; corrected with the median of 1 listed temperature slopes (7500 K). Not used: the same group''s 2001
-    paper measured at 37 C, not 25 C, so the temperature must be checked first.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 consensus:
-  value: -2.864
-  sigma: 0.153
+  value: -2.871
+  sigma: 0.107
   method: random_effects_hk
-  birge_ratio: 0.349
+  birge_ratio: 0.361
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.88 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Buttery 1969, van Ruth 2001). They range from -2.88 to -2.82 kcal/mol. The combined value
-  is -2.86 ± 0.15 kcal/mol.
+rationale: FreeSolv lists -2.88 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Buttery 1969, van Ruth 2001, van Ruth 2002). They range from -3.00 to -2.82 kcal/mol. The
+  combined value is -2.87 ± 0.11 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

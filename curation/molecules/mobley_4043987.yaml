@@ -11,26 +11,32 @@ freesolv:
 determinations:
 - id: d1
   source: hansen1993determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Tables II and III, p. 548
   method: direct_partition
   tier: A
-  reported: Hscp = 1.9E-05 mol/(m3 Pa) at 298.15 K, temperature slope -3600 K
+  reported: H = 51.878 kPa m3/mol at 26.9 C, CV 5.43% (EPICS headspace)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.9e-05
-    T_K: 298.15
-  dg: 1.81
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+    form: Hpc_Pa_m3_mol
+    value: 51880.0
+    T_K: 300.05
+    rel_sigma: 0.0543
+    compiler_rel_sigma: 0.2
+    dlnH_dinvT_K: -3608.0
+  dg: 1.847
+  sigma: 0.119
+  used: false
+  reason: Not used. The paper's own temperature fit fails for this compound (standard error above 10%, with an implausible
+    slope); the authors say results were not acceptable for a few compounds.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hansen1993determination.csv.
+  exclusion: physical
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -126,23 +132,22 @@ determinations:
     date: '2026-12-29'
   exclusion: duplicate
 consensus:
-  value: 2.322
-  sigma: 1.04
-  method: random_effects_hk
-  birge_ratio: 2.742
-  tau: 0.733
+  value: 2.924
+  sigma: 0.415
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
-  - A
   - B
-  n: 2
+  n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists 2.93 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them read
-  in the original paper. They range from 1.81 to 2.92 kcal/mol. The combined value is 2.32 ± 1.04 kcal/mol. FreeSolv's
-  value is kept until an original paper is read.
+rationale: FreeSolv lists 2.93 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  none of them read in the original paper. The combined value is 2.92 ± 0.41 kcal/mol. FreeSolv's value is kept
+  until an original paper is read.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

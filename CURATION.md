@@ -52,7 +52,7 @@ correctly cited original data by three to one. We checked our process against ea
 | "Good agreement with the literature" taken as proof | Agreement with FreeSolv is not evidence. Method bias is judged against other laboratories | In place |
 | Data judged by a trend within a chemical series | Trends may prompt a second look but never decide a value | In place |
 | Direct, indirect and calculated values mixed together | Evidence is ranked in tiers; calculated values are never used | In place |
-| Poorly documented experiments | Each paper that was read is rated for temperature control, purity, replicates, equilibrium, losses and independence | In progress |
+| Poorly documented experiments | Papers that were read are rated from 1 (well documented) to 4 for temperature control, purity, water, precision, equilibrium, losses, concentration and independence, in `curation/source_quality.csv`. The rating is a guide for reviewers; it does not set weights | 28 papers rated; the December 2026 batch is still to be rated |
 | Very insoluble compounds, where solubilities can be wrong by orders of magnitude | Vapor pressure/solubility values get a larger uncertainty and cannot justify a change unless read in the paper | Partly in place: no separate rule for the least soluble compounds yet |
 | Incomplete searches | The compilation is supplemented by separate literature searches | In progress |
 

@@ -36,26 +36,30 @@ determinations:
     note: See extractions/buttery1971considerations.csv.
 - id: d2
   source: karl2003dynamic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 393
   method: direct_partition
   tier: A
-  reported: Hscp = 1.4E-01 mol/(m3 Pa) at 298.15 K
+  reported: H = 14.5 M/atm at 25 C, error 12% (dynamic stripping with PTR-MS)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.14
+    form: Hpc_atm_m3_mol
+    value: 6.897e-05
     T_K: 298.15
-  dg: -3.466
-  sigma: 0.15
+    rel_sigma: 0.12
+    compiler_rel_sigma: 0.3
+  dg: -3.479
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. A 30% floor is used because the butanone value, the test compound of the paper, is
+    about half that of most laboratories.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/karl2003dynamic.csv.
 - id: d3
   source: meynier2003partition
   via: sander2023compilation
@@ -79,11 +83,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.903
-  sigma: 0.444
+  value: -3.907
+  sigma: 0.44
   method: random_effects_hk
-  birge_ratio: 3.285
-  tau: 0.531
+  birge_ratio: 3.27
+  tau: 0.526
   method_split: null
   floors_applied: []
   tiers:
@@ -91,10 +95,10 @@ consensus:
   n: 3
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.68 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
-  in the original paper (Buttery 1971). They range from -4.57 to -3.47 kcal/mol. The combined value is -3.90 ± 0.44
-  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers read so far
-  do not support a change.
+rationale: FreeSolv lists -3.68 kcal/mol with a placeholder uncertainty. 3 measurements were used, 2 of them read
+  in the original paper (Buttery 1971, Karl 2003). They range from -4.57 to -3.48 kcal/mol. The combined value is
+  -3.91 ± 0.44 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the papers
+  read so far do not support a change.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
