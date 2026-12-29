@@ -11,53 +11,50 @@ freesolv:
 determinations:
 - id: d1
   source: du2017volatility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, pp. 4-5
   method: direct_partition
   tier: A
-  reported: Hscp = 3.3E+03 mol/(m3 Pa) at 298.15 K
+  reported: Henry constant 17 Pa (mole fraction basis) at 40 C, 1.0 mol/kg
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3300.0
-    T_K: 298.15
-  dg: -9.431
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+    form: Hpx_atm
+    value: 0.0001678
+    T_K: 313.15
+    compiler_rel_sigma: 0.1
+  dg: -10.3
+  sigma: 0.474
+  used: false
+  reason: Not used until corrected to 25 C. Infrared measurement of the vapor over a solution at 40 C only. Sander
+    (2023) lists the 40 C number as a 25 C value. No temperature slope is available to correct it to 25 C. The vapor
+    pressure was only a few times the detection limit.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-29'
-consensus:
-  value: -9.431
-  sigma: 0.4
-  method: single
-  birge_ratio: null
-  tau: null
-  method_split: null
-  floors_applied:
-  - single_determination
-  tiers:
-  - A
-  n: 1
-decision: pending_primary
+    note: See extractions/du2017volatility.csv.
+  exclusion: pending
+consensus: null
+decision: insufficient_data
 flags: []
-rationale: 'FreeSolv lists -9.63 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -9.43 ± 0.40 kcal/mol. FreeSolv''s value is kept until an original
-  paper is read. Papers to read next: Du 2017 (10.1016/J.IJGGC.2017.01.001). The values found so far agree with
-  FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -9.63 kcal/mol with a placeholder uncertainty. No measured value that can be used was
+  found in the papers read so far or in Sander (2023), so FreeSolv's value is kept. The only measurement found,
+  Du (2017), was made at 40 °C, and no temperature dependence is available to correct it to 25 °C. A rough correction
+  with a typical entropy gives about −10.3 ± 0.5. Sander (2023) lists the 40 °C number as a 25 °C value. A measured
+  enthalpy of hydration would settle this.
 explanation:
   freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. We
     have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
     one.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Du 2017 (10.1016/J.IJGGC.2017.01.001).
-    The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  assessment: No measured value that can be used was found in the papers read so far or in Sander (2023), so FreeSolv's
+    value is kept. The only measurement found, Du (2017), was made at 40 °C, and no temperature dependence is available
+    to correct it to 25 °C. A rough correction with a typical entropy gives about −10.3 ± 0.5. Sander (2023) lists
+    the 40 °C number as a 25 °C value. A measured enthalpy of hydration would settle this.
   evidence_heading: What we have found so far
-  evidence: 'The values found so far give −9.43 ± 0.40. Seen only in a compilation: Du 2017 (−9.43, gas-water partition).'
+  evidence: 'No measured value could be used. Set aside: Du 2017 (−10.30, an unresolved question).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

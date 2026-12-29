@@ -125,6 +125,31 @@ determinations:
     note: See extractions/thermoml2020.csv.
   exclusion: pending
 - id: d5
+  source: wieland2015temperature
+  via: null
+  location: Table 2, p. 75
+  method: direct_partition
+  tier: A
+  reported: HLC = 0.17 +/- 0.02 mol/(m3 Pa) at 25 C (95% standard deviation)
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.17
+    T_K: 298.15
+    rel_sigma: 0.06
+  dg: -3.581
+  sigma: 0.036
+  used: false
+  reason: Not used without a hydration constant. Gas stripping with mass spectrometry. The value includes the hydrate.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/wieland2015temperature.csv.
+  exclusion: pending
+- id: d6
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -150,28 +175,6 @@ determinations:
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
   exclusion: pending
-- id: d6
-  source: wieland2015temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.7E-01 mol/(m3 Pa) at 298.15 K, temperature slope 5600 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.17
-    T_K: 298.15
-  dg: -3.581
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d7
   source: marin1999volatile
   via: sander2023compilation
@@ -327,26 +330,26 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.459
-  sigma: 0.081
+  value: -3.442
+  sigma: 0.093
   method: random_effects_hk
-  birge_ratio: 1.185
-  tau: 0.115
+  birge_ratio: 1.246
+  tau: 0.134
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 8
+  n: 7
 decision: pending_primary
 flags:
 - hydrates
-rationale: 'FreeSolv lists -3.50 kcal/mol with a placeholder uncertainty. 8 measurements were used, none of them
-  read in the original paper. They range from -3.81 to -3.06 kcal/mol. The combined value is -3.46 ± 0.08 kcal/mol.
+rationale: 'FreeSolv lists -3.50 kcal/mol with a placeholder uncertainty. 7 measurements were used, none of them
+  read in the original paper. They range from -3.81 to -3.06 kcal/mol. The combined value is -3.44 ± 0.09 kcal/mol.
   This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
   FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next: Benkelberg
   1995 (10.1007/BF01099916), Betterton 1988 (10.1021/ES00177A004), Guitart 1989 (10.1016/S0378-4347(00)82845-5),
   Marin 1999 (10.1021/JF990470G), Mazza 1980 (10.1111/J.1365-2621.1980.TB00916.X), Snider 1985 (10.1029/JD090iD02p03797),
-  Vitenberg 1974 (10.1007/BF02269053), Wieland 2015 (10.1016/J.IJMS.2015.07.015).'
+  Vitenberg 1974 (10.1007/BF02269053).'
 explanation:
   freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, Abraham 1990 and Cabani 1981, older compilations (matched through Guthrie's
@@ -357,11 +360,11 @@ explanation:
     the molecule FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next:
     Benkelberg 1995 (10.1007/BF01099916), Betterton 1988 (10.1021/ES00177A004), Guitart 1989 (10.1016/S0378-4347(00)82845-5),
     Marin 1999 (10.1021/JF990470G), Mazza 1980 (10.1111/J.1365-2621.1980.TB00916.X), Snider 1985 (10.1029/JD090iD02p03797),
-    Vitenberg 1974 (10.1007/BF02269053), Wieland 2015 (10.1016/J.IJMS.2015.07.015).'
+    Vitenberg 1974 (10.1007/BF02269053).'
   evidence_heading: What we have found so far
-  evidence: 'The values found so far give −3.46 ± 0.08. Seen only in a compilation: Wieland 2015 (−3.58, gas-water
-    partition); Marin 1999 (−3.51, gas-water partition); Benkelberg 1995 (−3.42, gas-water partition); Guitart 1989
-    (−3.06, gas-water partition); and 4 more.'
+  evidence: 'The values found so far give −3.44 ± 0.09. Seen only in a compilation: Marin 1999 (−3.51, gas-water
+    partition); Benkelberg 1995 (−3.42, gas-water partition); Guitart 1989 (−3.06, gas-water partition); Betterton
+    1988 (−3.37, gas-water partition); and 3 more.'
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

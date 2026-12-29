@@ -41,7 +41,7 @@ values.** Proposed values exist only in `curation/`, all records are drafts, and
 |---|---|
 | `molecules/<id>.yaml` | The record for one molecule, and the source of truth: each measurement as printed, its conversion, whether it was used and why, the combined value, the decision and its rationale |
 | `experimental_evidence.json` | All records and sources in one file. Generated: never edit it |
-| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs |
+| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time |
 | `sources.csv`, `source_quality.csv` | Citations and whether each paper was read; quality ratings of papers read |
 | `schema/`, `baseline/` | JSON Schema for the records; reference copy of the original data |
 | `tools/` | Conversion, combination, building and checking code |
@@ -81,7 +81,8 @@ its inputs or the rules, not the YAML file.
 6. Watch for species: ionized acids and amines, and aldehydes that form hydrates in water, don't match the drawn molecule.
 7. Keep excluded measurements in the record, with the reason. **Every proposed change must also explain why and how FreeSolv went
    wrong**, in `curation/extractions/freesolv_diagnosis.csv`, marked `shown`, `likely` or `unknown`.
-8. Every number copied from a paper needs a second, independent reading.
+8. Every number copied from a paper needs a second, independent reading. Add the paper to `second_readings.csv` only after
+   the two readings have been compared; until then its records say the second reading is pending.
 9. Don't mark a record as reviewed. Only a person can.
 10. Don't change calculated values, structures, compound IDs or existing field names as part of the experimental audit.
 11. When database values are changed, update `.txt`, `.json` and `.pickle` together, and log each change with the old and new

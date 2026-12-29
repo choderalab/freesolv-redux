@@ -60,6 +60,13 @@ Guitart 1989 ([10.1016/S0378-4347(00)82845-5](https://doi.org/10.1016/S0378-4347
 ([10.1016/0378-3812(82)80023-X](https://doi.org/10.1016/0378-3812(82)80023-X)) and Khan 1992
 ([10.1016/0021-8502(92)90556-B](https://doi.org/10.1016/0021-8502(92)90556-B)). Newer issues of the same journals open.
 
+MSK also has no access to these two *Chemosphere* papers (checked 2026-12-29):
+
+- Sagebiel 1992, [10.1016/0045-6535(92)90017-L](https://doi.org/10.1016/0045-6535(92)90017-L): 2-methoxyphenol and two
+  other methoxyphenols. The abstract gives no values.
+- Santl 1994, [10.1016/0045-6535(94)90388-3](https://doi.org/10.1016/0045-6535(94)90388-3): three chlorinated dioxins.
+  The abstract gives values for two of them, which are used; 1,2,4-trichlorodibenzo-p-dioxin still needs the paper.
+
 ## Not yet tried
 
 Springer Nature papers are not listed as missing. Its site returned errors on 2026-12-28 and will be retried.
@@ -80,4 +87,5 @@ and Christie 1967.
 Later on 2026-12-28 J. D. Chodera also supplied Hovorka 2019, Zhou 1990, Ji 2007 and the USGS review by Pontolillo and
 Eganhouse (2001). Ryu 1999, Karl 2003, Kim 2014, van Ruth 2002, Hansen 1993, Hawthorne 1985, Hovorka 2002, Ondo 2007 and
 Souchon 2004 came through institutional access, as did Brunner 1990, Dunnivant 1988 (*Environ. Sci. Technol.*), Ji 2008,
-Benes 1999, Falabella 2006, Ioffe 1984 and Richon 1985. Park 1997, Tremp 1993 and Watanabe 1993 are open copies.
+Benes 1999, Falabella 2006, Ioffe 1984 and Richon 1985, and on 2026-12-29 Hauff 1998, Du 2017, Zheng 1997, Bakierowska
+2003, Bruneel 2016 and Wieland 2015 (open access). Park 1997, Tremp 1993 and Watanabe 1993 are open copies.

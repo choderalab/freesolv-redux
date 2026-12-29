@@ -10,6 +10,57 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: wieland2015temperature
+  via: null
+  location: Table 2, p. 75
+  method: direct_partition
+  tier: A
+  reported: HLC = 5.4 +/- 0.8 mol/(m3 Pa) at 25 C (95% standard deviation), double cell
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 5.4
+    T_K: 298.15
+    rel_sigma: 0.0756
+  dg: -5.63
+  sigma: 0.045
+  used: false
+  reason: 'Not used. Gas stripping with mass spectrometry. Not used: the authors say the double cell took over 15
+    hours for this compound, its concentration changed, and the triple cell is more accurate.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/wieland2015temperature.csv.
+  exclusion: physical
+- id: d2
+  source: wieland2015temperature
+  via: null
+  location: Table 2, p. 75
+  method: direct_partition
+  tier: A
+  reported: HLC = 9 +/- 1 mol/(m3 Pa) at 25 C (95% standard deviation), triple cell
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 9.0
+    T_K: 298.15
+    rel_sigma: 0.0567
+  dg: -5.932
+  sigma: 0.034
+  used: true
+  reason: Read in the paper. Gas stripping with mass spectrometry. Triple cell, which the authors recommend for
+    this compound.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/wieland2015temperature.csv.
+- id: d3
   source: mcfall2020water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,29 +82,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
-  source: wieland2015temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 9.0E+00 mol/(m3 Pa) at 298.15 K, temperature slope 7900 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 9.0
-    T_K: 298.15
-  dg: -5.932
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
+- id: d4
   source: sagebiel1992comparison
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -77,34 +106,30 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -5.909
-  sigma: 0.138
+  value: -5.919
+  sigma: 0.104
   method: random_effects_hk
-  birge_ratio: 0.12
+  birge_ratio: 0.158
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 3
-decision: pending_primary
+decision: confirmed
 flags:
 - ionizable
-rationale: 'FreeSolv lists -5.94 kcal/mol. 3 measurements were used, none of them read in the original paper. They
-  range from -5.93 to -5.89 kcal/mol. The combined value is -5.91 ± 0.14 kcal/mol. FreeSolv''s value is kept until
-  an original paper is read. Papers to read next: McFall 2020 (10.1021/ACS.EST.9B06443), Sagebiel 1992 (10.1016/0045-6535(92)90017-L),
-  Wieland 2015 (10.1016/J.IJMS.2015.07.015). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -5.94 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Wieland
+  2015). They range from -5.93 to -5.89 kcal/mol. The combined value is -5.92 ± 0.10 kcal/mol.
 explanation:
   freesolv_origin: FreeSolv cites the SAMPL4 set (Guthrie 2014), which collected values from the literature. The
     measurement by Sagebiel 1992 gave nearly the same number, so FreeSolv's value may go back to it. The listed
     uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: McFall 2020 (10.1021/ACS.EST.9B06443),
-    Sagebiel 1992 (10.1016/0045-6535(92)90017-L), Wieland 2015 (10.1016/J.IJMS.2015.07.015). The values found so
-    far agree with FreeSolv within 0.2 kcal/mol.'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −5.91 ± 0.14. Seen only in a compilation: McFall 2020 (−5.91, gas-water
-    partition); Wieland 2015 (−5.93, gas-water partition); Sagebiel 1992 (−5.89, gas-water partition).'
+  assessment_heading: Why the value is kept
+  assessment: The combined evidence, −5.92 ± 0.10, is 0.02 kcal/mol from FreeSolv's value, so the value is kept.
+  evidence_heading: What supports FreeSolv's value
+  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Wieland 2015 (−5.93, gas-water partition). Also used,
+    but seen only in a compilation: McFall 2020 (−5.91, gas-water partition); Sagebiel 1992 (−5.89, gas-water partition).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

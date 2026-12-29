@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: du2017volatility
+  via: null
+  location: Table 1, pp. 4-5
+  method: direct_partition
+  tier: A
+  reported: Henry constant 10963 Pa (mole fraction basis) at 40 C, 0.1 mol/kg
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.1082
+    T_K: 313.15
+    compiler_rel_sigma: 0.1
+    dlnH_dinvT_K: 9150.0
+  dg: -6.458
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Infrared measurement of the vapor over a solution at 40 C only. Sander (2023) lists
+    the 40 C number as a 25 C value. Corrected to 25 C with the median of 2 listed slopes (9150 K).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/du2017volatility.csv.
+- id: d2
   source: guthrie1991distant
   via: null
   location: Table 7, p. 1900
@@ -34,28 +60,6 @@ determinations:
     date: '2026-12-28'
     note: See extractions/guthrie1991distant.csv.
   exclusion: pending
-- id: d2
-  source: du2017volatility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 5.0E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.0
-    T_K: 298.15
-  dg: -5.584
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d3
   source: leng2015temperature
   via: sander2023compilation
@@ -79,33 +83,31 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -5.843
-  sigma: 0.477
+  value: -6.295
+  sigma: 0.325
   method: random_effects_hk
-  birge_ratio: 2.036
-  tau: 0.32
+  birge_ratio: 1.514
+  tau: 0.188
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: 'FreeSolv lists -6.32 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -6.10 to -5.58 kcal/mol. The combined value is -5.84 ± 0.48 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Du 2017 (10.1016/J.IJGGC.2017.01.001),
-  Leng 2015 (10.1021/ACS.JPCA.5B05174).'
+rationale: FreeSolv lists -6.32 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Du 2017). They range from -6.46 to -6.10 kcal/mol. The combined value is -6.29 ± 0.33 kcal/mol.
 explanation:
   freesolv_origin: FreeSolv cites Rizzo et al. (2006), a solvation-model paper that reused published values. The
     same number is in Abraham 1994, an older compilation (matched through Guthrie's database). We have not found
     the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one.
-  assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Du 2017 (10.1016/J.IJGGC.2017.01.001),
-    Leng 2015 (10.1021/ACS.JPCA.5B05174).'
-  evidence_heading: What we have found so far
-  evidence: 'The values found so far give −5.84 ± 0.48. Seen only in a compilation: Du 2017 (−5.58, gas-water partition);
-    Leng 2015 (−6.10, gas-water partition).'
+  assessment_heading: Why the value is kept
+  assessment: The combined evidence, −6.29 ± 0.33, is 0.03 kcal/mol from FreeSolv's value, so the value is kept
+    and only its uncertainty changes.
+  evidence_heading: What supports FreeSolv's value
+  evidence: 'Papers we read, within 0.2 kcal/mol of FreeSolv: Du 2017 (−6.46, gas-water partition). Also used, but
+    seen only in a compilation: Leng 2015 (−6.10, gas-water partition).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

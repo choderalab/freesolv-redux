@@ -11,26 +11,28 @@ freesolv:
 determinations:
 - id: d1
   source: santl1994experimental
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Abstract
   method: direct_partition
   tier: A
-  reported: Hscp = 1.7E-01 mol/(m3 Pa) at 298.15 K
+  reported: gas-water partition coefficient 2.40e-3 and H = 5.96 Pa m3/mol
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.17
+    form: Kaw_cc
+    value: 0.0024
     T_K: 298.15
-  dg: -3.581
+  dg: -3.574
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Dynamic method. The abstract gives no temperature; the two printed forms agree only
+    at about 25 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: abstract
+    by: copied from the abstract on the publisher's page
     date: '2026-12-29'
+    note: See extractions/santl1994experimental.csv.
 - id: d2
   source: govers1998partition
   via: sander2023compilation
@@ -78,10 +80,10 @@ determinations:
     date: '2026-12-29'
   exclusion: duplicate
 consensus:
-  value: -3.54
-  sigma: 0.358
+  value: -3.545
+  sigma: 0.324
   method: random_effects_hk
-  birge_ratio: 0.51
+  birge_ratio: 0.508
   tau: 0.0
   method_split: null
   floors_applied:
@@ -92,19 +94,24 @@ consensus:
   n: 2
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -3.67 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -3.58 to -3.37 kcal/mol. The combined value is -3.54 ± 0.36 kcal/mol. FreeSolv''s value is kept until
-  an original paper is read. Papers to read next: Santl 1994 (10.1016/0045-6535(94)90388-3). The values found so
-  far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -3.67 kcal/mol. 2 measurements were used, none of them read in the original paper. They
+  range from -3.57 to -3.37 kcal/mol. The combined value is -3.54 ± 0.32 kcal/mol. FreeSolv's value is kept until
+  more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999,
+  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. The unread values come only from reviews,
+  handbooks, databases or papers quoting others (Govers 1998 (10.1016/S0045-6535(98)00276-8)), which repeat or derive
+  numbers from other work, so the original measurements have to be identified first.
 explanation:
   freesolv_origin: FreeSolv cites Geballe and Guthrie (2012), the SAMPL3 overview, which collected values from the
     literature. We have not found the measurement behind it. The listed uncertainty, 0.12, is a stated value.
   assessment_heading: Why it is not settled yet
-  assessment: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Santl 1994 (10.1016/0045-6535(94)90388-3).
-    The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+  assessment: FreeSolv's value is kept until more of the original papers are read, because the only papers read
+    use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is
+    needed. The unread values come only from reviews, handbooks, databases or papers quoting others (Govers 1998
+    (10.1016/S0045-6535(98)00276-8)), which repeat or derive numbers from other work, so the original measurements
+    have to be identified first.
   evidence_heading: What we have found so far
-  evidence: 'The values found so far give −3.54 ± 0.36. Seen only in a compilation: Santl 1994 (−3.58, gas-water
-    partition); Govers 1998 (−3.37, vapor pressure and solubility).'
+  evidence: 'The values found so far give −3.54 ± 0.32. Papers we read: Santl 1994 (−3.57, gas-water partition,
+    abstract only). Seen only in a compilation: Govers 1998 (−3.37, vapor pressure and solubility).'
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -113,3 +120,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
+  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

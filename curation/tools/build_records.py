@@ -215,6 +215,8 @@ def main(folder: str) -> None:
     with open(CUR / "extractions/freesolv_matches.csv", newline="") as f:
         for r in csv.DictReader(f):
             read.setdefault(r["mobley_id"], []).append(r)
+    with open(CUR / "extractions/second_readings.csv", newline="") as f:  # papers whose numbers were read a second time, independently
+        SECOND = {r["source"]: r["second_reading_date"] for r in csv.DictReader(f)}
     notes = {}
     with open(CUR / "extractions/sander2023_notes.csv", newline="") as f:
         for r in csv.DictReader(f):
@@ -256,8 +258,8 @@ def main(folder: str) -> None:
                     method="dg_solution" if inputs["kind"] == "dg" else {"A": "direct_partition", "B": "vp_solubility"}.get(r["tier"], "other_cycle"), tier=r["tier"],
                     reported=r["reported"], inputs=inputs, dg=0.0, sigma=1.0, used=use == "y",
                     reason=f"{reason} {r['note']}".strip(), duplicate_of=None,
-                    verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if tml else "compilation" if quoted == "welke1998sorption" else "primary",
-                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file" if tml else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "two independent readings (AI agents)", date="2026-12-28",
+                    verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if tml else "compilation" if quoted == "welke1998sorption" else "abstract" if r["location"] == "Abstract" else "primary",
+                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file" if tml else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "copied from the abstract on the publisher's page" if r["location"] == "Abstract" else "two independent readings (AI agents)" if r["source"] in SECOND or quoted else "one reading (AI agent); second reading pending", date=SECOND.get(r["source"], "2026-12-29" if r["source"] in ("santl1994experimental",) else "2026-12-28"),
                                       note="See the papers named in the reported value." if gut else "See extractions/thermoml2020.csv." if tml else f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
                 d["exclusion"] = use if use in ("physical", "estimate") else "pending"
