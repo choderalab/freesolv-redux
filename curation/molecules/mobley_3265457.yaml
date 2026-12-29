@@ -11,29 +11,32 @@ freesolv:
 determinations:
 - id: d1
   source: lei1999temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  via: null
+  location: Table 3, p. 201
   method: vp_solubility
   tier: B
-  reported: Hscp = 9.1E+01 mol/(m3 Pa) at 298.15 K
+  reported: PL = 0.079 Pa (measured there), CL = 7.45 mol/m3 (from Varhanickova 1995), H = 0.011 Pa m3/mol at 298.15
+    K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 91.0
+    form: Hpc_Pa_m3_mol
+    value: 0.011
     T_K: 298.15
   dg: -7.303
   sigma: 0.35
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in the paper. Vapor pressure by gas chromatography against octadecane, divided by a solubility from
+    another paper; both for the supercooled liquid.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/lei1999temperature.csv.
 consensus:
   value: -7.303
-  sigma: 0.415
+  sigma: 0.403
   method: single
   birge_ratio: null
   tau: null
@@ -46,9 +49,9 @@ consensus:
 decision: pending_primary
 flags:
 - ionizable
-rationale: 'FreeSolv lists -7.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the
-  original paper. The combined value is -7.30 ± 0.41 kcal/mol. FreeSolv''s value is kept until an original paper
-  is read. Papers to read next: Lei 1999 (10.1021/JE9801819).'
+rationale: FreeSolv lists -7.78 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Lei 1999). The combined value is -7.30 ± 0.40 kcal/mol. FreeSolv's value is kept until more of the original
+  papers are read, because a change would rest on one indirect measurement.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -57,3 +60,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

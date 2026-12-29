@@ -85,6 +85,7 @@ correctly cited original data by three to one. We checked our process against ea
   pressure or both, for example methyl trifluoroacetate in Guthrie (1976).
 - **Papers that quote rather than measure.** Compilations sometimes list a paper as the source of a measurement when it took
   the number from elsewhere, for example Bagno et al. (1991). These are not counted.
+- **Estimates listed as measurements.** Hwang et al. (1992) call their values accurate to an order of magnitude. Not counted.
 - **Wrong isomer in a compilation.** Sander files the iso-pentyl alcohol of Kaneko et al. (1994) under 2-methyl-1-butanol.
 - **Seawater or saline.** Values in seawater are not used. Values in 0.3 M salt are used, with a note.
 

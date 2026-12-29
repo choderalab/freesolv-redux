@@ -106,6 +106,7 @@ SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or 
 }
 
 NOT_MEASURED = {  # listed by Sander as measurements or cycles, but read and found to quote others
+    "10.1021/ie00007a022": "Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude accuracy",
     "10.1021/j100154a063": "Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations and measured none",
     "10.5194/acp-21-12141-2021": "Qin et al. (2021), but that paper studied outdoor air particles, and its values for pure water are predictions",
 }
@@ -417,9 +418,13 @@ def main(folder: str) -> None:
                 for k, rows in ps:
                     add_sander("V", k, rows)
                 refresh(rec)
-                mid_ps = statistics.median(d["dg"] for d in dets[start:])
+                once = []  # the same number in several compilations is one value
+                for d in dets[start:]:
+                    if d["dg"] is not None and not any(same_number(x, d) for x in once):
+                        once.append(d)
+                mid_ps = statistics.median(d["dg"] for d in once)
                 if abs(mid_ps - cv["value"]) > 0.5 and abs(mid_ps - fsv) < abs(mid_ps - cv["value"]):
-                    unsupported = (f"{len(ps)} vapor pressure/solubility values (median {mid_ps:.2f}) agree better with FreeSolv "
+                    unsupported = (f"{len(once)} different vapor pressure/solubility values (median {mid_ps:.2f}) agree better with FreeSolv "
                                    "than with the measurements used, and the conflict is not explained")
                     for d in dets[start:]:
                         d.update(used=False, exclusion="pending", reason=d["reason"] + " Not used: kept as a cross-check that conflicts with the measurements used.")

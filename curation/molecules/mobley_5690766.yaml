@@ -54,28 +54,6 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 - id: d3
-  source: hwang1992steam
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 6.7E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 6.7e-05
-    T_K: 298.15
-  dg: 1.064
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d4
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -98,24 +76,28 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: 1.04
-  sigma: 0.296
+  value: 1.032
+  sigma: 0.342
   method: random_effects_hk
-  birge_ratio: 0.058
+  birge_ratio: 0.047
   tau: 0.0
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 4
+  n: 3
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists 1.01 kcal/mol with a placeholder uncertainty. 4 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from 1.01 to 1.06 kcal/mol. The combined value is 1.04
-  ± 0.30 kcal/mol. FreeSolv''s value is kept until an original paper is read. Papers to read next: Hwang 1992 (10.1021/ie00007a022).
-  The values found so far agree with FreeSolv within 0.2 kcal/mol.'
-open_questions: []
+rationale: FreeSolv lists 1.01 kcal/mol with a placeholder uncertainty. 3 vapor pressure/solubility values were
+  used, none of them read in the original paper. They range from 1.01 to 1.05 kcal/mol. The combined value is 1.03
+  ± 0.34 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from reviews,
+  handbooks, databases or papers quoting others (Duchowicz 2020 (10.1016/J.CHERD.2019.12.009), Hine 1975 (10.1021/jo00891a006),
+  Mackay 2006 (10.1201/9781420044393)), which repeat or derive numbers from other work, so the original measurements
+  have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+open_questions:
+- Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
+  accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'

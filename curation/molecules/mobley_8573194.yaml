@@ -183,28 +183,6 @@ determinations:
     date: '2026-12-29'
   exclusion: duplicate
 - id: d8
-  source: hwang1992steam
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.1
-    T_K: 298.15
-  dg: -3.266
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d9
   source: djerki1988solute
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -226,7 +204,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d10
+- id: d9
   source: amoore1978partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -249,10 +227,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.062
-  sigma: 0.248
+  value: -3.033
+  sigma: 0.259
   method: random_effects_hk
-  birge_ratio: 0.376
+  birge_ratio: 0.262
   tau: 0.0
   method_split: null
   floors_applied:
@@ -260,17 +238,18 @@ consensus:
   tiers:
   - A
   - B
-  n: 5
+  n: 4
 decision: pending_primary
 flags:
 - hydrates
-rationale: 'FreeSolv lists -3.18 kcal/mol with a placeholder uncertainty. 5 measurements were used, none of them
-  read in the original paper. They range from -3.27 to -3.00 kcal/mol. The combined value is -3.06 ± 0.25 kcal/mol.
+rationale: 'FreeSolv lists -3.18 kcal/mol with a placeholder uncertainty. 4 measurements were used, none of them
+  read in the original paper. They range from -3.18 to -3.00 kcal/mol. The combined value is -3.03 ± 0.26 kcal/mol.
   This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
   FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next: Amoore 1978
-  (10.1093/chemse/3.1.57), Buttery 1965 (10.1002/JSFA.2740161110), Djerki 1988 (10.1080/01483918808068333), Hwang
-  1992 (10.1021/ie00007a022).'
+  (10.1093/chemse/3.1.57), Buttery 1965 (10.1002/JSFA.2740161110), Djerki 1988 (10.1080/01483918808068333).'
 open_questions:
+- Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
+  accuracy, so it is not counted.
 - Literature values probably include the hydrate. A sourced hydration constant is needed to correct them.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

@@ -148,28 +148,6 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 - id: d7
-  source: hwang1992steam
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 5.0E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.0e-05
-    T_K: 298.15
-  dg: 1.237
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d8
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -191,7 +169,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d9
+- id: d8
   source: irmann1965einfache
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -214,10 +192,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: 0.77
-  sigma: 0.241
+  value: 0.712
+  sigma: 0.248
   method: random_effects_hk
-  birge_ratio: 0.955
+  birge_ratio: 0.824
   tau: 0.0
   method_split: null
   floors_applied:
@@ -225,14 +203,16 @@ consensus:
   tiers:
   - A
   - B
-  n: 6
+  n: 5
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists 0.56 kcal/mol. 6 measurements were used, none of them read in the original paper. They
-  range from 0.55 to 1.26 kcal/mol. The combined value is 0.77 ± 0.24 kcal/mol. 1 value far from the rest was set
-  aside. FreeSolv''s value is kept until an original paper is read. Papers to read next: Hwang 1992 (10.1021/ie00007a022),
-  Ross 1957 (10.1016/0095-8522(57)90054-5).'
-open_questions: []
+rationale: 'FreeSolv lists 0.56 kcal/mol. 5 measurements were used, none of them read in the original paper. They
+  range from 0.55 to 1.26 kcal/mol. The combined value is 0.71 ± 0.25 kcal/mol. 1 value far from the rest was set
+  aside. FreeSolv''s value is kept until an original paper is read. Papers to read next: Ross 1957 (10.1016/0095-8522(57)90054-5).
+  The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+open_questions:
+- Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
+  accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'

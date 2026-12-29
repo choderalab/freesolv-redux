@@ -25,10 +25,11 @@ determinations:
     compiler_rel_sigma: 0.5
   dg: -5.82
   sigma: 0.296
-  used: true
+  used: false
   reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
     coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
-    relative uncertainty is a floor. A later corrigendum changes only a plotted figure.'
+    relative uncertainty is a floor. A later corrigendum changes only a plotted figure. Set aside: it lies far from
+    the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
@@ -36,7 +37,57 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
+  exclusion: pending
 - id: d2
+  source: fendinger1988laboratory
+  via: null
+  location: Table I, p. 1291
+  method: direct_partition
+  tier: A
+  reported: dimensionless Henry constant 3.4e-7 at 23 C (single solute, n = 5)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 3.4e-07
+    T_K: 296.15
+    rel_sigma: 0.147
+  dg: -8.715
+  sigma: 0.105
+  used: true
+  reason: Read in the paper. Wetted-wall column. A second value in the paper, for mixtures, agrees within its error.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/fendinger1988laboratory.csv.
+- id: d3
+  source: fendinger1989comparison
+  via: null
+  location: Table I, p. 1530
+  method: direct_partition
+  tier: A
+  reported: dimensionless Henry constant 4.0e-7 (fog cyclone) at 22 to 24 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 4.0e-07
+    T_K: 296.15
+    rel_sigma: 0.3
+  dg: -8.62
+  sigma: 0.186
+  used: true
+  reason: Read in the paper. Fog chamber; the other sampling point and the wetted-wall column agree. Two runs, no
+    SD printed.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/fendinger1989comparison.csv.
+- id: d4
   source: gautier2003henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -50,80 +101,110 @@ determinations:
     T_K: 298.15
   dg: -7.558
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
-  source: fendinger1989comparison
+  exclusion: pending
+- id: d5
+  source: mackay2006handbook
   via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 9.0E+02 mol/(m3 Pa) at 298.15 K
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 4.5E+02 mol/(m3 Pa) at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
-    value: 900.0
+    value: 450.0
     T_K: 298.15
-  dg: -8.661
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  dg: -8.25
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d4
-  source: fendinger1988laboratory
+  exclusion: pending
+- id: d6
+  source: suntio1988critical
   via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.2E+03 mol/(m3 Pa) at 298.15 K
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.6E+02 mol/(m3 Pa) at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
-    value: 1200.0
+    value: 160.0
     T_K: 298.15
-  dg: -8.831
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  dg: -7.638
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
+- id: d7
+  source: glotfelty1987pesticides
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.1E+02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 310.0
+    T_K: 298.15
+  dg: -8.029
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -7.738
-  sigma: 0.822
+  value: -8.692
+  sigma: 0.168
   method: random_effects_hk
-  birge_ratio: 5.61
-  tau: 1.103
+  birge_ratio: 0.445
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  - C
-  n: 4
+  n: 2
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -8.21 kcal/mol. 4 measurements were used, 1 of them read in the original paper (Chao
-  2017). They range from -8.83 to -5.82 kcal/mol. The combined value is -7.74 ± 0.82 kcal/mol. FreeSolv''s value
-  is kept until more of the original papers are read, because the only papers read use methods with a known bias
-  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers to read next: Fendinger
-  1988 (10.1021/ES00176A007), Fendinger 1989 (10.1021/ES00070A013), Gautier 2003 (10.1016/S1352-2310(03)00155-9).'
-open_questions: []
+rationale: FreeSolv lists -8.21 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Fendinger
+  1988, Fendinger 1989). They range from -8.71 to -8.62 kcal/mol. The combined value is -8.69 ± 0.17 kcal/mol. 1
+  value far from the rest was set aside. FreeSolv's value is kept until more of the original papers are read, because
+  3 different vapor pressure/solubility values (median -8.03) agree better with FreeSolv than with the measurements
+  used, and the conflict is not explained.
+open_questions:
+- Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
+decision_override: 'FreeSolv''s value is kept: 3 different vapor pressure/solubility values (median -8.03) agree
+  better with FreeSolv than with the measurements used, and the conflict is not explained.'

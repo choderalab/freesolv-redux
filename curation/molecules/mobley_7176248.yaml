@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: fendinger1989comparison
+  via: null
+  location: Table I, p. 1530
+  method: direct_partition
+  tier: A
+  reported: dimensionless Henry constant 1.9e-3 (fog drain) at 22 to 24 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0019
+    T_K: 296.15
+    rel_sigma: 0.263
+  dg: -3.638
+  sigma: 0.166
+  used: true
+  reason: Read in the paper. Fog chamber; the other sampling point and the wetted-wall column agree.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/fendinger1989comparison.csv.
+- id: d2
   source: rice1997henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +55,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d2
+- id: d3
   source: watanabe1993relationship
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -53,47 +77,21 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
-- id: d3
-  source: fendinger1989comparison
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.9E-01 and 1.7E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.18
-    T_K: 298.15
-  dg: -3.615
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read. Geometric mean of several entries from
-    the same paper.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 consensus:
-  value: -3.809
-  sigma: 0.527
+  value: -3.816
+  sigma: 0.523
   method: random_effects_hk
-  birge_ratio: 3.828
-  tau: 0.666
+  birge_ratio: 3.822
+  tau: 0.647
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 3
-decision: pending_primary
+decision: revised_within_uncertainty
 flags: []
-rationale: 'FreeSolv lists -3.25 kcal/mol. 3 measurements were used, none of them read in the original paper. They
-  range from -4.58 to -3.24 kcal/mol. The combined value is -3.81 ± 0.53 kcal/mol. FreeSolv''s value is kept until
-  an original paper is read. Papers to read next: Fendinger 1989 (10.1021/ES00070A013), Rice 1997 (10.1021/JF960834U),
-  Watanabe 1993 (10.1584/jpestics.18.3_201). The values found so far differ from FreeSolv by 0.56 kcal/mol, so this
-  one deserves priority.'
+rationale: FreeSolv lists -3.25 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Fendinger
+  1989). They range from -4.58 to -3.24 kcal/mol. The combined value is -3.82 ± 0.52 kcal/mol.
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
