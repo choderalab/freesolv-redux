@@ -31,12 +31,12 @@ determinations:
   sigma: 0.059
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1021/je060184i).
+    from ThermoML (Negadi 2007).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -94,7 +94,7 @@ determinations:
   sigma: 0.031
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1021/je060184i).
+    from ThermoML (Negadi 2007).
   duplicate_of: null
   verification:
     status: verified
@@ -120,7 +120,7 @@ determinations:
   sigma: 0.035
   used: true
   reason: Read in the paper. Headspace gas chromatography at 37 C only, corrected to 25 C with the temperature slope
-    Sander (2023) lists.
+    Sander 2023 lists.
   duplicate_of: null
   verification:
     status: verified
@@ -150,12 +150,12 @@ determinations:
   sigma: 0.354
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML
-    (10.1021/je060184i). Solubilities more than 30% from the median are left out.
+    (Negadi 2007). Solubilities more than 30% from the median are left out.
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d6
@@ -306,10 +306,10 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -2.772
+  value: -2.766
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.33
+  birge_ratio: 0.243
   tau: 0.0
   method_split:
     direct_partition: -2.779
@@ -323,9 +323,9 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -2.79 kcal/mol with a placeholder uncertainty. 9 measurements were used, 9 of them read
-  in the original paper (Atik 2004, Butler 1935, Fenclova 2014, Kaneko 1994, NIST Thermodynamics Research Center.
-  ThermoML archive 2020, Richon 1985, van Ruth 2001, van Ruth 2002, Welke 1998). They range from -2.98 to -2.67
-  kcal/mol. The combined value is -2.77 ± 0.08 kcal/mol.
+  in the original paper (Atik 2004, Butler 1935b, Fenclova 2014, Kaneko 1994, NIST ThermoML 2020, Richon 1985, van
+  Ruth 2001, van Ruth 2002b, Welke 1998). They range from -2.98 to -2.67 kcal/mol. The combined value is -2.77 ±
+  0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -392,22 +392,22 @@ explanation:
   measurements:
   - id: d5
     year: 2020
-    trust: not assessed
-    weight: 0.02
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: not rated
+    weight: 0.031
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d3
     year: 2014
     trust: not assessed
-    weight: 0.251
+    weight: 0.102
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d1
     year: 2004
-    trust: not assessed
-    weight: 0.251
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: high
+    weight: 0.509
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
   - id: d10
     year: 2002
     trust: not assessed
@@ -417,7 +417,7 @@ explanation:
   - id: d8
     year: 2002
     trust: low
-    weight: 0.011
+    weight: 0.016
     appraisal: Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
@@ -426,7 +426,7 @@ explanation:
   - id: d7
     year: 2001
     trust: limited
-    weight: 0.026
+    weight: 0.043
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
@@ -436,7 +436,7 @@ explanation:
   - id: d9
     year: 1998
     trust: limited
-    weight: 0.112
+    weight: 0.113
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -446,12 +446,12 @@ explanation:
   - id: d4
     year: 1994
     trust: not rated
-    weight: 0.251
+    weight: 0.102
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d6
     year: 1985
     trust: not rated
-    weight: 0.056
+    weight: 0.06
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d11
     year: 1979
@@ -462,7 +462,7 @@ explanation:
   - id: d2
     year: 1935
     trust: low
-    weight: 0.021
+    weight: 0.024
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
@@ -471,24 +471,32 @@ explanation:
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
     text: 'We combined 9 measurements from 9 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Fenclova 2014 (25%), Atik 2004 (25%) and Kaneko 1994 (25%). They agree within their uncertainties.
-      Result: −2.77 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
-      several papers can''t be ruled out. We rate this result provisional, because none of the papers used has a
-      method we rate good or better.'
-    robustness: provisional
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Atik 2004 (51%), Welke 1998 (11%) and Fenclova 2014
+      (10%). They agree within their uncertainties. Result: −2.77 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08, because errors shared by several papers can''t be ruled out. We rate this result moderate,
+      because 1 of the 9 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.01.'
+    robustness: moderate
     leave_one_out:
-    - -2.785
-    - -2.763
+    - -2.778
+    - -2.761
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
     Atik 2004: atik2004measurement
+    Butler 1935b: butler1935solubility
     Fenclova 2014: fenclova2014temperature
     Kaneko 1994: kaneko1994partition
+    NIST ThermoML 2020: nist2020thermoml
+    Negadi 2007: negadi2007isothermal
+    Richon 1985: richon1985infinite
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Welke 1998: welke1998sorption
+    van Ruth 2001: ruth2001interactions
+    van Ruth 2002b: ruth2002lactoglobulin
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

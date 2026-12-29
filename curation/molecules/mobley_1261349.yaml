@@ -111,12 +111,12 @@ determinations:
   sigma: 0.6
   used: false
   reason: Guthrie marks it measured, but the paper was not read and it is not known whether it reports a new measurement
-    or literature data. A 1971 abstract by the same authors (Chemischer Informationsdienst, doi 10.1002/chin.197147006)
-    is titled "solubility of tetraalkyl carbon, silicon, germanium and tin compounds in mixtures of water with organic
+    or literature data. A 1971 abstract by the same authors (Chemischer Informationsdienst, doi de Ligny 1971) is
+    titled "solubility of tetraalkyl carbon, silicon, germanium and tin compounds in mixtures of water with organic
     solvents", which suggests new solubility measurements, but it is not confirmed that this abstract covers the
-    Recl. Trav. Chim. paper. Their 1972 Chem. Eng. Sci. paper (doi 10.1016/0009-2509(72)85075-9) uses literature
-    data only. The tier is entered as D only because the schema needs a tier; sources.csv leaves it unassigned until
-    the method is read. Input is 1.57e6/760 atm/M (hand conversion).
+    Recl. Trav. Chim. paper. Their 1972 Chem. Eng. Sci. paper (doi De Ligny 1972) uses literature data only. The
+    tier is entered as D only because the schema needs a tier; sources.csv leaves it unassigned until the method
+    is read. Input is 1.57e6/760 atm/M (hand conversion).
   duplicate_of: null
   verification:
     status: unverified
@@ -137,9 +137,9 @@ determinations:
   dg: 2.51
   sigma: 0.6
   used: false
-  reason: Compilation (log K_w = -1.84, dG 2.51, the value FreeSolv's source Rizzo et al. 2006 lists); its primary
-    source was not traced. Tier D is used only when no tier A-C value exists. Category superseded, as in the other
-    records that cite this compilation.
+  reason: Compilation (log K_w = -1.84, dG 2.51, the value FreeSolv's source Rizzo 2006 lists); its primary source
+    was not traced. Tier D is used only when no tier A-C value exists. Category superseded, as in the other records
+    that cite this compilation.
   duplicate_of: null
   verification:
     status: unverified
@@ -159,31 +159,31 @@ determinations:
   dg: 2.51
   sigma: 0.6
   used: false
-  reason: FreeSolv's cited source; a compilation that matches Abraham et al. (1990) log K_w -1.84.
+  reason: FreeSolv's cited source; a compilation that matches Abraham 1990 log K_w -1.84.
   duplicate_of: d5
   verification:
     status: unverified
     level: compilation
   exclusion: duplicate
 consensus:
-  value: 2.6
-  sigma: 0.104
+  value: 2.615
+  sigma: 0.125
   method: random_effects_hk
-  birge_ratio: 0.717
+  birge_ratio: 0.552
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 3
-decision: revised_uncertainty
+decision: revised_within_uncertainty
 flags: []
-rationale: 'FreeSolv gives 2.51 +/- 0.60 kcal/mol from Rizzo et al. (2006), which matches the compiled log K_w of
-  Abraham et al. (1990). Three independent gas-solubility measurements exist: Shoor et al. (1969), McAuliffe (1966),
-  and Wetlaufer et al. (1964); they span 2.46-2.64 kcal/mol. The random-effects consensus, 2.60 ± 0.10 kcal/mol,
-  is within 0.04 kcal/mol of FreeSolv, so the audited value is the consensus and the main change is a much smaller
-  uncertainty. Update of 2026-12-28: values from 1 source were read in the paper or its published data table; the
-  combined value is now 2.60 ± 0.10 kcal/mol.'
+rationale: 'FreeSolv gives 2.51 +/- 0.60 kcal/mol from Rizzo 2006, which matches the compiled log K_w of Abraham
+  1990. Three independent gas-solubility measurements exist: Shoor 1969, McAuliffe 1966, and Wetlaufer 1964; they
+  span 2.46-2.64 kcal/mol. The random-effects consensus, 2.62 ± 0.12 kcal/mol, is within 0.04 kcal/mol of FreeSolv,
+  so the audited value is the consensus and the main change is a much smaller uncertainty. Update of 2026-12-28:
+  values from 1 source were read in the paper or its published data table; the combined value is now 2.62 ± 0.12
+  kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -250,23 +250,34 @@ explanation:
   genealogy_summary: The trail ends at Abraham 1987. We found no original experiment, method or measurement conditions
     behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
     error.
-  assessment_heading: Why the value is kept
+  cause: Small refinement; no clear error found
+  cause_confidence: unknown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Small refinement; no clear error found
+    confidence: unknown
+    text: No error was found. The number was passed on through four compilations, and the last one we could trace,
+      Abraham 1987, has not been read. The gas solubility measurements used here average 0.1 kcal/mol higher.
+  - kind: No experiment to check
     confidence: shown
-    text: The combined evidence, 2.60 ± 0.10, is 0.09 kcal/mol from FreeSolv's value, so the value is kept and only
-      its uncertainty changes.
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: The measurements shift it slightly
+    confidence: shown
+    text: '2 of the 3 measurements used are more positive than FreeSolv''s 2.51, and the combined value differs
+      by 0.11 kcal/mol. Methods: McAuliffe 1966, GC solubility. We trust McAuliffe 1966 most: it reports a controlled
+      temperature, solute purity and a check that equilibrium was reached. The others carry more doubt.'
   measurements:
   - id: d1
     year: 1969
     trust: not assessed
-    weight: 0.19
+    weight: 0.143
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d2
     year: 1966
     trust: good
-    weight: 0.619
+    weight: 0.714
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -276,28 +287,30 @@ explanation:
   - id: d3
     year: 1964
     trust: not assessed
-    weight: 0.19
+    weight: 0.143
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are McAuliffe 1966 (62%), Shoor 1969 (19%) and Wetlaufer 1964 (19%). They agree within their
-      uncertainties. Result: 2.60 ± 0.10 kcal/mol. We rate this result provisional, because only one of the papers
-      used was read.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are McAuliffe 1966 (71%), Shoor 1969 (14%) and Wetlaufer
+      1964 (14%). They agree within their uncertainties. Result: 2.62 ± 0.12 kcal/mol. We rate this result provisional,
+      because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - 2.503
-    - 2.632
+    - 2.641
   references:
     Abraham 1987: abraham1987determination
     Abraham 1990: abraham1990thermodynamics
+    De Ligny 1972: deligny1972test
     McAuliffe 1966: mcauliffe1966solubility
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Shoor 1969: shoor1969salting
     Wetlaufer 1964: wetlaufer1964nonpolar
     Wilhelm 1977: wilhelm1977low
+    de Ligny 1971: deligny1971rectrav
 open_questions:
 - 'de Ligny & van der Veen (1971, Recl. Trav. Chim. Pays-Bas 90, 984): does Table 1 report new measurements? A 1971
   abstract by the same authors on tetraalkyl-carbon solubilities in water-solvent mixtures suggests so; the independent

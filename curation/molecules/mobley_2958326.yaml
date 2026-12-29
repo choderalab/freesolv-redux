@@ -58,11 +58,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.533
-  sigma: 0.257
+  value: -3.575
+  sigma: 0.246
   method: random_effects_hk
-  birge_ratio: 1.202
-  tau: 0.111
+  birge_ratio: 0.953
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -72,8 +72,8 @@ decision: revised_uncertainty
 flags:
 - ionizable
 rationale: FreeSolv lists -3.65 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Christie 1967). They range from -3.66 to -3.37 kcal/mol. The combined value is -3.53 ±
-  0.26 kcal/mol.
+  in the original paper (Christie 1967). They range from -3.66 to -3.37 kcal/mol. The combined value is -3.58 ±
+  0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -151,23 +151,22 @@ explanation:
     is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −3.53 ± 0.26, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
-      were not read differ. Christie 1967 may be the original source of FreeSolv''s value, so it is not independent
-      support.'
+    text: The combined evidence, −3.58 ± 0.25, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Christie 1967 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d2
     year: 2015
     trust: not assessed
-    weight: 0.437
+    weight: 0.286
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1967
     trust: good
-    weight: 0.563
+    weight: 0.714
     appraisal: Air was bubbled through amine solutions at 25 +/- 0.05 C and the amine carried over was absorbed
       in acid and analyzed chemically (p11-12). The result did not depend on the bubbling rate, the solutions were
       dilute (mole fraction 1e-3 to 1e-4), and the pH was measured so that only the un-ionized amine is counted
@@ -176,10 +175,10 @@ explanation:
       longest amines were obtained from solubility rather than bubbling (p12-13).
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Christie 1967 (56%) and Leng 2015b (44%). The measurements scatter more than their uncertainties
-      explain, so an extra 0.11 kcal/mol was allowed for each and the final uncertainty is wider. Result: −3.53
-      ± 0.26 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Christie 1967 (71%) and Leng 2015b (29%). They agree
+      within their uncertainties. Result: −3.58 ± 0.25 kcal/mol. We rate this result provisional, because only one
+      of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - -3.656
@@ -195,5 +194,3 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
-  that were not read differ.'

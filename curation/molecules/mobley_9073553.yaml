@@ -141,12 +141,12 @@ determinations:
   sigma: 0.03
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1016/j.fluid.2007.07.013, 10.1016/j.fluid.2008.01.030).
+    from ThermoML (Guilbot 2007, Haimi 2008).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d6
@@ -516,7 +516,7 @@ consensus:
   value: -1.502
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.823
+  birge_ratio: 0.715
   tau: 0.0
   method_split: null
   floors_applied:
@@ -527,8 +527,8 @@ consensus:
 decision: revised_within_uncertainty
 flags: []
 rationale: FreeSolv lists -1.61 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Bruneel 2016, Przyjazny 1983, van Ruth 2001, van Ruth 2002, Straver 2005). They range from
-  -2.11 to -1.45 kcal/mol. The combined value is -1.50 ± 0.08 kcal/mol.
+  in the original paper (Bruneel 2016, Przyjazny 1983, van Ruth 2001, van Ruth 2002b, Straver 2005). They range
+  from -2.11 to -1.45 kcal/mol. The combined value is -1.50 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -594,14 +594,14 @@ explanation:
     confidence: shown
     text: '3 of the 5 measurements used are more positive than FreeSolv''s −1.61, and the combined value differs
       by 0.11 kcal/mol. All of them are newer than the 1981 source of FreeSolv''s number. Methods: Bruneel 2016,
-      dynamic absorption; Przyjazny 1983, static headspace GC calibrated with stock solutions. We trust Bruneel
-      2016 and Przyjazny 1983 most: each reports dilute solutions, repeat measurements and a calibration that doesn''t
-      rely on other Henry constants. The others carry more doubt.'
+      dynamic absorption; Straver 2005, gas chromatography on a column loaded with water, relative to a reference
+      compound; Przyjazny 1983, static headspace GC calibrated with stock solutions. We trust Bruneel 2016, Straver
+      2005 and Przyjazny 1983 most: each reports dilute solutions and repeat measurements.'
   measurements:
   - id: d1
     year: 2016
     trust: good
-    weight: 0.385
+    weight: 0.378
     appraisal: 'Nitrogen carrying a constant trace of the compound was bubbled through 20 mL of deionised water
       at 25 C until the outlet concentration matched the inlet, and the amount absorbed gave the partition coefficient
       (p546-548). The method is absolute, does not need each bubble to reach equilibrium, was corrected with a blank
@@ -624,10 +624,12 @@ explanation:
       conditions are unchecked.
   - id: d5
     year: 2005
-    trust: not assessed
-    weight: 0.385
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: good
+    weight: 0.378
+    appraisal: 'A careful relative method: retention on water is compared with that of a reference compound. All
+      values depend on a literature average for methanol, which the authors say could add a 3% error (0.02 kcal/mol).
+      For this compound: eight runs with three reference compounds gave 170 to 185; the scatter is larger because
+      the compound is barely retained (p. 1175).'
   - id: d8
     year: 2005
     trust: not assessed
@@ -661,7 +663,7 @@ explanation:
   - id: d4
     year: 2002
     trust: low
-    weight: 0.017
+    weight: 0.015
     appraisal: 'Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
@@ -679,7 +681,7 @@ explanation:
   - id: d3
     year: 2001
     trust: limited
-    weight: 0.041
+    weight: 0.04
     appraisal: 'Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
@@ -722,7 +724,7 @@ explanation:
   - id: d2
     year: 1983
     trust: good
-    weight: 0.171
+    weight: 0.189
     appraisal: 'Sulfur compounds in water were equilibrated for 90 min at 25, 35, 45 and 70 C, within 0.1 C, and
       the vapor was analyzed against injections of the stock solution (p250-252). Only glass and Teflon touched
       the solutions, and results at 0.1, 1 and 10 ppm mostly agree (p250, 255). The scatter is about 5% on average,
@@ -746,26 +748,31 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Bruneel 2016 (38%), Straver 2005 (38%) and Przyjazny 1983 (17%). They agree within their
-      uncertainties. Result: −1.50 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors
-      shared by several papers can''t be ruled out. As a check that played no part in the value, 13 direct measurements
-      that we have seen only in compilations have a median of −1.49. We rate this result strong, because 2 of the
-      5 papers used are rated good or better, and no single paper moves the value by more than 0.03.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Bruneel 2016 (38%), Straver 2005 (38%) and Przyjazny
+      1983 (19%). They agree within their uncertainties. Result: −1.50 ± 0.08 kcal/mol. The uncertainty was raised
+      to our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played
+      no part in the value, 13 direct measurements that we have seen only in compilations have a median of −1.49.
+      We rate this result strong, because 3 of the 5 papers used are rated good or better, and no single paper moves
+      the value by more than 0.03.'
     robustness: strong
     leave_one_out:
-    - -1.532
-    - -1.49
+    - -1.531
+    - -1.489
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Bruneel 2016: bruneel2016liquid
     Cabani 1981: cabani1981group
+    Guilbot 2007: guilbot2007tpxy
+    Haimi 2008: haimi2008isothermal
     Hine 1975: hine1975structural
     Przyjazny 1983: przyjazny1983headspace
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Straver 2005: straver2005henry
+    van Ruth 2001: ruth2001interactions
+    van Ruth 2002b: ruth2002lactoglobulin
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.

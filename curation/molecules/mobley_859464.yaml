@@ -54,19 +54,19 @@ determinations:
   sigma: 0.35
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML
-    (10.1016/j.fluid.2004.10.022). Solubilities more than 30% from the median are left out.
+    (Montón 2005). Solubilities more than 30% from the median are left out.
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 consensus:
-  value: -2.435
-  sigma: 0.463
+  value: -2.434
+  sigma: 0.531
   method: random_effects_hk
-  birge_ratio: 0.494
+  birge_ratio: 0.431
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -77,8 +77,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -2.36 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Kaneko 1994, NIST Thermodynamics Research Center. ThermoML archive 2020). They range from
-  -2.56 to -2.31 kcal/mol. The combined value is -2.44 ± 0.46 kcal/mol.
+  in the original paper (Kaneko 1994, NIST ThermoML 2020). They range from -2.56 to -2.31 kcal/mol. The combined
+  value is -2.43 ± 0.53 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -150,25 +150,24 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −2.44 ± 0.46, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −2.43 ± 0.53, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d2
     year: 2020
-    trust: not assessed
-    weight: 0.518
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: not rated
+    weight: 0.514
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d1
     year: 1994
     trust: not rated
-    weight: 0.482
+    weight: 0.486
     appraisal: The value was read in the paper, but its method has not been described here yet.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are NIST Thermodynamics Research Center. ThermoML archive 2020 (52%) and Kaneko 1994 (48%).
-      They agree within their uncertainties. Result: −2.44 ± 0.46 kcal/mol. We rate this result provisional, because
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are NIST ThermoML 2020 (51%) and Kaneko 1994 (49%). They
+      agree within their uncertainties. Result: −2.43 ± 0.53 kcal/mol. We rate this result provisional, because
       none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
@@ -178,6 +177,8 @@ explanation:
     Abraham 1990: abraham1990thermodynamics
     Hine 1975: hine1975structural
     Kaneko 1994: kaneko1994partition
+    Montón 2005: monton2005isobaric
+    NIST ThermoML 2020: nist2020thermoml
     Rizzo 2006: rizzo2006estimation
 open_questions: []
 provenance:

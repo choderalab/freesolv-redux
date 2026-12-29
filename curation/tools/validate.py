@@ -21,9 +21,9 @@ import jsonschema
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from consensus import consensus, suggest_decision  # noqa: E402
+from consensus import consensus, low_trust_conflicts, suggest_decision  # noqa: E402
 from convert import dg_from_inputs  # noqa: E402
-from explain import PROPOSED, explain, reviews  # noqa: E402
+from explain import PROPOSED, explain, restyle, reviews, unresolved  # noqa: E402
 from freesolv_io import REPO, read_database  # noqa: E402
 
 AUDIT = REPO / "curation"
@@ -96,6 +96,7 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
             errs.append(f"{tag}: used but {d['verification']['status']}")
         if d["used"] and d.get("duplicate_of"):
             errs.append(f"{tag}: a duplicate of {d['duplicate_of']} cannot be used")
+    errs.extend(f"{d['id']}: low trust and in conflict with better measurements; set used: false, exclusion: low_trust" for d in low_trust_conflicts(rec["determinations"]))
     cons = consensus(rec["determinations"], rec.get("systematic"))
     rc = rec["consensus"]
     if (cons is None) != (rc is None):
@@ -117,8 +118,11 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
     sugg = suggest_decision(fs["expt"], fs["d_expt"], cons, rec["determinations"])
     if rec["decision"] != sugg and not rec.get("decision_override"):
         errs.append(f"decision {rec['decision']} != rule-based {sugg}; add decision_override with the reason")
-    if rec["explanation"] != explain(rec):
+    styled = restyle(rec)
+    refs = styled.pop("_refs")
+    if rec["explanation"] != explain(styled, refs) or any(styled[k] != rec[k] for k in ("rationale", "determinations")):
         errs.append("explanation is out of date; run explain.py")
+    errs.extend(f"{x}: name the paper as author and year, with an entry in sources.csv" for x in unresolved(rec))
     if rec["decision"] in PROPOSED and not rec["explanation"].get("cause"):
         errs.append("a proposed change needs an entry in extractions/freesolv_diagnosis.csv saying why and how FreeSolv went wrong")
     if rec["status"] == "complete":

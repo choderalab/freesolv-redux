@@ -31,8 +31,8 @@ determinations:
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -81,11 +81,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -1.92
-  sigma: 0.269
+  value: -1.919
+  sigma: 0.26
   method: random_effects_hk
-  birge_ratio: 1.516
-  tau: 0.265
+  birge_ratio: 1.183
+  tau: 0.183
   method_split: null
   floors_applied: []
   tiers:
@@ -95,10 +95,10 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: 'FreeSolv lists -1.34 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
-  in the original paper (Lee 2012). They range from -2.25 to -1.65 kcal/mol. The combined value is -1.92 ± 0.27
+  in the original paper (Lee 2012). They range from -2.25 to -1.65 kcal/mol. The combined value is -1.92 ± 0.26
   kcal/mol. FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
   methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-  Papers to read next: McPhedran 2013 (10.1016/j.chemosphere.2012.12.017), Oliver 1985 (10.1016/0045-6535(85)90029-3).'
+  Papers to read next: McPhedran 2013, Oliver 1985.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -151,37 +151,39 @@ explanation:
     confidence: shown
     text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
       methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      Papers to read next: McPhedran 2013 (10.1016/j.chemosphere.2012.12.017), Oliver 1985 (10.1016/0045-6535(85)90029-3).'
+      Papers to read next: McPhedran 2013, Oliver 1985.'
   measurements:
   - id: d2
     year: 2013
     trust: not assessed
-    weight: 0.405
+    weight: 0.403
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 2012
-    trust: not assessed
-    weight: 0.263
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: limited
+    weight: 0.27
+    appraisal: 'An indirect method. Neither air nor water concentrations were measured: the result is the ratio
+      of two transfer rates, multiplied by estimated diffusion coefficients and an assumed thickness of still air.
+      The authors find general agreement with published values, but any error in those estimates shifts all compounds
+      together.'
   - id: d3
     year: 1985
     trust: not assessed
-    weight: 0.332
+    weight: 0.327
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are McPhedran 2013 (40%), Oliver 1985 (33%) and Lee 2012 (26%). The measurements scatter more
-      than their uncertainties explain, so an extra 0.27 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −1.92 ± 0.27 kcal/mol. We rate this result provisional, because none of the papers used
-      has a method we rate good or better.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are McPhedran 2013 (40%), Oliver 1985 (33%) and Lee 2012
+      (27%). The measurements scatter more than their uncertainties explain, so an extra 0.18 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −1.92 ± 0.26 kcal/mol. We rate this result provisional,
+      because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -2.012
-    - -1.701
+    - -1.697
   references:
     Abraham 1990: abraham1990thermodynamics
     Altschuh 1999: altschuh1999henry

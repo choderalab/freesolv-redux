@@ -90,10 +90,10 @@ determinations:
     date: '2026-12-29'
     note: See extractions/sheikheldin2001henry.csv.
 consensus:
-  value: -5.569
-  sigma: 0.13
+  value: -5.57
+  sigma: 0.137
   method: random_effects_hk
-  birge_ratio: 0.113
+  birge_ratio: 0.107
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -105,7 +105,7 @@ flags:
 - ionizable
 rationale: FreeSolv lists -6.01 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Dohnal 1995, Sheikheldin 2001). They range from -5.58 to -5.56 kcal/mol. The combined value
-  is -5.57 ± 0.13 kcal/mol.
+  is -5.57 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -142,14 +142,16 @@ explanation:
   - work: Abraham et al.
     year: 1994
     kind: inputs
-    printed: ''
+    printed: log P = 0.36
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - abraham1994partitioning
-    note: Named, with Leahy 1992, as the source of the water-alkane partition coefficients. Leahy 1992, which we
-      read, does not list this compound
+    note: Table 1, p. 1096, water to alkane. The paper averages values for several different alkanes, collected
+      mostly from other compilations, and names no measurement for this compound, so the trail ends here. Leahy
+      1992, the other paper named, does not list it
+    dead_end: Compilation that does not cite primary data
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
@@ -161,8 +163,9 @@ explanation:
     confidence: shown
     text: 'The number was never measured between gas and water. Abraham 1994a (Table 3) obtained it from two separate
       steps: gas to dry hexadecane (log L = 4.77), and water to alkane (log P = 0.36). Adding them is only valid
-      if both steps use the same solvent in the same state. The table pools different alkanes, and an alkane shaken
-      with water is not dry, so the two halves may not match, and the errors of both add up. The gas-water measurements
+      if both steps use the same solvent in the same state. The water-alkane number is itself an average over several
+      alkanes, collected mostly from other compilations (Abraham 1994a, J. Pharm. Sci.), and an alkane shaken with
+      water is not dry. So the two halves may not match, and the errors of both add up. The gas-water measurements
       by Dohnal 1995 and Sheikheldin 2001 agree with each other at −5.58 and −5.56, and published vapor pressures
       and solubilities give −5.43 to −5.64.'
   - kind: Newer measurements disagree with it
@@ -178,14 +181,14 @@ explanation:
   - id: d3
     year: 2001
     trust: good
-    weight: 0.5
+    weight: 0.444
     appraisal: 'A simple static method. The gas is never analyzed: its content is the difference between two water
       concentrations, so adsorption on the glass would make the compound look too volatile. The authors give wide
       intervals. Measured at 20 °C.'
   - id: d2
     year: 1995
     trust: high
-    weight: 0.5
+    weight: 0.556
     appraisal: 'Very dilute phenol solutions (mole fraction below 1e-5) were boiled in a circulation still at controlled
       pressure, and vapor and liquid were compared by ultraviolet absorption (p478-479). Steady state took under
       3 h and boiling lasted 4 to 5 h; at least three determinations agreed within about 3%, purity was 97 to above
@@ -211,11 +214,11 @@ explanation:
       almost no headspace signal (my reasoning).'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Sheikheldin 2001 (50%) and Dohnal 1995 (50%). They agree within their uncertainties. Result:
-      −5.57 ± 0.13 kcal/mol. Read but set aside: Ashworth 1988 (−0.95, a known problem with the measurement). We
-      rate this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves
-      the value by as much as 0.01.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Dohnal 1995 (56%) and Sheikheldin 2001 (44%). They
+      agree within their uncertainties. Result: −5.57 ± 0.14 kcal/mol. Read but set aside: Ashworth 1988 (−0.95,
+      a known problem with the measurement). We rate this result strong, because 2 of the 2 papers used are rated
+      good or better, and no single paper moves the value by as much as 0.01.'
     robustness: strong
     leave_one_out:
     - -5.577

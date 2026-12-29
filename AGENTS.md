@@ -86,6 +86,11 @@ its inputs or the rules, not the YAML file.
    its methods and never from its agreement with other values. An unread source is a reason for caution, not proof of an error.
 8. Every number copied from a paper needs a second, independent reading. Add the paper to `second_readings.csv` only after
    the two readings have been compared; until then its records say the second reading is pending.
+   Use one reference style in all text: first author and year, such as `Guthrie 1976`, with a letter (`Guthrie 1976a`) when several
+   entries in `sources.csv` share both. `explain.py` writes these labels and links each to its DOI. Never leave a bare DOI in running
+   text, and give a complete citation for a work that has no DOI.
+   A lower trust rating adds uncertainty, so the paper counts for less. A measurement is left out for quality only if its paper has the
+   lowest rating **and** it disagrees with at least two better-rated papers that agree with each other. Age alone is never a reason.
 9. Don't mark a record as reviewed. Only a person can. An acceptance in `reviews.csv` lapses, and `validate.py` fails, if the
    value later moves by more than 0.03 kcal/mol. A proposal is ready for review only when every paper behind FreeSolv's
    number, and every measurement used, has been read or shown not to exist.

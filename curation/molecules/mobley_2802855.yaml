@@ -55,11 +55,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -0.265
-  sigma: 0.315
+  value: -0.308
+  sigma: 0.297
   method: random_effects_hk
-  birge_ratio: 1.467
-  tau: 0.178
+  birge_ratio: 1.18
+  tau: 0.129
   method_split: null
   floors_applied: []
   tiers:
@@ -68,7 +68,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -0.40 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Li 1993). They range from -0.42 to -0.08 kcal/mol. The combined value is -0.27 ± 0.32 kcal/mol.
+  in the original paper (Li 1993b). They range from -0.42 to -0.08 kcal/mol. The combined value is -0.31 ± 0.30
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -138,16 +139,15 @@ explanation:
     for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −0.27 ± 0.32, is 0.14 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
-      were not read differ.'
+    text: The combined evidence, −0.31 ± 0.30, is 0.09 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d1
     year: 1993
     trust: high
-    weight: 0.542
+    weight: 0.669
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
@@ -157,15 +157,16 @@ explanation:
   - id: d2
     year: 1993
     trust: not assessed
-    weight: 0.458
+    weight: 0.331
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Li 1993b (54%) and Hoff 1993 (46%). The measurements scatter more than their uncertainties
-      explain, so an extra 0.18 kcal/mol was allowed for each and the final uncertainty is wider. Result: −0.27
-      ± 0.32 kcal/mol. We rate this result provisional, because only one of the papers used was read.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Li 1993b (67%) and Hoff 1993 (33%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.13 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −0.31 ± 0.30 kcal/mol. We rate this result provisional, because only one of
+      the papers used was read.'
     robustness: provisional
     leave_one_out:
     - -0.422
@@ -182,5 +183,3 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
-  that were not read differ.'

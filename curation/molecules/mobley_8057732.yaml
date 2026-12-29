@@ -77,10 +77,10 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tabai1997activity.csv.
 consensus:
-  value: -5.949
-  sigma: 0.382
+  value: -5.948
+  sigma: 0.429
   method: random_effects_hk
-  birge_ratio: 0.719
+  birge_ratio: 0.641
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -93,7 +93,7 @@ flags:
 - ionizable
 rationale: FreeSolv lists -6.62 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Chao 2017, Tabai 1997). They range from -6.10 to -5.80 kcal/mol. The combined value is
-  -5.95 ± 0.38 kcal/mol.
+  -5.95 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -130,14 +130,16 @@ explanation:
   - work: Abraham et al.
     year: 1994
     kind: inputs
-    printed: ''
+    printed: log P = −0.08
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - abraham1994partitioning
-    note: Named, with Leahy 1992, as the source of the water-alkane partition coefficients. Leahy 1992, which we
-      read, does not list this compound
+    note: Table 1, p. 1096, water to alkane. The paper averages values for several different alkanes, collected
+      mostly from other compilations, and names no measurement for this compound, so the trail ends here. Leahy
+      1992, the other paper named, does not list it
+    dead_end: Compilation that does not cite primary data
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
@@ -149,9 +151,10 @@ explanation:
     confidence: shown
     text: 'The number was never measured between gas and water. Abraham 1994a (Table 3) obtained it from two separate
       steps: gas to dry hexadecane (log L = 4.77), and water to alkane (log P = −0.08). Adding them is only valid
-      if both steps use the same solvent in the same state. The table pools different alkanes, and an alkane shaken
-      with water is not dry, so the two halves may not match, and the errors of both add up. Two later measurements
-      in water, Tabai 1997 and Chao 2017, are less negative at −6.10 and −5.80. Published vapor pressures and solubilities
+      if both steps use the same solvent in the same state. The water-alkane number is itself an average over several
+      alkanes, collected mostly from other compilations (Abraham 1994a, J. Pharm. Sci.), and an alkane shaken with
+      water is not dry. So the two halves may not match, and the errors of both add up. Two later measurements in
+      water, Tabai 1997 and Chao 2017, are less negative at −6.10 and −5.80. Published vapor pressures and solubilities
       scatter too widely to help (−3.6 to −7.8).'
   - kind: Newer measurements disagree with it
     confidence: shown
@@ -164,7 +167,7 @@ explanation:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.493
+    weight: 0.495
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -176,7 +179,7 @@ explanation:
   - id: d2
     year: 1997
     trust: limited
-    weight: 0.507
+    weight: 0.505
     appraisal: 'Small amounts of phenol were added to boiling water and the change in total pressure at fixed temperature
       was used to infer how much phenol was in the vapor. Temperature control (0.01 K) and the check against the
       vapor pressure of water are very good, but the phenol in the vapor was never measured directly. For 3- and
@@ -188,10 +191,10 @@ explanation:
       Pa corresponds to roughly 9 kPa in 20.8 kPa at 323 K (my calculation).'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Tabai 1997 (51%) and Chao 2017 (49%). They agree within their uncertainties. Result: −5.95
-      ± 0.38 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Tabai 1997 (50%) and Chao 2017 (50%). They agree within
+      their uncertainties. Result: −5.95 ± 0.43 kcal/mol. We rate this result provisional, because none of the papers
+      used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -6.096

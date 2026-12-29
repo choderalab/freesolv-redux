@@ -238,23 +238,22 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -2.946
-  sigma: 0.08
+  value: -2.957
+  sigma: 0.09
   method: random_effects_hk
-  birge_ratio: 1.03
-  tau: 0.032
+  birge_ratio: 0.768
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - consensus_floor
+  floors_applied: []
   tiers:
   - A
   - C
   n: 5
-decision: revised_within_uncertainty
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -3.05 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Hiatt 2013, Hovorka 2019, Kim 2014, Sato 1979, Welke 1998). They range from -3.26 to -2.71
-  kcal/mol. The combined value is -2.95 ± 0.08 kcal/mol.
+  in the original paper (Hiatt 2013, Hovorka 2019, Kim 2014, Sato 1979a, Welke 1998). They range from -3.26 to -2.71
+  kcal/mol. The combined value is -2.96 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -323,40 +322,36 @@ explanation:
   - work: Ambrose et al.
     year: 1975
     kind: inputs
-    printed: ''
+    printed: 2.51 kPa at 298.15 K
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - ambrose1975thermodynamic
-    note: Named as the source of the vapor pressure
+    note: 'Table 1, p. 458. Not measured for this ketone: the paper estimates it from the normal boiling temperature.
+      It adds (p. 468) that the true vapor pressures of branched ketones like this one are probably higher at low
+      temperature'
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Cabani 1981 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
-  cause: Small refinement; no clear error found
-  cause_confidence: shown
-  assessment_heading: What is wrong with it
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Small refinement; no clear error found
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: Cabani 1981 calculated this number from a vapor pressure (Ambrose 1975) and a solubility (Gross 1939).
-      Later measurements lie on both sides of it, so nothing is clearly wrong; their average is about 0.1 less negative.
-      Ashworth 1988’s −2.45 was not used because it is outside the range that paper calls reliable.
-  - kind: The newer measurements shift it slightly
-    confidence: shown
-    text: '4 of the 5 measurements used are more positive than FreeSolv''s −3.05, and the combined value differs
-      by 0.10 kcal/mol. 3 of these 4 papers are newer than the 1981 source of FreeSolv''s number. Methods: Hovorka
-      2019, inert gas stripping; Kim 2014, static headspace at four gas-to-liquid ratios, gas and water both analysed
-      by thermal desorption GC-MS; Welke 1998, static headspace isotherm slopes. These measure the distribution
-      between gas and water itself, while FreeSolv''s number was calculated from other quantities. We trust Hovorka
-      2019 and Kim 2014 most: each reports a calibration that doesn''t rely on other Henry constants. The others
-      carry more doubt.'
+    text: 'The combined evidence, −2.96 ± 0.09, is 0.09 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Cabani 1981 calculated this number from a vapor pressure and a solubility. The
+      vapor pressure (Ambrose 1975) was not measured for this ketone: it was estimated from the boiling temperature,
+      and the authors say the true value is probably higher, which would make the hydration free energy less negative.
+      The solubility (Gross 1939) was measured at 10 and 30 °C, not at 25 °C. Later measurements lie on both sides
+      of it, so nothing is clearly wrong; their average is about 0.1 less negative. Ashworth 1988’s −2.45 was not
+      used because it is outside the range that paper calls reliable. Sato 1979a may be the original source of FreeSolv''s
+      value, so it is not independent support.'
   measurements:
   - id: d3
     year: 2019
     trust: good
-    weight: 0.308
+    weight: 0.495
     appraisal: 'Nitrogen was bubbled through a very dilute ketone solution in a 13 mL charge, and the fall in the
       gas chromatographic signal with time gave the partition coefficient (p5766). The method is absolute. Purity
       was checked by the authors (98.7 to 99.8%), the gas was presaturated with water, temperature is known to 0.02
@@ -368,7 +363,7 @@ explanation:
   - id: d4
     year: 2014
     trust: good
-    weight: 0.038
+    weight: 0.069
     appraisal: 'About 118 micrograms of each of 14 compounds were added to closed vials with four different ratios
       of gas to water at 25 C, and both phases were analysed on the same instrument (p79). The strong points are
       the measured pH, the complete mass balance, which closed within 5% for the oxygenates, and the close agreement
@@ -383,7 +378,7 @@ explanation:
   - id: d2
     year: 2013
     trust: limited
-    weight: 0.038
+    weight: 0.056
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -400,7 +395,7 @@ explanation:
   - id: d6
     year: 1998
     trust: limited
-    weight: 0.308
+    weight: 0.19
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -434,7 +429,7 @@ explanation:
   - id: d5
     year: 1979
     trust: limited
-    weight: 0.308
+    weight: 0.19
     appraisal: 'Equal doses of solute were put in vials with and without extra water, shaken at 37 C, and the drop
       in headspace peak height gave the water/air ratio directly. Five measurements with standard deviations are
       reported, and no literature value or absolute concentration is needed. Solute purity, bath tolerance and a
@@ -444,23 +439,22 @@ explanation:
       peak heights differ about 4-fold (my calculation). Scatter is fairly large, SD 9 on 79 (11%, n = 5, p233).'
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Hovorka 2019 (31%), Welke 1998 (31%) and Sato 1979a (31%). The measurements scatter more
-      than their uncertainties explain, so an extra 0.03 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −2.95 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors
-      shared by several papers can''t be ruled out. Read but set aside: Ashworth 1988 (−2.45, a known problem with
-      the measurement). We rate this result strong, because 2 of the 5 papers used are rated good or better, and
-      no single paper moves the value by more than 0.06.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Hovorka 2019 (50%), Welke 1998 (19%) and Sato 1979a
+      (19%). They agree within their uncertainties. Result: −2.96 ± 0.09 kcal/mol. Read but set aside: Ashworth
+      1988 (−2.45, a known problem with the measurement). We rate this result strong, because 2 of the 5 papers
+      used are rated good or better, and no single paper moves the value by more than 0.03.'
     robustness: strong
     leave_one_out:
-    - -3.003
-    - -2.911
+    - -2.99
+    - -2.931
   references:
     Abraham 1990: abraham1990thermodynamics
     Ambrose 1975: ambrose1975thermodynamic
     Ashworth 1988: ashworth1988air
     Cabani 1981: cabani1981group
     Gross 1939: gross1939energy
+    Hiatt 2013: hiatt2013determination
     Hovorka 2019: hovorka2019water
     Kim 2014: kim2014recent
     Rizzo 2006: rizzo2006estimation

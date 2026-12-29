@@ -56,11 +56,11 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-29'
 consensus:
-  value: -3.612
-  sigma: 0.23
+  value: -3.593
+  sigma: 0.325
   method: random_effects_hk
-  birge_ratio: 1.079
-  tau: 0.067
+  birge_ratio: 0.716
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -70,7 +70,7 @@ decision: revised_uncertainty
 flags:
 - ionizable
 rationale: FreeSolv lists -3.71 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Benes 1999). They range from -3.72 to -3.47 kcal/mol. The combined value is -3.61 ± 0.23
+  in the original paper (Benes 1999). They range from -3.72 to -3.47 kcal/mol. The combined value is -3.59 ± 0.33
   kcal/mol.
 explanation:
   genealogy:
@@ -141,29 +141,29 @@ explanation:
     for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −3.61 ± 0.23, is 0.10 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: 'The combined evidence, −3.59 ± 0.33, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ.'
   measurements:
   - id: d1
     year: 1999
     trust: not rated
-    weight: 0.578
+    weight: 0.5
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d2
     year: 1979
     trust: not assessed
-    weight: 0.422
+    weight: 0.5
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Benes 1999 (58%) and Friant 1979 (42%). The measurements scatter more than their uncertainties
-      explain, so an extra 0.07 kcal/mol was allowed for each and the final uncertainty is wider. Result: −3.61
-      ± 0.23 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good
-      or better.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Benes 1999 (50%) and Friant 1979 (50%). They agree
+      within their uncertainties. Result: −3.59 ± 0.33 kcal/mol. We rate this result provisional, because none of
+      the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -3.719
@@ -181,3 +181,5 @@ open_questions:
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
+  that were not read differ.'

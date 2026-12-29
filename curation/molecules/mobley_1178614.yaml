@@ -77,11 +77,11 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tabai1997activity.csv.
 consensus:
-  value: -4.923
-  sigma: 0.529
+  value: -4.906
+  sigma: 0.521
   method: random_effects_hk
-  birge_ratio: 1.912
-  tau: 0.356
+  birge_ratio: 1.701
+  tau: 0.338
   method_split: null
   floors_applied: []
   tiers:
@@ -92,7 +92,7 @@ flags:
 - ionizable
 rationale: FreeSolv lists -4.55 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Sheikheldin 2001, Tabai 1997). They range from -5.28 to -4.69 kcal/mol. The combined value
-  is -4.92 ± 0.53 kcal/mol.
+  is -4.91 ± 0.52 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -129,14 +129,16 @@ explanation:
   - work: Abraham et al.
     year: 1994
     kind: inputs
-    printed: ''
+    printed: log P = 0.84
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - abraham1994partitioning
-    note: Named, with Leahy 1992, as the source of the water-alkane partition coefficients. Leahy 1992, which we
-      read, does not list this compound
+    note: Table 1, p. 1096, water to alkane. The paper averages values for several different alkanes, collected
+      mostly from other compilations, and names no measurement for this compound, so the trail ends here. Leahy
+      1992, the other paper named, does not list it
+    dead_end: Compilation that does not cite primary data
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
@@ -144,18 +146,19 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −4.92 ± 0.53, is 0.37 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −4.91 ± 0.52, is 0.36 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
       The number was never measured between gas and water. Abraham 1994a (Table 3) obtained it from two separate
       steps: gas to dry hexadecane (log L = 4.18), and water to alkane (log P = 0.84). Adding them is only valid
-      if both steps use the same solvent in the same state. The table pools different alkanes, and an alkane shaken
-      with water is not dry, so the two halves may not match, and the errors of both add up. The two measurements
-      in water are both more negative (−4.87 and −5.28).'
+      if both steps use the same solvent in the same state. The water-alkane number is itself an average over several
+      alkanes, collected mostly from other compilations (Abraham 1994a, J. Pharm. Sci.), and an alkane shaken with
+      water is not dry. So the two halves may not match, and the errors of both add up. The two measurements in
+      water are both more negative (−4.87 and −5.28).'
   measurements:
   - id: d1
     year: 2001
     trust: good
-    weight: 0.608
+    weight: 0.637
     appraisal: 'A simple static method. The gas is never analyzed: its content is the difference between two water
       concentrations, so adsorption on the glass would make the compound look too volatile. The authors give wide
       intervals. Measured at 20 °C. For this compound: about a third of the solute leaves the water, so the difference
@@ -163,7 +166,7 @@ explanation:
   - id: d2
     year: 1997
     trust: limited
-    weight: 0.392
+    weight: 0.363
     appraisal: 'Small amounts of phenol were added to boiling water and the change in total pressure at fixed temperature
       was used to infer how much phenol was in the vapor. Temperature control (0.01 K) and the check against the
       vapor pressure of water are very good, but the phenol in the vapor was never measured directly. For 3- and
@@ -175,11 +178,11 @@ explanation:
       at 333 K, about 180 Pa, which is a large part of the signal there (p1149, my calculation).'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Sheikheldin 2001 (61%) and Tabai 1997 (39%). The measurements scatter more than their
-      uncertainties explain, so an extra 0.36 kcal/mol was allowed for each and the final uncertainty is wider.
-      Result: −4.92 ± 0.53 kcal/mol. We rate this result provisional, because leaving out one paper moves the value
-      by up to 0.36.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Sheikheldin 2001 (64%) and Tabai 1997 (36%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.34 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −4.91 ± 0.52 kcal/mol. We rate this result provisional, because leaving out
+      one paper moves the value by up to 0.38.'
     robustness: provisional
     leave_one_out:
     - -5.282

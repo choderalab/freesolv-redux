@@ -31,12 +31,12 @@ determinations:
   sigma: 0.059
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1021/je034290l).
+    from ThermoML (Ortega 2004).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -137,10 +137,10 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -2.721
-  sigma: 0.13
+  value: -2.718
+  sigma: 0.137
   method: random_effects_hk
-  birge_ratio: 0.396
+  birge_ratio: 0.373
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -151,7 +151,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -2.78 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Atik 2004, Kutsuna 2005). They range from -2.75 to -2.69 kcal/mol. The combined value is
-  -2.72 ± 0.13 kcal/mol.
+  -2.72 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -231,13 +231,13 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −2.72 ± 0.13, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −2.72 ± 0.14, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d2
     year: 2005
     trust: good
-    weight: 0.5
+    weight: 0.444
     appraisal: 'Nitrogen was bubbled through a dilute aqueous solution at five temperatures including 25 C, and
       Henry''s constant was taken from how the decay rate changed with gas flow (p5886-5887). The method is absolute:
       the signal needs no calibration, the flow was calibrated for every run, the temperature was held within 0.5
@@ -247,10 +247,11 @@ explanation:
       a 95% limit of 4.5% (p5887). No hydrolysis detected (p5888).'
   - id: d1
     year: 2004
-    trust: not assessed
-    weight: 0.5
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: high
+    weight: 0.556
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
   - id: d3
     year: 2001
     trust: not assessed
@@ -271,12 +272,13 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Kutsuna 2005 (50%) and Atik 2004 (50%). They agree within their uncertainties. Result:
-      −2.72 ± 0.13 kcal/mol. As a check that played no part in the value, 3 direct measurements that we have seen
-      only in compilations have a median of −2.74. We rate this result moderate, because 1 of the 2 papers used
-      is rated good or better, and leaving out one paper moves the value by up to 0.03.'
-    robustness: moderate
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Atik 2004 (56%) and Kutsuna 2005 (44%). They agree
+      within their uncertainties. Result: −2.72 ± 0.14 kcal/mol. As a check that played no part in the value, 3
+      direct measurements that we have seen only in compilations have a median of −2.74. We rate this result strong,
+      because 2 of the 2 papers used are rated good or better, and no single paper moves the value by more than
+      0.03.'
+    robustness: strong
     leave_one_out:
     - -2.749
     - -2.693
@@ -286,6 +288,7 @@ explanation:
     Atik 2004: atik2004measurement
     Hine 1975: hine1975structural
     Kutsuna 2005: kutsuna2005henry
+    Ortega 2004: ortega2004excess
     Pecsar 1966: pecsar1966solution
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation

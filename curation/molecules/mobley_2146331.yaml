@@ -85,37 +85,32 @@ determinations:
     date: '2026-12-29'
 - id: d4
   source: liu2015henry
-  via: sander2023compilation
-  location: Sander 2023 formaldehyde page, type M
+  location: p. 1607
   method: other_cycle
   tier: C
-  reported: Hscp 3.5e1 mol/(m3 Pa) at 298.15 K
+  reported: average apparent gas/water ratio 1.06 x 10^-5 (relative standard deviation 17%) at 23 C, 0.01 to 1%
+    formaldehyde without surfactant
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 35.0
-    T_K: 298.15
+    form: Kaw_cc
+    value: 1.06e-05
+    T_K: 296.15
+    rel_sigma: 0.17
     hydrate:
-      K_h: 1800.0
-  dg: -2.296
-  sigma: 0.4
+      K_h: 1980.0
+  dg: -2.224
+  sigma: 0.117
   used: true
-  reason: 'Effective Henry constant (free HCHO plus CH2(OH)2; Sander note 457). Static headspace extraction at 0.01-1%
-    (w/w) and 23, 40, and 55 C (abstract); Sander''s 298 K value of the fit lies inside the measured range (296-328
-    K), so no extrapolation term is needed. Corrected to unhydrated HCHO with K_h = [CH2(OH)2]/[HCHO] = 1.8e3 at
-    25 C, the average Tur''yan (2000) derived from five dilute-solution determinations recalculated to 25 C (Table
-    III: 1.6e3 to 1.9e3, spectrophotometry, voltammetry, chemical scavenging, and polarography; full text read).
-    The K_h uncertainty is shared by every determination, so it is carried once in the record''s systematic block,
-    not in this sigma (v3). Tier C: two measurements combined.'
+  reason: Read in the paper. Static headspace analysis; the method was checked with pentanal and propanal. The ratio
+    counts formaldehyde and its hydrate, and it falls slightly as the concentration rises. It is corrected with
+    the same hydration constant as the others, moved to 23 C with the enthalpy Tur'yan 2000 uses, and then to 25
+    C with a typical entropy of hydration.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander: Liu et al. (2015), 3.5x10^1, 5700 K, type M, note 457. OpenAlex abstract: static headspace extraction,
-      apparent HLCs at 0.01-1% (w/w), at 23, 40, and 55 C. The measured range 8.33e-6 to 1.12e-4 includes surfactant
-      solutions. convert.py: -2.296 / 0.400. 298.15 K lies inside 296-328 K.'
+    level: primary
+    by: first reading by an AI agent; second reading pending
+    date: '2026-12-29'
 - id: d5
   source: seyfioglu2007determination
   location: eq. 10 and p. 346
@@ -160,7 +155,7 @@ determinations:
   reason: 'Effective Henry constant (free HCHO plus CH2(OH)2; Sander note 457). Equilibrium air-water partitioning
     (abstract). Value at 295 K (Sander note 88; the Guthrie row, 0.1 atm cm3/mol at 22 C, is the same measurement).
     Corrected with K_h at 295 K, 2.09e3: Tur''yan''s 25 C average (1.8e3) moved to 295 K with the hydration enthalpy
-    -8.4 +/- 0.5 kcal/mol that Tur''yan uses (Zavitsas et al. 1970); Tur''yan''s own 20 C average, 2.2e3, is consistent.
+    -8.4 +/- 0.5 kcal/mol that Tur''yan uses (Zavitsas 1970); Tur''yan''s own 20 C average, 2.2e3, is consistent.
     The intrinsic value is then shifted to 298.15 K with the generic entropy (no measured slope for the intrinsic
     constant). The K_h uncertainty is in the systematic block. Tier C: two measurements combined.'
   duplicate_of: null
@@ -190,9 +185,9 @@ determinations:
   used: false
   exclusion: superseded
   reason: Compiled log K(water/gas) = 2.02 of unknown origin. It describes unhydrated HCHO and matches FreeSolv
-    and Rizzo 2006. It is probably an effective constant divided by some K_h (independent reviewer), so it may not
-    be independent of d1-d6; this cannot be judged until the paper is read. Tier D is used only when no tier A-C
-    value exists. Category changed from 'superseded' to 'pending' (resolve-1).
+    2006. It is probably an effective constant divided by some K_h (independent reviewer), so it may not be independent
+    of d1-d6; this cannot be judged until the paper is read. Tier D is used only when no tier A-C value exists.
+    Category changed from 'superseded' to 'pending' (resolve-1).
   duplicate_of: null
   verification:
     status: unverified
@@ -215,10 +210,10 @@ determinations:
   verification:
     status: unverified
 consensus:
-  value: -2.378
-  sigma: 0.213
+  value: -2.305
+  sigma: 0.183
   method: random_effects_hk
-  birge_ratio: 0.484
+  birge_ratio: 0.524
   tau: 0.0
   method_split: null
   floors_applied:
@@ -226,19 +221,19 @@ consensus:
   tiers:
   - C
   n: 6
-decision: revised_within_uncertainty
+decision: revised_value
 flags:
 - concentration_dependent
 - hydrates
-rationale: 'FreeSolv gives -2.75 +/- 0.60 kcal/mol and cites Rizzo et al. (2006); its note says this is the hydration
-  free energy of unhydrated formaldehyde and grounds that convention in Guthrie (2000, J. Am. Chem. Soc. 122, 5529).
-  That is the species in the SMILES, so FreeSolv and the audit target agree. Six measurements of the effective Henry
+rationale: 'FreeSolv gives -2.75 +/- 0.60 kcal/mol and cites Rizzo 2006; its note says this is the hydration free
+  energy of unhydrated formaldehyde and grounds that convention in Guthrie 2000 (J. Am. Chem. Soc. 122, 5529). That
+  is the species in the SMILES, so FreeSolv and the audit target agree. Six measurements of the effective Henry
   constant (free HCHO plus the gem-diol) are each corrected to unhydrated HCHO with the measured hydration constant
   K_h = 1.8e3 at 25 C (Tur''yan 2000, an average of five recalculated dilute-solution determinations), which makes
   them tier C. The corrected values range from -2.71 to -2.19 kcal/mol, and their consensus with the shared K_h
-  uncertainty is -2.38 +/- 0.21 kcal/mol, 0.37 kcal/mol less negative than FreeSolv and well inside FreeSolv''s
-  0.60, so the rule gives revised_within_uncertainty. The K_h error is one-sided: the lower literature value 1.27e3
-  (Winkelman et al. 2002, not read) would move every value about 0.2 kcal/mol more negative, toward FreeSolv.'
+  uncertainty is -2.31 +/- 0.18 kcal/mol, 0.48 kcal/mol less negative than FreeSolv. FreeSolv''s 0.60 is a placeholder,
+  not a measured error, so it is not used to judge the difference. The K_h error is one-sided: the lower literature
+  value 1.27e3 (Winkelman 2002, not read) would move every value about 0.2 kcal/mol more negative, toward FreeSolv.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -292,7 +287,7 @@ explanation:
     - marsh1980npl
     note: National Physical Laboratory, Report Chem. 111; not obtained
   trail: measurement_unread
-  genealogy_summary: The trail leads to Marsh 1980, which we have not read. We can't yet check how the number was
+  genealogy_summary: The trail leads to Mash 1980, which we have not read. We can't yet check how the number was
     obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   cause: Rests on a single source that later measurements do not support
   cause_confidence: shown
@@ -306,43 +301,43 @@ explanation:
       are less negative on average.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 6 measurements used are more positive than FreeSolv''s −2.75, and the combined value differs by 0.37
+    text: 'All 6 measurements used are more positive than FreeSolv''s −2.75, and the combined value differs by 0.44
       kcal/mol. All of them are newer than the 1980 source of FreeSolv''s number. Methods: Allou 2011, air passed
       through a porous tube in the solution; Zhou 1990, bubble column with two bottles in series, DNPH derivatization
-      and HPLC; Betterton 1988, bubble column; Seyfioglu 2007, gas stripping in a 50 cm bubble column. We trust
-      Allou 2011, Zhou 1990 and Betterton 1988 most: each reports a controlled temperature, a check that equilibrium
-      was reached, dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.
-      The others carry more doubt.'
+      and HPLC; Betterton 1988, bubble column; Liu 2015, static headspace analysis, trapped on cartridges and analyzed
+      by liquid chromatography. We trust Allou 2011, Zhou 1990 and Betterton 1988 most: each reports a controlled
+      temperature, a check that equilibrium was reached, dilute solutions, repeat measurements and a calibration
+      that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d4
     year: 2015
-    trust: not assessed
-    weight: 0.161
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.489
+    appraisal: A direct method checked with two other aldehydes. The solutions are more concentrated than in the
+      other studies, up to 1%, where formaldehyde forms chains in water.
   - id: d3
     year: 2011
     trust: good
-    weight: 0.171
+    weight: 0.109
     appraisal: 'A direct method tested by changing the gas flow and the concentration. The measurements stop at
       20 °C, so the 25 °C values are extrapolated by 5 °C. For this compound: the value counts the hydrate too.'
   - id: d5
     year: 2007
     trust: limited
-    weight: 0.171
+    weight: 0.097
     appraisal: Formaldehyde was stripped from a bubble column in triplicate at six temperatures. Equilibrium in
       the column was assumed from other studies. The result includes the hydrate, so it depends on a separate hydration
       constant.
   - id: d6
     year: 2000
     trust: not assessed
-    weight: 0.153
+    weight: 0.085
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d2
     year: 1990
     trust: high
-    weight: 0.171
+    weight: 0.111
     appraisal: 'Air was bubbled through two bottles of dilute carbonyl solution at 10 to 45 C, within 0.1 C, and
       both phases were analyzed by liquid chromatography after conversion to hydrazones (p1864-1865). The result
       did not depend on the number of bottles or on flow rates of 100 to 400 mL/min, wall losses were not detectable,
@@ -355,29 +350,32 @@ explanation:
   - id: d1
     year: 1988
     trust: high
-    weight: 0.171
+    weight: 0.111
     appraisal: 'A direct method tested for equilibrium by changing liquid depth and gas flow. The constants count
       the aldehyde and its hydrate together, so formaldehyde and acetaldehyde need a hydration constant. For this
       compound: the 25 °C value has a 23% error, the largest of the volatile compounds.'
   synthesis:
     text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Allou 2011 (17%), Seyfioglu 2007 (17%) and Zhou 1990 (17%). They agree within their uncertainties.
-      Result: −2.38 ± 0.21 kcal/mol. A further 0.11 was added for an error shared by the measurements (hydration
-      constant k_h). We rate this result strong, because 3 of the 6 papers used are rated good or better, and no
-      single paper moves the value by more than 0.06.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Liu 2015 (49%), Zhou 1990 (11%) and Betterton 1988
+      (11%). They agree within their uncertainties. Result: −2.31 ± 0.18 kcal/mol. A further 0.11 was added for
+      an error shared by the measurements (hydration constant k_h). We rate this result strong, because 3 of the
+      6 papers used are rated good or better, and no single paper moves the value by more than 0.08.'
     robustness: strong
     leave_one_out:
-    - -2.417
-    - -2.319
+    - -2.382
+    - -2.267
   references:
     Abraham 1990: abraham1990thermodynamics
     Allou 2011: allou2011henry
     Betterton 1988: betterton1988henry
-    Marsh 1980: marsh1980npl
+    Guthrie 2000: guthrie2000hydration
+    Liu 2015: liu2015henry
+    Mash 1980: marsh1980npl
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    Seyfioglu 2007: seyfioglu2007determination
+    Tur'yan 2000: turyan2000polarographic
+    Winkelman 2002: winkelman2002kinetics
     Zhou 1990: zhou1990apparent
 open_questions:
 - 'K_h: read Winkelman et al. (2002) to see whether 1.27e3-1.3e3 at 25 C is a dilute-solution value and how it relates

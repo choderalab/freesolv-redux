@@ -24,9 +24,10 @@ determinations:
     compiler_rel_sigma: 0.15
   dg: -6.474
   sigma: 0.15
-  used: true
-  reason: Read in the paper. Association of the acid in the vapor was not corrected for; the paper calls the effect
-    small, and a 15% floor is used.
+  used: false
+  reason: 'Read in the paper. Association of the acid in the vapor was not corrected for; the paper calls the effect
+    small, and a 15% floor is used. Left out: its method has the lowest trust rating, and it disagrees with at least
+    two better documented measurements that agree with one another.'
   duplicate_of: null
   verification:
     status: verified
@@ -34,6 +35,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/butler1935solubility.csv.
+  exclusion: low_trust
 - id: d2
   source: khan1995solubilities
   via: null
@@ -104,7 +106,7 @@ determinations:
   used: false
   reason: Not used. Not used. The headspace was flushed with air during the measurement, and the authors say the
     constants may be too high because the system was not at equilibrium and that the experiment was not optimized
-    for Henry constants. Sander (2023) lists the 40 C number as a 25 C value.
+    for Henry constants. Sander 2023 lists the 40 C number as a 25 C value.
   duplicate_of: null
   verification:
     status: verified
@@ -138,22 +140,22 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -6.882
-  sigma: 0.271
+  value: -7.044
+  sigma: 0.185
   method: random_effects_hk
-  birge_ratio: 2.402
-  tau: 0.305
+  birge_ratio: 0.538
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
-decision: revised_within_uncertainty
+  n: 2
+decision: revised_value
 flags:
 - ionizable
-rationale: FreeSolv lists -6.46 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Butler 1935, Khan 1995, Kim 2016). They range from -7.16 to -6.47 kcal/mol. The combined
-  value is -6.88 ± 0.27 kcal/mol.
+rationale: FreeSolv lists -6.46 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Khan 1995, Kim 2016). They range from -7.16 to -7.02 kcal/mol. The combined value is -7.04
+  ± 0.18 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -243,17 +245,17 @@ explanation:
       the gap the pairing explains is not shown.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 3 measurements used are more negative than FreeSolv''s −6.46, and the combined value differs by 0.42
-      kcal/mol. 2 of these 3 papers are newer than the 1935 source of FreeSolv''s number. Methods: Khan 1995, partial
-      pressure over acidified solutions, by a nitrogen flow method; Kim 2016, headspace of water in closed vials,
-      trapped on a sorbent tube and analyzed by gas chromatography. We trust Khan 1995 most: it reports a controlled
-      temperature, a check that equilibrium was reached, dilute solutions, repeat measurements and a calibration
-      that doesn''t rely on other Henry constants. The others carry more doubt.'
+    text: 'Both measurements used are more negative than FreeSolv''s −6.46, and the combined value differs by 0.58
+      kcal/mol. All of them are newer than the 1935 source of FreeSolv''s number. Methods: Khan 1995, partial pressure
+      over acidified solutions, by a nitrogen flow method; Kim 2016, headspace of water in closed vials, trapped
+      on a sorbent tube and analyzed by gas chromatography. We trust Khan 1995 most: it reports a controlled temperature,
+      a check that equilibrium was reached, dilute solutions, repeat measurements and a calibration that doesn''t
+      rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d3
     year: 2016
     trust: limited
-    weight: 0.304
+    weight: 0.187
     appraisal: A headspace method designed for compounds that stick to surfaces. Much of the vapor was lost on the
       syringe walls, 20% for propionic acid and 75% for hexanoic acid, and the result depends on the correction
       for it. A second route in the same paper, from the liquid phase, gave constants 20 to 120 times smaller, and
@@ -271,7 +273,7 @@ explanation:
   - id: d2
     year: 1995
     trust: good
-    weight: 0.368
+    weight: 0.813
     appraisal: Partial pressures were measured over dilute solutions acidified so that the acid is not ionized.
       The result did not depend on the nitrogen flow, so equilibrium was reached.
   - id: d5
@@ -283,7 +285,7 @@ explanation:
   - id: d1
     year: 1935
     trust: low
-    weight: 0.328
+    weight: null
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
@@ -291,17 +293,17 @@ explanation:
       ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Khan 1995 (37%), Butler 1935b (33%) and Kim 2016 (30%). The measurements scatter more
-      than their uncertainties explain, so an extra 0.30 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −6.88 ± 0.27 kcal/mol. Read but set aside: von Hartungen 2004 (−6.87, a known problem with
-      the measurement). We rate this result moderate, because 1 of the 3 papers used is rated good or better, and
-      leaving out one paper moves the value by up to 0.17.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Khan 1995 (81%) and Kim 2016 (19%). They agree within
+      their uncertainties. Result: −7.04 ± 0.18 kcal/mol. Read but set aside: Butler 1935b (−6.47, a poorly documented
+      method, and in conflict with at least two better measurements that agree); von Hartungen 2004 (−6.87, a known
+      problem with the measurement). We rate this result moderate, because 1 of the 2 papers used is rated good
+      or better, and leaving out one paper moves the value by up to 0.11.'
     robustness: moderate
     leave_one_out:
-    - -7.051
-    - -6.757
+    - -7.157
+    - -7.018
   references:
     Abraham 1990: abraham1990thermodynamics
     Butler 1935b: butler1935solubility
@@ -309,6 +311,7 @@ explanation:
     Kim 2016: kim2016simple
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    von Hartungen 2004: vonhartungen2004proton
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

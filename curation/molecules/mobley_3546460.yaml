@@ -377,14 +377,13 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -4.299
-  sigma: 0.08
+  value: -4.329
+  sigma: 0.089
   method: random_effects_hk
-  birge_ratio: 1.025
-  tau: 0.046
+  birge_ratio: 0.742
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - consensus_floor
+  floors_applied: []
   tiers:
   - A
   - B
@@ -393,8 +392,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.40 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them read
-  in the original paper (Altschuh 1999, Butler 1935, Buttery 1969, Li 1993, van Ruth 2001, van Ruth 2002, Rytting
-  1978, Souchon 2004). They range from -4.99 to -4.02 kcal/mol. The combined value is -4.30 ± 0.08 kcal/mol.
+  in the original paper (Altschuh 1999, Butler 1935a, Buttery 1969, Li 1993a, van Ruth 2001, van Ruth 2002b, Rytting
+  1978, Souchon 2004). They range from -4.99 to -4.02 kcal/mol. The combined value is -4.33 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -454,12 +453,11 @@ explanation:
     one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −4.30 ± 0.08, is 0.10 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
-      were not read differ. Rytting 1978 may be the original source of FreeSolv''s value, so it is not independent
-      support.'
+    text: The combined evidence, −4.33 ± 0.09, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Rytting 1978 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d10
     year: 2013
@@ -482,7 +480,7 @@ explanation:
   - id: d9
     year: 2004
     trust: low
-    weight: 0.199
+    weight: 0.061
     appraisal: 'The air-water partition coefficient was found by static headspace analysis at 25 C with different
       ratios of gas to liquid, a method that needs no external calibration (p42-43). Purity is stated (p41). Nothing
       else can be checked: the paper gives no vial volumes, equilibration time, concentration, number of repeats
@@ -506,7 +504,7 @@ explanation:
   - id: d6
     year: 2001
     trust: limited
-    weight: 0.051
+    weight: 0.059
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
@@ -522,7 +520,7 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.055
+    weight: 0.063
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -544,7 +542,7 @@ explanation:
   - id: d4
     year: 1993
     trust: good
-    weight: 0.03
+    weight: 0.042
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -554,7 +552,7 @@ explanation:
   - id: d8
     year: 1978
     trust: limited
-    weight: 0.199
+    weight: 0.153
     appraisal: 'Alcohols and amines in dilute water were equilibrated in stoppered vials at 25 +/- 0.05 C and the
       vapor was analyzed by gas chromatography (p615-616). Purity was at least 99.5%, and the amines were kept neutral
       with 0.01 N sodium hydroxide. No scatter, number of repeats or vapor calibration is given, and the data behind
@@ -564,7 +562,7 @@ explanation:
   - id: d3
     year: 1969
     trust: good
-    weight: 0.405
+    weight: 0.552
     appraisal: Vapor and solution samples from a Teflon bottle at 25 C were injected alternately into the same gas
       chromatograph, so the ratio of peak areas gives the partition coefficient without any calibration (p386).
       Each value averages 4 to 10 determinations, with standard deviations of about 2 to 15% for most compounds
@@ -574,7 +572,7 @@ explanation:
   - id: d2
     year: 1935
     trust: limited
-    weight: 0.039
+    weight: 0.048
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -584,32 +582,34 @@ explanation:
       described.
   synthesis:
     text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Buttery 1969 (40%), Souchon 2004 (20%) and Rytting 1978 (20%). The measurements scatter
-      more than their uncertainties explain, so an extra 0.05 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −4.30 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors
-      shared by several papers can''t be ruled out. As a check that played no part in the value, 7 direct measurements
-      that we have seen only in compilations have a median of −4.07. We rate this result strong, because 2 of the
-      8 papers used are rated good or better, and no single paper moves the value by more than 0.06.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Buttery 1969 (55%), Rytting 1978 (15%) and Altschuh
+      1999 (6%). They agree within their uncertainties. Result: −4.33 ± 0.09 kcal/mol. As a check that played no
+      part in the value, 7 direct measurements that we have seen only in compilations have a median of −4.07. We
+      rate this result strong, because 2 of the 8 papers used are rated good or better, and no single paper moves
+      the value by more than 0.03.'
     robustness: strong
     leave_one_out:
-    - -4.355
-    - -4.272
+    - -4.36
+    - -4.31
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
+    Altschuh 1999: altschuh1999henry
+    Butler 1935a: butler1935hydration
     Buttery 1969: buttery1969food
+    Li 1993a: li1993measurement
     Rizzo 2006: rizzo2006estimation
     Rytting 1978: rytting1978thermodynamic
     Sander 2023: sander2023compilation
     Souchon 2004: souchon2004liquid
     Welke 1998: welke1998sorption
+    van Ruth 2001: ruth2001interactions
+    van Ruth 2002b: ruth2002lactoglobulin
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
-  that were not read differ.'

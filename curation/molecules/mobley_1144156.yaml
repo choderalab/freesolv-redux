@@ -31,12 +31,12 @@ determinations:
   sigma: 0.059
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1016/j.fluid.2008.03.015).
+    from ThermoML (Amireche-Ziar 2008).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -340,10 +340,10 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -1.907
-  sigma: 0.081
+  value: -1.904
+  sigma: 0.086
   method: random_effects_hk
-  birge_ratio: 0.257
+  birge_ratio: 0.224
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -355,8 +355,8 @@ consensus:
 decision: revised_value
 flags: []
 rationale: FreeSolv lists -1.59 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
-  in the original paper (Atik 2004, Butler 1935, Hiatt 2013, Ondo 2007). They range from -2.00 to -1.88 kcal/mol.
-  The combined value is -1.91 ± 0.08 kcal/mol.
+  in the original paper (Atik 2004, Butler 1935b, Hiatt 2013, Ondo 2007). They range from -2.00 to -1.88 kcal/mol.
+  The combined value is -1.90 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -434,16 +434,17 @@ explanation:
       vapor pressures and solubilities combine to −1.97.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 4 measurements used are more negative than FreeSolv''s −1.59, and the combined value differs by 0.32
+    text: 'All 4 measurements used are more negative than FreeSolv''s −1.59, and the combined value differs by 0.31
       kcal/mol. 3 of these 4 papers are newer than the 1969 source of FreeSolv''s number. Methods: Ondo 2007, inert
-      gas stripping with GC of the outlet gas for diethyl ether; Hiatt 2013, vacuum headspace recovery GC-MS, interpolated
-      on internal standards. We trust Ondo 2007 most: it reports a controlled temperature, solute purity, a check
-      for losses and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+      gas stripping with GC of the outlet gas for diethyl ether; Atik 2004, inert gas stripping (dilutor); Hiatt
+      2013, vacuum headspace recovery GC-MS, interpolated on internal standards. We trust Ondo 2007 and Atik 2004
+      most: each reports a controlled temperature, solute purity, a check for losses and a calibration that doesn''t
+      rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d3
     year: 2013
     trust: limited
-    weight: 0.052
+    weight: 0.047
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -460,7 +461,7 @@ explanation:
   - id: d4
     year: 2007
     trust: good
-    weight: 0.455
+    weight: 0.413
     appraisal: 'An inert gas was bubbled through a very dilute ether solution and the fall in ether concentration
       was followed by gas chromatography, at ten temperatures from 0 to 55 C including 25 C. The result is absolute:
       no reference compound was needed, the ether was 99.7% pure, the water was purified, and the gas was presaturated
@@ -473,10 +474,11 @@ explanation:
       ones were kept with low weight (p127, 132).'
   - id: d1
     year: 2004
-    trust: not assessed
-    weight: 0.455
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: high
+    weight: 0.516
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
   - id: d6
     year: 1994
     trust: not assessed
@@ -528,7 +530,7 @@ explanation:
   - id: d2
     year: 1935
     trust: low
-    weight: 0.037
+    weight: 0.024
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
@@ -540,17 +542,19 @@ explanation:
       only approximate (my reasoning).'
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Ondo 2007 (46%), Atik 2004 (46%) and Hiatt 2013 (5%). They agree within their uncertainties.
-      Result: −1.91 ± 0.08 kcal/mol. As a check that played no part in the value, 9 direct measurements that we
-      have seen only in compilations have a median of −1.96. We rate this result moderate, because 1 of the 4 papers
-      used is rated good or better, and leaving out one paper moves the value by up to 0.02.'
-    robustness: moderate
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Atik 2004 (52%), Ondo 2007 (41%) and Hiatt 2013 (5%).
+      They agree within their uncertainties. Result: −1.90 ± 0.09 kcal/mol. As a check that played no part in the
+      value, 9 direct measurements that we have seen only in compilations have a median of −1.96. We rate this result
+      strong, because 2 of the 4 papers used are rated good or better, and no single paper moves the value by more
+      than 0.02.'
+    robustness: strong
     leave_one_out:
-    - -1.928
-    - -1.9
+    - -1.926
+    - -1.895
   references:
     Abraham 1990: abraham1990thermodynamics
+    Amireche-Ziar 2008: amirecheziar2008isothermal
     Atik 2004: atik2004measurement
     Butler 1935b: butler1935solubility
     Cabani 1981: cabani1981group

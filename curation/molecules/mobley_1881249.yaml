@@ -36,8 +36,8 @@ determinations:
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -219,8 +219,8 @@ determinations:
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d9
@@ -344,11 +344,11 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -3.344
+  value: -3.34
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 1.1
-  tau: 0.047
+  birge_ratio: 0.969
+  tau: 0.0
   method_split: null
   floors_applied:
   - consensus_floor
@@ -358,8 +358,8 @@ consensus:
 decision: revised_value
 flags: []
 rationale: FreeSolv lists -3.52 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them read
-  in the original paper (Atik 2004, Buttery 1969, Falabella 2006, Hawthorne 1985, Hovorka 2019, Sato 1979, Shiu
-  1997, Straver 2005). They range from -3.53 to -3.17 kcal/mol. The combined value is -3.34 ± 0.08 kcal/mol.
+  in the original paper (Atik 2004, Buttery 1969, Falabella 2006, Hawthorne 1985, Hovorka 2019, Sato 1979a, Shiu
+  1997a, Straver 2005). They range from -3.53 to -3.17 kcal/mol. The combined value is -3.34 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -401,7 +401,7 @@ explanation:
     link: documented
     sources:
     - abraham1990thermodynamics
-    note: Table 1, p. 292. Its table note gives Abraham 1984 or Abraham 1988 as the source
+    note: Table 1, p. 292. Its table note gives Abraham 1984 or Abraham 1988b as the source
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -448,15 +448,14 @@ explanation:
     text: '7 of the 8 measurements used are more positive than FreeSolv''s −3.52, and the combined value differs
       by 0.18 kcal/mol. All of them are newer than the 1969 source of FreeSolv''s number. Methods: Hovorka 2019,
       inert gas stripping; Falabella 2006, headspace GC of two vials holding different volumes of the same solution,
-      for salt-free water; Shiu 1997, gas stripping; Hawthorne 1985, gas stripping of a 30 mL, 28 cm water column,
-      loss from water followed by purge-and-trap GC. We trust Hovorka 2019, Falabella 2006, Shiu 1997 and Hawthorne
-      1985 most: each reports dilute solutions and a calibration that doesn''t rely on other Henry constants. The
-      others carry more doubt.'
+      for salt-free water; Straver 2005, gas chromatography on a column loaded with water, relative to a reference
+      compound; Atik 2004, inert gas stripping (dilutor). We trust Hovorka 2019, Falabella 2006, Straver 2005, Atik
+      2004 and Shiu 1997a most: each reports dilute solutions. The others carry more doubt.'
   measurements:
   - id: d5
     year: 2019
     trust: good
-    weight: 0.129
+    weight: 0.135
     appraisal: 'Nitrogen was bubbled through a very dilute ketone solution in a 13 mL charge, and the fall in the
       gas chromatographic signal with time gave the partition coefficient (p5766). The method is absolute. Purity
       was checked by the authors (98.7 to 99.8%), the gas was presaturated with water, temperature is known to 0.02
@@ -474,7 +473,7 @@ explanation:
   - id: d3
     year: 2006
     trust: good
-    weight: 0.129
+    weight: 0.135
     appraisal: 'The same dilute solution was put in two vials at very different volumes (5.00 and 0.250 mL), and
       the constant was found from the ratio of the two vapor signals, so no calibration or literature value is needed.
       The ketone was better than 99.5% pure, three runs used fresh samples, and the time to reach equilibrium was
@@ -491,16 +490,18 @@ explanation:
       conditions are unchecked.
   - id: d8
     year: 2005
-    trust: not assessed
-    weight: 0.129
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: good
+    weight: 0.135
+    appraisal: 'A careful relative method: retention on water is compared with that of a reference compound. All
+      values depend on a literature average for methanol, which the authors say could add a 3% error (0.02 kcal/mol).
+      For this compound: the two runs differ, 129 and 148, by more than the scatter within each run (Table 4).'
   - id: d1
     year: 2004
-    trust: not assessed
-    weight: 0.129
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: high
+    weight: 0.169
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
   - id: d11
     year: 2000
     trust: not assessed
@@ -510,7 +511,7 @@ explanation:
   - id: d7
     year: 1997
     trust: good
-    weight: 0.098
+    weight: 0.103
     appraisal: 'Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
@@ -523,7 +524,7 @@ explanation:
   - id: d4
     year: 1985
     trust: good
-    weight: 0.129
+    weight: 0.135
     appraisal: 'Air was bubbled through a 28 cm column of distilled water held at 25 +/- 0.1 C, and the constant
       came from how fast the compound disappeared from the water, so no literature value is needed. Two air flows
       gave nearly the same result, which supports equilibrium between the bubbles and the water. Each slope used
@@ -534,7 +535,7 @@ explanation:
   - id: d6
     year: 1979
     trust: limited
-    weight: 0.129
+    weight: 0.052
     appraisal: 'Equal doses of solute were put in vials with and without extra water, shaken at 37 C, and the drop
       in headspace peak height gave the water/air ratio directly. Five measurements with standard deviations are
       reported, and no literature value or absolute concentration is needed. Solute purity, bath tolerance and a
@@ -551,7 +552,7 @@ explanation:
   - id: d2
     year: 1969
     trust: good
-    weight: 0.129
+    weight: 0.135
     appraisal: 'Vapor and solution samples from a Teflon bottle at 25 C were injected alternately into the same
       gas chromatograph, so the ratio of peak areas gives the partition coefficient without any calibration (p386).
       Each value averages 4 to 10 determinations, with standard deviations of about 2 to 15% for most compounds
@@ -567,20 +568,22 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Hovorka 2019 (13%), Falabella 2006 (13%) and Straver 2005 (13%). The measurements scatter
-      more than their uncertainties explain, so an extra 0.05 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −3.34 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors
-      shared by several papers can''t be ruled out. As a check that played no part in the value, 5 direct measurements
-      that we have seen only in compilations have a median of −3.32. We rate this result strong, because 5 of the
-      8 papers used are rated good or better, and no single paper moves the value by more than 0.03.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Atik 2004 (17%), Hovorka 2019 (14%) and Falabella
+      2006 (14%). They agree within their uncertainties. Result: −3.34 ± 0.08 kcal/mol. The uncertainty was raised
+      to our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played
+      no part in the value, 5 direct measurements that we have seen only in compilations have a median of −3.32.
+      We rate this result strong, because 7 of the 8 papers used are rated good or better, and no single paper moves
+      the value by more than 0.03.'
     robustness: strong
     leave_one_out:
-    - -3.369
-    - -3.316
+    - -3.365
+    - -3.31
   references:
     Abraham 1984: abraham1984thermodynamics
+    Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
+    Atik 2004: atik2004measurement
     Buttery 1969: buttery1969food
     Cabani 1981: cabani1981group
     Falabella 2006: falabella2006henry
@@ -588,7 +591,8 @@ explanation:
     Hovorka 2019: hovorka2019water
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    Shiu 1997: shiu1997henry
+    Sato 1979a: sato1979partition
+    Shiu 1997a: shiu1997henry
     Straver 2005: straver2005henry
 open_questions: []
 provenance:

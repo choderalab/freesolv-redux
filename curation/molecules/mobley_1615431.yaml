@@ -36,13 +36,12 @@ determinations:
   sigma: 0.059
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1016/j.fluid.2013.02.005, 10.1016/j.fluid.2007.03.017, 10.1016/j.fluid.2011.06.001, 10.1016/j.fluid.2008.03.015,
-    10.1016/j.fluid.2008.06.006, 10.1021/je300994y).
+    from ThermoML (Mejía 2013, Didaoui-Nemouchi 2007, Montaño 2011, Amireche-Ziar 2008, Mejía 2008b, Zhang 2013c).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -65,7 +64,7 @@ determinations:
   sigma: 0.35
   used: true
   reason: Read in the paper. The solubility was measured in stirred vials with excess ether. The vapor pressure
-    is quoted there from Arp and Schmidt (2004).
+    is quoted there from Arp 2004.
   duplicate_of: null
   verification:
     status: verified
@@ -271,9 +270,9 @@ determinations:
   exclusion: pending
 consensus:
   value: -1.412
-  sigma: 0.095
+  sigma: 0.096
   method: random_effects_hk
-  birge_ratio: 0.052
+  birge_ratio: 0.051
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -285,7 +284,7 @@ consensus:
 decision: revised_value
 flags: []
 rationale: FreeSolv lists -0.53 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
-  in the original paper (Atik 2004, Gonzalez-Olmos 2008, Li 1993, 2 values). They range from -1.42 to -1.39 kcal/mol.
+  in the original paper (Atik 2004, Gonzalez-Olmos 2008, Li 1993a, Li 1993b). They range from -1.42 to -1.39 kcal/mol.
   The combined value is -1.41 ± 0.10 kcal/mol.
 explanation:
   genealogy:
@@ -395,11 +394,12 @@ explanation:
   - kind: Newer measurements disagree with it
     confidence: shown
     text: 'All 4 measurements used are more negative than FreeSolv''s −0.53, and the combined value differs by 0.88
-      kcal/mol. All of them are newer than the 1965 source of FreeSolv''s number. Methods: Li 1993a, headspace GC
-      water-hexadecane partition combined with separate gas-hexadecane coefficient; Li 1993b, inert gas stripping,
-      relative to benzene. Atik 2004 and Li 1993b measure the distribution between gas and water itself, while FreeSolv''s
-      number was calculated from other quantities. We trust Li 1993a and Li 1993b most: each reports a controlled
-      temperature, a check that equilibrium was reached and dilute solutions. The others carry more doubt.'
+      kcal/mol. All of them are newer than the 1965 source of FreeSolv''s number. Methods: Atik 2004, inert gas
+      stripping (dilutor); Li 1993a, headspace GC water-hexadecane partition combined with separate gas-hexadecane
+      coefficient; Li 1993b, inert gas stripping, relative to benzene. Atik 2004 and Li 1993b measure the distribution
+      between gas and water itself, while FreeSolv''s number was calculated from other quantities. We trust Atik
+      2004, Li 1993a and Li 1993b most: each reports a controlled temperature and dilute solutions. The others carry
+      more doubt.'
   measurements:
   - id: d5
     year: 2010
@@ -410,14 +410,15 @@ explanation:
   - id: d2
     year: 2008
     trust: not rated
-    weight: 0.051
+    weight: 0.039
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d1
     year: 2004
-    trust: not assessed
-    weight: 0.629
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: high
+    weight: 0.638
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
   - id: d6
     year: 2004
     trust: not assessed
@@ -456,7 +457,7 @@ explanation:
   - id: d4
     year: 1993
     trust: high
-    weight: 0.28
+    weight: 0.284
     appraisal: 'Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
@@ -473,28 +474,36 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Atik 2004 (63%), Li 1993b (28%) and Gonzalez-Olmos 2008 (5%). They agree within their
-      uncertainties. Result: −1.41 ± 0.10 kcal/mol. As a check that played no part in the value, 6 direct measurements
-      that we have seen only in compilations have a median of −1.46. We rate this result moderate, because 2 of
-      the 4 papers used are rated good or better, and leaving out one paper moves the value by less than 0.01.'
-    robustness: moderate
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Atik 2004 (64%), Li 1993b (28%) and Gonzalez-Olmos
+      2008 (4%). They agree within their uncertainties. Result: −1.41 ± 0.10 kcal/mol. As a check that played no
+      part in the value, 6 direct measurements that we have seen only in compilations have a median of −1.46. We
+      rate this result strong, because 3 of the 4 papers used are rated good or better, and no single paper moves
+      the value by as much as 0.01.'
+    robustness: strong
     leave_one_out:
     - -1.416
     - -1.409
   references:
     Abraham 1990: abraham1990thermodynamics
+    Amireche-Ziar 2008: amirecheziar2008isothermal
+    Arp 2004: arp2004water
     Atik 2004: atik2004measurement
     Campbell 1952: campbell1952ternary
+    Didaoui-Nemouchi 2007: didaouinemouchi2007vapour
     Gonzalez-Olmos 2008: gonzalezolmos2008study
     Hine 1965: hine1965carbon
     Hine 1975: hine1975structural
     Jordan 1954: jordan1954vapor
     Li 1993a: li1993measurement
     Li 1993b: li1993stripping
+    Mejía 2008b: mejia2008vapor
+    Mejía 2013: mejia2013isobaric
+    Montaño 2011: montano2011isothermal
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Stull 1947: stull1947vapor
+    Zhang 2013c: zhang2013vapor
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

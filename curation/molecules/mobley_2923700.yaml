@@ -55,10 +55,10 @@ determinations:
     date: '2026-12-29'
 consensus:
   value: -6.155
-  sigma: 0.549
+  sigma: 0.561
   method: random_effects_hk
-  birge_ratio: 1.082
-  tau: 0.15
+  birge_ratio: 0.977
+  tau: 0.0
   method_split: null
   floors_applied:
   - systematic
@@ -70,10 +70,10 @@ flags:
 - ionizable
 rationale: FreeSolv lists -6.13 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
   used, none of them read in the original paper. They range from -6.43 to -5.88 kcal/mol. The combined value is
-  -6.16 ± 0.55 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from
-  reviews, handbooks, databases or papers quoting others (HSDB Hazardous Substances Data Bank 2015, Mackay 2006
-  (10.1201/9781420044393)), which repeat or derive numbers from other work, so the original measurements have to
-  be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+  -6.16 ± 0.56 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from
+  reviews, handbooks, databases or papers quoting others (HSDB 2015, Mackay 2006), which repeat or derive numbers
+  from other work, so the original measurements have to be identified first. The values found so far agree with
+  FreeSolv within 0.2 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -110,14 +110,16 @@ explanation:
   - work: Abraham et al.
     year: 1994
     kind: inputs
-    printed: ''
+    printed: log P = 0.24
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - abraham1994partitioning
-    note: Named, with Leahy 1992, as the source of the partition coefficients. Leahy 1992, which we read, does not
-      list this compound
+    note: Table 1, p. 1096, water to alkane. The paper averages values for several different alkanes, collected
+      mostly from other compilations, and names no measurement for this compound, so the trail ends here. Leahy
+      1992, the other paper named, does not list it
+    dead_end: Compilation that does not cite primary data
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
@@ -126,9 +128,9 @@ explanation:
   - kind: Original papers still to be read
     confidence: shown
     text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (HSDB Hazardous Substances Data Bank 2015, Mackay 2006 (10.1201/9781420044393)),
-      which repeat or derive numbers from other work, so the original measurements have to be identified first.
-      The values found so far agree with FreeSolv within 0.2 kcal/mol.
+      databases or papers quoting others (HSDB 2015, Mackay 2006), which repeat or derive numbers from other work,
+      so the original measurements have to be identified first. The values found so far agree with FreeSolv within
+      0.2 kcal/mol.
   measurements:
   - id: d1
     year: 2015
@@ -144,12 +146,11 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are HSDB Hazardous Substances Data Bank 2015 (50%) and Mackay 2006 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.15 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −6.16 ± 0.55 kcal/mol. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
-      has a method we rate good or better.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are HSDB 2015 (50%) and Mackay 2006 (50%). They agree
+      within their uncertainties. Result: −6.16 ± 0.56 kcal/mol. A further 0.20 was added for an error shared by
+      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
+      of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -6.434

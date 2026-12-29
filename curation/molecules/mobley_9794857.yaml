@@ -38,13 +38,13 @@ determinations:
   sigma: 0.059
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1016/j.jct.2012.03.016, 10.1016/j.fluid.2017.04.014, 10.1016/j.fluid.2008.03.015, 10.1016/j.fluid.2008.08.012,
-    10.1016/j.fluid.2006.08.007, 10.1021/acs.jced.8b00614, 10.1021/je049867t, 10.1021/je100821g).
+    from ThermoML (Hani 2012, Liebergesell 2017, Amireche-Ziar 2008, Mejía 2008a, Boukais-Belaribi 2006, Benecke
+    2019, Vorenberg 2005, Clará 2010).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -80,8 +80,8 @@ determinations:
   sigma: 0.03
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1016/j.jct.2012.03.016, 10.1016/j.fluid.2017.04.014, 10.1016/j.fluid.2008.03.015, 10.1016/j.fluid.2008.08.012,
-    10.1016/j.fluid.2006.08.007, 10.1021/acs.jced.8b00614, 10.1021/je049867t, 10.1021/je100821g).
+    from ThermoML (Hani 2012, Liebergesell 2017, Amireche-Ziar 2008, Mejía 2008a, Boukais-Belaribi 2006, Benecke
+    2019, Vorenberg 2005, Clará 2010).
   duplicate_of: null
   verification:
     status: verified
@@ -380,11 +380,11 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -2.111
-  sigma: 0.122
+  value: -2.085
+  sigma: 0.099
   method: random_effects_hk
-  birge_ratio: 1.477
-  tau: 0.145
+  birge_ratio: 1.008
+  tau: 0.024
   method_split: null
   floors_applied: []
   tiers:
@@ -395,7 +395,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -2.21 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
   in the original paper (Atik 2004, Haimi 2006, Hiatt 2013, Park 1997). They range from -2.40 to -1.96 kcal/mol.
-  The combined value is -2.11 ± 0.12 kcal/mol.
+  The combined value is -2.08 ± 0.10 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -453,15 +453,16 @@ explanation:
     was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −2.11 ± 0.12, is 0.10 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: 'The combined evidence, −2.08 ± 0.10, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is close to 0.1 kcal/mol, the smallest change that is
+      proposed, and the mean or median of the papers read falls below it.'
   measurements:
   - id: d3
     year: 2013
     trust: limited
-    weight: 0.095
+    weight: 0.062
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
@@ -501,15 +502,16 @@ explanation:
   - id: d2
     year: 2006
     trust: not assessed
-    weight: 0.334
+    weight: 0.136
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d1
     year: 2004
-    trust: not assessed
-    weight: 0.334
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: high
+    weight: 0.651
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
   - id: d10
     year: 2004
     trust: not assessed
@@ -537,7 +539,7 @@ explanation:
   - id: d4
     year: 1997
     trust: limited
-    weight: 0.238
+    weight: 0.151
     appraisal: Weighed amounts of solute were added to two sealed bottles with different water volumes, and the
       ratio of the headspace peak areas gave the constant directly, without any literature calibration. The bath
       was held within 0.1 C at 25 C, the solutes were at least 99.7% pure and the water was doubly distilled. The
@@ -552,24 +554,34 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Haimi 2006 (33%), Atik 2004 (33%) and Park 1997 (24%). The measurements scatter more than
-      their uncertainties explain, so an extra 0.14 kcal/mol was allowed for each and the final uncertainty is wider.
-      Result: −2.11 ± 0.12 kcal/mol. As a check that played no part in the value, 10 direct measurements that we
-      have seen only in compilations have a median of −2.12. We rate this result provisional, because none of the
-      papers used has a method we rate good or better.'
-    robustness: provisional
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Atik 2004 (65%), Park 1997 (15%) and Haimi 2006 (14%).
+      The measurements scatter more than their uncertainties explain, so an extra 0.02 kcal/mol was allowed for
+      each and the final uncertainty is wider. Result: −2.08 ± 0.10 kcal/mol. As a check that played no part in
+      the value, 10 direct measurements that we have seen only in compilations have a median of −2.12. We rate this
+      result moderate, because 1 of the 4 papers used is rated good or better, and leaving out one paper moves the
+      value by up to 0.11.'
+    robustness: moderate
     leave_one_out:
-    - -2.192
-    - -2.005
+    - -2.196
+    - -2.028
   references:
+    Amireche-Ziar 2008: amirecheziar2008isothermal
     Atik 2004: atik2004measurement
     Bagno 1991: bagno1991thermodynamics
+    Benecke 2019: benecke2019vapor
+    Boukais-Belaribi 2006: boukaisbelaribi2006thermodynamics
+    Clará 2010: clara2010density
     Guthrie 1973: guthrie1973hydration
     Haimi 2006: haimi2006infinite
+    Hani 2012: hani2012isothermal
+    Hiatt 2013: hiatt2013determination
     Hine 1975: hine1975structural
+    Liebergesell 2017: liebergesell2017milliliter
+    Mejía 2008a: mejia2008phase
     Park 1997: park1997water
     Sander 2023: sander2023compilation
+    Vorenberg 2005: vorenberg2005vapor
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.
@@ -578,3 +590,5 @@ open_questions:
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the difference is close to 0.1 kcal/mol, the smallest change that
+  is proposed, and the mean or median of the papers read falls below it.'

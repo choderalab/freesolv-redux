@@ -55,7 +55,9 @@ from rdkit import Chem
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sander  # noqa: E402
+from consensus import low_trust_conflicts  # noqa: E402
 from edit_record import refresh, save  # noqa: E402
+from explain import name as label  # noqa: E402
 from freesolv_io import REPO, read_database, sigma_stated  # noqa: E402
 
 ME = "build_records.py (scripted by an AI agent)"
@@ -190,6 +192,7 @@ def main(folder: str) -> None:
     for k in V:
         skel.setdefault(k[:14], []).append(k)
     src, eol = load_sources()
+    full = {s["key"] for s in src if s["full_text_read"] == "y"}
     bydoi = {s["doi"].lower(): s["key"] for s in src if s["doi"]}
     tier = {s["key"]: s["tier"] for s in src}
     cite = {s["key"]: s["citation"] for s in src}
@@ -263,8 +266,8 @@ def main(folder: str) -> None:
                     method="dg_solution" if inputs["kind"] == "dg" else {"A": "direct_partition", "B": "vp_solubility"}.get(r["tier"], "other_cycle"), tier=r["tier"],
                     reported=r["reported"], inputs=inputs, dg=0.0, sigma=1.0, used=use == "y",
                     reason=f"{reason} {r['note']}".strip(), duplicate_of=None,
-                    verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if tml else "compilation" if quoted == "welke1998sorption" else "abstract" if r["location"] == "Abstract" else "primary",
-                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file" if tml else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "copied from the abstract on the publisher's page" if r["location"] == "Abstract" else "two independent readings (AI agents)" if r["source"] in SECOND or quoted else "one reading (AI agent); second reading pending", date=SECOND.get(r["source"], "2026-12-29" if r["source"] in ("santl1994experimental",) else "2026-12-28"),
+                    verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if tml and r["source"] not in full else "compilation" if quoted == "welke1998sorption" else "abstract" if r["location"] == "Abstract" else "primary",
+                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file, then compared with the tables in the paper" if tml and r["source"] in full else "scripted read of the NIST file" if tml else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "copied from the abstract on the publisher's page" if r["location"] == "Abstract" else "two independent readings (AI agents)" if r["source"] in SECOND or quoted else "one reading (AI agent); second reading pending", date=SECOND.get(r["source"], "2026-12-29" if r["source"] in ("santl1994experimental",) else "2026-12-28"),
                                       note="See the papers named in the reported value." if gut else "See extractions/thermoml2020.csv." if tml else f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
                 d["exclusion"] = use if use in ("physical", "estimate") else "pending"
@@ -375,6 +378,9 @@ def main(folder: str) -> None:
         for d in out:
             d["used"], d["exclusion"] = False, "pending"
             d["reason"] += " Set aside: it lies far from the other measurements, and the cause is not known."
+        for d in low_trust_conflicts(dets):
+            d["used"], d["exclusion"] = False, "low_trust"
+            d["reason"] += " Left out: its method has the lowest trust rating, and it disagrees with at least two better documented measurements that agree with one another."
         # the same group reporting the same number again is one measurement (Pontolillo & Eganhouse 2001)
         live = sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] not in READ)
         for n1, d in enumerate(live):
@@ -472,7 +478,7 @@ def main(folder: str) -> None:
             txt += " " + UNRESOLVED.get(rec["mobley_id"], "")
         else:
             prim = [d for d in used if d["verification"]["level"] in READ]
-            names = Counter(cite[d["source"]].split(",")[0].split(";")[0] + " " + "".join(ch for ch in d["source"] if ch.isdigit())[:4] for d in prim)
+            names = Counter(label(d["source"]) for d in prim)
             who = ", ".join(n + (f", {k} values" if k > 1 else "") for n, k in names.items())
             kind = "vapor pressure/solubility values" if all(d["tier"] == "B" for d in used) else "measurements"
             txt += f"{len(used)} {kind if len(used) > 1 else kind[:-1]} " + ("were" if len(used) > 1 else "was") + " used"
@@ -491,9 +497,9 @@ def main(folder: str) -> None:
                 name = lambda k: cite[k].split(",")[0].split(";")[0] + " " + "".join(ch for ch in k if ch.isdigit())[:4] + (f" ({doi_of[k]})" if doi_of.get(k) else "")
                 direct, second = [k for k in unread if k not in SECONDARY], [k for k in unread if k in SECONDARY]
                 if direct:
-                    txt += f" Papers to read next: {', '.join(name(k) for k in direct)}."
+                    txt += f" Papers to read next: {', '.join(label(k) for k in direct)}."
                 elif second:
-                    txt += (f" The unread values come only from reviews, handbooks, databases or papers quoting others ({', '.join(name(k) for k in second)}), which repeat or"
+                    txt += (f" The unread values come only from reviews, handbooks, databases or papers quoting others ({', '.join(label(k) for k in second)}), which repeat or"
                             " derive numbers from other work, so the original measurements have to be identified first.")
                 gap = abs(c["value"] - fs["expt"])
                 if not unsupported and not aldehyde:

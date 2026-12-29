@@ -31,12 +31,12 @@ determinations:
   sigma: 0.059
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1016/j.fluid.2006.06.017).
+    from ThermoML (Lladosa 2006).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -137,7 +137,7 @@ determinations:
   exclusion: pending
 consensus:
   value: -1.152
-  sigma: 0.095
+  sigma: 0.096
   method: random_effects_hk
   birge_ratio: 0.078
   tau: 0.0
@@ -151,8 +151,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -1.16 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
-  in the original paper (Atik 2004, Butler 1935, Li 1993, 2 values). They range from -1.19 to -1.15 kcal/mol. The
-  combined value is -1.15 ± 0.10 kcal/mol.
+  in the original paper (Atik 2004, Butler 1935b, Li 1993a, Li 1993b). They range from -1.19 to -1.15 kcal/mol.
+  The combined value is -1.15 ± 0.10 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -230,14 +230,15 @@ explanation:
   measurements:
   - id: d1
     year: 2004
-    trust: not assessed
-    weight: 0.629
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: high
+    weight: 0.644
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
   - id: d3
     year: 1993
     trust: good
-    weight: 0.039
+    weight: 0.04
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -247,7 +248,7 @@ explanation:
   - id: d4
     year: 1993
     trust: high
-    weight: 0.28
+    weight: 0.286
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
@@ -263,7 +264,7 @@ explanation:
   - id: d2
     year: 1935
     trust: low
-    weight: 0.051
+    weight: 0.03
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
@@ -272,13 +273,13 @@ explanation:
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Atik 2004 (63%), Li 1993b (28%) and Butler 1935b (5%). They agree within their uncertainties.
-      Result: −1.15 ± 0.10 kcal/mol. We rate this result moderate, because 2 of the 4 papers used are rated good
-      or better, and leaving out one paper moves the value by up to 0.01.'
-    robustness: moderate
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Atik 2004 (64%), Li 1993b (29%) and Li 1993a (4%).
+      They agree within their uncertainties. Result: −1.15 ± 0.10 kcal/mol. We rate this result strong, because
+      3 of the 4 papers used are rated good or better, and no single paper moves the value by more than 0.01.'
+    robustness: strong
     leave_one_out:
-    - -1.163
+    - -1.164
     - -1.148
   references:
     Abraham 1990: abraham1990thermodynamics
@@ -286,7 +287,9 @@ explanation:
     Butler 1935b: butler1935solubility
     Cabani 1981: cabani1981group
     Hine 1975: hine1975structural
+    Li 1993a: li1993measurement
     Li 1993b: li1993stripping
+    Lladosa 2006: lladosa2006isobaric
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions:

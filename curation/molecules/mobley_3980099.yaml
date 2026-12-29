@@ -131,8 +131,8 @@ determinations:
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d6
@@ -236,11 +236,11 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -1.778
-  sigma: 0.168
+  value: -1.758
+  sigma: 0.165
   method: random_effects_hk
-  birge_ratio: 2.19
-  tau: 0.304
+  birge_ratio: 1.918
+  tau: 0.283
   method_split:
     direct_partition: -1.766
     other: -1.962
@@ -252,8 +252,8 @@ consensus:
 decision: revised_value
 flags: []
 rationale: FreeSolv lists -1.24 kcal/mol with a placeholder uncertainty. 6 measurements were used, 6 of them read
-  in the original paper (Brockbank 2013, Dewulf 1999, Hiatt 2013, Kondoh 1997, Lee 2012, Shiu 1997). They range
-  from -2.35 to -1.32 kcal/mol. The combined value is -1.78 ± 0.17 kcal/mol.
+  in the original paper (Brockbank 2013b, Dewulf 1999, Hiatt 2013, Kondoh 1997, Lee 2012, Shiu 1997a). They range
+  from -2.35 to -1.32 kcal/mol. The combined value is -1.76 ± 0.17 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -326,19 +326,19 @@ explanation:
       close to most of the later gas-water measurements.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 6 measurements used are more negative than FreeSolv''s −1.24, and the combined value differs by 0.54
+    text: 'All 6 measurements used are more negative than FreeSolv''s −1.24, and the combined value differs by 0.52
       kcal/mol. All of them are newer than the 1994 source of FreeSolv''s number. Methods: Brockbank 2013b, inert
-      gas stripping; Dewulf 1999, headspace of paired bottles (EPICS) with SPME sampling; Shiu 1997, gas stripping;
+      gas stripping; Dewulf 1999, headspace of paired bottles (EPICS) with SPME sampling; Shiu 1997a, gas stripping;
       Hiatt 2013, vacuum headspace recovery GC-MS, interpolated on internal standards. Brockbank 2013b, Dewulf 1999,
-      Kondoh 1997 and Shiu 1997 measure the distribution between gas and water itself, while FreeSolv''s number
-      was calculated from other quantities. We trust Brockbank 2013b, Dewulf 1999 and Shiu 1997 most: each reports
+      Kondoh 1997 and Shiu 1997a measure the distribution between gas and water itself, while FreeSolv''s number
+      was calculated from other quantities. We trust Brockbank 2013b, Dewulf 1999 and Shiu 1997a most: each reports
       a controlled temperature, repeat measurements and a calibration that doesn''t rely on other Henry constants.
       The others carry more doubt.'
   measurements:
   - id: d1
     year: 2013
     trust: good
-    weight: 0.189
+    weight: 0.199
     appraisal: 'Nitrogen already saturated with water was bubbled through a dilute solution, and the rate at which
       the solute signal fell gave the Henry constant without any concentration calibration (p46-47). The bath was
       held within 0.1 K, runs were repeated and randomized, and the flow was varied for each compound to show that
@@ -351,7 +351,7 @@ explanation:
   - id: d3
     year: 2013
     trust: limited
-    weight: 0.121
+    weight: 0.11
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -362,14 +362,16 @@ explanation:
       more prone to transfer losses (p908).'
   - id: d5
     year: 2012
-    trust: not assessed
-    weight: 0.121
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: limited
+    weight: 0.11
+    appraisal: 'An indirect method. Neither air nor water concentrations were measured: the result is the ratio
+      of two transfer rates, multiplied by estimated diffusion coefficients and an assumed thickness of still air.
+      The authors find general agreement with published values, but any error in those estimates shifts all compounds
+      together.'
   - id: d2
     year: 1999
     trust: good
-    weight: 0.212
+    weight: 0.225
     appraisal: 'Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace
       signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was
       held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357).
@@ -380,7 +382,7 @@ explanation:
   - id: d4
     year: 1997
     trust: limited
-    weight: 0.146
+    weight: 0.131
     appraisal: 'Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -392,7 +394,7 @@ explanation:
   - id: d6
     year: 1997
     trust: good
-    weight: 0.212
+    weight: 0.225
     appraisal: 'Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
@@ -420,16 +422,17 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Dewulf 1999 (21%), Shiu 1997 (21%) and Brockbank 2013b (19%). The measurements scatter
-      more than their uncertainties explain, so an extra 0.30 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −1.78 ± 0.17 kcal/mol. As a check that played no part in the value, 3 direct measurements
-      that we have seen only in compilations have a median of −1.80. We rate this result moderate, because 3 of
-      the 6 papers used are rated good or better, and leaving out one paper moves the value by up to 0.11.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Dewulf 1999 (22%), Shiu 1997a (22%) and Brockbank
+      2013b (20%). The measurements scatter more than their uncertainties explain, so an extra 0.28 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −1.76 ± 0.17 kcal/mol. As a check that played
+      no part in the value, 3 direct measurements that we have seen only in compilations have a median of −1.80.
+      We rate this result moderate, because 3 of the 6 papers used are rated good or better, and leaving out one
+      paper moves the value by up to 0.11.'
     robustness: moderate
     leave_one_out:
-    - -1.874
-    - -1.664
+    - -1.845
+    - -1.652
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -437,10 +440,11 @@ explanation:
     Dewulf 1999: dewulf1999determination
     Hiatt 2013: hiatt2013determination
     Kondoh 1997: kondoh1997optimization
+    Lee 2012: lee2012determination
     Mackay 1981: mackay1981critical
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    Shiu 1997: shiu1997henry
+    Shiu 1997a: shiu1997henry
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

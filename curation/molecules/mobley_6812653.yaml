@@ -92,15 +92,13 @@ determinations:
   sigma: 0.35
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure from ThermoML
-    (10.1016/j.jct.2008.07.024, 10.1016/j.jct.2009.04.005, 10.1016/j.jct.2008.02.016, 10.1016/j.fluid.2008.12.007,
-    10.1016/j.tca.2011.07.023, 10.1016/j.fluid.2011.06.007, 10.1021/acs.jced.9b00102, 10.1021/je500116z, 10.1021/je100832h,
-    10.1021/je800091s, 10.1021/acs.jced.7b00892, 10.1021/je0603022). Solubilities more than 30% from the median
-    are left out.
+    (Jang 2009, Martínez 2009, Shin 2008, Marrufo 2009, Alonso 2011, Mejía 2011, Moodley 2019, Antón 2014, Fernández
+    2010, Zhao 2008, Nelson 2018, Sapei 2006). Solubilities more than 30% from the median are left out.
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d4
@@ -275,16 +273,15 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: 2.352
-  sigma: 0.12
+  value: 2.318
+  sigma: 0.122
   method: random_effects_hk
-  birge_ratio: 1.048
-  tau: 0.063
+  birge_ratio: 0.95
+  tau: 0.0
   method_split:
     direct_partition: 2.299
     vp_solubility: 2.54
-  floors_applied:
-  - method_split
+  floors_applied: []
   tiers:
   - A
   - B
@@ -292,8 +289,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists 2.48 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Ashworth 1988, McAuliffe 1966, NIST Thermodynamics Research Center. ThermoML archive 2020,
-  Park 1997, Ryu 1999). They range from 2.04 to 2.55 kcal/mol. The combined value is 2.35 ± 0.12 kcal/mol.
+  in the original paper (Ashworth 1988, McAuliffe 1966, NIST ThermoML 2020, Park 1997, Ryu 1999). They range from
+  2.04 to 2.55 kcal/mol. The combined value is 2.32 ± 0.12 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -365,20 +362,19 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, 2.35 ± 0.12, is 0.13 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, 2.32 ± 0.12, is 0.16 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
       were not read differ.'
   measurements:
   - id: d3
     year: 2020
-    trust: not assessed
-    weight: 0.066
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: not rated
+    weight: 0.07
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d5
     year: 1999
     trust: limited
-    weight: 0.316
+    weight: 0.253
     appraisal: Air was recirculated for about an hour through two columns holding different volumes of water, and
       the ratio of headspace concentrations gave the constant without literature calibration. Temperature was held
       at 25 +/- 0.1 C, solutes were above 99.8% pure and additions were weighed. The one-hour equilibration was
@@ -389,7 +385,7 @@ explanation:
   - id: d4
     year: 1997
     trust: limited
-    weight: 0.316
+    weight: 0.253
     appraisal: Weighed amounts of solute were added to two sealed bottles with different water volumes, and the
       ratio of the headspace peak areas gave the constant directly, without any literature calibration. The bath
       was held within 0.1 C at 25 C, the solutes were at least 99.7% pure and the water was doubly distilled. The
@@ -411,7 +407,7 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.235
+    weight: 0.333
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
@@ -439,7 +435,7 @@ explanation:
   - id: d2
     year: 1966
     trust: good
-    weight: 0.066
+    weight: 0.091
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -448,26 +444,39 @@ explanation:
       are calculated, not measured (p1270-1275).
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Ryu 1999 (32%), Park 1997 (32%) and Ashworth 1988 (24%). The measurements scatter more
-      than their uncertainties explain, so an extra 0.06 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: 2.35 ± 0.12 kcal/mol. The uncertainty covers half the gap between direct and indirect methods.
-      As a check that played no part in the value, 5 direct measurements that we have seen only in compilations
-      have a median of 2.43. We rate this result strong, because 2 of the 5 papers used are rated good or better,
-      and no single paper moves the value by more than 0.09.'
-    robustness: strong
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Ashworth 1988 (33%), Ryu 1999 (25%) and Park 1997
+      (25%). They agree within their uncertainties. Result: 2.32 ± 0.12 kcal/mol. As a check that played no part
+      in the value, 5 direct measurements that we have seen only in compilations have a median of 2.43. We rate
+      this result moderate, because 2 of the 5 papers used are rated good or better, and leaving out one paper moves
+      the value by up to 0.14.'
+    robustness: moderate
     leave_one_out:
-    - 2.292
-    - 2.445
+    - 2.262
+    - 2.455
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
+    Alonso 2011: alonso2011thermophysical
+    Antón 2014: anton2014phase
     Ashworth 1988: ashworth1988air
+    Fernández 2010: fernandez2010excess
+    Jang 2009: jang2009correlation
+    Marrufo 2009: marrufo2009isobaric
+    Martínez 2009: martinez2009vapour
+    McAuliffe 1966: mcauliffe1966solubility
+    Mejía 2011: mejia2011theoretical
+    Moodley 2019: moodley2019isothermal
+    NIST ThermoML 2020: nist2020thermoml
+    Nelson 2018: nelson2018experimental
     Park 1997: park1997water
     Rizzo 2006: rizzo2006estimation
     Ryu 1999: ryu1999rapid
     Sander 2023: sander2023compilation
+    Sapei 2006: sapei2006vapor
+    Shin 2008: shin2008phase
+    Zhao 2008: zhao2008enthalpies
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

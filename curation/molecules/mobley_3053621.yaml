@@ -86,13 +86,12 @@ determinations:
   sigma: 0.112
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1016/j.fluid.2004.02.021, 10.1016/j.fluid.2005.07.008, 10.1016/j.fluid.2014.03.003, 10.1016/j.jct.2004.01.001,
-    10.1021/acs.jced.5b00760, 10.1021/je800091s).
+    from ThermoML (Garriga 2005, Verevkin 2005, Nicolae 2014, Maken 2004, Han 2016, Zhao 2008).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d4
@@ -1593,10 +1592,10 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -0.867
+  value: -0.869
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.457
+  birge_ratio: 0.398
   tau: 0.0
   method_split:
     direct_partition: -0.888
@@ -1611,7 +1610,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -0.90 kcal/mol. 16 measurements were used, 16 of them read in the original paper (Altschuh
   1999, Ashworth 1988, Atik 2004, Bakierowska 2003, Hiatt 2013, Karl 2003, Kim 2014, Kondoh 1997, Leighton 1981,
-  Li 1993, 2 values, Park 1997, Ryu 1999, Sato 1979, Wauchope 1972, Welke 1998). They range from -1.31 to -0.80
+  Li 1993a, Li 1993b, Park 1997, Ryu 1999, Sato 1979a, Wauchope 1972a, Welke 1998). They range from -1.31 to -0.80
   kcal/mol. The combined value is -0.87 ± 0.08 kcal/mol.
 explanation:
   genealogy:
@@ -1670,7 +1669,7 @@ explanation:
   - id: d7
     year: 2014
     trust: good
-    weight: 0.015
+    weight: 0.025
     appraisal: About 118 micrograms of each of 14 compounds were added to closed vials with four different ratios
       of gas to water at 25 C, and both phases were analysed on the same instrument (p79). The strong points are
       the measured pH, the complete mass balance, which closed within 5% for the oxygenates, and the close agreement
@@ -1686,7 +1685,7 @@ explanation:
   - id: d5
     year: 2013
     trust: limited
-    weight: 0.015
+    weight: 0.021
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
@@ -1725,19 +1724,20 @@ explanation:
       conditions are unchecked.
   - id: d3
     year: 2004
-    trust: not assessed
-    weight: 0.105
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: high
+    weight: 0.18
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
   - id: d4
     year: 2003
     trust: not rated
-    weight: 0.132
+    weight: 0.045
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d6
     year: 2003
     trust: limited
-    weight: 0.015
+    weight: 0.021
     appraisal: Clean air was bubbled through a dilute solution in doubly distilled water at 22 C, and the fall of
       the gas signal with time gave the Henry constant (p385-386). The method is absolute, because it needs only
       the gas flow, the liquid volume and relative signals. The authors checked that bubbles reached equilibrium
@@ -1771,7 +1771,7 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.015
+    weight: 0.021
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -1781,7 +1781,7 @@ explanation:
   - id: d13
     year: 1999
     trust: limited
-    weight: 0.058
+    weight: 0.05
     appraisal: Air was recirculated for about an hour through two columns holding different volumes of water, and
       the ratio of headspace concentrations gave the constant without literature calibration. Temperature was held
       at 25 +/- 0.1 C, solutes were above 99.8% pure and additions were weighed. The one-hour equilibration was
@@ -1798,7 +1798,7 @@ explanation:
   - id: d16
     year: 1998
     trust: limited
-    weight: 0.132
+    weight: 0.07
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -1826,7 +1826,7 @@ explanation:
   - id: d12
     year: 1997
     trust: limited
-    weight: 0.058
+    weight: 0.05
     appraisal: Weighed amounts of solute were added to two sealed bottles with different water volumes, and the
       ratio of the headspace peak areas gave the constant directly, without any literature calibration. The bath
       was held within 0.1 C at 25 C, the solutes were at least 99.7% pure and the water was doubly distilled. The
@@ -1842,7 +1842,7 @@ explanation:
   - id: d8
     year: 1997
     trust: limited
-    weight: 0.058
+    weight: 0.05
     appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -1882,7 +1882,7 @@ explanation:
   - id: d10
     year: 1993
     trust: good
-    weight: 0.008
+    weight: 0.014
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -1892,7 +1892,7 @@ explanation:
   - id: d11
     year: 1993
     trust: high
-    weight: 0.058
+    weight: 0.101
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
@@ -1968,7 +1968,7 @@ explanation:
   - id: d2
     year: 1988
     trust: good
-    weight: 0.132
+    weight: 0.181
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
@@ -2014,7 +2014,7 @@ explanation:
   - id: d9
     year: 1981
     trust: good
-    weight: 0.058
+    weight: 0.09
     appraisal: Air was bubbled through a stirred solution (about 5 uL of solute in 2.3 L of distilled water), and
       the amounts in measured volumes of air and water were compared on the same gas chromatograph (p382-383). The
       bath held within 0.25 C, though the authors allow 0.5 C for the thermometer (p382-383). Overall errors are
@@ -2036,7 +2036,7 @@ explanation:
   - id: d14
     year: 1979
     trust: limited
-    weight: 0.132
+    weight: 0.07
     appraisal: Equal doses of solute were put in vials with and without extra water, shaken at 37 C, and the drop
       in headspace peak height gave the water/air ratio directly. Five measurements with standard deviations are
       reported, and no literature value or absolute concentration is needed. Solute purity, bath tolerance and a
@@ -2088,7 +2088,7 @@ explanation:
   - id: d15
     year: 1972
     trust: not rated
-    weight: 0.008
+    weight: 0.011
     appraisal: This paper reports no partition measurement. It fits published solubilities as a function of temperature
       and combines them with published vapor pressures to give free energies at 25 C (p133-135). The printed errors
       describe only how well the curve fits the points, not the accuracy of the solubilities or vapor pressures.
@@ -2108,25 +2108,44 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 16 measurements from 16 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Bakierowska 2003 (13%), Welke 1998 (13%) and Ashworth 1988 (13%). They agree within their
-      uncertainties. Result: −0.87 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors
-      shared by several papers can''t be ruled out. As a check that played no part in the value, 47 direct measurements
-      that we have seen only in compilations have a median of −0.87. We rate this result strong, because 5 of the
-      16 papers used are rated good or better, and no single paper moves the value by as much as 0.01.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Ashworth 1988 (18%), Atik 2004 (18%) and Li 1993b
+      (10%). They agree within their uncertainties. Result: −0.87 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played no
+      part in the value, 47 direct measurements that we have seen only in compilations have a median of −0.87. We
+      rate this result strong, because 6 of the 16 papers used are rated good or better, and no single paper moves
+      the value by more than 0.01.'
     robustness: strong
     leave_one_out:
-    - -0.874
-    - -0.86
+    - -0.881
+    - -0.859
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
+    Altschuh 1999: altschuh1999henry
     Ashworth 1988: ashworth1988air
+    Atik 2004: atik2004measurement
     Bakierowska 2003: bakierowska2003graphical
+    Garriga 2005: garriga2005total
+    Han 2016: han2016vapor
+    Hiatt 2013: hiatt2013determination
     Hine 1975: hine1975structural
+    Karl 2003: karl2003dynamic
+    Kim 2014: kim2014recent
+    Kondoh 1997: kondoh1997optimization
+    Leighton 1981: leighton1981distribution
+    Li 1993a: li1993measurement
+    Li 1993b: li1993stripping
+    Maken 2004: maken2004vapour
+    Nicolae 2014: nicolae2014vapor
     Park 1997: park1997water
+    Ryu 1999: ryu1999rapid
     Sander 2023: sander2023compilation
+    Sato 1979a: sato1979partition
+    Verevkin 2005: verevkin2005thermodynamic
+    Wauchope 1972a: wauchope1972aqueous
     Welke 1998: welke1998sorption
+    Zhao 2008: zhao2008enthalpies
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

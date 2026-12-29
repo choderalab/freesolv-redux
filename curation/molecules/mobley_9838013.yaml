@@ -65,7 +65,7 @@ determinations:
   sigma: 0.03
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1021/acs.jced.5b00537, 10.1021/je900050z).
+    from ThermoML (Bradtmöller 2016, Gierycz 2009).
   duplicate_of: null
   verification:
     status: verified
@@ -99,10 +99,10 @@ determinations:
     note: See extractions/welke1998sorption.csv.
   exclusion: pending
 consensus:
-  value: -4.453
-  sigma: 0.153
+  value: -4.446
+  sigma: 0.283
   method: random_effects_hk
-  birge_ratio: 0.183
+  birge_ratio: 0.107
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -112,8 +112,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.43 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Butler 1935, Fenclova 2010). They range from -4.46 to -4.43 kcal/mol. The combined value
-  is -4.45 ± 0.15 kcal/mol.
+  in the original paper (Butler 1935a, Fenclova 2010). They range from -4.46 to -4.43 kcal/mol. The combined value
+  is -4.45 ± 0.28 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -193,14 +193,14 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.45 ± 0.15, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.45 ± 0.28, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Butler 1935a may be the original source of FreeSolv's value, so it is not independent
       support.
   measurements:
   - id: d2
     year: 2010
     trust: not assessed
-    weight: 0.692
+    weight: 0.474
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d3
@@ -212,7 +212,7 @@ explanation:
   - id: d1
     year: 1935
     trust: limited
-    weight: 0.308
+    weight: 0.526
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -222,18 +222,20 @@ explanation:
       described.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Fenclova 2010 (69%) and Butler 1935a (31%). They agree within their uncertainties. Result:
-      −4.45 ± 0.15 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate
-      good or better.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Butler 1935a (53%) and Fenclova 2010 (47%). They agree
+      within their uncertainties. Result: −4.45 ± 0.28 kcal/mol. We rate this result provisional, because none of
+      the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -4.463
     - -4.43
   references:
     Abraham 1990: abraham1990thermodynamics
+    Bradtmöller 2016: bradtmoller2016proposal
     Butler 1935a: butler1935hydration
     Fenclova 2010: fenclova2010temperature
+    Gierycz 2009: gierycz2009vapor
     Hine 1975: hine1975structural
     Rizzo 2006: rizzo2006estimation
     Welke 1998: welke1998sorption

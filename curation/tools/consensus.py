@@ -2,8 +2,10 @@
 
 Rules (curation/README.md, "Consensus and uncertainty"; revised 2026-12-07 after the pilot review):
 - Use determinations with used=True. Tiers A-C are preferred; tier D is used only if no A-C determination is used.
-- Effective sigma of each determination: max(sigma, PER_DET_FLOOR), plus COMPILATION_PENALTY in quadrature when it was
-  verified only against a compilation (verification.level != primary/abstract).
+- Effective sigma of each determination: max(sigma, PER_DET_FLOOR), plus TRUST_SIGMA in quadrature. TRUST_SIGMA depends only
+  on how well the paper documents its experiment (the rating in source_quality.csv, given without looking at agreement with
+  other values); a paper that was not read, or not rated, counts as "not assessed". So a poorly documented experiment gets
+  less weight however small an error it states. Its age never counts by itself. (Added 2026-12-29.)
 - One determination: its value; sigma = max(effective sigma, tier default, EXTREME_SINGLE_FLOOR if K_aw < 1e-6).
 - Two or more: DerSimonian-Laird random-effects mean with the modified Hartung-Knapp standard error
   (max of HK and DL standard errors) times the Student t quantile for a 1-sigma (68.27%) interval with n-1 degrees
@@ -14,7 +16,10 @@ Rules (curation/README.md, "Consensus and uncertainty"; revised 2026-12-07 after
 """
 from __future__ import annotations
 
+import csv
 import math
+from functools import lru_cache
+from pathlib import Path
 
 from scipy.stats import t as student_t
 
@@ -22,18 +27,26 @@ from convert import TIER_DEFAULT_SIGMA
 from freesolv_io import sigma_stated
 
 PER_DET_FLOOR = 0.10
-COMPILATION_PENALTY = 0.10
+TRUST_SIGMA = {"1": 0.0, "2": 0.05, "3": 0.15, "4": 0.30}  # kcal/mol: high, good, limited, low
+NOT_ASSESSED_SIGMA = 0.20
 CONSENSUS_FLOOR = 0.08
 EXTREME_SINGLE_FLOOR = 0.40
 EXTREME_DG = -8.19  # kcal/mol: K_aw = 1e-6 at 298.15 K
 
 
+@lru_cache
+def ratings() -> dict:
+    with open(Path(__file__).resolve().parents[1] / "source_quality.csv", newline="") as f:
+        return {r["key"]: r["rating"] for r in csv.DictReader(f)}
+
+
+def trust_sigma(d: dict) -> float:
+    read = (d.get("verification") or {}).get("level") == "primary"
+    return TRUST_SIGMA.get(d.get("rating") or ratings().get(d.get("source"), ""), NOT_ASSESSED_SIGMA) if read else NOT_ASSESSED_SIGMA
+
+
 def effective_sigma(d: dict) -> float:
-    s = max(float(d["sigma"]), PER_DET_FLOOR)
-    level = (d.get("verification") or {}).get("level")
-    if level not in ("primary", "abstract", "transcription"):
-        s = math.hypot(s, COMPILATION_PENALTY)
-    return s
+    return math.hypot(max(float(d["sigma"]), PER_DET_FLOOR), trust_sigma(d))
 
 
 def combine(values: list[float], sigmas: list[float]) -> dict:
@@ -57,6 +70,29 @@ def combine(values: list[float], sigmas: list[float]) -> dict:
     tq = float(student_t.ppf(0.5 + 0.6827 / 2, n - 1))
     return {"value": mean, "sigma": tq * max(se_dl, se_hk), "method": "random_effects_hk", "birge_ratio": birge,
             "tau": math.sqrt(tau2)}
+
+
+def low_trust_conflicts(determinations: list[dict]) -> list[dict]:
+    """Used values to leave out because two things are both true: the paper has the lowest trust rating, judged from its method
+    alone, and the value disagrees with at least two better documented papers that agree with one another.
+
+    Neither reason is enough by itself: a poorly documented value that agrees stays in, and so does a well documented one that
+    disagrees. The age of a paper is never a reason, and FreeSolv's value and calculated values play no part. "Agree" means
+    within twice the combined uncertainty, without the trust term, which would otherwise hide the conflict."""
+    def base(d):
+        return max(float(d["sigma"]), PER_DET_FLOOR)
+
+    def rating(d):
+        return (d.get("rating") or ratings().get(d.get("source"), "")) if (d.get("verification") or {}).get("level") == "primary" else ""
+    used = [d for d in determinations if d.get("used") and d["tier"] in ("A", "B", "C")]
+    good = [d for d in used if rating(d) in ("1", "2", "3")]
+    if len({d.get("source") for d in good}) < 2:
+        return []
+    if any(abs(a["dg"] - b["dg"]) > 2 * math.hypot(base(a), base(b)) for a in good for b in good):
+        return []
+    w = [base(d) ** -2 for d in good]
+    mean, s = sum(x * d["dg"] for x, d in zip(w, good)) / sum(w), sum(w) ** -0.5
+    return [d for d in used if rating(d) == "4" and abs(d["dg"] - mean) > 2 * math.hypot(base(d), s)]
 
 
 def _group(d: dict) -> str:

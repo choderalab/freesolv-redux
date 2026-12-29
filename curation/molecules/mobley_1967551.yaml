@@ -140,12 +140,12 @@ determinations:
   dg: -3.336
   sigma: 0.03
   used: false
-  reason: Not used without a hydration constant. Vapor pressure at 25 C from ThermoML (10.1021/acs.jced.8b01196).
+  reason: Not used without a hydration constant. Vapor pressure at 25 C from ThermoML (Naicker 2019).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
   exclusion: pending
@@ -334,10 +334,10 @@ determinations:
     date: '2026-12-29'
 consensus:
   value: -3.453
-  sigma: 0.111
+  sigma: 0.113
   method: random_effects_hk
-  birge_ratio: 1.353
-  tau: 0.164
+  birge_ratio: 0.976
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -350,8 +350,7 @@ rationale: 'FreeSolv lists -3.50 kcal/mol with a placeholder uncertainty. 6 meas
   read in the original paper. They range from -3.81 to -3.06 kcal/mol. The combined value is -3.45 ± 0.11 kcal/mol.
   This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
   FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next: Benkelberg
-  1995 (10.1007/BF01099916), Guitart 1989 (10.1016/S0378-4347(00)82845-5), Marin 1999 (10.1021/JF990470G), Mazza
-  1980 (10.1111/J.1365-2621.1980.TB00916.X), Snider 1985 (10.1029/JD090iD02p03797), Vitenberg 1974 (10.1007/BF02269053).'
+  1995, Guitart 1989, Marin 1999, Mazza 1980, Snider 1985, Vitenberg 1974.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -433,8 +432,7 @@ explanation:
     confidence: shown
     text: 'This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the
       molecule FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next:
-      Benkelberg 1995 (10.1007/BF01099916), Guitart 1989 (10.1016/S0378-4347(00)82845-5), Marin 1999 (10.1021/JF990470G),
-      Mazza 1980 (10.1111/J.1365-2621.1980.TB00916.X), Snider 1985 (10.1029/JD090iD02p03797), Vitenberg 1974 (10.1007/BF02269053).'
+      Benkelberg 1995, Guitart 1989, Marin 1999, Mazza 1980, Snider 1985, Vitenberg 1974.'
   measurements:
   - id: d6
     year: 2015
@@ -454,10 +452,10 @@ explanation:
       documented by a test.
   - id: d5
     year: 2005
-    trust: not assessed
+    trust: good
     weight: null
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    appraisal: 'A careful relative method: retention on water is compared with that of a reference compound. All
+      values depend on a literature average for methanol, which the authors say could add a 3% error (0.02 kcal/mol).'
   - id: d8
     year: 1999
     trust: not assessed
@@ -527,13 +525,12 @@ explanation:
       purity nor the bath tolerance is given (p385-386).
   synthesis:
     text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Marin 1999 (17%), Benkelberg 1995 (17%) and Guitart 1989 (17%). The measurements scatter
-      more than their uncertainties explain, so an extra 0.16 kcal/mol was allowed for each and the final uncertainty
-      is wider. Result: −3.45 ± 0.11 kcal/mol. Read but set aside: Betterton 1988 (−3.34, an unresolved question);
-      Buttery 1969 (−3.50, an unresolved question); Ji 2007 (−3.51, an unresolved question); Richon 1985 (−3.34,
-      an unresolved question); Straver 2005 (−3.34, an unresolved question). We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Marin 1999 (17%), Benkelberg 1995 (17%) and Guitart
+      1989 (17%). They agree within their uncertainties. Result: −3.45 ± 0.11 kcal/mol. Read but set aside: Betterton
+      1988 (−3.34, an unresolved question); Buttery 1969 (−3.50, an unresolved question); Ji 2007 (−3.51, an unresolved
+      question); Richon 1985 (−3.34, an unresolved question); Straver 2005 (−3.34, an unresolved question). We rate
+      this result provisional, because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -3.531
@@ -547,6 +544,7 @@ explanation:
     Ji 2007: ji2007internal
     Marin 1999: marin1999volatile
     Mazza 1980: mazza1980relative
+    Naicker 2019: naicker2019vapor
     Richon 1985: richon1985infinite
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation

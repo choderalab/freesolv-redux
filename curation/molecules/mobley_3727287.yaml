@@ -32,38 +32,33 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
 - id: d2
-  source: granger1921oxidation
+  source: coolidge1927sublimation
   via: guthriesolv
   location: 'Solubility: Granger & Nelson (1921), via Guthrie row. Sublimation pressure: Coolidge & Coolidge (1927,
     source coolidge1927sublimation) Table I, via Guthrie row'
   method: vp_solubility
   tier: B
-  reported: aqueous solubility of solid quinone 0.127 M at 25 C; sublimation pressure 15.2 mTorr at 5.3 C
+  reported: sublimation pressure 15.2 mTorr at 5.3 C (Coolidge 1927), with the solubility of solid quinone, 0.1266
+    M at 25 C (Granger 1921, Table II, p. 1404)
   inputs:
     kind: vp_solubility
     P: 15.2
     P_units: mTorr
     P_T_K: 278.45
     dH_phase_kJ: 66.7
-    S: 0.127
+    S: 0.1266
     S_units: M
     S_T_K: 298.15
     dH_phase_sigma_kJ: 1.6
     P_T_range_K:
     - 259.85
     - 278.45
-  dg: -5.954
+  dg: -5.953
   sigma: 0.356
   used: true
-  reason: 'Solubility of the solid (Granger & Nelson 1921) combined with the sublimation pressure of the same solid
-    phase (Coolidge & Coolidge 1927, Table I, 5.3 C, the point nearest 25 C). The pressure is moved to 25 C with
-    dH_sub = 66.7 +/- 1.6 kJ/mol (Rojas-Aguilar et al. 2004, DSC, as listed in NIST WebBook); the +/- 1.6 is propagated
-    (dH_phase_sigma_kJ). Coolidge''s measured range is -13.3 to 5.3 C, so the shift extrapolates 19.7 K beyond it;
-    P_T_range_K adds the v3 heat-capacity term. With Coolidge''s own dH_sub (62.76 kJ/mol, NIST) the value is -6.02;
-    with Coolidge''s 0.5 C point it is -5.89. The tier B sigma covers this spread. Solid phase: both numbers refer
-    to crystalline p-benzoquinone; no hydrate or second polymorph was reported in the sources read (not positively
-    excluded; unsourced). Neither paper was read; both numbers are Guthrie rows. The source key names Granger only;
-    the pressure source is coolidge1927sublimation (one source key per determination in the schema).'
+  reason: The solubility was read in Granger 1921; it corrects a misplaced decimal point in an older paper. The
+    sublimation pressure is known only through the Guthrie database, because Coolidge 1927 has not been read. It
+    is moved from 5.3 to 25 C with a measured sublimation enthalpy (NIST WebBook). Both refer to the same solid.
   duplicate_of: null
   verification:
     status: verified
@@ -152,10 +147,10 @@ determinations:
   verification:
     status: unverified
 consensus:
-  value: -5.739
-  sigma: 0.338
+  value: -5.75
+  sigma: 0.403
   method: random_effects_hk
-  birge_ratio: 0.671
+  birge_ratio: 0.589
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -167,10 +162,10 @@ decision: revised_within_uncertainty
 flags:
 - redox
 - solid
-rationale: FreeSolv gives -6.50 ± 0.20 kcal/mol and cites Abraham et al. (1990), which does not list this compound.
-  The direct measurement by Wolfenden et al. (1987) was made at 20 °C and is moved to 25 °C here. The solubility
-  of the solid (Granger and Nelson 1921) with its sublimation pressure (Coolidge and Coolidge 1927) gives an independent,
-  less certain value. Together they give -5.74 ± 0.34 kcal/mol, 0.76 from FreeSolv.
+rationale: FreeSolv gives -6.50 ± 0.20 kcal/mol and cites Abraham 1990, which does not list this compound. The direct
+  measurement by Wolfenden 1987 was made at 20 °C and is moved to 25 °C here. The solubility of the solid (Granger
+  1921) with its sublimation pressure (Coolidge 1927) gives an independent, less certain value. Together they give
+  -5.75 ± 0.40 kcal/mol, 0.76 from FreeSolv.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -192,22 +187,24 @@ explanation:
     link: same_number
     sources:
     - mobley2007comparison
-    note: Fig. 2, p. 2248, plots the value. The molecules were taken from Bordner 2002, the likely source of the
-      number
+    note: Fig. 2, p. 2248, plots the value. No source is given for this compound. The paper took many of its molecules
+      from Bordner 2002
   - work: Bordner et al.
     year: 2002
     kind: compilation
-    printed: ''
+    printed: not listed
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - bordner2002accurate
-    note: The paper was read but prints no values. They are in a supplementary file that we have not obtained yet
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Bordner 2002, which we have not read. We can't yet check how the number
-    was obtained. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water to
-    hexadecane, not for hydration.
+    note: The supporting information gives gas-water values for 410 compounds. Quinone is not one of them, by name
+      or by structure; it appears only in the file for octanol and water. So this was not the source, and no experiment
+      behind the number is known
+  trail: no_experiment
+  genealogy_summary: The trail ends at Bordner 2002. We found no original experiment, method or measurement conditions
+    behind the number. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water
+    to hexadecane, not for hydration.
   cause: Source of FreeSolv's number not found
   cause_confidence: unknown
   assessment_heading: What is wrong with it
@@ -215,19 +212,24 @@ explanation:
   - kind: Source of FreeSolv's number not found
     confidence: unknown
     text: The paper FreeSolv cites, Abraham 1990, has no entry for quinone. The number first appears in Fig. 2 of
-      Mobley 2007, who took their molecules from Bordner 2002. That paper keeps its experimental values in a supplementary
-      file, which we still have to get. Wolfenden 1987 measured the vapor/water ratio directly at 20 °C, which gives
-      −5.67 at 25 °C, and the solubility and vapor pressure of the solid give −5.95. Neither supports −6.5.
+      Mobley 2007, without a source. Bordner 2002, who supplied many of that paper's molecules, list gas-water values
+      for 410 compounds, and quinone is not one of them. So no experiment behind −6.5 is known. Wolfenden 1987 measured
+      the vapor/water ratio directly at 20 °C, which gives −5.67 at 25 °C, and the solubility and vapor pressure
+      of the solid give −5.95. Neither supports −6.5.
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
   - kind: The measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more positive than FreeSolv''s −6.50, and the combined value differs by 0.76
+    text: 'Both measurements used are more positive than FreeSolv''s −6.50, and the combined value differs by 0.75
       kcal/mol. Methods: Wolfenden 1987, dynamic vapor pressure. None of the methods used is rated good, so the
       new value remains provisional.'
   measurements:
   - id: d1
     year: 1987
     trust: limited
-    weight: 0.753
+    weight: 0.712
     appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
       with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
       enthalpy.
@@ -238,24 +240,25 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d2
-    year: 1921
+    year: 1927
     trust: not assessed
-    weight: 0.247
+    weight: 0.288
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Wolfenden 1987 (75%) and Granger 1921 (25%). They agree within their uncertainties. Result:
-      −5.74 ± 0.34 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate
-      good or better.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Wolfenden 1987 (71%) and Coolidge 1927 (29%). They
+      agree within their uncertainties. Result: −5.75 ± 0.40 kcal/mol. We rate this result provisional, because
+      none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -5.954
+    - -5.953
     - -5.668
   references:
     Abraham 1990: abraham1990thermodynamics
     Bordner 2002: bordner2002accurate
+    Coolidge 1927: coolidge1927sublimation
     Granger 1921: granger1921oxidation
     Mobley 2007: mobley2007comparison
     Wolfenden 1987: wolfenden1987cooperativity

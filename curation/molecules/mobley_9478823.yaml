@@ -597,16 +597,15 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -0.971
+  value: -0.973
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.521
+  birge_ratio: 0.385
   tau: 0.0
   method_split:
     direct_partition: -0.964
     other: -1.078
   floors_applied:
-  - method_split
   - consensus_floor
   tiers:
   - A
@@ -615,8 +614,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -0.90 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them read
-  in the original paper (Ashworth 1988, Hiatt 2013, Kim 2014, Kondoh 1997, Li 1993, 2 values, Sato 1979, Welke 1998).
-  They range from -1.23 to -0.89 kcal/mol. The combined value is -0.97 ± 0.08 kcal/mol.
+  in the original paper (Ashworth 1988, Hiatt 2013, Kim 2014, Kondoh 1997, Li 1993a, Li 1993b, Sato 1979a, Welke
+  1998). They range from -1.23 to -0.89 kcal/mol. The combined value is -0.97 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -695,7 +694,7 @@ explanation:
   - id: d3
     year: 2014
     trust: good
-    weight: 0.027
+    weight: 0.047
     appraisal: About 118 micrograms of each of 14 compounds were added to closed vials with four different ratios
       of gas to water at 25 C, and both phases were analysed on the same instrument (p79). The strong points are
       the measured pH, the complete mass balance, which closed within 5% for the oxygenates, and the close agreement
@@ -705,7 +704,7 @@ explanation:
   - id: d2
     year: 2013
     trust: limited
-    weight: 0.027
+    weight: 0.039
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
@@ -751,7 +750,7 @@ explanation:
   - id: d8
     year: 1998
     trust: limited
-    weight: 0.239
+    weight: 0.131
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -761,7 +760,7 @@ explanation:
   - id: d4
     year: 1997
     trust: limited
-    weight: 0.106
+    weight: 0.095
     appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -795,7 +794,7 @@ explanation:
   - id: d5
     year: 1993
     trust: good
-    weight: 0.015
+    weight: 0.026
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -805,7 +804,7 @@ explanation:
   - id: d6
     year: 1993
     trust: high
-    weight: 0.106
+    weight: 0.189
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
@@ -833,7 +832,7 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.239
+    weight: 0.341
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
@@ -855,7 +854,7 @@ explanation:
   - id: d7
     year: 1979
     trust: limited
-    weight: 0.239
+    weight: 0.131
     appraisal: Equal doses of solute were put in vials with and without extra water, shaken at 37 C, and the drop
       in headspace peak height gave the water/air ratio directly. Five measurements with standard deviations are
       reported, and no literature value or absolute concentration is needed. Solute purity, bath tolerance and a
@@ -870,22 +869,27 @@ explanation:
       conditions are unchecked.
   synthesis:
     text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Welke 1998 (24%), Ashworth 1988 (24%) and Sato 1979a (24%). They agree within their uncertainties.
-      Result: −0.97 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by
-      several papers can''t be ruled out. The uncertainty covers half the gap between direct and indirect methods.
-      As a check that played no part in the value, 15 direct measurements that we have seen only in compilations
-      have a median of −0.95. We rate this result strong, because 4 of the 8 papers used are rated good or better,
-      and no single paper moves the value by more than 0.03.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Ashworth 1988 (34%), Li 1993b (19%) and Welke 1998
+      (13%). They agree within their uncertainties. Result: −0.97 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played no
+      part in the value, 15 direct measurements that we have seen only in compilations have a median of −0.95. We
+      rate this result strong, because 4 of the 8 papers used are rated good or better, and no single paper moves
+      the value by more than 0.01.'
     robustness: strong
     leave_one_out:
-    - -0.996
-    - -0.957
+    - -0.986
+    - -0.963
   references:
     Abraham 1990: abraham1990thermodynamics
     Ashworth 1988: ashworth1988air
     Cabani 1981: cabani1981group
+    Hiatt 2013: hiatt2013determination
     Hine 1975: hine1975structural
+    Kim 2014: kim2014recent
+    Kondoh 1997: kondoh1997optimization
+    Li 1993a: li1993measurement
+    Li 1993b: li1993stripping
     Mackay 1981: mackay1981critical
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation

@@ -28,7 +28,8 @@ PROPOSED = ("revised_value", "revised_within_uncertainty")
 READ = ("primary", "transcription", "abstract")
 ROUTE = {"A": "gas-water partition", "B": "vapor pressure and solubility", "C": "indirect cycle", "D": "compiled", "E": "estimate"}
 WHY = {"duplicate": "repeats another value", "superseded": "replaced by later or original work", "physical": "a known problem with the measurement", "pending": "an unresolved question",
-       "outlier": "far from the other values", "hydrate": "includes the hydrated form", "temperature": "no reliable correction to 25 °C", "estimate": "an estimate"}
+       "outlier": "far from the other values", "hydrate": "includes the hydrated form", "temperature": "no reliable correction to 25 °C", "estimate": "an estimate",
+       "low_trust": "a poorly documented method, and in conflict with at least two better measurements that agree"}
 REFS = {
     "10.1021/ct050097l": ("Rizzo et al. (2006)", "a solvation-model paper that reused published values", 2006),
     "10.1039/P29900000291": ("Abraham et al. (1990)", "a table that combines published and new values", 1990),
@@ -39,7 +40,10 @@ REFS = {
     "10.1021/jp806724u": ("Guthrie (2009)", "the SAMPL1 overview, which collected values from the literature", 2009),
     "10.1007/s10822-010-9350-8": ("Geballe et al. (2010)", "the SAMPL2 overview, which collected values from the literature", 2010),
     "10.1007/s10822-012-9568-8": ("Geballe and Guthrie (2012)", "the SAMPL3 overview, which collected values from the literature", 2012),
-    "SAMPL4_Guthrie": ("the SAMPL4 set (Guthrie 2014)", "which collected values from the literature", 2014),
+    "SAMPL4_Guthrie": ("Guthrie (2014)", "the SAMPL4 overview, which collected values from the literature", 2014),
+    "10.1021/je00018a020 and Terres, E., Gebert, F., Hulsemann, H., Petereit, H., Toepsch, H., Ruppert, W., Brennstoff-Chemie 1955, 36, 272-274": ("Varhanickova (1995) and Terres (1955)", "two sets of solubilities and vapor pressures", 1995),
+    "J. Lu, 1994, Ph.D. Thesis, University of Western Ontario": ("Lu (1994)", "a Ph.D. thesis", 1994),
+    "10.1139/v91-2": ("10.1139/v91-2", "a DOI that does not exist", 1991),
 }
 
 
@@ -60,20 +64,31 @@ def year(key: str) -> int:
     return int(m[1]) if m else 9999
 
 
+CORPORATE = {"hsdb2015": "HSDB", "hsdb2015hazardous": "HSDB", "hsdb2015substances": "HSDB", "nist2020thermoml": "NIST ThermoML"}
+
+
 def surname(key: str) -> str:
+    if key in CORPORATE:
+        return CORPORATE[key]
     return re.split(r"[,;]", tables()[2].get(key, {}).get("citation", key))[0].strip()
 
 
 @lru_cache
-def labels() -> dict:
-    """Compact label of every source in use: first author and year, with a letter where two sources share both."""
+def in_use() -> set:
+    """Sources behind a measurement or a step of a genealogy."""
     used = {k for g in genealogies().values() for r in g for k in r["source"].split(";") if k}
     for p in (CUR / "molecules").glob("*.yaml"):
         used |= set(re.findall(r"^  source: (\S+)", p.read_text(), re.M)) | set(re.findall(r"^- .*?\bsource: (\S+)", p.read_text(), re.M))
+    return used & set(tables()[2])
+
+
+@lru_cache
+def labels() -> dict:
+    """Compact label of every source: first author and year, with a letter where two sources share both."""
     g = defaultdict(list)
-    for k in sorted(used & set(tables()[2])):
+    for k in sorted(tables()[2]):
         g[surname(k), year(k)].append(k)
-    return {k: f"{a} {y}" + ("abcdefghijklmnop"[n] if len(ks) > 1 else "") if y != 9999 else a for (a, y), ks in g.items() for n, k in enumerate(ks)}
+    return {k: f"{a} {y}" + ("abcdefghijklmnopqrstuvwxyz"[n] if len(ks) > 1 and k not in CORPORATE else "") if y != 9999 else a for (a, y), ks in g.items() for n, k in enumerate(ks)}
 
 
 @lru_cache(None)
@@ -82,7 +97,7 @@ def name(key: str) -> str:
     return labels().get(key) or surname(key) + (f" {y}" if y != 9999 else "")
 
 
-AUTH = r"(?:(?:van|de|van der|ter|De) )?[A-Z](?:[\w-]|[’'](?!s\b))*[a-zé]"
+AUTH = r"(?:(?:van|de|van der|ter|De) )?[A-Z](?:[\w-]|[’'](?!s\b))*[a-zß-ÿ]"
 LONG = re.compile(rf"\b({AUTH})((?:, {AUTH})*,? and {AUTH}| et al\.)?(’s|'s)? \(((?:1[89]|20)\d\d)[a-z]?(?:, ([^)]*))?\)")
 VERB = "print|list|give|take|credit|say|note|name|cite|describe|measure|mark|warn|call|report|agree"
 
@@ -99,10 +114,86 @@ def compact(t: str) -> str:
     return re.sub(rf"\b({AUTH})(?:(?:, {AUTH})*,? and {AUTH}| et al\.),? ((?:1[89]|20)\d\d)\b", r"\1 \2", t)
 
 
+DOI = re.compile(r"10\.\d{4,}/[^\s;,|\]]+")
+# What a name means where neither the record nor its genealogy settles which paper of that author and year is meant.
+MEANS = {("Butler", 1935): "butler1935hydration", ("Abraham", 1988): "abraham1988temperature", ("Abraham", 1994): "abraham1994hydrogen",
+         ("Cabani", 1975): "cabani1975thermodynamic", ("Verevkin", 2015): "verevkin2015thermochemistry"}
+NO_SUCH_DOI = {"10.1139/v91-2"}  # cited by FreeSolv, but does not exist
+
+
+@lru_cache
+def by_doi() -> dict:
+    return {s["doi"].lower(): k for k, s in tables()[2].items() if s["doi"]}
+
+
+@lru_cache
+def spaced() -> dict:
+    return {lab: k for k, lab in labels().items() if " " in surname(k)}
+
+
+def trim(doi: str) -> str:
+    """Drop closing brackets and full stops that belong to the sentence, not to the DOI."""
+    while doi[-1] in ".:)" and (doi[-1] != ")" or doi.count(")") > doi.count("(")):
+        doi = doi[:-1]
+    return doi
+
+
+def undoi(t: str, refs: dict) -> str:
+    """Replace every DOI in running text by the label of the paper."""
+    def f(m):
+        d = trim(m[0])
+        k = by_doi().get(d.lower())
+        if not k:
+            return m[0]
+        refs[name(k)] = k
+        return name(k) + m[0][len(d):]
+    t = re.sub(r"https?://doi\.org/(?=10\.)|\bdoi:\s?(?=10\.)", "", t)
+    t = DOI.sub(f, t)
+    for lab, k in spaced().items():  # 'NIST ThermoML 2020': names that the author pattern would not match whole
+        if re.search(rf"\b{re.escape(lab)}\b", t):
+            refs[lab] = k
+    return re.sub(r"(\b[^\s()]+ (?:1[89]|20)\d\d[a-z]?) \(\1\)", r"\1", t)  # 'Mackay 2006 (Mackay 2006)'
+
+
+def unresolved(rec: dict) -> list[str]:
+    """DOIs, or papers named in the text, that have no label and link."""
+    out, refs = [], rec["explanation"]["references"]
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k not in ("work", "sources", "references"):
+                    walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str):
+            out.extend(d for d in map(trim, DOI.findall(o)) if d not in NO_SUCH_DOI)
+            out.extend(m[0] for m in re.finditer(rf"\b({AUTH}) ((?:1[89]|20)\d\d)([a-z])?\b", o) if m[0] not in refs and any(surname(k) == m[1] and year(k) == int(m[2]) for k in tables()[2]))
+    walk([rec["rationale"], rec["explanation"], [[d["reason"], d["reported"]] for d in rec["determinations"]]])
+    return sorted(set(out))
+
+
+def restyle(rec: dict) -> dict:
+    """The record with every reference in its rationale, reasons and reported values in the one style; adds what they mean to `_refs`."""
+    old, refs = (rec.get("explanation") or {}).get("references") or {}, {}
+
+    def f(t):
+        if not isinstance(t, str):
+            return t
+        for lab, k in old.items():  # letters can shift when a source is added
+            if k in tables()[2] and name(k) != lab and lab[-1].isalpha():
+                t = re.sub(rf"\b{re.escape(lab)}\b", name(k), t)
+        return cite(t, rec, refs)
+    rec = dict(rec, rationale=f(rec["rationale"]), determinations=[dict(d, reason=f(d["reason"]), reported=f(d["reported"])) for d in rec["determinations"]])
+    rec["_refs"] = refs
+    return rec
+
+
 def cite(node, rec: dict, refs: dict):
     """Compact every reference in the text of an explanation, and record which source each label means."""
     if isinstance(node, dict):
-        return {k: cite(v, rec, refs) if k not in ("work", "printed", "sources") else v for k, v in node.items()}
+        return {k: cite(v, rec, refs) if k not in ("work", "sources", "dead_end") else v for k, v in node.items()}
     if isinstance(node, list):
         return [cite(v, rec, refs) for v in node]
     if not isinstance(node, str):
@@ -111,18 +202,22 @@ def cite(node, rec: dict, refs: dict):
 
     def f(m):
         a, y, letter = m[1], m[2], m[3]
-        ks = [k for k in labels() if surname(k).lower() == a.lower() and year(k) == int(y)] or [k for k in tables()[2] if surname(k).lower() == a.lower() and year(k) == int(y)]
+        ks = [k for k in (tables()[2] if letter else in_use()) if surname(k).lower() == a.lower() and year(k) == int(y)] or [k for k in tables()[2] if surname(k).lower() == a.lower() and year(k) == int(y)]
         if letter:
             ks = [k for k in ks if name(k).endswith(letter)]
         if len(ks) > 1:
             ks = [k for k in ks if k in here]
         if len(ks) > 1:  # the one read as a step of the chain, not one named there as a source of inputs
             ks = [k for r in genealogies().get(rec["mobley_id"], []) if r["basis"] == "read" for k in r["source"].split(";") if k in ks][:1] or ks
+        if len(ks) > 1:  # the one that was read
+            ks = [k for k in ks if any(d["source"] == k and level(d) == "primary" for d in rec["determinations"])] or ks
+        if len(ks) != 1 and MEANS.get((a, int(y))) and not letter:
+            ks = [MEANS[a, int(y)]]
         if len(ks) != 1:
             return m[0]
         refs[name(ks[0])] = ks[0]
         return name(ks[0])
-    return re.sub(rf"\b({AUTH}) ((?:1[89]|20)\d\d)([a-p])?\b", f, compact(node))
+    return re.sub(rf"\b({AUTH}) ((?:1[89]|20)\d\d)([a-z])?\b", f, compact(undoi(node, refs)))
 
 
 def method(key: str) -> str:
@@ -239,7 +334,7 @@ def measurements(rec: dict) -> list[dict]:
 def guess(rec: dict, label: str) -> list[str]:
     """Source key behind a short label such as 'Hine 1975', when only one source fits."""
     a, y = label.rsplit(" ", 1)
-    ks = [k for k in labels() if surname(k).lower().startswith(a.split()[0].lower()) and year(k) == int(y)]
+    ks = [k for k in in_use() if surname(k).lower().startswith(a.split()[0].lower()) and year(k) == int(y)]
     return ks if len(ks) == 1 else [k for k in ks if k in {d["source"] for d in rec["determinations"]}][:1]
 
 
@@ -249,7 +344,7 @@ def lineage(rec: dict) -> tuple[list[dict], str, str]:
     steps = [dict(work="FreeSolv", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
     if rows:
         for r in rows:
-            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"]))
+            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"], **({"dead_end": r["dead_end"]} if r.get("dead_end") else {})))
         trail, last = rows[0]["trail"], rows[-1]
         calc = next((r for r in reversed(rows) if r["kind"] != "inputs" and r["dg"]), last)
         who = join([name(k) for k in (calc if trail == "not_measured" else last)["source"].split(";")])
@@ -319,7 +414,7 @@ def synthesis(rec: dict, ms: list[dict]) -> dict:
         t = f"One measurement was usable, so its value is taken directly: {val} kcal/mol."
     else:
         top = sorted(used, key=lambda m: -m["weight"])[:3]
-        t = (f"We combined {n} measurements from {papers} paper{'s' if papers > 1 else ''} in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. "
+        t = (f"We combined {n} measurements from {papers} paper{'s' if papers > 1 else ''} in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. "
              f"The largest weights are {join([name(dets[m['id']]['source']) + ' (' + format(m['weight'], '.0%') + ')' for m in top])}. ")
         tau = c.get("tau") or 0
         t += (f"The measurements scatter more than their uncertainties explain, so an extra {num(tau)} kcal/mol was allowed for each and the final uncertainty is wider. " if tau > .02 else "They agree within their uncertainties. ") + f"Result: {val} kcal/mol."
@@ -389,8 +484,8 @@ def against(rec: dict, steps: list[dict], trail: str, ms: list[dict]) -> dict:
     return dict(kind=kind, confidence="shown", text=t)
 
 
-def explain(rec: dict) -> dict:
-    refs: dict = {}
+def explain(rec: dict, refs: dict | None = None) -> dict:
+    refs = dict(refs or {})
     out = cite(justify(rec), rec, refs)
     return dict(out, references=dict(sorted(refs.items())))
 
@@ -450,9 +545,12 @@ def main() -> None:
     n = 0
     for p in sorted((CUR / "molecules").glob("*.yaml")):
         rec = yaml.load(p.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-        new = explain(rec)
+        old = rec
+        rec = restyle(rec)
+        refs = rec.pop("_refs")
+        new = explain(rec, refs)
         status = "complete" if human.get(rec["mobley_id"], {}).get("action") == "accepted" else "draft"
-        if rec.get("explanation") != new or rec["status"] != status:
+        if rec.get("explanation") != new or rec["status"] != status or any(rec[k] != old[k] for k in ("rationale", "determinations")):
             rec["status"] = status
             out = {}
             for k, v in rec.items():

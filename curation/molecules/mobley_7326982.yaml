@@ -88,8 +88,8 @@ determinations:
   sigma: 0.03
   used: true
   reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (10.1007/s10765-018-2361-8, 10.1016/j.tca.2019.05.011, 10.1016/j.jct.2018.12.009, 10.1021/je300994y,
-    10.1021/je300347z, 10.1021/je034197x, 10.1021/acs.jced.8b00765).
+    from ThermoML (Zhelezny 2018, Zhelezny 2019, Polikhronidi 2019, Zhang 2013c, Ngema 2012, Nasirzadeh 2004, Naicker
+    2018).
   duplicate_of: null
   verification:
     status: verified
@@ -141,7 +141,7 @@ determinations:
   sigma: 0.03
   used: true
   reason: Read in the paper. Headspace gas chromatography at 37 C only, corrected to 25 C with the temperature slope
-    Sander (2023) lists.
+    Sander 2023 lists.
   duplicate_of: null
   verification:
     status: verified
@@ -419,14 +419,13 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -4.78
-  sigma: 0.08
+  value: -4.754
+  sigma: 0.111
   method: random_effects_hk
-  birge_ratio: 0.492
+  birge_ratio: 0.324
   tau: 0.0
   method_split: null
-  floors_applied:
-  - consensus_floor
+  floors_applied: []
   tiers:
   - A
   - C
@@ -434,8 +433,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.74 kcal/mol with a placeholder uncertainty. 6 measurements were used, 6 of them read
-  in the original paper (Altschuh 1999, Butler 1935, Fenclová 2007, Hiatt 2013, Kaneko 1994, Rytting 1978). They
-  range from -4.86 to -4.58 kcal/mol. The combined value is -4.78 ± 0.08 kcal/mol.
+  in the original paper (Altschuh 1999, Butler 1935a, Fenclová 2007, Hiatt 2013, Kaneko 1994, Rytting 1978). They
+  range from -4.86 to -4.58 kcal/mol. The combined value is -4.75 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -505,13 +504,13 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.78 ± 0.08, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.75 ± 0.11, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d4
     year: 2013
     trust: limited
-    weight: 0.027
+    weight: 0.069
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
@@ -527,7 +526,7 @@ explanation:
   - id: d3
     year: 2007
     trust: not assessed
-    weight: 0.324
+    weight: 0.199
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d9
@@ -551,7 +550,7 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.037
+    weight: 0.09
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -567,7 +566,7 @@ explanation:
   - id: d5
     year: 1994
     trust: not rated
-    weight: 0.324
+    weight: 0.199
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d12
     year: 1992
@@ -602,7 +601,7 @@ explanation:
   - id: d7
     year: 1978
     trust: limited
-    weight: 0.144
+    weight: 0.221
     appraisal: 'Alcohols and amines in dilute water were equilibrated in stoppered vials at 25 +/- 0.05 C and the
       vapor was analyzed by gas chromatography (p615-616). Purity was at least 99.5%, and the amines were kept neutral
       with 0.01 N sodium hydroxide. No scatter, number of repeats or vapor calibration is given, and the data behind
@@ -612,7 +611,7 @@ explanation:
   - id: d2
     year: 1935
     trust: limited
-    weight: 0.144
+    weight: 0.221
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -622,24 +621,33 @@ explanation:
       described.
   synthesis:
     text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a value seen only in a compilation counts for less. The
-      largest weights are Fenclová 2007 (32%), Kaneko 1994 (32%) and Rytting 1978 (14%). They agree within their
-      uncertainties. Result: −4.78 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors
-      shared by several papers can''t be ruled out. As a check that played no part in the value, 10 direct measurements
-      that we have seen only in compilations have a median of −4.59. We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Rytting 1978 (22%), Butler 1935a (22%) and Fenclová
+      2007 (20%). They agree within their uncertainties. Result: −4.75 ± 0.11 kcal/mol. As a check that played no
+      part in the value, 10 direct measurements that we have seen only in compilations have a median of −4.59. We
+      rate this result provisional, because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -4.79
-    - -4.745
+    - -4.772
+    - -4.729
   references:
     Abraham 1990: abraham1990thermodynamics
+    Altschuh 1999: altschuh1999henry
     Butler 1935a: butler1935hydration
+    Fenclová 2007: fenclova2007temperature
+    Hiatt 2013: hiatt2013determination
     Kaneko 1994: kaneko1994partition
+    Naicker 2018: naicker2018total
+    Nasirzadeh 2004: nasirzadeh2004vapor
+    Ngema 2012: ngema2012vapor
+    Polikhronidi 2019: polikhronidi2019influence
     Rizzo 2006: rizzo2006estimation
     Rytting 1978: rytting1978thermodynamic
     Sander 2023: sander2023compilation
     Welke 1998: welke1998sorption
+    Zhang 2013c: zhang2013vapor
+    Zhelezny 2018: zhelezny2018effect
+    Zhelezny 2019: zhelezny2019experimental
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

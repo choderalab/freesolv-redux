@@ -103,6 +103,27 @@ Two findings came from this:
 - Sander's compilation lists 2-chlorophenol from Sheikheldin (2001) at 298 K, but the paper measured it at 20 °C. Correcting
   that removed a proposed change.
 
+## How papers are cited
+
+Every paper is named the same way everywhere: first author and year, for example Guthrie 1976, with a letter added when several sources share both. Each label links to the DOI. Works without a DOI carry a complete citation in `sources.csv`. A step in the origin of a FreeSolv value is marked as a dead end when it is a compilation that does not name its primary data.
+
+## When a value is left out because of its quality
+
+Two rules handle old or poorly documented experiments. Both were written down before being applied to any molecule, and both
+are applied by script to every record.
+
+1. **Trust sets weight.** The trust rating is given from the paper's own description of its method, before comparing it with
+   other values. It adds to the uncertainty (table above), so a poorly documented value counts for less.
+2. **Two conditions to leave a value out.** A value is left out only if its paper has the lowest trust rating *and* it disagrees
+   with at least two better documented papers that agree with one another. "Agree" means within twice their combined
+   uncertainty. A low rating alone is not enough, and neither is disagreement alone.
+
+A paper's age is never a reason. Old papers are often rated low because they say little about purity, temperature or
+equilibrium, but some are excellent. FreeSolv's value and calculated values play no part. A value that is left out stays in the
+record with its reason, and `tools/validate.py` fails if the rule is not followed. This is the approach of critical data
+evaluation in general: judge the method first, require independent agreement, state the rule beforehand, and show what was
+left out.
+
 ## Review by a person
 
 A proposed change is offered for review only when every paper behind FreeSolv's number, and every measurement used for the
@@ -128,7 +149,7 @@ correctly cited original data by three to one. We checked our process against ea
 | "Good agreement with the literature" taken as proof | Agreement with FreeSolv is not evidence. Method bias is judged against other laboratories | In place |
 | Data judged by a trend within a chemical series | Trends may prompt a second look but never decide a value | In place |
 | Direct, indirect and calculated values mixed together | Evidence is ranked in tiers; calculated values are never used | In place |
-| Poorly documented experiments | Papers that were read are rated from 1 (well documented) to 4 for temperature control, purity, water, precision, equilibrium, losses, concentration and independence, in `curation/source_quality.csv`. The rating is a guide for reviewers; it does not set weights | 62 papers rated. Ratings were made by one reader and have not been checked by a second |
+| Poorly documented experiments | Papers that were read are rated from 1 (well documented) to 4 for temperature control, purity, water, precision, equilibrium, losses, concentration and independence, in `curation/source_quality.csv`. The rating also sets part of the uncertainty of each value, and so its weight: 0, 0.05, 0.15 or 0.30 kcal/mol is added in quadrature for ratings 1 to 4, and 0.20 for a paper that was not read. Neither the age of a paper nor its agreement with others changes its weight | 62 papers rated. Ratings were made by one reader and have not been checked by a second |
 | Very insoluble compounds, where solubilities can be wrong by orders of magnitude | Vapor pressure/solubility values get a larger uncertainty and cannot justify a change unless read in the paper | Partly in place: no separate rule for the least soluble compounds yet |
 | Incomplete searches | The compilation is supplemented by separate literature searches | In progress |
 - **A printed "Henry constant" that isn't one.** In Tabai et al. (1997) it equals the activity coefficient times the vapor

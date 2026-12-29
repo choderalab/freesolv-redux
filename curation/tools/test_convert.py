@@ -4,6 +4,7 @@ import math
 
 import pytest
 
+from consensus import low_trust_conflicts, trust_sigma
 from consensus import combine, consensus, suggest_decision
 from convert import T0, dg_from_inputs, kaw_cc, neutral_fraction, rt_kcal
 
@@ -90,7 +91,7 @@ def test_new_inputs():
 
 
 def _d(dg, sigma, tier="A", method="direct_partition", level="primary", used=True):
-    return {"tier": tier, "method": method, "dg": dg, "sigma": sigma, "used": used,
+    return {"tier": tier, "method": method, "dg": dg, "sigma": sigma, "used": used, "rating": "1",
             "verification": {"status": "verified", "level": level}}
 
 
@@ -103,8 +104,8 @@ def test_consensus():
     # single determination: floored at the tier default; extreme K_aw floored at 0.40
     assert consensus([_d(-5.0, 0.05)])["sigma"] == pytest.approx(0.15)
     assert consensus([_d(-10.2, 0.05)])["sigma"] == pytest.approx(0.40)
-    # compilation-only verification adds 0.10 in quadrature; per-determination floor 0.10
-    assert consensus([_d(-5.0, 0.3, level="compilation")])["sigma"] == pytest.approx(math.hypot(0.3, 0.1))
+    # a paper that was not read adds 0.20 in quadrature; per-determination floor 0.10
+    assert consensus([_d(-5.0, 0.3, level="compilation")])["sigma"] == pytest.approx(math.hypot(0.3, 0.2))
     # method split: half the spread between group means
     c = consensus([_d(-2.5, 0.1), _d(-2.5, 0.1), _d(-1.8, 0.2, "B", "vp_solubility"), _d(-1.8, 0.2, "B", "vp_solubility")])
     assert "method_split" in c["floors_applied"] and c["sigma"] >= 0.35 - 1e-9
@@ -114,6 +115,18 @@ def test_consensus():
     assert suggest_decision(-6.5, 0.2, c) == "revised_value"          # 0.71 > 2 * hypot(0.2, 0.2)
     assert suggest_decision(-6.0, 0.2, c) == "revised_within_uncertainty"
     assert suggest_decision(-6.5, 0.2, consensus(dets[:1])) == "insufficient_data"
+
+
+def test_trust():
+    d = lambda v, r, src, s=0.1: {**_d(v, s), "rating": r, "source": src}
+    assert [trust_sigma(d(-5, r, "x")) for r in "1234"] == [0.0, 0.05, 0.15, 0.30]
+    old = d(-6.36, "4", "old", 0.15)
+    assert low_trust_conflicts([old, d(-6.91, "2", "a"), d(-6.87, "3", "b")]) == [old]
+    assert not low_trust_conflicts([old, d(-6.91, "2", "a")])                          # one better paper is not enough
+    assert not low_trust_conflicts([old, d(-6.91, "2", "a"), d(-6.87, "3", "a")])      # nor two values from one paper
+    assert not low_trust_conflicts([old, d(-6.91, "2", "a"), d(-6.40, "3", "b")])      # the better papers must agree
+    assert not low_trust_conflicts([d(-6.80, "4", "old"), d(-6.91, "2", "a"), d(-6.87, "3", "b")])  # a low rating alone is not a reason
+    assert not low_trust_conflicts([d(-6.36, "3", "x"), d(-6.91, "2", "a"), d(-6.87, "3", "b")])    # nor is a conflict alone
 
 
 def test_decision_rules():
