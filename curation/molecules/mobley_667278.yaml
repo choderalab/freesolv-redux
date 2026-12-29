@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: bamford2000henry
+  via: null
+  location: Table 1, p. 1070
+  method: direct_partition
+  tier: A
+  reported: H = 20.84 +/- 0.80 Pa m3/mol at 25 C
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 20.84
+    T_K: 298.15
+    rel_sigma: 0.0384
+  dg: -2.831
+  sigma: 0.023
+  used: true
+  reason: Read in the paper. Gas and water concentrations in a stripping column.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/bamford2000henry.csv.
+- id: d2
   source: brunner1990henry
   via: null
   location: Table I, p. 1753
@@ -34,58 +58,37 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/brunner1990henry.csv.
-- id: d2
-  source: bamford2000henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.8E-02 mol/(m3 Pa) at 298.15 K, temperature slope 20000 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.048
-    T_K: 298.15
-  dg: -2.832
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d3
   source: murphy1987equilibration
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table I, p. 160
   method: direct_partition
   tier: A
-  reported: Hscp = 6.6E-01 mol/(m3 Pa) at 293.15 K
+  reported: H = 0.15e-4 atm m3/mol at 20 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.66
+    form: Hpc_atm_m3_mol
+    value: 1.5e-05
     T_K: 293.15
-    dlnH_dinvT_K: 13300.0
-  dg: -3.934
-  sigma: 0.15
+    rel_sigma: 0.4
+  dg: -4.174
+  sigma: 0.277
   used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie's
-    database; corrected with the median of 2 listed temperature slopes (13300 K).
+  reason: Read in the paper. Air and water in equilibrium with a commercial mixture at 20 C, moved to 25 C with
+    a typical entropy of hydration.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/murphy1987equilibration.csv.
 consensus:
-  value: -3.791
-  sigma: 0.702
+  value: -3.861
+  sigma: 0.822
   method: random_effects_hk
-  birge_ratio: 3.215
-  tau: 0.848
+  birge_ratio: 4.511
+  tau: 1.045
   method_split: null
   floors_applied: []
   tiers:
@@ -93,10 +96,10 @@ consensus:
   n: 3
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -4.40 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Brunner
-  1990). They range from -4.67 to -2.83 kcal/mol. The combined value is -3.79 ± 0.70 kcal/mol. FreeSolv''s value
-  is kept until more of the original papers are read, because the measurements disagree too much (combined uncertainty
-  above 0.6 kcal/mol). Papers to read next: Bamford 2000, Murphy 1987.'
+rationale: FreeSolv lists -4.40 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Bamford
+  2000, Brunner 1990, Murphy 1987). They range from -4.67 to -2.83 kcal/mol. The combined value is -3.86 ± 0.82
+  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+  too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -116,43 +119,43 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because the measurements disagree
-      too much (combined uncertainty above 0.6 kcal/mol). Papers to read next: Bamford 2000, Murphy 1987.'
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol).
   measurements:
-  - id: d2
-    year: 2000
-    trust: not assessed
-    weight: 0.341
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d1
+    year: 2000
+    trust: good
+    weight: 0.35
+    appraisal: 'Both phases were measured, so loss to the glass does not matter directly. Other groups argue that
+      heavily chlorinated compounds are carried out on the bubble surfaces, which makes the results too high. For
+      this compound: the enthalpy found, 164 kJ/mol, is far above the enthalpy of vaporization, 98 kJ/mol, so the
+      value is doubtful.'
+  - id: d2
     year: 1990
     trust: not rated
-    weight: 0.318
+    weight: 0.319
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d3
     year: 1987
-    trust: not assessed
-    weight: 0.341
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.33
+    appraisal: A true equilibrium method, so bubble effects cannot occur. The authors give about 40% for reproducibility.
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bamford 2000 (34%), Murphy 1987 (34%) and Brunner
-      1990 (32%). The measurements scatter more than their uncertainties explain, so an extra 0.85 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −3.79 ± 0.70 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Bamford 2000 (35%), Murphy 1987 (33%) and Brunner
+      1990 (32%). The measurements scatter more than their uncertainties explain, so an extra 1.04 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −3.86 ± 0.82 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.52.'
     robustness: provisional
     leave_one_out:
-    - -4.261
-    - -3.383
+    - -4.38
+    - -3.478
   references:
     Bamford 2000: bamford2000henry
     Brunner 1990: brunner1990henry
     Geballe 2012: geballe2012sampl3
     Murphy 1987: murphy1987equilibration
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

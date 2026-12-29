@@ -10,54 +10,130 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: shunthirasingham2013large
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.1E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.11
-    T_K: 298.15
-  dg: -3.323
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d2
   source: lei2007comparison
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 3, p. 173
   method: direct_partition
   tier: A
-  reported: Hscp = 1.4E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6200 K
+  reported: log10 Kaw = -2.49 +/- 0.59 at 25 C
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 2.49
+    T_K: 298.15
+    rel_sigma: 1.3585
+  dg: -3.397
+  sigma: 0.805
+  used: true
+  reason: Read in the paper. Headspace measurements at 50 to 90 C, extrapolated to 25 C by the authors.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/lei2007comparison.csv.
+- id: d2
+  source: shunthirasingham2013large
+  via: null
+  location: Table 1, p. 794
+  method: direct_partition
+  tier: A
+  reported: H = 8.5 +/- 0.2 Pa m3/mol at 298.15 K
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 8.5
+    T_K: 298.15
+    rel_sigma: 0.0235
+  dg: -3.363
+  sigma: 0.014
+  used: true
+  reason: Read in the paper. Gas stripping with large bubbles, which avoids the error from adsorption on small bubbles.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/shunthirasingham2013large.csv.
+- id: d3
+  source: duchowicz2020henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.2E-01 mol/(m3 Pa) at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
-    value: 0.14
+    value: 0.32
     T_K: 298.15
-  dg: -3.466
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  dg: -3.956
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: pending
+- id: d4
+  source: hsdb2015substances
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.2E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.32
+    T_K: 298.15
+  dg: -3.956
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
+- id: d5
+  source: abraham1984thermodynamics
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.8E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.28
+    T_K: 298.15
+  dg: -3.876
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-29'
+  exclusion: pending
 consensus:
-  value: -3.394
-  sigma: 0.325
+  value: -3.364
+  sigma: 0.182
   method: random_effects_hk
-  birge_ratio: 0.404
+  birge_ratio: 0.042
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -66,9 +142,11 @@ consensus:
   n: 2
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -3.88 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -3.47 to -3.32 kcal/mol. The combined value is -3.39 ± 0.33 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Lei 2007, Shunthirasingham 2013.'
+rationale: FreeSolv lists -3.88 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Lei 2007, Shunthirasingham 2013). They range from -3.40 to -3.36 kcal/mol. The combined
+  value is -3.36 ± 0.18 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because 2
+  different vapor pressure/solubility values (median -3.92) agree better with FreeSolv than with the measurements
+  used, and the conflict is not explained.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -130,31 +208,50 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Lei 2007, Shunthirasingham
-      2013.'
+    text: FreeSolv's value is kept until more of the original papers are read, because 2 different vapor pressure/solubility
+      values (median -3.92) agree better with FreeSolv than with the measurements used, and the conflict is not
+      explained.
   measurements:
-  - id: d1
-    year: 2013
+  - id: d3
+    year: 2020
     trust: not assessed
-    weight: 0.5
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 2015
+    trust: not assessed
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d2
+    year: 2013
+    trust: high
+    weight: 0.985
+    appraisal: Measured at 25 °C itself. The large bubbles remove an error that made earlier stripping results for
+      long alcohols too high.
+  - id: d1
     year: 2007
+    trust: good
+    weight: 0.015
+    appraisal: Agrees with the best earlier work on the shorter alcohols. The values at 25 °C come from a 25 °C
+      extrapolation, and the stated errors are large.
+  - id: d5
+    year: 1984
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Shunthirasingham 2013 (50%) and Lei 2007 (50%). They
-      agree within their uncertainties. Result: −3.39 ± 0.33 kcal/mol. We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Shunthirasingham 2013 (98%) and Lei 2007 (2%). They
+      agree within their uncertainties. Result: −3.36 ± 0.18 kcal/mol. We rate this result strong, because 2 of
+      the 2 papers used are rated good or better, and no single paper moves the value by more than 0.03.'
+    robustness: strong
     leave_one_out:
-    - -3.466
-    - -3.323
+    - -3.397
+    - -3.363
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -163,7 +260,10 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Shunthirasingham 2013: shunthirasingham2013large
-open_questions: []
+open_questions:
+- Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: 2 different vapor pressure/solubility values (median -3.92) agree
+  better with FreeSolv than with the measurements used, and the conflict is not explained.'

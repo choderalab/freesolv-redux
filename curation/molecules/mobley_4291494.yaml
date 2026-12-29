@@ -11,26 +11,29 @@ freesolv:
 determinations:
 - id: d1
   source: arnett1979complete
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table IV, p. 7144
   method: direct_partition
   tier: A
-  reported: Hscp = 7.4E-01 mol/(m3 Pa) at 298.15 K, temperature slope 5900 K
+  reported: dG = -0.18 kcal/mol at 25 C, from 1 atm gas to mole fraction 1
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.74
+    form: Hpx_atm
+    value: 0.738005
     T_K: 298.15
+    rel_sigma: 0.03
   dg: -4.452
-  sigma: 0.15
+  sigma: 0.018
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Vapor pressure over dilute solutions. The printed free energy uses other standard states,
+    so it was changed back to a pressure and then converted.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/arnett1979complete.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -45,33 +48,33 @@ determinations:
     T_K: 298.15
   dg: -4.338
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-29'
+  exclusion: superseded
 consensus:
-  value: -4.42
-  sigma: 0.439
-  method: random_effects_hk
-  birge_ratio: 0.24
-  tau: 0.0
+  value: -4.452
+  sigma: 0.25
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - A
-  - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -4.45 to -4.34 kcal/mol. The combined value is -4.42 ± 0.44 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Arnett 1979. The values found
-  so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Arnett 1979). The combined value is -4.45 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -118,50 +121,46 @@ explanation:
     year: 1979
     kind: measurement
     printed: ''
-    dg: null
-    basis: cited
+    dg: -4.452
+    basis: read
     link: documented
     sources:
     - arnett1979complete
     note: Not read for this compound
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Arnett 1979, which we have not read. We can't check how the number was obtained.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Arnett 1979. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Arnett 1979. The values
-      found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −4.45 ± 0.25, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.278
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1979
-    trust: not assessed
-    weight: 0.722
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 1.0
+    appraisal: A precise static method, checked against published vapor pressures and against earlier work on pyridine
+      and piperidine.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Arnett 1979 (72%) and Duchowicz 2020 (28%). They agree
-      within their uncertainties. Result: −4.42 ± 0.44 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −4.45 ± 0.25 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -4.452
-    - -4.338
+    - -4.452
   references:
     Abraham 1990: abraham1990thermodynamics
     Arnett 1979: arnett1979complete
     Cabani 1981: cabani1981group
-    Duchowicz 2020: duchowicz2020henry
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []

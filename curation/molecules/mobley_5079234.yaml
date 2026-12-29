@@ -59,6 +59,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/butler1935hydration.csv.
 - id: d3
+  source: lei2007comparison
+  via: null
+  location: Table 3, p. 173
+  method: direct_partition
+  tier: A
+  reported: log10 Kaw = -2.95 +/- 0.15 at 25 C
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 2.95
+    T_K: 298.15
+    rel_sigma: 0.3454
+  dg: -4.025
+  sigma: 0.205
+  used: true
+  reason: Read in the paper. Headspace measurements at 50 to 90 C, extrapolated to 25 C by the authors.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/lei2007comparison.csv.
+- id: d4
   source: shiu1997henry
   via: null
   location: Table 1, p. 29
@@ -74,9 +98,10 @@ determinations:
     compiler_rel_sigma: 0.2
   dg: -3.608
   sigma: 0.118
-  used: true
-  reason: Read in the paper. The paper warns of reduced accuracy below 10 Pa m3/mol, so a 20% relative uncertainty
-    is a floor.
+  used: false
+  reason: Not used. The apparatus reads too high for long alcohols. Lei 2007 used the same type of apparatus, found
+    13.1 Pa m3/mol for this compound at 25 C against 2.8 from headspace measurements, and names this value as too
+    high.
   duplicate_of: null
   verification:
     status: verified
@@ -84,71 +109,48 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d4
-  source: shunthirasingham2013large
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.8E-01 mol/(m3 Pa) at 298.15 K, temperature slope 7200 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.38
-    T_K: 298.15
-  dg: -4.057
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
+  exclusion: physical
 - id: d5
-  source: lei2007comparison
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  source: shunthirasingham2013large
+  via: null
+  location: Table 1, p. 794
   method: direct_partition
   tier: A
-  reported: Hscp = 3.6E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6300 K
+  reported: H = 2.5 +/- 0.2 Pa m3/mol at 298.15 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.36
+    form: Hpc_Pa_m3_mol
+    value: 2.5
     T_K: 298.15
-  dg: -4.025
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
+    rel_sigma: 0.08
+  dg: -4.088
+  sigma: 0.047
+  used: true
+  reason: Read in the paper. Gas stripping with large bubbles, which avoids the error from adsorption on small bubbles.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/shunthirasingham2013large.csv.
 consensus:
-  value: -4.069
-  sigma: 0.434
+  value: -4.115
+  sigma: 0.102
   method: random_effects_hk
-  birge_ratio: 2.064
-  tau: 0.492
+  birge_ratio: 0.818
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 3
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.21 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Altschuh 1999, Butler 1935a, Shiu 1997a). They range from -4.54 to -3.61 kcal/mol. The
-  combined value is -4.07 ± 0.43 kcal/mol.
+rationale: FreeSolv lists -4.21 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Altschuh 1999, Butler 1935a, Lei 2007, Shunthirasingham 2013). They range from -4.54 to
+  -4.03 kcal/mol. The combined value is -4.12 ± 0.10 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -208,37 +210,37 @@ explanation:
     one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −4.07 ± 0.43, is 0.14 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+    text: The combined evidence, −4.12 ± 0.10, is 0.09 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
-  - id: d4
-    year: 2013
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d5
+    year: 2013
+    trust: high
+    weight: 0.722
+    appraisal: Measured at 25 °C itself. The large bubbles remove an error that made earlier stripping results for
+      long alcohols too high.
+  - id: d3
     year: 2007
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.162
+    appraisal: Agrees with the best earlier work on the shorter alcohols. The values at 25 °C come from a 25 °C
+      extrapolation, and the stated errors are large.
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.306
+    weight: 0.066
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
       (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
-  - id: d3
+  - id: d4
     year: 1997
     trust: good
-    weight: 0.416
+    weight: null
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
@@ -248,7 +250,7 @@ explanation:
   - id: d2
     year: 1935
     trust: limited
-    weight: 0.278
+    weight: 0.05
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -257,27 +259,27 @@ explanation:
       pressures were extrapolated to 25 C (p282-283). The water, losses and a check on a known substance are not
       described.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Shiu 1997a (42%), Altschuh 1999 (31%) and Butler 1935a
-      (28%). The measurements scatter more than their uncertainties explain, so an extra 0.49 kcal/mol was allowed
-      for each and the final uncertainty is wider. Result: −4.07 ± 0.43 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.34.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Shunthirasingham 2013 (72%), Lei 2007 (16%) and Altschuh
+      1999 (7%). They agree within their uncertainties. Result: −4.12 ± 0.10 kcal/mol. Read but set aside: Shiu
+      1997a (−3.61, a known problem with the measurement). We rate this result strong, because 2 of the 4 papers
+      used are rated good or better, and no single paper moves the value by more than 0.07.'
+    robustness: strong
     leave_one_out:
-    - -4.412
-    - -3.824
+    - -4.186
+    - -4.085
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
     Altschuh 1999: altschuh1999henry
     Butler 1935a: butler1935hydration
+    Lei 2007: lei2007comparison
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Shiu 1997a: shiu1997henry
+    Shunthirasingham 2013: shunthirasingham2013large
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

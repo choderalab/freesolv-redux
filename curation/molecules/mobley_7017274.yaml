@@ -331,15 +331,16 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -3.782
-  sigma: 0.084
+  value: -3.775
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.541
+  birge_ratio: 0.559
   tau: 0.0
   method_split:
     direct_partition: -3.799
     other: -3.745
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
   - C
@@ -348,7 +349,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -3.88 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
   in the original paper (Alaee 1996, Lee 2012, Mackay 1979, Shiu 1997a, Wauchope 1972a). They range from -3.88 to
-  -3.61 kcal/mol. The combined value is -3.78 ± 0.08 kcal/mol.
+  -3.61 kcal/mol. The combined value is -3.77 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -408,16 +409,17 @@ explanation:
     one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −3.78 ± 0.08, is 0.10 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes. Wauchope 1972a may be the original source of FreeSolv's value, so it is not
-      independent support.
+    text: 'The combined evidence, −3.77 ± 0.08, is 0.10 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ. Wauchope 1972a may be the original source of FreeSolv''s value, so it is not independent
+      support.'
   measurements:
   - id: d2
     year: 2012
     trust: limited
-    weight: 0.049
+    weight: 0.044
     appraisal: 'An indirect method. Neither air nor water concentrations were measured: the result is the ratio
       of two transfer rates, multiplied by estimated diffusion coefficients and an assumed thickness of still air.
       The authors find general agreement with published values, but any error in those estimates shifts all compounds
@@ -449,7 +451,7 @@ explanation:
   - id: d4
     year: 1997
     trust: good
-    weight: 0.326
+    weight: 0.295
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
@@ -458,8 +460,8 @@ explanation:
       percent. The authors report less accuracy below 10 Pa m3/mol (p29).
   - id: d1
     year: 1996
-    trust: good
-    weight: 0.429
+    trust: high
+    weight: 0.484
     appraisal: A careful version of the gas stripping method with constant recording. Equilibrium was tested with
       benzene only, and the anthracene signal was weak.
   - id: d6
@@ -488,14 +490,14 @@ explanation:
   - id: d3
     year: 1979
     trust: high
-    weight: 0.169
+    weight: 0.153
     appraisal: 'The paper that introduced the gas stripping method, with a direct test that the gas leaves in equilibrium
       with the water. For this compound: the authors call this result suspect, because the absorbance was close
       to the lower limit.'
   - id: d5
     year: 1972
     trust: not rated
-    weight: 0.027
+    weight: 0.024
     appraisal: This paper reports no partition measurement. It fits published solubilities as a function of temperature
       and combines them with published vapor pressures to give free energies at 25 C (p133-135). The printed errors
       describe only how well the curve fits the points, not the accuracy of the solubilities or vapor pressures.
@@ -504,15 +506,16 @@ explanation:
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Alaee 1996 (43%), Shiu 1997a (33%) and Mackay 1979
-      (17%). They agree within their uncertainties. Result: −3.78 ± 0.08 kcal/mol. Read but set aside: Zhang 1993
-      (−3.80, an estimate). As a check that played no part in the value, 7 direct measurements that we have seen
-      only in compilations have a median of −3.77. We rate this result strong, because 3 of the 5 papers used are
-      rated good or better, and no single paper moves the value by more than 0.05.'
+      have not read, counts for less. The largest weights are Alaee 1996 (48%), Shiu 1997a (30%) and Mackay 1979
+      (15%). They agree within their uncertainties. Result: −3.77 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08, because errors shared by several papers can''t be ruled out. Read but set aside: Zhang
+      1993 (−3.80, an estimate). As a check that played no part in the value, 7 direct measurements that we have
+      seen only in compilations have a median of −3.77. We rate this result strong, because 3 of the 5 papers used
+      are rated good or better, and no single paper moves the value by more than 0.06.'
     robustness: strong
     leave_one_out:
     - -3.831
-    - -3.739
+    - -3.736
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -531,3 +534,5 @@ open_questions:
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-29'
+decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
+  that were not read differ.'

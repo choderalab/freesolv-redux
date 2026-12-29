@@ -338,8 +338,41 @@ def guess(rec: dict, label: str) -> list[str]:
     return ks if len(ks) == 1 else [d["source"] for d in rec["determinations"] if d["source"] in ks][:1]  # in the order of the record, so every run gives the same answer
 
 
+def cited_measurement(rec: dict) -> dict | None:
+    """The measurement in the very paper that FreeSolv cites, when that paper was read."""
+    dois = {x.rstrip(",;").lower() for x in re.findall(r"10\.\d{4,5}/\S+", rec["freesolv"]["expt_reference"])}
+    src, own = tables()[2], rec["freesolv"]["expt"]
+    ds = [d for d in rec["determinations"] if d.get("dg") is not None and level(d) == "primary" and d["tier"] == "A" and d.get("exclusion") not in ("duplicate", "estimate")
+          and src[d["source"]]["doi"].lower() in dois]
+    return min(ds, key=lambda d: abs(d["dg"] - own), default=None) if len(dois) == 1 else None
+
+
+def settle(rec: dict, steps: list[dict]) -> list[dict]:
+    """Bring the read status of each step up to date: a paper read since the trail was traced is no longer 'not read'."""
+    src = tables()[2]
+    for g in steps:
+        if g["basis"] == "read" or not g["sources"]:
+            continue
+        ds = [d for d in rec["determinations"] if d["source"] in g["sources"] and level(d) == "primary" and d.get("dg") is not None]
+        if len(g["sources"]) == 1 and ds and g["kind"] in ("measurement", "candidate"):
+            g["basis"] = "read"
+            if g["dg"] is None:
+                g["dg"] = ds[0]["dg"]
+        elif all(src.get(k, {}).get("full_text_read") == "y" for k in g["sources"]):
+            g["basis"] = "paper_read"
+    return steps
+
+
 def lineage(rec: dict) -> tuple[list[dict], str, str]:
     """(steps from FreeSolv back towards the experiment, how the trail ends, the same in words)."""
+    steps, trail, words = trace(rec)
+    steps = settle(rec, steps)
+    if trail == "measurement_unread" and steps[-1]["kind"] == "measurement" and steps[-1]["basis"] == "read":
+        trail, words = "measurement_read", f"The original measurement was found and read: {name(steps[-1]['sources'][0])}."
+    return steps, trail, words
+
+
+def trace(rec: dict) -> tuple[list[dict], str, str]:
     fs, rows = rec["freesolv"], genealogies().get(rec["mobley_id"], [])
     steps = [dict(work="FreeSolv", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
     if rows:
@@ -359,6 +392,11 @@ def lineage(rec: dict) -> tuple[list[dict], str, str]:
             "no_experiment": f"The trail ends at {who}. We found no original experiment, method or measurement conditions behind the number.",
         }[trail]
     t, _, own = origin(rec)
+    d = cited_measurement(rec)
+    if d and abs(d["dg"] - fs["expt"]) <= 0.1:
+        k = d["source"]
+        steps.append(dict(work=surname(k), year=year(k), kind="measurement", printed=d["reported"], dg=d["dg"], basis="read", link="", sources=[k], note="FreeSolv cites this measurement directly, and the paper was read"))
+        return steps, "measurement_read", f"The original measurement was found and read: {name(k)}."
     seen = set()
     for r in sorted(tables()[0].get(rec["mobley_id"], []), key=lambda r: -int(r["label"][-4:])):
         k = r["label"]

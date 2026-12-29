@@ -60,6 +60,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/kaneko1994partition.csv.
 - id: d3
+  source: lei2007comparison
+  via: null
+  location: Table 3, p. 173
+  method: direct_partition
+  tier: A
+  reported: log10 Kaw = -3.26 +/- 0.17 at 25 C
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 3.26
+    T_K: 298.15
+    rel_sigma: 0.3914
+  dg: -4.447
+  sigma: 0.232
+  used: true
+  reason: Read in the paper. Headspace measurements at 50 to 90 C, extrapolated to 25 C by the authors.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/lei2007comparison.csv.
+- id: d4
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -84,7 +108,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d4
+- id: d5
   source: merk1997sorption
   via: welke1998sorption
   location: Welke 1998, Table 1, p. 1101
@@ -109,7 +133,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
   exclusion: pending
-- id: d5
+- id: d6
   source: rytting1978thermodynamic
   via: null
   location: Table I, p. 616
@@ -133,7 +157,31 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
-- id: d6
+- id: d7
+  source: shunthirasingham2013large
+  via: null
+  location: Table 1, p. 794
+  method: direct_partition
+  tier: A
+  reported: H = 1.2 +/- 0.1 Pa m3/mol at 298.15 K
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 1.2
+    T_K: 298.15
+    rel_sigma: 0.0833
+  dg: -4.523
+  sigma: 0.049
+  used: true
+  reason: Read in the paper. Gas stripping with large bubbles, which avoids the error from adsorption on small bubbles.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/shunthirasingham2013large.csv.
+- id: d8
   source: vrbka2005measurement
   via: null
   location: ThermoML v2020-09-30, 10.1016/j.fluid.2005.08.018
@@ -167,54 +215,6 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
-- id: d7
-  source: shunthirasingham2013large
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 8.1E-01 mol/(m3 Pa) at 298.15 K, temperature slope 7100 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.81
-    T_K: 298.15
-  dg: -4.506
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d8
-  source: lei2007comparison
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.5E-01 mol/(m3 Pa) at 298.15 K, temperature slope 6100 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.75
-    T_K: 298.15
-  dg: -4.46
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 - id: d9
   source: falabella2006henry
   via: sander2023compilation
@@ -253,7 +253,7 @@ determinations:
   dg: -4.6
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 7 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -263,22 +263,23 @@ determinations:
     date: '2026-12-29'
   exclusion: pending
 consensus:
-  value: -4.558
-  sigma: 0.12
+  value: -4.532
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.281
+  birge_ratio: 0.292
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
   - C
-  n: 5
+  n: 7
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.57 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Butler 1935a, Kaneko 1994, Li 1993a, Rytting 1978, Vrbka 2005). They range from -4.65 to
-  -4.48 kcal/mol. The combined value is -4.56 ± 0.12 kcal/mol.
+rationale: FreeSolv lists -4.57 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them read
+  in the original paper (Butler 1935a, Kaneko 1994, Lei 2007, Li 1993a, Rytting 1978, Shunthirasingham 2013, Vrbka
+  2005). They range from -4.65 to -4.45 kcal/mol. The combined value is -4.53 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -340,32 +341,32 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.56 ± 0.12, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.53 ± 0.08, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Rytting 1978 may be the original source of FreeSolv's value, so it is not independent
       support.
   measurements:
   - id: d7
     year: 2013
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d8
+    trust: high
+    weight: 0.48
+    appraisal: Measured at 25 °C itself. The large bubbles remove an error that made earlier stripping results for
+      long alcohols too high.
+  - id: d3
     year: 2007
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.085
+    appraisal: Agrees with the best earlier work on the shorter alcohols. The values at 25 °C come from a 25 °C
+      extrapolation, and the stated errors are large.
   - id: d9
     year: 2006
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d6
+  - id: d8
     year: 2005
     trust: not assessed
-    weight: 0.221
+    weight: 0.096
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d10
@@ -374,7 +375,7 @@ explanation:
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 1997
     trust: not assessed
     weight: null
@@ -383,22 +384,22 @@ explanation:
   - id: d2
     year: 1994
     trust: not rated
-    weight: 0.221
+    weight: 0.096
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d3
+  - id: d4
     year: 1993
     trust: good
-    weight: 0.068
+    weight: 0.03
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
       and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
-  - id: d5
+  - id: d6
     year: 1978
     trust: limited
-    weight: 0.245
+    weight: 0.107
     appraisal: 'Alcohols and amines in dilute water were equilibrated in stoppered vials at 25 +/- 0.05 C and the
       vapor was analyzed by gas chromatography (p615-616). Purity was at least 99.5%, and the amines were kept neutral
       with 0.01 N sodium hydroxide. No scatter, number of repeats or vapor calibration is given, and the data behind
@@ -408,7 +409,7 @@ explanation:
   - id: d1
     year: 1935
     trust: limited
-    weight: 0.245
+    weight: 0.107
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -417,28 +418,30 @@ explanation:
       pressures were extrapolated to 25 C (p282-283). The water, losses and a check on a known substance are not
       described.
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Rytting 1978 (24%), Butler 1935a (24%) and Vrbka 2005
-      (22%). They agree within their uncertainties. Result: −4.56 ± 0.12 kcal/mol. As a check that played no part
-      in the value, 4 direct measurements that we have seen only in compilations have a median of −4.49. We rate
-      this result moderate, because 1 of the 5 papers used is rated good or better, and leaving out one paper moves
-      the value by up to 0.03.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Shunthirasingham 2013 (48%), Rytting 1978 (11%) and
+      Butler 1935a (11%). They agree within their uncertainties. Result: −4.53 ± 0.08 kcal/mol. The uncertainty
+      was raised to our minimum of 0.08, because errors shared by several papers can''t be ruled out. We rate this
+      result strong, because 3 of the 7 papers used are rated good or better, and no single paper moves the value
+      by more than 0.01.'
+    robustness: strong
     leave_one_out:
-    - -4.582
-    - -4.531
+    - -4.54
+    - -4.519
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
     Butler 1935a: butler1935hydration
     Kaneko 1994: kaneko1994partition
+    Lei 2007: lei2007comparison
     Li 1993a: li1993measurement
     Nasirzadeh 2006: nasirzadeh2006vapor
     Rizzo 2006: rizzo2006estimation
     Rytting 1978: rytting1978thermodynamic
     Sander 2023: sander2023compilation
+    Shunthirasingham 2013: shunthirasingham2013large
     Vrbka 2005: vrbka2005measurement
     Welke 1998: welke1998sorption
 open_questions: []

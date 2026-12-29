@@ -35,22 +35,47 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/andon1954phase.csv.
+- id: d2
+  source: arnett1979complete
+  via: null
+  location: Table IV, p. 7144
+  method: direct_partition
+  tier: A
+  reported: dG = -0.57 kcal/mol at 25 C, from 1 atm gas to mole fraction 1
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.382109
+    T_K: 298.15
+    rel_sigma: 0.03
+  dg: -4.842
+  sigma: 0.018
+  used: true
+  reason: Read in the paper. Vapor pressure over dilute solutions. The printed free energy uses other standard states,
+    so it was changed back to a pressure and then converted.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/arnett1979complete.csv.
 consensus:
-  value: -4.93
-  sigma: 0.15
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -4.891
+  sigma: 0.137
+  method: random_effects_hk
+  birge_ratio: 0.587
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - single_determination
+  floors_applied: []
   tiers:
   - A
-  n: 1
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.93 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
-  in the original paper (Andon 1954). The combined value is -4.93 ± 0.15 kcal/mol.
+rationale: FreeSolv lists -4.93 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Andon 1954, Arnett 1979). They range from -4.93 to -4.84 kcal/mol. The combined value is
+  -4.89 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -130,13 +155,20 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.93 ± 0.15, equals FreeSolv's value, so it is kept and only its uncertainty changes.
-      Andon 1954 may be the original source of FreeSolv's value, so it is not independent support.
+    text: The combined evidence, −4.89 ± 0.14, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Andon 1954 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
+  - id: d2
+    year: 1979
+    trust: good
+    weight: 0.444
+    appraisal: A precise static method, checked against published vapor pressures and against earlier work on pyridine
+      and piperidine.
   - id: d1
     year: 1954
     trust: high
-    weight: 1.0
+    weight: 0.556
     appraisal: Nitrogen was passed through very dilute solutions of pyridine bases (mole fraction about 4e-5) at
       25 and 40 C, and the base carried over was absorbed in acid and analyzed (p3188-3189). The gas was shown to
       be saturated by tests at two flow rates, the absorbers were tested, and depletion of the solution was below
@@ -144,16 +176,19 @@ explanation:
       given only by reference to earlier papers. The activity coefficients also depend on vapor pressures from other
       work, some of them estimated, so the measured volatility relative to water is the quantity to use.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −4.93 ± 0.15 kcal/mol. The uncertainty was
-      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
-      paper.'
-    robustness: provisional
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Andon 1954 (56%) and Arnett 1979 (44%). They agree
+      within their uncertainties. Result: −4.89 ± 0.14 kcal/mol. We rate this result strong, because 2 of the 2
+      papers used are rated good or better, and no single paper moves the value by more than 0.05.'
+    robustness: strong
     leave_one_out:
     - -4.93
-    - -4.93
+    - -4.842
   references:
     Abraham 1990: abraham1990thermodynamics
     Andon 1954: andon1954phase
+    Arnett 1979: arnett1979complete
     Rizzo 2006: rizzo2006estimation
 open_questions: []
 provenance:
