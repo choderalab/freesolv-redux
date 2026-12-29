@@ -10,7 +10,7 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: papers behind the proposed changes
 
 Every unread paper behind a proposed new value: first those that FreeSolv's own number comes from, then those that give a
-value used in the new average. 20 papers, generated from the records on 2026-12-29.
+value used in the new average. 19 papers, generated from the records on 2026-12-29.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
@@ -19,7 +19,6 @@ value used in the new average. 20 papers, generated from the records on 2026-12-
 | Abraham 1981. Abraham, M. H.; Nasehzadeh, A. Thermodynamic functions for solution of triethylamine in 30 solvents, and calculation of the solute-solvent interaction terms. The Journal of Chemical Thermodynamics 1981, 13, 549-555. | Origin of FreeSolv's number: N,N-diethylethanamine | 10.1016/0021-9614(81)90110-5 |
 | Ambrose 1975. Ambrose, D.; Ellender, J. H.; Lees, E. B.; Sprake, C. H. S.; Townsend, R. Thermodynamic properties of organic oxygen compounds XXXVIII. Vapour pressures of some aliphatic ketones. The Journal of Chemical Thermodynamics 1975, 7, 453-472. | Origin of FreeSolv's number: 4-methylpentan-2-one | 10.1016/0021-9614(75)90275-x |
 | Fredenhagen 1932. Fredenhagen, K.; Liebster, H. Die Teildrucke und Verteilungszahlen der Essigsäure über ihren wässerigen Lösungen bei 25 °C. Z. Phys. Chem. 1932, 162A, 449-453. | Origin of FreeSolv's number: acetic acid | 10.1515/zpch-1932-16234 |
-| Gross 1939. Gross, P.; Rintelen, J. C.; Saylor, J. H. Energy and Volume Relations in the Solubilities of Some Ketones in Water. The Journal of Physical Chemistry 1939, 43, 197-205. | Origin of FreeSolv's number: 4-methylpentan-2-one | 10.1021/j150389a002 |
 | Irmann 1965. Irmann, F. Eine einfache Korrelation zwischen Wasserloslichkeit und Struktur von Kohlenwasserstoffen und Halogenkohlenwasserstoffen. Chem.-Ing.-Tech. 1965, 37, 789-798. | Origin of FreeSolv's number: 1,1,2-trichloro-1,2,2-trifluoro-ethane | 10.1002/CITE.330370802 |
 | Marsh 1980. Marsh, C. J.; Pemberton, R. C. National Physical Laboratory, Report Chem. 111, 1980. | Origin of FreeSolv's number: formaldehyde | none; a library request may be needed |
 | Parmelee 1953. Parmelee, H. M. Refrig. Eng. 1953, 61, 1341. | Origin of FreeSolv's number: chloro-difluoro-methane | none; a library request may be needed |
