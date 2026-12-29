@@ -10,6 +10,34 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: vonhartungen2004proton
+  via: null
+  location: Table 2, p. 247
+  method: direct_partition
+  tier: A
+  reported: HLC = 762 M/atm at 40 C
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 762.0
+    T_K: 313.15
+    compiler_rel_sigma: 0.3
+    dlnH_dinvT_K: 6100.0
+  dg: -6.406
+  sigma: 0.187
+  used: false
+  reason: Not used. Not used. The headspace was flushed with air during the measurement, and the authors say the
+    constants may be too high because the system was not at equilibrium and that the experiment was not optimized
+    for Henry constants. Sander (2023) lists the 40 C number as a 25 C value.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/vonhartungen2004proton.csv.
+  exclusion: physical
+- id: d2
   source: kim2016simple
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -22,28 +50,6 @@ determinations:
     value: 9.9
     T_K: 298.15
   dg: -5.989
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d2
-  source: vonhartungen2004proton
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.5E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 7.5
-    T_K: 298.15
-  dg: -5.824
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -100,23 +106,23 @@ determinations:
     date: '2026-12-29'
   exclusion: duplicate
 consensus:
-  value: -5.988
-  sigma: 0.138
+  value: -6.069
+  sigma: 0.234
   method: random_effects_hk
-  birge_ratio: 0.904
+  birge_ratio: 0.631
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
+  n: 2
 decision: pending_primary
 flags:
 - ionizable
-rationale: 'FreeSolv lists -6.21 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
-  read in the original paper. They range from -6.15 to -5.82 kcal/mol. The combined value is -5.99 ± 0.14 kcal/mol.
+rationale: 'FreeSolv lists -6.21 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
+  read in the original paper. They range from -6.15 to -5.99 kcal/mol. The combined value is -6.07 ± 0.23 kcal/mol.
   FreeSolv''s value is kept until an original paper is read. Papers to read next: Khan 1995 (10.1007/BF00696639),
-  Kim 2016 (10.1007/S00216-015-9159-3), von Hartungen 2004 (10.1016/j.ijms.2004.09.009).'
+  Kim 2016 (10.1007/S00216-015-9159-3). The values found so far agree with FreeSolv within 0.2 kcal/mol.'
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.

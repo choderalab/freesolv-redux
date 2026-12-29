@@ -49,10 +49,6 @@ These are free to read, but the sites block automated downloads. Opening them in
 
 | Paper | Link |
 |---|---|
-| Sato, Nakajima. Partition coefficients of some aromatic hydrocarbons and ketones in water, blood and oil. *Br. J. Ind. Med.* 1979, 36, 231 | [PMC1008570](https://pmc.ncbi.nlm.nih.gov/articles/PMC1008570/) |
-| Kaneko, Wang, Sato. *Occup. Environ. Med.* 1994, 51, 68 | [PMC1127905](https://pmc.ncbi.nlm.nih.gov/articles/PMC1127905/) |
-| Johanson, Dynesius. *Br. J. Ind. Med.* 1988, 45, 561 | [PMC1009652](https://pmc.ncbi.nlm.nih.gov/articles/PMC1009652/) |
-| Meynier et al. *Lait* 2003 | [hal-00895497](https://hal.science/hal-00895497) |
 | Bobadilla et al. *J. Chil. Chem. Soc.* 2003 | [SciELO](http://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0717-97072003000300001&lng=en&nrm=iso&tlng=en) |
 | Yu, M.S. thesis, New Jersey Institute of Technology, 1992 | [theses/1276](https://digitalcommons.njit.edu/theses/1276) |
 | Lamarche, thesis or article, 1989 (which one is not confirmed) | [10393/4763](https://ruor.uottawa.ca/handle/10393/4763) |
@@ -72,8 +68,7 @@ Springer Nature papers are not listed as missing. Its site returned errors on 20
 
 - Guthrie & Gallant 2000, [10.1139/v00-134](https://doi.org/10.1139/v00-134): reportedly revises the values of Guthrie 1998
   (issue #54), so both papers are needed.
-- von Hartungen 2004, [10.1016/j.ijms.2004.09.009](https://doi.org/10.1016/j.ijms.2004.09.009), Haimi 2006,
-  [10.1016/j.fluid.2006.02.022](https://doi.org/10.1016/j.fluid.2006.02.022), and Dunnivant 1988 (*Chemosphere*),
+- Haimi 2006, [10.1016/j.fluid.2006.02.022](https://doi.org/10.1016/j.fluid.2006.02.022), and Dunnivant 1988 (*Chemosphere*),
   [10.1016/0045-6535(88)90028-8](https://doi.org/10.1016/0045-6535(88)90028-8): ScienceDirect asked for a robot check.
 
 ## Received
