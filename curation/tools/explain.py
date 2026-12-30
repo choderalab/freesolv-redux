@@ -372,11 +372,55 @@ def lineage(rec: dict) -> tuple[list[dict], str, str]:
     return steps, trail, words
 
 
+def inputs_trail(steps: list[dict]) -> list[dict]:
+    """For a number calculated from other data: for each quantity, who measured it, who only collected it, and who is unread or unclear."""
+    out = []
+    for q in ("solubility", "vapor pressure"):
+        xs = [x for x in steps if q in x.get("input_for", "")]
+        if xs:
+            by = {e: [x for x in xs if x["evidence"] == e] for e in ("measured", "compiled", "unknown")}
+            out.append(dict(quantity=q, reached=bool(by["measured"]), **by))
+    return out
+
+
+def inputs_words(steps: list[dict]) -> str:
+    """Whether the experiments behind a calculated number are cited, and where each trail ends."""
+    ts = inputs_trail(steps)
+    if not ts:
+        return ""
+    one = lambda xs: join([name(x["sources"][0]) for x in xs])  # noqa: E731
+    say = []
+    for t in ts:
+        q, m, c, u = t["quantity"], t["measured"], t["compiled"], t["unknown"]
+        if m:
+            read = [x for x in m if x["basis"] != "cited"]
+            s = f"The {q} was measured by {one(m)}" + (", which we read" if len(read) == len(m) else ", which we have not read" if not read else f"; we read {one(read)}") + "."
+            if c or u:
+                s += f" {one(c + u)} {'is' if len(c + u) == 1 else 'are'} also cited for it."
+        else:
+            s = f"For the {q}, the cited work{'s are' if len(c + u) > 1 else ' is'} {one(c + u)}. "
+            if c:
+                s += (f"{one(c)} " if u else ("They " if len(c) > 1 else "It ")) + f"collect{'' if len(c) > 1 else 's'} data from other works, so the original measurement has not been identified."
+            if u:
+                s += (" " if c else "") + f"We have not established whether {one(u)} measured it."
+        lost = [x for x in c + u if x.get("not_obtained")]
+        if lost and not m:
+            s += f" {one(lost)} could not be obtained."
+        say.append(s)
+    return "It does cite its sources. " + " ".join(say)
+
+
 def origin_gap(steps: list[dict], trail: str) -> dict | None:
     """What to say at the end of a trail that does not reach an experiment, or None if it reaches (or names) one."""
     if trail in ("measurement_read", "measurement_unread", "candidate") or any(x["kind"] in ("measurement", "candidate") for x in steps):
         return None
     last = [x for x in steps if x["link"] != "parallel"][-1]
+    ts = inputs_trail(steps)
+    if ts and trail == "inputs":
+        lost = [t["quantity"] for t in ts if not t["reached"]]
+        if not lost:
+            return None
+        return dict(status="not_found", note=f"The original measurement of the {join(lost)} has not been identified: the works cited for it are collections of data, or we have not been able to check them.")
     if last["kind"] == "inputs" and not last.get("dead_end"):
         return None  # the sources of the inputs are named
     if last["kind"] == "compilation" and last["basis"] == "cited":
@@ -393,7 +437,7 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
     steps = [dict(work="FreeSolv", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
     if rows:
         for r in rows:
-            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"], **{q: r[q] for q in ("dead_end", "not_obtained") if r.get(q)}))
+            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"], **{q: r[q] for q in ("dead_end", "not_obtained", "input_for", "evidence") if r.get(q)}))
         trail, last = rows[0]["trail"], rows[-1]
         calc = next((r for r in reversed(rows) if r["kind"] != "inputs" and r["dg"]), last)
         who = join([name(k) for k in (calc if trail == "not_measured" else last)["source"].split(";")])
@@ -552,7 +596,8 @@ def justify(rec: dict) -> dict:
     unc = f"The listed uncertainty, {fs['d_expt']:.2f}, " + ("is " + ("the cited paper's suggested error for transfer from water to hexadecane, not for hydration." if fs["expt_reference"] == "10.1039/P29900000291" else "a stated value.") if stated else "is FreeSolv's placeholder for a missing one, not a measured error.")
     hand = tables()[1].get(rec["mobley_id"], {})
     used = [d for d in rec["determinations"] if d["used"]]
-    out = dict(genealogy=steps, trail=trail, genealogy_summary=f"{words} {unc}")
+    more = inputs_words(steps) if trail == "inputs" else ""
+    out = dict(genealogy=steps, trail=trail, genealogy_summary=" ".join(x for x in (words, more, unc) if x))
     gap = origin_gap(steps, trail)
     if gap:
         out["origin_gap"] = gap
@@ -562,6 +607,9 @@ def justify(rec: dict) -> dict:
         pts = [dict(kind=r["cause"], confidence=r["confidence"], text=r["text"]) for r in hand.get("more", [])]
         if not hand or trail == "no_experiment":  # the other endings are already the subject of the hand-written cause
             pts.append(dict(kind=k, confidence=conf, text=txt))
+        lost = [t for t in inputs_trail(steps) if not t["reached"]] if trail == "inputs" else []
+        if lost:
+            pts.append(dict(kind="Part of it can't be checked at the source", confidence="shown", text=" ".join(f"The {t['quantity']} comes from {join([name(x['sources'][0]) for x in t['compiled'] + t['unknown']])}, not from a paper known to have measured it. Its method, conditions and uncertainty are therefore unknown." for t in lost) + " This is a gap in the evidence, not proof that the number is wrong."))
         pts.append(against(rec, steps, trail, ms))
         out.update(shortcomings=pts, measurements=ms, synthesis=synthesis(rec, ms))
         return out

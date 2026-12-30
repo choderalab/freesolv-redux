@@ -202,19 +202,22 @@ explanation:
     sources:
     - hine1975structural
     note: Table IV, p. 296. Calculated from a vapor pressure of 340 mmHg (Stull 1947) and a solubility of 10^-3.04
-      M (Irmann 1965)
+      M (Irmann 1965). It gives Irmann 1965 as the source of the solubility; Stull 1947 as the source of the vapor
+      pressure
   - work: Stull
     year: 1947
     kind: compilation
     printed: 200 mmHg at 13.5 °C, 400 at 30.2 °C
     dg: null
     basis: read
-    link: parallel
+    link: documented
     sources:
     - stull1947vapor
     note: Table I, p. 518, which agrees with the 340 mmHg used for 25 °C. Its own source is bulletins of the manufacturer,
       Kinetic Chemicals
     dead_end: Compilation whose only source is unpublished company files
+    input_for: vapor pressure
+    evidence: compiled
   - work: Irmann
     year: 1965
     kind: inputs
@@ -225,10 +228,19 @@ explanation:
     sources:
     - irmann1965einfache
     note: A compiled solubility
+    input_for: solubility
+    evidence: compiled
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
+    pressure and a solubility taken from other publications. It does cite its sources. For the solubility, the cited
+    work is Irmann 1965. It collects data from other works, so the original measurement has not been identified.
+    For the vapor pressure, the cited work is Stull 1947. It collects data from other works, so the original measurement
+    has not been identified. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
+    error.
+  origin_gap:
+    status: not_found
+    note: 'The original measurement of the solubility and vapor pressure has not been identified: the works cited
+      for it are collections of data, or we have not been able to check them.'
   cause: Indirect estimate from vapor pressure and solubility
   cause_confidence: likely
   assessment_heading: What is wrong with it
@@ -238,6 +250,12 @@ explanation:
     text: Hine and Mookerjee combined a 1947 handbook vapor pressure with a solubility of 10^-3.04 M from a 1965
       paper (Irmann). The solubility of such a sparingly soluble compound is hard to measure, and no error was given.
       We found no independent solubility to test it with, so we can't say which input is off.
+  - kind: Part of it can't be checked at the source
+    confidence: shown
+    text: The solubility comes from Irmann 1965, not from a paper known to have measured it. Its method, conditions
+      and uncertainty are therefore unknown. The vapor pressure comes from Stull 1947, not from a paper known to
+      have measured it. Its method, conditions and uncertainty are therefore unknown. This is a gap in the evidence,
+      not proof that the number is wrong.
   - kind: Newer measurements disagree with it
     confidence: shown
     text: 'Both measurements used are more negative than FreeSolv''s 1.77, and the combined value differs by 0.23
