@@ -49,15 +49,16 @@ determinations:
   dg: -1.429
   sigma: 0.35
   used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
-    lies far from the other measurements, and the cause is not known.'
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-  exclusion: pending
+  exclusion: superseded
 - id: d3
   source: burkhard1985henry
   via: sander2023compilation
@@ -72,32 +73,33 @@ determinations:
     T_K: 298.15
   dg: -3.266
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -3.382
-  sigma: 0.469
-  method: random_effects_hk
-  birge_ratio: 0.352
-  tau: 0.0
+  value: -3.439
+  sigma: 0.345
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.61 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Murphy
-  1987). They range from -3.44 to -3.27 kcal/mol. The combined value is -3.38 ± 0.47 kcal/mol. 1 value far from
-  the rest was set aside.
+rationale: FreeSolv lists -3.61 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Murphy 1987).
+  The combined value is -3.44 ± 0.34 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -117,7 +119,7 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −3.38 ± 0.47, is 0.23 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −3.44 ± 0.34, is 0.17 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d2
@@ -129,27 +131,23 @@ explanation:
   - id: d1
     year: 1987
     trust: good
-    weight: 0.672
+    weight: 1.0
     appraisal: A true equilibrium method, so bubble effects cannot occur. The authors give about 40% for reproducibility.
   - id: d3
     year: 1985
     trust: not assessed
-    weight: 0.328
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Murphy 1987 (67%) and Burkhard 1985 (33%). They agree
-      within their uncertainties. Result: −3.38 ± 0.47 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
-      one of the papers used was read.'
+    text: 'One measurement was usable, so its value is taken directly: −3.44 ± 0.34 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -3.439
-    - -3.266
+    - -3.439
   references:
-    Burkhard 1985: burkhard1985henry
     Geballe 2012: geballe2012sampl3
     Murphy 1987: murphy1987equilibration
     Sander 2023: sander2023compilation

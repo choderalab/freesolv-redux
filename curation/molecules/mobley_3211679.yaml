@@ -35,6 +35,36 @@ determinations:
     date: '2026-12-29'
     note: See extractions/bakierowska2003graphical.csv.
 - id: d2
+  source: mcauliffe1966solubility
+  via: null
+  location: Table IV, p. 1272
+  method: vp_solubility
+  tier: B
+  reported: solubility of the liquid = 213 +/- 10 g per 10^6 g water, 25 +/- 1.5 C; vapor pressure 11.8484 kPa at
+    25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 11.8484
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.21237
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 82.146
+  dg: 0.364
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured, with a scatter of 5%. Vapor pressure from NIST WebBook
+    Antoine fit (Meyer and Hotz).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/mcauliffe1966solubility.csv.
+- id: d3
   source: nielsen1994henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -48,29 +78,32 @@ determinations:
     T_K: 298.15
   dg: 0.283
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: pending
 consensus:
-  value: 0.185
-  sigma: 0.306
+  value: 0.18
+  sigma: 0.347
   method: random_effects_hk
-  birge_ratio: 0.528
+  birge_ratio: 0.617
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - B
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 0.14 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Bakierowska
-  2003). They range from 0.11 to 0.28 kcal/mol. The combined value is 0.18 ± 0.31 kcal/mol.
+rationale: FreeSolv lists 0.14 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Bakierowska
+  2003, McAuliffe 1966). They range from 0.11 to 0.36 kcal/mol. The combined value is 0.18 ± 0.35 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -90,34 +123,44 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, 0.18 ± 0.31, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and only
+    text: The combined evidence, 0.18 ± 0.35, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and only
       its uncertainty changes.
   measurements:
   - id: d1
     year: 2003
     trust: not rated
-    weight: 0.556
+    weight: 0.714
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d2
+  - id: d3
     year: 1994
     trust: not assessed
-    weight: 0.444
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d2
+    year: 1966
+    trust: good
+    weight: 0.286
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bakierowska 2003 (56%) and Nielsen 1994 (44%). They
-      agree within their uncertainties. Result: 0.18 ± 0.31 kcal/mol. We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Bakierowska 2003 (71%) and McAuliffe 1966 (29%). They
+      agree within their uncertainties. Result: 0.18 ± 0.35 kcal/mol. We rate this result moderate, because 1 of
+      the 2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.18.'
+    robustness: moderate
     leave_one_out:
     - 0.106
-    - 0.283
+    - 0.364
   references:
     Bakierowska 2003: bakierowska2003graphical
     Guthrie 2014: guthrie2014sampl4
-    Nielsen 1994: nielsen1994henry
+    McAuliffe 1966: mcauliffe1966solubility
     Sander 2023: sander2023compilation
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude

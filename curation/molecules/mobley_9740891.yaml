@@ -122,14 +122,17 @@ determinations:
     T_K: 298.15
   dg: -4.83
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d6
   source: suntio1988critical
   via: sander2023compilation
@@ -144,14 +147,17 @@ determinations:
     T_K: 298.15
   dg: -4.871
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d7
   source: burkhard1981volatilisation
   via: sander2023compilation
@@ -177,22 +183,21 @@ determinations:
     date: '2026-12-30'
   exclusion: duplicate
 consensus:
-  value: -4.518
-  sigma: 0.391
-  method: random_effects_hk
-  birge_ratio: 1.393
-  tau: 0.311
+  value: -4.189
+  sigma: 0.268
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
-  - B
-  n: 3
-decision: revised_uncertainty
+  n: 1
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -4.71 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Schoene
-  1985). They range from -4.87 to -4.19 kcal/mol. The combined value is -4.52 ± 0.39 kcal/mol.
+rationale: FreeSolv lists -4.71 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Schoene
+  1985). The combined value is -4.19 ± 0.27 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -207,13 +212,28 @@ explanation:
     note: Cites Guthrie 2009
   trail: no_experiment
   genealogy_summary: FreeSolv cites Guthrie 2009, the SAMPL1 overview, which collected values from the literature.
-    We have not found the measurement behind it. The listed uncertainty, 1.93, is a stated value.
-  assessment_heading: Why the value is kept
+    The listed uncertainty, 1.93, is a stated value.
+  cause: The experiment behind the number is not known
+  cause_confidence: unknown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: The experiment behind the number is not known
+    confidence: unknown
+    text: FreeSolv cites the SAMPL1 overview (Guthrie 2009), which collected values from the literature and gives
+      this one an error of 1.93 kcal/mol. No experiment behind −4.71 has been identified, so no specific error can
+      be shown. The one gas-water measurement we have read, Schoene 1985, is 0.5 kcal/mol less negative, well inside
+      that error. It was made at 59 to 88 °C and extrapolated to 25 °C, so its own error is larger than for most
+      direct measurements.
+  - kind: No experiment to check
     confidence: shown
-    text: 'The combined evidence, −4.52 ± 0.39, is 0.19 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: The measurement disagrees with it
+    confidence: shown
+    text: 'The measurement we use is more positive than FreeSolv''s −4.71, and the combined value differs by 0.52
+      kcal/mol. Method: Schoene 1985, automated static headspace gas chromatography. We trust Schoene 1985 most:
+      it reports a check that equilibrium was reached, a check for losses, dilute solutions, repeat measurements
+      and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d2
     year: 2020
@@ -236,19 +256,19 @@ explanation:
   - id: d5
     year: 2000
     trust: not assessed
-    weight: 0.249
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
     year: 1988
     trust: not assessed
-    weight: 0.249
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1985
     trust: high
-    weight: 0.502
+    weight: 1.0
     appraisal: 'A direct method with independent gas and liquid calibration, tested equilibration times and replicates
       of a few percent. Nothing was measured near 25 °C except 2-nitrophenol at 29.4 °C, so room-temperature values
       are extrapolations, by 39 °C for 2,6-dichlorobenzonitrile, and for toluene and trichloroethene a large share
@@ -262,23 +282,17 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Schoene 1985 (50%), Schuurmann 2000 (25%) and Suntio
-      1988 (25%). The measurements scatter more than their uncertainties explain, so an extra 0.31 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −4.52 ± 0.39 kcal/mol. A further 0.20 was added
-      for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because only one of the papers used was read.'
+    text: 'One measurement was usable, so its value is taken directly: −4.19 ± 0.27 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -4.851
-    - -4.407
+    - -4.189
+    - -4.189
   references:
     Guthrie 2009: guthrie2009blind
     Sander 2023: sander2023compilation
     Schoene 1985: schoene1985henry
-    Schuurmann 2000: schuurmann2000prediction
-    Suntio 1988: suntio1988critical
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -287,4 +301,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

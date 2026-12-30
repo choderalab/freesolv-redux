@@ -23,15 +23,16 @@ determinations:
     T_K: 293.15
   dg: -2.774
   sigma: 0.212
-  used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv.
-  duplicate_of: null
+  used: false
+  reason: Original papers not read; numbers taken from GuthrieSolv. Same data as the paper that was read.
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
     by: scripted read of the compilation file
     date: '2026-12-28'
     note: See the papers named in the reported value.
+  exclusion: duplicate
 - id: d2
   source: wolfenden1987cooperativity
   via: null
@@ -58,20 +59,19 @@ determinations:
     note: See extractions/wolfenden1987cooperativity.csv.
 consensus:
   value: -2.774
-  sigma: 0.356
-  method: random_effects_hk
-  birge_ratio: 0.0
-  tau: 0.0
+  sigma: 0.26
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.89 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Wolfenden 1987). They range from -2.77 to -2.77 kcal/mol. The combined value is -2.77 ±
-  0.36 kcal/mol.
+rationale: FreeSolv lists -2.89 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Wolfenden 1987). The combined value is -2.77 ± 0.26 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -122,7 +122,7 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −2.77 ± 0.36, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −2.77 ± 0.26, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
       The number goes back through Rizzo 2006 and Gerber 1998 to Wolfenden 1987, who measured a vapor/water ratio
       of 6.9 × 10^-3 at 20 °C. Converted at 20 °C this is exactly FreeSolv''s −2.89. Nobody moved it to 25 °C. Imidazole,
@@ -131,22 +131,19 @@ explanation:
   - id: d2
     year: 1987
     trust: limited
-    weight: 0.557
+    weight: 1.0
     appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
       with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
       enthalpy.
   - id: d1
     year: null
     trust: not assessed
-    weight: 0.443
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
       unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Wolfenden 1987 (56%) and Guthrie (44%). They agree
-      within their uncertainties. Result: −2.77 ± 0.36 kcal/mol. We rate this result provisional, because none of
-      the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −2.77 ± 0.26 kcal/mol. We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -2.774

@@ -128,35 +128,36 @@ determinations:
     T_K: 298.15
   dg: -12.503
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -9.747
-  sigma: 5.059
-  method: random_effects_hk
-  birge_ratio: 10.538
-  tau: 3.873
+  value: -7.001
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
-  - B
   - C
-  n: 2
+  n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -12.74 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Chao
-  2017). They range from -12.50 to -7.00 kcal/mol. The combined value is -9.75 ± 5.06 kcal/mol. FreeSolv's value
-  is kept until more of the original papers are read, because the only papers read use methods with a known bias
-  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. The unread values come only
-  from reviews, handbooks, databases or papers quoting others (Suntio 1988), which repeat or derive numbers from
-  other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -12.74 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Chao 2017).
+  The combined value is -7.00 ± 0.45 kcal/mol. FreeSolv's value is kept until more of the original papers are read,
+  because the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001),
+  so another source is needed.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -178,13 +179,11 @@ explanation:
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
       methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      The unread values come only from reviews, handbooks, databases or papers quoting others (Suntio 1988), which
-      repeat or derive numbers from other work, so the original measurements have to be identified first.
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.501
+    weight: 1.0
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -213,20 +212,17 @@ explanation:
   - id: d5
     year: 1988
     trust: not assessed
-    weight: 0.499
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Chao 2017 (50%) and Suntio 1988 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 3.87 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −9.75 ± 5.06 kcal/mol. A further 0.20 was added for an error shared by the measurements
+    text: 'One measurement was usable, so its value is taken directly: −7.00 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
       (shared vapor pressures and solubilities). Read but set aside: Kawamoto 1989 (−8.60, an unresolved question).
-      We rate this result provisional, because none of the papers used has a method we rate good or better.'
+      We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -12.503
+    - -7.001
     - -7.001
   references:
     Altschuh 1999: altschuh1999henry
@@ -235,7 +231,6 @@ explanation:
     Hiatt 2013: hiatt2013determination
     Kawamoto 1989: kawamoto1989parameters
     Sander 2023: sander2023compilation
-    Suntio 1988: suntio1988critical
     van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:

@@ -48,32 +48,33 @@ determinations:
     T_K: 298.15
   dg: -1.169
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -1.18
-  sigma: 0.336
-  method: random_effects_hk
-  birge_ratio: 0.03
-  tau: 0.0
+  value: -1.182
+  sigma: 0.255
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.21 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Przyjazny 1983). They range from -1.18 to -1.17 kcal/mol. The combined value is -1.18 ±
-  0.34 kcal/mol.
+rationale: FreeSolv lists -1.21 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Przyjazny 1983). The combined value is -1.18 ± 0.26 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -133,20 +134,20 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −1.18 ± 0.34, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −1.18 ± 0.26, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Przyjazny 1983 may be the original source of FreeSolv's value, so it is not
       independent support.
   measurements:
   - id: d2
     year: 2003
     trust: not assessed
-    weight: 0.133
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1983
     trust: good
-    weight: 0.867
+    weight: 1.0
     appraisal: Sulfur compounds in water were equilibrated for 90 min at 25, 35, 45 and 70 C, within 0.1 C, and
       the vapor was analyzed against injections of the stock solution (p250-252). Only glass and Teflon touched
       the solutions, and results at 0.1, 1 and 10 ppm mostly agree (p250, 255). The scatter is about 5% on average,
@@ -154,22 +155,18 @@ explanation:
       No equilibration time course is shown, and adsorption is suspected for three sulfides (p255). Use the distilled-water
       rows, not the artificial sea water rows.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Przyjazny 1983 (87%) and Yaws 2003 (13%). They agree
-      within their uncertainties. Result: −1.18 ± 0.34 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
-      one of the papers used was read.'
+    text: 'One measurement was usable, so its value is taken directly: −1.18 ± 0.26 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -1.182
-    - -1.169
+    - -1.182
   references:
     Abraham 1990: abraham1990thermodynamics
     Przyjazny 1983: przyjazny1983headspace
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    Yaws 2003: yaws2003solubility
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

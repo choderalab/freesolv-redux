@@ -123,14 +123,17 @@ determinations:
     T_K: 298.15
   dg: -4.073
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d6
   source: mackay1995illustrated
   via: sander2023compilation
@@ -157,23 +160,21 @@ determinations:
     date: '2026-12-30'
   exclusion: superseded
 consensus:
-  value: -3.918
-  sigma: 0.363
-  method: random_effects_hk
-  birge_ratio: 0.421
-  tau: 0.0
+  value: -3.887
+  sigma: 0.269
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.10 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Lee 2013). They range from -4.07 to -3.89 kcal/mol. The combined value is -3.92 ± 0.36
-  kcal/mol.
+rationale: FreeSolv lists -4.10 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Lee 2013). The combined value is -3.89 ± 0.27 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -204,7 +205,7 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −3.92 ± 0.36, is 0.18 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −3.89 ± 0.27, is 0.21 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d2
@@ -222,7 +223,7 @@ explanation:
   - id: d1
     year: 2013
     trust: limited
-    weight: 0.833
+    weight: 1.0
     appraisal: 'An undergraduate teaching experiment by gas stripping, with replicates but no stated purity, concentrations,
       temperature control or test that bubbles reached equilibrium. The toluene values do not fall smoothly with
       temperature (0.24 at 288 K, 0.23 at 293 K), so the real uncertainty is much larger than the printed standard
@@ -237,7 +238,7 @@ explanation:
   - id: d5
     year: 2000
     trust: not assessed
-    weight: 0.167
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
@@ -247,22 +248,18 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Lee 2013 (83%) and Schuurmann 2000 (17%). They agree
-      within their uncertainties. Result: −3.92 ± 0.36 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −3.89 ± 0.27 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -4.073
+    - -3.887
     - -3.887
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Lee 2013: lee2013laboratory
     Sander 2023: sander2023compilation
-    Schuurmann 2000: schuurmann2000prediction
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

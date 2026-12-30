@@ -22,9 +22,10 @@ determinations:
     standard_state: 1atm/1M
   dg: -5.704
   sigma: 0.35
-  used: true
-  reason: Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
-    not read.
+  used: false
+  reason: 'Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
+    not read. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was
+    read. Its number may come from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
@@ -32,6 +33,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/guthrie1991distant.csv.
+  exclusion: superseded
 - id: d2
   source: nist2020thermoml
   via: null
@@ -63,21 +65,21 @@ determinations:
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 consensus:
-  value: -5.913
-  sigma: 0.524
-  method: random_effects_hk
-  birge_ratio: 0.735
-  tau: 0.0
+  value: -6.123
+  sigma: 0.403
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied: []
   tiers:
   - B
-  n: 2
-decision: revised_uncertainty
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -5.71 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, 1 of them read in the original paper (NIST ThermoML 2020). They range from -6.12 to -5.70 kcal/mol. The
-  combined value is -5.91 ± 0.52 kcal/mol.
+rationale: FreeSolv lists -5.71 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (NIST ThermoML 2020). The combined value is -6.12 ± 0.40 kcal/mol. FreeSolv's
+  value is kept until more of the original papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -93,40 +95,36 @@ explanation:
   trail: no_experiment
   genealogy_summary: FreeSolv cites 10.1139/v91-2, a DOI that does not exist. We have not found the measurement
     behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  assessment_heading: Why the value is kept
+  assessment_heading: Why it is not settled yet
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Original papers still to be read
     confidence: shown
-    text: 'The combined evidence, −5.91 ± 0.52, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement.
   measurements:
   - id: d2
     year: 2020
     trust: not rated
-    weight: 0.5
+    weight: 1.0
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d1
     year: 1991
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
       unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are NIST ThermoML 2020 (50%) and Guthrie 1991 (50%). They
-      agree within their uncertainties. Result: −5.91 ± 0.52 kcal/mol. We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −6.12 ± 0.40 kcal/mol. We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -6.123
-    - -5.704
+    - -6.123
   references:
-    Guthrie 1991: guthrie1991distant
     Lipp 2011: lipp2011vapor
     NIST ThermoML 2020: nist2020thermoml
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

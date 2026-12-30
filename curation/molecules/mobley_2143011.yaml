@@ -124,32 +124,34 @@ determinations:
     T_K: 298.15
   dg: 1.842
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: 1.835
-  sigma: 0.281
-  method: random_effects_hk
-  birge_ratio: 0.019
-  tau: 0.0
+  value: 1.834
+  sigma: 0.25
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 1.83 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (McAuliffe 1966). They range from 1.83 to 1.84 kcal/mol. The combined value is 1.83 ± 0.28
-  kcal/mol.
+rationale: FreeSolv lists 1.83 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read in
+  the original paper (McAuliffe 1966). The combined value is 1.83 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -200,7 +202,7 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, 1.83 ± 0.28, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+    text: The combined evidence, 1.83 ± 0.25, equals FreeSolv's value, so it is kept and only its uncertainty changes.
       McAuliffe 1966 may be the original source of FreeSolv's value, so it is not independent support.
   measurements:
   - id: d2
@@ -224,13 +226,13 @@ explanation:
   - id: d5
     year: 1975
     trust: not assessed
-    weight: 0.071
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1966
     trust: good
-    weight: 0.929
+    weight: 1.0
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -238,16 +240,13 @@ explanation:
       pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
       are calculated, not measured (p1270-1275).
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are McAuliffe 1966 (93%) and Hine 1975 (7%). They agree
-      within their uncertainties. Result: 1.83 ± 0.28 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
-      one of the papers used was read.'
+    text: 'One measurement was usable, so its value is taken directly: 1.83 ± 0.25 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - 1.834
-    - 1.842
+    - 1.834
   references:
     Bordner 2002: bordner2002accurate
     Hine 1975: hine1975structural

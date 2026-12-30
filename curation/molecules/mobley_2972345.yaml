@@ -30,34 +30,61 @@ determinations:
     S_T_K: 298.15
   dg: -3.76
   sigma: 0.351
-  used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv.
-  duplicate_of: null
+  used: false
+  reason: Original papers not read; numbers taken from GuthrieSolv. Same data as the paper that was read.
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
     by: scripted read of the compilation file
     date: '2026-12-28'
     note: See the papers named in the reported value.
+  exclusion: duplicate
+- id: d2
+  source: reza2004temperature
+  via: null
+  location: Table 1, p. 539
+  method: vp_solubility
+  tier: B
+  reported: solubility 1.330e-7 mole fraction at 297.75 K; vapor pressure of the solid 0.0312 and 0.0328 Pa at 25
+    C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 0.03119
+    - 0.0328
+    P_units: Pa
+    P_T_K: 298.15
+    S: 7.36e-06
+    S_units: M
+    S_T_K: 298.15
+  dg: -3.76
+  sigma: 0.351
+  used: true
+  reason: Read in the paper. The solubility was read in the paper. The vapor pressures, by Hoyer 1958 and Nass 1995,
+    are taken from the Guthrie database; those two papers were not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/reza2004temperature.csv.
 consensus:
   value: -3.76
-  sigma: 0.451
+  sigma: 0.355
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -3.76 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first. The values found
-  so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -3.78 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Reza 2004). The combined value is -3.76 ± 0.35 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -70,26 +97,33 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Guthrie 2014
-  trail: no_experiment
+  trail: candidate
   genealogy_summary: FreeSolv cites Guthrie 2014, the SAMPL4 overview, which collected values from the literature.
-    We have not found the measurement behind it. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
+    The measurement by Reza 2004 gave nearly the same number, so FreeSolv's value may go back to it. The listed
+    uncertainty, 0.10, is a stated value.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: The combined evidence, −3.76 ± 0.35, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Reza 2004 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
+  - id: d2
+    year: 2004
+    trust: good
+    weight: 1.0
+    appraisal: The solubility of 9,10-dihydroanthracene was measured at 14 temperatures by pumping water through
+      a column coated with the solid and analyzing it on-line. The scatter is 0.5 to 3.1%. The paper gives no Henry
+      constant for this compound, so a vapor pressure from another source is needed.
   - id: d1
     year: null
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
       unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −3.76 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+    text: 'One measurement was usable, so its value is taken directly: −3.76 ± 0.35 kcal/mol. We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
@@ -97,11 +131,9 @@ explanation:
     - -3.76
   references:
     Guthrie 2014: guthrie2014sampl4
+    Hoyer 1958: hoyer1958dampfdruckmessungen
+    Reza 2004: reza2004temperature
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

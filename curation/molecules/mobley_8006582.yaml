@@ -36,142 +36,53 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hansen1993determination.csv.
 - id: d2
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: mcauliffe1966solubility
+  via: null
+  location: Table IV, p. 1272
   method: vp_solubility
   tier: B
-  reported: Hscp = 5.6E-05 mol/(m3 Pa) at 298.15 K
+  reported: solubility of the liquid = 156 +/- 9 g per 10^6 g water, 25 +/- 1.5 C; vapor pressure 42.315, 42.5502
+    kPa at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.6e-05
-    T_K: 298.15
-  dg: 1.17
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
-- id: d3
-  source: mackay1993illustrated
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 5.2E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.2e-05
-    T_K: 298.15
-  dg: 1.214
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
-- id: d4
-  source: eastcott1988environmentally
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 5.4E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.4e-05
-    T_K: 298.15
-  dg: 1.191
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
-- id: d5
-  source: hine1975structural
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 5.3E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.3e-05
-    T_K: 298.15
-  dg: 1.203
+    kind: vp_solubility
+    P:
+    - 42.315
+    - 42.5502
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.15554
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 70.135
+  dg: 1.211
   sigma: 0.35
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in the paper. The solubility was measured, with a scatter of 6%. Vapor pressure from NIST WebBook
+    Antoine fit (Williamham; Aston).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-- id: d6
-  source: mcauliffe1963solubility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 5.6E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.6e-05
-    T_K: 298.15
-  dg: 1.17
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/mcauliffe1966solubility.csv.
 consensus:
-  value: 1.129
-  sigma: 0.34
+  value: 1.126
+  sigma: 0.423
   method: random_effects_hk
-  birge_ratio: 0.214
+  birge_ratio: 0.318
   tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - A
   - B
-  n: 3
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 1.20 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
-  in the original paper (Hansen 1993). They range from 1.06 to 1.20 kcal/mol. The combined value is 1.13 ± 0.34
-  kcal/mol.
+rationale: FreeSolv lists 1.20 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Hansen 1993, McAuliffe 1966). They range from 1.06 to 1.21 kcal/mol. The combined value
+  is 1.13 ± 0.42 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -243,19 +154,14 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, 1.13 ± 0.34, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and only
-      its uncertainty changes.
+    text: The combined evidence, 1.13 ± 0.42, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes. McAuliffe 1966 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d2
-    year: 2006
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d1
     year: 1993
     trust: good
-    weight: 0.469
+    weight: 0.576
     appraisal: 'Pairs of sealed bottles received the same amount of compound but different volumes of water, and
       the constant came from the ratio of the two vapor signals, so no literature value or absolute calibration
       enters. The compounds were at least 99 mol% pure, the water was distilled, and the bottles stood for at least
@@ -263,56 +169,36 @@ explanation:
       built from only three pairs of bottles, and neither equilibrium time nor leakage was tested. Some figures
       in the tables are identical for different compounds, which suggests a possible copying error elsewhere in
       the paper, though not in the rows used here.'
-  - id: d3
-    year: 1993
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d4
-    year: 1988
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
-    year: 1975
-    trust: not assessed
-    weight: 0.265
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d6
-    year: 1963
-    trust: not assessed
-    weight: 0.265
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+  - id: d2
+    year: 1966
+    trust: good
+    weight: 0.424
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hansen 1993 (47%), Hine 1975 (26%) and McAuliffe 1963
-      (26%). They agree within their uncertainties. Result: 1.13 ± 0.34 kcal/mol. A further 0.20 was added for an
-      error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because only one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Hansen 1993 (58%) and McAuliffe 1966 (42%). They agree
+      within their uncertainties. Result: 1.13 ± 0.42 kcal/mol. We rate this result strong, because 2 of the 2 papers
+      used are rated good or better, and no single paper moves the value by more than 0.09.'
+    robustness: strong
     leave_one_out:
-    - 1.102
-    - 1.187
+    - 1.063
+    - 1.211
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
     Hansen 1993: hansen1993determination
     Hine 1975: hine1975structural
-    McAuliffe 1963: mcauliffe1963solubility
+    McAuliffe 1966: mcauliffe1966solubility
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude
   accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

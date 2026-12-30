@@ -97,14 +97,17 @@ determinations:
     T_K: 298.15
   dg: -0.225
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d5
   source: eastcott1988environmentally
   via: sander2023compilation
@@ -144,14 +147,17 @@ determinations:
     T_K: 298.15
   dg: -0.235
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d7
   source: bennaim1980solubilities
   via: sander2023compilation
@@ -166,34 +172,33 @@ determinations:
     T_K: 298.15
   dg: -1.189
   sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
-    lies far from the other measurements, and the cause is not known.'
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-  exclusion: pending
 consensus:
-  value: -0.242
-  sigma: 0.301
+  value: -0.657
+  sigma: 0.879
   method: random_effects_hk
-  birge_ratio: 0.04
-  tau: 0.0
+  birge_ratio: 2.064
+  tau: 0.581
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
   - B
-  n: 3
-decision: revised_uncertainty
+  n: 2
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -0.23 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
-  in the original paper (Ryu 1999). They range from -0.25 to -0.23 kcal/mol. The combined value is -0.24 ± 0.30
-  kcal/mol. 1 value far from the rest was set aside.
+rationale: 'FreeSolv lists -0.23 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Ryu 1999). They range from -1.19 to -0.25 kcal/mol. The combined value is -0.66 ± 0.88
+  kcal/mol. FreeSolv''s value is kept until more of the original papers are read, because the measurements disagree
+  too much (combined uncertainty above 0.6 kcal/mol). Papers to read next: Ben-Naim 1980.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -251,12 +256,12 @@ explanation:
   genealogy_summary: The trail ends at Abraham 1984 and Abraham 1988b. We found no original experiment, method or
     measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
     one, not a measured error.
-  assessment_heading: Why the value is kept
+  assessment_heading: Why it is not settled yet
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Original papers still to be read
     confidence: shown
-    text: The combined evidence, −0.24 ± 0.30, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: 'FreeSolv''s value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol). Papers to read next: Ben-Naim 1980.'
   measurements:
   - id: d2
     year: 2020
@@ -273,7 +278,7 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.644
+    weight: 0.567
     appraisal: Air was recirculated for about an hour through two columns holding different volumes of water, and
       the ratio of headspace concentrations gave the constant without literature calibration. Temperature was held
       at 25 +/- 0.1 C, solutes were above 99.8% pure and additions were weighed. The one-hour equilibration was
@@ -284,7 +289,7 @@ explanation:
   - id: d4
     year: 1992
     trust: not assessed
-    weight: 0.178
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
@@ -296,31 +301,32 @@ explanation:
   - id: d6
     year: 1984
     trust: not assessed
-    weight: 0.178
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d7
     year: 1980
     trust: not assessed
-    weight: null
+    weight: 0.433
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Ryu 1999 (64%), Mackay 1992 (18%) and Abraham 1984
-      (18%). They agree within their uncertainties. Result: −0.24 ± 0.30 kcal/mol. A further 0.20 was added for
-      an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Ryu 1999 (57%) and Ben-Naim 1980 (43%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.58 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −0.66 ± 0.88 kcal/mol. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
+      has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -0.246
-    - -0.23
+    - -1.189
+    - -0.249
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
-    Mackay 1992: mackay1992illustrated
+    Ben-Naim 1980: bennaim1980solubilities
     Park 1997: park1997water
     Rizzo 2006: rizzo2006estimation
     Ryu 1999: ryu1999rapid
@@ -333,3 +339,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'

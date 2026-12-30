@@ -99,32 +99,34 @@ determinations:
     T_K: 298.15
   dg: 1.286
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
   value: 1.285
-  sigma: 0.281
-  method: random_effects_hk
-  birge_ratio: 0.002
-  tau: 0.0
+  sigma: 0.25
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 1.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (McAuliffe 1966). They range from 1.28 to 1.29 kcal/mol. The combined value is 1.28 ± 0.28
-  kcal/mol.
+rationale: FreeSolv lists 1.16 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read in
+  the original paper (McAuliffe 1966). The combined value is 1.28 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -165,7 +167,7 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, 1.28 ± 0.28, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, 1.28 ± 0.25, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d2
@@ -183,13 +185,13 @@ explanation:
   - id: d4
     year: 1975
     trust: not assessed
-    weight: 0.071
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1966
     trust: good
-    weight: 0.929
+    weight: 1.0
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -197,20 +199,16 @@ explanation:
       pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
       are calculated, not measured (p1270-1275).
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are McAuliffe 1966 (93%) and Hine 1975 (7%). They agree
-      within their uncertainties. Result: 1.28 ± 0.28 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
-      one of the papers used was read.'
+    text: 'One measurement was usable, so its value is taken directly: 1.28 ± 0.25 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - 1.285
-    - 1.286
+    - 1.285
   references:
     Cabani 1981: cabani1981group
     Chambers 1996: chambers1996model
-    Hine 1975: hine1975structural
     McAuliffe 1966: mcauliffe1966solubility
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation

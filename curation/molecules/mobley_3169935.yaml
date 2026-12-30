@@ -124,14 +124,17 @@ determinations:
     T_K: 298.15
   dg: -4.786
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d6
   source: mackay1995illustrated
   via: sander2023compilation
@@ -171,35 +174,36 @@ determinations:
     T_K: 298.15
   dg: -5.149
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -4.763
-  sigma: 0.349
-  method: random_effects_hk
-  birge_ratio: 0.901
-  tau: 0.0
+  value: -4.485
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
-  - B
   - C
-  n: 3
+  n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.91 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
-  in the original paper (Chao 2017). They range from -5.15 to -4.49 kcal/mol. The combined value is -4.76 ± 0.35
-  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-  methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Lide 1995, Meylan 1991),
-  which repeat or derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -4.91 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Chao 2017). The combined value is -4.49 ± 0.45 kcal/mol. FreeSolv's value is kept until
+  more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999,
+  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -253,9 +257,6 @@ explanation:
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
       methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      The unread values come only from reviews, handbooks, databases or papers quoting others (Lide 1995, Meylan
-      1991), which repeat or derive numbers from other work, so the original measurements have to be identified
-      first.
   measurements:
   - id: d2
     year: 2020
@@ -266,7 +267,7 @@ explanation:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.425
+    weight: 1.0
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -288,7 +289,7 @@ explanation:
   - id: d5
     year: 1995
     trust: not assessed
-    weight: 0.288
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
@@ -300,28 +301,23 @@ explanation:
   - id: d7
     year: 1991
     trust: not assessed
-    weight: 0.288
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Chao 2017 (42%), Lide 1995 (29%) and Meylan 1991 (29%).
-      They agree within their uncertainties. Result: −4.76 ± 0.35 kcal/mol. A further 0.20 was added for an error
-      shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −4.49 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -4.968
-    - -4.607
+    - -4.485
+    - -4.485
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Altschuh 1999: altschuh1999henry
     Chao 2017: chao2017henry
     Hiatt 2013: hiatt2013determination
-    Lide 1995: lide1995handbook
-    Meylan 1991: meylan1991contribution
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     van Ruth 2001: ruth2001interactions

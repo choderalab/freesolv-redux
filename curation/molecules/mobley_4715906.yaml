@@ -121,14 +121,17 @@ determinations:
     T_K: 298.15
   dg: 1.581
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d6
   source: eastcott1988environmentally
   via: sander2023compilation
@@ -179,22 +182,23 @@ determinations:
     date: '2026-12-30'
   exclusion: duplicate
 consensus:
-  value: 1.59
-  sigma: 0.281
-  method: random_effects_hk
-  birge_ratio: 0.024
-  tau: 0.0
+  value: 1.591
+  sigma: 0.403
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - B
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 1.58 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, 1 of them read in the original paper (Dohanyosova 2004). They range from 1.58 to 1.59 kcal/mol. The combined
-  value is 1.59 ± 0.28 kcal/mol. 1 value far from the rest was set aside.
+rationale: FreeSolv lists 1.58 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Dohanyosova 2004). The combined value is 1.59 ± 0.40 kcal/mol. 1 value far
+  from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -236,7 +240,7 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, 1.59 ± 0.28, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only
+    text: The combined evidence, 1.59 ± 0.40, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only
       its uncertainty changes. Dohanyosova 2004 may be the original source of FreeSolv's value, so it is not independent
       support.
   measurements:
@@ -261,7 +265,7 @@ explanation:
   - id: d1
     year: 2004
     trust: good
-    weight: 0.929
+    weight: 1.0
     appraisal: 'The solubilities are own raw data with several replicates at nine temperatures around 298 K, a purity
       of about 99% and good temperature control. The air-water numbers also depend on a literature vapor pressure
       extrapolated downward from about 320 K, and completeness of trapping was not demonstrated in the paper. For
@@ -271,7 +275,7 @@ explanation:
   - id: d5
     year: 1991
     trust: not assessed
-    weight: 0.071
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
@@ -287,21 +291,17 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Dohanyosova 2004 (93%) and Meylan 1991 (7%). They
-      agree within their uncertainties. Result: 1.59 ± 0.28 kcal/mol. A further 0.20 was added for an error shared
-      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
-      one of the papers used was read.'
+    text: 'One measurement was usable, so its value is taken directly: 1.59 ± 0.40 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - 1.581
+    - 1.591
     - 1.591
   references:
     Abraham 1990: abraham1990thermodynamics
     Dohanyosova 2004: dohanyosova2004aqueous
     Hine 1975: hine1975structural
-    Meylan 1991: meylan1991contribution
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []

@@ -98,35 +98,35 @@ determinations:
     T_K: 298.15
   dg: -2.342
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -2.405
-  sigma: 0.634
-  method: random_effects_hk
-  birge_ratio: 0.268
-  tau: 0.0
+  value: -2.527
+  sigma: 0.596
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -2.34 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (van Ruth 2002b). They range from -2.53 to -2.34 kcal/mol. The combined value is -2.40 ±
-  0.63 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only papers read
-  use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Abraham 1984), which
-  repeat or derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -2.34 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (van Ruth 2002b). The combined value is -2.53 ± 0.60 kcal/mol. FreeSolv's value is kept
+  until more of the original papers are read, because the only papers read use methods with a known bias (Altschuh
+  1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -190,13 +190,11 @@ explanation:
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
       methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      The unread values come only from reviews, handbooks, databases or papers quoting others (Abraham 1984), which
-      repeat or derive numbers from other work, so the original measurements have to be identified first.
   measurements:
   - id: d2
     year: 2002
     trust: low
-    weight: 0.341
+    weight: 1.0
     appraisal: Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
@@ -221,21 +219,18 @@ explanation:
   - id: d4
     year: 1984
     trust: not assessed
-    weight: 0.659
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Abraham 1984 (66%) and van Ruth 2002b (34%). They
-      agree within their uncertainties. Result: −2.40 ± 0.63 kcal/mol. A further 0.20 was added for an error shared
-      by the measurements (shared vapor pressures and solubilities). Read but set aside: van Ruth 2001 (−2.56, an
-      unresolved question). We rate this result provisional, because none of the papers used has a method we rate
-      good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −2.53 ± 0.60 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
+      van Ruth 2001 (−2.56, an unresolved question). We rate this result provisional, because it rests on a single
+      paper.'
     robustness: provisional
     leave_one_out:
     - -2.527
-    - -2.342
+    - -2.527
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature

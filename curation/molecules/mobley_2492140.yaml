@@ -148,14 +148,17 @@ determinations:
     T_K: 298.15
   dg: -1.526
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d7
   source: dilling1977interphase
   via: sander2023compilation
@@ -203,10 +206,10 @@ determinations:
     date: '2026-12-30'
   exclusion: duplicate
 consensus:
-  value: -1.505
-  sigma: 0.349
+  value: -1.496
+  sigma: 0.511
   method: random_effects_hk
-  birge_ratio: 0.315
+  birge_ratio: 0.441
   tau: 0.0
   method_split: null
   floors_applied:
@@ -214,11 +217,11 @@ consensus:
   tiers:
   - B
   - C
-  n: 3
+  n: 2
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -1.23 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Hiatt
-  2013). They range from -1.59 to -1.36 kcal/mol. The combined value is -1.50 ± 0.35 kcal/mol. FreeSolv''s value
+rationale: 'FreeSolv lists -1.23 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Hiatt
+  2013). They range from -1.59 to -1.36 kcal/mol. The combined value is -1.50 ± 0.51 kcal/mol. FreeSolv''s value
   is kept until more of the original papers are read, because the only papers read use methods with a known bias
   (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers to read next: Dilling
   1977.'
@@ -260,7 +263,7 @@ explanation:
   - id: d1
     year: 2013
     trust: limited
-    weight: 0.425
+    weight: 0.596
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
@@ -282,13 +285,13 @@ explanation:
   - id: d6
     year: 1991
     trust: not assessed
-    weight: 0.288
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d7
     year: 1977
     trust: not assessed
-    weight: 0.288
+    weight: 0.404
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d8
@@ -298,23 +301,22 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hiatt 2013 (42%), Meylan 1991 (29%) and Dilling 1977
-      (29%). They agree within their uncertainties. Result: −1.50 ± 0.35 kcal/mol. A further 0.20 was added for
-      an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Hiatt 2013 (60%) and Dilling 1977 (40%). They agree
+      within their uncertainties. Result: −1.50 ± 0.51 kcal/mol. A further 0.20 was added for an error shared by
+      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
+      of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -1.564
-    - -1.443
+    - -1.589
+    - -1.359
   references:
     Altschuh 1999: altschuh1999henry
     Chao 2017: chao2017henry
     Dilling 1977: dilling1977interphase
     Geballe 2012: geballe2012sampl3
     Hiatt 2013: hiatt2013determination
-    Meylan 1991: meylan1991contribution
     Sander 2023: sander2023compilation
     van Ruth 2001: ruth2001interactions
 open_questions: []

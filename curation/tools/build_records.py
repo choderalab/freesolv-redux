@@ -368,6 +368,14 @@ def main(folder: str) -> None:
                         d["reason"] += " Same number as another entry, so taken to be the same data."
                     else:
                         first[v] = d["id"]
+        if read_any:  # a compilation repeats other work, possibly the very paper that was read, so it is not a second measurement
+            read_dg = {d["dg"]: d["id"] for d in dets if d["used"] and d["verification"]["level"] in ("primary", "transcription", "abstract")}
+            for d in dets:
+                if d["used"] and d["verification"]["level"] == "compilation" and d["source"] in SECONDARY:
+                    if d["source"] != "guthriesolv":
+                        d.update(used=False, exclusion="superseded", reason=d["reason"] + " Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come from that same measurement.")
+                    elif d["dg"] in read_dg:
+                        d.update(used=False, exclusion="duplicate", duplicate_of=read_dg[d["dg"]], reason=d["reason"] + " Same data as the paper that was read.")
         if not any(d["used"] for d in dets):
             for k, rows in groups["T"].items():
                 if k not in have:
@@ -508,6 +516,9 @@ def main(folder: str) -> None:
                 unread = sorted({d["source"] for d in used if d["verification"]["level"] == "compilation"})
                 name = lambda k: cite[k].split(",")[0].split(";")[0] + " " + "".join(ch for ch in k if ch.isdigit())[:4] + (f" ({doi_of[k]})" if doi_of.get(k) else "")
                 direct, second = [k for k in unread if k not in SECONDARY], [k for k in unread if k in SECONDARY]
+                known = [k for k in direct if k in full]; direct = [k for k in direct if k not in full]
+                if known:
+                    txt += f" {', '.join(label(k) for k in known)} {'was' if len(known) == 1 else 'were'} read, but we found no measurement of this compound there that we could use at 25 °C, so another paper is needed."
                 if direct:
                     txt += f" Papers to read next: {', '.join(label(k) for k in direct)}."
                 elif second:

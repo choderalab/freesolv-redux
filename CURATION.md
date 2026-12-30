@@ -30,6 +30,7 @@ state of the gas; using a 1 atm gas standard state would shift every value by 1.
 5. A FreeSolv value changes only if papers that were read support the change. Otherwise it is kept, and the record says why.
    - When two or more papers with sound methods were read, those papers set the value, and numbers known only from a
      compilation are kept as a cross-check. This applies whether or not the result agrees with FreeSolv.
+   - A compilation, handbook, review or paper that quotes others is never averaged with a paper that was read, because its number may come from that same paper. (Extended on 2026-12-29 from databases to all such sources. Entries in the Guthrie database name their original papers, so they are left out only when they repeat a number already read.)
    - Papers whose methods have shown consistent offsets can't justify a change alone, and have an uncertainty of at least
      0.30 kcal/mol.
    - A single value for one molecule read from an indirect method can't change a FreeSolv value.

@@ -99,14 +99,17 @@ determinations:
     T_K: 298.15
   dg: -1.402
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d5
   source: mackay1981critical
   via: sander2023compilation
@@ -143,32 +146,36 @@ determinations:
     T_K: 298.15
   dg: -2.313
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -1.768
-  sigma: 0.316
+  value: -1.691
+  sigma: 0.528
   method: random_effects_hk
-  birge_ratio: 1.046
-  tau: 0.12
+  birge_ratio: 0.74
+  tau: 0.0
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 4
+  n: 2
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -2.30 kcal/mol with a placeholder uncertainty. 4 vapor pressure/solubility values were
-  used, 1 of them read in the original paper (Kuramochi 2004). They range from -2.31 to -1.40 kcal/mol. The combined
-  value is -1.77 ± 0.32 kcal/mol. FreeSolv''s value is kept until more of the original papers are read, because
-  a change would rest on one indirect measurement. Papers to read next: Mackay 1981.'
+rationale: FreeSolv lists -2.30 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
+  used, 1 of them read in the original paper (Kuramochi 2004). They range from -1.86 to -1.47 kcal/mol. The combined
+  value is -1.69 ± 0.53 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because a
+  change would rest on one indirect measurement. Mackay 1981 was read, but we found no measurement of this compound
+  there that we could use at 25 °C, so another paper is needed.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -220,8 +227,9 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because a change would rest on
-      one indirect measurement. Papers to read next: Mackay 1981.'
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement. Mackay 1981 was read, but we found no measurement of this compound there that we could
+      use at 25 °C, so another paper is needed.
   measurements:
   - id: d2
     year: 2020
@@ -238,7 +246,7 @@ explanation:
   - id: d1
     year: 2004
     trust: good
-    weight: 0.297
+    weight: 0.565
     appraisal: 'The solubility was measured with replicates and good temperature control, though on 97% material.
       The Henry constant is only as good as the literature vapor pressure, which this paper neither measured nor
       assessed for 1,4-dibromobenzene. For this compound: For a solid, the ratio of solid vapor pressure to solubility
@@ -247,33 +255,32 @@ explanation:
   - id: d4
     year: 2000
     trust: not assessed
-    weight: 0.234
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
     year: 1981
     trust: not assessed
-    weight: 0.234
+    weight: 0.435
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
     year: 1975
     trust: not assessed
-    weight: 0.234
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Kuramochi 2004 (30%), Schuurmann 2000 (23%) and Mackay
-      1981 (23%). The measurements scatter more than their uncertainties explain, so an extra 0.12 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −1.77 ± 0.32 kcal/mol. A further 0.20 was added
-      for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because only one of the papers used was read.'
+      have not read, counts for less. The largest weights are Kuramochi 2004 (56%) and Mackay 1981 (44%). They agree
+      within their uncertainties. Result: −1.69 ± 0.53 kcal/mol. A further 0.20 was added for an error shared by
+      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
+      one of the papers used was read.'
     robustness: provisional
     leave_one_out:
-    - -1.88
-    - -1.604
+    - -1.864
+    - -1.467
   references:
     Chambers 1996: chambers1996model
     Hine 1975: hine1975structural
@@ -281,7 +288,6 @@ explanation:
     Mackay 1981: mackay1981critical
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    Schuurmann 2000: schuurmann2000prediction
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

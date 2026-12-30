@@ -101,32 +101,34 @@ determinations:
     T_K: 298.15
   dg: -9.832
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -9.487
-  sigma: 0.562
-  method: random_effects_hk
-  birge_ratio: 1.136
-  tau: 0.195
+  value: -9.25
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - A
-  - B
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -9.30 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Bone 1983). They range from -9.83 to -9.25 kcal/mol. The combined value is -9.49 ± 0.56
-  kcal/mol.
+rationale: FreeSolv lists -9.30 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Bone 1983). The combined value is -9.25 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -145,11 +147,10 @@ explanation:
     not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −9.49 ± 0.56, is 0.19 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
-      were not read differ.'
+    text: The combined evidence, −9.25 ± 0.45, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d3
     year: 2015
@@ -160,13 +161,13 @@ explanation:
   - id: d4
     year: 2014
     trust: not assessed
-    weight: 0.408
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1983
     trust: low
-    weight: 0.592
+    weight: 1.0
     appraisal: 'Radioactive tracer at nanomolar concentration is sensitive and specific, and the authors checked
       the identity of the trapped material and the absence of concentration effects. The paper gives few details
       of the vapour experiment, and its temperature is known only from a table footnote. For this compound: 25 times
@@ -183,22 +184,17 @@ explanation:
       ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bone 1983 (59%) and Compernolle 2014 (41%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.20 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −9.49 ± 0.56 kcal/mol. A further 0.20 was added for an error shared by the measurements
+    text: 'One measurement was usable, so its value is taken directly: −9.25 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
       (shared vapor pressures and solubilities). Read but set aside: Butler 1935b (−7.65, a known problem with the
-      measurement). We rate this result provisional, because none of the papers used has a method we rate good or
-      better.'
+      measurement). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -9.832
+    - -9.25
     - -9.25
   references:
     Bone 1983: bone1983solvent
     Butler 1935b: butler1935solubility
-    Compernolle 2014: compernolle2014henry
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions:
@@ -211,5 +207,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
-  that were not read differ.'
