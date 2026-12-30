@@ -10,6 +10,54 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: aprea2007esters
+  via: null
+  location: Table 2, p. 3 of the article
+  method: direct_partition
+  tier: A
+  reported: Henry constant 2.4 M/atm at 25 C, estimated error 10%
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 2.4
+    T_K: 298.15
+    rel_sigma: 0.1
+  dg: -2.413
+  sigma: 0.059
+  used: true
+  reason: Read in the paper. Dynamic stripping followed by proton-transfer-reaction mass spectrometry.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/aprea2007esters.csv.
+- id: d2
+  source: landy1995retention
+  via: null
+  location: Table 1, p. 389
+  method: direct_partition
+  tier: A
+  reported: vapor/liquid ratio of mole fractions 22.4 +/- 1.3 at 760 mmHg and 25 C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 22.4
+    T_K: 298.15
+    rel_sigma: 0.058
+  dg: -2.43
+  sigma: 0.034
+  used: true
+  reason: Read in the paper. Exponential dilution into nitrogen, at least four runs.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/landy1995retention.csv.
+- id: d3
   source: landy1996effect
   via: null
   location: Table 1
@@ -34,7 +82,7 @@ determinations:
     by: one reading (AI agent); second reading pending
     date: '2026-12-28'
     note: See extractions/landy1996effect.csv.
-- id: d2
+- id: d4
   source: ruth2001interactions
   via: null
   location: Table 1, p. 2410
@@ -60,7 +108,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
-- id: d3
+- id: d5
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -85,7 +133,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
-- id: d4
+- id: d6
   source: souchon2004liquid
   via: null
   location: Table 2, p. 43
@@ -110,7 +158,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/souchon2004liquid.csv.
-- id: d5
+- id: d7
   source: fenclova2014temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -125,7 +173,7 @@ determinations:
   dg: -2.533
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -134,31 +182,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: pending
-- id: d6
-  source: aprea2007esters
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.4E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.024
-    T_K: 298.15
-  dg: -2.421
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: pending
-- id: d7
+- id: d8
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -184,46 +208,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: pending
-- id: d8
-  source: landy1995retention
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.4E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.024
-    T_K: 298.15
-  dg: -2.421
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: pending
 consensus:
-  value: -2.569
-  sigma: 0.216
+  value: -2.485
+  sigma: 0.132
   method: random_effects_hk
-  birge_ratio: 0.288
+  birge_ratio: 0.355
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 4
+  n: 6
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.49 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
-  in the original paper (Landy 1996, van Ruth 2001, van Ruth 2002b, Souchon 2004). They range from -2.73 to -2.46
-  kcal/mol. The combined value is -2.57 ± 0.22 kcal/mol.
+rationale: FreeSolv lists -2.49 kcal/mol with a placeholder uncertainty. 6 measurements were used, 6 of them read
+  in the original paper (Aprea 2007, Landy 1995, Landy 1996, van Ruth 2001, van Ruth 2002b, Souchon 2004). They
+  range from -2.73 to -2.41 kcal/mol. The combined value is -2.48 ± 0.13 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -299,84 +299,83 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −2.57 ± 0.22, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −2.48 ± 0.13, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
-  - id: d5
+  - id: d7
     year: 2014
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d6
+  - id: d1
     year: 2007
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d4
+    trust: not rated
+    weight: 0.283
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d6
     year: 2004
     trust: low
-    weight: 0.291
+    weight: 0.126
     appraisal: 'The air-water partition coefficient was found by static headspace analysis at 25 C with different
       ratios of gas to liquid, a method that needs no external calibration (p42-43). Purity is stated (p41). Nothing
       else can be checked: the paper gives no vial volumes, equilibration time, concentration, number of repeats
       or uncertainty, because the values only support a membrane extraction study. The number is therefore plausible
       by method but has no stated error.'
-  - id: d3
+  - id: d5
     year: 2002
     trust: low
-    weight: 0.104
+    weight: 0.045
     appraisal: Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
       the liquid concentration was corrected for what had moved into the gas. The measurement is 12 C above 25 C,
       with no other temperature from which to correct it.
-  - id: d7
+  - id: d8
     year: 2002
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d4
     year: 2001
     trust: limited
-    weight: 0.279
+    weight: 0.121
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
       Equilibration was only 6 min, justified by preliminary tests that are not shown. Purity and losses are not
       discussed. The measurement was made at 37 C only, so it gives no 25 C value without a temperature coefficient
       from elsewhere.
-  - id: d1
+  - id: d3
     year: 1996
     trust: low
-    weight: 0.327
+    weight: 0.142
     appraisal: 'A direct measurement with moderate stated precision, made as the reference for a study of emulsions.
       The paper omits purity, the method used for each value, the number of runs and tests of bubble equilibrium,
       so systematic error for the poorly soluble ethyl hexanoate cannot be excluded. For this compound: Do not take
       the 1.33e-3 ''water'' entry of Table 2: that is a two-phase triolein-water system.'
-  - id: d8
+  - id: d2
     year: 1995
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: not rated
+    weight: 0.283
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Landy 1996 (33%), Souchon 2004 (29%) and van Ruth
-      2001 (28%). They agree within their uncertainties. Result: −2.57 ± 0.22 kcal/mol. As a check that played no
-      part in the value, 4 direct measurements that we have seen only in compilations have a median of −2.48. We
-      rate this result provisional, because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Aprea 2007 (28%), Landy 1995 (28%) and Landy 1996
+      (14%). They agree within their uncertainties. Result: −2.48 ± 0.13 kcal/mol. We rate this result provisional,
+      because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -2.615
-    - -2.539
+    - -2.514
+    - -2.463
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
+    Aprea 2007: aprea2007esters
     Hine 1975: hine1975structural
+    Landy 1995: landy1995retention
     Landy 1996: landy1996effect
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation

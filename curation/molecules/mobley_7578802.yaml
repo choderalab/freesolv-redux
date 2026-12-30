@@ -87,6 +87,31 @@ determinations:
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
 - id: d4
+  source: moore1995determination
+  via: null
+  location: Table I, p. 1187
+  method: direct_partition
+  tier: A
+  reported: dimensionless H = 0.0217 at 20 C in seawater of salinity 30.4
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0217
+    T_K: 293.15
+    dlnH_dinvT_K: 5200.0
+  dg: -2.103
+  sigma: 0.15
+  used: false
+  reason: Not used. Measured in seawater, which lowers the solubility. The paper has no value for pure water.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/moore1995determination.csv.
+  exclusion: physical
+- id: d5
   source: tse1992infinite
   via: null
   location: Table I, p. 2020
@@ -111,7 +136,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/tse1992infinite.csv.
-- id: d5
+- id: d6
   source: warner1980henry
   via: null
   location: Table 3, p. 11
@@ -135,7 +160,7 @@ determinations:
     by: one reading (AI agent); second reading pending
     date: '2026-12-28'
     note: See extractions/warner1980henry.csv.
-- id: d6
+- id: d7
   source: ooki2011determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -158,7 +183,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: physical
-- id: d7
+- id: d8
   source: ruizbevia2010determining
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -182,7 +207,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: pending
-- id: d8
+- id: d9
   source: zhang2002partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -208,29 +233,6 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: pending
-- id: d9
-  source: moore1995determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.5E-02 mol/(m3 Pa) at 298.15 K, temperature slope 4300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.015
-    T_K: 298.15
-  dg: -2.142
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Not used: measured in seawater.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: physical
 - id: d10
   source: khalfaoui1994phase
   via: sander2023compilation
@@ -449,19 +451,19 @@ explanation:
       older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
       temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
       most volatile, the most water-soluble and the highest-boiling compounds (p908).
-  - id: d6
+  - id: d7
     year: 2011
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d7
+  - id: d8
     year: 2010
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d8
+  - id: d9
     year: 2002
     trust: not assessed
     weight: null
@@ -483,12 +485,11 @@ explanation:
       the dimensionless constant is below about 0.1 (p87). The vials stood for only 30 min without mixing, and this
       time was tested at 60 C, not at 25 C (p85-86). The water was bottled mineral water, and neither purity nor
       losses were checked (p82). The scatter of individual compounds is not tabulated.
-  - id: d9
+  - id: d4
     year: 1995
-    trust: not assessed
+    trust: not rated
     weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d10
     year: 1994
     trust: not assessed
@@ -501,7 +502,7 @@ explanation:
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 1992
     trust: limited
     weight: 0.025
@@ -523,7 +524,7 @@ explanation:
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d5
+  - id: d6
     year: 1980
     trust: high
     weight: 0.454
@@ -534,10 +535,10 @@ explanation:
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Hovorka 1997 (45%), Warner 1980 (45%) and Hiatt 2013
       (4%). They agree within their uncertainties. Result: −2.25 ± 0.08 kcal/mol. The uncertainty was raised to
-      our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played no
-      part in the value, 6 direct measurements that we have seen only in compilations have a median of −2.26. We
-      rate this result strong, because 2 of the 5 papers used are rated good or better, and no single paper moves
-      the value by more than 0.02.'
+      our minimum of 0.08, because errors shared by several papers can''t be ruled out. Read but set aside: Moore
+      1995 (−2.10, a known problem with the measurement). As a check that played no part in the value, 6 direct
+      measurements that we have seen only in compilations have a median of −2.26. We rate this result strong, because
+      2 of the 5 papers used are rated good or better, and no single paper moves the value by more than 0.02.'
     robustness: strong
     leave_one_out:
     - -2.27
@@ -549,6 +550,7 @@ explanation:
     Hovorka 1997: hovorka1997determination
     Kondoh 1997: kondoh1997optimization
     Mackay 1979: mackay1979determination
+    Moore 1995: moore1995determination
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Tse 1992: tse1992infinite

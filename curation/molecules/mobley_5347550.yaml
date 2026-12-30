@@ -11,29 +11,56 @@ freesolv:
 determinations:
 - id: d1
   source: lerman1983osmolarity
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 556
   method: direct_partition
   tier: A
-  reported: Hscp = 1.7E-03 mol/(m3 Pa) at 310.15 K
+  reported: liquid/gas partition coefficient 4.51 at 37 C, the intercept for distilled water
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0017
+    form: Kwa_cc
+    value: 4.51
     T_K: 310.15
     dlnH_dinvT_K: 4100.0
-  dg: -1.167
+  dg: -1.184
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Guthrie's
-    database; corrected with the median of 3 listed temperature slopes (4100 K).
+  reason: Read in the paper. Vial equilibration and gas chromatography at eight salt or sugar concentrations, extrapolated
+    to pure water. Corrected from 37 to 25 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/lerman1983osmolarity.csv.
 - id: d2
+  source: stoelting1972effects
+  via: null
+  location: Table 1, p. 504
+  method: direct_partition
+  tier: A
+  reported: water/gas partition coefficient 4.65 +/- 0.19 at 37 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 4.65
+    T_K: 310.15
+    rel_sigma: 0.0409
+    dlnH_dinvT_K: 4100.0
+  dg: -1.202
+  sigma: 0.025
+  used: true
+  reason: Read in the paper. Equilibration in flasks, extraction and gas chromatography. Sander 2023 lists the 37
+    C value as if it were at 25 C. Corrected from 37 to 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/stoelting1972effects.csv.
+- id: d3
   source: smith1981solubility
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -47,53 +74,32 @@ determinations:
     T_K: 298.15
   dg: -1.169
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d3
-  source: stoelting1972effects
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.8E-03 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0018
-    T_K: 298.15
-  dg: -0.886
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
+  exclusion: pending
 consensus:
-  value: -1.074
-  sigma: 0.191
+  value: -1.194
+  sigma: 0.306
   method: random_effects_hk
-  birge_ratio: 0.651
+  birge_ratio: 0.054
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -1.12 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
-  read in the original paper. They range from -1.17 to -0.89 kcal/mol. The combined value is -1.07 ± 0.19 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Lerman 1983, Smith 1981, Stoelting
-  1972. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -1.12 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Lerman 1983, Stoelting 1972). They range from -1.20 to -1.18 kcal/mol. The combined value
+  is -1.19 ± 0.31 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -153,48 +159,45 @@ explanation:
   origin_gap:
     status: not_found
     note: We have not found where this number was measured, so there is no method or set of conditions to check.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Lerman 1983, Smith 1981,
-      Stoelting 1972. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −1.19 ± 0.31, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d1
     year: 1983
+    trust: not rated
+    weight: 0.444
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d3
+    year: 1981
     trust: not assessed
-    weight: 0.333
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d2
-    year: 1981
-    trust: not assessed
-    weight: 0.333
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
     year: 1972
-    trust: not assessed
-    weight: 0.333
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: not rated
+    weight: 0.556
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Lerman 1983 (33%), Smith 1981 (33%) and Stoelting
-      1972 (33%). They agree within their uncertainties. Result: −1.07 ± 0.19 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Stoelting 1972 (56%) and Lerman 1983 (44%). They agree
+      within their uncertainties. Result: −1.19 ± 0.31 kcal/mol. We rate this result provisional, because none of
+      the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -1.168
-    - -1.026
+    - -1.202
+    - -1.184
   references:
     Abraham 1985: abraham1985solubility
     Abraham 1990: abraham1990thermodynamics
     Lerman 1983: lerman1983osmolarity
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    Smith 1981: smith1981solubility
     Stoelting 1972: stoelting1972effects
 open_questions: []
 provenance:

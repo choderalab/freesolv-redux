@@ -10,12 +10,14 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: papers behind the proposed changes
 
 Every unread paper behind a proposed new value: first those that FreeSolv's own number comes from, then those that give a
-value used in the new average. 5 papers, generated from the records on 2026-12-29.
+value used in the new average. 7 papers, generated from the records on 2026-12-29.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
 | Jordan 1954. Jordan, T. E. Vapor Pressure of Organic Compounds. Interscience Publishers: New York, 1954; 266 pp. LCCN 52011414; OCLC 543188. | Origin of FreeSolv's number: 1,2-dichlorobenzene, 1,3-dichlorobenzene, 1,4-dichlorobenzene | none; a library request may be needed |
 | Abraham 1972. Abraham, M. H. Substitution at saturated carbon. Part XIV. Solvent effects on the free energies of ions, ion-pairs, non-electrolytes, and transition states in some SN and SE reactions. J. Chem. Soc., Perkin Trans. 2 1972, 1343. | Origin of FreeSolv's number: 2-chloro-2-methyl-propane | 10.1039/P29720001343 |
+| Abraham 1984. Abraham, M. H. Thermodynamics of solution of homologous series of solutes in water. J. Chem. Soc., Faraday Trans. 1 1984, 80, 153-181. | Origin of FreeSolv's number: ethyl hexanoate | 10.1039/F19848000153 |
+| Abraham 1988b. Abraham, M. H.; Matteoli, E. The temperature variation of the hydrophobic effect. Journal of the Chemical Society, Faraday Transactions 1: Physical Chemistry in Condensed Phases 1988, 84, 1985. | Origin of FreeSolv's number: ethyl hexanoate | 10.1039/f19888401985 |
 | Mash 1980. Mash, C. J.; Pemberton, R. C. National Physical Laboratory Report Chem 111. Teddington, UK, July 1980. | Origin of FreeSolv's number: formaldehyde | none; a library request may be needed |
 | Parmelee 1953. Parmelee, H. M. Water solubility of Freon refrigerants. Part I. Refrigerating Engineering 1953, 61, 1341. | Origin of FreeSolv's number: chloro-difluoro-methane | none; a library request may be needed |
 | Timmermans 1960. Timmermans, J. The Physico-Chemical Constants of Binary Systems in Concentrated Solutions, vol. 4. Interscience Publishers: New York, 1960. LCCN 59008839; OCLC 544463 (four-volume set, 1959-1960). | Origin of FreeSolv's number: acetonitrile | none; a library request may be needed |
