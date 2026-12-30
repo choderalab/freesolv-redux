@@ -109,7 +109,7 @@ SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or 
     "shiu1988physical", "burkhard1985henry", "compernolle2014henry", "lide1995handbook", "abraham1984thermodynamics",
     "abraham1994hydrogen", "paasivirta2009environmentally", "govers1998partition", "yaws2003solubility",
     "plyasunov2001semiempirical", "schuurmann2000prediction", "irmann1965einfache", "sacan2005physico", "guthriesolv",
-    "dilling1977interphase", "wauchope1992pesticide", "khan1980pesticides", "gunther1968reported", "spencer1976literature", "kidd1991agrochemicals", "merck1996index", "mackay1997handbook", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
+    "dilling1977interphase", "wauchope1992pesticide", "siebers1996airborne", "khan1980pesticides", "gunther1968reported", "spencer1976literature", "kidd1991agrochemicals", "merck1996index", "mackay1997handbook", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
 }
 
 DATABASES = {"hsdb2015substances", "mackay2006handbook", "mackay1993illustrated", "mackay1995illustrated", "eastcott1988environmentally"}  # collections of numbers from elsewhere, not measurements
@@ -432,7 +432,7 @@ def main(folder: str) -> None:
             elif not pv:
                 unsupported = "the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed"
             elif rec["decision"].startswith("revised_") and cv["sigma"] > 0.6:
-                unsupported = "the measurements disagree too much (combined uncertainty above 0.6 kcal/mol)"
+                unsupported = ("the measurements disagree too much (combined uncertainty above 0.6 kcal/mol)" if cv["n"] > 1 else "the one usable measurement is too uncertain (above 0.6 kcal/mol)")
             elif rec["decision"] in ("revised_value", "revised_within_uncertainty"):
                 delta, own = cv["value"] - fsv, sum(pv) / len(pv) - fsv
                 used_now = [d for d in dets if d["used"]]
