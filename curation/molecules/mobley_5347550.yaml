@@ -85,10 +85,10 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -1.194
-  sigma: 0.306
+  value: -1.192
+  sigma: 0.218
   method: random_effects_hk
-  birge_ratio: 0.054
+  birge_ratio: 0.075
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -99,7 +99,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -1.12 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Lerman 1983, Stoelting 1972). They range from -1.20 to -1.18 kcal/mol. The combined value
-  is -1.19 ± 0.31 kcal/mol.
+  is -1.19 ± 0.22 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -163,14 +163,18 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −1.19 ± 0.31, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −1.19 ± 0.22, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d1
     year: 1983
-    trust: not rated
-    weight: 0.444
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.565
+    appraisal: 'Each compound was measured in both gas and water after a 2 h equilibration that was shown to be
+      long enough, with 6 or 7 samples in distilled water. No literature value enters the result. Purity is not
+      stated. All data are at 37 °C, so a value at 25 °C needs a temperature correction from another source. For
+      this compound: 4.51 is the intercept of the fitted line (p. 556); the direct reading in distilled water is
+      4.33 ± 0.5, 6 samples (p. 557), the largest scatter of the four compounds.'
   - id: d3
     year: 1981
     trust: not assessed
@@ -179,16 +183,21 @@ explanation:
       conditions are unchecked.
   - id: d2
     year: 1972
-    trust: not rated
-    weight: 0.556
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: limited
+    weight: 0.435
+    appraisal: 'Anesthetic vapor was equilibrated with distilled water at 37 C for at least two and a half hours,
+      and both phases were then measured against standards. Six to eight determinations agree within about 4%, and
+      standards prepared in water offset incomplete extraction. Purity is not stated, equilibrium was assumed rather
+      than tested, and glycerin used on seals and gas syringes could have taken up some vapor. Water was measured
+      only at 37 C. For this compound: Eight determinations. Equilibrated for 240 min, twice as long as the others
+      (p503-504).'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Stoelting 1972 (56%) and Lerman 1983 (44%). They agree
-      within their uncertainties. Result: −1.19 ± 0.31 kcal/mol. We rate this result provisional, because none of
-      the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Lerman 1983 (56%) and Stoelting 1972 (44%). They agree
+      within their uncertainties. Result: −1.19 ± 0.22 kcal/mol. We rate this result moderate, because 1 of the
+      2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.01.'
+    robustness: moderate
     leave_one_out:
     - -1.202
     - -1.184

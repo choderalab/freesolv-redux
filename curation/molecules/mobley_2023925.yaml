@@ -58,10 +58,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
 consensus:
-  value: -0.101
-  sigma: 0.325
+  value: -0.099
+  sigma: 0.246
   method: random_effects_hk
-  birge_ratio: 0.014
+  birge_ratio: 0.017
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -71,7 +71,7 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists 0.10 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Lerman 1983). They range from -0.10 to -0.10 kcal/mol. The combined value is -0.10 ± 0.33
+  in the original paper (Lerman 1983). They range from -0.10 to -0.10 kcal/mol. The combined value is -0.10 ± 0.25
   kcal/mol.
 explanation:
   genealogy:
@@ -136,26 +136,30 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −0.10 ± 0.33, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −0.10 ± 0.25, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d1
     year: 1983
-    trust: not rated
-    weight: 0.5
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.714
+    appraisal: 'Each compound was measured in both gas and water after a 2 h equilibration that was shown to be
+      long enough, with 6 or 7 samples in distilled water. No literature value enters the result. Purity is not
+      stated. All data are at 37 °C, so a value at 25 °C needs a temperature correction from another source. For
+      this compound: 0.617 is the intercept of the fitted line (p. 556); the direct reading in distilled water is
+      0.626 ± 0.05, 7 samples (p. 557).'
   - id: d2
     year: 1981
     trust: not assessed
-    weight: 0.5
+    weight: 0.286
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Lerman 1983 (50%) and Smith 1981 (50%). They agree
-      within their uncertainties. Result: −0.10 ± 0.33 kcal/mol. We rate this result provisional, because none of
-      the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Lerman 1983 (71%) and Smith 1981 (29%). They agree
+      within their uncertainties. Result: −0.10 ± 0.25 kcal/mol. We rate this result provisional, because only one
+      of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - -0.103

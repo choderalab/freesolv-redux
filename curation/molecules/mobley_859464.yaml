@@ -63,10 +63,10 @@ determinations:
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 consensus:
-  value: -2.434
-  sigma: 0.531
+  value: -2.419
+  sigma: 0.498
   method: random_effects_hk
-  birge_ratio: 0.431
+  birge_ratio: 0.457
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -78,7 +78,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -2.36 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Kaneko 1994, NIST ThermoML 2020). They range from -2.56 to -2.31 kcal/mol. The combined
-  value is -2.43 ± 0.53 kcal/mol.
+  value is -2.42 ± 0.50 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -224,26 +224,30 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −2.43 ± 0.53, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −2.42 ± 0.50, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d2
     year: 2020
     trust: not rated
-    weight: 0.514
+    weight: 0.452
     appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d1
     year: 1994
-    trust: not rated
-    weight: 0.486
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.548
+    appraisal: Water and air from the same sealed vial were injected into one gas chromatograph, so the partition
+      coefficient is a simple ratio that needs no standards. Compounds were over 99% pure, each was measured five
+      times, and methanol gave the same result at three concentrations and three liquid volumes. All values are
+      at 37 C. Vapor lost by condensing or sticking in the gas syringe was not tested; this would make the partition
+      coefficient too high, most of all for alcohols, whose vapor is very dilute.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are NIST ThermoML 2020 (51%) and Kaneko 1994 (49%). They
-      agree within their uncertainties. Result: −2.43 ± 0.53 kcal/mol. We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Kaneko 1994 (55%) and NIST ThermoML 2020 (45%). They
+      agree within their uncertainties. Result: −2.42 ± 0.50 kcal/mol. We rate this result moderate, because 1 of
+      the 2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.14.'
+    robustness: moderate
     leave_one_out:
     - -2.555
     - -2.306

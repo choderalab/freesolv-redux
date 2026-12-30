@@ -83,21 +83,21 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ioffe1984preparation.csv.
 consensus:
-  value: -2.777
-  sigma: 0.121
+  value: -2.722
+  sigma: 0.085
   method: random_effects_hk
-  birge_ratio: 0.601
+  birge_ratio: 0.85
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 3
-decision: revised_uncertainty
+decision: revised_within_uncertainty
 flags: []
 rationale: FreeSolv lists -2.83 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
   in the original paper (Aprea 2007, Buttery 1969, Ioffe 1984). They range from -2.83 to -2.67 kcal/mol. The combined
-  value is -2.78 ± 0.12 kcal/mol.
+  value is -2.72 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -173,28 +173,46 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Buttery 1969. The listed uncertainty, 0.60, is
     FreeSolv''s placeholder for a missing one, not a measured error.'
-  assessment_heading: Why the value is kept
+  cause: Small refinement; no clear error found
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Small refinement; no clear error found
     confidence: shown
-    text: The combined evidence, −2.78 ± 0.12, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes. Buttery 1969 may be the original source of FreeSolv's value, so it is not independent
-      support.
+    text: FreeSolv's −2.83 goes back through Cabani 1981 and Abraham 1990 to a real gas-water measurement, Buttery
+      1969, which gives −2.83. We found no mistake in it. Two later measurements at 25 °C, Ioffe 1984 and Aprea
+      2007, agree with each other at −2.67, and move the average to −2.72. The change is about 0.1 kcal/mol.
+  - kind: The newer measurements shift it slightly
+    confidence: shown
+    text: '2 of the 3 measurements used are more positive than FreeSolv''s −2.83, and the combined value differs
+      by 0.11 kcal/mol. All of them are newer than the 1969 source of FreeSolv''s number. Methods: Aprea 2007, gas
+      stripping from a small cell (140 mm x 6.2 mm), decline of the headspace signal followed by proton transfer
+      mass spectrometry; Ioffe 1984, two methods. We trust Aprea 2007 and Ioffe 1984 most: each reports dilute solutions,
+      repeat measurements and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d1
     year: 2007
-    trust: not rated
-    weight: 0.167
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.333
+    appraisal: 'Gas was bubbled through solutions in distilled water at 25 °C and the decay of the headspace signal
+      gave the constant directly, with no calibration. At least three replicates agreed within 1 to 7%, and the
+      authors estimate a total error of 10%. The main weakness is that the gas was assumed to leave saturated: the
+      cell was only 14 cm long, the flow was fast (200 cm3/min) and no test at another flow or depth is reported.
+      Unsaturated gas would make the compounds look more soluble than they are. For this compound: Coefficient of
+      variation 5% (p119).'
   - id: d3
     year: 1984
-    trust: not rated
-    weight: 0.167
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.333
+    appraisal: The constants come from ratios of peak areas in repeated extractions, so no literature value or detector
+      calibration is needed. Scatter is 1 to 4% over wide concentration ranges, and n-butyl acetate gave 87 and
+      86 at 25 °C by two different methods. The continuous extraction method is described in another paper, sample
+      purity is not given in numbers, and only about 30 minutes of shaking was allowed. Several values were measured
+      at 15 or 20 °C and must be corrected to 25 °C.
   - id: d2
     year: 1969
     trust: good
-    weight: 0.667
+    weight: 0.333
     appraisal: Vapor and solution samples from a Teflon bottle at 25 C were injected alternately into the same gas
       chromatograph, so the ratio of peak areas gives the partition coefficient without any calibration (p386).
       Each value averages 4 to 10 determinations, with standard deviations of about 2 to 15% for most compounds
@@ -204,19 +222,19 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Buttery 1969 (67%), Aprea 2007 (17%) and Ioffe 1984
-      (17%). They agree within their uncertainties. Result: −2.78 ± 0.12 kcal/mol. We rate this result moderate,
-      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.11.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Aprea 2007 (33%), Ioffe 1984 (33%) and Buttery 1969
+      (33%). They agree within their uncertainties. Result: −2.72 ± 0.09 kcal/mol. We rate this result strong, because
+      3 of the 3 papers used are rated good or better, and no single paper moves the value by more than 0.05.'
+    robustness: strong
     leave_one_out:
-    - -2.799
+    - -2.751
     - -2.667
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
     Aprea 2007: aprea2007esters
     Buttery 1969: buttery1969food
+    Cabani 1981: cabani1981group
     Ioffe 1984: ioffe1984preparation
     Rizzo 2006: rizzo2006estimation
 open_questions: []

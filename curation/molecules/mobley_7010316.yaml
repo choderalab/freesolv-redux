@@ -91,10 +91,10 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hovorka2002determination.csv.
 consensus:
-  value: -5.26
-  sigma: 0.25
+  value: -5.301
+  sigma: 0.226
   method: random_effects_hk
-  birge_ratio: 0.634
+  birge_ratio: 0.732
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -106,7 +106,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -5.46 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
   in the original paper (Altschuh 1999, Chao 2017, Hovorka 2002). They range from -5.49 to -5.11 kcal/mol. The combined
-  value is -5.26 ± 0.25 kcal/mol.
+  value is -5.30 ± 0.23 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -160,14 +160,14 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −5.26 ± 0.25, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −5.30 ± 0.23, is 0.16 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
       were not read differ.'
   measurements:
   - id: d2
     year: 2017
     trust: limited
-    weight: 0.326
+    weight: 0.267
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -176,13 +176,19 @@ explanation:
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
   - id: d3
     year: 2002
-    trust: not rated
-    weight: 0.348
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: high
+    weight: 0.466
+    appraisal: 'Each compound was measured by the technique judged best for it: slow distillation at 50-80 C, gas
+      stripping, or headspace analysis at 20-30 C. Temperature was held to about 0.02 K in the headspace cell, solutions
+      were dilute, analyses were repeated 5 to 10 times, and most Henry constants carry a 1-6% standard deviation.
+      Headspace Henry constants also contain the error of a literature vapor pressure. Several compounds were measured
+      only at 50 C or above, so their 25 C values rest on measured heats of solution and heat capacities, and no
+      equilibration test is reported. For this compound: Measured only at 50 and 60 C, with errors of 3.5% and 2.5%
+      (p141). No purity figure (p137). The 25 C value comes from a fit that includes literature values (p154).'
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.326
+    weight: 0.267
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -192,12 +198,13 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hovorka 2002 (35%), Chao 2017 (33%) and Altschuh 1999
-      (33%). They agree within their uncertainties. Result: −5.26 ± 0.25 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Hovorka 2002 (47%), Chao 2017 (27%) and Altschuh 1999
+      (27%). They agree within their uncertainties. Result: −5.30 ± 0.23 kcal/mol. We rate this result moderate,
+      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.16.'
+    robustness: moderate
     leave_one_out:
-    - -5.332
+    - -5.371
     - -5.136
   references:
     Abraham 1990: abraham1990thermodynamics

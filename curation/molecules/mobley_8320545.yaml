@@ -56,10 +56,10 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
 consensus:
-  value: -3.593
-  sigma: 0.325
+  value: -3.652
+  sigma: 0.236
   method: random_effects_hk
-  birge_ratio: 0.716
+  birge_ratio: 0.868
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -70,7 +70,7 @@ decision: revised_uncertainty
 flags:
 - ionizable
 rationale: FreeSolv lists -3.71 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Benes 1999). They range from -3.72 to -3.47 kcal/mol. The combined value is -3.59 ± 0.33
+  in the original paper (Benes 1999). They range from -3.72 to -3.47 kcal/mol. The combined value is -3.65 ± 0.24
   kcal/mol.
 explanation:
   genealogy:
@@ -186,29 +186,33 @@ explanation:
       for it are collections of data, or we have not been able to check them.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −3.59 ± 0.33, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
-      were not read differ.'
+    text: The combined evidence, −3.65 ± 0.24, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d1
     year: 1999
-    trust: not rated
-    weight: 0.5
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: high
+    weight: 0.735
+    appraisal: 'Nitrogen was passed through a very dilute solution held to 0.02 C, and the constant was obtained
+      from how fast the solute left, with the gas flow known to 0.3%. No calibration is needed and small corrections
+      were estimated at under 1%. The number of repeat runs is not stated, and the equilibrium test is left to an
+      earlier paper. There is no measurement at 25 C, but it lies midway between the 20 C and 30 C points. For this
+      compound: The value at 25 C is an interpolation between 20 and 30 C; purity stated only as over 97% (p1097,
+      1100).'
   - id: d2
     year: 1979
     trust: not assessed
-    weight: 0.5
+    weight: 0.265
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Benes 1999 (50%) and Friant 1979 (50%). They agree
-      within their uncertainties. Result: −3.59 ± 0.33 kcal/mol. We rate this result provisional, because none of
-      the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Benes 1999 (74%) and Friant 1979 (26%). They agree
+      within their uncertainties. Result: −3.65 ± 0.24 kcal/mol. We rate this result provisional, because only one
+      of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - -3.719
@@ -229,5 +233,3 @@ open_questions:
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
-  that were not read differ.'

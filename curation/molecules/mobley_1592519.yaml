@@ -83,10 +83,10 @@ determinations:
     date: '2026-12-28'
     note: See extractions/landy1996effect.csv.
 consensus:
-  value: -1.984
-  sigma: 0.187
+  value: -2.028
+  sigma: 0.12
   method: random_effects_hk
-  birge_ratio: 0.514
+  birge_ratio: 0.766
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -97,7 +97,7 @@ decision: revised_within_uncertainty
 flags: []
 rationale: FreeSolv lists -2.23 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
   in the original paper (Aprea 2007, Landy 1995, Landy 1996). They range from -2.09 to -1.86 kcal/mol. The combined
-  value is -1.98 ± 0.19 kcal/mol.
+  value is -2.03 ± 0.12 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -173,39 +173,52 @@ explanation:
       but repetition in later compilations is not independent support.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 3 measurements used are more positive than FreeSolv''s −2.23, and the combined value differs by 0.25
-      kcal/mol. All of them are newer than the 1984 source of FreeSolv''s number. Methods: Landy 1996, headspace
-      gas chromatography or exponential dilution by nitrogen stripping, coupled to GC-FID, of 20 mL solutions at
-      25 °C. None of the methods used is rated good, so being newer does not by itself make them right.'
+    text: 'All 3 measurements used are more positive than FreeSolv''s −2.23, and the combined value differs by 0.20
+      kcal/mol. All of them are newer than the 1984 source of FreeSolv''s number. Methods: Aprea 2007, gas stripping
+      from a small cell (140 mm x 6.2 mm), decline of the headspace signal followed by proton transfer mass spectrometry;
+      Landy 1996, headspace gas chromatography or exponential dilution by nitrogen stripping, coupled to GC-FID,
+      of 20 mL solutions at 25 °C; Landy 1995, nitrogen bubbled through a dilute solution, and the fall of the gas
+      chromatography peak followed with time. We trust Aprea 2007 most: it reports solute purity, dilute solutions,
+      repeat measurements and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d1
     year: 2007
-    trust: not rated
-    weight: 0.4
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.662
+    appraisal: 'Gas was bubbled through solutions in distilled water at 25 °C and the decay of the headspace signal
+      gave the constant directly, with no calibration. At least three replicates agreed within 1 to 7%, and the
+      authors estimate a total error of 10%. The main weakness is that the gas was assumed to leave saturated: the
+      cell was only 14 cm long, the flow was fast (200 cm3/min) and no test at another flow or depth is reported.
+      Unsaturated gas would make the compounds look more soluble than they are. For this compound: Coefficient of
+      variation 6%, the largest among the compounds of interest (p119).'
   - id: d3
     year: 1996
     trust: low
-    weight: 0.2
+    weight: 0.083
     appraisal: 'A direct measurement with moderate stated precision, made as the reference for a study of emulsions.
       The paper omits purity, the method used for each value, the number of runs and tests of bubble equilibrium,
       so systematic error for the poorly soluble ethyl hexanoate cannot be excluded. For this compound: At up to
       5000 ppm the solubility could be exceeded; the paper says only that amounts followed solubility.'
   - id: d2
     year: 1995
-    trust: not rated
-    weight: 0.4
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: limited
+    weight: 0.255
+    appraisal: 'The partition coefficient comes from the rate at which nitrogen carries the ester out of 20 mL of
+      water, so no calibration is needed. At least four runs agree within 6 to 8%. The authors do not show that
+      the gas was saturated when it left the liquid, and unsaturated gas would make the ester look less volatile
+      than it is. Purity and the starting concentration of each ester are not given. For this compound: The most
+      volatile of the three from water, so it would be affected most if the gas was not saturated.'
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Aprea 2007 (40%), Landy 1995 (40%) and Landy 1996
-      (20%). They agree within their uncertainties. Result: −1.98 ± 0.19 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Aprea 2007 (66%), Landy 1995 (26%) and Landy 1996
+      (8%). They agree within their uncertainties. Result: −2.03 ± 0.12 kcal/mol. We rate this result moderate,
+      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.13.'
+    robustness: moderate
     leave_one_out:
-    - -2.064
-    - -1.911
+    - -2.084
+    - -1.899
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature

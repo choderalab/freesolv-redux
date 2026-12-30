@@ -138,10 +138,10 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -0.177
-  sigma: 0.123
+  value: -0.193
+  sigma: 0.108
   method: random_effects_hk
-  birge_ratio: 0.328
+  birge_ratio: 0.429
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -152,7 +152,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -0.11 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
   in the original paper (Guitart 1989, Lerman 1983, Stoelting 1972). They range from -0.26 to -0.15 kcal/mol. The
-  combined value is -0.18 ± 0.12 kcal/mol.
+  combined value is -0.19 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -216,21 +216,25 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −0.18 ± 0.12, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −0.19 ± 0.11, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d1
     year: 1989
     trust: good
-    weight: 0.69
+    weight: 0.531
     appraisal: The method is absolute, needs no calibration, and reports leaks, dead volumes and eight replicates
       for each compound. Volumes were read from syringe marks and the reproducibility is poor for very insoluble
       hydrocarbons and for K near 300, and all values are at 37 °C only.
   - id: d2
     year: 1983
-    trust: not rated
-    weight: 0.138
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.265
+    appraisal: 'Each compound was measured in both gas and water after a 2 h equilibration that was shown to be
+      long enough, with 6 or 7 samples in distilled water. No literature value enters the result. Purity is not
+      stated. All data are at 37 °C, so a value at 25 °C needs a temperature correction from another source. For
+      this compound: 0.880 is the intercept of the fitted line (p. 556); the direct reading in distilled water is
+      0.859 ± 0.02, 7 samples (p. 557).'
   - id: d4
     year: 1981
     trust: not assessed
@@ -239,9 +243,13 @@ explanation:
       conditions are unchecked.
   - id: d3
     year: 1972
-    trust: not rated
-    weight: 0.172
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: limited
+    weight: 0.204
+    appraisal: 'Anesthetic vapor was equilibrated with distilled water at 37 C for at least two and a half hours,
+      and both phases were then measured against standards. Six to eight determinations agree within about 4%, and
+      standards prepared in water offset incomplete extraction. Purity is not stated, equilibrium was assumed rather
+      than tested, and glycerin used on seals and gas syringes could have taken up some vapor. Water was measured
+      only at 37 C. For this compound: Six determinations (p504).'
   - id: d5
     year: 1966
     trust: not assessed
@@ -251,14 +259,14 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Guitart 1989 (69%), Stoelting 1972 (17%) and Lerman
-      1983 (14%). They agree within their uncertainties. Result: −0.18 ± 0.12 kcal/mol. We rate this result moderate,
-      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.06.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Guitart 1989 (53%), Lerman 1983 (26%) and Stoelting
+      1972 (20%). They agree within their uncertainties. Result: −0.19 ± 0.11 kcal/mol. We rate this result strong,
+      because 2 of the 3 papers used are rated good or better, and no single paper moves the value by more than
+      0.05.'
+    robustness: strong
     leave_one_out:
-    - -0.239
-    - -0.163
+    - -0.244
+    - -0.169
   references:
     Abraham 1985: abraham1985solubility
     Abraham 1990: abraham1990thermodynamics

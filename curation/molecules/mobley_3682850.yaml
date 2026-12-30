@@ -65,11 +65,11 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hovorka2002determination.csv.
 consensus:
-  value: -4.552
-  sigma: 0.184
+  value: -4.613
+  sigma: 0.168
   method: random_effects_hk
-  birge_ratio: 0.732
-  tau: 0.0
+  birge_ratio: 1.22
+  tau: 0.074
   method_split: null
   floors_applied: []
   tiers:
@@ -79,7 +79,7 @@ decision: revised_within_uncertainty
 flags: []
 rationale: FreeSolv lists -4.91 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Hawthorne 1985, Hovorka 2002). They range from -4.70 to -4.51 kcal/mol. The combined value
-  is -4.55 ± 0.18 kcal/mol.
+  is -4.61 ± 0.17 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -152,21 +152,29 @@ explanation:
       but repetition in later compilations is not independent support.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more positive than FreeSolv''s −4.91, and the combined value differs by 0.36
-      kcal/mol. All of them are newer than the 1969 source of FreeSolv''s number. Methods: Hawthorne 1985, gas stripping
-      of a 30 mL, 28 cm water column, loss from water followed by purge-and-trap GC. We trust Hawthorne 1985 most:
-      it reports a controlled temperature, a check that equilibrium was reached, dilute solutions and a calibration
-      that doesn''t rely on other Henry constants. The others carry more doubt.'
+    text: 'Both measurements used are more positive than FreeSolv''s −4.91, and the combined value differs by 0.30
+      kcal/mol. All of them are newer than the 1969 source of FreeSolv''s number. Methods: Hovorka 2002, rayleigh
+      distillation (50-80 C), inert gas stripping and circulating headspace GC (20-30 C), one method per compound
+      and temperature; Hawthorne 1985, gas stripping of a 30 mL, 28 cm water column, loss from water followed by
+      purge-and-trap GC. We trust Hovorka 2002 and Hawthorne 1985 most: each reports a controlled temperature, dilute
+      solutions and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d2
     year: 2002
-    trust: not rated
-    weight: 0.2
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: high
+    weight: 0.537
+    appraisal: 'Each compound was measured by the technique judged best for it: slow distillation at 50-80 C, gas
+      stripping, or headspace analysis at 20-30 C. Temperature was held to about 0.02 K in the headspace cell, solutions
+      were dilute, analyses were repeated 5 to 10 times, and most Henry constants carry a 1-6% standard deviation.
+      Headspace Henry constants also contain the error of a literature vapor pressure. Several compounds were measured
+      only at 50 C or above, so their 25 C values rest on measured heats of solution and heat capacities, and no
+      equilibration test is reported. For this compound: The 25 C activity coefficient is not a measurement: it
+      is extrapolated from 60-80 C with heats of solution and one heat capacity (p145, 150). No activity coefficient
+      from another laboratory was used (p155).'
   - id: d1
     year: 1985
     trust: good
-    weight: 0.8
+    weight: 0.463
     appraisal: 'Air was bubbled through a 28 cm column of distilled water held at 25 +/- 0.1 C, and the constant
       came from how fast the compound disappeared from the water, so no literature value is needed. Two air flows
       gave nearly the same result, which supports equilibrium between the bubbles and the water. Each slope used
@@ -178,10 +186,11 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hawthorne 1985 (80%) and Hovorka 2002 (20%). They
-      agree within their uncertainties. Result: −4.55 ± 0.18 kcal/mol. We rate this result moderate, because 1 of
-      the 2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.15.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Hovorka 2002 (54%) and Hawthorne 1985 (46%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.07 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −4.61 ± 0.17 kcal/mol. We rate this result strong, because 2 of the 2 papers
+      used are rated good or better, and no single paper moves the value by more than 0.10.'
+    robustness: strong
     leave_one_out:
     - -4.698
     - -4.515

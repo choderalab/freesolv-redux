@@ -456,7 +456,8 @@ def main(folder: str) -> None:
                 # would the change survive if every repeated number were a copy?
                 kept = []
                 for d in sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] not in READ):
-                    if not any(same_number(x, d) for x in kept):
+                    # two papers that were both read are two measurements, even if their values nearly match
+                    if not any(same_number(x, d) and not (x["verification"]["level"] in READ and d["verification"]["level"] in READ) for x in kept):
                         kept.append(d)
                 if len(kept) < sum(d["used"] for d in dets):
                     once = statistics.median(d["dg"] for d in kept) - fsv

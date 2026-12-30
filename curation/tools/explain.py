@@ -378,7 +378,7 @@ def inputs_trail(steps: list[dict]) -> list[dict]:
     for q in ("solubility", "vapor pressure"):
         xs = [x for x in steps if q in x.get("input_for", "")]
         if xs:
-            by = {e: [x for x in xs if x["evidence"] == e] for e in ("measured", "compiled", "unknown")}
+            by = {e: [x for x in xs if x["evidence"] == e] for e in ("measured", "likely", "compiled", "unknown")}
             out.append(dict(quantity=q, reached=bool(by["measured"]), **by))
     return out
 
@@ -391,11 +391,15 @@ def inputs_words(steps: list[dict]) -> str:
     one = lambda xs: join([name(x["sources"][0]) for x in xs])  # noqa: E731
     say = []
     for t in ts:
-        q, m, c, u = t["quantity"], t["measured"], t["compiled"], t["unknown"]
+        q, m, p, c, u = t["quantity"], t["measured"], t["likely"], t["compiled"], t["unknown"]
         if m:
             read = [x for x in m if x["basis"] != "cited"]
             s = f"The {q} was measured by {one(m)}" + (", which we read" if len(read) == len(m) else ", which we have not read" if not read else f"; we read {one(read)}") + "."
-            if c or u:
+            if p + c + u:
+                s += f" {one(p + c + u)} {'is' if len(p + c + u) == 1 else 'are'} also cited for it."
+        elif p:
+            s = f"The {q} was probably measured by {one(p)}, but we have not read {'it' if len(p) == 1 else 'them'}, so the method is unchecked."
+            if c + u:
                 s += f" {one(c + u)} {'is' if len(c + u) == 1 else 'are'} also cited for it."
         else:
             s = f"For the {q}, the cited work{'s are' if len(c + u) > 1 else ' is'} {one(c + u)}. "
@@ -443,9 +447,10 @@ def origin_gap(steps: list[dict], trail: str) -> dict | None:
     last = [x for x in steps if x["link"] != "parallel"][-1]
     ts = inputs_trail(steps)
     if ts and trail == "inputs":
-        lost = [t["quantity"] for t in ts if not t["reached"]]
+        lost = [t["quantity"] for t in ts if not t["reached"] and not t["likely"]]
         if not lost:
-            return None
+            likely = [name(x["sources"][0]) for t in ts if not t["reached"] for x in t["likely"]]
+            return dict(status="not_confirmed", note=f"The trail leads to {join(likely)}, but we could not read {'it' if len(likely) == 1 else 'them'}, so the method and conditions are unchecked.") if likely else None
         return dict(status="not_found", note=f"The original measurement of the {join(lost)} has not been identified: the works cited for it are collections of data, or we have not been able to check them.")
     if last["kind"] == "inputs" and not last.get("dead_end"):
         return None  # the sources of the inputs are named

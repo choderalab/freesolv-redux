@@ -212,7 +212,7 @@ determinations:
   exclusion: pending
 consensus:
   value: -4.336
-  sigma: 0.45
+  sigma: 0.502
   method: single
   birge_ratio: null
   tau: null
@@ -225,8 +225,9 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: FreeSolv lists -3.37 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
-  paper (Podoll 1986). The combined value is -4.34 ± 0.45 kcal/mol. 1 value far from the rest was set aside. FreeSolv's
-  value is kept until more of the original papers are read, because a change would rest on one indirect measurement.
+  paper (Podoll 1986). The combined value is -4.34 ± 0.50 kcal/mol. 1 value far from the rest was set aside. FreeSolv's
+  value is kept until more of the original papers are read, because a change would rest on one measurement whose
+  method has the lowest trust rating.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -250,7 +251,7 @@ explanation:
   - kind: Original papers still to be read
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
-      indirect measurement.
+      measurement whose method has the lowest trust rating.
   measurements:
   - id: d2
     year: 2020
@@ -290,9 +291,15 @@ explanation:
       conditions are unchecked.
   - id: d1
     year: 1986
-    trust: not rated
+    trust: low
     weight: 1.0
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    appraisal: 'Nitrogen was passed over the labeled solid for two days and the trapped radioactivity gave the vapor
+      pressure. Five runs agreed within about 10%, and changing the flow made no difference, so the gas was saturated.
+      Purity of the labeled compound is not given, which matters because any more volatile labeled impurity would
+      be counted too. The solubility was not measured here, so half of the Henry constant rests on another paper.
+      For this compound: Only the vapor pressure was measured here. The solubility is quoted from Marple 1986 as
+      about 19.3 parts per trillion, with no uncertainty or temperature given (p490). Both quantities are extremely
+      small, so contamination or suspended particles could matter.'
   - id: d8
     year: 1985
     trust: not assessed
@@ -300,7 +307,7 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −4.34 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −4.34 ± 0.50 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
@@ -319,4 +326,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'
+decision_override: 'FreeSolv''s value is kept: a change would rest on one measurement whose method has the lowest
+  trust rating.'

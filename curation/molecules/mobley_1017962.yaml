@@ -58,11 +58,11 @@ determinations:
     date: '2026-12-28'
     note: See extractions/buttery1969food.csv.
 consensus:
-  value: -2.445
-  sigma: 0.184
+  value: -2.381
+  sigma: 0.196
   method: random_effects_hk
-  birge_ratio: 0.852
-  tau: 0.0
+  birge_ratio: 1.347
+  tau: 0.101
   method_split: null
   floors_applied: []
   tiers:
@@ -72,7 +72,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -2.49 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Aprea 2007, Buttery 1969). They range from -2.49 to -2.27 kcal/mol. The combined value
-  is -2.44 ± 0.18 kcal/mol.
+  is -2.38 ± 0.20 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -150,21 +150,25 @@ explanation:
     FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −2.44 ± 0.18, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes. Buttery 1969 may be the original source of FreeSolv's value, so it is not independent
-      support.
+    text: 'The combined evidence, −2.38 ± 0.20, is 0.11 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
+      Buttery 1969 may be the original source of FreeSolv''s value, so it is not independent support.'
   measurements:
   - id: d1
     year: 2007
-    trust: not rated
-    weight: 0.2
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.5
+    appraisal: 'Gas was bubbled through solutions in distilled water at 25 °C and the decay of the headspace signal
+      gave the constant directly, with no calibration. At least three replicates agreed within 1 to 7%, and the
+      authors estimate a total error of 10%. The main weakness is that the gas was assumed to leave saturated: the
+      cell was only 14 cm long, the flow was fast (200 cm3/min) and no test at another flow or depth is reported.
+      Unsaturated gas would make the compounds look more soluble than they are.'
   - id: d2
     year: 1969
     trust: good
-    weight: 0.8
+    weight: 0.5
     appraisal: Vapor and solution samples from a Teflon bottle at 25 C were injected alternately into the same gas
       chromatograph, so the ratio of peak areas gives the partition coefficient without any calibration (p386).
       Each value averages 4 to 10 determinations, with standard deviations of about 2 to 15% for most compounds
@@ -174,9 +178,10 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Buttery 1969 (80%) and Aprea 2007 (20%). They agree
-      within their uncertainties. Result: −2.44 ± 0.18 kcal/mol. We rate this result moderate, because 1 of the
-      2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.17.'
+      have not read, counts for less. The largest weights are Aprea 2007 (50%) and Buttery 1969 (50%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.10 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −2.38 ± 0.20 kcal/mol. We rate this result moderate, because 2 of the 2 papers
+      used are rated good or better, and leaving out one paper moves the value by up to 0.11.'
     robustness: moderate
     leave_one_out:
     - -2.488
@@ -191,3 +196,4 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

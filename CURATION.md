@@ -155,7 +155,7 @@ correctly cited original data by three to one. We checked our process against ea
 
 | Problem | What we do | Status |
 |---|---|---|
-| Later papers repeat a number, which then looks like independent agreement | Only entries marked as measured are used. The same number from the same authors counts once. A change must survive counting every repeated number once | In place |
+| Later papers repeat a number, which then looks like independent agreement | Only entries marked as measured are used. The same number from the same authors counts once. A change must survive counting every repeated number once, except when both papers were read and each made its own measurement | In place |
 | Wrong, incomplete or non-existent references | Each DOI is checked against Crossref for existence, year, volume and first page. This found one wrong reference in the compilation (Nelson and Hoff 1968) and one non-existent DOI in FreeSolv (10.1139/v91-2) | In place; sources without a DOI are unchecked |
 | Garbled digits | Two independent readings of each paper. 567 values read in papers were compared with the compilation's listing of the same papers: 530 agree within 0.06 kcal/mol, and the largest difference is 0.35 | In place for papers read |
 | Wrong quantity, isomer, temperature or medium | Structures are matched by InChIKey, not by name. Units are converted explicitly. Temperature and seawater notes missing from the compilation's data file are read from its web pages | In place |

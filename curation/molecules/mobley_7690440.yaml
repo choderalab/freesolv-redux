@@ -254,13 +254,14 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -1.706
-  sigma: 0.088
+  value: -1.671
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.645
+  birge_ratio: 0.775
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
   n: 5
@@ -268,7 +269,7 @@ decision: revised_within_uncertainty
 flags: []
 rationale: FreeSolv lists -1.83 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
   in the original paper (Bruneel 2016, Pollien 2003, Przyjazny 1983, Schuhfried 2011, Souchon 2004). They range
-  from -1.87 to -1.58 kcal/mol. The combined value is -1.71 ± 0.09 kcal/mol.
+  from -1.87 to -1.58 kcal/mol. The combined value is -1.67 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -324,18 +325,20 @@ explanation:
       gives −1.87 as we convert it. We found no mistake in it. Four later measurements at 25 °C, by Pollien 2003,
       Souchon 2004, Schuhfried 2011 and Bruneel 2016, are slightly less negative, −1.58 to −1.76, and move the average
       to about −1.7.
-  - kind: The newer measurements shift it slightly
+  - kind: Newer measurements disagree with it
     confidence: shown
     text: '4 of the 5 measurements used are more positive than FreeSolv''s −1.83, and the combined value differs
-      by 0.12 kcal/mol. All of them are newer than the 1983 source of FreeSolv''s number. Methods: Bruneel 2016,
-      dynamic absorption; Souchon 2004, static headspace, phase ratio variation. We trust Bruneel 2016 most: it
-      reports a check that equilibrium was reached, a check for losses, dilute solutions, repeat measurements and
-      a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+      by 0.16 kcal/mol. All of them are newer than the 1983 source of FreeSolv''s number. Methods: Bruneel 2016,
+      dynamic absorption; Schuhfried 2011, inert gas stripping of 120 mL solution with proton-transfer-reaction
+      mass spectrometry; Souchon 2004, static headspace, phase ratio variation; Pollien 2003, inert gas stripping
+      of 100 mL solution with proton-transfer-reaction mass spectrometry. We trust Bruneel 2016 and Schuhfried 2011
+      most: each reports dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry
+      constants. The others carry more doubt.'
   measurements:
   - id: d1
     year: 2016
     trust: good
-    weight: 0.474
+    weight: 0.334
     appraisal: Nitrogen carrying a constant trace of the compound was bubbled through 20 mL of deionised water at
       25 C until the outlet concentration matched the inlet, and the amount absorbed gave the partition coefficient
       (p546-548). The method is absolute, does not need each bubble to reach equilibrium, was corrected with a blank
@@ -345,9 +348,12 @@ explanation:
       to about 9% (my estimate).
   - id: d4
     year: 2011
-    trust: not rated
-    weight: 0.118
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.334
+    appraisal: Nitrogen was bubbled through very dilute solutions at 25 C and the constant came from how fast the
+      vapor signal fell, with a separately calibrated gas flow, so no literature value enters. Purity is given for
+      every compound, and three to five independent runs agree within 3-11%. The temperature tolerance is not stated.
+      The equilibrium check was made for diethyl sulfide only and its result is not shown.
   - id: d6
     year: 2007
     trust: not assessed
@@ -363,7 +369,7 @@ explanation:
   - id: d5
     year: 2004
     trust: low
-    weight: 0.053
+    weight: 0.037
     appraisal: 'The air-water partition coefficient was found by static headspace analysis at 25 C with different
       ratios of gas to liquid, a method that needs no external calibration (p42-43). Purity is stated (p41). Nothing
       else can be checked: the paper gives no vial volumes, equilibration time, concentration, number of repeats
@@ -371,9 +377,14 @@ explanation:
       by method but has no stated error.'
   - id: d2
     year: 2003
-    trust: not rated
-    weight: 0.118
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: limited
+    weight: 0.128
+    appraisal: 'Air was bubbled through a dilute solution at 25 C and the constant was obtained from how fast the
+      vapor signal fell, so no calibration or literature value enters. Compound purity, temperature tolerance, flow
+      calibration and the concentrations in water are not reported. The equilibrium test was done in an earlier
+      paper with a different gas disperser. Most compounds have three or four determinations, but dimethyl sulfide
+      has only one. For this compound: The standard deviation is printed as 0.0%, which reflects rounding rather
+      than real precision; triplicate or quadruplicate runs (p74).'
   - id: d8
     year: 2000
     trust: not assessed
@@ -383,7 +394,7 @@ explanation:
   - id: d3
     year: 1983
     trust: good
-    weight: 0.237
+    weight: 0.167
     appraisal: Sulfur compounds in water were equilibrated for 90 min at 25, 35, 45 and 70 C, within 0.1 C, and
       the vapor was analyzed against injections of the stock solution (p250-252). Only glass and Teflon touched
       the solutions, and results at 0.1, 1 and 10 ppm mostly agree (p250, 255). The scatter is about 5% on average,
@@ -405,15 +416,16 @@ explanation:
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bruneel 2016 (47%), Przyjazny 1983 (24%) and Schuhfried
-      2011 (12%). They agree within their uncertainties. Result: −1.71 ± 0.09 kcal/mol. As a check that played no
-      part in the value, 5 direct measurements that we have seen only in compilations have a median of −1.79. We
-      rate this result strong, because 2 of the 5 papers used are rated good or better, and no single paper moves
-      the value by more than 0.05.'
+      have not read, counts for less. The largest weights are Bruneel 2016 (33%), Schuhfried 2011 (33%) and Przyjazny
+      1983 (17%). They agree within their uncertainties. Result: −1.67 ± 0.08 kcal/mol. The uncertainty was raised
+      to our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played
+      no part in the value, 5 direct measurements that we have seen only in compilations have a median of −1.79.
+      We rate this result strong, because 3 of the 5 papers used are rated good or better, and no single paper moves
+      the value by more than 0.04.'
     robustness: strong
     leave_one_out:
-    - -1.733
-    - -1.656
+    - -1.715
+    - -1.631
   references:
     Abraham 1990: abraham1990thermodynamics
     Bruneel 2016: bruneel2016liquid

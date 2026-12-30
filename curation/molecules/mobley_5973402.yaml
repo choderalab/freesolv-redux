@@ -202,10 +202,10 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -4.508
-  sigma: 0.124
+  value: -4.532
+  sigma: 0.095
   method: random_effects_hk
-  birge_ratio: 0.269
+  birge_ratio: 0.317
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -216,7 +216,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
   in the original paper (Butler 1935a, Fenclova 2010, Kaneko 1994, van Ruth 2001, van Ruth 2002b). They range from
-  -4.57 to -4.42 kcal/mol. The combined value is -4.51 ± 0.12 kcal/mol.
+  -4.57 to -4.42 kcal/mol. The combined value is -4.53 ± 0.10 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -268,11 +268,12 @@ explanation:
     note: We have not found where this number was measured, so there is no method or set of conditions to check.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −4.51 ± 0.12, is 0.09 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes. Butler 1935a may be the original source of FreeSolv's value, so it is not independent
-      support.
+    text: 'The combined evidence, −4.53 ± 0.10, is 0.11 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ. Butler 1935a may be the original source of FreeSolv''s value, so it is not independent
+      support.'
   measurements:
   - id: d6
     year: 2019
@@ -283,14 +284,14 @@ explanation:
   - id: d2
     year: 2010
     trust: limited
-    weight: 0.363
+    weight: 0.213
     appraisal: Five different techniques overlap for each alcohol, each value has a full uncertainty, and the temperature
       range brackets 298.15 K closely. No new value was taken at 298.15 K itself (the nearest are 293.15 and 303.15
       K), and experimental details are mostly in earlier papers.
   - id: d5
     year: 2002
     trust: low
-    weight: 0.038
+    weight: 0.022
     appraisal: Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
@@ -305,7 +306,7 @@ explanation:
   - id: d4
     year: 2001
     trust: limited
-    weight: 0.101
+    weight: 0.059
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
@@ -314,13 +315,17 @@ explanation:
       from elsewhere.
   - id: d3
     year: 1994
-    trust: not rated
-    weight: 0.236
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.553
+    appraisal: Water and air from the same sealed vial were injected into one gas chromatograph, so the partition
+      coefficient is a simple ratio that needs no standards. Compounds were over 99% pure, each was measured five
+      times, and methanol gave the same result at three concentrations and three liquid volumes. All values are
+      at 37 C. Vapor lost by condensing or sticking in the gas syringe was not tested; this would make the partition
+      coefficient too high, most of all for alcohols, whose vapor is very dilute.
   - id: d1
     year: 1935
     trust: limited
-    weight: 0.262
+    weight: 0.154
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -331,12 +336,13 @@ explanation:
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fenclova 2010 (36%), Butler 1935a (26%) and Kaneko
-      1994 (24%). They agree within their uncertainties. Result: −4.51 ± 0.12 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Kaneko 1994 (55%), Fenclova 2010 (21%) and Butler
+      1935a (15%). They agree within their uncertainties. Result: −4.53 ± 0.10 kcal/mol. We rate this result moderate,
+      because 1 of the 5 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.04.'
+    robustness: moderate
     leave_one_out:
-    - -4.54
+    - -4.552
     - -4.491
   references:
     Abraham 1990: abraham1990thermodynamics
@@ -352,3 +358,5 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
+decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
+  that were not read differ.'

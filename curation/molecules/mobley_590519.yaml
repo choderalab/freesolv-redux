@@ -84,11 +84,11 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -1.506
-  sigma: 0.291
+  value: -1.449
+  sigma: 0.297
   method: random_effects_hk
-  birge_ratio: 1.19
-  tau: 0.125
+  birge_ratio: 1.683
+  tau: 0.185
   method_split: null
   floors_applied: []
   tiers:
@@ -98,7 +98,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -1.64 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Przyjazny 1983, Schuhfried 2011). They range from -1.63 to -1.30 kcal/mol. The combined
-  value is -1.51 ± 0.29 kcal/mol.
+  value is -1.45 ± 0.30 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -158,19 +158,22 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −1.51 ± 0.29, is 0.13 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −1.45 ± 0.30, is 0.19 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
       Przyjazny 1983 may be the original source of FreeSolv''s value, so it is not independent support.'
   measurements:
   - id: d2
     year: 2011
-    trust: not rated
-    weight: 0.382
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: good
+    weight: 0.559
+    appraisal: Nitrogen was bubbled through very dilute solutions at 25 C and the constant came from how fast the
+      vapor signal fell, with a separately calibrated gas flow, so no literature value enters. Purity is given for
+      every compound, and three to five independent runs agree within 3-11%. The temperature tolerance is not stated.
+      The equilibrium check was made for diethyl sulfide only and its result is not shown.
   - id: d1
     year: 1983
     trust: good
-    weight: 0.618
+    weight: 0.441
     appraisal: Sulfur compounds in water were equilibrated for 90 min at 25, 35, 45 and 70 C, within 0.1 C, and
       the vapor was analyzed against injections of the stock solution (p250-252). Only glass and Teflon touched
       the solutions, and results at 0.1, 1 and 10 ppm mostly agree (p250, 255). The scatter is about 5% on average,
@@ -186,11 +189,11 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Przyjazny 1983 (62%) and Schuhfried 2011 (38%). The
-      measurements scatter more than their uncertainties explain, so an extra 0.12 kcal/mol was allowed for each
-      and the final uncertainty is wider. Result: −1.51 ± 0.29 kcal/mol. We rate this result provisional, because
-      leaving out one paper moves the value by up to 0.20.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Schuhfried 2011 (56%) and Przyjazny 1983 (44%). The
+      measurements scatter more than their uncertainties explain, so an extra 0.18 kcal/mol was allowed for each
+      and the final uncertainty is wider. Result: −1.45 ± 0.30 kcal/mol. We rate this result moderate, because 2
+      of the 2 papers used are rated good or better, and leaving out one paper moves the value by up to 0.18.'
+    robustness: moderate
     leave_one_out:
     - -1.631
     - -1.305

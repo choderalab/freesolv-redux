@@ -42,7 +42,7 @@ determinations:
     note: See extractions/guthrie1992methyl.csv.
 consensus:
   value: -6.239
-  sigma: 0.455
+  sigma: 0.507
   method: single
   birge_ratio: null
   tau: null
@@ -55,8 +55,9 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: FreeSolv lists -6.88 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  1 of them read in the original paper (Guthrie 1992). The combined value is -6.24 ± 0.46 kcal/mol. FreeSolv's value
-  is kept until more of the original papers are read, because a change would rest on one indirect measurement.
+  1 of them read in the original paper (Guthrie 1992). The combined value is -6.24 ± 0.51 kcal/mol. FreeSolv's value
+  is kept until more of the original papers are read, because a change would rest on one measurement whose method
+  has the lowest trust rating.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -80,15 +81,21 @@ explanation:
   - kind: Original papers still to be read
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
-      indirect measurement.
+      measurement whose method has the lowest trust rating.
   measurements:
   - id: d1
     year: 1992
-    trust: not rated
+    trust: low
     weight: 1.0
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    appraisal: 'Saturated solutions stood for 11 days at 25 °C, were centrifuged and were read by UV absorbance,
+      which is a sound basic method. No replicates, errors or test of equilibrium are reported. The vapor pressures
+      were not measured: they come from boiling points far above 25 °C and from heats of vaporization and fusion
+      that are themselves largely estimated. A measured vapor pressure should replace them wherever one exists.
+      For this compound: The paper''s own vapor pressure rests on an estimated boiling point (p. 1675). The printed
+      free energy, -4.98, does not follow from the printed solubility and vapor pressure, which give -5.09 kcal/mol
+      (p. 1678).'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −6.24 ± 0.46 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −6.24 ± 0.51 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
@@ -106,4 +113,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'
+decision_override: 'FreeSolv''s value is kept: a change would rest on one measurement whose method has the lowest
+  trust rating.'
