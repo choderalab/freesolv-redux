@@ -7,10 +7,12 @@
 Values come only from the records in curation/molecules. A record is used when it is settled, every paper behind a new value
 was read, and every number used was read twice. Calculated values, structures, compound IDs and field names never change.
 expt_h and expt_s are left alone: they come from their own source, and expt_s uses a 1 atm gas standard state.
+A molecule whose value rests on no identifiable measurement moves to withdrawn.txt and withdrawn.json (rule in completeness.py).
 Each run starts from the v0.52 values in curation/baseline, so running it again gives the same result.
 """
 import argparse
 import collections
+import copy
 import csv
 import datetime
 import json
@@ -23,11 +25,12 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 CUR = REPO / "curation"
 sys.path.insert(0, str(CUR / "tools"))
-from completeness import VALUE, waiting_for  # noqa: E402
+from completeness import VALUE, origin_class, waiting_for  # noqa: E402
 from freesolv_io import BASELINE_JSON, BASELINE_TXT, FIELDS  # noqa: E402
 
 LOG, REPORT = CUR / "REVISIONS.jsonl", CUR / "REVISIONS.md"
 PLACEHOLDER = "Experimental uncertainty not presently available"
+LOW = "Low confidence: the source of the experimental value is known but could not be obtained, see curation/molecules."
 CHANGED = ("expt", "d_expt", "expt_reference", "notes")
 
 
@@ -71,9 +74,20 @@ def main():
     base = json.loads(BASELINE_JSON.read_text())
     with open(CUR / "sources.csv", newline="") as f:
         src = {r["key"]: r for r in csv.DictReader(f)}
-    changes, count = {}, collections.Counter()
+    changes, withdrawn, count = {}, {}, collections.Counter()
     for mid in base:
         rec = yaml.load((CUR / f"molecules/{mid}.yaml").read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        kind = origin_class(rec)
+        if kind == "no_measurement":
+            withdrawn[mid] = rec
+            count["withdrawn: no measurement identified"] += 1
+            continue
+        if kind == "not_obtainable":
+            new = {k: base[mid][k] for k in CHANGED}
+            new["notes"] = new["notes"] + [LOW]
+            changes[mid] = (new, [], rec)
+            count["value kept, source not obtainable"] += 1
+            continue
         why = waiting_for(rec)
         if why:
             count["waiting: " + why] += 1
@@ -94,18 +108,32 @@ def main():
         with open(path, "rb") as f:
             pickles[path] = (pickle.load(f, encoding="latin1"), protocol)
     for data in [db] + [d for d, _ in pickles.values()]:
+        for mid in base:
+            data.setdefault(mid, copy.deepcopy(base[mid]))  # one that was withdrawn earlier
         for mid, e in data.items():
             e.update({k: base[mid][k] for k in CHANGED})
             if mid in changes:
                 e.update(changes[mid][0])
+    reason = {m: " ".join(p["text"] for p in r["explanation"]["shortcomings"]) for m, r in withdrawn.items()}
+    out = {m: dict(db[m], withdrawn_reason=reason[m]) for m in withdrawn}
+    (REPO / "withdrawn.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    for data in [db] + [d for p, (d, _) in pickles.items() if p.name == "database.pickle"]:  # primary-data.pickle keeps every compound
+        for mid in withdrawn:
+            del data[mid]
     (REPO / "database.json").write_text(json.dumps(db))
     for path, (data, protocol) in pickles.items():
         with open(path, "wb") as f:
             pickle.dump(data, f, protocol=protocol)
-    lines = []
+    lines, gone = [], []
     for line in BASELINE_TXT.read_text().splitlines():
         mid = line.split(";")[0].strip()
-        lines.append(text_line(line, changes[mid][0]) if mid in changes else line)
+        if mid in withdrawn:
+            gone.append(text_line(line, {k: base[mid][k] for k in CHANGED} | {"notes": base[mid]["notes"] + [reason[mid]]}))
+        else:
+            lines.append(text_line(line, changes[mid][0]) if mid in changes else line)
+    head = ["# Compounds taken out of database.txt because no measurement could be identified behind the experimental value.",
+            "# Same fields as database.txt. The experimental values below are the v0.52 ones and should not be used as measurements; the reason is in the notes."]
+    (REPO / "withdrawn.txt").write_text("\n".join(head + gone) + "\n")
     (REPO / "database.txt").write_text("\n".join(lines) + "\n")
 
     # log: one entry each time what is written for a molecule changes
@@ -115,21 +143,22 @@ def main():
     state = lambda e: {k: e[k] for k in ("expt", "d_expt", "expt_reference")}  # noqa: E731
     for mid in base:
         old = last[mid]["new"] if mid in last else state(base[mid])
-        new = state(changes[mid][0]) if mid in changes else state(base[mid])
+        new = dict.fromkeys(("expt", "d_expt", "expt_reference")) if mid in withdrawn else state(changes[mid][0]) if mid in changes else state(base[mid])
         if new != old:
-            rec = changes[mid][2] if mid in changes else None
+            rec = withdrawn.get(mid) or (changes[mid][2] if mid in changes else None)
             log.append(dict(time_utc=now, mobley_id=mid, iupac=base[mid]["iupac"], old=old, new=new,
-                            decision=rec["decision"] if rec else "withdrawn", rationale=rec["rationale"] if rec else "The record is no longer settled, so the v0.52 value was restored.",
+                            decision="withdrawn" if mid in withdrawn else rec["decision"] if rec else "restored", rationale=reason[mid] if mid in withdrawn else rec["rationale"] if rec else "The record is no longer settled, so the v0.52 value was restored.",
                             citations=[src[k]["citation"] for k in dict.fromkeys(d["source"] for d in rec["determinations"] if d["used"])] if rec else []))
     LOG.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in log))
     out = ["# Revisions to the experimental values", "", "Generated by `scripts/update_experimental.py` from `REVISIONS.jsonl`. Values in kcal/mol, times in UTC.", "",
            "| Time | Compound | ID | Old | New | Rationale |", "|---|---|---|---|---|---|"]
+    val = lambda x: "withdrawn" if x["expt"] is None else f"{x['expt']:.2f} ± {x['d_expt']:.2f}"  # noqa: E731
     for e in reversed(log):
         o, n = e["old"], e["new"]
         text = e["rationale"].replace("|", "/").replace("\n", " ")
-        out.append(f"| {e['time_utc']} | {e['iupac']} | {e['mobley_id']} | {o['expt']:.2f} ± {o['d_expt']:.2f} | {n['expt']:.2f} ± {n['d_expt']:.2f} | {text} Sources: {' / '.join(e['citations']) or 'none'} |")
+        out.append(f"| {e['time_utc']} | {e['iupac']} | {e['mobley_id']} | {val(o)} | {val(n)} | {text} Sources: {' / '.join(e['citations']) or 'none'} |")
     REPORT.write_text("\n".join(out) + "\n")
-    print(f"Files updated. {len(changes)} molecules differ from v0.52.")
+    print(f"Files updated. {len(changes)} molecules differ from v0.52, {len(withdrawn)} withdrawn.")
 
 
 if __name__ == "__main__":

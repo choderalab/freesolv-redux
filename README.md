@@ -49,6 +49,7 @@ The current set and format is motivated by several factors:
 
 The database consists of a .tar.gz file containing:
 * `database.txt`: A semicolon delimited text file containing compound IDs, SMILES, IUPAC names or similar, experimental values and uncertainties, calculated values, DOIs for references, and notes. Format described in the header
+* `withdrawn.txt`, `withdrawn.json`: compounds taken out of the database files because no measurement could be identified behind the experimental value, with the v0.52 entry and the reason. They still appear in the structure archives, the lookup files, `groups.txt` and `primary-data/`.
 * `database.pickle`: Python pickle file containing the same database, with some extra fields as well including 'groups', which provides functional groups for the compounds as assigned by checkmol), PubChem compound IDs, calculated enthalpies of hydration, some experimental enthalpies of hydration (from ORCHYD), and components of the enthalpy of hydration and hydration free energy (as described in our forthcoming paper, to be linked here soon).
 * `groups.txt`: Functional groups for compounds as assigned by checkmol. Semicolon delimited. First field is compound ID, second field is compound name, and subsequent fields are functional groups.
 * `iupac_to_cid.pickle, smiles_to_cid.pickle`: Python pickle files containing conversion of IUPAC name to compound id and SMILES string to compound id, stored in dictionaries
@@ -136,7 +137,7 @@ On 12/20/2013 this database was moved to the eScholarship site of the University
   * dimethyl sulfoxide (methanesulfinylmethane)
 * Notes were added in a few other cases, especially for formaldehyde, and a number of IUPAC names were standardized
 
-Currently this set contains 642 molecules. Full details will be provided in a paper reporting this database.
+Version 0.52 contains 642 molecules; the re-curation has moved a few to `withdrawn.txt`. Full details will be provided in a paper reporting this database.
 Please also note that some discrepancies between experimental values here and values in J. Peter Guthrie's database are still being investigated, so we expect that a new version will be released relatively shortly which will update some subset of the experimental values (less than 60, but more than zero).
 
 ## Version 0.2:

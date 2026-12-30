@@ -1,6 +1,6 @@
 # Guide for agents working in FreeSolv
 
-FreeSolv is a database of experimental and calculated hydration free energies for 642 small neutral molecules. People use
+FreeSolv is a database of experimental and calculated hydration free energies for 642 small neutral molecules (v0.52; the audit has withdrawn a few). People use
 it to test force fields, free energy methods and machine-learned models, so one wrong experimental value affects many
 published comparisons. `README.md` is the user documentation. This file is for AI agents and other automated tools.
 
@@ -20,6 +20,7 @@ published comparisons. `README.md` is the user documentation. This file is for A
 | Path | Content |
 |---|---|
 | `database.txt` | Main table, semicolon-delimited; the header describes the fields |
+| `withdrawn.txt`, `withdrawn.json` | Compounds taken out of the database files because no measurement could be identified behind the value, with the reason |
 | `database.json`, `database.pickle` | The same data with extra fields: groups, PubChem IDs, enthalpies and their components |
 | `primary-data/primary-data.pickle` | Data from which the database files can be regenerated |
 | `groups.txt`, `iupac_to_cid.*`, `smiles_to_cid.*` | Functional groups, and lookups from name or SMILES to compound ID |
@@ -99,6 +100,10 @@ its inputs or the rules, not the YAML file.
 9. Values come from the rules, not from case-by-case acceptance. When a person flags a molecule, log it in `flags.csv`, find which
    rule failed, change the rule for every molecule, and list everything else that changed. Never patch the one record. A proposal
    is complete only when every paper behind FreeSolv's number, and every measurement used, has been read or shown not to exist.
+   When the trail behind an unsettled value ends, `origin_class` in `curation/tools/completeness.py` decides what happens, for every
+   molecule alike. If every work was read, the last one is an estimate or names no measurement, and no other evidence is known, the value
+   is withdrawn. If the source is known but could not be obtained (paywall, library, out of print), the value is **kept** with low
+   confidence: that is never a reason to drop it. If a trail has not been followed to its end, neither applies.
 10. Don't change calculated values, structures, compound IDs or existing field names as part of the experimental audit.
 11. When database values are changed, update `.txt`, `.json` and `.pickle` together, and log each change with the old and new
     value, reason, citation and UTC time.

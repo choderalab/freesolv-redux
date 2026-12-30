@@ -615,7 +615,7 @@ def against(rec: dict, steps: list[dict], trail: str, ms: list[dict]) -> dict:
     return dict(kind=kind, confidence="shown", text=t)
 
 
-def explain(rec: dict, refs: dict | None = None) -> dict:
+def _explain(rec: dict, refs: dict | None = None) -> dict:
     refs = dict(refs or {})
     out = cite(justify(rec), rec, refs)
     return dict(out, references=dict(sorted(refs.items())))
@@ -669,6 +669,27 @@ def justify(rec: dict) -> dict:
         out.update(assessment_heading="Why it is not settled yet", shortcomings=[dict(kind="Original papers still to be read" if used else "No usable measurement", confidence="shown", text=a)])
     out.update(measurements=ms, synthesis=synthesis(rec, ms) if c and any(m["weight"] is not None for m in ms) else None)
     return out
+
+
+def explain(rec: dict, refs: dict | None = None) -> dict:
+    """The explanation of one record, with what the end of its trail means (rule in completeness.py)."""
+    new = _explain(rec, refs)
+    from completeness import TRIED, origin_class
+    kind = origin_class({**rec, "explanation": new})
+    if kind:
+        steps = [g for g in new["genealogy"] if g["kind"] != "freesolv" and g["link"] != "parallel"]
+        keys = list(dict.fromkeys(k for g in (steps[-1:] if kind == "no_measurement" else [g for g in steps if g["basis"] in ("cited", "guthrie_database")]) for k in g["sources"] if kind == "no_measurement" or k in TRIED))
+        who = join([name(k) for k in keys])
+        new["references"].update({name(k): k for k in keys})
+        new["origin_class"] = kind
+        if kind == "no_measurement":
+            new["assessment_heading"] = "Why the value is withdrawn"
+            point = dict(kind="No measurement identified", confidence="shown", text=f"The trail was followed to its end, {who}. " + ("The number is an estimate there, not a measurement." if steps[-1]["dead_end"].startswith("Estimated") else "It does not say where the number was measured.") + " We know of no other measurement of this compound. The value is taken out of the database files and kept in withdrawn.txt. It can return if a measurement is found.")
+            new["shortcomings"] = [point]
+        else:
+            new["assessment_heading"] = "Why the value is kept, with low confidence"
+            new["shortcomings"].insert(0, dict(kind="Source known but not obtainable", confidence="shown", text=f"The trail leads to {who}, which we looked for and could not obtain. That is not a reason to drop the value, so FreeSolv's value is kept, with low confidence. The record will be reopened if the paper turns up."))
+    return new
 
 
 def share(keys: set) -> None:

@@ -117,6 +117,20 @@ subscription. `extractions/not_obtained.csv` lists each one with the reason. In 
 **low confidence**: we know only what later works say about it. The dashboard shows it in purple. `search_closed` is `yes` only when a
 person has decided that the work can't be obtained. It then no longer holds up review of the proposal, but keeps its low-confidence mark.
 
+### When the trail behind a value ends
+
+An unsettled value can be hard to check for two very different reasons, and they are treated differently. The rule is
+`origin_class` in `tools/completeness.py`. It applies to every molecule alike.
+
+| What was found at the end of the trail | What happens |
+|---|---|
+| **No measurement identified.** Every work in the trail was read, the last one is an estimate or does not say where the number was measured, and no other evidence is known | The value is withdrawn. The compound moves from the database files to `withdrawn.txt` and `withdrawn.json`, with the v0.52 entry and the reason |
+| **Source known but not obtainable.** The trail leads to a named work that we looked for and could not get, for example because of a paywall | The value is kept, with a note that confidence is low. This is never a reason to drop a value. The record is reopened if the paper turns up |
+| **Not followed to the end yet**, or other evidence is still unread | Neither applies. The v0.52 value stays, and the work continues |
+
+If a measurement we have read exists, the usual rules use it, whatever the trail shows. A withdrawn compound can return when a
+measurement is found.
+
 ## How papers are cited
 
 Every paper is named the same way everywhere: first author and year, for example Guthrie 1976, with a letter added when several sources share both. Each label links to the DOI. Works without a DOI carry a complete citation in `sources.csv`. A step in the origin of a FreeSolv value is marked as a dead end when it is a compilation that does not name its primary data.
