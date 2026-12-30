@@ -22,9 +22,10 @@ determinations:
     standard_state: 1atm/1M
   dg: -5.994
   sigma: 0.35
-  used: true
-  reason: Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
-    not read.
+  used: false
+  reason: 'Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
+    not read. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was
+    read. Its number may come from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
@@ -32,47 +33,53 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/guthrie1991distant.csv.
+  exclusion: superseded
 - id: d2
-  source: duchowicz2020henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: sobotka1931sparingly
+  via: null
+  location: Table II, p. 2937
   method: vp_solubility
   tier: B
-  reported: Hscp = 4.7E+00 mol/(m3 Pa) at 298.15 K
+  reported: solubility 2.08 g per 100 cc of water at 20 C; vapor pressure 0.01612, 0.01949 kPa at 20 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.7
-    T_K: 298.15
-  dg: -5.548
-  sigma: 0.35
+    kind: vp_solubility
+    P:
+    - 0.016116
+    - 0.019488
+    P_units: kPa
+    P_T_K: 293.15
+    S: 20.8
+    S_units: g_L
+    S_T_K: 293.15
+    MW: 160.169
+  dg: -5.578
+  sigma: 0.389
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in the paper. The solubility was measured, by adding ester drop by drop until a stained second phase
+    appeared. Vapor pressure at the same temperature from ThermoML (Lipp 2011, Brozena 2014).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/sobotka1931sparingly.csv.
 consensus:
-  value: -5.771
-  sigma: 0.561
-  method: random_effects_hk
-  birge_ratio: 0.782
-  tau: 0.0
+  value: -5.578
+  sigma: 0.392
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 2
+  n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -6.00 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -5.99 to -5.55 kcal/mol. The combined value is
-  -5.77 ± 0.56 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from
-  reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Guthrie 1991), which repeat or derive
-  numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -6.00 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Sobotka 1931). The combined value is -5.58 ± 0.39 kcal/mol. FreeSolv's value
+  is kept until more of the original papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -95,42 +102,37 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020, Guthrie 1991), which repeat or derive numbers from other
-      work, so the original measurements have to be identified first.
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement.
   measurements:
-  - id: d2
-    year: 2020
-    trust: not assessed
-    weight: 0.5
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d1
     year: 1991
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
       unchecked.
+  - id: d2
+    year: 1931
+    trust: good
+    weight: 1.0
+    appraisal: Ester was added drop by drop to water at 20 °C, with shaking after each drop, until a dye showed
+      that a second liquid had formed. The esters were distilled repeatedly and checked by refractive index. The
+      authors claim an accuracy of 0.01 mL per liter, which is ample for the esters used here, but give no replicates.
+      The end point is judged by eye, some vapor can escape into the bottle, and the hydration free energy also
+      needs a vapor pressure from other work.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Guthrie 1991 (50%). They
-      agree within their uncertainties. Result: −5.77 ± 0.56 kcal/mol. A further 0.20 was added for an error shared
-      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −5.58 ± 0.39 kcal/mol. We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.994
-    - -5.548
+    - -5.578
+    - -5.578
   references:
-    Duchowicz 2020: duchowicz2020henry
-    Guthrie 1991: guthrie1991distant
-    Sander 2023: sander2023compilation
+    Brozena 2014: brozena2014phosphates
+    Lipp 2011: lipp2011vapor
+    Sobotka 1931: sobotka1931sparingly
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

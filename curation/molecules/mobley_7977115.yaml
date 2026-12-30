@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ginnings1938hexanols
+  via: null
+  location: Table I, no. 8, p. 1388
+  method: vp_solubility
+  tier: B
+  reported: solubility 1.61% by weight at 25 C; vapor pressure 0.3683 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 0.3683
+    P_units: kPa
+    P_T_K: 298.15
+    S: 16.021
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 102.177
+    compiler_rel_sigma: 0.25
+  dg: -4.125
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured, reliable to 0.1% by weight. Vapor pressure from ThermoML
+    (Lepori 2017), measured from 7 to 43 C. The alcohol layer holds 5 to 6% water by weight, which lowers its vapor
+    pressure below that of the pure alcohol, and the solution is not very dilute. Neither was corrected. Together
+    they could change the value by about 25%, which its uncertainty covers.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/ginnings1938hexanols.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
@@ -24,15 +55,17 @@ determinations:
     T_K: 298.15
   dg: -3.809
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: meylan1991contribution
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
@@ -47,15 +80,18 @@ determinations:
     T_K: 298.15
   dg: -3.76
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d3
+  exclusion: superseded
+- id: d4
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
@@ -70,33 +106,33 @@ determinations:
     T_K: 298.15
   dg: -3.677
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -3.749
-  sigma: 0.367
-  method: random_effects_hk
-  birge_ratio: 0.166
-  tau: 0.0
+  value: -4.125
+  sigma: 0.43
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 3
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.06 kcal/mol with a placeholder uncertainty. 3 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -3.81 to -3.68 kcal/mol. The combined value is
-  -3.75 ± 0.37 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from
-  reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Hine 1975, Meylan 1991), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -4.06 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Ginnings 1938). The combined value is -4.12 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -146,49 +182,53 @@ explanation:
   origin_gap:
     status: not_found
     note: We have not found where this number was measured, so there is no method or set of conditions to check.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020, Hine 1975, Meylan 1991), which repeat or derive numbers
-      from other work, so the original measurements have to be identified first.
+    text: The combined evidence, −4.12 ± 0.43, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.333
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d2
-    year: 1991
-    trust: not assessed
-    weight: 0.333
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
-    year: 1975
+    year: 1991
     trust: not assessed
-    weight: 0.333
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d4
+    year: 1975
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1938
+    trust: limited
+    weight: 1.0
+    appraisal: Each hexanol was distilled to a boiling range of 1 °C or less, and its solubility was measured at
+      20, 25 and 30 °C, with a smooth trend. The authors consider the results good to 0.1% by weight, about 6% of
+      the least soluble alcohols used here. The procedure is described only in an earlier paper, so the test for
+      equilibrium cannot be checked here. The solutions hold 1.5 to 4% alcohol, which is not very dilute, and the
+      hydration free energy also needs a vapor pressure from other work.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (33%), Meylan 1991 (33%) and Hine 1975
-      (33%). They agree within their uncertainties. Result: −3.75 ± 0.37 kcal/mol. A further 0.20 was added for
-      an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −4.12 ± 0.43 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -3.784
-    - -3.719
+    - -4.125
+    - -4.125
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1981: cabani1981group
-    Duchowicz 2020: duchowicz2020henry
-    Hine 1975: hine1975structural
-    Meylan 1991: meylan1991contribution
+    Ginnings 1938: ginnings1938hexanols
+    Lepori 2017: lepori2017vapor
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []

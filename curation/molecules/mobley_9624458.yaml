@@ -10,6 +10,35 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: gross1929dichloro
+  via: null
+  location: Table III, p. 2365
+  method: vp_solubility
+  tier: B
+  reported: solubility .273 g per 100 g of water at 25 C, error 2.5%; vapor pressure 2.7637 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 2.7637
+    P_units: kPa
+    P_T_K: 298.15
+    S: 2.7219
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 112.987
+    rel_sigma: 0.025
+  dg: -1.821
+  sigma: 0.015
+  used: true
+  reason: Read in the paper. The solubility was measured. Vapor pressure from ThermoML (Dragoescu 2007).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/gross1929dichloro.csv.
+- id: d2
   source: hiatt2013determination
   via: null
   location: Table 2, p. 906
@@ -35,7 +64,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d2
+- id: d3
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -60,7 +89,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d3
+- id: d4
   source: leighton1981distribution
   via: null
   location: Table VI, p. 384
@@ -84,7 +113,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/leighton1981distribution.csv.
-- id: d4
+- id: d5
   source: albanese1987etude
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -99,7 +128,7 @@ determinations:
   dg: -1.806
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -109,22 +138,23 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -1.956
-  sigma: 0.168
+  value: -1.873
+  sigma: 0.094
   method: random_effects_hk
-  birge_ratio: 0.372
+  birge_ratio: 0.571
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - B
   - C
-  n: 3
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.89 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Hiatt 2013, Kondoh 1997, Leighton 1981). They range from -2.05 to -1.91 kcal/mol. The combined
-  value is -1.96 ± 0.17 kcal/mol.
+rationale: FreeSolv lists -1.89 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Gross 1929, Hiatt 2013, Kondoh 1997, Leighton 1981). They range from -2.05 to -1.82 kcal/mol.
+  The combined value is -1.87 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -270,7 +300,7 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - gross1929dichloro
@@ -280,10 +310,10 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by Gross 1929, which we have not read. Deno 1960, Irmann 1965 and Hansch 1968 are also cited for it. For the
-    vapor pressure, the cited works are Dreisbach 1961, Jordan 1954 and Stull 1947. They collect data from other
-    works, so the original measurement has not been identified. Dreisbach 1961 and Jordan 1954 could not be obtained.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+    by Gross 1929, which we read. Deno 1960, Irmann 1965 and Hansch 1968 are also cited for it. For the vapor pressure,
+    the cited works are Dreisbach 1961, Jordan 1954 and Stull 1947. They collect data from other works, so the original
+    measurement has not been identified. Dreisbach 1961 and Jordan 1954 could not be obtained. The listed uncertainty,
+    0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
     note: 'The original measurement of the vapor pressure has not been identified: the works cited for it are collections
@@ -292,60 +322,69 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −1.96 ± 0.17, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −1.87 ± 0.09, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Leighton 1981 may be the original source of FreeSolv's value, so it is not independent
       support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2013
     trust: limited
-    weight: 0.147
+    weight: 0.056
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
       older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
       temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
       most volatile, the most water-soluble and the highest-boiling compounds (p908).
-  - id: d2
+  - id: d3
     year: 1997
     trust: limited
-    weight: 0.206
+    weight: 0.079
     appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
       the dimensionless constant is below about 0.1 (p87). The vials stood for only 30 min without mixing, and this
       time was tested at 60 C, not at 25 C (p85-86). The water was bottled mineral water, and neither purity nor
       losses were checked (p82). The scatter of individual compounds is not tabulated.
-  - id: d4
+  - id: d5
     year: 1987
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d4
     year: 1981
     trust: good
-    weight: 0.647
+    weight: 0.247
     appraisal: Air was bubbled through a stirred solution (about 5 uL of solute in 2.3 L of distilled water), and
       the amounts in measured volumes of air and water were compared on the same gas chromatograph (p382-383). The
       bath held within 0.25 C, though the authors allow 0.5 C for the thermometer (p382-383). Overall errors are
       2 to 15% depending on the compound (p383-384). Data span about 1 to 27 C, so 25 C lies inside the range but
       near its end. Purity is not stated. The authors warn that ratios above about 1500 may be low at the higher
       temperatures because the bubbles do not reach equilibrium (p384).
+  - id: d1
+    year: 1929
+    trust: high
+    weight: 0.618
+    appraisal: Water was shaken with the liquid for 24 to 48 hours at 25.00 ± 0.01 °C, although about 5 hours was
+      enough, and analyzed with an interferometer calibrated on weighed solutions. Loss of vapor was limited by
+      leaving almost no free space, and decomposition by water was tested for and ruled out. Errors are 1 to 2.5%
+      for the dichloroalkanes. The hydration free energy also needs a vapor pressure, which was taken from other
+      measurements.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Leighton 1981 (65%), Kondoh 1997 (21%) and Hiatt 2013
-      (15%). They agree within their uncertainties. Result: −1.96 ± 0.17 kcal/mol. We rate this result moderate,
-      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.09.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Gross 1929 (62%), Leighton 1981 (25%) and Kondoh 1997
+      (8%). They agree within their uncertainties. Result: −1.87 ± 0.09 kcal/mol. We rate this result strong, because
+      2 of the 4 papers used are rated good or better, and no single paper moves the value by more than 0.08.'
+    robustness: strong
     leave_one_out:
-    - -2.047
-    - -1.934
+    - -1.956
+    - -1.858
   references:
     Abraham 1990: abraham1990thermodynamics
     Deno 1960: deno1960activity
+    Dragoescu 2007: dragoescu2007isothermal
     Dreisbach 1961: dreisbach1961physical
     Gross 1929: gross1929dichloro
     Hansch 1968: hansch1968linear

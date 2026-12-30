@@ -174,6 +174,9 @@ correctly cited original data by three to one. We checked our process against ea
 - **Gas standard state of 1 atm.** Guthrie's free energies of transfer go from 1 atm to 1 M, so 1.89 kcal/mol is subtracted.
 - **Estimates listed as experiments.** Some values in FreeSolv come from papers that estimated the solubility, the vapor
   pressure or both, for example methyl trifluoroacetate in Guthrie (1976).
+- **Liquids that take up much water.** A solubility is paired with the vapor pressure of the dry liquid. Alcohols such as the
+  hexanols hold 5 to 6% water by weight when saturated, which lowers their vapor pressure. This is noted in the record and
+  covered by the uncertainty, not corrected.
 - **Papers that quote rather than measure.** Compilations sometimes list a paper as the source of a measurement when it took
   the number from elsewhere, for example Bagno et al. (1991). These are not counted.
 - **Estimates listed as measurements.** Hwang et al. (1992) call their values accurate to an order of magnitude. Not counted.

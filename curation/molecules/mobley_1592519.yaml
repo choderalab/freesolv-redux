@@ -82,22 +82,52 @@ determinations:
     by: one reading (AI agent); second reading pending
     date: '2026-12-28'
     note: See extractions/landy1996effect.csv.
+- id: d4
+  source: sobotka1931sparingly
+  via: null
+  location: Table I, p. 2937
+  method: vp_solubility
+  tier: B
+  reported: solubility .063 g per 100 cc of water at 20 C; vapor pressure 0.1328 kPa at 20 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 0.13276
+    P_units: kPa
+    P_T_K: 293.15
+    S: 0.63
+    S_units: g_L
+    S_T_K: 293.15
+    MW: 144.214
+  dg: -2.429
+  sigma: 0.381
+  used: true
+  reason: Read in the paper. The solubility was measured, by adding ester drop by drop until a stained second phase
+    appeared. Vapor pressure at the same temperature from ThermoML (Benziane 2011).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/sobotka1931sparingly.csv.
 consensus:
-  value: -2.028
-  sigma: 0.12
+  value: -2.049
+  sigma: 0.106
   method: random_effects_hk
-  birge_ratio: 0.766
+  birge_ratio: 0.857
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
+  - B
+  n: 4
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -2.23 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Aprea 2007, Landy 1995, Landy 1996). They range from -2.09 to -1.86 kcal/mol. The combined
-  value is -2.03 ± 0.12 kcal/mol.
+rationale: FreeSolv lists -2.23 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Aprea 2007, Landy 1995, Landy 1996, Sobotka 1931). They range from -2.43 to -1.86 kcal/mol.
+  The combined value is -2.05 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -173,18 +203,19 @@ explanation:
       but repetition in later compilations is not independent support.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 3 measurements used are more positive than FreeSolv''s −2.23, and the combined value differs by 0.20
-      kcal/mol. All of them are newer than the 1984 source of FreeSolv''s number. Methods: Aprea 2007, gas stripping
-      from a small cell (140 mm x 6.2 mm), decline of the headspace signal followed by proton transfer mass spectrometry;
-      Landy 1996, headspace gas chromatography or exponential dilution by nitrogen stripping, coupled to GC-FID,
-      of 20 mL solutions at 25 °C; Landy 1995, nitrogen bubbled through a dilute solution, and the fall of the gas
-      chromatography peak followed with time. We trust Aprea 2007 most: it reports solute purity, dilute solutions,
-      repeat measurements and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+    text: '3 of the 4 measurements used are more positive than FreeSolv''s −2.23, and the combined value differs
+      by 0.18 kcal/mol. All of them are newer than the 1984 source of FreeSolv''s number. Methods: Aprea 2007, gas
+      stripping from a small cell (140 mm x 6.2 mm), decline of the headspace signal followed by proton transfer
+      mass spectrometry; Landy 1996, headspace gas chromatography or exponential dilution by nitrogen stripping,
+      coupled to GC-FID, of 20 mL solutions at 25 °C; Landy 1995, nitrogen bubbled through a dilute solution, and
+      the fall of the gas chromatography peak followed with time. We trust Aprea 2007 most: it reports solute purity,
+      dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants. The others
+      carry more doubt.'
   measurements:
   - id: d1
     year: 2007
     trust: good
-    weight: 0.662
+    weight: 0.627
     appraisal: 'Gas was bubbled through solutions in distilled water at 25 °C and the decay of the headspace signal
       gave the constant directly, with no calibration. At least three replicates agreed within 1 to 7%, and the
       authors estimate a total error of 10%. The main weakness is that the gas was assumed to leave saturated: the
@@ -194,7 +225,7 @@ explanation:
   - id: d3
     year: 1996
     trust: low
-    weight: 0.083
+    weight: 0.078
     appraisal: 'A direct measurement with moderate stated precision, made as the reference for a study of emulsions.
       The paper omits purity, the method used for each value, the number of runs and tests of bubble equilibrium,
       so systematic error for the poorly soluble ethyl hexanoate cannot be excluded. For this compound: At up to
@@ -202,31 +233,41 @@ explanation:
   - id: d2
     year: 1995
     trust: limited
-    weight: 0.255
+    weight: 0.241
     appraisal: 'The partition coefficient comes from the rate at which nitrogen carries the ester out of 20 mL of
       water, so no calibration is needed. At least four runs agree within 6 to 8%. The authors do not show that
       the gas was saturated when it left the liquid, and unsaturated gas would make the ester look less volatile
       than it is. Purity and the starting concentration of each ester are not given. For this compound: The most
       volatile of the three from water, so it would be affected most if the gas was not saturated.'
+  - id: d4
+    year: 1931
+    trust: good
+    weight: 0.053
+    appraisal: Ester was added drop by drop to water at 20 °C, with shaking after each drop, until a dye showed
+      that a second liquid had formed. The esters were distilled repeatedly and checked by refractive index. The
+      authors claim an accuracy of 0.01 mL per liter, which is ample for the esters used here, but give no replicates.
+      The end point is judged by eye, some vapor can escape into the bottle, and the hydration free energy also
+      needs a vapor pressure from other work.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Aprea 2007 (66%), Landy 1995 (26%) and Landy 1996
-      (8%). They agree within their uncertainties. Result: −2.03 ± 0.12 kcal/mol. We rate this result moderate,
-      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.13.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Aprea 2007 (63%), Landy 1995 (24%) and Landy 1996
+      (8%). They agree within their uncertainties. Result: −2.05 ± 0.11 kcal/mol. We rate this result strong, because
+      2 of the 4 papers used are rated good or better, and no single paper moves the value by more than 0.07.'
+    robustness: strong
     leave_one_out:
-    - -2.084
-    - -1.899
+    - -2.108
+    - -1.974
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
     Aprea 2007: aprea2007esters
+    Benziane 2011: benziane2011experimental
     Landy 1995: landy1995retention
     Landy 1996: landy1996effect
     Rizzo 2006: rizzo2006estimation
+    Sobotka 1931: sobotka1931sparingly
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

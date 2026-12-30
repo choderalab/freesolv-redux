@@ -10,6 +10,39 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ginnings1938hexanols
+  via: null
+  location: Table I, no. 5, p. 1388
+  method: vp_solubility
+  tier: B
+  reported: solubility 2.01% by weight at 25 C; vapor pressure 0.8 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 0.8
+    P_units: kPa
+    P_T_K: 298.15
+    S: 19.981
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 102.177
+    compiler_rel_sigma: 0.8
+  dg: -3.796
+  sigma: 0.474
+  used: true
+  reason: 'Read in the paper. The solubility was measured, reliable to 0.1% by weight. Vapor pressure from Hovorka
+    1940 (Table I, p. 188: 6.0 mmHg). Vapor pressures from this laboratory are too high near 25 C: for 3-hexanol
+    theirs is twice the value measured later with a diaphragm manometer (0.77 against 0.37 kPa). The uncertainty
+    was therefore raised. The alcohol layer holds 5 to 6% water by weight, which lowers its vapor pressure below
+    that of the pure alcohol, and the solution is not very dilute. Neither was corrected. Together they could change
+    the value by about 25%, which its uncertainty covers.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/ginnings1938hexanols.csv.
+- id: d2
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
@@ -24,17 +57,20 @@ determinations:
     T_K: 298.15
   dg: -3.897
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -3.897
-  sigma: 0.45
+  value: -3.796
+  sigma: 0.536
   method: single
   birge_ratio: null
   tau: null
@@ -44,13 +80,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -3.88 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -3.90 ± 0.45 kcal/mol. FreeSolv's value is kept
-  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
-  others (Hine 1975), which repeat or derive numbers from other work, so the original measurements have to be identified
-  first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+  1 of them read in the original paper (Ginnings 1938). The combined value is -3.80 ± 0.54 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -145,7 +178,7 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - ginnings1938hexanols
@@ -155,41 +188,50 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by Ginnings 1938, which we have not read. Hansch 1968 is also cited for it. For the vapor pressure, the cited
-    work is Jordan 1954. It collects data from other works, so the original measurement has not been identified.
-    Jordan 1954 could not be obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one,
-    not a measured error.
+    by Ginnings 1938, which we read. Hansch 1968 is also cited for it. For the vapor pressure, the cited work is
+    Jordan 1954. It collects data from other works, so the original measurement has not been identified. Jordan
+    1954 could not be obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a
+    measured error.
   origin_gap:
     status: not_found
     note: 'The original measurement of the vapor pressure has not been identified: the works cited for it are collections
       of data, or we have not been able to check them.'
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Hine 1975), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: The combined evidence, −3.80 ± 0.54, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
-  - id: d1
+  - id: d2
     year: 1975
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1938
+    trust: limited
+    weight: 1.0
+    appraisal: Each hexanol was distilled to a boiling range of 1 °C or less, and its solubility was measured at
+      20, 25 and 30 °C, with a smooth trend. The authors consider the results good to 0.1% by weight, about 6% of
+      the least soluble alcohols used here. The procedure is described only in an earlier paper, so the test for
+      equilibrium cannot be checked here. The solutions hold 1.5 to 4% alcohol, which is not very dilute, and the
+      hydration free energy also needs a vapor pressure from other work.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −3.90 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −3.80 ± 0.54 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -3.897
-    - -3.897
+    - -3.796
+    - -3.796
   references:
     Abraham 1990: abraham1990thermodynamics
     Ginnings 1938: ginnings1938hexanols
     Hansch 1968: hansch1968linear
     Hine 1975: hine1975structural
+    Hovorka 1940: hovorka1940hexyl
     Jordan 1954: jordan1954vapor
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
