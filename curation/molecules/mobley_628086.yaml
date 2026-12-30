@@ -10,6 +10,33 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: i1999minimum
+  via: null
+  location: Table 2, p. 870
+  method: direct_partition
+  tier: A
+  reported: saline/gas partition coefficient 328 +/- 9 at 37 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 328.0
+    T_K: 310.15
+    rel_sigma: 0.07
+    dlnH_dinvT_K: 6300.0
+  dg: -3.893
+  sigma: 0.043
+  used: true
+  reason: Read in the paper. Equilibration in a syringe and gas chromatography of the gas. Measured in saline at
+    37 C and corrected to 25 C; an error of at least 7% allows for the salt. Sander 2023 lists some of these numbers
+    as if they were at 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/i1999minimum.csv.
+- id: d2
   source: rochester1973thermodynamic
   via: null
   location: Table 6
@@ -34,46 +61,22 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/rochester1973thermodynamic.csv.
-- id: d2
-  source: i1999minimum
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.13
-    T_K: 298.15
-  dg: -3.422
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
 consensus:
-  value: -3.823
-  sigma: 0.671
+  value: -4.096
+  sigma: 0.203
   method: random_effects_hk
-  birge_ratio: 2.68
-  tau: 0.482
+  birge_ratio: 1.052
+  tau: 0.058
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -4.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Rochester 1973). They range from -4.16 to -3.42 kcal/mol. The combined value is -3.82 ±
-  0.67 kcal/mol. FreeSolv''s value is kept until more of the original papers are read, because the measurements
-  disagree too much (combined uncertainty above 0.6 kcal/mol). Papers to read next: Eger 1999.'
+rationale: FreeSolv lists -4.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Eger 1999, Rochester 1973). They range from -4.16 to -3.89 kcal/mol. The combined value
+  is -4.10 ± 0.20 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -119,37 +122,37 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Rochester 1973. The listed uncertainty, 0.60,
     is FreeSolv''s placeholder for a missing one, not a measured error.'
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because the measurements disagree
-      too much (combined uncertainty above 0.6 kcal/mol). Papers to read next: Eger 1999.'
+    text: The combined evidence, −4.10 ± 0.20, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Rochester 1973 may be the original source of FreeSolv's value, so it is not
+      independent support.
   measurements:
-  - id: d2
-    year: 1999
-    trust: not assessed
-    weight: 0.454
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d1
+    year: 1999
+    trust: not rated
+    weight: 0.229
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d2
     year: 1973
     trust: good
-    weight: 0.546
+    weight: 0.771
     appraisal: 'Vapor and liquid compositions were measured in a recirculating still that was checked with propan-2-ol.
       The measurements were made at 30 or 35 °C and corrected to 25 °C with separately measured enthalpies. For
       this compound: the mean of five measurements at 303 K and low concentration.'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Rochester 1973 (55%) and Eger 1999 (45%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.48 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −3.82 ± 0.67 kcal/mol. We rate this result provisional, because only one of
-      the papers used was read.'
+      have not read, counts for less. The largest weights are Rochester 1973 (77%) and Eger 1999 (23%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.06 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −4.10 ± 0.20 kcal/mol. We rate this result provisional, because leaving out
+      one paper moves the value by up to 0.20.'
     robustness: provisional
     leave_one_out:
     - -4.156
-    - -3.422
+    - -3.893
   references:
     Chambers 1996: chambers1996model
     Eger 1999: i1999minimum
@@ -160,5 +163,3 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
-  kcal/mol).'

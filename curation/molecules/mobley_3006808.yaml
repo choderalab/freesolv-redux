@@ -38,6 +38,33 @@ determinations:
     date: '2026-12-29'
     note: See extractions/chen2003henry.csv.
 - id: d2
+  source: i1999minimum
+  via: null
+  location: Table 2, p. 870
+  method: direct_partition
+  tier: A
+  reported: saline/gas partition coefficient 1120 +/- 170 at 37 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 1120.0
+    T_K: 310.15
+    rel_sigma: 0.1518
+    dlnH_dinvT_K: 6200.0
+  dg: -4.613
+  sigma: 0.094
+  used: true
+  reason: Read in the paper. Equilibration in a syringe and gas chromatography of the gas. Measured in saline at
+    37 C and corrected to 25 C; an error of at least 7% allows for the salt. Sander 2023 lists some of these numbers
+    as if they were at 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/i1999minimum.csv.
+- id: d3
   source: rochester1973thermodynamic
   via: null
   location: Table 6
@@ -62,46 +89,22 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/rochester1973thermodynamic.csv.
-- id: d3
-  source: i1999minimum
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.3E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.43
-    T_K: 298.15
-  dg: -4.131
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: pending
 consensus:
-  value: -4.267
-  sigma: 0.175
+  value: -4.325
+  sigma: 0.135
   method: random_effects_hk
-  birge_ratio: 0.589
-  tau: 0.0
+  birge_ratio: 1.089
+  tau: 0.072
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.31 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Chen 2003, Rochester 1973). They range from -4.30 to -4.18 kcal/mol. The combined value
-  is -4.27 ± 0.17 kcal/mol.
+rationale: FreeSolv lists -4.31 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Chen 2003, Eger 1999, Rochester 1973). They range from -4.61 to -4.18 kcal/mol. The combined
+  value is -4.33 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -131,7 +134,7 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.27 ± 0.17, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.33 ± 0.14, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. FreeSolv's number goes back to Rochester 1973, which we have now read. They
       measured both phases of a boiling solution at 35 °C and corrected to 25 °C with measured enthalpies. L. Chen
       2003 is slightly less negative. Rochester 1973 may be the original source of FreeSolv's value, so it is not
@@ -140,7 +143,7 @@ explanation:
   - id: d1
     year: 2003
     trust: limited
-    weight: 0.278
+    weight: 0.262
     appraisal: 'A known amount of the alcohol was equilibrated with water in a closed vessel for 20 hours, and the
       vapor was measured against standards prepared from the pure compound (p4818). Several concentrations gave
       straight lines through zero with 5 to 10 measurements per point, and the 299 K run is within 1 K of 25 C (p4818-4819).
@@ -150,31 +153,33 @@ explanation:
       For this compound: Purity 98%, the lowest of the three alcohols (p4818). Use the measured points: the printed
       52.3 M/atm at 298 K (p4820) is higher than a refit of the same data, about 48, because it was computed from
       rounded parameters (my calculation). The abstract gives 44.6 at 299 K, Table 1 gives 44.5 (p4817, 4819).'
-  - id: d3
-    year: 1999
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d2
+    year: 1999
+    trust: not rated
+    weight: 0.179
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d3
     year: 1973
     trust: good
-    weight: 0.722
+    weight: 0.559
     appraisal: 'Vapor and liquid compositions were measured in a recirculating still that was checked with propan-2-ol.
       The measurements were made at 30 or 35 °C and corrected to 25 °C with separately measured enthalpies. For
       this compound: measured at 308 K and extrapolated to zero concentration.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Rochester 1973 (72%) and Chen 2003 (28%). They agree
-      within their uncertainties. Result: −4.27 ± 0.17 kcal/mol. We rate this result moderate, because 1 of the
-      2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.09.'
+      have not read, counts for less. The largest weights are Rochester 1973 (56%), Chen 2003 (26%) and Eger 1999
+      (18%). The measurements scatter more than their uncertainties explain, so an extra 0.07 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −4.33 ± 0.14 kcal/mol. We rate this result moderate,
+      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.07.'
     robustness: moderate
     leave_one_out:
-    - -4.302
-    - -4.177
+    - -4.397
+    - -4.267
   references:
     Chen 2003: chen2003henry
+    Eger 1999: i1999minimum
     Rochester 1973: rochester1973thermodynamic
     Sander 2023: sander2023compilation
 open_questions: []
