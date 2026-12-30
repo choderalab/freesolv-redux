@@ -11,44 +11,52 @@ freesolv:
 determinations:
 - id: d1
   source: martins2017terpenes
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  via: null
+  location: Table 2, p. 998
   method: vp_solubility
   tier: B
-  reported: Hscp = 3.1E+00 mol/(m3 Pa) at 298.15 K
+  reported: solubility 1.027e-4 mole fraction at 25 C (95% interval 0.33e-4); vapor pressure 0.0019 kPa at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.1
-    T_K: 298.15
-  dg: -5.301
-  sigma: 0.35
+    kind: vp_solubility
+    P:
+    - 0.0019
+    P_units: kPa
+    P_T_K: 298.15
+    S:
+    - 0.0056839
+    S_units: M
+    S_T_K: 298.15
+    rel_sigma: 0.161
+  dg: -5.28
+  sigma: 0.095
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in the paper. The solubility was measured after sonication and at least 24 h of stirring, by ultraviolet
+    absorption. Vapor pressure from ThermoML (Štejfa 2015).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-30'
+    note: See extractions/martins2017terpenes.csv.
 consensus:
-  value: -5.301
-  sigma: 0.45
+  value: -5.28
+  sigma: 0.403
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - B
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.45 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -5.30 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  Martins 2017 was read, but we found no measurement of this compound there that we could use at 25 °C, so another
-  paper is needed. The values found so far differ from FreeSolv by 0.85 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -4.45 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Martins 2017). The combined value is -5.28 ± 0.40 kcal/mol. FreeSolv's value is kept until more of the
+  original papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -81,28 +89,33 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. Martins 2017 was read, but we found no measurement
-      of this compound there that we could use at 25 °C, so another paper is needed. The values found so far differ
-      from FreeSolv by 0.85 kcal/mol, so this one deserves priority.
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement.
   measurements:
   - id: d1
     year: 2017
-    trust: not assessed
+    trust: limited
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: 'The authors measured only the water solubility; the air/water ratio combines it with a vapor pressure
+      taken from the literature. The solubility work is careful: ultrapure water, temperature within 0.1 °C, at
+      least six measurements and a membrane that keeps undissolved droplets out of the sample. The method was checked
+      with toluene and p-xylene. For geraniol at 25 °C the scatter is nonetheless large, and the paper does not
+      say which vapor pressure was used for each compound. For this compound: The 95% interval at 298.15 K is ±32%
+      (1.027 ± 0.330 times 1e-4, p998), and the solubility rises 12-fold by 323.15 K, so it is sensitive to temperature.
+      It was read at 242 nm (p997), where an impurity that absorbs strongly could bias it. The listed Henry constant
+      is not printed in the article: only the solubility (p998) and a point in Fig. 3 near log K_AW = -3.9 (p1000)
+      are.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.30 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −5.28 ± 0.40 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.301
-    - -5.301
+    - -5.28
+    - -5.28
   references:
     Guthrie 2014: guthrie2014sampl4
     Martins 2017: martins2017terpenes
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -111,3 +124,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

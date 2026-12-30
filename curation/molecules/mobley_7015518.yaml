@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: hine1965carbon
+  via: null
+  location: p. 3395 and Table III, p. 3389
+  method: direct_partition
+  tier: A
+  reported: aqueous concentration over partial pressure (13.0 +/- 0.2)e-4 M/mmHg at 25 C, five experiments
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 0.988
+    T_K: 298.15
+    rel_sigma: 0.0154
+  dg: -1.887
+  sigma: 0.009
+  used: true
+  reason: Read in the paper. Measured from the volume of gas taken up by water in a closed flask.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/hine1965carbon.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,15 +47,17 @@ determinations:
     T_K: 298.15
   dg: -1.896
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -45,15 +71,18 @@ determinations:
     T_K: 298.15
   dg: -0.852
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d3
+  exclusion: superseded
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -67,15 +96,18 @@ determinations:
     T_K: 298.15
   dg: -3.104
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d4
+  exclusion: superseded
+- id: d5
   source: mackay1993illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -89,15 +121,18 @@ determinations:
     T_K: 298.15
   dg: -3.422
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d5
+  exclusion: superseded
+- id: d6
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -112,34 +147,32 @@ determinations:
   dg: -1.896
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d1
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-  exclusion: duplicate
+  exclusion: superseded
 consensus:
-  value: -2.319
-  sigma: 0.733
-  method: random_effects_hk
-  birge_ratio: 2.923
-  tau: 1.107
+  value: -1.887
+  sigma: 0.269
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
-  - B
-  n: 4
-decision: pending_primary
+  - A
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.91 kcal/mol with a placeholder uncertainty. 4 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -3.42 to -0.85 kcal/mol. The combined value is
-  -2.32 ± 0.73 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from
-  reviews, handbooks, databases or papers quoting others (Duchowicz 2020, HSDB 2015, Mackay 1993, Mackay 2006),
-  which repeat or derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -1.91 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Hine 1965). The combined value is -1.89 ± 0.27 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -206,15 +239,16 @@ explanation:
   - work: Hine and Weimar
     year: 1965
     kind: inputs
-    printed: ''
+    printed: 0.988 M at 1 atm
     dg: null
     basis: read
     link: documented
     sources:
     - hine1965carbon
-    note: Hine 1975 cites it for the solubility in water. A collection of data from other works, not a measurement
+    note: Hine 1975 cites it for the solubility in water. It measured this quantity, from the volume of gas taken
+      up by water (five experiments, p. 3395)
     input_for: solubility
-    evidence: compiled
+    evidence: measured
   - work: Pierotti, Deal and Derr
     year: 1959
     kind: inputs
@@ -229,73 +263,70 @@ explanation:
     evidence: unknown
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a gas solubility
-    taken from other publications. It does cite its sources. For the solubility, the cited works are Hine 1965 and
-    Pierotti 1959. Hine 1965 collects data from other works, so the original measurement has not been identified.
-    We have not established whether Pierotti 1959 measured it. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
-  origin_gap:
-    status: not_found
-    note: 'The original measurement of the solubility has not been identified: the works cited for it are collections
-      of data, or we have not been able to check them.'
-  assessment_heading: Why it is not settled yet
+    taken from other publications. It does cite its sources. The solubility was measured by Hine 1965, which we
+    read. Pierotti 1959 is also cited for it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
+    one, not a measured error.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020, HSDB 2015, Mackay 1993, Mackay 2006), which repeat or
-      derive numbers from other work, so the original measurements have to be identified first.
+    text: The combined evidence, −1.89 ± 0.27, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Hine 1965 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.25
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d2
-    year: 2015
-    trust: not assessed
-    weight: 0.25
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
-    year: 2006
+    year: 2015
     trust: not assessed
-    weight: 0.25
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
-    year: 1993
+    year: 2006
     trust: not assessed
-    weight: 0.25
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
+    year: 1993
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
     year: 1975
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1965
+    trust: limited
+    weight: 1.0
+    appraisal: Most of Table III is collected from other work, but five compounds were measured. Dimethyl ether
+      and methanethiol were let into a flask of known volume, water was added stepwise, and the uptake was read
+      from gas volumes and pressures; repeated runs agreed within 2%. Dimethyl sulfide, thiophenol and thioanisole
+      were stirred with water for at least 4 hours and the clear solutions measured by ultraviolet absorption. Purity
+      is not stated and the bath for the liquids was held only to 2 °C.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (25%), HSDB 2015 (25%) and Mackay 2006
-      (25%). The measurements scatter more than their uncertainties explain, so an extra 1.11 kcal/mol was allowed
-      for each and the final uncertainty is wider. Result: −2.32 ± 0.73 kcal/mol. A further 0.20 was added for an
-      error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −1.89 ± 0.27 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -2.807
-    - -1.951
+    - -1.887
+    - -1.887
   references:
     Abraham 1990: abraham1990thermodynamics
     Bagno 1991: bagno1991thermodynamics
     Cabani 1981: cabani1981group
-    Duchowicz 2020: duchowicz2020henry
     Hine 1965: hine1965carbon
     Hine 1975: hine1975structural
-    Mackay 1993: mackay1993illustrated
-    Mackay 2006: mackay2006handbook
     Pierotti 1959: pierotti1959activity
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation

@@ -255,7 +255,7 @@ def main(folder: str) -> None:
         for r in read.get(mid, []):
             use = r["use"]
             reason = {"y": ("Data table as published by NIST (ThermoML); the paper was also read." if r["source"] in full else "Data table read as published by NIST (ThermoML); the paper itself was not read.") if r["location"].startswith("ThermoML") else "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
-                      "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "estimate": "Not used: an estimate, not a measurement.", "pending": "Not used."}[use]
+                      "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "estimate": "Not used: an estimate, not a measurement.", "quoted": "Not used: quoted from another paper, not measured in this one.", "pending": "Not used."}[use]
             tml = r["location"].startswith("ThermoML")
             gut = r["source"] == "guthriesolv"
             if gut and use == "y":
@@ -275,7 +275,7 @@ def main(folder: str) -> None:
                                       by="scripted read of the compilation file" if gut else "scripted read of the NIST file, then compared with the tables in the paper" if tml and r["source"] in full else "scripted read of the NIST file" if tml else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "copied from the abstract on the publisher's page" if r["location"] == "Abstract" else "two independent readings (AI agents)" if r["source"] in SECOND or quoted else "one reading (AI agent); second reading pending", date=SECOND.get(r["source"], "2026-12-29" if r["source"] in ("santl1994experimental",) else "2026-12-28"),
                                       note="See the papers named in the reported value." if gut else "See extractions/thermoml2020.csv." if tml else f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
-                d["exclusion"] = use if use in ("physical", "estimate") else "pending"
+                d["exclusion"] = "superseded" if use == "quoted" else use if use in ("physical", "estimate") else "pending"
         have = {d["source"] for d in dets}
         entry, how = sander_entry(V, skel, mol, mid)
         if entry and mid in BY_NAME:

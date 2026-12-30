@@ -10,6 +10,38 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: hine1965carbon
+  via: null
+  location: p. 3395 and Table III, p. 3389
+  method: vp_solubility
+  tier: B
+  reported: solubility 7.56e-3 M (measured in this work) at 25 C; vapor pressure 1.92 mmHg at 25 C from the NIST
+    WebBook fit
+  inputs:
+    kind: vp_solubility
+    P: 1.92
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 0.00756
+    S_units: M
+    S_T_K: 298.15
+    MW: 110.18
+    compiler_rel_sigma: 0.3
+  dg: -2.544
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured by ultraviolet absorption after 4 h of stirring under nitrogen.
+    The vapor pressure is from the Antoine fit in the NIST WebBook to measurements of Osborn 1966. They cover 115
+    to 212 C, so the extrapolation to 25 C was given an uncertainty of 30%. The paper extrapolated to the same value.
+    Less than 1% of the thiol ionizes in water at this concentration.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/hine1965carbon.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,15 +55,17 @@ determinations:
     T_K: 298.15
   dg: -2.533
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -46,16 +80,17 @@ determinations:
   dg: -2.533
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d1
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-  exclusion: duplicate
-- id: d3
+  exclusion: superseded
+- id: d4
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -69,58 +104,33 @@ determinations:
     T_K: 298.15
   dg: -2.553
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d4
-  source: hine1965carbon
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.0E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.03
-    T_K: 298.15
-  dg: -2.553
-  sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d3
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: duplicate
+  exclusion: superseded
 consensus:
-  value: -2.543
-  sigma: 0.561
-  method: random_effects_hk
-  birge_ratio: 0.035
-  tau: 0.0
+  value: -2.544
+  sigma: 0.43
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.55 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -2.55 to -2.53 kcal/mol. The combined value is
-  -2.54 ± 0.56 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from
-  reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Hine 1975), which repeat or derive numbers
-  from other work, so the original measurements have to be identified first. The values found so far agree with
-  FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -2.55 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Hine 1965). The combined value is -2.54 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -187,74 +197,66 @@ explanation:
   - work: Hine and Weimar
     year: 1965
     kind: inputs
-    printed: ''
+    printed: 7.56 × 10⁻³ M and 1.92 mmHg
     dg: null
     basis: read
     link: documented
     sources:
     - hine1965carbon
-    note: Hine 1975 cites it for the solubility in water and the vapor pressure. A collection of data from other
-      works, not a measurement
+    note: Hine 1975 cites it for the solubility in water and the vapor pressure. It measured the solubility (p.
+      3395). It calculated the vapor pressure from data at higher temperatures
     input_for: solubility and vapor pressure
-    evidence: compiled
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. For the solubility, the cited
-    work is Hine 1965. It collects data from other works, so the original measurement has not been identified. For
-    the vapor pressure, the cited work is Hine 1965. It collects data from other works, so the original measurement
-    has not been identified. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
-    error.
-  origin_gap:
-    status: not_found
-    note: 'The original measurement of the solubility and vapor pressure has not been identified: the works cited
-      for it are collections of data, or we have not been able to check them.'
-  assessment_heading: Why it is not settled yet
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Hine 1965, which we read. The vapor pressure was measured by Hine 1965, which we read. The listed uncertainty,
+    0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020, Hine 1975), which repeat or derive numbers from other
-      work, so the original measurements have to be identified first. The values found so far agree with FreeSolv
-      within 0.2 kcal/mol.
+    text: The combined evidence, −2.54 ± 0.43, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Hine 1965 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d1
-    year: 2020
-    trust: not assessed
-    weight: 0.5
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d2
-    year: 2015
+    year: 2020
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
-    year: 1975
-    trust: not assessed
-    weight: 0.5
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d4
-    year: 1965
+    year: 2015
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d4
+    year: 1975
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1965
+    trust: limited
+    weight: 1.0
+    appraisal: Most of Table III is collected from other work, but five compounds were measured. Dimethyl ether
+      and methanethiol were let into a flask of known volume, water was added stepwise, and the uptake was read
+      from gas volumes and pressures; repeated runs agreed within 2%. Dimethyl sulfide, thiophenol and thioanisole
+      were stirred with water for at least 4 hours and the clear solutions measured by ultraviolet absorption. Purity
+      is not stated and the bath for the liquids was held only to 2 °C.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Hine 1975 (50%). They agree
-      within their uncertainties. Result: −2.54 ± 0.56 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −2.54 ± 0.43 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -2.553
-    - -2.533
+    - -2.544
+    - -2.544
   references:
     Abraham 1990: abraham1990thermodynamics
-    Duchowicz 2020: duchowicz2020henry
     Hine 1965: hine1965carbon
     Hine 1975: hine1975structural
     Rizzo 2006: rizzo2006estimation

@@ -33,8 +33,8 @@ determinations:
   verification:
     status: verified
     level: primary
-    by: one reading (AI agent); second reading pending
-    date: '2026-12-28'
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
     note: See extractions/i1999minimum.csv.
 - id: d2
   source: rochester1973thermodynamic
@@ -62,11 +62,11 @@ determinations:
     date: '2026-12-29'
     note: See extractions/rochester1973thermodynamic.csv.
 consensus:
-  value: -4.096
-  sigma: 0.203
+  value: -4.063
+  sigma: 0.231
   method: random_effects_hk
-  birge_ratio: 1.052
-  tau: 0.058
+  birge_ratio: 1.24
+  tau: 0.11
   method_split: null
   floors_applied: []
   tiers:
@@ -75,7 +75,7 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.20 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Eger 1999,
-  Rochester 1973). They range from -4.16 to -3.89 kcal/mol. The combined value is -4.10 ± 0.20 kcal/mol.
+  Rochester 1973). They range from -4.16 to -3.89 kcal/mol. The combined value is -4.06 ± 0.23 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -99,30 +99,33 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −4.10 ± 0.20, is 0.10 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −4.06 ± 0.23, is 0.14 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
       were not read differ.'
   measurements:
   - id: d1
     year: 1999
-    trust: not rated
-    weight: 0.229
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    trust: limited
+    weight: 0.355
+    appraisal: A known amount of the alkanol in 10 mL of saline was equilibrated with 30 mL of air in a syringe
+      at 37 °C for 2 hours, and the gas was analyzed. Errors come from 4 to 8 repeats. The liquid was saline rather
+      than water, the time to equilibrium was not tested, and the values need correction from 37 to 25 °C. Values
+      for unfluorinated alkanols are repeated from an earlier paper of the group.
   - id: d2
     year: 1973
     trust: good
-    weight: 0.771
+    weight: 0.645
     appraisal: 'Vapor and liquid compositions were measured in a recirculating still that was checked with propan-2-ol.
       The measurements were made at 30 or 35 °C and corrected to 25 °C with separately measured enthalpies. For
       this compound: the mean of five measurements at 303 K and low concentration.'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Rochester 1973 (77%) and Eger 1999 (23%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.06 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −4.10 ± 0.20 kcal/mol. We rate this result provisional, because leaving out
-      one paper moves the value by up to 0.20.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Rochester 1973 (64%) and Eger 1999 (36%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.11 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −4.06 ± 0.23 kcal/mol. We rate this result moderate, because 1 of the 2 papers
+      used is rated good or better, and leaving out one paper moves the value by up to 0.17.'
+    robustness: moderate
     leave_one_out:
     - -4.156
     - -3.893

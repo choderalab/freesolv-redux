@@ -55,7 +55,13 @@ Verification levels in the records:
 
 The first three can support a change. ThermoML values are used only as given in the paper's own units, because NIST's
 unit conversions could not be matched to print for two papers. They are in `extractions/thermoml2020.csv` and come from a
-scripted read of the NIST files, so they have not had a second reading against the papers.
+scripted read of the NIST files. The second reading of these values used NIST's original XML files and a separately written
+program; all agreed (2026-12-30). It checks our copying, not NIST's transcription of the papers.
+
+**What counts as a second reading.** A second reader opens the source without having copied the first number, and the two are
+compared. For values read from an abstract, an open web page or an IUPAC data sheet in the first pass, the second reader was a
+separate verifying agent that opened the source itself; its notes are in each record under `verification`. The sources that
+have had a second reading are listed in `extractions/second_readings.csv`.
 
 ### Explaining each decision
 
@@ -158,7 +164,7 @@ correctly cited original data by three to one. We checked our process against ea
 | Later papers repeat a number, which then looks like independent agreement | Only entries marked as measured are used. The same number from the same authors counts once. A change must survive counting every repeated number once, except when both papers were read and each made its own measurement | In place |
 | Wrong, incomplete or non-existent references | Each DOI is checked against Crossref for existence, year, volume and first page. This found one wrong reference in the compilation (Nelson and Hoff 1968) and one non-existent DOI in FreeSolv (10.1139/v91-2) | In place; sources without a DOI are unchecked |
 | Garbled digits | Two independent readings of each paper. 567 values read in papers were compared with the compilation's listing of the same papers: 530 agree within 0.06 kcal/mol, and the largest difference is 0.35 | In place for papers read |
-| Wrong quantity, isomer, temperature or medium | Structures are matched by InChIKey, not by name. Units are converted explicitly. Temperature and seawater notes missing from the compilation's data file are read from its web pages | In place |
+| Wrong quantity, isomer, temperature or medium | Structures are matched by InChIKey, not by name. Isotope-labelled compounds, the other E/Z isomer and other diastereomers are rejected; enantiomers are treated as the same compound. Units are converted explicitly. Temperature and seawater notes missing from the compilation's data file are read from its web pages | In place |
 | Values with no stated origin | Never used | In place |
 | "Recommended" or "selected" values | Never counted as measurements | In place |
 | Averages that hide copies and understate the uncertainty | Repeats are removed, between-laboratory scatter is included, and minimum uncertainties apply | In place |
@@ -187,6 +193,14 @@ correctly cited original data by three to one. We checked our process against ea
 - **Papers that quote rather than measure.** Compilations sometimes list a paper as the source of a measurement when it took
   the number from elsewhere, for example Bagno et al. (1991). These are not counted.
 - **Estimates listed as measurements.** Hwang et al. (1992) call their values accurate to an order of magnitude. Not counted. Burkhard et al. (1985) predict all their constants for PCBs from correlations. A source marked as tier E in `sources.csv` is never averaged and never used to check a proposal.
+- **Labelled compounds taken for normal ones.** Until 2026-12-30, matching to NIST's files compared only the first block of the
+  InChIKey, so vapor pressures of deuterated hydrocarbons (measured by [Zhao 2008](https://doi.org/10.1021/je800091s)) were counted for toluene, benzene, hexane and
+  others, and those of geraniol for nerol. The match now also checks isotopes and stereochemistry. No value moved by more than
+  0.001 kcal/mol.
+- **Quoted values inside a measuring paper.** Some tables mix new measurements with values repeated from earlier papers. The
+  repeated ones are kept in the record but not averaged. Example: the unfluorinated alkanols in Eger 1999.
+- **Measurements inside a collecting paper.** The reverse also happens. Hine 1965 was first treated as a collection only, but it
+  measured five compounds itself, including the dimethyl ether value that FreeSolv uses.
 - **Wrong isomer in a compilation.** Sander files the iso-pentyl alcohol of Kaneko et al. (1994) under 2-methyl-1-butanol.
 - **Seawater or saline.** Values in seawater are not used. Values in 0.3 M salt are used, with a note.
 

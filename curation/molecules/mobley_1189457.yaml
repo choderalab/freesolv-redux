@@ -15,27 +15,31 @@ determinations:
   location: Table III, p. 3 of the article
   method: vp_solubility
   tier: B
-  reported: solubility 0.0041 M (measured in this work) and vapor pressure 0.76 mmHg at 25 C
+  reported: solubility 0.0041 M (measured in this work) at 25 C; vapor pressure 0.487 mmHg at 25 C from the NIST
+    WebBook fit
   inputs:
     kind: vp_solubility
-    P: 0.76
+    P: 0.487
     P_units: mmHg
     P_T_K: 298.15
     S: 0.0041
     S_units: M
     S_T_K: 298.15
     MW: 124.2
-  dg: -2.73
+    compiler_rel_sigma: 0.3
+  dg: -2.994
   sigma: 0.35
   used: true
-  reason: Read in the paper. The solubility was measured by ultraviolet absorption after 4 h of stirring. The vapor
-    pressure is a literature value.
+  reason: Read in the paper. The solubility was measured by ultraviolet absorption after 4 h of stirring. The paper
+    estimated the vapor pressure (0.76 mmHg) from the boiling point and a chart, so it was replaced by the Antoine
+    fit in the NIST WebBook to measurements of Osborn 1966. They cover 117 to 202 C, so the extrapolation to 25
+    C was given an uncertainty of 30%.
   duplicate_of: null
   verification:
     status: verified
     level: primary
-    by: one reading (AI agent); second reading pending
-    date: '2026-12-28'
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
     note: See extractions/hine1965carbon.csv.
 - id: d2
   source: hine1975structural
@@ -63,8 +67,8 @@ determinations:
     date: '2026-12-30'
   exclusion: superseded
 consensus:
-  value: -2.73
-  sigma: 0.45
+  value: -2.994
+  sigma: 0.43
   method: single
   birge_ratio: null
   tau: null
@@ -77,7 +81,7 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -2.73 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  1 of them read in the original paper (Hine 1965). The combined value is -2.73 ± 0.45 kcal/mol.
+  1 of them read in the original paper (Hine 1965). The combined value is -2.99 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -124,33 +128,27 @@ explanation:
   - work: Hine and Weimar
     year: 1965
     kind: inputs
-    printed: ''
+    printed: 4.07 × 10⁻³ M and 0.76 mmHg
     dg: null
     basis: read
     link: documented
     sources:
     - hine1965carbon
-    note: Hine 1975 cites it for the solubility in water and the vapor pressure. A collection of data from other
-      works, not a measurement
+    note: 'Hine 1975 cites it for the solubility in water and the vapor pressure. It measured the solubility (p.
+      3395). It did not measure the vapor pressure: that is an estimate from the boiling point and a chart (p. 3396)'
     input_for: solubility and vapor pressure
-    evidence: compiled
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. For the solubility, the cited
-    work is Hine 1965. It collects data from other works, so the original measurement has not been identified. For
-    the vapor pressure, the cited work is Hine 1965. It collects data from other works, so the original measurement
-    has not been identified. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
-    error.
-  origin_gap:
-    status: not_found
-    note: 'The original measurement of the solubility and vapor pressure has not been identified: the works cited
-      for it are collections of data, or we have not been able to check them.'
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Hine 1965, which we read. The vapor pressure was measured by Hine 1965, which we read. The listed uncertainty,
+    0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −2.73 ± 0.45, equals FreeSolv's value, so it is kept and only its uncertainty changes.
-      Hine 1965 may be the original source of FreeSolv's value, so it is not independent support.
+    text: 'The combined evidence, −2.99 ± 0.43, is 0.26 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d2
     year: 1975
@@ -160,17 +158,21 @@ explanation:
       conditions are unchecked.
   - id: d1
     year: 1965
-    trust: not rated
+    trust: limited
     weight: 1.0
-    appraisal: The value was read in the paper, but its method has not been described here yet.
+    appraisal: Most of Table III is collected from other work, but five compounds were measured. Dimethyl ether
+      and methanethiol were let into a flask of known volume, water was added stepwise, and the uptake was read
+      from gas volumes and pressures; repeated runs agreed within 2%. Dimethyl sulfide, thiophenol and thioanisole
+      were stirred with water for at least 4 hours and the clear solutions measured by ultraviolet absorption. Purity
+      is not stated and the bath for the liquids was held only to 2 °C.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −2.73 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −2.99 ± 0.43 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -2.73
-    - -2.73
+    - -2.994
+    - -2.994
   references:
     Abraham 1990: abraham1990thermodynamics
     Hine 1965: hine1965carbon
@@ -185,3 +187,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'
