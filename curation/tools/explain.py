@@ -424,7 +424,10 @@ def averaged_words(steps: list[dict], e: float) -> str:
     if by["unknown"]:
         t += f" We have not been able to check what {join(by['unknown'])} did."
     if deeper:
-        t += f" They took their data from {join(deeper)}. We have not read these, but from the way they are cited none appears to be a published measurement."
+        likely = [name(x["sources"][0]) for x in steps if x.get("evidence") == "likely"]
+        t += f" They took their data from {join([d for d in deeper if d not in likely])}."
+        if likely:
+            return t + f" The original experiment is probably {join(likely)}, which we have not been able to read."
     return t + ("" if by["measured"] else " No published experiment behind the number has been identified.")
 
 
@@ -433,6 +436,9 @@ def origin_gap(steps: list[dict], trail: str) -> dict | None:
     if trail in ("measurement_read", "measurement_unread", "candidate") or any(x["kind"] in ("measurement", "candidate") for x in steps):
         return None
     if trail == "averaged":
+        likely = [name(x["sources"][0]) for x in steps if x.get("evidence") == "likely"]
+        if likely:
+            return dict(status="not_confirmed", note=f"The trail leads to {join(likely)}, but we could not read {'it' if len(likely) == 1 else 'them'}, so the method and conditions are unchecked.")
         return None if any(x.get("evidence") == "measured" for x in steps) else dict(status="not_found", note="Every source named for this number is a review, a handbook or an unpublished communication. As far as we can tell, none is a published measurement, so we have no method or conditions to check.")
     last = [x for x in steps if x["link"] != "parallel"][-1]
     ts = inputs_trail(steps)

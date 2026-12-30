@@ -109,7 +109,7 @@ SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or 
     "shiu1988physical", "burkhard1985henry", "compernolle2014henry", "lide1995handbook", "abraham1984thermodynamics",
     "abraham1994hydrogen", "paasivirta2009environmentally", "govers1998partition", "yaws2003solubility",
     "plyasunov2001semiempirical", "schuurmann2000prediction", "irmann1965einfache", "sacan2005physico", "guthriesolv",
-    "dilling1977interphase", "wauchope1992pesticide", "siebers1996airborne", "khan1980pesticides", "gunther1968reported", "spencer1976literature", "kidd1991agrochemicals", "merck1996index", "mackay1997handbook", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
+    "dilling1977interphase", "wauchope1992pesticide", "siebers1996airborne", "khan1980pesticides", "gunther1968reported", "bailey1965herbicides", "spencer1976literature", "kidd1991agrochemicals", "merck1996index", "mackay1997handbook", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
 }
 
 DATABASES = {"hsdb2015substances", "mackay2006handbook", "mackay1993illustrated", "mackay1995illustrated", "eastcott1988environmentally"}  # collections of numbers from elsewhere, not measurements
