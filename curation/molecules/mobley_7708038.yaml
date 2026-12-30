@@ -34,42 +34,52 @@ determinations:
     note: See extractions/li1993stripping.csv.
 - id: d2
   source: rex1906loslichkeit
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.1E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4500 K
+  via: null
+  location: Table, p. 364
+  method: vp_solubility
+  tier: B
+  reported: solubility 2.45 g and 2.46 g per 1000 cm3 of water, vapor pressure 110.8 and 170.6 mmHg, at 20 and 30
+    C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0011
-    T_K: 298.15
-  dg: -0.594
-  sigma: 0.15
+    kind: vp_solubility
+    P: 137.98
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 2.4543
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 122.993
+    rel_sigma: 0.15
+  dg: -0.586
+  sigma: 0.089
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. He measured both the solubility and the pressure of the vapor above the liquid in contact
+    with water. The values at 25 C are interpolated between his at 20 and 30 C. A 15% floor is used, since he gives
+    no error.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-30'
+    note: See extractions/rex1906loslichkeit.csv.
 consensus:
   value: -0.575
-  sigma: 0.236
+  sigma: 0.212
   method: random_effects_hk
-  birge_ratio: 0.089
+  birge_ratio: 0.077
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - B
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.56 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Li 1993b). They range from -0.59 to -0.57 kcal/mol. The combined value is -0.57 ± 0.24
-  kcal/mol.
+rationale: FreeSolv lists -0.56 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Li 1993b, Rex 1906). They range from -0.59 to -0.57 kcal/mol. The combined value is -0.57
+  ± 0.21 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -228,13 +238,14 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −0.57 ± 0.24, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: The combined evidence, −0.57 ± 0.21, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Rex 1906 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d1
     year: 1993
     trust: high
-    weight: 0.735
+    weight: 0.591
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
@@ -243,19 +254,25 @@ explanation:
       very volatile solutes, at gas-to-water coefficients below about 0.3 to 0.46 (p3217-3218).
   - id: d2
     year: 1906
-    trust: not assessed
-    weight: 0.265
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.409
+    appraisal: 'Vapor pressure and solubility were both measured on the same purified liquids at 0, 10, 20 and 30
+      °C, and the vapor pressures were taken over liquid in contact with water, as the calculation requires. The
+      vessels were sealed, shaking continued until the undissolved volume stopped changing, and the vapor in the
+      air space was subtracted. The limits are that no temperature tolerance, purity percentage or scatter is given,
+      and that the amount dissolved is a small difference between two volume readings on a scale where 1 mm is about
+      0.02 cm3 or more. The gas-water ratio comes from saturated solutions, and 25 °C lies between two measured
+      temperatures. For this compound: the third row is printed as 10° but is the 20 °C row, as the pressure table
+      on p. 358 shows (p. 364).'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Li 1993b (74%) and Rex 1906 (26%). They agree within
-      their uncertainties. Result: −0.57 ± 0.24 kcal/mol. We rate this result provisional, because only one of the
-      papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Li 1993b (59%) and Rex 1906 (41%). They agree within
+      their uncertainties. Result: −0.57 ± 0.21 kcal/mol. We rate this result moderate, because 1 of the 2 papers
+      used is rated good or better, and leaving out one paper moves the value by up to 0.01.'
+    robustness: moderate
     leave_one_out:
-    - -0.594
+    - -0.586
     - -0.568
   references:
     Abraham 1984: abraham1984thermodynamics
@@ -269,7 +286,6 @@ explanation:
     Li 1993b: li1993stripping
     Rex 1906: rex1906loslichkeit
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Stull 1947: stull1947vapor
 open_questions: []
 provenance:

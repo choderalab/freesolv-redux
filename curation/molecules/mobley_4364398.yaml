@@ -204,42 +204,35 @@ determinations:
 - id: d8
   source: rex1906loslichkeit
   via: guthriesolv
-  location: 'Solubility: Rex 1906, Guthrie row (20 C). Vapor pressure: Thompson & Linnett 1936, NIST WebBook Antoine
-    fit of the authors'' data (273.3-307.6 K)'
+  location: Table, p. 363; p. 358
   method: vp_solubility
   tier: B
-  reported: 'solubility of liquid CH3I 14.2 g/L at 20 C (Guthrie row, Rex 1906); vapor pressure 0.4392 bar at 20
-    C from the NIST Antoine fit of Thompson & Linnett 1936: A 5.14281, B 1755.986, C 26.111'
+  reported: solubility 14.16 and 14.23 g per 1000 cm3 of water, vapor pressure 331.4 and 483.4 mmHg, at 20 and 30
+    C
   inputs:
     kind: vp_solubility
-    P: 0.4392
-    P_units: bar
-    P_T_K: 293.15
-    S: 14.2
+    P: 401.52
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 14.193
     S_units: g_L
+    S_T_K: 298.15
     MW: 141.94
-    S_T_K: 293.15
-    dlnH_dinvT_K: 3700
-  dg: -0.9
-  sigma: 0.35
+    rel_sigma: 0.15
+  dg: -0.908
+  sigma: 0.089
   used: true
-  reason: Liquid solubility (Rex 1906) with the vapor pressure of the pure liquid at the same temperature. The pressure
-    comes from NIST's Antoine fit of Thompson & Linnett's measurements (273.3-307.6 K; Stull 1947 gives 0.4410 bar).
-    The 20 C result is shifted to 298.15 K with the measured slope d ln H/d(1/T) = 3700 K of Elliott & Rowland (1993;
-    Sander), whose measurements span 0-22 C; the other measured slopes on Sander's page are 3000-3800 K (Swain &
-    Thornton, Glew & Moelwyn-Hughes, Balls, Hiatt, Hunter-Smith), and 3000 K would change the result by less than
-    0.02 kcal/mol. Rex's 30 C solubility is the same (14.2 g/L). The saturated solution is 0.10 M, below the 0.5
-    M limit. Rex's units (g/L of solution or of water) were not checked in the paper.
+  reason: Read in the paper. Rex measured both the solubility and the pressure of the vapor above the liquid in
+    contact with water. The values at 25 C are interpolated between his at 20 and 30 C. A 15% floor is used, since
+    he gives no error. Gross 1931 found that this compound reacts with water. They judged that the error is small
+    if Rex worked quickly, but he does not say how long each run took.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie: Rex 1906, 14.2 g/L (2%) at 20 C and 30 C; 15.7 g/L at 0 C; 14.5 g/L at 10 C. NIST WebBook C74884
-      Antoine fit (Thompson and Linnett 1936, 273.3-307.6 K): A 5.14281, B 1755.986, C 26.111, which gives 0.43919
-      bar at 293.15 K. The Stull fit gives 0.4410 bar. MW 141.94. convert.py with dlnH_dinvT_K 3700: -0.900 / 0.350.
-      The saturated solution is 0.10 M. Rex''s basis (g/L of solution or of water) was not checked.'
+    level: primary
+    by: read in the paper
+    date: '2026-12-30'
+    note: A second, independent reading agreed.
 - id: d9
   source: ooki2011determination
   via: sander2023compilation
@@ -344,13 +337,14 @@ determinations:
     note: 'Earlier verification (verify-1): Sander 1.9x10^-3, 3700 K, type M; Guthrie solubilities 15.7, 14.5, 14.2,
       14.2 g/L at 0-30 C.'
 consensus:
-  value: -0.888
-  sigma: 0.082
+  value: -0.891
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.191
+  birge_ratio: 0.196
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
   - B
@@ -361,12 +355,11 @@ flags: []
 rationale: 'FreeSolv gives -0.89 kcal/mol with a default 0.60 uncertainty and cites Rizzo 2006; the value matches
   the compiled vapor pressure/solubility value of Abraham 1984. Five air-water partition studies classified by Sander
   as measured (1953-1996, tier A; the pure-water medium and, for Gan & Yates, the method are not confirmed from
-  the papers), the Hiatt 2013 interpolation method (tier C), and Rex 1906’s solubility combined with Thompson &
-  Linnett 1936’s vapor pressure (tier B) range from -0.95 to -0.81 kcal/mol. The two 20-21 C values are shifted
-  with a measured slope for iodomethane. Hunter-Smith 1983 repeats Balls 1980a and is counted once; the seawater
-  values are excluded. The random-effects mean, -0.90 +/- 0.11 kcal/mol, confirms FreeSolv''s value and supports
-  a much smaller uncertainty. Update of 2026-12-29: Swain 1962 and Hiatt 2013 were read in the original; the combined
-  value is now -0.89 ± 0.08 kcal/mol.'
+  the papers), the Hiatt 2013 interpolation method (tier C), and Rex 1906’s solubility and vapor pressure (tier
+  B) range from -0.95 to -0.81 kcal/mol. The two 20-21 C values are shifted with a measured slope for iodomethane.
+  Hunter-Smith 1983 repeats Balls 1980a and is counted once; the seawater values are excluded. The random-effects
+  mean, -0.90 +/- 0.11 kcal/mol, confirms FreeSolv''s value and supports a much smaller uncertainty. Update of 2026-12-29:
+  Swain 1962 and Hiatt 2013 were read in the original; the combined value is now -0.89 ± 0.08 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -512,22 +505,35 @@ explanation:
   - work: Seidell
     year: 1941
     kind: inputs
-    printed: ''
+    printed: 1.419 g per 100 g of water at 20 °C
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - seidell1941solubilities
-    note: Named by Hansch 1968 as the source of the solubility. A collection of data from other works, not a measurement
+    note: Named by Hansch 1968 as the source of the solubility. It is a collection of data from other works. Page
+      22 takes this value from Rex 1906
     input_for: solubility in Hansch 1968
     evidence: compiled
+  - work: Rex
+    year: 1906
+    kind: inputs
+    printed: 14.16 g per L of water at 20 °C
+    dg: null
+    basis: read
+    link: documented
+    sources:
+    - rex1906loslichkeit
+    note: Named by Seidell 1941 as the source of the solubility. It measured the solubility and the vapor pressure
+    input_for: solubility in Seidell 1941
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by Swain 1962, which we read. Deno 1960, Irmann 1965, Hansch 1968 and Seidell 1941 are also cited for it. For
-    the vapor pressure, the cited works are Dreisbach 1961, Jordan 1954 and Stull 1947. They collect data from other
-    works, so the original measurement has not been identified. Dreisbach 1961 and Jordan 1954 could not be obtained.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+    by Swain 1962 and Rex 1906, which we read. Deno 1960, Irmann 1965, Hansch 1968 and Seidell 1941 are also cited
+    for it. For the vapor pressure, the cited works are Dreisbach 1961, Jordan 1954 and Stull 1947. They collect
+    data from other works, so the original measurement has not been identified. Dreisbach 1961 and Jordan 1954 could
+    not be obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
     note: 'The original measurement of the vapor pressure has not been identified: the works cited for it are collections
@@ -537,12 +543,12 @@ explanation:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
     text: The combined evidence, −0.89 ± 0.08, equals FreeSolv's value, so it is kept and only its uncertainty changes.
-      Swain 1962 may be the original source of FreeSolv's value, so it is not independent support.
+      Swain 1962 and Rex 1906 may be the original source of FreeSolv's value, so it is not independent support.
   measurements:
   - id: d1
     year: 2013
     trust: limited
-    weight: 0.051
+    weight: 0.045
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
@@ -558,7 +564,7 @@ explanation:
   - id: d2
     year: 1996
     trust: not assessed
-    weight: 0.089
+    weight: 0.079
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d10
@@ -570,7 +576,7 @@ explanation:
   - id: d3
     year: 1993
     trust: not assessed
-    weight: 0.088
+    weight: 0.077
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
@@ -582,13 +588,13 @@ explanation:
   - id: d4
     year: 1980
     trust: not assessed
-    weight: 0.089
+    weight: 0.079
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
     year: 1962
     trust: high
-    weight: 0.559
+    weight: 0.491
     appraisal: The gas was sealed over degassed water and its pressure gave the amount in each phase, so no calibration
       was needed. Temperature was held within 0.01 °C, runs agree within about 2%, and the authors report good agreement
       with an earlier study. The lowest temperature was 29.4 °C, so the value at 25 °C uses the measured temperature
@@ -596,7 +602,7 @@ explanation:
   - id: d7
     year: 1953
     trust: not assessed
-    weight: 0.089
+    weight: 0.079
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d13
@@ -607,20 +613,26 @@ explanation:
       conditions are unchecked.
   - id: d8
     year: 1906
-    trust: not assessed
-    weight: 0.034
-    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
-      are unchecked.
+    trust: limited
+    weight: 0.151
+    appraisal: Vapor pressure and solubility were both measured on the same purified liquids at 0, 10, 20 and 30
+      °C, and the vapor pressures were taken over liquid in contact with water, as the calculation requires. The
+      vessels were sealed, shaking continued until the undissolved volume stopped changing, and the vapor in the
+      air space was subtracted. The limits are that no temperature tolerance, purity percentage or scatter is given,
+      and that the amount dissolved is a small difference between two volume readings on a scale where 1 mm is about
+      0.02 cm3 or more. The gas-water ratio comes from saturated solutions, and 25 °C lies between two measured
+      temperatures.
   synthesis:
     text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Swain 1962 (56%), Gan 1996 (9%) and Balls 1980a (9%).
-      They agree within their uncertainties. Result: −0.89 ± 0.08 kcal/mol. We rate this result moderate, because
+      have not read, counts for less. The largest weights are Swain 1962 (49%), Rex 1906 (15%) and Gan 1996 (8%).
+      They agree within their uncertainties. Result: −0.89 ± 0.08 kcal/mol. The uncertainty was raised to our minimum
+      of 0.08, because errors shared by several papers can''t be ruled out. We rate this result moderate, because
       1 of the 7 papers used is rated good or better, and leaving out one paper moves the value by up to 0.01.'
     robustness: moderate
     leave_one_out:
-    - -0.901
-    - -0.882
+    - -0.903
+    - -0.886
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
@@ -629,6 +641,7 @@ explanation:
     Deno 1960: deno1960activity
     Dreisbach 1961: dreisbach1961physical
     Gan 1996: gan1996degradation
+    Gross 1931: gross1931slightly
     Hansch 1968: hansch1968linear
     Hiatt 2013: hiatt2013determination
     Hine 1975: hine1975structural
@@ -653,8 +666,6 @@ open_questions:
 - The independent reviewer said hydrolysis is too slow to matter (half-life of months at 25 C) from memory; not
   sourced, and no flag is set.
 omitted_leads:
-- lead: Rex 1906 solubilities at 0, 10, and 30 C (15.7, 14.5, 14.2 g/L; Guthrie rows)
-  reason: Same study as d8; the 20 C point is used (the 30 C value is identical).
 - lead: Kudchadker et al. 1979 (J. Phys. Chem. Ref. Data 8, 499) vapor pressure, log(kPa) 1.732 at 25 C (Guthrie
     row, 'review')
   reason: A review of vapor pressures, not a partition measurement; d8 uses a primary vapor pressure instead. It

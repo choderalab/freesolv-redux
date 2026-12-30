@@ -40,6 +40,38 @@ determinations:
     date: '2026-12-30'
     note: See extractions/thermoml2020.csv.
 - id: d2
+  source: bennett1928ethers
+  via: null
+  location: Table II, p. 1934
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.25% by weight at 25 C; vapor pressure 8.4739 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 8.4739
+    P_units: kPa
+    P_T_K: 298.15
+    S: 2.4926
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 102.177
+    rel_sigma: 0.1
+  dg: -1.164
+  sigma: 0.059
+  used: true
+  reason: Read in the paper. The solubility was measured. Vapor pressure from ThermoML (Lladosa 2006). A 10% floor
+    is used, since the two methods of the paper differ. The solubility at 25 C is a short extrapolation from about
+    20 to 23 C. The turbidity method is used here, because the authors say their volumetric method reads too high
+    for so low a solubility.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/bennett1928ethers.csv.
+- id: d3
   source: butler1935solubility
   via: null
   location: p. 953
@@ -63,7 +95,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/butler1935solubility.csv.
-- id: d3
+- id: d4
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -88,7 +120,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d4
+- id: d5
   source: li1993stripping
   via: null
   location: Table IV, pp. 3217-3218
@@ -111,7 +143,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
-- id: d5
+- id: d6
   source: hartkopf1973interfacial
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -126,7 +158,7 @@ determinations:
   dg: -1.005
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -136,23 +168,25 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -1.152
-  sigma: 0.096
+  value: -1.154
+  sigma: 0.084
   method: random_effects_hk
-  birge_ratio: 0.078
+  birge_ratio: 0.074
   tau: 0.0
-  method_split: null
+  method_split:
+    direct_partition: -1.153
+    vp_solubility: -1.157
   floors_applied: []
   tiers:
   - A
   - B
   - C
-  n: 4
+  n: 5
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.16 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
-  in the original paper (Atik 2004, Butler 1935b, Li 1993a, Li 1993b). They range from -1.19 to -1.15 kcal/mol.
-  The combined value is -1.15 ± 0.10 kcal/mol.
+rationale: FreeSolv lists -1.16 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
+  in the original paper (Atik 2004, Bennett 1928, Butler 1935b, Li 1993a, Li 1993b). They range from -1.19 to -1.15
+  kcal/mol. The combined value is -1.15 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -284,90 +318,101 @@ explanation:
   - work: Bennett and Philip
     year: 1928
     kind: inputs
-    printed: ''
+    printed: 0.49% by weight at 25 °C
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - bennett1928ethers
-    note: Named by Hansch 1968 as the source of the solubility. We have not established whether it measured this
-      quantity
-    input_for: solubility in Hansch 1968
-    evidence: unknown
+    note: Named by Hansch 1968 as the source of the solubility. It measured the solubility (Table I, p. 1934), not
+      the vapor pressure. The authors say this value is too high, and their second method gives 0.25%
+    input_for: solubility
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. For the solubility, the cited
-    works are Deno 1960, Hansch 1968, Butler 1935b and Bennett 1928. Deno 1960 and Hansch 1968 collect data from
-    other works, so the original measurement has not been identified. We have not established whether Butler 1935b
-    and Bennett 1928 measured it. For the vapor pressure, the cited works are Jordan 1954, Stull 1947 and Butler
-    1935b. Jordan 1954 and Stull 1947 collect data from other works, so the original measurement has not been identified.
-    We have not established whether Butler 1935b measured it. Jordan 1954 could not be obtained. The listed uncertainty,
-    0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Bennett 1928, which we read. Deno 1960, Hansch 1968 and Butler 1935b are also cited for it. For the vapor
+    pressure, the cited works are Jordan 1954, Stull 1947 and Butler 1935b. Jordan 1954 and Stull 1947 collect data
+    from other works, so the original measurement has not been identified. We have not established whether Butler
+    1935b measured it. Jordan 1954 could not be obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   origin_gap:
     status: not_found
-    note: 'The original measurement of the solubility and vapor pressure has not been identified: the works cited
-      for it are collections of data, or we have not been able to check them.'
+    note: 'The original measurement of the vapor pressure has not been identified: the works cited for it are collections
+      of data, or we have not been able to check them.'
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −1.15 ± 0.10, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes. Butler 1935b may be the original source of FreeSolv's value, so it is not independent
-      support.
+    text: The combined evidence, −1.15 ± 0.08, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Bennett 1928 and Butler 1935b may be the original source of FreeSolv's value,
+      so it is not independent support.
   measurements:
   - id: d1
     year: 2004
     trust: high
-    weight: 0.644
+    weight: 0.537
     appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
       was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
       separately published vapor pressures.
-  - id: d3
+  - id: d4
     year: 1993
     trust: good
-    weight: 0.04
+    weight: 0.033
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
       and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
-  - id: d4
+  - id: d5
     year: 1993
     trust: high
-    weight: 0.286
+    weight: 0.239
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
       to benzene, whose value the authors determined themselves (p3216). Repeat scatter for the other solutes is
       not given, and purity is described only as the highest available (p3215). The method becomes unreliable for
       very volatile solutes, at gas-to-water coefficients below about 0.3 to 0.46 (p3217-3218).
-  - id: d5
+  - id: d6
     year: 1973
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 1935
     trust: low
-    weight: 0.03
+    weight: 0.025
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
       given (p953). Losses and an independent check are not described, and amines and acids were not corrected for
       ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
       hydrocarbon gases come from other people''s data (p953).'
+  - id: d2
+    year: 1928
+    trust: limited
+    weight: 0.165
+    appraisal: The ethers were freed of halide until their density was constant (p1931), and the volumes of both
+      layers were read in sealed, calibrated tubes held within 0.01 C, with mixing repeated until the readings stopped
+      changing (p1932-1933). Two sets of measurements were made by this method, but only values read from smoothed
+      curves are printed, with corrections usually up to 0.05% by weight (p1934). Volumes were reproducible to less
+      than 0.01 cc on 4 to 5 cc of liquid (p1932-1933), which is about 0.2% by weight (our estimate), so the least
+      soluble ethers are uncertain in relative terms. The authors report that the turbidity method gave results
+      0.2% by weight lower for di-n-propyl ether (p1933), a factor of about two at 25 C (p1934). The water is not
+      described, and a free energy also needs a vapor pressure from another source.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Atik 2004 (64%), Li 1993b (29%) and Li 1993a (4%).
-      They agree within their uncertainties. Result: −1.15 ± 0.10 kcal/mol. We rate this result strong, because
-      3 of the 4 papers used are rated good or better, and no single paper moves the value by more than 0.01.'
+      have not read, counts for less. The largest weights are Atik 2004 (54%), Li 1993b (24%) and Bennett 1928 (16%).
+      They agree within their uncertainties. Result: −1.15 ± 0.08 kcal/mol. We rate this result strong, because
+      3 of the 5 papers used are rated good or better, and no single paper moves the value by more than 0.01.'
     robustness: strong
     leave_one_out:
     - -1.164
-    - -1.148
+    - -1.151
   references:
     Abraham 1990: abraham1990thermodynamics
     Atik 2004: atik2004measurement

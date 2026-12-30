@@ -10,6 +10,36 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: gross1931slightly
+  via: null
+  location: Table I, p. 1750
+  method: vp_solubility
+  tier: B
+  reported: solubility 1.24 g per 1000 g of water at 30 C, error 2.0%; vapor pressure 0.1895 kPa at 30 C
+  inputs:
+    kind: vp_solubility
+    P: 0.1895
+    P_units: kPa
+    P_T_K: 303.15
+    S: 1.2346
+    S_units: g_L
+    S_T_K: 303.15
+    MW: 267.835
+    rel_sigma: 0.2
+  dg: -2.605
+  sigma: 0.192
+  used: true
+  reason: Read in the paper. The solubility was measured. Vapor pressure from the equation in Kudchadker 1979 (Table
+    2, p. 502), fitted to 19 pressures measured by Gregory and Style near room temperature. Its average deviation
+    is 0.3 mmHg, so a 20% error is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/gross1931slightly.csv.
+- id: d2
   source: moore1995determination
   via: null
   location: Table I, p. 1187
@@ -34,7 +64,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/moore1995determination.csv.
   exclusion: physical
-- id: d2
+- id: d3
   source: mackay1993illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -48,33 +78,34 @@ determinations:
     T_K: 298.15
   dg: -2.591
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -2.591
-  sigma: 0.45
+  value: -2.605
+  sigma: 0.403
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -2.49 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -2.59 ± 0.45 kcal/mol. FreeSolv's value is kept
-  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
-  others (Mackay 1993), which repeat or derive numbers from other work, so the original measurements have to be
-  identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+  1 of them read in the original paper (Gross 1931). The combined value is -2.60 ± 0.40 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -115,38 +146,51 @@ explanation:
     status: not_found
     note: The number was calculated from values taken from other publications. We have not found the experiments
       that those values came from.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Mackay 1993), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: 'The combined evidence, −2.60 ± 0.40, is 0.11 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
-  - id: d1
+  - id: d2
     year: 1995
     trust: not rated
     weight: null
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d2
+  - id: d3
     year: 1993
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1931
+    trust: limited
+    weight: 1.0
+    appraisal: 'Excess compound was shaken with distilled water for at least 12 hours at 30 C, and for seven compounds
+      also at 15 C, with the bath held within 0.02 C; the solution was then diluted and measured with an interferometer
+      against weighed solutions of the same compound (p1744-1746, 1750). Readings that stayed constant over time
+      showed saturation and exposed compounds that reacted with water, vapor space and transfers were arranged to
+      limit evaporation, and most materials were purified with boiling or melting points reported (p1745-1750).
+      Errors estimated from duplicates are 0.3 to 3% for most compounds, 5% for p-dichlorobenzene and 8% for carbon
+      tetrabromide (p1750-1751); they describe repeatability, not a comparison with a second method. No vapor pressure
+      was measured, so a gas-water constant depends on another source, and nothing was measured at 25 C: compounds
+      with only the 30 C value need a temperature correction from elsewhere.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −2.59 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
-      Moore 1995 (−2.39, a known problem with the measurement). We rate this result provisional, because it rests
-      on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −2.60 ± 0.40 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). Read but set aside: Moore 1995 (−2.39, a known problem with the
+      measurement). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -2.591
-    - -2.591
+    - -2.605
+    - -2.605
   references:
     Abraham 1990: abraham1990thermodynamics
     Chambers 1996: chambers1996model
-    Mackay 1993: mackay1993illustrated
+    Gross 1931: gross1931slightly
+    Kudchadker 1979: kudchadker1979vapor
     Moore 1995: moore1995determination
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
@@ -158,3 +202,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

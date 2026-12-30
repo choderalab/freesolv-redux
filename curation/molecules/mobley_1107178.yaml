@@ -33,6 +33,37 @@ determinations:
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
 - id: d2
+  source: rex1906loslichkeit
+  via: null
+  location: Table, p. 364
+  method: vp_solubility
+  tier: B
+  reported: solubility 4.02 g and 4.13 g per 1000 cm3 of water, vapor pressure 107.1 and 166.2 mmHg, at 20 and 30
+    C
+  inputs:
+    kind: vp_solubility
+    P: 133.91
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 4.0761
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 155.966
+    rel_sigma: 0.15
+  dg: -0.764
+  sigma: 0.089
+  used: true
+  reason: Read in the paper. He measured both the solubility and the pressure of the vapor above the liquid in contact
+    with water. The values at 25 C are interpolated between his at 20 and 30 C. A 15% floor is used, since he gives
+    no error.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/rex1906loslichkeit.csv.
+- id: d3
   source: ooki2011determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -55,44 +86,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: physical
-- id: d3
-  source: rex1906loslichkeit
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.5E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4000 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0015
-    T_K: 298.15
-  dg: -0.778
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
 consensus:
   value: -0.746
-  sigma: 0.236
+  sigma: 0.212
   method: random_effects_hk
-  birge_ratio: 0.151
+  birge_ratio: 0.128
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - B
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.74 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Li 1993b). They range from -0.78 to -0.73 kcal/mol. The combined value is -0.75 ± 0.24
-  kcal/mol.
+rationale: FreeSolv lists -0.74 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Li 1993b, Rex 1906). They range from -0.76 to -0.73 kcal/mol. The combined value is -0.75
+  ± 0.21 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -226,35 +236,49 @@ explanation:
   - work: Seidell
     year: 1941
     kind: inputs
-    printed: ''
+    printed: 0.390 to 0.415 g per 100 g of water at 20 to 30 °C
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - seidell1941solubilities
-    note: Named by Hansch 1968 as the source of the solubility. A collection of data from other works, not a measurement
+    note: Named by Hansch 1968 as the source of the solubility. It is a collection of data from other works. Page
+      120 takes this value from Rex 1906
     input_for: solubility in Hansch 1968
     evidence: compiled
+  - work: Rex
+    year: 1906
+    kind: inputs
+    printed: 4.02 g per L of water at 20 °C
+    dg: null
+    basis: read
+    link: documented
+    sources:
+    - rex1906loslichkeit
+    note: Named by Seidell 1941 as the source of the solubility. It measured the solubility and the vapor pressure.
+      Seidell also lists values of Fühner 1924 and Gross 1931
+    input_for: solubility in Seidell 1941
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. For the solubility, the cited
-    works are Deno 1960, Irmann 1965, Hansch 1968 and Seidell 1941. They collect data from other works, so the original
-    measurement has not been identified. For the vapor pressure, the cited works are Dreisbach 1961, Jordan 1954
-    and Stull 1947. They collect data from other works, so the original measurement has not been identified. Dreisbach
-    1961 and Jordan 1954 could not be obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing
-    one, not a measured error.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Rex 1906, which we read. Deno 1960, Irmann 1965, Hansch 1968 and Seidell 1941 are also cited for it. For
+    the vapor pressure, the cited works are Dreisbach 1961, Jordan 1954 and Stull 1947. They collect data from other
+    works, so the original measurement has not been identified. Dreisbach 1961 and Jordan 1954 could not be obtained.
+    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
-    note: 'The original measurement of the solubility and vapor pressure has not been identified: the works cited
-      for it are collections of data, or we have not been able to check them.'
+    note: 'The original measurement of the vapor pressure has not been identified: the works cited for it are collections
+      of data, or we have not been able to check them.'
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −0.75 ± 0.24, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: The combined evidence, −0.75 ± 0.21, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Rex 1906 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d2
+  - id: d3
     year: 2011
     trust: not assessed
     weight: null
@@ -263,34 +287,41 @@ explanation:
   - id: d1
     year: 1993
     trust: high
-    weight: 0.735
+    weight: 0.591
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
       to benzene, whose value the authors determined themselves (p3216). Repeat scatter for the other solutes is
       not given, and purity is described only as the highest available (p3215). The method becomes unreliable for
       very volatile solutes, at gas-to-water coefficients below about 0.3 to 0.46 (p3217-3218).
-  - id: d3
+  - id: d2
     year: 1906
-    trust: not assessed
-    weight: 0.265
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.409
+    appraisal: Vapor pressure and solubility were both measured on the same purified liquids at 0, 10, 20 and 30
+      °C, and the vapor pressures were taken over liquid in contact with water, as the calculation requires. The
+      vessels were sealed, shaking continued until the undissolved volume stopped changing, and the vapor in the
+      air space was subtracted. The limits are that no temperature tolerance, purity percentage or scatter is given,
+      and that the amount dissolved is a small difference between two volume readings on a scale where 1 mm is about
+      0.02 cm3 or more. The gas-water ratio comes from saturated solutions, and 25 °C lies between two measured
+      temperatures.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Li 1993b (74%) and Rex 1906 (26%). They agree within
-      their uncertainties. Result: −0.75 ± 0.24 kcal/mol. We rate this result provisional, because only one of the
-      papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Li 1993b (59%) and Rex 1906 (41%). They agree within
+      their uncertainties. Result: −0.75 ± 0.21 kcal/mol. We rate this result moderate, because 1 of the 2 papers
+      used is rated good or better, and leaving out one paper moves the value by up to 0.02.'
+    robustness: moderate
     leave_one_out:
-    - -0.778
+    - -0.764
     - -0.734
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
     Deno 1960: deno1960activity
     Dreisbach 1961: dreisbach1961physical
+    Fühner 1924: fuehner1924homologen
+    Gross 1931: gross1931slightly
     Hansch 1968: hansch1968linear
     Hine 1975: hine1975structural
     Irmann 1965: irmann1965einfache
