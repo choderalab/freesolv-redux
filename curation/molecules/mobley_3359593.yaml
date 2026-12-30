@@ -11,29 +11,31 @@ freesolv:
 determinations:
 - id: d1
   source: mcfall2020water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Supporting Information, Table S4, p. S16
   method: direct_partition
   tier: A
-  reported: Hscp = 4.3E+00 mol/(m3 Pa) at 298.15 K
+  reported: KH = 4.40E+02 M/atm (SD 2.99E+01) at 298 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.3
+    form: Hcp_M_atm
+    value: 440.0
     T_K: 298.15
-  dg: -5.495
-  sigma: 0.15
+    rel_sigma: 0.068
+  dg: -5.501
+  sigma: 0.04
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Wetted-wall column. The value is printed only in the supporting information.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/mcfall2020water.csv.
 consensus:
-  value: -5.495
-  sigma: 0.25
+  value: -5.501
+  sigma: 0.18
   method: single
   birge_ratio: null
   tau: null
@@ -42,12 +44,11 @@ consensus:
   tiers:
   - A
   n: 1
-decision: pending_primary
+decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -5.26 kcal/mol. 1 measurement was used, none of them read in the original paper. The combined
-  value is -5.50 ± 0.25 kcal/mol. FreeSolv's value is kept until an original paper is read. McFall 2020 was read,
-  but we found no measurement of this compound there that we could use at 25 °C, so another paper is needed.
+rationale: FreeSolv lists -5.26 kcal/mol. 1 measurement was used, 1 of them read in the original paper (McFall 2020).
+  The combined value is -5.50 ± 0.18 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -60,33 +61,58 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Guthrie 2014
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Guthrie 2014, the SAMPL4 overview, which collected values from the literature.
-    We have not found the measurement behind it. The listed uncertainty, 0.18, is a stated value.
-  assessment_heading: Why it is not settled yet
+  - work: Guthrie (SAMPL4)
+    year: 2014
+    kind: inputs
+    printed: -5.26 kcal/mol
+    dg: -5.26
+    basis: read
+    link: documented
+    sources:
+    - guthrie2014sampl4
+    note: 'Table 2, pp. 157–158. Calculated from a solubility 4.57E-03 M (Barrera-Garcia 2006) and a vapor pressure,
+      1.58E-05 atm (boiling points in 19 papers). No vapor pressure was measured near 25 °C: it was extrapolated
+      from boiling points. The value moved by 1.18 kcal/mol when three boiling points were left out'
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Guthrie 2014 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.18, is a stated value.
+  cause: Vapor pressure extrapolated from boiling points
+  cause_confidence: likely
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Vapor pressure extrapolated from boiling points
+    confidence: likely
+    text: FreeSolv's −5.26 comes from Guthrie 2014, who calculated it from a solubility and a vapor pressure. No
+      vapor pressure had been measured near 25 °C, so it was extrapolated from boiling points in 19 papers. The
+      paper says the result moved by 1.18 kcal/mol when three of those points were left out, so the stated error
+      of 0.18 is too small. McFall 2020 later measured the partitioning directly at 25 °C and found −5.50.
+  - kind: A newer measurement disagrees with it
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. McFall 2020 was read, but we found no measurement
-      of this compound there that we could use at 25 °C, so another paper is needed.
+    text: 'The measurement we use is more negative than FreeSolv''s −5.26, and the combined value differs by 0.24
+      kcal/mol. Method: McFall 2020, wetted-wall column (after Fendinger 1988). It measures the distribution between
+      gas and water itself, while FreeSolv''s number was calculated from other quantities. Its method is not rated
+      good, so being newer does not by itself make it right.'
   measurements:
   - id: d1
     year: 2020
-    trust: not assessed
+    trust: limited
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: 'A modern direct method with trap recoveries, blanks, reservoir checks and replicates. The tabulated
+      constants and the flow-rate tests are only in the Supporting Information, which was not read. For this compound:
+      MEASURED in this paper, but the number is only in Table S4 of the Supporting Information and as a point in
+      Figure 2 (p. 3826). The PDF has no value, and I did not read one from the figure. The Supporting Information
+      is needed.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.50 ± 0.25 kcal/mol. We rate this result
+    text: 'One measurement was usable, so its value is taken directly: −5.50 ± 0.18 kcal/mol. We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.495
-    - -5.495
+    - -5.501
+    - -5.501
   references:
+    Fendinger 1988: fendinger1988laboratory
     Guthrie 2014: guthrie2014sampl4
     McFall 2020: mcfall2020water
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

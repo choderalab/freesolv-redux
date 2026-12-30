@@ -55,7 +55,7 @@ from rdkit import Chem
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sander  # noqa: E402
-from consensus import low_trust_conflicts  # noqa: E402
+from consensus import far_outside, low_trust_conflicts  # noqa: E402
 from edit_record import refresh, save  # noqa: E402
 from explain import name as label  # noqa: E402
 from freesolv_io import REPO, read_database, sigma_stated  # noqa: E402
@@ -109,7 +109,7 @@ SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or 
     "shiu1988physical", "burkhard1985henry", "compernolle2014henry", "lide1995handbook", "abraham1984thermodynamics",
     "abraham1994hydrogen", "paasivirta2009environmentally", "govers1998partition", "yaws2003solubility",
     "plyasunov2001semiempirical", "schuurmann2000prediction", "irmann1965einfache", "sacan2005physico", "guthriesolv",
-    "dilling1977interphase", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
+    "dilling1977interphase", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
 }
 
 DATABASES = {"hsdb2015substances", "mackay2006handbook", "mackay1993illustrated", "mackay1995illustrated", "eastcott1988environmentally"}  # collections of numbers from elsewhere, not measurements
@@ -393,9 +393,11 @@ def main(folder: str) -> None:
         for d in out:
             d["used"], d["exclusion"] = False, "pending"
             d["reason"] += " Set aside: it lies far from the other measurements, and the cause is not known."
+        outside = {d["id"] for d in far_outside(dets)}
         for d in low_trust_conflicts(dets):
             d["used"], d["exclusion"] = False, "low_trust"
-            d["reason"] += " Left out: its method has the lowest trust rating, and it disagrees with at least two better documented measurements that agree with one another."
+            d["reason"] += (" Left out: its method has the lowest trust rating, and it disagrees with every better documented measurement, by more than they disagree with one another."
+                            if d["id"] in outside else " Left out: its method has the lowest trust rating, and it disagrees with at least two better documented measurements that agree with one another.")
         # the same group reporting the same number again is one measurement (Pontolillo & Eganhouse 2001)
         live = sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] not in READ)
         for n1, d in enumerate(live):

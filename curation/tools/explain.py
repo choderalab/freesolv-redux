@@ -372,6 +372,22 @@ def lineage(rec: dict) -> tuple[list[dict], str, str]:
     return steps, trail, words
 
 
+def origin_gap(steps: list[dict], trail: str) -> dict | None:
+    """What to say at the end of a trail that does not reach an experiment, or None if it reaches (or names) one."""
+    if trail in ("measurement_read", "measurement_unread", "candidate") or any(x["kind"] in ("measurement", "candidate") for x in steps):
+        return None
+    last = [x for x in steps if x["link"] != "parallel"][-1]
+    if last["kind"] == "inputs" and not last.get("dead_end"):
+        return None  # the sources of the inputs are named
+    if last["kind"] == "compilation" and last["basis"] == "cited":
+        return dict(status="not_traced", note="The trail stops at a compilation that we have not read, so the original experiment has not been identified.")
+    if trail == "not_measured":
+        return dict(status="no_experiment", note="The number was calculated, not measured.")
+    if trail == "inputs":
+        return dict(status="not_found", note="The number was calculated from values taken from other publications. We have not found the experiments that those values came from.")
+    return dict(status="not_found", note="We have not found where this number was measured, so there is no method or set of conditions to check.")
+
+
 def trace(rec: dict) -> tuple[list[dict], str, str]:
     fs, rows = rec["freesolv"], genealogies().get(rec["mobley_id"], [])
     steps = [dict(work="FreeSolv", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
@@ -537,6 +553,9 @@ def justify(rec: dict) -> dict:
     hand = tables()[1].get(rec["mobley_id"], {})
     used = [d for d in rec["determinations"] if d["used"]]
     out = dict(genealogy=steps, trail=trail, genealogy_summary=f"{words} {unc}")
+    gap = origin_gap(steps, trail)
+    if gap:
+        out["origin_gap"] = gap
     if dec in PROPOSED:
         out.update(cause=hand.get("cause", ""), cause_confidence=hand.get("confidence", ""), assessment_heading="What is wrong with it")
         k, conf, txt = AUDIT[trail]

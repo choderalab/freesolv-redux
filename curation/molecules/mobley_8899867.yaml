@@ -11,43 +11,49 @@ freesolv:
 determinations:
 - id: d1
   source: hovorka2002determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.2E+00 mol/(m3 Pa) at 298.15 K, temperature slope 5900 K
+  via: null
+  location: Table 2, p. 141
+  method: other_cycle
+  tier: C
+  reported: p/x = 207 kPa at 333.15 K and 569 kPa at 353.15 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.2
-    T_K: 298.15
-  dg: -5.098
-  sigma: 0.15
+    form: Hpx_atm
+    value: 2.0429
+    T_K: 333.15
+    rel_sigma: 0.015
+    dlnH_dinvT_K: 5900
+    T_range_K:
+    - 333.15
+    - 353.15
+  dg: -5.072
+  sigma: 0.35
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Measured by distillation above 50 C. The lowest temperature was used and carried to
+    25 C with the slope of 5900 K that Sander lists for this paper.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hovorka2002determination.csv.
 consensus:
-  value: -5.098
-  sigma: 0.25
+  value: -5.072
+  sigma: 0.403
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied: []
   tiers:
-  - A
+  - C
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -5.10 ± 0.25 kcal/mol. FreeSolv's value is kept until an original
-  paper is read. Hovorka 2002 was read, but we found no measurement of this compound there that we could use at
-  25 °C, so another paper is needed.
+rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Hovorka 2002). The combined value is -5.07 ± 0.40 kcal/mol. FreeSolv's value is kept until
+  more of the original papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -104,34 +110,36 @@ explanation:
   genealogy_summary: The trail ends at Cabani 1981. We found no original experiment, method or measurement conditions
     behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
     error.
+  origin_gap:
+    status: not_found
+    note: We have not found where this number was measured, so there is no method or set of conditions to check.
   assessment_heading: Why it is not settled yet
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. Hovorka 2002 was read, but we found no measurement
-      of this compound there that we could use at 25 °C, so another paper is needed.
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement.
   measurements:
   - id: d1
     year: 2002
-    trust: not assessed
+    trust: not rated
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.10 ± 0.25 kcal/mol. We rate this result
+    text: 'One measurement was usable, so its value is taken directly: −5.07 ± 0.40 kcal/mol. We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.098
-    - -5.098
+    - -5.072
+    - -5.072
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1975b: cabani1975thermodynamic
     Cabani 1981: cabani1981group
     Hovorka 2002: hovorka2002determination
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

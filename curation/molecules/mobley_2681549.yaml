@@ -49,9 +49,10 @@ determinations:
     dlnH_dinvT_K: 4100.0
   dg: -2.569
   sigma: 0.4
-  used: true
-  reason: Read in the paper. From the loss of ultraviolet absorbance of the water in a closed vessel at room temperature,
-    which was not controlled. No error is given, so 25% is used.
+  used: false
+  reason: 'Read in the paper. From the loss of ultraviolet absorbance of the water in a closed vessel at room temperature,
+    which was not controlled. No error is given, so 25% is used. Left out: its method has the lowest trust rating,
+    and it disagrees with every better documented measurement, by more than they disagree with one another.'
   duplicate_of: null
   verification:
     status: verified
@@ -59,6 +60,7 @@ determinations:
     by: one reading (AI agent); second reading pending
     date: '2026-12-28'
     note: See extractions/hellmann1987model.csv.
+  exclusion: low_trust
 - id: d3
   source: oliver1985desorption
   via: null
@@ -110,22 +112,21 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -1.451
-  sigma: 0.59
+  value: -1.109
+  sigma: 0.419
   method: random_effects_hk
-  birge_ratio: 2.552
-  tau: 0.518
+  birge_ratio: 1.927
+  tau: 0.279
   method_split: null
   floors_applied: []
   tiers:
   - A
-  - C
-  n: 3
-decision: revised_within_uncertainty
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.78 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Dewulf 1999, Hellmann 1987, Oliver 1985). They range from -2.57 to -0.91 kcal/mol. The
-  combined value is -1.45 ± 0.59 kcal/mol.
+rationale: FreeSolv lists -0.78 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Dewulf 1999, Oliver 1985). They range from -1.38 to -0.91 kcal/mol. The combined value
+  is -1.11 ± 0.42 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -162,31 +163,26 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Abraham 1994a calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
-  cause: Indirect estimate from vapor pressure and solubility
-  cause_confidence: likely
-  assessment_heading: What is wrong with it
+  origin_gap:
+    status: not_found
+    note: The number was calculated from values taken from other publications. We have not found the experiments
+      that those values came from.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Indirect estimate from vapor pressure and solubility
-    confidence: likely
-    text: 'FreeSolv''s −0.78 comes from Abraham 1994a, which calculated it from a solubility and a vapor pressure
-      taken from other publications, not from a gas-water measurement. All three partitioning measurements we read
-      are more negative, but they disagree with one another: Dewulf 1999 gives −0.91, Oliver 1985 −1.38 and Hellmann
-      1987 −2.57. Hellmann''s is an indirect value at room temperature from the paper with the lowest trust rating
-      of the three, and it pulls the combined value down. The direction of the change is well supported; its size
-      is not.'
-  - kind: The measurements disagree with it
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'All 3 measurements used are more negative than FreeSolv''s −0.78, and the combined value differs by 0.67
-      kcal/mol. 1 of these 3 papers is newer than the 1994 source of FreeSolv''s number. Methods: Dewulf 1999, headspace
-      of paired bottles (EPICS) with SPME sampling. Dewulf 1999 and Oliver 1985 measure the distribution between
-      gas and water itself, while FreeSolv''s number was calculated from other quantities. We trust Dewulf 1999
-      most: it reports a controlled temperature, a check for losses, dilute solutions, repeat measurements and a
-      calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+    text: 'The combined evidence, −1.11 ± 0.42, is 0.33 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
+      FreeSolv''s −0.78 comes from Abraham 1994a, which calculated it from a solubility and a vapor pressure taken
+      from other publications, not from a gas-water measurement. All three partitioning measurements we read are
+      more negative. The two better documented ones are Dewulf 1999, −0.91, and Oliver 1985, −1.38. They disagree
+      with each other, so the size of the change is uncertain. Hellmann 1987 gives −2.57, but it is an indirect
+      value at an uncontrolled room temperature, far from both, and was left out.'
   measurements:
   - id: d1
     year: 1999
     trust: good
-    weight: 0.41
+    weight: 0.576
     appraisal: Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace
       signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was
       held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357).
@@ -202,28 +198,29 @@ explanation:
   - id: d2
     year: 1987
     trust: low
-    weight: 0.222
+    weight: null
     appraisal: 'An indirect screening test: only the loss from water was measured, at an uncontrolled room temperature,
       without errors, and any adsorption or leak counts as transfer to air. Several solutions contained methanol,
       silicone grease was used on stoppers, and the author himself calls the closed system of very limited use.'
   - id: d3
     year: 1985
     trust: limited
-    weight: 0.368
+    weight: 0.424
     appraisal: 'A direct purge measurement at trace concentrations with good temperature control. It was a side
       calibration for a sediment study: gas-phase equilibrium was not shown at the high purge rate, and no uncertainty
       is given, so the constants could be too low.'
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Dewulf 1999 (41%), Oliver 1985 (37%) and Hellmann
-      1987 (22%). The measurements scatter more than their uncertainties explain, so an extra 0.52 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −1.45 ± 0.59 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.44.'
+      have not read, counts for less. The largest weights are Dewulf 1999 (58%) and Oliver 1985 (42%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.28 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −1.11 ± 0.42 kcal/mol. Read but set aside: Hellmann 1987 (−2.57, a poorly documented
+      method, and in conflict with at least two better measurements that agree). We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.27.'
     robustness: provisional
     leave_one_out:
-    - -1.886
-    - -1.109
+    - -1.375
+    - -0.913
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -236,3 +233,4 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

@@ -72,9 +72,28 @@ def combine(values: list[float], sigmas: list[float]) -> dict:
             "tau": math.sqrt(tau2)}
 
 
+def far_outside(determinations: list[dict]) -> list[dict]:
+    """Used values with the lowest trust rating that disagree with every better documented value, from at least two papers, and
+    lie further from the nearest of them than the better documented values lie from one another."""
+    def base(d):
+        return max(float(d["sigma"]), PER_DET_FLOOR)
+
+    def rating(d):
+        return (d.get("rating") or ratings().get(d.get("source"), "")) if (d.get("verification") or {}).get("level") == "primary" else ""
+    used = [d for d in determinations if d.get("used") and d["tier"] in ("A", "B", "C")]
+    good = [d for d in used if rating(d) in ("1", "2", "3")]
+    if len({d.get("source") for d in good}) < 2:
+        return []
+    spread = max(d["dg"] for d in good) - min(d["dg"] for d in good)
+    return [d for d in used if rating(d) == "4"
+            and all(abs(d["dg"] - g["dg"]) > max(spread, 2 * math.hypot(base(d), base(g))) for g in good)]
+
+
 def low_trust_conflicts(determinations: list[dict]) -> list[dict]:
     """Used values to leave out because two things are both true: the paper has the lowest trust rating, judged from its method
-    alone, and the value disagrees with at least two better documented papers that agree with one another.
+    alone, and the value disagrees with at least two better documented papers. Those papers must either agree with one another,
+    or the value must disagree with every one of them and lie further from them than they lie from each other (added 2026-12-30,
+    after 1,3,5-trichlorobenzene, where a small conflict between two better papers kept in a value far from both).
 
     Neither reason is enough by itself: a poorly documented value that agrees stays in, and so does a well documented one that
     disagrees. The age of a paper is never a reason, and FreeSolv's value and calculated values play no part. "Agree" means
@@ -89,7 +108,7 @@ def low_trust_conflicts(determinations: list[dict]) -> list[dict]:
     if len({d.get("source") for d in good}) < 2:
         return []
     if any(abs(a["dg"] - b["dg"]) > 2 * math.hypot(base(a), base(b)) for a in good for b in good):
-        return []
+        return far_outside(determinations)
     w = [base(d) ** -2 for d in good]
     mean, s = sum(x * d["dg"] for x, d in zip(w, good)) / sum(w), sum(w) ** -0.5
     return [d for d in used if rating(d) == "4" and abs(d["dg"] - mean) > 2 * math.hypot(base(d), s)]

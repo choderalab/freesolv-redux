@@ -90,7 +90,8 @@ its inputs or the rules, not the YAML file.
    entries in `sources.csv` share both. `explain.py` writes these labels and links each to its DOI. Never leave a bare DOI in running
    text, and give a complete citation for a work that has no DOI.
    A lower trust rating adds uncertainty, so the paper counts for less. A measurement is left out for quality only if its paper has the
-   lowest rating **and** it disagrees with at least two better-rated papers that agree with each other. Age alone is never a reason.
+   lowest rating **and** it disagrees with at least two better-rated papers that agree with each other (or with
+   every better-rated paper, by more than they differ from each other). Age alone is never a reason.
 9. Values come from the rules, not from case-by-case acceptance. When a person flags a molecule, log it in `flags.csv`, find which
    rule failed, change the rule for every molecule, and list everything else that changed. Never patch the one record. A proposal
    is complete only when every paper behind FreeSolv's number, and every measurement used, has been read or shown not to exist.

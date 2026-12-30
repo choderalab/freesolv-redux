@@ -125,6 +125,10 @@ def test_trust():
     assert not low_trust_conflicts([old, d(-6.91, "2", "a")])                          # one better paper is not enough
     assert not low_trust_conflicts([old, d(-6.91, "2", "a"), d(-6.87, "3", "a")])      # nor two values from one paper
     assert not low_trust_conflicts([old, d(-6.91, "2", "a"), d(-6.40, "3", "b")])      # the better papers must agree
+    far = d(-5.0, "4", "far", 0.15)
+    assert low_trust_conflicts([far, d(-6.91, "2", "a"), d(-6.40, "3", "b")]) == [far]  # unless it is far outside all of them
+    assert not low_trust_conflicts([far, d(-6.91, "2", "a"), d(-5.90, "3", "b")])       # further than they are from each other
+    assert not low_trust_conflicts([d(-6.6, "4", "mid"), d(-7.4, "2", "a"), d(-5.9, "3", "b")])     # a value between them stays
     assert not low_trust_conflicts([d(-6.80, "4", "old"), d(-6.91, "2", "a"), d(-6.87, "3", "b")])  # a low rating alone is not a reason
     assert not low_trust_conflicts([d(-6.36, "3", "x"), d(-6.91, "2", "a"), d(-6.87, "3", "b")])    # nor is a conflict alone
 

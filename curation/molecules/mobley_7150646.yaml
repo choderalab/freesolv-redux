@@ -124,14 +124,17 @@ determinations:
     T_K: 298.15
   dg: -1.467
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 - id: d6
   source: hine1975structural
   via: sander2023compilation
@@ -158,24 +161,22 @@ determinations:
     date: '2026-12-30'
   exclusion: superseded
 consensus:
-  value: -1.691
-  sigma: 0.528
-  method: random_effects_hk
-  birge_ratio: 0.74
-  tau: 0.0
+  value: -1.864
+  sigma: 0.406
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 2
+  n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -2.30 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, 1 of them read in the original paper (Kuramochi 2004). They range from -1.86 to -1.47 kcal/mol. The combined
-  value is -1.69 ± 0.53 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because a
-  change would rest on one indirect measurement. Mackay 1981 was read, but we found no measurement of this compound
-  there that we could use at 25 °C, so another paper is needed.
+rationale: FreeSolv lists -2.30 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Kuramochi 2004). The combined value is -1.86 ± 0.41 kcal/mol. FreeSolv's
+  value is kept until more of the original papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -223,13 +224,16 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
+  origin_gap:
+    status: not_found
+    note: The number was calculated from values taken from other publications. We have not found the experiments
+      that those values came from.
   assessment_heading: Why it is not settled yet
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
     text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
-      indirect measurement. Mackay 1981 was read, but we found no measurement of this compound there that we could
-      use at 25 °C, so another paper is needed.
+      indirect measurement.
   measurements:
   - id: d2
     year: 2020
@@ -246,7 +250,7 @@ explanation:
   - id: d1
     year: 2004
     trust: good
-    weight: 0.565
+    weight: 1.0
     appraisal: 'The solubility was measured with replicates and good temperature control, though on 97% material.
       The Henry constant is only as good as the literature vapor pressure, which this paper neither measured nor
       assessed for 1,4-dibromobenzene. For this compound: For a solid, the ratio of solid vapor pressure to solubility
@@ -261,7 +265,7 @@ explanation:
   - id: d5
     year: 1981
     trust: not assessed
-    weight: 0.435
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
@@ -271,21 +275,17 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Kuramochi 2004 (56%) and Mackay 1981 (44%). They agree
-      within their uncertainties. Result: −1.69 ± 0.53 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
-      one of the papers used was read.'
+    text: 'One measurement was usable, so its value is taken directly: −1.86 ± 0.41 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -1.864
-    - -1.467
+    - -1.864
   references:
     Chambers 1996: chambers1996model
     Hine 1975: hine1975structural
     Kuramochi 2004: kuramochi2004measurements
-    Mackay 1981: mackay1981critical
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []

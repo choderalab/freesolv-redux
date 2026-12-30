@@ -35,6 +35,31 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ashworth1988air.csv.
 - id: d2
+  source: bennaim1980solubilities
+  via: null
+  location: Table XII, p. 584
+  method: dg_solution
+  tier: B
+  reported: dG = -17393.7 + 79.3 T - 0.079 T^2 cal/mol (gas to water, equal concentrations), standard deviation
+    15.7 cal/mol; -0.773 kcal/mol at 298.15 K
+  inputs:
+    kind: dg
+    value: -0.773
+    units: kcal
+    standard_state: 1M/1M
+  dg: -0.773
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Solubility of the liquid measured by ultraviolet absorption at several temperatures,
+    combined with literature vapor pressures.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/bennaim1980solubilities.csv.
+- id: d3
   source: hiatt2013determination
   via: null
   location: Table 2, p. 907
@@ -60,7 +85,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d3
+- id: d4
   source: karl2003dynamic
   via: null
   location: Table 2, p. 393
@@ -86,7 +111,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/karl2003dynamic.csv.
-- id: d4
+- id: d5
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -109,7 +134,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d5
+- id: d6
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -134,7 +159,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d6
+- id: d7
   source: li1993stripping
   via: null
   location: Table IV, pp. 3217-3218
@@ -157,7 +182,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
-- id: d7
+- id: d8
   source: sato1979partition
   via: null
   location: Table, p. 233
@@ -183,7 +208,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/sato1979partition.csv.
-- id: d8
+- id: d9
   source: perlinger1993application
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -198,7 +223,7 @@ determinations:
   dg: -0.449
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -207,7 +232,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: pending
-- id: d9
+- id: d10
   source: sanemasa1982solubility
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -222,7 +247,7 @@ determinations:
   dg: -0.507
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -232,26 +257,26 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -0.522
-  sigma: 0.08
+  value: -0.529
+  sigma: 0.092
   method: random_effects_hk
-  birge_ratio: 0.557
+  birge_ratio: 0.565
   tau: 0.0
   method_split:
     direct_partition: -0.542
-    other: -0.701
+    other: -0.725
   floors_applied:
   - method_split
-  - consensus_floor
   tiers:
   - A
+  - B
   - C
-  n: 7
+  n: 8
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.53 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them read
-  in the original paper (Ashworth 1988, Hiatt 2013, Karl 2003, Kondoh 1997, Li 1993a, Li 1993b, Sato 1979a). They
-  range from -0.91 to -0.48 kcal/mol. The combined value is -0.52 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -0.53 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them read
+  in the original paper (Ashworth 1988, Ben-Naim 1980, Hiatt 2013, Karl 2003, Kondoh 1997, Li 1993a, Li 1993b, Sato
+  1979a). They range from -0.91 to -0.48 kcal/mol. The combined value is -0.53 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -319,64 +344,67 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
+  origin_gap:
+    status: not_found
+    note: The number was calculated from values taken from other publications. We have not found the experiments
+      that those values came from.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −0.52 ± 0.08, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: The combined evidence, −0.53 ± 0.09, equals FreeSolv's value, so it is kept and only its uncertainty changes.
   measurements:
-  - id: d2
+  - id: d3
     year: 2013
     trust: limited
-    weight: 0.045
+    weight: 0.044
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
       older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
       temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
       most volatile, the most water-soluble and the highest-boiling compounds (p908).
-  - id: d3
+  - id: d4
     year: 2003
     trust: limited
-    weight: 0.043
+    weight: 0.041
     appraisal: Clean air was bubbled through a dilute solution in doubly distilled water at 22 C, and the fall of
       the gas signal with time gave the Henry constant (p385-386). The method is absolute, because it needs only
       the gas flow, the liquid volume and relative signals. The authors checked that bubbles reached equilibrium
       by changing the water depth, but show this only for compounds that are far more soluble than the aromatics
       (p387). Purity and concentration are not given, and repeats scatter by 4 to 24% depending on the compound
       (p393).
-  - id: d4
+  - id: d5
     year: 1997
     trust: limited
-    weight: 0.11
+    weight: 0.107
     appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
       the dimensionless constant is below about 0.1 (p87). The vials stood for only 30 min without mixing, and this
       time was tested at 60 C, not at 25 C (p85-86). The water was bottled mineral water, and neither purity nor
       losses were checked (p82). The scatter of individual compounds is not tabulated.
-  - id: d5
+  - id: d6
     year: 1993
     trust: good
-    weight: 0.031
+    weight: 0.03
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
       and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
-  - id: d6
+  - id: d7
     year: 1993
     trust: high
-    weight: 0.221
+    weight: 0.214
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
       to benzene, whose value the authors determined themselves (p3216). Repeat scatter for the other solutes is
       not given, and purity is described only as the highest available (p3215). The method becomes unreliable for
       very volatile solutes, at gas-to-water coefficients below about 0.3 to 0.46 (p3217-3218).
-  - id: d8
+  - id: d9
     year: 1993
     trust: not assessed
     weight: null
@@ -385,23 +413,28 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.398
+    weight: 0.386
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
       long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
       is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
       compounds (p33-34). Losses were not tested directly.
-  - id: d9
+  - id: d10
     year: 1982
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d7
+  - id: d2
+    year: 1980
+    trust: not rated
+    weight: 0.03
+    appraisal: The value was read in the paper, but its method has not been described here yet.
+  - id: d8
     year: 1979
     trust: limited
-    weight: 0.153
+    weight: 0.148
     appraisal: Equal doses of solute were put in vials with and without extra water, shaken at 37 C, and the drop
       in headspace peak height gave the water/air ratio directly. Five measurements with standard deviations are
       reported, and no literature value or absolute concentration is needed. Solute purity, bath tolerance and a
@@ -409,21 +442,21 @@ explanation:
       so the correction to 25 C depends on an enthalpy taken from elsewhere. The method works well for the ketones
       but is poorly suited to solutes that barely dissolve in water.
   synthesis:
-    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Ashworth 1988 (40%), Li 1993b (22%) and Sato 1979a
-      (15%). They agree within their uncertainties. Result: −0.52 ± 0.08 kcal/mol. The uncertainty was raised to
-      our minimum of 0.08, because errors shared by several papers can''t be ruled out. The uncertainty covers half
-      the gap between direct and indirect methods. We rate this result strong, because 3 of the 7 papers used are
-      rated good or better, and no single paper moves the value by more than 0.02.'
+      have not read, counts for less. The largest weights are Ashworth 1988 (39%), Li 1993b (21%) and Sato 1979a
+      (15%). They agree within their uncertainties. Result: −0.53 ± 0.09 kcal/mol. The uncertainty covers half the
+      gap between direct and indirect methods. We rate this result strong, because 3 of the 8 papers used are rated
+      good or better, and no single paper moves the value by more than 0.03.'
     robustness: strong
     leave_one_out:
-    - -0.547
-    - -0.503
+    - -0.558
+    - -0.512
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
     Ashworth 1988: ashworth1988air
+    Ben-Naim 1980: bennaim1980solubilities
     Cabani 1981: cabani1981group
     Hiatt 2013: hiatt2013determination
     Hine 1975: hine1975structural

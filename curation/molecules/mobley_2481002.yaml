@@ -48,7 +48,7 @@ determinations:
 - id: d2
   source: kawamoto1989parameters
   via: guthriesolv
-  location: Table 3 (as given by the Guthrie database row)
+  location: Table 3, p. 1995
   method: direct_partition
   tier: A
   reported: air-water partition coefficient 8.40E-02 (c_gas/c_aq) at 25 °C
@@ -61,21 +61,16 @@ determinations:
   sigma: 0.15
   used: true
   reason: Air-water partition coefficient that the Guthrie database marks as measured; Sander 2023 lists it as type
-    M (4.8e-3 mol m-3 Pa-1, which agrees). The paper is paywalled and its method is not known, so tier A rests on
-    Guthrie and Sander only (sources.csv). No stated uncertainty (the 10% in Guthrie's error column is the compiler's),
-    so the tier default is used. Worthington & Wade 2007 say their values were measured for the first time, which
-    questions whether this value is a measurement; see open_questions.
+    M (4.8e-3 mol m-3 Pa-1, which agrees). The printed value was checked in the paper. No stated uncertainty (the
+    10% in Guthrie's error column is the compiler's), so the tier default is used. Worthington & Wade 2007 say their
+    values were measured for the first time, which questions whether this value is a measurement; see open_questions.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-2 (AI agent)
-    date: '2026-12-07'
-    note: 'The Guthrie row gives [Kawamoto, 1989 #584], Table 3, 8.40E-02, M/M, KWG, 25 °C, status measured. Sander
-      gives Kawamoto & Urano (1989) 4.8e-3 mol m-3 Pa-1, type M, which equals K_aw 0.084. Re-ran convert.py: -1.468
-      ± 0.150, which matches. No abstract is available (Crossref and OpenAlex have none, and a web search found
-      none), so the method is unknown. Crossref metadata matches (Chemosphere 18, 1987-1996). Tier A follows sources.csv
-      but is provisional, as the record says.'
+    level: primary
+    by: read in the paper
+    date: '2026-12-29'
+    note: Second independent reading pending.
 - id: d3
   source: welke1998sorption
   via: sander2023compilation
@@ -179,10 +174,10 @@ rationale: 'FreeSolv gives -1.45 ± 0.10 kcal/mol from the SAMPL1 compilation (G
   Worthington & Wade 2007 measurement, which is probably its origin (inferred, not traced). Three direct air-water
   determinations exist: Worthington & Wade 2007 (abstract read), Kawamoto & Urano 1989 (via Guthrie), and Welke
   1998 (static headspace, via Sander). They give -1.46, -1.47, and -1.36 kcal/mol. The random-effects consensus,
-  -1.42 ± 0.17 kcal/mol, agrees with FreeSolv within 0.1 kcal/mol, so the rule gives revised_uncertainty. The value
+  -1.42 ± 0.18 kcal/mol, agrees with FreeSolv within 0.1 kcal/mol, so the rule gives revised_uncertainty. The value
   rests mainly on Worthington & Wade; the two compilation-level values change it by less than 0.02 kcal/mol. Update
   of 2026-12-28: values from 1 source were read in the paper or its published data table; the combined value is
-  now -1.42 ± 0.17 kcal/mol.'
+  now -1.42 ± 0.18 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -200,7 +195,7 @@ explanation:
     kind: candidate
     printed: 8.40E-02 M/M
     dg: -1.47
-    basis: paper_read
+    basis: read
     link: same_number
     sources:
     - kawamoto1989parameters
@@ -213,18 +208,19 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −1.42 ± 0.17, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: The combined evidence, −1.42 ± 0.18, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Kawamoto 1989 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d1
     year: 2007
     trust: not assessed
-    weight: 0.344
+    weight: 0.391
     appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
   - id: d3
     year: 1998
     trust: limited
-    weight: 0.382
+    weight: 0.435
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -233,20 +229,22 @@ explanation:
       (p1101).'
   - id: d2
     year: 1989
-    trust: not assessed
-    weight: 0.275
-    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
-      are unchecked.
+    trust: low
+    weight: 0.174
+    appraisal: 'A direct headspace measurement over a range of concentrations with linear plots. Only the gas was
+      analyzed, equilibrium at 1 h was not tested, losses were not checked and no uncertainties are given, which
+      matters most for sparingly soluble, sorbing compounds. For this compound: The paper calls this value nearly
+      equal to those of volatile organochlorine solvents (p. 1993).'
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Welke 1998 (38%), Worthington 2007 (34%) and Kawamoto
-      1989 (28%). They agree within their uncertainties. Result: −1.42 ± 0.17 kcal/mol. We rate this result provisional,
+      have not read, counts for less. The largest weights are Welke 1998 (44%), Worthington 2007 (39%) and Kawamoto
+      1989 (17%). They agree within their uncertainties. Result: −1.42 ± 0.18 kcal/mol. We rate this result provisional,
       because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -1.461
-    - -1.407
+    - -1.459
+    - -1.394
   references:
     Guthrie 2009: guthrie2009blind
     Kawamoto 1989: kawamoto1989parameters
@@ -281,10 +279,10 @@ provenance:
   date: '2026-12-07'
   verified_by: verify-2 (AI agent)
 consensus:
-  value: -1.424
-  sigma: 0.173
+  value: -1.418
+  sigma: 0.185
   method: random_effects_hk
-  birge_ratio: 0.255
+  birge_ratio: 0.239
   tau: 0.0
   method_split: null
   floors_applied: []

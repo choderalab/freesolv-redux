@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: butler1935hydration
+  via: null
+  location: p. 282; Table IV, p. 283
+  method: direct_partition
+  tier: A
+  reported: isoamyl alcohol, p/N = 593 mmHg per mole fraction at 25 C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.7803
+    T_K: 298.15
+  dg: -4.419
+  sigma: 0.15
+  used: false
+  reason: Not used. Wrong compound. Sander lists this value under 2-methylbutan-1-ol, but the paper measured isoamyl
+    alcohol boiling at 131.35 C, which is 3-methylbutan-1-ol.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/butler1935hydration.csv.
+  exclusion: physical
+- id: d2
   source: fenclova2010temperature
   via: null
   location: Table 2, pp. 3034-3035; vapor pressure from Tables 8 and 10
@@ -50,7 +75,7 @@ determinations:
     by: one reading (AI agent); second reading pending
     date: '2026-12-28'
     note: See extractions/fenclova2010temperature.csv.
-- id: d2
+- id: d3
   source: kaneko1994partition
   via: null
   location: Table 3, p. 71
@@ -76,45 +101,21 @@ determinations:
     date: '2026-12-28'
     note: See extractions/kaneko1994partition.csv.
   exclusion: pending
-- id: d3
-  source: butler1935hydration
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.7
-    T_K: 298.15
-  dg: -4.419
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
 consensus:
-  value: -4.474
-  sigma: 0.269
-  method: random_effects_hk
-  birge_ratio: 0.269
-  tau: 0.0
+  value: -4.502
+  sigma: 0.18
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 1
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Fenclova 2010). They range from -4.50 to -4.42 kcal/mol. The combined value is -4.47 ±
-  0.27 kcal/mol.
+rationale: FreeSolv lists -4.42 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Fenclova 2010). The combined value is -4.50 ± 0.18 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -170,52 +171,56 @@ explanation:
   - work: Butler, Ramchandani and Thomson
     year: 1935
     kind: measurement
-    printed: ''
-    dg: null
-    basis: paper_read
+    printed: -4.42 kcal/mol as we converted it
+    dg: -4.42
+    basis: read
     link: documented
     sources:
     - butler1935hydration
-    note: Not read for this compound
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Butler 1935a, which we have not read. We can't check how the number was
-    obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+    note: p. 282; Table IV, p. 283
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Butler 1935a. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.47 ± 0.27, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: The combined evidence, −4.50 ± 0.18, is 0.08 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Butler 1935a may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2010
     trust: limited
-    weight: 0.658
+    weight: 1.0
     appraisal: 'Five different techniques overlap for each alcohol, each value has a full uncertainty, and the temperature
       range brackets 298.15 K closely. No new value was taken at 298.15 K itself (the nearest are 293.15 and 303.15
       K), and experimental details are mostly in earlier papers. For this compound: FreeSolv draws one enantiomer;
       the paper does not state stereochemistry (irrelevant in water).'
-  - id: d2
+  - id: d3
     year: 1994
     trust: not rated
     weight: null
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d3
+  - id: d1
     year: 1935
-    trust: not assessed
-    weight: 0.342
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: null
+    appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
+      at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
+      carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
+      concordant determinations were made, with a spread of up to about 10%, or 40 cal/mol (p283-284). For the higher
+      alcohols the values were calculated from vapor pressure and solubility instead, and several of those vapor
+      pressures were extrapolated to 25 C (p282-283). The water, losses and a check on a known substance are not
+      described.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fenclova 2010 (66%) and Butler 1935a (34%). They agree
-      within their uncertainties. Result: −4.47 ± 0.27 kcal/mol. Read but set aside: Kaneko 1994 (−4.46, an unresolved
-      question). We rate this result provisional, because none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −4.50 ± 0.18 kcal/mol. Read but set aside:
+      Butler 1935a (−4.42, a known problem with the measurement); Kaneko 1994 (−4.46, an unresolved question). We
+      rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -4.502
-    - -4.419
+    - -4.502
   references:
     Abraham 1990: abraham1990thermodynamics
     Butler 1935a: butler1935hydration

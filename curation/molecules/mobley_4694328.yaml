@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: amoore1978partition
+  via: null
+  location: Table IV, p. 67
+  method: other_cycle
+  tier: D
+  reported: calculated air/water partition coefficient 14e-3 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.014
+    T_K: 298.15
+  dg: -2.529
+  sigma: 0.6
+  used: false
+  reason: 'Not used: an estimate, not a measurement. The authors calculated this number from a vapor pressure and
+    a solubility taken from the literature. It is not a measurement of theirs.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/amoore1978partition.csv.
+  exclusion: estimate
+- id: d2
   source: buttery1965water
   via: null
   location: Table I, p. 692
@@ -35,7 +60,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/buttery1965water.csv.
   exclusion: pending
-- id: d2
+- id: d3
   source: buttery1969food
   via: null
   location: Table I, p. 387
@@ -60,7 +85,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/buttery1969food.csv.
   exclusion: pending
-- id: d3
+- id: d4
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -86,7 +111,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
   exclusion: pending
-- id: d4
+- id: d5
   source: ruth2001interactions
   via: null
   location: Table 1, p. 2410
@@ -114,7 +139,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
   exclusion: pending
-- id: d5
+- id: d6
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -141,7 +166,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
   exclusion: pending
-- id: d6
+- id: d7
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -167,7 +192,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
   exclusion: pending
-- id: d7
+- id: d8
   source: ruth2002influence
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -191,48 +216,14 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: pending
-- id: d8
-  source: amoore1978partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.9E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.029
-    T_K: 298.15
-  dg: -2.533
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-consensus:
-  value: -2.533
-  sigma: 0.45
-  method: single
-  birge_ratio: null
-  tau: null
-  method_split: null
-  floors_applied:
-  - systematic
-  tiers:
-  - B
-  n: 1
-decision: pending_primary
+consensus: null
+decision: insufficient_data
 flags:
 - hydrates
-rationale: FreeSolv lists -2.29 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -2.53 ± 0.45 kcal/mol. This aldehyde partly forms
-  a hydrate in water, so the measured values are probably too negative for the molecule FreeSolv describes. FreeSolv's
-  value is kept until an original paper is read. Amoore 1978 was read, but we found no measurement of this compound
-  there that we could use at 25 °C, so another paper is needed.
+rationale: FreeSolv lists -2.29 kcal/mol with a placeholder uncertainty. No measured value that can be used was
+  found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. Every measurement found counts
+  the hydrate as dissolved aldehyde, and no measured hydration constant was found to correct for it. The number
+  in Amoore 1978 is calculated, not measured.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -310,13 +301,13 @@ explanation:
     FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why it is not settled yet
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: No usable measurement
     confidence: shown
-    text: This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the
-      molecule FreeSolv describes. FreeSolv's value is kept until an original paper is read. Amoore 1978 was read,
-      but we found no measurement of this compound there that we could use at 25 °C, so another paper is needed.
+    text: No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's
+      value is kept. Every measurement found counts the hydrate as dissolved aldehyde, and no measured hydration
+      constant was found to correct for it. The number in Amoore 1978 is calculated, not measured.
   measurements:
-  - id: d5
+  - id: d6
     year: 2002
     trust: low
     weight: null
@@ -325,13 +316,13 @@ explanation:
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
       the liquid concentration was corrected for what had moved into the gas. The measurement is 12 C above 25 C,
       with no other temperature from which to correct it.
-  - id: d7
+  - id: d8
     year: 2002
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 2001
     trust: limited
     weight: null
@@ -341,7 +332,7 @@ explanation:
       Equilibration was only 6 min, justified by preliminary tests that are not shown. Purity and losses are not
       discussed. The measurement was made at 37 C only, so it gives no 25 C value without a temperature coefficient
       from elsewhere.
-  - id: d3
+  - id: d4
     year: 1993
     trust: good
     weight: null
@@ -351,7 +342,7 @@ explanation:
       and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
-  - id: d6
+  - id: d7
     year: 1990
     trust: high
     weight: null
@@ -361,13 +352,7 @@ explanation:
       and recovery from the gas was above 98% (p1865-1866). Values average at least four runs with 5 to 10% scatter
       (p1867), and pH 4 to 8 made no difference (p1866). Purity is not stated. The coefficients are apparent: they
       count the hydrated form together with the free aldehyde (p1865).'
-  - id: d8
-    year: 1978
-    trust: not assessed
-    weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 1969
     trust: good
     weight: null
@@ -377,7 +362,7 @@ explanation:
       (p386-387). Adsorption was examined, and the ratio did not change with concentration for hexanal and 2-heptanone
       up to saturation (p387-389). Equilibration was at least 30 min without a time course, and neither the final
       purity nor the bath tolerance is given (p385-386).
-  - id: d1
+  - id: d2
     year: 1965
     trust: good
     weight: null
@@ -385,32 +370,15 @@ explanation:
       five replicates. Equilibration was only 15 min, the bottle was squeezed to sample, and adsorption was tested
       for only propanal and hexanal, which leaves the less volatile and more hydrophobic octanal and nonanal least
       secure. For this compound: Adsorption not tested.'
-  synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −2.53 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
-      Buttery 1965 (−3.09, an unresolved question); Buttery 1969 (−2.29, an unresolved question); Li 1993a (−2.34,
-      an unresolved question); van Ruth 2001 (−2.39, an unresolved question); van Ruth 2002b (−2.72, an unresolved
-      question). We rate this result provisional, because it rests on a single paper.'
-    robustness: provisional
-    leave_one_out:
-    - -2.533
-    - -2.533
+  synthesis: null
   references:
     Abraham 1990: abraham1990thermodynamics
     Amoore 1978: amoore1978partition
-    Buttery 1965: buttery1965water
     Buttery 1969: buttery1969food
-    Li 1993a: li1993measurement
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    van Ruth 2001: ruth2001interactions
-    van Ruth 2002b: ruth2002lactoglobulin
 open_questions:
 - Literature values probably include the hydrate. A sourced hydration constant is needed to correct them.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

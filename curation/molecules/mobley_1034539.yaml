@@ -12,7 +12,7 @@ determinations:
 - id: d1
   source: fang2006airwater
   via: guthriesolv
-  location: Table 1, p. 5416 (Guthrie row); Sander 2023 type M
+  location: Table 1, p. 5416
   method: direct_partition
   tier: A
   reported: 'H = 14.8 Pa m3/mol at 25 C (Sander: Hscp 6.8e-2 mol/(m3 Pa) at 298.15 K)'
@@ -24,23 +24,14 @@ determinations:
   dg: -3.034
   sigma: 0.15
   used: true
-  reason: 'Modified gas-purging measurement (abstract, PubMed 16878876: 4 non-ortho and 8 mono-ortho congeners,
-    5.6-21.8 Pa m3/mol, average precision 13%). Sander''s 6.8e-2 mol/(m3 Pa) equals 14.7 Pa m3/mol, which agrees.
-    The 13% average precision (0.08 kcal/mol) and Guthrie''s error column (1.0064 Pa m3/mol, 7%) are both below
-    the tier default, so the tier default sigma is kept until Table 1 gives the congener''s own SD. Paper not read
-    (paywalled).'
+  reason: Read in the paper. Mean of 3 measurements by gas purging, with 6.8% variation.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-6 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie row [Fang, 2006 #512] Table 1 p. 5416: 14.8 Pa m3/mol, KWG, 25 C, measured, final -3.04 kcal/mol.
-      Sander 2023 (CAS 38380-08-4) lists Fang et al. (2006) type M at 6.8e-2 mol/(m3 Pa), which is 14.7 Pa m3/mol.
-      The PubMed abstract (PMID 16878876) confirms the modified gas-purging method, 4 non-ortho and 8 mono-ortho
-      congeners (PCB 156 is mono-ortho), a range of 5.6-21.8 Pa m3/mol, and an average precision of 13%. The abstract
-      does not give the PCB 156 number or the temperature. convert.py gives -3.034, sigma 0.150. Tier A matches
-      sources.csv.'
+    level: primary
+    by: read in the paper
+    date: '2026-12-29'
+    note: Second independent reading pending.
 - id: d2
   source: tenhulscher2006henry
   via: null
@@ -179,11 +170,11 @@ determinations:
     status: unverified
   exclusion: duplicate
 consensus:
-  value: -3.241
-  sigma: 0.442
+  value: -3.203
+  sigma: 0.425
   method: random_effects_hk
-  birge_ratio: 1.216
-  tau: 0.196
+  birge_ratio: 1.391
+  tau: 0.239
   method_split: null
   floors_applied: []
   tiers:
@@ -199,9 +190,9 @@ rationale: 'FreeSolv gives -3.04 +/- 0.10 kcal/mol from the SAMPL3 overview; the
   differ by a factor of about 3 at a common temperature; for a solute this hydrophobic adsorption and incomplete
   stripping can bias gas-purge methods. Murphy 1983 and Bamford 2002 stay pending because the method or measured
   temperature for this congener is unknown, and Burkhard 1985 is a calculation. The random-effects consensus is
-  -3.24 ± 0.44 kcal/mol: the value moves by 0.20 kcal/mol, within the uncertainty, and FreeSolv''s 0.10 kcal/mol
+  -3.20 ± 0.42 kcal/mol: the value moves by 0.20 kcal/mol, within the uncertainty, and FreeSolv''s 0.10 kcal/mol
   uncertainty is far too small for this congener. Update of 2026-12-28: values from 1 source were read in the paper
-  or its published data table; the combined value is now -3.24 ± 0.44 kcal/mol.'
+  or its published data table; the combined value is now -3.20 ± 0.42 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -214,35 +205,38 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Geballe 2012
-  trail: no_experiment
+  trail: candidate
   genealogy_summary: FreeSolv cites Geballe 2012, the SAMPL3 overview, which collected values from the literature.
     We traced it to Fang 2006. The listed uncertainty, 0.10, is a stated value.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −3.24 ± 0.44, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+    text: 'The combined evidence, −3.20 ± 0.42, is 0.16 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
+      Fang 2006 may be the original source of FreeSolv''s value, so it is not independent support.'
   measurements:
   - id: d1
     year: 2006
-    trust: not assessed
-    weight: 0.573
-    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
-      are unchecked.
+    trust: good
+    weight: 0.653
+    appraisal: 'A well-controlled relative purge method with cosolvent-free solutions, a mass balance and replicate
+      columns. Equilibrium was tested for one congener only, and glass sorption is a remaining risk for the highly
+      chlorinated ones, with 25% scatter for PCB 189. For this compound: PCB 156 by structure (2,3,4,5 on one ring;
+      3,4 on the other). Not PCB 157, which is also in the table (16.6).'
   - id: d2
     year: 2006
     trust: not assessed
-    weight: 0.427
+    weight: 0.347
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fang 2006 (57%) and ten Hulscher 2006 (43%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.20 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −3.24 ± 0.44 kcal/mol. We rate this result provisional, because none of the
-      papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Fang 2006 (65%) and ten Hulscher 2006 (35%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.24 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −3.20 ± 0.42 kcal/mol. We rate this result provisional, because leaving out
+      one paper moves the value by up to 0.32.'
     robustness: provisional
     leave_one_out:
     - -3.52

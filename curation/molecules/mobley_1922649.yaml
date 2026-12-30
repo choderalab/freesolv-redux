@@ -25,10 +25,11 @@ determinations:
     compiler_rel_sigma: 0.5
   dg: -6.303
   sigma: 0.296
-  used: true
+  used: false
   reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
     coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
-    relative uncertainty is a floor. A later corrigendum changes only a plotted figure.'
+    relative uncertainty is a floor. A later corrigendum changes only a plotted figure. Set aside: it lies far from
+    the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
@@ -36,6 +37,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
+  exclusion: pending
 - id: d2
   source: fendinger1990henry
   via: null
@@ -64,27 +66,28 @@ determinations:
     note: See extractions/fendinger1990henry.csv.
 - id: d3
   source: rice1997henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 2293
   method: direct_partition
   tier: A
-  reported: Hscp = 2.6E+02 mol/(m3 Pa) at 293.15 K
+  reported: dimensionless Henry constant 1.57e-6 (standard error 0.48e-6, 3 replicates) at 20 C in distilled water
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 260.0
+    form: Kaw_cc
+    value: 1.57e-06
     T_K: 293.15
-  dg: -7.657
-  sigma: 0.212
+    rel_sigma: 0.31
+  dg: -7.66
+  sigma: 0.235
   used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie's
-    database; corrected with a generic entropy of hydration.
+  reason: Read in the paper. Wetted-wall column at 20 C, corrected to 25 C with a generic entropy of hydration.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/rice1997henry.csv.
 - id: d4
   source: metcalfe1980volatilization
   via: sander2023compilation
@@ -99,31 +102,33 @@ determinations:
     T_K: 293.15
   dg: -7.095
   sigma: 0.212
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie's
-    database; corrected with a generic entropy of hydration.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie''s
+    database; corrected with a generic entropy of hydration. Kept as a cross-check only: 2 papers with sound methods
+    were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: pending
 consensus:
-  value: -7.204
-  sigma: 0.374
+  value: -7.65
+  sigma: 0.288
   method: random_effects_hk
-  birge_ratio: 2.142
-  tau: 0.52
+  birge_ratio: 0.054
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  - C
-  n: 4
-decision: revised_uncertainty
+  n: 2
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -7.19 kcal/mol. 4 measurements were used, 2 of them read in the original paper (Chao 2017,
-  Fendinger 1990). They range from -7.66 to -6.30 kcal/mol. The combined value is -7.20 ± 0.37 kcal/mol.
+rationale: FreeSolv lists -7.19 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Fendinger
+  1990, Rice 1997a). They range from -7.66 to -7.64 kcal/mol. The combined value is -7.65 ± 0.29 kcal/mol. 1 value
+  far from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -138,18 +143,37 @@ explanation:
     note: Cites Guthrie 2009
   trail: no_experiment
   genealogy_summary: FreeSolv cites Guthrie 2009, the SAMPL1 overview, which collected values from the literature.
-    We have not found the measurement behind it. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why the value is kept
+    The listed uncertainty, 0.10, is a stated value.
+  origin_gap:
+    status: not_found
+    note: We have not found where this number was measured, so there is no method or set of conditions to check.
+  cause: An indirect estimate got most of the weight
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: An indirect estimate got most of the weight
     confidence: shown
-    text: The combined evidence, −7.20 ± 0.37, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: 'FreeSolv''s −7.19 comes from Guthrie 2009. Its table shows three values taken from experiments: −7.12
+      from a vapor pressure and a solubility, and −7.64 and −7.93 from two direct gas-water measurements. They were
+      averaged by their listed errors. The indirect value was given an error of only 0.04, so it received almost
+      90% of the weight. We read both papers with direct measurements, Fendinger 1990 and Rice 1997a. Once both
+      are put at 25 °C they agree, at −7.64 and −7.66. Both used the same type of apparatus, so an error common
+      to the method can''t be excluded.'
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: The measurements disagree with it
+    confidence: shown
+    text: 'Both measurements used are more negative than FreeSolv''s −7.19, and the combined value differs by 0.46
+      kcal/mol. Methods: Rice 1997a, wetted-wall column; Fendinger 1990, wetted-wall column. We trust Rice 1997a
+      most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions, repeat
+      measurements and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.23
+    weight: null
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -158,14 +182,15 @@ explanation:
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
   - id: d3
     year: 1997
-    trust: not assessed
-    weight: 0.246
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.425
+    appraisal: 'A direct method that analyzes both phases, checked by loading the compound from the air as well
+      as from the water. Purity is not given. Measured at 20 °C. For this compound: three runs with a 31% standard
+      error.'
   - id: d2
     year: 1990
     trust: limited
-    weight: 0.279
+    weight: 0.575
     appraisal: 'A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs.
       Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated
       inconsistently (23 or 25 °C). For this compound: Only three determinations, although the text says averages
@@ -173,25 +198,24 @@ explanation:
   - id: d4
     year: 1980
     trust: not assessed
-    weight: 0.246
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fendinger 1990 (28%), Rice 1997a (25%) and Metcalfe
-      1980 (25%). The measurements scatter more than their uncertainties explain, so an extra 0.52 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −7.20 ± 0.37 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Fendinger 1990 (57%) and Rice 1997a (42%). They agree
+      within their uncertainties. Result: −7.65 ± 0.29 kcal/mol. Read but set aside: Chao 2017 (−6.30, an unresolved
+      question). We rate this result moderate, because 1 of the 2 papers used is rated good or better, and leaving
+      out one paper moves the value by less than 0.01.'
+    robustness: moderate
     leave_one_out:
-    - -7.496
-    - -7.032
+    - -7.66
+    - -7.643
   references:
     Chao 2017: chao2017henry
     Fendinger 1990: fendinger1990henry
     Guthrie 2009: guthrie2009blind
-    Metcalfe 1980: metcalfe1980volatilization
     Rice 1997a: rice1997henry
     Sander 2023: sander2023compilation
 open_questions: []

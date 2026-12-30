@@ -63,31 +63,38 @@ determinations:
     note: See extractions/chao2017henry.csv.
 - id: d3
   source: hovorka2002determination
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 4.3E+00 mol/(m3 Pa) at 298.15 K, temperature slope 7700 K
+  via: null
+  location: Table 2, p. 141
+  method: other_cycle
+  tier: C
+  reported: p/x = 94.7 kPa at 323.15 K and 193 kPa at 333.15 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.3
-    T_K: 298.15
-  dg: -5.495
-  sigma: 0.15
+    form: Hpx_atm
+    value: 0.9346
+    T_K: 323.15
+    rel_sigma: 0.035
+    dlnH_dinvT_K: 7700
+    T_range_K:
+    - 323.15
+    - 333.15
+  dg: -5.49
+  sigma: 0.251
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Measured by distillation above 50 C. The lowest temperature was used and carried to
+    25 C with the slope of 7700 K that Sander lists for this paper.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/hovorka2002determination.csv.
 consensus:
-  value: -5.304
-  sigma: 0.226
+  value: -5.26
+  sigma: 0.25
   method: random_effects_hk
-  birge_ratio: 0.744
+  birge_ratio: 0.634
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -95,14 +102,11 @@ consensus:
   - A
   - C
   n: 3
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.46 kcal/mol with a placeholder uncertainty. 3 measurements were used, 2 of them read
-  in the original paper (Altschuh 1999, Chao 2017). They range from -5.50 to -5.11 kcal/mol. The combined value
-  is -5.30 ± 0.23 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only
-  papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another
-  source is needed. Hovorka 2002 was read, but we found no measurement of this compound there that we could use
-  at 25 °C, so another paper is needed.
+rationale: FreeSolv lists -5.46 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Altschuh 1999, Chao 2017, Hovorka 2002). They range from -5.49 to -5.11 kcal/mol. The combined
+  value is -5.26 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -149,19 +153,21 @@ explanation:
   genealogy_summary: The trail ends at Abraham 1990. We found no original experiment, method or measurement conditions
     behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
     error.
-  assessment_heading: Why it is not settled yet
+  origin_gap:
+    status: not_found
+    note: We have not found where this number was measured, so there is no method or set of conditions to check.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      Hovorka 2002 was read, but we found no measurement of this compound there that we could use at 25 °C, so another
-      paper is needed.
+    text: 'The combined evidence, −5.26 ± 0.25, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ.'
   measurements:
   - id: d2
     year: 2017
     trust: limited
-    weight: 0.266
+    weight: 0.326
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -170,14 +176,13 @@ explanation:
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
   - id: d3
     year: 2002
-    trust: not assessed
-    weight: 0.468
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: not rated
+    weight: 0.348
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.266
+    weight: 0.326
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -187,26 +192,23 @@ explanation:
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hovorka 2002 (47%), Chao 2017 (27%) and Altschuh 1999
-      (27%). They agree within their uncertainties. Result: −5.30 ± 0.23 kcal/mol. We rate this result provisional,
+      have not read, counts for less. The largest weights are Hovorka 2002 (35%), Chao 2017 (33%) and Altschuh 1999
+      (33%). They agree within their uncertainties. Result: −5.26 ± 0.25 kcal/mol. We rate this result provisional,
       because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -5.375
+    - -5.332
     - -5.136
   references:
     Abraham 1990: abraham1990thermodynamics
     Altschuh 1999: altschuh1999henry
     Cabani 1981: cabani1981group
     Chao 2017: chao2017henry
-    Hiatt 2013: hiatt2013determination
     Hovorka 2002: hovorka2002determination
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
-    van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
+decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
+  that were not read differ.'

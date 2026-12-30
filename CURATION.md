@@ -117,14 +117,17 @@ Every paper is named the same way everywhere: first author and year, for example
 
 ## When a value is left out because of its quality
 
-Two rules handle old or poorly documented experiments. Both were written down before being applied to any molecule, and both
-are applied by script to every record.
+Two rules handle old or poorly documented experiments. Both are applied by script to every record. They were written
+down before being applied to any molecule, except the addition to rule 2 dated below.
 
 1. **Trust sets weight.** The trust rating is given from the paper's own description of its method, before comparing it with
    other values. It adds to the uncertainty (table above), so a poorly documented value counts for less.
 2. **Two conditions to leave a value out.** A value is left out only if its paper has the lowest trust rating *and* it disagrees
    with at least two better documented papers that agree with one another. "Agree" means within twice their combined
    uncertainty. A low rating alone is not enough, and neither is disagreement alone.
+   If the better papers do not agree with one another, the value is left out only if it disagrees with every one of them and lies
+   further from them than they lie from each other. (Added 2026-12-30 after 1,3,5-trichlorobenzene was questioned; no other
+   molecule changed.)
 
 A paper's age is never a reason. Old papers are often rated low because they say little about purity, temperature or
 equilibrium, but some are excellent. FreeSolv's value and calculated values play no part. A value that is left out stays in the

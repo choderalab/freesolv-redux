@@ -10,7 +10,7 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: papers behind the proposed changes
 
 Every unread paper behind a proposed new value: first those that FreeSolv's own number comes from, then those that give a
-value used in the new average. 6 papers, generated from the records on 2026-12-29.
+value used in the new average. 5 papers, generated from the records on 2026-12-29.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
@@ -19,7 +19,6 @@ value used in the new average. 6 papers, generated from the records on 2026-12-2
 | Mash 1980. Mash, C. J.; Pemberton, R. C. National Physical Laboratory Report Chem 111. Teddington, UK, July 1980. | Origin of FreeSolv's number: formaldehyde | none; a library request may be needed |
 | Parmelee 1953. Parmelee, H. M. Water solubility of Freon refrigerants. Part I. Refrigerating Engineering 1953, 61, 1341. | Origin of FreeSolv's number: chloro-difluoro-methane | none; a library request may be needed |
 | Timmermans 1960. Timmermans, J. The Physico-Chemical Constants of Binary Systems in Concentrated Solutions, vol. 4. Interscience Publishers: New York, 1960. LCCN 59008839; OCLC 544463 (four-volume set, 1959-1960). | Origin of FreeSolv's number: acetonitrile | none; a library request may be needed |
-| Haimi 2006. Haimi, P.; Uusi-Kyyny, P.; Pokki, J.-P.; Aittamaa, J.; Keskinen, K. I. Infinite dilution activity coefficient measurements by inert gas stripping method. Fluid Phase Equilib. 2006, 243, 126-132. | Value used in the average: toluene | 10.1016/J.FLUID.2006.02.022 |
 
 ## 1. Tried and not available
 
@@ -49,7 +48,6 @@ Several older papers turned out to be free to read in a browser: the six Guthrie
 | Item | FreeSolv entries | Question |
 |---|---|---|
 | J. P. Guthrie, unpublished data given to D. Mobley, 2007-2008 | phenyl formate, diethoxymethoxybenzene, methylsulfonylmethane | Does David Mobley still have the original notes? |
-| `SAMPL4_Guthrie` | 41 entries | Probably Guthrie's SAMPL4 paper ([10.1007/s10822-014-9738-y](https://doi.org/10.1007/s10822-014-9738-y)); to be confirmed from the paper |
 | J. Lu, Ph.D. thesis, University of Western Ontario, 1994 | 1,2,2-trifluoroethoxybenzene | Library or thesis archive request |
 | `10.1139/v91-2` | diethyl butanedioate, 1-acetoxyethyl acetate, 1,4-dimethylpiperazine, diethyl propanedioate, 2-methoxy-2-methylpropane | This DOI does not exist. The closest real one, 10.1139/v91-002, is an unrelated natural-products paper, so the intended paper is unknown. It is probably one of Guthrie's in *Can. J. Chem.* 1991, vol. 69 |
 

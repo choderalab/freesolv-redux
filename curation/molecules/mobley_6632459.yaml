@@ -115,6 +115,31 @@ determinations:
     note: See extractions/kim2014recent.csv.
   exclusion: pending
 - id: d5
+  source: liu2015henry
+  via: null
+  location: p. 3 of the article
+  method: direct_partition
+  tier: A
+  reported: Henry constant (gas/water) 3.21e-3 at 23 C for a 0.04% solution
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00321
+    T_K: 296.15
+  dg: -3.329
+  sigma: 0.162
+  used: false
+  reason: Not used without a hydration constant. A single check measurement with no stated error. The measured value
+    counts the hydrate (gem-diol) as dissolved aldehyde.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/liu2015henry.csv.
+  exclusion: pending
+- id: d6
   source: richon1985infinite
   via: null
   location: Table VI, p. 1163
@@ -140,7 +165,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/richon1985infinite.csv.
   exclusion: pending
-- id: d6
+- id: d7
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -166,28 +191,6 @@ determinations:
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
   exclusion: pending
-- id: d7
-  source: liu2015henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.13
-    T_K: 298.15
-  dg: -3.422
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
 - id: d8
   source: mazza1980relative
   via: sander2023compilation
@@ -210,26 +213,118 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+- id: d9
+  source: mackay2006handbook
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.13
+    T_K: 298.15
+  dg: -3.422
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+- id: d10
+  source: mackay1995illustrated
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.013
+    T_K: 298.15
+  dg: -2.058
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
+    lies far from the other measurements, and the cause is not known.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: pending
+- id: d11
+  source: djerki1988solute
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.2E-02 mol/(m3 Pa) at 298.15 K, temperature slope 3200 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.032
+    T_K: 298.15
+  dg: -2.591
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+- id: d12
+  source: amoore1978partition
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.6E-01 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.16
+    T_K: 298.15
+  dg: -3.545
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
 consensus:
-  value: -3.398
-  sigma: 0.325
+  value: -3.264
+  sigma: 0.307
   method: random_effects_hk
-  birge_ratio: 0.136
-  tau: 0.0
+  birge_ratio: 1.098
+  tau: 0.161
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - systematic
   tiers:
   - A
-  n: 2
+  - B
+  n: 4
 decision: pending_primary
 flags:
 - hydrates
-rationale: 'FreeSolv lists -3.43 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -3.42 to -3.37 kcal/mol. The combined value is -3.40 ± 0.33 kcal/mol.
-  This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
-  FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Liu 2015 was read, but we found
-  no measurement of this compound there that we could use at 25 °C, so another paper is needed. Papers to read next:
-  Mazza 1980.'
+rationale: 'FreeSolv lists -3.43 kcal/mol with a placeholder uncertainty. 4 measurements were used, none of them
+  read in the original paper. They range from -3.54 to -2.59 kcal/mol. The combined value is -3.26 ± 0.31 kcal/mol.
+  1 value far from the rest was set aside. This aldehyde partly forms a hydrate in water, so the measured values
+  are probably too negative for the molecule FreeSolv describes. FreeSolv''s value is kept until an original paper
+  is read. Amoore 1978 was read, but we found no measurement of this compound there that we could use at 25 °C,
+  so another paper is needed. Papers to read next: Djerki 1988, Mazza 1980.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -310,16 +405,16 @@ explanation:
   - kind: Original papers still to be read
     confidence: shown
     text: 'This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the
-      molecule FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Liu 2015 was read,
+      molecule FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Amoore 1978 was read,
       but we found no measurement of this compound there that we could use at 25 °C, so another paper is needed.
-      Papers to read next: Mazza 1980.'
+      Papers to read next: Djerki 1988, Mazza 1980.'
   measurements:
-  - id: d7
+  - id: d5
     year: 2015
-    trust: not assessed
-    weight: 0.5
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: null
+    appraisal: A direct method checked with two other aldehydes. The solutions are more concentrated than in the
+      other studies, up to 1%, where formaldehyde forms chains in water.
   - id: d4
     year: 2014
     trust: good
@@ -341,7 +436,19 @@ explanation:
       five vials and a measurement at 25 C itself support the number. The limits are that any error in the butyronitrile
       value passes straight to the result, and that the 30 min equilibration time and the bath tolerance were not
       documented by a test.
-  - id: d6
+  - id: d9
+    year: 2006
+    trust: not assessed
+    weight: 0.195
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d10
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d7
     year: 1990
     trust: high
     weight: null
@@ -351,7 +458,13 @@ explanation:
       and recovery from the gas was above 98% (p1865-1866). Values average at least four runs with 5 to 10% scatter
       (p1867), and pH 4 to 8 made no difference (p1866). Purity is not stated. The coefficients are apparent: they
       count the hydrated form together with the free aldehyde (p1865).'
-  - id: d5
+  - id: d11
+    year: 1988
+    trust: not assessed
+    weight: 0.195
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
     year: 1985
     trust: not rated
     weight: null
@@ -359,7 +472,13 @@ explanation:
   - id: d8
     year: 1980
     trust: not assessed
-    weight: 0.5
+    weight: 0.415
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d12
+    year: 1978
+    trust: not assessed
+    weight: 0.195
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d2
@@ -381,26 +500,30 @@ explanation:
       for only propanal and hexanal, which leaves the less volatile and more hydrophobic octanal and nonanal least
       secure. For this compound: Partly hydrated in water; the paper measures total aldehyde.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Liu 2015 (50%) and Mazza 1980 (50%). They agree within
-      their uncertainties. Result: −3.40 ± 0.33 kcal/mol. Read but set aside: Buttery 1965 (−3.09, an unresolved
-      question); Buttery 1969 (−3.44, an unresolved question); Ji 2007 (−3.41, an unresolved question); Kim 2014
-      (−3.21, an unresolved question); Richon 1985 (−3.15, an unresolved question). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Mazza 1980 (42%), Mackay 2006 (20%) and Djerki 1988
+      (20%). The measurements scatter more than their uncertainties explain, so an extra 0.16 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −3.26 ± 0.31 kcal/mol. A further 0.20 was added for an
+      error shared by the measurements (shared vapor pressures and solubilities). Read but set aside: Buttery 1965
+      (−3.09, an unresolved question); Buttery 1969 (−3.44, an unresolved question); Ji 2007 (−3.41, an unresolved
+      question); Kim 2014 (−3.21, an unresolved question); Liu 2015 (−3.33, an unresolved question). We rate this
+      result provisional, because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -3.422
-    - -3.374
+    - -3.18
   references:
     Abraham 1990: abraham1990thermodynamics
+    Amoore 1978: amoore1978partition
     Buttery 1965: buttery1965water
     Buttery 1969: buttery1969food
+    Djerki 1988: djerki1988solute
     Ji 2007: ji2007internal
     Kim 2014: kim2014recent
     Liu 2015: liu2015henry
+    Mackay 2006: mackay2006handbook
     Mazza 1980: mazza1980relative
-    Richon 1985: richon1985infinite
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions:
@@ -408,3 +531,7 @@ open_questions:
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.
