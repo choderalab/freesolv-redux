@@ -40,145 +40,50 @@ determinations:
     date: '2026-12-28'
     note: See extractions/mcauliffe1966solubility.csv.
 - id: d2
-  source: duchowicz2020henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: polak1973mutual
+  via: null
+  location: Table 1, p. 4020
   method: vp_solubility
   tier: B
-  reported: Hscp = 5.2E-06 mol/(m3 Pa) at 298.15 K
+  reported: solubility 5.50 g per 10^6 g of solution at 25 C; vapor pressure 13.1201 kPa at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.2e-06
-    T_K: 298.15
-  dg: 2.578
+    kind: vp_solubility
+    P:
+    - 13.1201
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.0054838
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 100.205
+  dg: 2.709
   sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
+  used: true
+  reason: Read in the paper. The solubility was measured, with a precision of 1.7%. Vapor pressure from NIST WebBook
+    Antoine fit (Forziati).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
-- id: d3
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.1E-06 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.1e-06
-    T_K: 298.15
-  dg: 2.885
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
-- id: d4
-  source: mackay1993illustrated
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.1E-06 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.1e-06
-    T_K: 298.15
-  dg: 2.885
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
-- id: d5
-  source: eastcott1988environmentally
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.4E-06 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.4e-06
-    T_K: 298.15
-  dg: 2.83
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
-- id: d6
-  source: hine1975structural
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.1E-06 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 3.1e-06
-    T_K: 298.15
-  dg: 2.885
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
-    from that same measurement.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/polak1973mutual.csv.
 consensus:
-  value: 2.889
-  sigma: 0.406
-  method: single
-  birge_ratio: null
-  tau: null
+  value: 2.798
+  sigma: 0.457
+  method: random_effects_hk
+  birge_ratio: 0.362
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 1
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 2.83 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  1 of them read in the original paper (McAuliffe 1966). The combined value is 2.89 ± 0.41 kcal/mol.
+rationale: FreeSolv lists 2.83 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
+  used, 2 of them read in the original paper (McAuliffe 1966, Polak 1973). They range from 2.71 to 2.89 kcal/mol.
+  The combined value is 2.80 ± 0.46 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -245,6 +150,7 @@ explanation:
     sources:
     - price1976aqueous
     note: Named by Mackay 1981 as the source of the solubility
+    not_obtained: GeoScienceWorld reports no access through the library and offers the article only for purchase
     input_for: solubility in Mackay 1981
     evidence: likely
   - work: Polak and Lu
@@ -252,59 +158,39 @@ explanation:
     kind: inputs
     printed: 5.50 g/m³ as listed by Mackay and Shiu
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - polak1973mutual
-    note: Named by Mackay 1981 as the source of the solubility
+    note: Named by Mackay 1981 as the source of the solubility. It measured this quantity
     input_for: solubility in Mackay 1981
-    evidence: likely
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Mackay 1981 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by McAuliffe 1966, which we read. Price 1976 and Polak 1973 are also cited for it. The listed uncertainty, 0.60,
+    by McAuliffe 1966 and Polak 1973, which we read. Price 1976 is also cited for it. The listed uncertainty, 0.60,
     is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, 2.89 ± 0.41, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and only
+    text: The combined evidence, 2.80 ± 0.46, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and only
       its uncertainty changes.
   measurements:
   - id: d2
-    year: 2020
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
-    year: 2006
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d4
-    year: 1993
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
-    year: 1988
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d6
-    year: 1975
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    year: 1973
+    trust: high
+    weight: 0.505
+    appraisal: 'Water and hydrocarbon stood together for at least a week at 25.00 °C, and the dissolved hydrocarbon
+      was then extracted into dodecane and measured by gas chromatography against an internal standard. Two ways
+      of reaching equilibrium gave the same result, and each solubility was repeated at least twice, with a mean
+      precision of 1.7%, or 4% for the least soluble. Water without stirring avoids fine droplets, which make a
+      solubility look too high. It is not a direct gas-water measurement: the hydration free energy also needs a
+      vapor pressure, which was taken from other measurements.'
   - id: d1
     year: 1966
     trust: good
-    weight: 1.0
+    weight: 0.495
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -312,12 +198,14 @@ explanation:
       pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
       are calculated, not measured (p1270-1275).
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: 2.89 ± 0.41 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
-    robustness: provisional
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Polak 1973 (50%) and McAuliffe 1966 (50%). They agree
+      within their uncertainties. Result: 2.80 ± 0.46 kcal/mol. We rate this result strong, because 2 of the 2 papers
+      used are rated good or better, and no single paper moves the value by more than 0.09.'
+    robustness: strong
     leave_one_out:
-    - 2.889
+    - 2.709
     - 2.889
   references:
     Abraham 1990: abraham1990thermodynamics
@@ -326,12 +214,7 @@ explanation:
     Polak 1973: polak1973mutual
     Price 1976: price1976aqueous
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

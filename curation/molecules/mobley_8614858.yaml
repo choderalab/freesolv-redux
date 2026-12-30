@@ -111,6 +111,36 @@ determinations:
     date: '2026-12-28'
     note: See extractions/park1997water.csv.
 - id: d5
+  source: polak1973mutual
+  via: null
+  location: Table 1, p. 4020
+  method: vp_solubility
+  tier: B
+  reported: solubility 3.37 g per 10^6 g of solution at 25 C; vapor pressure 6.0134, 6.0948 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 6.0134
+    - 6.0948
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.0033601
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 100.205
+  dg: 2.541
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured, with a precision of 4%. Vapor pressure from NIST WebBook
+    Antoine fit (Carruth and Kobayashi; Williamham).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/polak1973mutual.csv.
+- id: d6
   source: ryu1999rapid
   via: null
   location: Tables 2 and 3, p. 299
@@ -135,7 +165,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ryu1999rapid.csv.
-- id: d6
+- id: d7
   source: jonsson1982water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -150,7 +180,7 @@ determinations:
   dg: 2.705
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -159,7 +189,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: pending
-- id: d7
+- id: d8
   source: rytting1978thermodynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -174,7 +204,7 @@ determinations:
   dg: 2.625
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -184,22 +214,24 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: 2.387
-  sigma: 0.142
+  value: 2.391
+  sigma: 0.122
   method: random_effects_hk
-  birge_ratio: 1.3
-  tau: 0.174
-  method_split: null
+  birge_ratio: 1.193
+  tau: 0.145
+  method_split:
+    direct_partition: 2.373
+    vp_solubility: 2.583
   floors_applied: []
   tiers:
   - A
   - B
-  n: 5
+  n: 6
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 2.67 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Guitart 1989, Hansen 1993, McAuliffe 1966, Park 1997, Ryu 1999). They range from 2.11 to
-  2.66 kcal/mol. The combined value is 2.39 ± 0.14 kcal/mol.
+rationale: FreeSolv lists 2.67 kcal/mol with a placeholder uncertainty. 6 measurements were used, 6 of them read
+  in the original paper (Guitart 1989, Hansen 1993, McAuliffe 1966, Park 1997, Polak 1973, Ryu 1999). They range
+  from 2.11 to 2.66 kcal/mol. The combined value is 2.39 ± 0.12 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -264,14 +296,14 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, 2.39 ± 0.14, is 0.28 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, 2.39 ± 0.12, is 0.28 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
       were not read differ.'
   measurements:
-  - id: d5
+  - id: d6
     year: 1999
     trust: limited
-    weight: 0.205
+    weight: 0.183
     appraisal: Air was recirculated for about an hour through two columns holding different volumes of water, and
       the ratio of headspace concentrations gave the constant without literature calibration. Temperature was held
       at 25 +/- 0.1 C, solutes were above 99.8% pure and additions were weighed. The one-hour equilibration was
@@ -282,7 +314,7 @@ explanation:
   - id: d4
     year: 1997
     trust: limited
-    weight: 0.205
+    weight: 0.183
     appraisal: Weighed amounts of solute were added to two sealed bottles with different water volumes, and the
       ratio of the headspace peak areas gave the constant directly, without any literature calibration. The bath
       was held within 0.1 C at 25 C, the solutes were at least 99.7% pure and the water was doubly distilled. The
@@ -292,7 +324,7 @@ explanation:
   - id: d2
     year: 1993
     trust: good
-    weight: 0.128
+    weight: 0.108
     appraisal: 'Pairs of sealed bottles received the same amount of compound but different volumes of water, and
       the constant came from the ratio of the two vapor signals, so no literature value or absolute calibration
       enters. The compounds were at least 99 mol% pure, the water was distilled, and the bottles stood for at least
@@ -303,26 +335,36 @@ explanation:
   - id: d1
     year: 1989
     trust: good
-    weight: 0.362
+    weight: 0.36
     appraisal: The method is absolute, needs no calibration, and reports leaks, dead volumes and eight replicates
       for each compound. Volumes were read from syringe marks and the reproducibility is poor for very insoluble
       hydrocarbons and for K near 300, and all values are at 37 °C only.
-  - id: d6
+  - id: d7
     year: 1982
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d7
+  - id: d8
     year: 1978
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d5
+    year: 1973
+    trust: high
+    weight: 0.084
+    appraisal: 'Water and hydrocarbon stood together for at least a week at 25.00 °C, and the dissolved hydrocarbon
+      was then extracted into dodecane and measured by gas chromatography against an internal standard. Two ways
+      of reaching equilibrium gave the same result, and each solubility was repeated at least twice, with a mean
+      precision of 1.7%, or 4% for the least soluble. Water without stirring avoids fine droplets, which make a
+      solubility look too high. It is not a direct gas-water measurement: the hydration free energy also needs a
+      vapor pressure, which was taken from other measurements.'
   - id: d3
     year: 1966
     trust: good
-    weight: 0.1
+    weight: 0.083
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -330,16 +372,16 @@ explanation:
       pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
       are calculated, not measured (p1270-1275).
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Guitart 1989 (36%), Ryu 1999 (20%) and Park 1997 (20%).
-      The measurements scatter more than their uncertainties explain, so an extra 0.17 kcal/mol was allowed for
-      each and the final uncertainty is wider. Result: 2.39 ± 0.14 kcal/mol. We rate this result moderate, because
-      3 of the 5 papers used are rated good or better, and leaving out one paper moves the value by up to 0.13.'
+      have not read, counts for less. The largest weights are Guitart 1989 (36%), Ryu 1999 (18%) and Park 1997 (18%).
+      The measurements scatter more than their uncertainties explain, so an extra 0.14 kcal/mol was allowed for
+      each and the final uncertainty is wider. Result: 2.39 ± 0.12 kcal/mol. We rate this result moderate, because
+      4 of the 6 papers used are rated good or better, and leaving out one paper moves the value by up to 0.13.'
     robustness: moderate
     leave_one_out:
-    - 2.297
-    - 2.522
+    - 2.301
+    - 2.524
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -348,6 +390,7 @@ explanation:
     Hansen 1993: hansen1993determination
     McAuliffe 1966: mcauliffe1966solubility
     Park 1997: park1997water
+    Polak 1973: polak1973mutual
     Rizzo 2006: rizzo2006estimation
     Ryu 1999: ryu1999rapid
     Sander 2023: sander2023compilation

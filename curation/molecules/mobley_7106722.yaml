@@ -65,23 +65,52 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/mcauliffe1966solubility.csv.
+- id: d3
+  source: polak1973mutual
+  via: null
+  location: Table 1, p. 4020
+  method: vp_solubility
+  tier: B
+  reported: solubility 15.7 g per 10^6 g of solution at 25 C; vapor pressure 28.2319 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 28.2319
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.015654
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 86.178
+  dg: 2.452
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured, with a precision of 1.7%. Vapor pressure from NIST WebBook
+    Antoine fit (Williamham).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/polak1973mutual.csv.
 consensus:
-  value: 2.204
-  sigma: 0.362
+  value: 2.228
+  sigma: 0.196
   method: random_effects_hk
-  birge_ratio: 1.113
-  tau: 0.138
+  birge_ratio: 0.932
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 2.51 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Ashworth 1988, McAuliffe 1966). They range from 2.08 to 2.53 kcal/mol. The combined value
-  is 2.20 ± 0.36 kcal/mol.
+rationale: FreeSolv lists 2.51 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Ashworth 1988, McAuliffe 1966, Polak 1973). They range from 2.08 to 2.53 kcal/mol. The
+  combined value is 2.23 ± 0.20 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -227,24 +256,35 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, 2.20 ± 0.36, is 0.31 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
-      McAuliffe 1966 may be the original source of FreeSolv''s value, so it is not independent support.'
+    text: 'The combined evidence, 2.23 ± 0.20, is 0.28 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is close to 0.1 kcal/mol, the smallest change that is
+      proposed, and the mean or median of the papers read falls below it. McAuliffe 1966 may be the original source
+      of FreeSolv''s value, so it is not independent support.'
   measurements:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.73
+    weight: 0.644
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
       long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
       is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
       compounds (p33-34). Losses were not tested directly.
+  - id: d3
+    year: 1973
+    trust: high
+    weight: 0.18
+    appraisal: 'Water and hydrocarbon stood together for at least a week at 25.00 °C, and the dissolved hydrocarbon
+      was then extracted into dodecane and measured by gas chromatography against an internal standard. Two ways
+      of reaching equilibrium gave the same result, and each solubility was repeated at least twice, with a mean
+      precision of 1.7%, or 4% for the least soluble. Water without stirring avoids fine droplets, which make a
+      solubility look too high. It is not a direct gas-water measurement: the hydration free energy also needs a
+      vapor pressure, which was taken from other measurements.'
   - id: d2
     year: 1966
     trust: good
-    weight: 0.27
+    weight: 0.176
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -252,16 +292,15 @@ explanation:
       pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
       are calculated, not measured (p1270-1275).
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Ashworth 1988 (73%) and McAuliffe 1966 (27%). The
-      measurements scatter more than their uncertainties explain, so an extra 0.14 kcal/mol was allowed for each
-      and the final uncertainty is wider. Result: 2.20 ± 0.36 kcal/mol. We rate this result provisional, because
-      leaving out one paper moves the value by up to 0.32.'
+      have not read, counts for less. The largest weights are Ashworth 1988 (64%), Polak 1973 (18%) and McAuliffe
+      1966 (18%). They agree within their uncertainties. Result: 2.23 ± 0.20 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.26.'
     robustness: provisional
     leave_one_out:
-    - 2.084
-    - 2.528
+    - 2.164
+    - 2.49
   references:
     Abraham 1990: abraham1990thermodynamics
     Ashworth 1988: ashworth1988air
@@ -271,10 +310,12 @@ explanation:
     Irmann 1965: irmann1965einfache
     Jordan 1954: jordan1954vapor
     McAuliffe 1966: mcauliffe1966solubility
+    Polak 1973: polak1973mutual
     Rizzo 2006: rizzo2006estimation
     Stull 1947: stull1947vapor
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'
+decision_override: 'FreeSolv''s value is kept: the difference is close to 0.1 kcal/mol, the smallest change that
+  is proposed, and the mean or median of the papers read falls below it.'

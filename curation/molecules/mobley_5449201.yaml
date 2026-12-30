@@ -34,6 +34,35 @@ determinations:
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
 - id: d2
+  source: polak1973mutual
+  via: null
+  location: Table 1, p. 4020
+  method: vp_solubility
+  tier: B
+  reported: solubility 47.6 g per 10^6 g of solution at 25 C; vapor pressure 68.3324 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 68.3324
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.04746
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 72.151
+  dg: 2.213
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured, with a precision of 1.7%. Vapor pressure from NIST WebBook
+    Antoine fit (Osborn and Douslin).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/polak1973mutual.csv.
+- id: d3
   source: rytting1978thermodynamic
   via: null
   location: Table I, p. 616; p. 617
@@ -58,7 +87,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
   exclusion: estimate
-- id: d3
+- id: d4
   source: jou2000vapor
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -72,15 +101,17 @@ determinations:
     T_K: 298.15
   dg: 2.273
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d4
+  exclusion: pending
+- id: d5
   source: jonsson1982water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -94,30 +125,31 @@ determinations:
     T_K: 298.15
   dg: 2.308
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: pending
 consensus:
-  value: 2.3
-  sigma: 0.209
+  value: 2.275
+  sigma: 0.457
   method: random_effects_hk
-  birge_ratio: 0.111
+  birge_ratio: 0.253
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
-  - A
   - B
-  n: 3
-decision: confirmed
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 2.30 kcal/mol. 3 measurements were used, 1 of them read in the original paper (McAuliffe
-  1966). They range from 2.27 to 2.34 kcal/mol. The combined value is 2.30 ± 0.21 kcal/mol.
+rationale: FreeSolv lists 2.30 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in the original
+  paper (McAuliffe 1966, Polak 1973). They range from 2.21 to 2.34 kcal/mol. The combined value is 2.27 ± 0.46 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -172,21 +204,22 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, 2.30 ± 0.21, equals FreeSolv's value, so it is kept.
+    text: The combined evidence, 2.27 ± 0.46, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes.
   measurements:
-  - id: d3
+  - id: d4
     year: 2000
     trust: not assessed
-    weight: 0.4
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 1982
     trust: not assessed
-    weight: 0.4
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 1978
     trust: limited
     weight: null
@@ -196,10 +229,20 @@ explanation:
       the equilibration time are not shown (p616), so the error of the values cannot be judged from the paper. The
       alkane values are not measurements: they combine McAuliffe''s solubilities with literature vapor pressures
       (p616-617).'
+  - id: d2
+    year: 1973
+    trust: high
+    weight: 0.505
+    appraisal: 'Water and hydrocarbon stood together for at least a week at 25.00 °C, and the dissolved hydrocarbon
+      was then extracted into dodecane and measured by gas chromatography against an internal standard. Two ways
+      of reaching equilibrium gave the same result, and each solubility was repeated at least twice, with a mean
+      precision of 1.7%, or 4% for the least soluble. Water without stirring avoids fine droplets, which make a
+      solubility look too high. It is not a direct gas-water measurement: the hydration free energy also needs a
+      vapor pressure, which was taken from other measurements.'
   - id: d1
     year: 1966
     trust: good
-    weight: 0.2
+    weight: 0.495
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -207,22 +250,22 @@ explanation:
       pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
       are calculated, not measured (p1270-1275).
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Jou 2000 (40%), Jönsson 1982 (40%) and McAuliffe 1966
-      (20%). They agree within their uncertainties. Result: 2.30 ± 0.21 kcal/mol. Read but set aside: Rytting 1978
-      (2.34, an estimate). We rate this result provisional, because only one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Polak 1973 (50%) and McAuliffe 1966 (50%). They agree
+      within their uncertainties. Result: 2.27 ± 0.46 kcal/mol. Read but set aside: Rytting 1978 (2.34, an estimate).
+      We rate this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves
+      the value by more than 0.06.'
+    robustness: strong
     leave_one_out:
-    - 2.29
-    - 2.318
+    - 2.213
+    - 2.339
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
-    Jou 2000: jou2000vapor
-    Jönsson 1982: jonsson1982water
     McAuliffe 1966: mcauliffe1966solubility
+    Polak 1973: polak1973mutual
     Rytting 1978: rytting1978thermodynamic
     Sander 2023: sander2023compilation
 open_questions: []
