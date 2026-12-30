@@ -12,46 +12,28 @@ determinations:
 - id: d1
   source: bernauer2008temperature
   via: sander2023compilation
-  location: Sander 2023 DMF page (CAS 68-12-2), type M, note 1
+  location: Tables 6 and 7, pp. 2626-2628
   method: direct_partition
-  tier: C
-  reported: Hscp 1.6e2 mol/(m3 Pa) at the 298.15 K reference temperature, 7500 K (Sander, from the paper's multi-parameter
-    fit); the paper's own DMF data (ThermoML data file) are mole-fraction Henry constants 8.13-34.9 kPa at 343.73-372.00
-    K
+  tier: A
+  reported: KH = 0.34 kPa and Kaw = 2.5e-6 at 298.15 K; the fit gives 0.3374 kPa
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 160.0
+    form: Hpx_atm
+    value: 0.0033299
     T_K: 298.15
-    T_range_K:
-    - 343.73
-    - 372.0
-  dg: -7.638
-  sigma: 0.606
+    rel_sigma: 0.1
+  dg: -7.652
+  sigma: 0.059
   used: true
-  reason: 'Abstract (ThermoML record) read: air-water partitioning measured at 333-373 K by ebulliometry, differential
-    distillation, and circulation still, then fitted together with ''some other relevant VLE measurements from the
-    literature'' and calorimetric enthalpies and heat capacities, to give a recommended temperature dependence ''allowing
-    reliable extrapolation to lower (ambient) temperatures where low volatility of aqueous amides hinders direct
-    measurements''. The 298.15 K value is therefore an extrapolation target of a measured cycle (VLE plus calorimetry),
-    tier C. Method v3: entered with T_range_K = the paper''s own DMF range (343.73-372.00 K, ThermoML data file),
-    which adds 0.46 kcal/mol. Which literature VLE data entered the fit, and at what temperatures, is not known.
-    Sander''s evaluation of the fit is used; the paper''s own 298.15 K value was not seen.'
+  reason: Read in the paper. Measured at 344 to 372 K and carried to 25 °C with measured enthalpies and heat capacities;
+    the authors give 10% uncertainty at 25 °C.
   duplicate_of: null
   verification:
     status: verified
-    level: abstract
-    by: verify-5 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander 2023 DMF page (fetched): ''Bernauer & Dohnal (2008) M 1)'', 1.6e2, 7500 K. Note 1 says a multi-parameter
-      T dependence is in the original. Note 569 on that page belongs to the Brockbank row, not to Bernauer. NIST
-      ThermoML abstract for je800517r (fetched): measurements at 333-373 K by comparative ebulliometry, differential
-      distillation, and circulation still, correlated with ''some other relevant VLE measurements from the literature''
-      and calorimetric data for ''extrapolation to lower (ambient) temperatures''. Tier C matches sources.csv (C).
-      The Guthrie Table 1 DMF rows run from 343.73 K (8.13 kPa) to 372.00 K (34.9 kPa), which confirms T_range_K
-      [343.73, 372.0]. convert.py gives -7.638, sigma 0.606; consensus gives a single value, -7.638 +/- 0.614; suggest_decision
-      gives revised_within_uncertainty. All match the record. The 298.15 K value itself is Sander''s evaluation
-      of the fit; the paper''s printed value was not seen.'
+    level: primary
+    by: read in the paper
+    date: '2026-12-29'
+    note: Second independent reading pending.
 - id: d2
   source: abraham1994hydrogen
   via: sander2023compilation
@@ -116,26 +98,22 @@ determinations:
     level: compilation
   exclusion: duplicate
 consensus:
-  value: -7.638
-  sigma: 0.638
+  value: -7.652
+  sigma: 0.15
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - single_determination
   tiers:
-  - C
+  - A
   n: 1
-decision: pending_primary
-decision_override: The combined uncertainty (0.61 kcal/mol) is larger than FreeSolv's default, so FreeSolv's value
-  is kept until better data are found.
-rationale: 'FreeSolv gives -7.81 +/- 0.6 kcal/mol and cites Rizzo 2006; the value matches Abraham''s log L_w of
-  5.73 (-7.82), whose origin was not traced. The only traced measurement-based value is Bernauer & Dohnal 2008:
-  air-water partitioning measured at 344-372 K and extrapolated to 298.15 K with literature VLE and calorimetric
-  data, which gives -7.64 (tier C). Under method v3 the extrapolation of about 45 K adds to its uncertainty, so
-  the combined value is -7.64 +/- 0.64 kcal/mol; it differs by 0.17 kcal/mol, well within FreeSolv''s uncertainty,
-  and FreeSolv''s value is kept. Reviewed 25 C limiting activity coefficients (Kojima 1997) suggest near-ambient
-  VLE data exist, but their primary sources were not traced.'
+decision: revised_within_uncertainty
+rationale: 'FreeSolv lists -7.81 kcal/mol with a placeholder uncertainty and cites Rizzo 2006; the number matches
+  Abraham''s compiled log L of 5.73. One measurement was used, read in the original paper (Bernauer 2008): partitioning
+  measured at 71 to 99 °C by ebulliometry and carried to 25 °C with measured enthalpies and heat capacities. The
+  combined value is -7.65 ± 0.15 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -172,40 +150,47 @@ explanation:
   genealogy_summary: The trail ends at Abraham 1994a. We found no original experiment, method or measurement conditions
     behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
     error.
-  assessment_heading: Why it is not settled yet
+  cause: Small refinement; no clear error found
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Small refinement; no clear error found
     confidence: shown
-    text: 'FreeSolv gives -7.81 +/- 0.6 kcal/mol and cites Rizzo 2006; the value matches Abraham''s log L_w of 5.73
-      (-7.82), whose origin was not traced. The only traced measurement-based value is Bernauer & Dohnal 2008: air-water
-      partitioning measured at 344-372 K and extrapolated to 298.15 K with literature VLE and calorimetric data,
-      which gives -7.64 (tier C). Under method v3 the extrapolation of about 45 K adds to its uncertainty, so the
-      combined value is -7.64 +/- 0.64 kcal/mol; it differs by 0.17 kcal/mol, well within FreeSolv''s uncertainty,
-      and FreeSolv''s value is kept. Reviewed 25 C limiting activity coefficients (Kojima 1997) suggest near-ambient
-      VLE data exist, but their primary sources were not traced.'
+    text: Nothing is clearly wrong. FreeSolv's number is Abraham's compiled value (log L = 5.73), which credits
+      a 1991 paper by Zielkiewicz that we have not read. Bernauer 2008 measured the partitioning by ebulliometry
+      at 71 to 99 °C and tied it to measured enthalpies at 25 °C. Their value is 0.16 kcal/mol less negative.
+  - kind: No experiment to check
+    confidence: shown
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: A newer measurement disagrees with it
+    confidence: shown
+    text: 'The measurement we use is more positive than FreeSolv''s −7.81, and the combined value differs by 0.16
+      kcal/mol. Method: Bernauer 2008, differential distillation, a circulation still and comparative ebulliometry
+      at 333 to 373 K, fitted together with literature vapor-liquid and calorimetric data. We trust Bernauer 2008
+      most: it reports solute purity, a check that equilibrium was reached, dilute solutions and repeat measurements.'
   measurements:
   - id: d1
     year: 2008
-    trust: not assessed
+    trust: good
     weight: 1.0
-    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
+    appraisal: Three different techniques agree with each other. The value at 25 °C is an extrapolation from 60
+      °C and above, but it is tied to measured enthalpies and heat capacities at 25 °C, and the authors give 10%
+      as its uncertainty.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −7.64 ± 0.64 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −7.65 ± 0.15 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
     robustness: provisional
     leave_one_out:
-    - -7.638
-    - -7.638
+    - -7.652
+    - -7.652
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Kojima 1997: kojima1997measuring
+    Bernauer 2008: bernauer2008temperature
     Rizzo 2006: rizzo2006estimation
 open_questions:
-- Read Abraham et al. (1994a) to find how log L_w = 5.73 for DMF was obtained; if it is L16/P from measured partitions,
-  add it as tier C. It is probably a back-calculation (Sander type R); do not upgrade it without the paper.
-- Read Bernauer & Dohnal (2008) for the printed 298.15 K value and its uncertainty, and which literature VLE data
-  (and at what temperatures) entered the fit. If the fit includes near-ambient data, narrow T_range_K.
 - Kojima et al. (1997) list several near-25 C gamma-inf values for DMF (0.62 and 0.83 at 25 C, 0.65 at 24.8 C, 0.60
   at 18.8 C), which imply at least two separate primary VLE studies. Trace them; with a measured 25 C vapor pressure
   each would be a tier C determination. The independent reviewer's hand check (gamma-inf 0.62-0.83 with 3.93 mmHg

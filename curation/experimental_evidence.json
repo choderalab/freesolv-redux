@@ -26639,59 +26639,56 @@
      "id": "d1",
      "source": "wolfenden1978interaction",
      "via": "guthriesolv",
-     "location": "Guthrie row: p. 203 (status measured)",
+     "location": "p. 203",
      "method": "direct_partition",
      "tier": "A",
-     "reported": "K(water->gas) 4.1 x 10^-8 (dimensionless, abstract); Guthrie row: 4.10e-8 +/- 1.30e-8 (M/M) at 25 C, p. 203",
+     "reported": "vapor/water distribution coefficient (4.1 +/- 1.3)e-8 at 25 C",
      "inputs": {
       "kind": "henry",
       "form": "Kaw_cc",
       "value": 4.1e-08,
       "T_K": 298.15,
-      "compiler_rel_sigma": 0.317
+      "rel_sigma": 0.317
      },
      "dg": -10.078,
      "sigma": 0.188,
      "used": true,
-     "reason": "The PubMed abstract (PMID 618544) prints the dimensionless distribution coefficient from dilute aqueous solution to the vapor phase, 4.1 x 10^-8, and describes 'a dynamic technique, using radioactivity as a means of detection' to measure partial pressures over dilute solution: a direct partition measurement, tier A. The temperature (25 C) is from the Guthrie row only. Guthrie lists +/- 1.3e-8 (32 %); this is the compiler's error, larger than the tier default, so method v3 keeps it as a floor (compiler_rel_sigma 0.317, sigma 0.19). Full paper not read.",
+     "reason": "Read in the paper. Radioactive solute carried by a gas stream, at least five experiments, with equilibrium tested.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "abstract",
-      "by": "verify-5 (AI agent)",
-      "date": "2026-12-07",
-      "note": "PubMed abstract for PMID 618544 (fetched by efetch) says: 'A dynamic technique, using radioactivity as a means of detection ... dimensionless distribution coefficient for transfer of a compound from dilute aqueous solution to the vapor phase ... for N-methylacetamide 4.1 X 10(-8)'. The direction (aq to vapor) matches Kaw_cc. Guthrie row: [Wolfenden, 1978], p. 203, 4.10E-08 +/- 1.30E-08, M/M, KWG, 25 (measured). 1.3/4.1 = 0.317, which matches compiler_rel_sigma. The temperature comes from Guthrie only. Direct partition, tier A, which matches sources.csv (A). convert.py gives -10.078, sigma 0.188, which matches the record."
+      "level": "primary",
+      "by": "read in the paper",
+      "date": "2026-12-29",
+      "note": "Second independent reading pending."
      }
     },
     {
      "id": "d2",
      "source": "bernauer2008temperature",
      "via": "sander2023compilation",
-     "location": "Sander 2023 N-methylacetamide page (CAS 79-16-3), type M, note 1",
+     "location": "Tables 6 and 7, pp. 2626-2628",
      "method": "direct_partition",
-     "tier": "C",
-     "reported": "Hscp 3.2e3 mol/(m3 Pa) at the 298.15 K reference temperature, 8900 K (Sander, from the paper's fit); the paper's own data (ThermoML data file) are 0.376, 0.732, and 1.34 kPa (mole-fraction Henry constants) at 333.15, 343.15, and 353.15 K",
+     "tier": "A",
+     "reported": "KH = 0.017 kPa and Kaw = 1.3e-7 at 298.15 K; the fit gives 0.01709 kPa",
      "inputs": {
       "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 3200.0,
+      "form": "Hpx_atm",
+      "value": 0.00016871,
       "T_K": 298.15,
-      "T_range_K": [
-       333.15,
-       353.15
-      ]
+      "rel_sigma": 0.1
      },
-     "dg": -9.413,
-     "sigma": 0.532,
+     "dg": -9.419,
+     "sigma": 0.059,
      "used": true,
-     "reason": "Abstract (ThermoML record) read: partitioning measured at 333-373 K (333.15-353.15 K for this amide) and fitted with literature VLE and calorimetric data for extrapolation to ambient temperature: tier C. Method v3: entered with T_range_K 333.15-353.15 K, which adds 0.35 kcal/mol. It is 0.67 kcal/mol less negative than d1. Whether d1 entered the fit is not known; the fit does not follow d1, so if d1 was included it probably carried little weight.",
+     "reason": "Read in the paper. Measured at 333 to 353 K and carried to 25 °C with measured enthalpies and heat capacities; the authors give 10% uncertainty at 25 °C.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "abstract",
-      "by": "verify-5 (AI agent)",
-      "date": "2026-12-07",
-      "note": "Sander 2023 N-methylacetamide page (fetched): 'Bernauer & Dohnal (2008) M 1)', 3.2e3, 8900 K. The ThermoML abstract confirms the method and the extrapolation, so tier C is right and matches sources.csv. Guthrie Table 1 rows for N-methylacetamide are 0.376, 0.732, and 1.34 kPa/mf at 333.15, 343.15, and 353.15 K, which confirms T_range_K [333.15, 353.15]. convert.py gives -9.413, sigma 0.532. A consensus run of d1 (abstract level) and d2 (compilation level) gives -9.939 +/- 0.497, tau 0.239, Birge 1.16, and suggest_decision gives revised_uncertainty. All match the record. The 298.15 K number comes from Sander's evaluation, not the paper."
+      "level": "primary",
+      "by": "read in the paper",
+      "date": "2026-12-29",
+      "note": "Second independent reading pending."
      }
     },
     {
@@ -26743,21 +26740,21 @@
     }
    ],
    "consensus": {
-    "value": -9.932,
-    "sigma": 0.506,
+    "value": -9.731,
+    "sigma": 0.605,
     "method": "random_effects_hk",
-    "birge_ratio": 1.054,
-    "tau": 0.148,
+    "birge_ratio": 3.013,
+    "tau": 0.44,
     "method_split": null,
     "floors_applied": [],
     "tiers": [
-     "A",
-     "C"
+     "A"
     ],
     "n": 2
    },
-   "decision": "revised_uncertainty",
-   "rationale": "FreeSolv gives -10.00 +/- 0.6 kcal/mol and cites Rizzo 2006; the value is close to Wolfenden 1978’s direct 25 C measurement, -10.08. Bernauer & Dohnal 2008 measured at 333-353 K and extrapolated with literature VLE and calorimetric data to -9.41 (tier C). The two are different method classes, a direct measurement at 25 C and an extrapolation over 35-55 K, and they disagree by 0.67 kcal/mol, which is not resolved. Their random-effects mean is -9.94 +/- 0.50 kcal/mol; it is within 0.1 kcal/mol of FreeSolv, so FreeSolv's value stands with a slightly smaller uncertainty, and the mean should not be read as better than either value.",
+   "decision": "pending_primary",
+   "decision_override": "The combined uncertainty (0.61 kcal/mol) is above FreeSolv's default of 0.60, so FreeSolv's value is kept until better data are found.",
+   "rationale": "FreeSolv lists -10.00 kcal/mol with a placeholder uncertainty and cites Rizzo 2006. Two good papers, both read, disagree by 0.66 kcal/mol. Wolfenden 1978 passed a gas stream through solutions of the radioactive compound at 25 °C, tested that equilibrium was reached, and gives -10.08, with a 32% error in the constant and a known 10% overestimate of the gas volume that makes the value slightly too negative. Bernauer 2008 measured at 60 to 80 °C and carried the result to 25 °C with measured enthalpies, and gives -9.42. The combined value is -9.73 ± 0.60 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the measurements disagree too much (combined uncertainty above 0.6 kcal/mol).",
    "explanation": {
     "genealogy": [
      {
@@ -26776,36 +26773,36 @@
     ],
     "trail": "no_experiment",
     "genealogy_summary": "FreeSolv cites Rizzo 2006, a solvation-model paper that reused published values. We have not found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
-    "assessment_heading": "Why the value is kept",
+    "assessment_heading": "Why it is not settled yet",
     "shortcomings": [
      {
-      "kind": "Evidence agrees with FreeSolv",
+      "kind": "Original papers still to be read",
       "confidence": "shown",
-      "text": "The combined evidence, −9.93 ± 0.51, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes."
+      "text": "FreeSolv's value is kept until more of the original papers are read, because the measurements disagree too much (combined uncertainty above 0.6 kcal/mol)."
      }
     ],
     "measurements": [
      {
       "id": "d2",
       "year": 2008,
-      "trust": "not assessed",
-      "weight": 0.22,
-      "appraisal": "Only the abstract was read. It reports a measurement, but gives too little detail to judge the method."
+      "trust": "good",
+      "weight": 0.526,
+      "appraisal": "Three different techniques agree with each other. The value at 25 °C is an extrapolation from 60 °C and above, but it is tied to measured enthalpies and heat capacities at 25 °C, and the authors give 10% as its uncertainty. For this compound: The authors find that Wolfenden's room temperature value deviates grossly from their fit, and gave it a low weight."
      },
      {
       "id": "d1",
       "year": 1978,
-      "trust": "not assessed",
-      "weight": 0.78,
-      "appraisal": "Only the abstract was read. It reports a measurement, but gives too little detail to judge the method."
+      "trust": "high",
+      "weight": 0.474,
+      "appraisal": "Equilibrium, spray carryover, losses and the identity of the transferred material were all tested, at 25 °C itself. The weakness is precision: the constant for N-methylacetamide is known to about 32%. The gas volume was overestimated by about 10%, which makes the free energies slightly too negative."
      }
     ],
     "synthesis": {
-     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Wolfenden 1978 (78%) and Bernauer 2008 (22%). The measurements scatter more than their uncertainties explain, so an extra 0.15 kcal/mol was allowed for each and the final uncertainty is wider. Result: −9.93 ± 0.51 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good or better.",
+     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Bernauer 2008 (53%) and Wolfenden 1978 (47%). The measurements scatter more than their uncertainties explain, so an extra 0.44 kcal/mol was allowed for each and the final uncertainty is wider. Result: −9.73 ± 0.60 kcal/mol. We rate this result provisional, because leaving out one paper moves the value by up to 0.35.",
      "robustness": "provisional",
      "leave_one_out": [
       -10.078,
-      -9.413
+      -9.419
      ]
     },
     "references": {
@@ -26815,11 +26812,7 @@
     }
    },
    "open_questions": [
-    "Read Wolfenden (1978) p. 203 for the printed value, its uncertainty, the temperature, and the method details.",
-    "Read Bernauer & Dohnal (2008): whether Wolfenden's 25 C value was in their fit, and how they explain any difference from it. The JPL evaluation (Burkholder 2019, 2.1e3, -9.16) is lower than both measurements; its basis is not known.",
-    "The independent reviewer's rough check (a liquid vapor pressure of 10-25 Pa estimated from the boiling point and NIST vaporization enthalpies) favors Bernauer; the vapor pressure is an estimate, so this is not entered. A measured 25 C vapor pressure of the subcooled liquid would allow a check with a traced gamma-inf.",
-    "The independent reviewer suggested that a dynamic radiotracer method at K_aw 4e-8 can under-saturate the carrier gas, which would bias Wolfenden's K_aw low. No source was given; check Wolfenden's method section when the paper is read.",
-    "N-methylacetamide melts at about 30 C (independent reviewer, citing NIST WebBook T_fus 303.4 K; not re-checked here), so the pure compound is a solid at 25 C. Any future vapor pressure x gamma-inf cycle must use the subcooled liquid. This does not affect the Henry measurements."
+    "A third measurement near 25 °C would settle the difference between Wolfenden 1978 and Bernauer 2008."
    ],
    "omitted_leads": [
     {
@@ -41964,15 +41957,16 @@
      },
      "dg": -1.359,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read.",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come from that same measurement.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2026-12-30"
-     }
+     },
+     "exclusion": "superseded"
     },
     {
      "id": "d8",
@@ -42003,24 +41997,24 @@
     }
    ],
    "consensus": {
-    "value": -1.496,
-    "sigma": 0.511,
-    "method": "random_effects_hk",
-    "birge_ratio": 0.441,
-    "tau": 0.0,
+    "value": -1.589,
+    "sigma": 0.447,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
     "method_split": null,
     "floors_applied": [
+     "single_determination",
      "systematic"
     ],
     "tiers": [
-     "B",
      "C"
     ],
-    "n": 2
+    "n": 1
    },
    "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -1.23 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Hiatt 2013). They range from -1.59 to -1.36 kcal/mol. The combined value is -1.50 ± 0.51 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers to read next: Dilling 1977.",
+   "rationale": "FreeSolv lists -1.23 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Hiatt 2013). The combined value is -1.59 ± 0.45 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.",
    "explanation": {
     "genealogy": [
      {
@@ -42044,7 +42038,7 @@
      {
       "kind": "Original papers still to be read",
       "confidence": "shown",
-      "text": "FreeSolv's value is kept until more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers to read next: Dilling 1977."
+      "text": "FreeSolv's value is kept until more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed."
      }
     ],
     "measurements": [
@@ -42066,7 +42060,7 @@
       "id": "d1",
       "year": 2013,
       "trust": "limited",
-      "weight": 0.596,
+      "weight": 1.0,
       "appraisal": "The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself set with averages from an earlier version of Sander's compilation, so the results are not independent of the older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the most volatile, the most water-soluble and the highest-boiling compounds (p908)."
      },
      {
@@ -42094,7 +42088,7 @@
       "id": "d7",
       "year": 1977,
       "trust": "not assessed",
-      "weight": 0.404,
+      "weight": null,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
@@ -42106,17 +42100,16 @@
      }
     ],
     "synthesis": {
-     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Hiatt 2013 (60%) and Dilling 1977 (40%). They agree within their uncertainties. Result: −1.50 ± 0.51 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used has a method we rate good or better.",
+     "text": "One measurement was usable, so its value is taken directly: −1.59 ± 0.45 kcal/mol. The uncertainty was raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
      "robustness": "provisional",
      "leave_one_out": [
       -1.589,
-      -1.359
+      -1.589
      ]
     },
     "references": {
      "Altschuh 1999": "altschuh1999henry",
      "Chao 2017": "chao2017henry",
-     "Dilling 1977": "dilling1977interphase",
      "Geballe 2012": "geballe2012sampl3",
      "Hiatt 2013": "hiatt2013determination",
      "Sander 2023": "sander2023compilation",
@@ -86129,27 +86122,29 @@
      "id": "d6",
      "source": "swain1962initial",
      "via": "sander2023compilation",
-     "location": "Sander 2023 iodomethane page, type M",
+     "location": "Table III, p. 825; Table I, p. 822",
      "method": "direct_partition",
      "tier": "A",
-     "reported": "Hscp 1.8e-3 mol/(m3 Pa) at 298.15 K (Guthrie Table 1 row: 0.853 kcal/mol, standard state not stated)",
+     "reported": "p/c = 0.488e4 to 0.490e4 mm Hg per M at 29.4 C; enthalpy -5916 cal/mol",
      "inputs": {
       "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.0018,
-      "T_K": 298.15
+      "form": "Hcp_M_atm",
+      "value": 0.15542,
+      "T_K": 302.59,
+      "rel_sigma": 0.005,
+      "dlnH_dinvT_K": 2977
      },
-     "dg": -0.886,
-     "sigma": 0.15,
+     "dg": -0.878,
+     "sigma": 0.003,
      "used": true,
-     "reason": "Air-water partition constant (Sander type M). The method is not known (no abstract), so tier A is provisional, and the medium is not confirmed. Guthrie's 0.853 kcal/mol row has no stated standard state, so Sander's value is used.",
+     "reason": "Read in the paper. Mean of two runs in ordinary water, carried from 29.4 to 25 °C with the enthalpy measured in the same paper.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "compilation",
-      "by": "verify-1 (AI agent)",
-      "date": "2026-12-07",
-      "note": "Sander: Swain & Thornton (1962), 1.8x10^-3, 3000 K, type M. Guthrie row: Table 1, 0.8532375 +/- 0.0031 kcal/mol, DGT, 25 C, measured. Read as 1M/1M, the tool gives dg -0.853. Re-ran convert.py: -0.886 / 0.15, which matches. The method is not known (no abstract on OpenAlex), so tier A is provisional."
+      "level": "primary",
+      "by": "read in the paper",
+      "date": "2026-12-29",
+      "note": "Second independent reading pending."
      }
     },
     {
@@ -86332,10 +86327,10 @@
     }
    ],
    "consensus": {
-    "value": -0.899,
-    "sigma": 0.112,
+    "value": -0.888,
+    "sigma": 0.082,
     "method": "random_effects_hk",
-    "birge_ratio": 0.182,
+    "birge_ratio": 0.191,
     "tau": 0.0,
     "method_split": null,
     "floors_applied": [],
@@ -86348,7 +86343,7 @@
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv gives -0.89 kcal/mol with a default 0.60 uncertainty and cites Rizzo 2006; the value matches the compiled vapor pressure/solubility value of Abraham 1984. Five air-water partition studies classified by Sander as measured (1953-1996, tier A; the pure-water medium and, for Swain & Thornton and Gan & Yates, the method are not confirmed from the papers), the Hiatt 2013 interpolation method (tier C), and Rex 1906’s solubility combined with Thompson & Linnett 1936’s vapor pressure (tier B) range from -0.95 to -0.81 kcal/mol. The two 20-21 C values are shifted with a measured slope for iodomethane. Hunter-Smith 1983 repeats Balls 1980a and is counted once; the seawater values are excluded. The random-effects mean, -0.90 +/- 0.11 kcal/mol, confirms FreeSolv's value and supports a much smaller uncertainty. Update of 2026-12-28: values from 1 source were read in the paper or its published data table; the combined value is now -0.90 ± 0.11 kcal/mol.",
+   "rationale": "FreeSolv gives -0.89 kcal/mol with a default 0.60 uncertainty and cites Rizzo 2006; the value matches the compiled vapor pressure/solubility value of Abraham 1984. Five air-water partition studies classified by Sander as measured (1953-1996, tier A; the pure-water medium and, for Gan & Yates, the method are not confirmed from the papers), the Hiatt 2013 interpolation method (tier C), and Rex 1906’s solubility combined with Thompson & Linnett 1936’s vapor pressure (tier B) range from -0.95 to -0.81 kcal/mol. The two 20-21 C values are shifted with a measured slope for iodomethane. Hunter-Smith 1983 repeats Balls 1980a and is counted once; the seawater values are excluded. The random-effects mean, -0.90 +/- 0.11 kcal/mol, confirms FreeSolv's value and supports a much smaller uncertainty. Update of 2026-12-29: Swain 1962 and Hiatt 2013 were read in the original; the combined value is now -0.89 ± 0.08 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -86424,7 +86419,7 @@
      {
       "kind": "Evidence agrees with FreeSolv",
       "confidence": "shown",
-      "text": "The combined evidence, −0.90 ± 0.11, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes."
+      "text": "The combined evidence, −0.89 ± 0.08, equals FreeSolv's value, so it is kept and only its uncertainty changes. Swain 1962 may be the original source of FreeSolv's value, so it is not independent support."
      }
     ],
     "measurements": [
@@ -86432,7 +86427,7 @@
       "id": "d1",
       "year": 2013,
       "trust": "limited",
-      "weight": 0.096,
+      "weight": 0.051,
       "appraisal": "The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself set with averages from an earlier version of Sander's compilation, so the results are not independent of the older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the most volatile, the most water-soluble and the highest-boiling compounds (p908)."
      },
      {
@@ -86446,7 +86441,7 @@
       "id": "d2",
       "year": 1996,
       "trust": "not assessed",
-      "weight": 0.168,
+      "weight": 0.089,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
@@ -86460,7 +86455,7 @@
       "id": "d3",
       "year": 1993,
       "trust": "not assessed",
-      "weight": 0.166,
+      "weight": 0.088,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
@@ -86474,21 +86469,21 @@
       "id": "d4",
       "year": 1980,
       "trust": "not assessed",
-      "weight": 0.168,
+      "weight": 0.089,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
       "id": "d6",
       "year": 1962,
-      "trust": "not assessed",
-      "weight": 0.168,
-      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
+      "trust": "high",
+      "weight": 0.559,
+      "appraisal": "The gas was sealed over degassed water and its pressure gave the amount in each phase, so no calibration was needed. Temperature was held within 0.01 °C, runs agree within about 2%, and the authors report good agreement with an earlier study. The lowest temperature was 29.4 °C, so the value at 25 °C uses the measured temperature dependence."
      },
      {
       "id": "d7",
       "year": 1953,
       "trust": "not assessed",
-      "weight": 0.168,
+      "weight": 0.089,
       "appraisal": "The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions are unchecked."
      },
      {
@@ -86502,16 +86497,16 @@
       "id": "d8",
       "year": 1906,
       "trust": "not assessed",
-      "weight": 0.065,
+      "weight": 0.034,
       "appraisal": "The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions are unchecked."
      }
     ],
     "synthesis": {
-     "text": "We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Gan 1996 (17%), Balls 1980a (17%) and Swain 1962 (17%). They agree within their uncertainties. Result: −0.90 ± 0.11 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good or better.",
-     "robustness": "provisional",
+     "text": "We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Swain 1962 (56%), Gan 1996 (9%) and Balls 1980a (9%). They agree within their uncertainties. Result: −0.89 ± 0.08 kcal/mol. We rate this result moderate, because 1 of the 7 papers used is rated good or better, and leaving out one paper moves the value by up to 0.01.",
+     "robustness": "moderate",
      "leave_one_out": [
-      -0.916,
-      -0.889
+      -0.901,
+      -0.882
      ]
     },
     "references": {
@@ -86534,7 +86529,6 @@
     "All partition values except Glew & Moelwyn-Hughes (printed value via Guthrie) are Sander's 298.15 K values (two significant figures, about +/- 0.03 kcal/mol rounding); no primary paper was read (paywalled or a thesis).",
     "Pure-water medium is not confirmed from a primary source for any partition value; Elliott & Rowland (1993) measured in distilled water, 0.5 M NaCl, and seawater, and Sander's value is assumed to be the distilled-water one. A salted value would be less negative (independent reviewer estimate 0.1-0.2 kcal/mol, unsourced).",
     "Gan & Yates (1996): whether K_H was measured in pure water (the abstract concerns moist soil).",
-    "Swain & Thornton (1962): method unknown (tier A provisional). Guthrie lists Table 1 as 0.8532 kcal/mol (DGT, 25 C) with no standard state; read as the 1 M/1 M water-to-gas free energy it gives -0.853, close to Sander's -0.886. Sander's value is kept because the standard state is not known.",
     "Hiatt (2013): whether iodomethane's value depends on a literature constant for iodomethane itself (benchmark compound) was not checked; the ThermoML record lists it with measured data.",
     "The independent reviewer said hydrolysis is too slow to matter (half-life of months at 25 C) from memory; not sourced, and no flag is set."
    ],
@@ -87321,6 +87315,35 @@
     },
     {
      "id": "d5",
+     "source": "swain1962initial",
+     "via": null,
+     "location": "Table III, p. 825; Table I, p. 822",
+     "method": "direct_partition",
+     "tier": "A",
+     "reported": "p/c = 0.805e4 to 0.814e4 mm Hg per M at 29.4 C; enthalpy -5212 cal/mol",
+     "inputs": {
+      "kind": "henry",
+      "form": "Hcp_M_atm",
+      "value": 0.093758,
+      "T_K": 302.59,
+      "rel_sigma": 0.005,
+      "dlnH_dinvT_K": 2623
+     },
+     "dg": -0.568,
+     "sigma": 0.003,
+     "used": true,
+     "reason": "Read in the paper. Mean of the runs in ordinary water. Carried from 29.4 to 25 C with the enthalpy measured in the same paper.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "one reading (AI agent); second reading pending",
+      "date": "2026-12-28",
+      "note": "See extractions/swain1962initial.csv."
+     }
+    },
+    {
+     "id": "d6",
      "source": "moore2000solubility",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -87347,7 +87370,7 @@
      "exclusion": "physical"
     },
     {
-     "id": "d6",
+     "id": "d7",
      "source": "moore1995determination",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -87374,7 +87397,7 @@
      "exclusion": "physical"
     },
     {
-     "id": "d7",
+     "id": "d8",
      "source": "reichl1995korrelierung",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -87390,7 +87413,7 @@
      "dg": -0.442,
      "sigma": 0.15,
      "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -87401,7 +87424,7 @@
      "exclusion": "pending"
     },
     {
-     "id": "d8",
+     "id": "d9",
      "source": "elliott1993nucleophilic",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -87417,7 +87440,7 @@
      "dg": -0.594,
      "sigma": 0.15,
      "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -87428,7 +87451,7 @@
      "exclusion": "pending"
     },
     {
-     "id": "d9",
+     "id": "d10",
      "source": "pearson1975chlorinated",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -87445,34 +87468,7 @@
      "dg": -0.632,
      "sigma": 0.15,
      "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Sander's web page; corrected with the median of 21 listed temperature slopes (3000 K). Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.",
-     "duplicate_of": null,
-     "verification": {
-      "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2026-12-30"
-     },
-     "exclusion": "pending"
-    },
-    {
-     "id": "d10",
-     "source": "swain1962initial",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
-     "method": "direct_partition",
-     "tier": "A",
-     "reported": "Hscp = 1.1E-03 mol/(m3 Pa) at 298.15 K, temperature slope 2600 K",
-     "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.0011,
-      "T_K": 298.15
-     },
-     "dg": -0.594,
-     "sigma": 0.15,
-     "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Sander's web page; corrected with the median of 21 listed temperature slopes (3000 K). Kept as a cross-check only: 4 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -87499,7 +87495,7 @@
      "dg": -0.538,
      "sigma": 0.15,
      "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -87511,22 +87507,24 @@
     }
    ],
    "consensus": {
-    "value": -0.554,
-    "sigma": 0.081,
+    "value": -0.559,
+    "sigma": 0.08,
     "method": "random_effects_hk",
-    "birge_ratio": 0.637,
+    "birge_ratio": 0.555,
     "tau": 0.0,
     "method_split": null,
-    "floors_applied": [],
+    "floors_applied": [
+     "consensus_floor"
+    ],
     "tiers": [
      "A",
      "C"
     ],
-    "n": 4
+    "n": 5
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -0.55 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read in the original paper (Boggs 1958, Chen 2012, Gossett 1987, Hiatt 2013). They range from -0.63 to -0.40 kcal/mol. The combined value is -0.55 ± 0.08 kcal/mol.",
+   "rationale": "FreeSolv lists -0.55 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read in the original paper (Boggs 1958, Chen 2012, Gossett 1987, Hiatt 2013, Swain 1962). They range from -0.63 to -0.40 kcal/mol. The combined value is -0.56 ± 0.08 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -87615,7 +87613,7 @@
      {
       "kind": "Evidence agrees with FreeSolv",
       "confidence": "shown",
-      "text": "The combined evidence, −0.55 ± 0.08, equals FreeSolv's value, so it is kept and only its uncertainty changes."
+      "text": "The combined evidence, −0.56 ± 0.08, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Swain 1962 may be the original source of FreeSolv's value, so it is not independent support."
      }
     ],
     "measurements": [
@@ -87623,26 +87621,19 @@
       "id": "d4",
       "year": 2013,
       "trust": "limited",
-      "weight": 0.041,
+      "weight": 0.028,
       "appraisal": "The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself set with averages from an earlier version of Sander's compilation, so the results are not independent of the older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the most volatile, the most water-soluble and the highest-boiling compounds (p908)."
      },
      {
       "id": "d2",
       "year": 2012,
       "trust": "limited",
-      "weight": 0.14,
+      "weight": 0.096,
       "appraisal": "Weighed amounts of the solvents, dissolved in methanol, were added to sealed bottles holding either 100 or 25 mL of water, and the ratio of the headspace GC signals gave the partition constant (p159-160). The method needs no literature calibration, and three bottles of each kind gave standard deviations of 2 to 7% near room temperature for most of the compounds (p157-158). The main weakness is the temperature: the table says 24.0 C but the methods say these bottles were shaken overnight at 21 C, and no tolerance is given (p157, 160). Equilibration time, losses and detector linearity were not tested, and there is no run at exactly 25 C. For this compound: SD 4.82% at 24.0 C but 18.9% at 8 C and 13.5% at 38 C (p157)."
      },
      {
-      "id": "d5",
-      "year": 2000,
-      "trust": "not assessed",
-      "weight": null,
-      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
-     },
-     {
       "id": "d6",
-      "year": 1995,
+      "year": 2000,
       "trust": "not assessed",
       "weight": null,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
@@ -87656,6 +87647,13 @@
      },
      {
       "id": "d8",
+      "year": 1995,
+      "trust": "not assessed",
+      "weight": null,
+      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
+     },
+     {
+      "id": "d9",
       "year": 1993,
       "trust": "not assessed",
       "weight": null,
@@ -87665,28 +87663,28 @@
       "id": "d3",
       "year": 1987,
       "trust": "high",
-      "weight": 0.455,
+      "weight": 0.313,
       "appraisal": "Weighed additions of solute were made to sealed bottles with 25 and 100 mL of water, and the ratio of the headspace signals gave the constant without calibration on literature values (p203-204). Temperature was held within 0.1 C at four points from about 10 to 35 C, one of them at 24.8 C (p204). Equilibrium was shown by identical results after 1, 18 and 48 h, losses were small in inverted bottles, and neither the methanol nor the use of mixtures changed the result (p204). Nine pairings scatter by 3 to 4% on average, but they come from six bottles; dichloromethane is much worse (p204-205)."
      },
      {
-      "id": "d9",
+      "id": "d10",
       "year": 1975,
       "trust": "not assessed",
       "weight": null,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
-      "id": "d10",
+      "id": "d5",
       "year": 1962,
-      "trust": "not assessed",
-      "weight": null,
-      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
+      "trust": "high",
+      "weight": 0.313,
+      "appraisal": "The gas was sealed over degassed water and its pressure gave the amount in each phase, so no calibration was needed. Temperature was held within 0.01 °C, runs agree within about 2%, and the authors report good agreement with an earlier study. The lowest temperature was 29.4 °C, so the value at 25 °C uses the measured temperature dependence."
      },
      {
       "id": "d1",
       "year": 1958,
       "trust": "good",
-      "weight": 0.364,
+      "weight": 0.25,
       "appraisal": "A sound direct method: the pressure of a known amount of gas was followed until it stopped changing over degassed water. Repeat runs agree within about 1%. The purity of the gases is not given."
      },
      {
@@ -87698,11 +87696,11 @@
      }
     ],
     "synthesis": {
-     "text": "We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Gossett 1987 (46%), Boggs 1958 (36%) and Chen 2012 (14%). They agree within their uncertainties. Result: −0.55 ± 0.08 kcal/mol. As a check that played no part in the value, 5 direct measurements that we have seen only in compilations have a median of −0.59. We rate this result strong, because 2 of the 4 papers used are rated good or better, and no single paper moves the value by more than 0.07.",
+     "text": "We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Gossett 1987 (31%), Swain 1962 (31%) and Boggs 1958 (25%). They agree within their uncertainties. Result: −0.56 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by several papers can't be ruled out. As a check that played no part in the value, 4 direct measurements that we have seen only in compilations have a median of −0.57. We rate this result strong, because 3 of the 5 papers used are rated good or better, and no single paper moves the value by more than 0.03.",
      "robustness": "strong",
      "leave_one_out": [
-      -0.588,
-      -0.489
+      -0.579,
+      -0.525
      ]
     },
     "references": {
@@ -87715,6 +87713,7 @@
      "Hine 1975": "hine1975structural",
      "Rizzo 2006": "rizzo2006estimation",
      "Sander 2023": "sander2023compilation",
+     "Swain 1962": "swain1962initial",
      "Wilhelm 1977": "wilhelm1977low"
     }
    },
@@ -153688,31 +153687,28 @@
      "id": "d1",
      "source": "bernauer2008temperature",
      "via": "sander2023compilation",
-     "location": "Sander 2023 DMF page (CAS 68-12-2), type M, note 1",
+     "location": "Tables 6 and 7, pp. 2626-2628",
      "method": "direct_partition",
-     "tier": "C",
-     "reported": "Hscp 1.6e2 mol/(m3 Pa) at the 298.15 K reference temperature, 7500 K (Sander, from the paper's multi-parameter fit); the paper's own DMF data (ThermoML data file) are mole-fraction Henry constants 8.13-34.9 kPa at 343.73-372.00 K",
+     "tier": "A",
+     "reported": "KH = 0.34 kPa and Kaw = 2.5e-6 at 298.15 K; the fit gives 0.3374 kPa",
      "inputs": {
       "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 160.0,
+      "form": "Hpx_atm",
+      "value": 0.0033299,
       "T_K": 298.15,
-      "T_range_K": [
-       343.73,
-       372.0
-      ]
+      "rel_sigma": 0.1
      },
-     "dg": -7.638,
-     "sigma": 0.606,
+     "dg": -7.652,
+     "sigma": 0.059,
      "used": true,
-     "reason": "Abstract (ThermoML record) read: air-water partitioning measured at 333-373 K by ebulliometry, differential distillation, and circulation still, then fitted together with 'some other relevant VLE measurements from the literature' and calorimetric enthalpies and heat capacities, to give a recommended temperature dependence 'allowing reliable extrapolation to lower (ambient) temperatures where low volatility of aqueous amides hinders direct measurements'. The 298.15 K value is therefore an extrapolation target of a measured cycle (VLE plus calorimetry), tier C. Method v3: entered with T_range_K = the paper's own DMF range (343.73-372.00 K, ThermoML data file), which adds 0.46 kcal/mol. Which literature VLE data entered the fit, and at what temperatures, is not known. Sander's evaluation of the fit is used; the paper's own 298.15 K value was not seen.",
+     "reason": "Read in the paper. Measured at 344 to 372 K and carried to 25 °C with measured enthalpies and heat capacities; the authors give 10% uncertainty at 25 °C.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "abstract",
-      "by": "verify-5 (AI agent)",
-      "date": "2026-12-07",
-      "note": "Sander 2023 DMF page (fetched): 'Bernauer & Dohnal (2008) M 1)', 1.6e2, 7500 K. Note 1 says a multi-parameter T dependence is in the original. Note 569 on that page belongs to the Brockbank row, not to Bernauer. NIST ThermoML abstract for je800517r (fetched): measurements at 333-373 K by comparative ebulliometry, differential distillation, and circulation still, correlated with 'some other relevant VLE measurements from the literature' and calorimetric data for 'extrapolation to lower (ambient) temperatures'. Tier C matches sources.csv (C). The Guthrie Table 1 DMF rows run from 343.73 K (8.13 kPa) to 372.00 K (34.9 kPa), which confirms T_range_K [343.73, 372.0]. convert.py gives -7.638, sigma 0.606; consensus gives a single value, -7.638 +/- 0.614; suggest_decision gives revised_within_uncertainty. All match the record. The 298.15 K value itself is Sander's evaluation of the fit; the paper's printed value was not seen."
+      "level": "primary",
+      "by": "read in the paper",
+      "date": "2026-12-29",
+      "note": "Second independent reading pending."
      }
     },
     {
@@ -153788,21 +153784,22 @@
     }
    ],
    "consensus": {
-    "value": -7.638,
-    "sigma": 0.638,
+    "value": -7.652,
+    "sigma": 0.15,
     "method": "single",
     "birge_ratio": null,
     "tau": null,
     "method_split": null,
-    "floors_applied": [],
+    "floors_applied": [
+     "single_determination"
+    ],
     "tiers": [
-     "C"
+     "A"
     ],
     "n": 1
    },
-   "decision": "pending_primary",
-   "decision_override": "The combined uncertainty (0.61 kcal/mol) is larger than FreeSolv's default, so FreeSolv's value is kept until better data are found.",
-   "rationale": "FreeSolv gives -7.81 +/- 0.6 kcal/mol and cites Rizzo 2006; the value matches Abraham's log L_w of 5.73 (-7.82), whose origin was not traced. The only traced measurement-based value is Bernauer & Dohnal 2008: air-water partitioning measured at 344-372 K and extrapolated to 298.15 K with literature VLE and calorimetric data, which gives -7.64 (tier C). Under method v3 the extrapolation of about 45 K adds to its uncertainty, so the combined value is -7.64 +/- 0.64 kcal/mol; it differs by 0.17 kcal/mol, well within FreeSolv's uncertainty, and FreeSolv's value is kept. Reviewed 25 C limiting activity coefficients (Kojima 1997) suggest near-ambient VLE data exist, but their primary sources were not traced.",
+   "decision": "revised_within_uncertainty",
+   "rationale": "FreeSolv lists -7.81 kcal/mol with a placeholder uncertainty and cites Rizzo 2006; the number matches Abraham's compiled log L of 5.73. One measurement was used, read in the original paper (Bernauer 2008): partitioning measured at 71 to 99 °C by ebulliometry and carried to 25 °C with measured enthalpies and heat capacities. The combined value is -7.65 ± 0.15 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -153847,41 +153844,51 @@
     ],
     "trail": "no_experiment",
     "genealogy_summary": "The trail ends at Abraham 1994a. We found no original experiment, method or measurement conditions behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
-    "assessment_heading": "Why it is not settled yet",
+    "cause": "Small refinement; no clear error found",
+    "cause_confidence": "shown",
+    "assessment_heading": "What is wrong with it",
     "shortcomings": [
      {
-      "kind": "Original papers still to be read",
+      "kind": "Small refinement; no clear error found",
       "confidence": "shown",
-      "text": "FreeSolv gives -7.81 +/- 0.6 kcal/mol and cites Rizzo 2006; the value matches Abraham's log L_w of 5.73 (-7.82), whose origin was not traced. The only traced measurement-based value is Bernauer & Dohnal 2008: air-water partitioning measured at 344-372 K and extrapolated to 298.15 K with literature VLE and calorimetric data, which gives -7.64 (tier C). Under method v3 the extrapolation of about 45 K adds to its uncertainty, so the combined value is -7.64 +/- 0.64 kcal/mol; it differs by 0.17 kcal/mol, well within FreeSolv's uncertainty, and FreeSolv's value is kept. Reviewed 25 C limiting activity coefficients (Kojima 1997) suggest near-ambient VLE data exist, but their primary sources were not traced."
+      "text": "Nothing is clearly wrong. FreeSolv's number is Abraham's compiled value (log L = 5.73), which credits a 1991 paper by Zielkiewicz that we have not read. Bernauer 2008 measured the partitioning by ebulliometry at 71 to 99 °C and tied it to measured enthalpies at 25 °C. Their value is 0.16 kcal/mol less negative."
+     },
+     {
+      "kind": "No experiment to check",
+      "confidence": "shown",
+      "text": "Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong, but repetition in later compilations is not independent support."
+     },
+     {
+      "kind": "A newer measurement disagrees with it",
+      "confidence": "shown",
+      "text": "The measurement we use is more positive than FreeSolv's −7.81, and the combined value differs by 0.16 kcal/mol. Method: Bernauer 2008, differential distillation, a circulation still and comparative ebulliometry at 333 to 373 K, fitted together with literature vapor-liquid and calorimetric data. We trust Bernauer 2008 most: it reports solute purity, a check that equilibrium was reached, dilute solutions and repeat measurements."
      }
     ],
     "measurements": [
      {
       "id": "d1",
       "year": 2008,
-      "trust": "not assessed",
+      "trust": "good",
       "weight": 1.0,
-      "appraisal": "Only the abstract was read. It reports a measurement, but gives too little detail to judge the method."
+      "appraisal": "Three different techniques agree with each other. The value at 25 °C is an extrapolation from 60 °C and above, but it is tied to measured enthalpies and heat capacities at 25 °C, and the authors give 10% as its uncertainty."
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −7.64 ± 0.64 kcal/mol. We rate this result provisional, because it rests on a single paper.",
+     "text": "One measurement was usable, so its value is taken directly: −7.65 ± 0.15 kcal/mol. The uncertainty was raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single paper.",
      "robustness": "provisional",
      "leave_one_out": [
-      -7.638,
-      -7.638
+      -7.652,
+      -7.652
      ]
     },
     "references": {
      "Abraham 1990": "abraham1990thermodynamics",
      "Abraham 1994a": "abraham1994hydrogen",
-     "Kojima 1997": "kojima1997measuring",
+     "Bernauer 2008": "bernauer2008temperature",
      "Rizzo 2006": "rizzo2006estimation"
     }
    },
    "open_questions": [
-    "Read Abraham et al. (1994a) to find how log L_w = 5.73 for DMF was obtained; if it is L16/P from measured partitions, add it as tier C. It is probably a back-calculation (Sander type R); do not upgrade it without the paper.",
-    "Read Bernauer & Dohnal (2008) for the printed 298.15 K value and its uncertainty, and which literature VLE data (and at what temperatures) entered the fit. If the fit includes near-ambient data, narrow T_range_K.",
     "Kojima et al. (1997) list several near-25 C gamma-inf values for DMF (0.62 and 0.83 at 25 C, 0.65 at 24.8 C, 0.60 at 18.8 C), which imply at least two separate primary VLE studies. Trace them; with a measured 25 C vapor pressure each would be a tier C determination. The independent reviewer's hand check (gamma-inf 0.62-0.83 with 3.93 mmHg gives -7.5 to -7.7) supports the Bernauer value but is not entered, because both inputs are compiled.",
     "Check the basis of the JPL evaluation (Burkholder et al. 2019, 1.3e2, 6600 K, -7.52); it is probably based on Bernauer & Dohnal (2008)."
    ],
@@ -169309,6 +169316,35 @@
     },
     {
      "id": "d2",
+     "source": "swain1962initial",
+     "via": null,
+     "location": "Table III, p. 825; Table I, p. 822",
+     "method": "direct_partition",
+     "tier": "A",
+     "reported": "p/c = 0.547e4 to 0.558e4 mm Hg per M at 29.4 C; enthalpy -5175 cal/mol",
+     "inputs": {
+      "kind": "henry",
+      "form": "Hcp_M_atm",
+      "value": 0.13776,
+      "T_K": 302.59,
+      "rel_sigma": 0.01,
+      "dlnH_dinvT_K": 2604
+     },
+     "dg": -0.796,
+     "sigma": 0.006,
+     "used": true,
+     "reason": "Read in the paper. Mean of the runs in ordinary water. Carried from 29.4 to 25 C with the enthalpy measured in the same paper.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "one reading (AI agent); second reading pending",
+      "date": "2026-12-28",
+      "note": "See extractions/swain1962initial.csv."
+     }
+    },
+    {
+     "id": "d3",
      "source": "thomas2006henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -169334,7 +169370,7 @@
      }
     },
     {
-     "id": "d3",
+     "id": "d4",
      "source": "bruyn1997solubility",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -169360,7 +169396,7 @@
      }
     },
     {
-     "id": "d4",
+     "id": "d5",
      "source": "gan1996degradation",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -169386,7 +169422,7 @@
      }
     },
     {
-     "id": "d5",
+     "id": "d6",
      "source": "elliott1993nucleophilic",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -169400,32 +169436,6 @@
       "T_K": 298.15
      },
      "dg": -0.852,
-     "sigma": 0.15,
-     "used": true,
-     "reason": "Measured value listed by Sander; the original paper was not read.",
-     "duplicate_of": null,
-     "verification": {
-      "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2026-12-30"
-     }
-    },
-    {
-     "id": "d6",
-     "source": "swain1962initial",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
-     "method": "direct_partition",
-     "tier": "A",
-     "reported": "Hscp = 1.5E-03 mol/(m3 Pa) at 298.15 K, temperature slope 2600 K",
-     "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.0015,
-      "T_K": 298.15
-     },
-     "dg": -0.778,
      "sigma": 0.15,
      "used": true,
      "reason": "Measured value listed by Sander; the original paper was not read.",
@@ -169465,13 +169475,15 @@
     }
    ],
    "consensus": {
-    "value": -0.822,
-    "sigma": 0.106,
+    "value": -0.812,
+    "sigma": 0.08,
     "method": "random_effects_hk",
-    "birge_ratio": 0.336,
+    "birge_ratio": 0.341,
     "tau": 0.0,
     "method_split": null,
-    "floors_applied": [],
+    "floors_applied": [
+     "consensus_floor"
+    ],
     "tiers": [
      "A",
      "C"
@@ -169480,7 +169492,7 @@
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -0.82 kcal/mol with a placeholder uncertainty. 7 measurements were used, 1 of them read in the original paper (Hiatt 2013). They range from -0.95 to -0.68 kcal/mol. The combined value is -0.82 ± 0.11 kcal/mol.",
+   "rationale": "FreeSolv lists -0.82 kcal/mol with a placeholder uncertainty. 7 measurements were used, 2 of them read in the original paper (Hiatt 2013, Swain 1962). They range from -0.95 to -0.68 kcal/mol. The combined value is -0.81 ± 0.08 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -169569,7 +169581,7 @@
      {
       "kind": "Evidence agrees with FreeSolv",
       "confidence": "shown",
-      "text": "The combined evidence, −0.82 ± 0.11, equals FreeSolv's value, so it is kept and only its uncertainty changes."
+      "text": "The combined evidence, −0.81 ± 0.08, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Swain 1962 may be the original source of FreeSolv's value, so it is not independent support."
      }
     ],
     "measurements": [
@@ -169577,57 +169589,57 @@
       "id": "d1",
       "year": 2013,
       "trust": "limited",
-      "weight": 0.086,
+      "weight": 0.048,
       "appraisal": "The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself set with averages from an earlier version of Sander's compilation, so the results are not independent of the older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the most volatile, the most water-soluble and the highest-boiling compounds (p908)."
      },
      {
-      "id": "d2",
+      "id": "d3",
       "year": 2006,
       "trust": "not assessed",
-      "weight": 0.152,
-      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
-     },
-     {
-      "id": "d3",
-      "year": 1997,
-      "trust": "not assessed",
-      "weight": 0.152,
+      "weight": 0.085,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
       "id": "d4",
-      "year": 1996,
+      "year": 1997,
       "trust": "not assessed",
-      "weight": 0.152,
+      "weight": 0.085,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
       "id": "d5",
-      "year": 1993,
+      "year": 1996,
       "trust": "not assessed",
-      "weight": 0.152,
+      "weight": 0.085,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
       "id": "d6",
-      "year": 1962,
+      "year": 1993,
       "trust": "not assessed",
-      "weight": 0.152,
+      "weight": 0.085,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
+     },
+     {
+      "id": "d2",
+      "year": 1962,
+      "trust": "high",
+      "weight": 0.529,
+      "appraisal": "The gas was sealed over degassed water and its pressure gave the amount in each phase, so no calibration was needed. Temperature was held within 0.01 °C, runs agree within about 2%, and the authors report good agreement with an earlier study. The lowest temperature was 29.4 °C, so the value at 25 °C uses the measured temperature dependence."
      },
      {
       "id": "d7",
       "year": 1953,
       "trust": "not assessed",
-      "weight": 0.152,
+      "weight": 0.085,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      }
     ],
     "synthesis": {
-     "text": "We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Thomas 2006 (15%), De Bruyn 1997 (15%) and Gan 1996 (15%). They agree within their uncertainties. Result: −0.82 ± 0.11 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good or better.",
-     "robustness": "provisional",
+     "text": "We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Swain 1962 (53%), Thomas 2006 (8%) and De Bruyn 1997 (8%). They agree within their uncertainties. Result: −0.81 ± 0.08 kcal/mol. The uncertainty was raised to our minimum of 0.08, because errors shared by several papers can't be ruled out. We rate this result moderate, because 1 of the 7 papers used is rated good or better, and leaving out one paper moves the value by up to 0.02.",
+     "robustness": "moderate",
      "leave_one_out": [
-      -0.838,
+      -0.83,
       -0.8
      ]
     },
@@ -169635,11 +169647,11 @@
      "Abraham 1984": "abraham1984thermodynamics",
      "Abraham 1990": "abraham1990thermodynamics",
      "De Bruyn 1997": "bruyn1997solubility",
-     "Gan 1996": "gan1996degradation",
      "Hiatt 2013": "hiatt2013determination",
      "Hine 1975": "hine1975structural",
      "Rizzo 2006": "rizzo2006estimation",
      "Sander 2023": "sander2023compilation",
+     "Swain 1962": "swain1962initial",
      "Thomas 2006": "thomas2006henry",
      "Wilhelm 1977": "wilhelm1977low"
     }
@@ -170929,27 +170941,30 @@
     {
      "id": "d1",
      "source": "swain1962initial",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
+     "via": null,
+     "location": "Table III, p. 825; Table I, p. 822",
      "method": "direct_partition",
      "tier": "A",
-     "reported": "Hscp = 5.8E-04 mol/(m3 Pa) at 298.15 K, temperature slope 2100 K",
+     "reported": "p/c = 1.410e4 to 1.440e4 mm Hg per M at 29.4 C; enthalpy -4143 cal/mol",
      "inputs": {
       "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.00058,
-      "T_K": 298.15
+      "form": "Hcp_M_atm",
+      "value": 0.053221,
+      "T_K": 302.59,
+      "rel_sigma": 0.01,
+      "dlnH_dinvT_K": 2085
      },
-     "dg": -0.215,
-     "sigma": 0.15,
+     "dg": -0.217,
+     "sigma": 0.006,
      "used": true,
-     "reason": "Measured value listed by Sander; the original paper was not read.",
+     "reason": "Read in the paper. Mean of the runs in ordinary water. Carried from 29.4 to 25 C with the enthalpy measured in the same paper.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2026-12-30"
+      "level": "primary",
+      "by": "one reading (AI agent); second reading pending",
+      "date": "2026-12-28",
+      "note": "See extractions/swain1962initial.csv."
      }
     },
     {
@@ -170980,10 +170995,10 @@
     }
    ],
    "consensus": {
-    "value": -0.215,
-    "sigma": 0.325,
+    "value": -0.217,
+    "sigma": 0.171,
     "method": "random_effects_hk",
-    "birge_ratio": 0.0,
+    "birge_ratio": 0.007,
     "tau": 0.0,
     "method_split": null,
     "floors_applied": [],
@@ -170992,9 +171007,9 @@
     ],
     "n": 2
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -0.22 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them read in the original paper. They range from -0.21 to -0.21 kcal/mol. The combined value is -0.21 ± 0.33 kcal/mol. FreeSolv's value is kept until an original paper is read. Papers to read next: Glew 1953, Swain 1962. The values found so far agree with FreeSolv within 0.2 kcal/mol.",
+   "rationale": "FreeSolv lists -0.22 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read in the original paper (Swain 1962). They range from -0.22 to -0.21 kcal/mol. The combined value is -0.22 ± 0.17 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -171052,35 +171067,35 @@
     ],
     "trail": "inputs",
     "genealogy_summary": "There is no gas-water measurement behind this number. Hine 1975 calculated it from a gas solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
-    "assessment_heading": "Why it is not settled yet",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Original papers still to be read",
+      "kind": "Evidence agrees with FreeSolv",
       "confidence": "shown",
-      "text": "FreeSolv's value is kept until an original paper is read. Papers to read next: Glew 1953, Swain 1962. The values found so far agree with FreeSolv within 0.2 kcal/mol."
+      "text": "The combined evidence, −0.22 ± 0.17, equals FreeSolv's value, so it is kept and only its uncertainty changes. Swain 1962 may be the original source of FreeSolv's value, so it is not independent support."
      }
     ],
     "measurements": [
      {
       "id": "d1",
       "year": 1962,
-      "trust": "not assessed",
-      "weight": 0.5,
-      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
+      "trust": "high",
+      "weight": 0.862,
+      "appraisal": "The gas was sealed over degassed water and its pressure gave the amount in each phase, so no calibration was needed. Temperature was held within 0.01 °C, runs agree within about 2%, and the authors report good agreement with an earlier study. The lowest temperature was 29.4 °C, so the value at 25 °C uses the measured temperature dependence."
      },
      {
       "id": "d2",
       "year": 1953,
       "trust": "not assessed",
-      "weight": 0.5,
+      "weight": 0.138,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      }
     ],
     "synthesis": {
-     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Swain 1962 (50%) and Glew 1953 (50%). They agree within their uncertainties. Result: −0.21 ± 0.33 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good or better.",
+     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Swain 1962 (86%) and Glew 1953 (14%). They agree within their uncertainties. Result: −0.22 ± 0.17 kcal/mol. We rate this result provisional, because only one of the papers used was read.",
      "robustness": "provisional",
      "leave_one_out": [
-      -0.215,
+      -0.217,
       -0.215
      ]
     },
@@ -187380,10 +187395,10 @@
    "doi": "10.1021/je800517r",
    "url": "https://trc.nist.gov/ThermoML/10.1021/je800517r.html",
    "crossref_verified": "y",
-   "full_text_read": "n",
+   "full_text_read": "y",
    "access": "paywalled; abstract read at NIST ThermoML",
-   "tier": "C",
-   "notes": "DMF (Sander 1.6e2, 7500 K) and N-methylacetamide (3.2e3, 8900 K). Measured 333-373 K; extrapolated to 298 K with literature VLE and calorimetric data, hence tier C."
+   "tier": "A",
+   "notes": "Measured at 333 to 373 K, then fitted together with literature vapor-liquid and calorimetric data to give values at 298.15 K (Tables 1, 6 and 7)."
   },
   "bernauer2009temperature": {
    "citation": "Bernauer, M.; Dohnal, V. Temperature dependences of limiting activity coefficients and Henry's law constants for N-methylpyrrolidone, pyridine, and piperidine in water. Fluid Phase Equilib. 2009, 282, 100-107.",
@@ -188360,10 +188375,10 @@
    "doi": "10.1021/ES60127A009",
    "url": "https://doi.org/10.1021/ES60127A009",
    "crossref_verified": "y",
-   "full_text_read": "n",
+   "full_text_read": "y",
    "access": "not checked",
    "tier": "",
-   "notes": "Citation from Sander (2023) bibliography, reference 545. Paper not read."
+   "notes": "Measured evaporation rates. The partition coefficients in Table I are calculated from solubilities and vapor pressures of other papers, so this is not an independent measurement."
   },
   "djerki1988solute": {
    "citation": "Djerki, R. A.; Laub, R. J. Solute retention in column liquid chromatography. X. Determination of solute infinite-dilution activity coefficients in methanol, water, and their mixtures, by combined gas-liquid and liquid-liquid chromatography. J. Liq. Chromatogr. 1988, 11, 585-612.",
@@ -192970,10 +192985,10 @@
    "doi": "10.1021/JA00864A029",
    "url": "https://doi.org/10.1021/ja00864a029",
    "crossref_verified": "y",
-   "full_text_read": "n",
+   "full_text_read": "y",
    "access": "paywalled",
    "tier": "A",
-   "notes": "Iodomethane; Sander type M."
+   "notes": "Direct manometric measurement of four methyl halides over light and heavy water at 29.4, 40.3 and 49.6 C (Tables I and III)."
   },
   "tabai1997activity": {
    "citation": "Tabai, S.; Rogalski, M.; Solimando, R.; Malanowski, S. K. Activity coefficients of chlorophenols in water at infinite dilution. J. Chem. Eng. Data 1997, 42, 1147-1150.",
@@ -193630,10 +193645,10 @@
    "doi": "10.1021/bi00594a030",
    "url": "https://doi.org/10.1021/bi00594a030",
    "crossref_verified": "y",
-   "full_text_read": "n",
+   "full_text_read": "y",
    "access": "paywalled; no open copy found",
    "tier": "A",
-   "notes": "N-methylacetamide; Guthrie p. 203, K(water->gas) 4.10e-8 at 25 C (measured). Direct vapor-phase analysis."
+   "notes": "Full account of the carrier gas method with radioactive solutes; amides and acetic acid at 25 C (p. 203). The acetamide value is the one in Wolfenden 1976."
   },
   "wolfenden1981affinities": {
    "citation": "Wolfenden, R.; Andersson, L.; Cullis, P. M.; Southgate, C. C. B. Affinities of amino acid side chains for solvent water. Biochemistry 1981, 20, 849-855.",

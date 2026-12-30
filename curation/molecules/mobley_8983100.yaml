@@ -36,6 +36,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
 - id: d2
+  source: swain1962initial
+  via: null
+  location: Table III, p. 825; Table I, p. 822
+  method: direct_partition
+  tier: A
+  reported: p/c = 0.547e4 to 0.558e4 mm Hg per M at 29.4 C; enthalpy -5175 cal/mol
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 0.13776
+    T_K: 302.59
+    rel_sigma: 0.01
+    dlnH_dinvT_K: 2604
+  dg: -0.796
+  sigma: 0.006
+  used: true
+  reason: Read in the paper. Mean of the runs in ordinary water. Carried from 29.4 to 25 C with the enthalpy measured
+    in the same paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/swain1962initial.csv.
+- id: d3
   source: thomas2006henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -57,7 +83,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d3
+- id: d4
   source: bruyn1997solubility
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -79,7 +105,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d4
+- id: d5
   source: gan1996degradation
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -101,7 +127,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d5
+- id: d6
   source: elliott1993nucleophilic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -114,28 +140,6 @@ determinations:
     value: 0.0017
     T_K: 298.15
   dg: -0.852
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-- id: d6
-  source: swain1962initial
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.5E-03 mol/(m3 Pa) at 298.15 K, temperature slope 2600 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0015
-    T_K: 298.15
-  dg: -0.778
   sigma: 0.15
   used: true
   reason: Measured value listed by Sander; the original paper was not read.
@@ -168,22 +172,23 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
 consensus:
-  value: -0.822
-  sigma: 0.106
+  value: -0.812
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.336
+  birge_ratio: 0.341
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
   - C
   n: 7
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.82 kcal/mol with a placeholder uncertainty. 7 measurements were used, 1 of them read
-  in the original paper (Hiatt 2013). They range from -0.95 to -0.68 kcal/mol. The combined value is -0.82 ± 0.11
-  kcal/mol.
+rationale: FreeSolv lists -0.82 kcal/mol with a placeholder uncertainty. 7 measurements were used, 2 of them read
+  in the original paper (Hiatt 2013, Swain 1962). They range from -0.95 to -0.68 kcal/mol. The combined value is
+  -0.81 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -254,73 +259,79 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −0.82 ± 0.11, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+    text: The combined evidence, −0.81 ± 0.08, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Swain 1962 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d1
     year: 2013
     trust: limited
-    weight: 0.086
+    weight: 0.048
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
       older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
       temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
       most volatile, the most water-soluble and the highest-boiling compounds (p908).
-  - id: d2
+  - id: d3
     year: 2006
     trust: not assessed
-    weight: 0.152
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
-    year: 1997
-    trust: not assessed
-    weight: 0.152
+    weight: 0.085
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
-    year: 1996
+    year: 1997
     trust: not assessed
-    weight: 0.152
+    weight: 0.085
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
-    year: 1993
+    year: 1996
     trust: not assessed
-    weight: 0.152
+    weight: 0.085
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
-    year: 1962
+    year: 1993
     trust: not assessed
-    weight: 0.152
+    weight: 0.085
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d2
+    year: 1962
+    trust: high
+    weight: 0.529
+    appraisal: The gas was sealed over degassed water and its pressure gave the amount in each phase, so no calibration
+      was needed. Temperature was held within 0.01 °C, runs agree within about 2%, and the authors report good agreement
+      with an earlier study. The lowest temperature was 29.4 °C, so the value at 25 °C uses the measured temperature
+      dependence.
   - id: d7
     year: 1953
     trust: not assessed
-    weight: 0.152
+    weight: 0.085
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Thomas 2006 (15%), De Bruyn 1997 (15%) and Gan 1996
-      (15%). They agree within their uncertainties. Result: −0.82 ± 0.11 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Swain 1962 (53%), Thomas 2006 (8%) and De Bruyn 1997
+      (8%). They agree within their uncertainties. Result: −0.81 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08, because errors shared by several papers can''t be ruled out. We rate this result moderate,
+      because 1 of the 7 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.02.'
+    robustness: moderate
     leave_one_out:
-    - -0.838
+    - -0.83
     - -0.8
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
     De Bruyn 1997: bruyn1997solubility
-    Gan 1996: gan1996degradation
     Hiatt 2013: hiatt2013determination
     Hine 1975: hine1975structural
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Swain 1962: swain1962initial
     Thomas 2006: thomas2006henry
     Wilhelm 1977: wilhelm1977low
 open_questions: []
