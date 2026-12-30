@@ -11,6 +11,7 @@ published comparisons. `README.md` is the user documentation. This file is for A
   a 1 atm gas standard state would shift every value by 1.89 kcal/mol.
 - More negative means more soluble relative to the gas.
 - An experimental uncertainty of 0.60 is usually a placeholder for "not available". It isn't a measured uncertainty.
+- `expt_h` and `expt_s` come from their own source, and `expt_s` uses a 1 atm gas standard state. Don't recompute them from `expt`.
 - Compounds are identified by ID (`mobley_<number>`). Match on the ID, not the name or SMILES string,
   because both can be written in several ways.
 
@@ -34,9 +35,10 @@ ones, and `expt_reference` the source of the experimental value. That source is 
 
 ## The experimental audit
 
-Every experimental value is being checked against the original measurements. **The database files still hold the v0.52
-values.** Proposed values exist only in `curation/`. They follow from the rules in
-`CURATION.md`; no value is accepted or adjusted by hand.
+Every experimental value is being checked against the original measurements. **The database files
+hold a re-curated value only where the record is settled, every paper behind a new value was read, and every number used was read twice.**
+The rest keep their v0.52 values. `scripts/update_experimental.py` decides this and writes the files; never edit them by hand. Values follow
+from the rules in `CURATION.md`; no value is accepted or adjusted by hand.
 
 | Path in `curation/` | Content |
 |---|---|
@@ -44,6 +46,7 @@ values.** Proposed values exist only in `curation/`. They follow from the rules 
 | `experimental_evidence.json` | All records and sources in one file. Generated: never edit it |
 | `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time; `flags.csv` lists molecules a person flagged because a rule gave a doubtful result; `reviews.csv` is the history of an earlier acceptance step and is no longer used; `not_obtained.csv` lists sources we tried and could not get, which count as low confidence (only a person sets `search_closed` to `yes`) |
 | `sources.csv`, `source_quality.csv` | Citations and whether each paper was read; quality ratings of papers read |
+| `REVISIONS.jsonl`, `REVISIONS.md` | Log of every change written to the database files, with UTC time. Generated: never edit them |
 | `schema/`, `baseline/` | JSON Schema for the records; reference copy of the original data |
 | `tools/` | Conversion, combination, building and checking code |
 
@@ -62,6 +65,7 @@ values.** Proposed values exist only in `curation/`. They follow from the rules 
 python curation/tools/validate.py            # recomputes every number and checks every record; must report 0 problems
 python curation/tools/explain.py             # rewrites the explanations; run after any change to a record
 python curation/tools/build_evidence.py      # regenerates experimental_evidence.json
+python scripts/update_experimental.py         # previews what would be written to the database files; --apply writes and logs it
 python curation/tools/compare_calc.py        # calculated vs current and proposed experimental values
 (cd curation && python -m pytest tools)      # conversion tests
 python curation/tools/build_records.py DIR   # rebuilds the scripted records; DIR holds HscpSI.f90 and henry.bib from Sander 2023

@@ -1,7 +1,7 @@
 # How the experimental values were curated
 
-This describes the audit of the experimental hydration free energies in FreeSolv v0.52. It is a working draft: no value in
-the database files has been changed yet.
+This describes the audit of the experimental hydration free energies in FreeSolv v0.52. It is a working draft. Values reach
+the database files only once they are settled and read twice (see `scripts/update_experimental.py`).
 
 ## What a value means
 

@@ -15,8 +15,19 @@ Releases are automatically assigned unique DOIs via Zenodo. Latest release: [![D
 This curation was driven primarily by Anthropic Claude Opus 5.6, with manual retrieval of primary literature.
 
 Every experimental value in FreeSolv is being checked against the original measurements. The evidence, the reasoning and the proposed
-values are in `curation/`, and `CURATION.md` describes the process. This work is in progress: the proposed values
-follow from written rules, and **the database files still hold the v0.52 values**.
+values are in `curation/`, and `CURATION.md` describes the process. Values follow from written rules, not from case-by-case choices.
+
+**This work is in progress.** The database files hold a re-curated value or uncertainty only where every paper behind a new value was
+read and every number used was read twice. All other molecules keep their v0.52 values. `curation/REVISIONS.md` lists
+every change with its time, old and new values, rationale and sources.
+
+## What the experimental values mean
+
+* Transfer free energy of the neutral molecule, as drawn in the SMILES, from gas to water at 298.15 K, in kcal/mol.
+* Standard states: 1 M ideal gas and 1 M ideal dilute solution. The pressure is 1 atm, but 1 atm is **not** the gas standard state. Using
+  it as one would shift every value by 1.89 kcal/mol.
+* The 11 experimental entropies (`expt_s`) are the exception. They come from their own source and use a 1 atm gas standard state, so
+  `expt_h` - T `expt_s` is about 1.9 kcal/mol higher than `expt`.
 
 # Abstract:
 
@@ -79,6 +90,11 @@ To the extent possible/allowable by law, the data here is covered by the enclose
 - `desmond.tar.gz`: DESMOND format topology and coordinate files for the calculations associated with the computed values in FreeSolv, automatically converted using InterMol from the AMBER files
 - `simulation_comparison_input/`: directory containing input files used for the validation of the input conversion files by comparing energy files, description of automated conversion process, and the energy comparisons. See `simulation_comparison_input/README.md` for more details.
 - `README.md`: This file
+- `CURATION.md`: How the experimental values were re-curated: sources, conversions, rules and limits
+- `curation/`: The evidence for every experimental value, one readable file per molecule, plus `experimental_evidence.json` with everything in one file
+- `curation/REVISIONS.jsonl` and `curation/REVISIONS.md`: Log of every change to an experimental value, for programs and for readers
+- `PAPERS-SOUGHT.md`: Papers the re-curation still needs
+- `AGENTS.md`: Guide for AI agents and other automated tools
 - `database.pickle`: Python pickle file of the FreeSolv database
 - `database.json`: JSON format version of the FreeSolv database also stored in `database.pickle`
 - `database.txt`: Text format version of some of the fields from the database
@@ -188,6 +204,10 @@ Same as the above but initiates Zenodo DOIs. DOI http://dx.doi.org/10.5281/zenod
 
 ## Changes not yet in a release: 
 - Add information on licensing terms (2026-04-03)
+- Begin re-curating experimental values and uncertainties against primary literature; changes are logged in `curation/REVISIONS.md`
+- Add the evidence behind each experimental value in `curation/`, and describe the process in `CURATION.md`
+- State the standard states and conditions of the experimental values
+- Add `scripts/update_experimental.py`, which writes the re-curated values to the database files
 
 # Contributors
 
