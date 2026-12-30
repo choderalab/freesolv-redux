@@ -67,14 +67,16 @@ determinations:
     T_K: 298.15
   dg: -2.832
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
+    lies far from the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: pending
 - id: d4
   source: shiu1986critical
   via: sander2023compilation
@@ -113,34 +115,36 @@ determinations:
     T_K: 298.15
   dg: -3.134
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    source predicts the value from correlations or a model, so it is an estimate and not a measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: estimate
 consensus:
-  value: -1.701
-  sigma: 0.913
+  value: -0.42
+  sigma: 0.561
   method: random_effects_hk
-  birge_ratio: 3.692
-  tau: 1.433
+  birge_ratio: 0.416
+  tau: 0.0
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 4
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -2.98 kcal/mol. 4 vapor pressure/solubility values were used, none of them read in the
-  original paper. They range from -3.13 to -0.30 kcal/mol. The combined value is -1.70 ± 0.91 kcal/mol. FreeSolv's
-  value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases
-  or papers quoting others (Burkhard 1985, Duchowicz 2020, Mackay 1992, Paasivirta 2009), which repeat or derive
-  numbers from other work, so the original measurements have to be identified first. The values found so far differ
-  from FreeSolv by 1.28 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -2.98 kcal/mol. 2 vapor pressure/solubility values were used, none of them read in the
+  original paper. They range from -0.54 to -0.30 kcal/mol. The combined value is -0.42 ± 0.56 kcal/mol. 1 value
+  far from the rest was set aside. FreeSolv's value is kept until an original paper is read. The unread values come
+  only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Paasivirta 2009), which repeat
+  or derive numbers from other work, so the original measurements have to be identified first. The values found
+  so far differ from FreeSolv by 2.56 kcal/mol, so this one deserves priority.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -164,26 +168,26 @@ explanation:
   - kind: Original papers still to be read
     confidence: shown
     text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Burkhard 1985, Duchowicz 2020, Mackay 1992, Paasivirta 2009), which repeat
-      or derive numbers from other work, so the original measurements have to be identified first. The values found
-      so far differ from FreeSolv by 1.28 kcal/mol, so this one deserves priority.
+      databases or papers quoting others (Duchowicz 2020, Paasivirta 2009), which repeat or derive numbers from
+      other work, so the original measurements have to be identified first. The values found so far differ from
+      FreeSolv by 2.56 kcal/mol, so this one deserves priority.
   measurements:
   - id: d1
     year: 2020
     trust: not assessed
-    weight: 0.25
+    weight: 0.5
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d2
     year: 2009
     trust: not assessed
-    weight: 0.25
+    weight: 0.5
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
     year: 1992
     trust: not assessed
-    weight: 0.25
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
@@ -195,26 +199,23 @@ explanation:
   - id: d5
     year: 1985
     trust: not assessed
-    weight: 0.25
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (25%), Paasivirta 2009 (25%) and Mackay
-      1992 (25%). The measurements scatter more than their uncertainties explain, so an extra 1.43 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −1.70 ± 0.91 kcal/mol. A further 0.20 was added
-      for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Paasivirta 2009 (50%). They
+      agree within their uncertainties. Result: −0.42 ± 0.56 kcal/mol. A further 0.20 was added for an error shared
+      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
+      of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -2.168
-    - -1.224
+    - -0.538
+    - -0.301
   references:
-    Burkhard 1985: burkhard1985henry
     Duchowicz 2020: duchowicz2020henry
     Geballe 2012: geballe2012sampl3
-    Mackay 1992: mackay1992illustrated
     Paasivirta 2009: paasivirta2009environmentally
     Sander 2023: sander2023compilation
 open_questions: []

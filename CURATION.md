@@ -186,7 +186,7 @@ correctly cited original data by three to one. We checked our process against ea
   covered by the uncertainty, not corrected.
 - **Papers that quote rather than measure.** Compilations sometimes list a paper as the source of a measurement when it took
   the number from elsewhere, for example Bagno et al. (1991). These are not counted.
-- **Estimates listed as measurements.** Hwang et al. (1992) call their values accurate to an order of magnitude. Not counted.
+- **Estimates listed as measurements.** Hwang et al. (1992) call their values accurate to an order of magnitude. Not counted. Burkhard et al. (1985) predict all their constants for PCBs from correlations. A source marked as tier E in `sources.csv` is never averaged and never used to check a proposal.
 - **Wrong isomer in a compilation.** Sander files the iso-pentyl alcohol of Kaneko et al. (1994) under 2-methyl-1-butanol.
 - **Seawater or saline.** Values in seawater are not used. Values in 0.3 M salt are used, with a note.
 

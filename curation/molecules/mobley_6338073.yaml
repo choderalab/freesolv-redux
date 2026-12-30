@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: gaynor1981triazine
+  via: null
+  location: Table II, p. 1144
+  method: vp_solubility
+  tier: B
+  reported: solubility 1.46e-4 M at 20 C and 1.66e-4 M at 29 C, pH 6; vapor pressure of the solid 0.00036 Pa at
+    25 C
+  inputs:
+    kind: vp_solubility
+    P: 0.00036
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.000157
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.8
+  dg: -8.232
+  sigma: 0.474
+  used: true
+  reason: Read in the paper. The solubility was measured, and interpolated here to 25 C from the values at 20 and
+    29 C. The vapor pressure was calculated from the enthalpy and entropy of sublimation in Vecchio 2007 (112 kJ/mol
+    and 214 J/K/mol at 25 C). They measured it on the liquid well above room temperature, so the uncertainty was
+    raised to 80%.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/gaynor1981triazine.csv.
+- id: d2
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,15 +54,18 @@ determinations:
     T_K: 298.15
   dg: -8.276
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -45,15 +79,18 @@ determinations:
     T_K: 298.15
   dg: -8.512
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d3
+  exclusion: superseded
+- id: d4
   source: suntio1988critical
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -67,34 +104,34 @@ determinations:
     T_K: 298.15
   dg: -8.569
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -8.452
-  sigma: 0.367
-  method: random_effects_hk
-  birge_ratio: 0.385
-  tau: 0.0
+  value: -8.232
+  sigma: 0.536
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 3
+  n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -6.68 kcal/mol. 3 vapor pressure/solubility values were used, none of them read in the
-  original paper. They range from -8.57 to -8.28 kcal/mol. The combined value is -8.45 ± 0.37 kcal/mol. FreeSolv's
-  value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases
-  or papers quoting others (HSDB 2015, Mackay 2006, Suntio 1988), which repeat or derive numbers from other work,
-  so the original measurements have to be identified first. The values found so far differ from FreeSolv by 1.77
-  kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -6.68 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Gaynor 1981). The combined value is -8.23 ± 0.54 kcal/mol. FreeSolv's value is kept until more of the original
+  papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -122,7 +159,7 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - gaynor1981triazine
@@ -188,45 +225,47 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (HSDB 2015, Mackay 2006, Suntio 1988), which repeat or derive numbers from
-      other work, so the original measurements have to be identified first. The values found so far differ from
-      FreeSolv by 1.77 kcal/mol, so this one deserves priority.
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement.
   measurements:
-  - id: d1
+  - id: d2
     year: 2015
     trust: not assessed
-    weight: 0.333
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d2
-    year: 2006
-    trust: not assessed
-    weight: 0.333
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
-    year: 1988
+    year: 2006
     trust: not assessed
-    weight: 0.333
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d4
+    year: 1988
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1981
+    trust: limited
+    weight: 1.0
+    appraisal: Excess herbicide was equilibrated with water at pH 6 for 6 days at room temperature, held 3 days
+      at the final temperature, filtered and measured by ultraviolet absorption. At pH 6 terbutryn (pKa 4.10) is
+      about 99% neutral, and filter losses were ruled out. The chemicals were technical grade, only duplicates were
+      run and no scatter is given. There is no value at 25 °C, but 20 and 29 °C differ by only 14% for terbutryn.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are HSDB 2015 (33%), Mackay 2006 (33%) and Suntio 1988
-      (33%). They agree within their uncertainties. Result: −8.45 ± 0.37 kcal/mol. A further 0.20 was added for
-      an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −8.23 ± 0.54 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -8.54
-    - -8.394
+    - -8.232
+    - -8.232
   references:
     Ellgehausen 1981: ellgehausen1981reversed
     Gaynor 1981: gaynor1981triazine
     Guthrie 2009: guthrie2009blind
-    Mackay 2006: mackay2006handbook
     Sander 2023: sander2023compilation
     Suntio 1988: suntio1988critical
     Vecchio 2007: vecchio2007vapor
@@ -239,3 +278,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

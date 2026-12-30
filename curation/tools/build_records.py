@@ -355,6 +355,8 @@ def main(folder: str) -> None:
             for k, rows in groups["V"].items():
                 if k not in have:
                     add_sander("V", k, rows)
+                    if tier.get(k, "").strip().upper().startswith("E"):  # sources.csv: the paper predicts its values
+                        dets[-1].update(used=False, exclusion="estimate", reason=dets[-1]["reason"] + " Not used: this source predicts the value from correlations or a model, so it is an estimate and not a measurement.")
                     if k in MODELING and read_any:
                         dets[-1].update(used=False, exclusion="superseded", reason=dets[-1]["reason"] + " Not used: this paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.")
                     if k in DATABASES and read_any:
@@ -463,7 +465,7 @@ def main(folder: str) -> None:
                     once = statistics.median(d["dg"] for d in kept) - fsv
                     if once * (cv["value"] - fsv) <= 0 or abs(once) <= 0.1:
                         unsupported = "the change disappears if repeated numbers are counted once, so it may rest on copied values"
-            ps = [] if vp else [(k, rows) for k, rows in groups["V"].items() if k not in have]
+            ps = [] if vp else [(k, rows) for k, rows in groups["V"].items() if k not in have and not tier.get(k, "").strip().upper().startswith("E")]
             if not unsupported and rec["decision"] in ("revised_value", "revised_within_uncertainty") and len(ps) >= 2 and len(sound) < 3:
                 # cross-check against vapor pressure / solubility values, which are not used in the combined value
                 start = len(dets)
