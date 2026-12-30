@@ -10,6 +10,36 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: shiu1988physical
+  via: null
+  location: Table II, p. 653; Table V, p. 656
+  method: vp_solubility
+  tier: B
+  reported: solubility 8.41 ug/L at 25 C; vapor pressure of the solid 0.0001 Pa at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 0.0001
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 2.925e-08
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.8
+  dg: -3.902
+  sigma: 0.474
+  used: true
+  reason: Read in the paper. The solubility was measured by the authors with a generator column. They took the vapor
+    pressure from work by Rordorf, which we have not read. For 2,3,7,8-tetrachlorodibenzo-p-dioxin that work gives
+    two values that differ threefold, so the uncertainty was raised to 80%.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/shiu1988physical.csv.
+- id: d2
   source: santl1994experimental
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,93 +61,22 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d2
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.9E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.29
-    T_K: 298.15
-  dg: -3.897
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-- id: d3
-  source: govers1998partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.26
-    T_K: 298.15
-  dg: -3.833
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-- id: d4
-  source: shiu1988physical
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.6E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.26
-    T_K: 298.15
-  dg: -3.833
-  sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d3
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: duplicate
 consensus:
-  value: -3.859
-  sigma: 0.319
+  value: -3.865
+  sigma: 0.407
   method: random_effects_hk
-  birge_ratio: 0.082
+  birge_ratio: 0.087
   tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - A
   - B
-  n: 3
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -4.05 kcal/mol. 3 measurements were used, none of them read in the original paper. They
-  range from -3.90 to -3.83 kcal/mol. The combined value is -3.86 ± 0.32 kcal/mol. FreeSolv''s value is kept until
-  an original paper is read. Papers to read next: Santl 1994. The values found so far agree with FreeSolv within
-  0.2 kcal/mol.'
+rationale: FreeSolv lists -4.05 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Shiu 1988).
+  They range from -3.90 to -3.85 kcal/mol. The combined value is -3.87 ± 0.41 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -136,59 +95,44 @@ explanation:
   origin_gap:
     status: not_found
     note: We have not found where this number was measured, so there is no method or set of conditions to check.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Santl 1994. The values
-      found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: 'The combined evidence, −3.87 ± 0.41, is 0.18 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d2
-    year: 2006
+    year: 1994
     trust: not assessed
-    weight: 0.217
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
-    year: 1998
-    trust: not assessed
-    weight: 0.217
+    weight: 0.784
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
-    year: 1994
-    trust: not assessed
-    weight: 0.565
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d4
     year: 1988
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.216
+    appraisal: 'Water was pumped slowly through a column coated with the solid dioxin at 25 °C, which avoids the
+      suspended particles that make the solubility of such insoluble compounds look too high. Two laboratories measured
+      three of the compounds separately and agree within 30%. The weak point is the vapor pressure: the authors
+      did not measure it but took it from another author, whose two values for one dioxin differ threefold.'
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Santl 1994 (56%), Mackay 2006 (22%) and Govers 1998
-      (22%). They agree within their uncertainties. Result: −3.86 ± 0.32 kcal/mol. A further 0.20 was added for
-      an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Santl 1994 (78%) and Shiu 1988 (22%). They agree within
+      their uncertainties. Result: −3.87 ± 0.41 kcal/mol. We rate this result provisional, because only one of the
+      papers used was read.'
     robustness: provisional
     leave_one_out:
-    - -3.867
-    - -3.849
+    - -3.902
+    - -3.855
   references:
     Geballe 2012: geballe2012sampl3
-    Govers 1998: govers1998partition
-    Mackay 2006: mackay2006handbook
     Sander 2023: sander2023compilation
     Santl 1994: santl1994experimental
+    Shiu 1988: shiu1988physical
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

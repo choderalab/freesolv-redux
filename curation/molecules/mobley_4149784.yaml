@@ -34,72 +34,51 @@ determinations:
     date: '2026-12-29'
     note: See extractions/santl1994experimental.csv.
 - id: d2
-  source: govers1998partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: shiu1988physical
+  via: null
+  location: Table II, p. 653; Table V, p. 656
   method: vp_solubility
   tier: B
-  reported: Hscp = 1.2E-01 mol/(m3 Pa) at 298.15 K
+  reported: solubility 3.75 ug/L at 25 C; vapor pressure of the solid 0.00012 Pa at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.12
-    T_K: 298.15
-  dg: -3.374
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
-    from that same measurement.'
+    kind: vp_solubility
+    P: 0.00012
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 1.482e-08
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.8
+  dg: -3.391
+  sigma: 0.474
+  used: true
+  reason: Read in the paper. The solubility was measured by the authors with a generator column. They took the vapor
+    pressure from work by Rordorf, which we have not read. For 2,3,7,8-tetrachlorodibenzo-p-dioxin that work gives
+    two values that differ threefold, so the uncertainty was raised to 80%.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: superseded
-- id: d3
-  source: shiu1988physical
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.2E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.12
-    T_K: 298.15
-  dg: -3.374
-  sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: duplicate
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/shiu1988physical.csv.
 consensus:
-  value: -3.574
-  sigma: 0.32
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -3.535
+  sigma: 0.407
+  method: random_effects_hk
+  birge_ratio: 0.34
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - A
-  n: 1
-decision: pending_primary
+  - B
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.67 kcal/mol. 1 measurement was used, none of them read in the original paper. The combined
-  value is -3.57 ± 0.32 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the
-  only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another
-  source is needed.
+rationale: FreeSolv lists -3.67 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Shiu 1988).
+  They range from -3.57 to -3.39 kcal/mol. The combined value is -3.54 ± 0.41 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -118,52 +97,42 @@ explanation:
   origin_gap:
     status: not_found
     note: We have not found where this number was measured, so there is no method or set of conditions to check.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+    text: 'The combined evidence, −3.54 ± 0.41, is 0.13 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
-  - id: d2
-    year: 1998
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d1
     year: 1994
     trust: not assessed
-    weight: 1.0
+    weight: 0.784
     appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
-  - id: d3
+  - id: d2
     year: 1988
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.216
+    appraisal: 'Water was pumped slowly through a column coated with the solid dioxin at 25 °C, which avoids the
+      suspended particles that make the solubility of such insoluble compounds look too high. Two laboratories measured
+      three of the compounds separately and agree within 30%. The weak point is the vapor pressure: the authors
+      did not measure it but took it from another author, whose two values for one dioxin differ threefold.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −3.57 ± 0.32 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
-    robustness: provisional
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Santl 1994 (78%) and Shiu 1988 (22%). They agree within
+      their uncertainties. Result: −3.54 ± 0.41 kcal/mol. We rate this result moderate, because 1 of the 2 papers
+      used is rated good or better, and leaving out one paper moves the value by up to 0.14.'
+    robustness: moderate
     leave_one_out:
     - -3.574
-    - -3.574
+    - -3.391
   references:
-    Altschuh 1999: altschuh1999henry
-    Chao 2017: chao2017henry
     Geballe 2012: geballe2012sampl3
-    Hiatt 2013: hiatt2013determination
-    Sander 2023: sander2023compilation
-    van Ruth 2001: ruth2001interactions
+    Santl 1994: santl1994experimental
+    Shiu 1988: shiu1988physical
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'
