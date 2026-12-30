@@ -25,8 +25,12 @@ determinations:
     compiler_rel_sigma: 0.5
   dg: -6.507
   sigma: 0.296
-  used: true
-  reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
+  used: false
+  reason: 'Not used. Too little evaporates for this method to measure. With the evaporation coefficients of the
+    paper (Table 1, p. 241), only 6% of the compound would leave the dish in the longest run, 18 h, even if the
+    printed constant were right, and less if the true constant is smaller. The authors accepted differences of up
+    to 15% between duplicates (p. 240). They ran no control for losses other than evaporation, which would make
+    the compound look too volatile. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
     coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
     relative uncertainty is a floor. A later corrigendum changes only a plotted figure.'
   duplicate_of: null
@@ -36,6 +40,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
+  exclusion: physical
 - id: d2
   source: ferreira1981volatilization
   via: null
@@ -88,24 +93,99 @@ determinations:
     date: '2026-12-28'
     note: See extractions/mabury1996pesticide.csv.
   exclusion: pending
+- id: d4
+  source: hsdb2015substances
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.2E+04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 22000.0
+    T_K: 298.15
+  dg: -10.555
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: superseded
+- id: d5
+  source: mackay2006handbook
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.0E+04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 20000.0
+    T_K: 298.15
+  dg: -10.498
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: superseded
+- id: d6
+  source: suntio1988critical
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.0E+03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 2000.0
+    T_K: 298.15
+  dg: -9.134
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -7.781
-  sigma: 2.354
-  method: random_effects_hk
-  birge_ratio: 5.072
-  tau: 1.776
+  value: -9.069
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - single_determination
+  - systematic
   tiers:
   - B
-  - C
-  n: 2
+  n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -9.61 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Chao 2017,
-  Ferreira 1981). They range from -9.07 to -6.51 kcal/mol. The combined value is -7.78 ± 2.35 kcal/mol. FreeSolv's
-  value is kept until more of the original papers are read, because the measurements disagree too much (combined
-  uncertainty above 0.6 kcal/mol).
+rationale: FreeSolv lists -9.61 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Ferreira 1981). The combined value is -9.07 ± 0.45 kcal/mol. FreeSolv's value is kept until more of the
+  original papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -199,51 +279,69 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
-      too much (combined uncertainty above 0.6 kcal/mol).
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement.
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.503
+    weight: null
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
       sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
+  - id: d4
+    year: 2015
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d5
+    year: 2006
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
   - id: d3
     year: 1996
     trust: low
     weight: null
     appraisal: The measurement only shows that no volatilization was detected and gives an upper limit. The conditions,
       detection limit and replication are not described, so it can bound a value but not set one.
+  - id: d6
+    year: 1988
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
   - id: d2
     year: 1981
     trust: limited
-    weight: 0.497
+    weight: 1.0
     appraisal: The authors measured both the solubility and the vapor pressure of the same pure samples. The vapor
       pressure was measured at 25 °C by passing nitrogen slowly over coated sand for several days. They assumed
       that the gas was saturated and did not test it at other flow rates; if it was not, the vapor pressure is too
       low. No replicates or errors are given, the solutions had only two and a half hours to saturate, and the temperature
       of the solubility measurement is not stated.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Chao 2017 (50%) and Ferreira 1981 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 1.78 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −7.78 ± 2.35 kcal/mol. Read but set aside: Mabury 1996 (−7.35, an unresolved
-      question). We rate this result provisional, because none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −9.07 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). Read but set aside: Chao 2017 (−6.51, a known problem with the
+      measurement); Mabury 1996 (−7.35, an unresolved question). We rate this result provisional, because it rests
+      on a single paper.'
     robustness: provisional
     leave_one_out:
     - -9.069
-    - -6.507
+    - -9.069
   references:
     Bowman 1979: bowman1979aqueous
     Chao 2017: chao2017henry
     Ferreira 1981: ferreira1981volatilization
     Guthrie 2009: guthrie2009blind
     Mabury 1996: mabury1996pesticide
+    Sander 2023: sander2023compilation
     Suntio 1988: suntio1988critical
     Wauchope 1992: wauchope1992pesticide
     Zhang 1987: zhang1987carbofuran
@@ -251,5 +349,8 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-30'
-decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
-  kcal/mol).'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

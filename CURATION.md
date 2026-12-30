@@ -174,6 +174,13 @@ correctly cited original data by three to one. We checked our process against ea
 - **Gas standard state of 1 atm.** Guthrie's free energies of transfer go from 1 atm to 1 M, so 1.89 kcal/mol is subtracted.
 - **Estimates listed as experiments.** Some values in FreeSolv come from papers that estimated the solubility, the vapor
   pressure or both, for example methyl trifluoroacetate in Guthrie (1976).
+- **Losses too small for the method.** Chao et al. (2017) follow how fast a compound evaporates from an open dish. A value is
+  left out if evaporation would remove less than 15% in their longest run (18 h), because they accepted 15% differences
+  between duplicates and ran no control for other losses. The loss is calculated from the printed constant and the mean
+  of the five evaporation coefficients in their Table 1. We looked for such a limit because the paper's least volatile
+  compounds are 1.4 to 4.9 kcal/mol more volatile there than in other papers, while the others agree. The limit itself uses only
+  numbers from the paper. With the fastest stirring instead of the mean, 4-nitrophenol, propanil and benzyl alcohol would
+  stay in.
 - **Liquids that take up much water.** A solubility is paired with the vapor pressure of the dry liquid. Alcohols such as the
   hexanols hold 5 to 6% water by weight when saturated, which lowers their vapor pressure. This is noted in the record and
   covered by the uncertainty, not corrected.

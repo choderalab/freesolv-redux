@@ -50,8 +50,12 @@ determinations:
     compiler_rel_sigma: 0.5
   dg: -6.307
   sigma: 0.296
-  used: true
-  reason: 'Read in the paper. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
+  used: false
+  reason: 'Not used. Too little evaporates for this method to measure. With the evaporation coefficients of the
+    paper (Table 1, p. 241), only 12% of the compound would leave the dish in the longest run, 18 h, even if the
+    printed constant were right, and less if the true constant is smaller. The authors accepted differences of up
+    to 15% between duplicates (p. 240). They ran no control for losses other than evaporation, which would make
+    the compound look too volatile. Kinetic method: H comes from evaporation rates and an estimated air-side transfer
     coefficient, so tier C. The paper''s own comparison with 26 literature values scatters by about 40%, so a 30%
     relative uncertainty is a floor. A later corrigendum changes only a plotted figure.'
   duplicate_of: null
@@ -61,6 +65,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
+  exclusion: physical
 - id: d3
   source: mackay2006handbook
   via: sander2023compilation
@@ -75,17 +80,14 @@ determinations:
     T_K: 298.15
   dg: -2.983
   sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-  exclusion: superseded
 - id: d4
   source: mackay1995illustrated
   via: sander2023compilation
@@ -101,35 +103,34 @@ determinations:
   dg: -2.983
   sigma: 0.35
   used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
+    another entry, so taken to be the same data.
+  duplicate_of: d3
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-  exclusion: superseded
+  exclusion: duplicate
 consensus:
-  value: -6.307
-  sigma: 0.447
+  value: -2.983
+  sigma: 0.45
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
-  - single_determination
   - systematic
   tiers:
-  - C
+  - B
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -6.62 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
-  in the original paper (Chao 2017). The combined value is -6.31 ± 0.45 kcal/mol. FreeSolv's value is kept until
-  more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+rationale: FreeSolv lists -6.62 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  none of them read in the original paper. The combined value is -2.98 ± 0.45 kcal/mol. FreeSolv's value is kept
+  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
+  others (Mackay 2006), which repeat or derive numbers from other work, so the original measurements have to be
+  identified first. The values found so far differ from FreeSolv by 3.64 kcal/mol, so this one deserves priority.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -181,13 +182,15 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
+      databases or papers quoting others (Mackay 2006), which repeat or derive numbers from other work, so the original
+      measurements have to be identified first. The values found so far differ from FreeSolv by 3.64 kcal/mol, so
+      this one deserves priority.
   measurements:
   - id: d2
     year: 2017
     trust: limited
-    weight: 1.0
+    weight: null
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -197,7 +200,7 @@ explanation:
   - id: d3
     year: 2006
     trust: not assessed
-    weight: null
+    weight: 1.0
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
@@ -217,23 +220,22 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −6.31 ± 0.45 kcal/mol. The uncertainty was
-      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). Read but set aside: Altschuh 1999 (−6.76, an unresolved question).
-      We rate this result provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −2.98 ± 0.45 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
+      Altschuh 1999 (−6.76, an unresolved question); Chao 2017 (−6.31, a known problem with the measurement). We
+      rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -6.307
-    - -6.307
+    - -2.983
+    - -2.983
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Altschuh 1999: altschuh1999henry
     Chao 2017: chao2017henry
-    Hiatt 2013: hiatt2013determination
+    Mackay 2006: mackay2006handbook
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -242,5 +244,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
