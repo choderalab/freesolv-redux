@@ -410,10 +410,30 @@ def inputs_words(steps: list[dict]) -> str:
     return "It does cite its sources. " + " ".join(say)
 
 
+def averaged_words(steps: list[dict], e: float) -> str:
+    """What the sources behind a value put together by a later author are: measurements, reviews, or unclear."""
+    xs = [x for x in steps if x.get("evidence") and " in " not in x["input_for"]]
+    deeper = list(dict.fromkeys(name(x["sources"][0]) for x in steps if " in " in x.get("input_for", "")))
+    by = {v: list(dict.fromkeys(name(x["sources"][0]) for x in xs if x["evidence"] == v)) for v in ("measured", "compiled", "unknown")}
+    sel = next(name(x["sources"][0]) for x in steps if x["kind"] == "selection")
+    t = f"{sel} put this number together from {len(xs)} other source{'s' if len(xs) != 1 else ''}."
+    if by["measured"]:
+        t += f" Measurements are reported by {join(by['measured'])}."
+    if by["compiled"]:
+        t += f" {join(by['compiled'])} {'is a review or collection' if len(by['compiled']) == 1 else 'are reviews or collections'} of data, not measurements."
+    if by["unknown"]:
+        t += f" We have not been able to check what {join(by['unknown'])} did."
+    if deeper:
+        t += f" They took their data from {join(deeper)}. We have not read these, but from the way they are cited none appears to be a published measurement."
+    return t + ("" if by["measured"] else " No published experiment behind the number has been identified.")
+
+
 def origin_gap(steps: list[dict], trail: str) -> dict | None:
     """What to say at the end of a trail that does not reach an experiment, or None if it reaches (or names) one."""
     if trail in ("measurement_read", "measurement_unread", "candidate") or any(x["kind"] in ("measurement", "candidate") for x in steps):
         return None
+    if trail == "averaged":
+        return None if any(x.get("evidence") == "measured" for x in steps) else dict(status="not_found", note="Every source named for this number is a review, a handbook or an unpublished communication. As far as we can tell, none is a published measurement, so we have no method or conditions to check.")
     last = [x for x in steps if x["link"] != "parallel"][-1]
     ts = inputs_trail(steps)
     if ts and trail == "inputs":
@@ -446,6 +466,7 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
         return steps, trail, {
             "measurement_read": f"The original measurement was found and read: {meas}.",
             "measurement_unread": f"The trail leads to {who}, which we " + ("tried to get and could not, so this step has low confidence" if last.get("not_obtained") else "have not read") + ". We can't check how the number was obtained.",
+            "averaged": averaged_words(steps, fs["expt"]) if trail == "averaged" else "",
             "inputs": f"There is no gas-water measurement behind this number. {comp} calculated it from " + ("a gas solubility" if " at 1 atm" in " ".join(r["note"] for r in rows) else "a vapor pressure and a solubility") + " taken from other publications.",
             "copying": "The compilations disagree on what their common source says: the number changed when it was copied.",
             "not_measured": f"{who} calculated this number. It is not a measurement of gas-water partitioning.",
@@ -472,6 +493,7 @@ AUDIT = {
     "candidate": ("The source is only presumed", "likely", "A published measurement gives nearly the same number, but nothing states that FreeSolv's value came from it."),
     "measurement_read": ("The source can be checked", "shown", "The original experiment was found and read, so it is judged on its method, not set aside for being old."),
     "measurement_unread": ("The source has not been checked", "likely", "A source is named, but we could not read it. That is a reason for caution, not evidence that the number is wrong."),
+    "averaged": ("Put together from other works", "shown", "The number was selected or averaged by a later author, so it is only as good as the works it draws on."),
     "inputs": ("Not a gas-water measurement", "shown", "The number is an indirect estimate. Any error in the vapor pressure or the solubility passes straight into it, and no uncertainty was given for either."),
     "copying": ("Copying discrepancy", "shown", "The number FreeSolv carries is not the one printed in the source its predecessor cites."),
     "not_measured": ("Not a gas-water measurement", "shown", "The number was derived from other quantities, so it carries their errors and has no experimental uncertainty of its own."),
@@ -565,7 +587,7 @@ def against(rec: dict, steps: list[dict], trail: str, ms: list[dict]) -> dict:
     if shown:
         t += ("Method: " if len(shown) == 1 and n == 1 else "Methods: ") + "; ".join(f"{name(k)}, {method(k)}" for k in shown) + ". "
     direct = [k for k in keys if any(d["source"] == k and d["tier"] == "A" for _, d in side)]
-    if direct and trail in ("inputs", "not_measured"):
+    if direct and (trail in ("inputs", "not_measured") or trail == "averaged" and not any(x.get("evidence") == "measured" for x in steps)):
         t += ("It measures" if n == 1 else "These measure" if len(direct) == len(keys) else f"{join([name(k) for k in direct[:4]])} measure{'s' if len(direct) == 1 else ''}") + " the distribution between gas and water itself, while FreeSolv's number was calculated from other quantities. "
     good = [k for k in keys if trust[k] in SOLID]
     if good:

@@ -10,7 +10,7 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: papers behind the proposed changes
 
 Every unread paper behind a proposed new value: first those that FreeSolv's own number comes from, then those that give a
-value used in the new average. 10 papers, generated from the records on 2026-12-29.
+value used in the new average. 18 papers, generated from the records on 2026-12-29.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
@@ -19,11 +19,19 @@ value used in the new average. 10 papers, generated from the records on 2026-12-
 | Abraham 1972. Abraham, M. H. Substitution at saturated carbon. Part XIV. Solvent effects on the free energies of ions, ion-pairs, non-electrolytes, and transition states in some SN and SE reactions. J. Chem. Soc., Perkin Trans. 2 1972, 1343. | Origin of FreeSolv's number: 2-chloro-2-methyl-propane | 10.1039/P29720001343 |
 | Abraham 1984. Abraham, M. H. Thermodynamics of solution of homologous series of solutes in water. J. Chem. Soc., Faraday Trans. 1 1984, 80, 153-181. | Origin of FreeSolv's number: ethyl hexanoate | 10.1039/F19848000153 |
 | Abraham 1988b. Abraham, M. H.; Matteoli, E. The temperature variation of the hydrophobic effect. Journal of the Chemical Society, Faraday Transactions 1: Physical Chemistry in Condensed Phases 1988, 84, 1985. | Origin of FreeSolv's number: ethyl hexanoate | 10.1039/f19888401985 |
+| Bowman 1979. Bowman, B. T.; Sans, W. W. The aqueous solubility of twenty-seven insecticides and related compounds. J. Environ. Sci. Health B 1979, 14, 625-634. | Origin of FreeSolv's number: methylparathion | 10.1080/03601237909372156 |
 | Dreisbach 1955. Dreisbach, R. R. Physical Properties of Chemical Compounds. Advances in Chemistry Series 15. American Chemical Society: Washington, DC, 1955. | Origin of FreeSolv's number: cumene | 10.1021/ba-1955-0015.ch001 |
 | Dreisbach 1959. Dreisbach, R. R. Physical Properties of Chemical Compounds II. Advances in Chemistry Series 22. American Chemical Society: Washington, DC, 1959. | Origin of FreeSolv's number: isoprene | 10.1021/ba-1959-0022.ch001 |
+| Gunther 1968. Gunther, F. A.; Westlake, W. E.; Jaglan, P. S. Reported solubilities of 738 pesticide chemicals in water. Residue Rev. 1968, 20, 1-148. | Origin of FreeSolv's number: dichlobenil | 10.1007/978-1-4615-8428-5_1 |
+| Iwan 1990. Iwan, J. Personal communication, Schering AG, Dusseldorf, Germany, 1990. Reference 84 in Wauchope et al. (1992). | Origin of FreeSolv's number: dichlobenil | none; a library request may be needed |
+| Khan 1980. Khan, S. U. Pesticides in the Soil Environment. Elsevier: Amsterdam, 1980. | Origin of FreeSolv's number: dichlobenil | none; a library request may be needed |
+| Kim 1984. Kim, Y.; Woodrow, J. E.; Seiber, J. N. Evaluation of a gas chromatographic method calculating vapor pressures with organophosphorus pesticides. J. Chromatogr. 1984, 314, 37-53. | Origin of FreeSolv's number: methylparathion | 10.1016/s0021-9673(01)97721-0 |
 | Mash 1980. Mash, C. J.; Pemberton, R. C. National Physical Laboratory Report Chem 111. Teddington, UK, July 1980. | Origin of FreeSolv's number: formaldehyde | none; a library request may be needed |
 | Parmelee 1953. Parmelee, H. M. Water solubility of Freon refrigerants. Part I. Refrigerating Engineering 1953, 61, 1341. | Origin of FreeSolv's number: chloro-difluoro-methane | none; a library request may be needed |
+| Spencer 1976. Spencer, W. F. Vapor pressure and vapor loss. In A Literature Survey of Benchmark Pesticides. George Washington University Medical Center: Washington, DC, 1976. | Origin of FreeSolv's number: dichlobenil | none; a library request may be needed |
+| Spencer 1979. Spencer, W. F.; Shoup, T. D.; Cliath, M. M.; Farmer, W. J.; Haque, R. Vapor pressures and relative volatility of ethyl and methyl parathion. J. Agric. Food Chem. 1979, 27, 273-278. | Origin of FreeSolv's number: methylparathion | 10.1021/jf60222a016 |
 | Timmermans 1960. Timmermans, J. The Physico-Chemical Constants of Binary Systems in Concentrated Solutions, vol. 4. Interscience Publishers: New York, 1960. LCCN 59008839; OCLC 544463 (four-volume set, 1959-1960). | Origin of FreeSolv's number: acetonitrile | none; a library request may be needed |
+| Suleimenov 1994. Suleimenov, O. M.; Krupp, R. E. Solubility of hydrogen sulfide in pure water and in NaCl solutions, from 20 to 320 deg C and at saturation pressures. Geochim. Cosmochim. Acta 1994, 58, 2433-2444. | Value used in the average: hydrogen sulfide | 10.1016/0016-7037(94)90022-1 |
 
 ## 1. Tried and not available
 

@@ -58,6 +58,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/munder2000physical.csv.
 - id: d3
+  source: suleimenov1994solubility
+  via: null
+  location: Abstract
+  method: direct_partition
+  tier: A
+  reported: 'fitted equation for the Henry constant from 20 to 320 C, in bar per molal: log kH = 634.2702616 + 0.2709284796
+    T - 1.113202904e-4 T^2 - 16719.07660/T - 261.9219571 log T; 9.27 at 298.15 K'
+  inputs:
+    kind: henry
+    form: Hcp_mol_kg_atm
+    value: 0.1093
+    T_K: 298.15
+    rel_sigma: 0.05
+  dg: -0.581
+  sigma: 0.03
+  used: true
+  reason: Read in the paper. Pressure in a closed titanium cell. Only the abstract was available. No error is given
+    there, so 5% is assumed.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: abstract
+    by: copied from the abstract on the publisher's page
+    date: '2026-12-28'
+    note: See extractions/suleimenov1994solubility.csv.
+- id: d4
   source: rinker2000physical
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -81,7 +107,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-30'
   exclusion: pending
-- id: d4
+- id: d5
   source: bruyn1995henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -94,30 +120,6 @@ determinations:
     value: 0.00086
     T_K: 298.15
   dg: -0.449
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-30'
-  exclusion: pending
-- id: d5
-  source: suleimenov1994solubility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.1E-03 mol/(m3 Pa) at 298.15 K, temperature slope 2300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0011
-    T_K: 298.15
-  dg: -0.594
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
@@ -250,21 +252,21 @@ determinations:
     date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -0.532
-  sigma: 0.161
+  value: -0.539
+  sigma: 0.108
   method: random_effects_hk
-  birge_ratio: 0.262
+  birge_ratio: 0.234
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 3
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -0.70 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Clarke 1971, Munder 2000). They range from -0.55 to -0.49 kcal/mol. The combined value
-  is -0.53 ± 0.16 kcal/mol.
+rationale: FreeSolv lists -0.70 kcal/mol with a placeholder uncertainty. 3 measurements were used, 2 of them read
+  in the original paper (Clarke 1971, Munder 2000). They range from -0.58 to -0.49 kcal/mol. The combined value
+  is -0.54 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -298,7 +300,7 @@ explanation:
       but repetition in later compilations is not independent support.
   - kind: The measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more positive than FreeSolv''s −0.70, and the combined value differs by 0.17
+    text: 'All 3 measurements used are more positive than FreeSolv''s −0.70, and the combined value differs by 0.16
       kcal/mol. Methods: Clarke 1971, static gas solubility from pressure, volume and amount in a precision apparatus;
       Munder 2000, pressure drop of a known amount of gas over stirred, degassed water. We trust Clarke 1971 most:
       it reports a controlled temperature, a check that equilibrium was reached, a check for losses, dilute solutions,
@@ -307,27 +309,26 @@ explanation:
   - id: d2
     year: 2000
     trust: limited
-    weight: 0.235
+    weight: 0.204
     appraisal: A standard gas solubility method. The values in pure water were a test of the apparatus and agree
       with earlier work within 3 to 5%.
-  - id: d3
+  - id: d4
     year: 2000
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 1995
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d5
+  - id: d3
     year: 1994
     trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    weight: 0.133
+    appraisal: Only the abstract was read. It reports a measurement, but gives too little detail to judge the method.
   - id: d6
     year: 1990
     trust: not assessed
@@ -343,7 +344,7 @@ explanation:
   - id: d1
     year: 1971
     trust: high
-    weight: 0.765
+    weight: 0.663
     appraisal: The most precise measurement found for hydrogen sulfide, with corrections for gas imperfection and
       ionization, and three runs at 25 °C under different conditions that agree within 0.05%.
   - id: d8
@@ -365,22 +366,23 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Clarke 1971 (76%) and Munder 2000 (24%). They agree
-      within their uncertainties. Result: −0.53 ± 0.16 kcal/mol. As a check that played no part in the value, 7
-      direct measurements that we have seen only in compilations have a median of −0.54. We rate this result moderate,
-      because 1 of the 2 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.04.'
+      have not read, counts for less. The largest weights are Clarke 1971 (66%), Munder 2000 (20%) and Suleimenov
+      1994 (13%). They agree within their uncertainties. Result: −0.54 ± 0.11 kcal/mol. As a check that played no
+      part in the value, 6 direct measurements that we have seen only in compilations have a median of −0.52. We
+      rate this result moderate, because 1 of the 3 papers used is rated good or better, and leaving out one paper
+      moves the value by up to 0.01.'
     robustness: moderate
     leave_one_out:
-    - -0.545
-    - -0.491
+    - -0.551
+    - -0.526
   references:
     Clarke 1971: clarke1971aqueous
     Munder 2000: munder2000physical
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Suleimenov 1994: suleimenov1994solubility
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
