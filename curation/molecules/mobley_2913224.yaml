@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: perlovich2004ibuprofen
+  via: null
+  location: Table 2, p. 5; Table 3, p. 6; Figure 2, p. 3
+  method: vp_solubility
+  tier: B
+  reported: free energy of sublimation 43.6 kJ/mol at 25 C (1 atm gas), from ln(P/Pa) = 38.2 - 13190/T; solubility
+    1.78E-2 mol/L (from Bergstrom 2002)
+  inputs:
+    kind: vp_solubility
+    P: 0.002329
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.0178
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.3
+  dg: -9.928
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Vapor pressure of the solid measured by gas saturation at 23 temperatures from about
+    313 to 362 K, each five times, and extrapolated 15 degrees to 25 C. The solubility was measured in another paper,
+    which was not read, so we do not know whether it was corrected for the part of the acid that ionizes. The error
+    of 30% allows for this.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/perlovich2004ibuprofen.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,34 +54,34 @@ determinations:
     T_K: 298.15
   dg: -9.925
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -9.925
-  sigma: 0.45
+  value: -9.928
+  sigma: 0.447
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -9.94 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -9.93 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020), which
-  repeat or derive numbers from other work, so the original measurements have to be identified first. The values
-  found so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -9.94 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Perlovich 2004a). The combined value is -9.93 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -74,7 +105,9 @@ explanation:
     - geballe2010sampl2
     note: 'Table 1, p. 264. Calculated from a solubility, 1.78E-02 M, and a vapor pressure, 4.11E-10 atm. The table
       lists two results: the one sent to the SAMPL2 challenge, -9.94, and the final average, -12.33. The paper says
-      that errors found later explain some of the differences. FreeSolv has the first'
+      that errors found later explain some of the differences. FreeSolv has the first. The vapor pressure printed
+      here is about 57 times lower than the one in the paper it names, Perlovich 2004a, whose fit gives 2.4E-3 Pa
+      (2.3E-8 atm) at 25 °C. That paper supports the first result, not the final average'
   - work: Bergstrom et al.
     year: 2002
     kind: inputs
@@ -92,49 +125,52 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - perlovich2004ibuprofen
-    note: Named by Geballe 2010 as the source of the vapor pressure. Not read yet
+    note: Named by Geballe 2010 as the source of the vapor pressure. It measured this quantity
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2010 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Bergstrom 2002, but we have not read it, so the method is unchecked. The vapor pressure was probably
-    measured by Perlovich 2004a, but we have not read it, so the method is unchecked. The listed uncertainty, 0.18,
-    is a stated value.
+    measured by Bergstrom 2002, but we have not read it, so the method is unchecked. The vapor pressure was measured
+    by Perlovich 2004a, which we read. The listed uncertainty, 0.18, is a stated value.
   origin_gap:
     status: not_confirmed
-    note: The trail leads to Bergstrom 2002 and Perlovich 2004a, but we could not read them, so the method and conditions
-      are unchecked.
-  assessment_heading: Why it is not settled yet
+    note: The trail leads to Bergstrom 2002, but we could not read it, so the method and conditions are unchecked.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020), which repeat or derive numbers from other work, so the
-      original measurements have to be identified first. The values found so far agree with FreeSolv within 0.2
-      kcal/mol.
+    text: The combined evidence, −9.93 ± 0.45, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Perlovich 2004a may be the original source of FreeSolv's value, so it is not
+      independent support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 2004
+    trust: limited
+    weight: 1.0
+    appraisal: The vapor pressures were measured at 23 temperatures, five times each, and the apparatus was checked
+      against benzoic acid. The lowest point is only about 15 degrees above 25 °C, so the extrapolation is short.
+      The solubility comes from another paper.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.93 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −9.93 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -9.925
-    - -9.925
+    - -9.928
+    - -9.928
   references:
     Bergstrom 2002: bergstrom2002experimental
-    Duchowicz 2020: duchowicz2020henry
     Geballe 2010: geballe2010sampl2
     Perlovich 2004a: perlovich2004ibuprofen
     Sander 2023: sander2023compilation
