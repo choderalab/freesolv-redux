@@ -11,27 +11,31 @@ freesolv:
 determinations:
 - id: d1
   source: guitart1989rapid
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
+  via: null
+  location: Table III, p. 279
   method: direct_partition
   tier: A
-  reported: Hscp = 2.8E-04 mol/(m3 Pa) at 298.15 K
+  reported: water/air partition coefficient 0.7270 +/- 0.0181 at 37 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.00028
-    T_K: 298.15
-  dg: 0.216
-  sigma: 0.15
+    form: Kwa_cc
+    value: 0.727
+    T_K: 310.15
+    rel_sigma: 0.0249
+    compiler_rel_sigma: 0.1
+    dlnH_dinvT_K: 4700.0
+  dg: -0.149
+  sigma: 0.062
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Headspace gas chromatography at 37 C only, moved to 25 C with the temperature trend
+    listed by Sander 2023.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/guitart1989rapid.csv.
 - id: d2
   source: lerman1983osmolarity
   via: sander2023compilation
@@ -56,7 +60,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 - id: d3
   source: smith1981solubility
   via: sander2023compilation
@@ -79,7 +83,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 - id: d4
   source: stoelting1972effects
   via: sander2023compilation
@@ -102,7 +106,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 - id: d5
   source: saidman1966method
   via: sander2023compilation
@@ -125,24 +129,23 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 consensus:
-  value: 0.01
-  sigma: 0.128
+  value: -0.101
+  sigma: 0.095
   method: random_effects_hk
-  birge_ratio: 0.8
+  birge_ratio: 0.728
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 5
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -0.11 kcal/mol with a placeholder uncertainty. 5 measurements were used, none of them
-  read in the original paper. They range from -0.24 to 0.22 kcal/mol. The combined value is 0.01 ± 0.13 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Guitart 1989, Lerman 1983, Saidman
-  1966, Smith 1981, Stoelting 1972. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -0.11 kcal/mol with a placeholder uncertainty. 5 measurements were used, 1 of them read
+  in the original paper (Guitart 1989). They range from -0.24 to 0.14 kcal/mol. The combined value is -0.10 ± 0.10
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -199,64 +202,63 @@ explanation:
   genealogy_summary: The trail ends at Abraham 1985. We found no original experiment, method or measurement conditions
     behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
     error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Guitart 1989, Lerman
-      1983, Saidman 1966, Smith 1981, Stoelting 1972. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −0.10 ± 0.10, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d1
     year: 1989
-    trust: not assessed
-    weight: 0.2
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.556
+    appraisal: The method is absolute, needs no calibration, and reports leaks, dead volumes and eight replicates
+      for each compound. Volumes were read from syringe marks and the reproducibility is poor for very insoluble
+      hydrocarbons and for K near 300, and all values are at 37 °C only.
   - id: d2
     year: 1983
     trust: not assessed
-    weight: 0.2
+    weight: 0.111
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
     year: 1981
     trust: not assessed
-    weight: 0.2
+    weight: 0.111
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
     year: 1972
     trust: not assessed
-    weight: 0.2
+    weight: 0.111
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
     year: 1966
     trust: not assessed
-    weight: 0.2
+    weight: 0.111
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Guitart 1989 (20%), Lerman 1983 (20%) and Smith 1981
-      (20%). They agree within their uncertainties. Result: 0.01 ± 0.13 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Guitart 1989 (56%), Lerman 1983 (11%) and Smith 1981
+      (11%). They agree within their uncertainties. Result: −0.10 ± 0.10 kcal/mol. We rate this result provisional,
+      because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
+    - -0.131
     - -0.042
-    - 0.073
   references:
     Abraham 1985: abraham1985solubility
     Abraham 1990: abraham1990thermodynamics
     Guitart 1989: guitart1989rapid
     Lerman 1983: lerman1983osmolarity
     Rizzo 2006: rizzo2006estimation
-    Saidman 1966: saidman1966method
     Sander 2023: sander2023compilation
     Smith 1981: smith1981solubility
-    Stoelting 1972: stoelting1972effects
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

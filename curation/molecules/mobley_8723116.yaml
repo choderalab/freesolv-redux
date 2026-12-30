@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: hellmann1987model
+  via: null
+  location: Tabelle 1, p. 476
+  method: other_cycle
+  tier: C
+  reported: water/air partition coefficient >4000 at 22 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 4000.0
+    T_K: 295.15
+  dg: -4.79
+  sigma: 0.41
+  used: false
+  reason: 'Not used: a limit, not a value. A lower limit.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/hellmann1987model.csv.
+  exclusion: pending
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -30,8 +54,8 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d2
+    date: '2026-12-30'
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -52,8 +76,8 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
+    date: '2026-12-30'
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -74,8 +98,8 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d4
+    date: '2026-12-30'
+- id: d5
   source: lide1995handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -96,8 +120,8 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d5
+    date: '2026-12-30'
+- id: d6
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -114,14 +138,14 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d3
+  duplicate_of: d4
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: duplicate
-- id: d6
+- id: d7
   source: meylan1991contribution
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -142,7 +166,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 consensus:
   value: -5.665
   sigma: 0.431
@@ -217,26 +241,20 @@ explanation:
       databases or papers quoting others (Duchowicz 2020, HSDB 2015, Lide 1995, Mackay 2006, Meylan 1991), which
       repeat or derive numbers from other work, so the original measurements have to be identified first.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
     weight: 0.2
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 2015
     trust: not assessed
     weight: 0.2
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
-    year: 2006
-    trust: not assessed
-    weight: 0.2
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d4
-    year: 1995
+    year: 2006
     trust: not assessed
     weight: 0.2
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
@@ -244,23 +262,38 @@ explanation:
   - id: d5
     year: 1995
     trust: not assessed
-    weight: null
+    weight: 0.2
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d7
     year: 1991
     trust: not assessed
     weight: 0.2
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1987
+    trust: low
+    weight: null
+    appraisal: 'An indirect screening test: only the loss from water was measured, at an uncontrolled room temperature,
+      without errors, and any adsorption or leak counts as transfer to air. Several solutions contained methanol,
+      silicone grease was used on stoppers, and the author himself calls the closed system of very limited use.
+      For this compound: Lower limit, 10% methanol.'
   synthesis:
     text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Duchowicz 2020 (20%), HSDB 2015 (20%) and Mackay 2006
       (20%). The measurements scatter more than their uncertainties explain, so an extra 0.63 kcal/mol was allowed
       for each and the final uncertainty is wider. Result: −5.67 ± 0.43 kcal/mol. A further 0.20 was added for an
-      error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      error shared by the measurements (shared vapor pressures and solubilities). Read but set aside: Hellmann 1987
+      (−4.79, an unresolved question). We rate this result provisional, because none of the papers used has a method
+      we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -5.938
@@ -269,6 +302,7 @@ explanation:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Duchowicz 2020: duchowicz2020henry
+    Hellmann 1987: hellmann1987model
     Lide 1995: lide1995handbook
     Mackay 2006: mackay2006handbook
     Meylan 1991: meylan1991contribution
@@ -277,7 +311,7 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2

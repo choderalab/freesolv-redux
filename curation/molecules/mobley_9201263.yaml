@@ -8,14 +8,50 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1139/v98-084
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: guthrie1998thermodynamics
+  via: null
+  location: Table 4, p. 932; p. 935
+  method: dg_solution
+  tier: C
+  reported: dG = -5.27 +/- 0.18 kcal/mol at 25 C, from 1 atm gas to 1 M in water
+  inputs:
+    kind: dg
+    value: -5.27
+    units: kcal
+    standard_state: 1atm/1M
+    sigma_kcal: 0.3
+  dg: -7.164
+  sigma: 0.3
+  used: true
+  reason: Read in the paper. From the solubility measured in the paper (3.16 M) and a vapor pressure of 0.331 Torr,
+    which the authors extrapolated from a published value at 101 C. The saturated solution is not dilute. The uncertainty
+    is raised to 0.3 for these two reasons.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/guthrie1998thermodynamics.csv.
+consensus:
+  value: -7.164
+  sigma: 0.4
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - single_determination
+  tiers:
+  - C
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -4.87 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. FreeSolv cites Guthrie, Stein
-  and Huntington (Can. J. Chem. 1998, 76, 929), which has not been read. Its abstract says the free energies of
-  transfer were calculated, so the paper has to be read to see what was measured.
+rationale: FreeSolv lists -4.87 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Guthrie 1998). The combined value is -7.16 ± 0.40 kcal/mol. FreeSolv's value is kept until
+  more of the original papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -28,23 +64,52 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Guthrie 1998
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Guthrie 1998. The listed uncertainty, 0.60, is FreeSolv's placeholder for a
-    missing one, not a measured error.
+  - work: Guthrie et al.
+    year: 1998
+    kind: measurement
+    printed: -5.27 kcal/mol (1 atm to 1 M)
+    dg: -7.16
+    basis: read
+    link: documented
+    sources:
+    - guthrie1998thermodynamics
+    note: Table 4, p. 932. The value for this ester is −5.27. FreeSolv has −4.87, which is what the −2.97 printed
+      for methanesulfonyl chloride in the same table becomes with a 1 M gas. The solubility was measured; the vapor
+      pressure was extrapolated from 101 °C
+  trail: copying
+  genealogy_summary: 'The compilations disagree on what their common source says: the number changed when it was
+    copied. The listed uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why it is not settled yet
   shortcomings:
-  - kind: No usable measurement
+  - kind: Original papers still to be read
     confidence: shown
-    text: No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's
-      value is kept. FreeSolv cites Guthrie, Stein and Huntington (Can. J. Chem. 1998, 76, 929), which has not been
-      read. Its abstract says the free energies of transfer were calculated, so the paper has to be read to see
-      what was measured.
-  measurements: []
-  synthesis: null
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement. FreeSolv lists −4.87 for both methyl methanesulfonate and methanesulfonyl chloride and
+      cites Guthrie 1998 for both. Table 4 of that paper gives −5.27 for the ester and −2.97 for the chloride, from
+      a gas at 1 atm. With a 1 M gas these become −7.16 and −4.86. So −4.87 belongs to the chloride, and was entered
+      for the ester too.
+  measurements:
+  - id: d1
+    year: 1998
+    trust: limited
+    weight: 1.0
+    appraisal: 'The solubility of methyl methanesulfonate was measured in four replicates at controlled temperature
+      and pH with a check for hydrolysis. The transfer free energy also depends on a vapour pressure extrapolated
+      over 76 °C with estimated heats and on ideal behaviour of a 3 M solution, and that for methanesulfonyl chloride
+      has no measurement of its own behind it. For this compound: The gas standard state is 1 atm. With a 1 M ideal
+      gas standard state the same data give a value 1.89 kcal/mol more negative.'
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −7.16 ± 0.40 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
+    robustness: provisional
+    leave_one_out:
+    - -7.164
+    - -7.164
   references:
     Guthrie 1998: guthrie1998thermodynamics
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

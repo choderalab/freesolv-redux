@@ -37,70 +37,74 @@ determinations:
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
 - id: d2
-  source: watanabe1993relationship
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.7E+02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 670.0
-    T_K: 298.15
-  dg: -8.486
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
   source: fendinger1990henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
+  via: null
+  location: Table 1, p. 733
   method: direct_partition
   tier: A
-  reported: Hscp = 2.0E+03 mol/(m3 Pa) at 298.15 K
+  reported: H = 2.0e-7 +/- 1.2e-7 at 25 C (gas over water)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2000.0
+    form: Kaw_cc
+    value: 2.0e-07
     T_K: 298.15
-  dg: -9.134
-  sigma: 0.15
+    rel_sigma: 0.6
+    compiler_rel_sigma: 0.1
+  dg: -9.139
+  sigma: 0.355
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Wetted-wall column. The table says 25 C, while the text says 23 C; the difference is
+    about 0.1 kcal/mol at most.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/fendinger1990henry.csv.
+- id: d3
+  source: watanabe1993relationship
+  via: null
+  location: Table 4, p. 205
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 5.0e-7 (per gram of air and of water) at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 6.27382e-10
+    T_K: 298.15
+  dg: -12.554
+  sigma: 0.15
+  used: false
+  reason: Not used. The partition coefficient is defined per gram of air. Converted that way it is 1000 to 20,000
+    times below the Henry constants in the same paper, so the unit is probably misstated.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/watanabe1993relationship.csv.
+  exclusion: pending
 consensus:
-  value: -7.959
-  sigma: 1.165
+  value: -7.67
+  sigma: 2.686
   method: random_effects_hk
-  birge_ratio: 5.049
-  tau: 1.357
+  birge_ratio: 5.749
+  tau: 2.036
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 3
+  n: 2
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -8.15 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Chao
-  2017). They range from -9.13 to -6.21 kcal/mol. The combined value is -7.96 ± 1.17 kcal/mol. FreeSolv''s value
-  is kept until more of the original papers are read, because the only papers read use methods with a known bias
-  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers to read next: Fendinger
-  1990, Watanabe 1993.'
+rationale: FreeSolv lists -8.15 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Chao 2017,
+  Fendinger 1990). They range from -9.14 to -6.21 kcal/mol. The combined value is -7.67 ± 2.69 kcal/mol. FreeSolv's
+  value is kept until more of the original papers are read, because the measurements disagree too much (combined
+  uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -120,55 +124,53 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      Papers to read next: Fendinger 1990, Watanabe 1993.'
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol).
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.328
+    weight: 0.502
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
       sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
-  - id: d2
-    year: 1993
-    trust: not assessed
-    weight: 0.336
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d3
+    year: 1993
+    trust: low
+    weight: null
+    appraisal: 'Both phases were analyzed at 25 °C and the time to saturation was checked. The solutions seem to
+      have contained up to about 30% acetone, some exceeded the solubility, no replicates or errors are given, and
+      the unit of the ratio is doubtful, so the partition coefficients are weak as absolute values. For this compound:
+      Converting Ka/w as defined gives about 6e-10 (volume basis), against about 6e-7 from the Table 1 Henry constant.'
+  - id: d2
     year: 1990
-    trust: not assessed
-    weight: 0.336
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.498
+    appraisal: 'A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs.
+      Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated
+      inconsistently (23 or 25 °C). For this compound: Relative uncertainty about 60%.'
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Watanabe 1993 (34%), Fendinger 1990 (34%) and Chao
-      2017 (33%). The measurements scatter more than their uncertainties explain, so an extra 1.36 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −7.96 ± 1.17 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Chao 2017 (50%) and Fendinger 1990 (50%). The measurements
+      scatter more than their uncertainties explain, so an extra 2.04 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −7.67 ± 2.69 kcal/mol. Read but set aside: Watanabe 1993 (−12.55, an unresolved
+      question). We rate this result provisional, because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -8.81
-    - -7.361
+    - -9.139
+    - -6.215
   references:
-    Altschuh 1999: altschuh1999henry
     Chao 2017: chao2017henry
     Fendinger 1990: fendinger1990henry
     Guthrie 2009: guthrie2009blind
-    Hiatt 2013: hiatt2013determination
-    Sander 2023: sander2023compilation
     Watanabe 1993: watanabe1993relationship
-    van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
+  date: '2026-12-30'
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'

@@ -36,6 +36,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/karl2003dynamic.csv.
 - id: d2
+  source: leng2013temperature
+  via: null
+  location: Table 1, p. 10362
+  method: direct_partition
+  tier: A
+  reported: H = 0.036 +/- 0.003 M/atm at 298 K; 0.035 +/- 0.006 by infrared spectroscopy
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 0.036
+    T_K: 298.0
+    rel_sigma: 0.083
+  dg: 0.075
+  sigma: 0.049
+  used: true
+  reason: Read in the paper. Bubble column, two detectors.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/leng2013temperature.csv.
+- id: d3
   source: ooki2011determination
   via: null
   location: Table 2, p. e4
@@ -59,55 +83,204 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ooki2011determination.csv.
   exclusion: pending
-- id: d3
-  source: schuhfried2015refined
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.0E-04 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0003
-    T_K: 298.15
-  dg: 0.175
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d4
-  source: leng2013temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  source: schuhfried2015refined
+  via: null
+  location: Table 2, p. 8
   method: direct_partition
   tier: A
-  reported: Hscp = 3.4E-04 mol/(m3 Pa) at 298.15 K, temperature slope 4400 K
+  reported: H = 0.030 M/atm at 25 C; realistic error +/- 0.005 according to the authors
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 0.03
+    T_K: 298.15
+    rel_sigma: 0.167
+  dg: 0.183
+  sigma: 0.099
+  used: true
+  reason: Read in the paper. Bubble column with mass spectrometry, corrected to zero gas flow because equilibrium
+    was not reached.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/schuhfried2015refined.csv.
+- id: d5
+  source: duchowicz2020henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-04 mol/(m3 Pa) at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
-    value: 0.00034
+    value: 0.00013
     T_K: 298.15
-  dg: 0.101
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  dg: 0.671
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: pending
+- id: d6
+  source: martins2017terpenes
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00013
+    T_K: 298.15
+  dg: 0.671
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: pending
+- id: d7
+  source: hsdb2015substances
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00013
+    T_K: 298.15
+  dg: 0.671
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: pending
+- id: d8
+  source: mackay2006handbook
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00013
+    T_K: 298.15
+  dg: 0.671
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: pending
+- id: d9
+  source: copolovici2005temperature
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00013
+    T_K: 298.15
+  dg: 0.671
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: pending
+- id: d10
+  source: mackay1993illustrated
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00013
+    T_K: 298.15
+  dg: 0.671
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: pending
+- id: d11
+  source: hine1975structural
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 1.3E-04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 0.00013
+    T_K: 298.15
+  dg: 0.671
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: kept
+    as a cross-check that conflicts with the measurements used.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: pending
 consensus:
-  value: 0.181
-  sigma: 0.212
+  value: 0.154
+  sigma: 0.16
   method: random_effects_hk
-  birge_ratio: 0.439
+  birge_ratio: 0.538
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -116,11 +289,11 @@ consensus:
   n: 3
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists 0.68 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
-  in the original paper (Karl 2003). They range from 0.10 to 0.39 kcal/mol. The combined value is 0.18 ± 0.21 kcal/mol.
-  FreeSolv''s value is kept until more of the original papers are read, because the only papers read use methods
-  with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers
-  to read next: Leng 2013, Schuhfried 2015.'
+rationale: FreeSolv lists 0.68 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Karl 2003, Leng 2013, Schuhfried 2015). They range from 0.07 to 0.39 kcal/mol. The combined
+  value is 0.15 ± 0.16 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because 1
+  different vapor pressure/solubility values (median 0.67) agree better with FreeSolv than with the measurements
+  used, and the conflict is not explained.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -182,23 +355,46 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      Papers to read next: Leng 2013, Schuhfried 2015.'
+    text: FreeSolv's value is kept until more of the original papers are read, because 1 different vapor pressure/solubility
+      values (median 0.67) agree better with FreeSolv than with the measurements used, and the conflict is not explained.
   measurements:
-  - id: d3
-    year: 2015
+  - id: d5
+    year: 2020
     trust: not assessed
-    weight: 0.414
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 2017
+    trust: not assessed
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
-    year: 2013
+    year: 2015
+    trust: limited
+    weight: 0.451
+    appraisal: 'A sensitive online method with pure isoprene and careful study of flow effects, but the authors
+      show that their column never reached equilibrium. The recommended value rests on an empirical holdup correction,
+      and the apparent constant changes by a factor of two with flow, so the authors'' own ± 0.005 M/atm is the
+      minimum realistic uncertainty. For this compound: The authors note that their value deviates from literature
+      without explanation (p. 10). The correction was developed for monoterpenes and applied uniformly to isoprene.'
+  - id: d7
+    year: 2015
     trust: not assessed
-    weight: 0.414
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d2
+    year: 2013
+    trust: limited
+    weight: 0.451
+    appraisal: 'A gas-stripping study with stated purity, replicates, five temperatures, a validation compound and
+      two detectors for isoprene. Equilibrium between the bubbles and water at the high stripping flows was not
+      tested, and the fitted loss rate is a large part of the decay, so a systematic error in KH for this poorly
+      soluble gas is possible. For this compound: Two detectors agree, but they share the same column and flows,
+      so this is not a test of equilibrium.'
+  - id: d3
     year: 2011
     trust: good
     weight: null
@@ -208,32 +404,53 @@ explanation:
       (e2-e4). The main limitation is the liquid: it was natural seawater, in which gases are less soluble than
       in pure water, and no pure-water series was run. The two samples were also taken separately, a 30 minute gas
       collection against a single bottle (e2).'
+  - id: d8
+    year: 2006
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d9
+    year: 2005
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
   - id: d1
     year: 2003
     trust: limited
-    weight: 0.172
+    weight: 0.098
     appraisal: Clean air was bubbled through a dilute solution in doubly distilled water at 22 C, and the fall of
       the gas signal with time gave the Henry constant (p385-386). The method is absolute, because it needs only
       the gas flow, the liquid volume and relative signals. The authors checked that bubbles reached equilibrium
       by changing the water depth, but show this only for compounds that are far more soluble than the aromatics
       (p387). Purity and concentration are not given, and repeats scatter by 4 to 24% depending on the compound
       (p393).
+  - id: d10
+    year: 1993
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d11
+    year: 1975
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Schuhfried 2015 (41%), Leng 2013 (41%) and Karl 2003
-      (17%). They agree within their uncertainties. Result: 0.18 ± 0.21 kcal/mol. Read but set aside: Ooki 2011
+      have not read, counts for less. The largest weights are Schuhfried 2015 (45%), Leng 2013 (45%) and Karl 2003
+      (10%). They agree within their uncertainties. Result: 0.15 ± 0.16 kcal/mol. Read but set aside: Ooki 2011
       (0.73, an unresolved question). We rate this result provisional, because none of the papers used has a method
       we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - 0.138
-    - 0.237
+    - 0.129
+    - 0.219
   references:
     Abraham 1990: abraham1990thermodynamics
-    Altschuh 1999: altschuh1999henry
-    Chao 2017: chao2017henry
-    Hiatt 2013: hiatt2013determination
     Hine 1975: hine1975structural
     Karl 2003: karl2003dynamic
     Leng 2013: leng2013temperature
@@ -241,10 +458,10 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Schuhfried 2015: schuhfried2015refined
-    van Ruth 2001: ruth2001interactions
-open_questions: []
+open_questions:
+- Direct measurements and vapor pressure/solubility values disagree by more than 0.5 kcal/mol. Which is right?
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
+  date: '2026-12-30'
+decision_override: 'FreeSolv''s value is kept: 1 different vapor pressure/solubility values (median 0.67) agree
+  better with FreeSolv than with the measurements used, and the conflict is not explained.'

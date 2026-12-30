@@ -88,45 +88,45 @@ determinations:
     note: See extractions/johanson1988liquid.csv.
 - id: d4
   source: kim2000henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 69
   method: direct_partition
   tier: A
-  reported: Hscp = 1.3E+01 mol/(m3 Pa) at 298.15 K, temperature slope 8300 K
+  reported: H = 0.81 atm cm3/mol at 25 C (bag method; 0.816 by stripping)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 13.0
+    form: Hpc_atm_m3_mol
+    value: 8.1e-07
     T_K: 298.15
-  dg: -6.15
+    compiler_rel_sigma: 0.1
+  dg: -6.112
   sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
+  used: true
+  reason: Read in the paper. No error is given for single compounds, so 10% is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/kim2000henry.csv.
 consensus:
-  value: -5.862
-  sigma: 0.393
+  value: -5.977
+  sigma: 0.228
   method: random_effects_hk
-  birge_ratio: 1.942
-  tau: 0.438
+  birge_ratio: 1.586
+  tau: 0.276
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 3
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -6.25 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Cabani 1978, Hiatt 2013, Johanson 1988). They range from -6.26 to -5.37 kcal/mol. The combined
-  value is -5.86 ± 0.39 kcal/mol.
+rationale: FreeSolv lists -6.25 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Cabani 1978, Hiatt 2013, Johanson 1988, Kim 2000). They range from -6.26 to -5.37 kcal/mol.
+  The combined value is -5.98 ± 0.23 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -187,7 +187,7 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −5.86 ± 0.39, is 0.39 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −5.98 ± 0.23, is 0.27 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
       were not read differ. FreeSolv''s number goes back to Cabani 1978, which we have now read. They measured the
       vapor pressure of solutions at 25 °C, a sound method, though the solutions were fairly concentrated. The other
@@ -197,7 +197,7 @@ explanation:
   - id: d2
     year: 2013
     trust: limited
-    weight: 0.294
+    weight: 0.181
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -209,14 +209,17 @@ explanation:
       (p905, 908).'
   - id: d4
     year: 2000
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.278
+    appraisal: 'Two complementary methods were used, equilibrium was tested, and butyl cellosolve was measured by
+      both. The work was made for engineering use: no uncertainties are given for the constants, plots scatter (r2
+      down to 0.83), solvents were sometimes run as mixtures, and toluene results span a factor of two because of
+      sample losses. For this compound: Seven values by two methods at 20 to 30 °C. At 25 °C the two methods give
+      0.81 and 0.816.'
   - id: d3
     year: 1988
     trust: good
-    weight: 0.272
+    weight: 0.161
     appraisal: 'A known amount of compound was added to 2 mL of saline in a sealed vial at 37 C, and the vapor was
       measured against standards the authors prepared themselves, so the number is independent of the literature.
       Five replicates agreed to about 6%, and the signal was stable from 20 min to at least 7 h, which supports
@@ -229,34 +232,34 @@ explanation:
   - id: d1
     year: 1978
     trust: good
-    weight: 0.434
+    weight: 0.38
     appraisal: 'The vapor pressure of degassed solutions of purified compounds was measured at 25 °C and extrapolated
       to zero concentration. The solutions were fairly concentrated, 0.005 to 0.1 mole fraction, so the result depends
       on that extrapolation. For this compound: this solute is the least volatile and most hydrophobic of the series,
       so most of the measured pressure is water, and its molecules may associate at these concentrations. The authors
       give 9% error in the activity coefficient.'
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Cabani 1978 (43%), Hiatt 2013 (29%) and Johanson 1988
-      (27%). The measurements scatter more than their uncertainties explain, so an extra 0.44 kcal/mol was allowed
-      for each and the final uncertainty is wider. Result: −5.86 ± 0.39 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.31.'
+      have not read, counts for less. The largest weights are Cabani 1978 (38%), Kim 2000 (28%) and Hiatt 2013 (18%).
+      The measurements scatter more than their uncertainties explain, so an extra 0.28 kcal/mol was allowed for
+      each and the final uncertainty is wider. Result: −5.98 ± 0.23 kcal/mol. We rate this result provisional, because
+      leaving out one paper moves the value by up to 0.22.'
     robustness: provisional
     leave_one_out:
-    - -6.131
-    - -5.547
+    - -6.194
+    - -5.806
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1978: cabani1978thermodynamic
     Cabani 1981: cabani1981group
     Hiatt 2013: hiatt2013determination
     Johanson 1988: johanson1988liquid
+    Kim 2000: kim2000henry
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
   that were not read differ.'

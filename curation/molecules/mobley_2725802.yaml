@@ -11,28 +11,31 @@ freesolv:
 determinations:
 - id: d1
   source: gibbs1991anomalous
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table I, p. 4714
   method: direct_partition
   tier: A
-  reported: Hscp = 6.2E+03 mol/(m3 Pa) at 298.15 K
+  reported: K(vapor to water) = (1.54 +/- 0.3)e7 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 6200.0
+    form: Kwa_cc
+    value: 15400000.0
     T_K: 298.15
-  dg: -9.804
-  sigma: 0.15
+    rel_sigma: 0.195
+  dg: -9.806
+  sigma: 0.116
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Radioactive compound carried by a gas stream. The procedure is described in earlier
+    papers of the same laboratory.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/gibbs1991anomalous.csv.
 consensus:
-  value: -9.804
+  value: -9.806
   sigma: 0.4
   method: single
   birge_ratio: null
@@ -43,11 +46,10 @@ consensus:
   tiers:
   - A
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -9.80 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -9.80 ± 0.40 kcal/mol. FreeSolv''s value is kept until an original
-  paper is read. Papers to read next: Gibbs 1991. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -9.80 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Gibbs 1991). The combined value is -9.81 ± 0.40 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -84,34 +86,37 @@ explanation:
   genealogy_summary: The trail ends at Abraham 1994a. We found no original experiment, method or measurement conditions
     behind the number. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured
     error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Gibbs 1991. The values
-      found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −9.81 ± 0.40, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Gibbs 1991 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d1
     year: 1991
-    trust: not assessed
+    trust: low
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: 'A radioactive tracer method suits such a weakly volatile amide, and the volatile labelled impurity
+      most likely to matter was removed. This is a one-page communication: concentrations, flow rates, number of
+      runs and equilibrium tests are not given, and the error is about 20%. For this compound: Same molecule as
+      N-acetylpyrrolidine, CC(=O)N1CCCC1. The enthalpies and entropies in Table I are for cyclohexane to water,
+      not for gas to water.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.80 ± 0.40 kcal/mol. The uncertainty was
+    text: 'One measurement was usable, so its value is taken directly: −9.81 ± 0.40 kcal/mol. The uncertainty was
       raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
       paper.'
     robustness: provisional
     leave_one_out:
-    - -9.804
-    - -9.804
+    - -9.806
+    - -9.806
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Gibbs 1991: gibbs1991anomalous
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

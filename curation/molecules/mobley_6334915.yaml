@@ -38,46 +38,125 @@ determinations:
     note: See extractions/chao2017henry.csv.
 - id: d2
   source: kawamoto1989parameters
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, same skeleton; racemate and enantiomers have equal hydration
-    free energies
+  via: null
+  location: Table 3, p. 1995
   method: direct_partition
   tier: A
-  reported: Hscp = 8.1E+02 mol/(m3 Pa) at 298.15 K
+  reported: air/water partition coefficient <5.0e-7 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 5.0e-07
+    T_K: 298.15
+    compiler_rel_sigma: 0.25
+  dg: -8.596
+  sigma: 0.15
+  used: false
+  reason: 'Not used: a limit, not a value. Only an upper limit.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/kawamoto1989parameters.csv.
+  exclusion: pending
+- id: d3
+  source: hsdb2015substances
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
+    free energies
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.8E+05 mol/(m3 Pa) at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
-    value: 810.0
+    value: 580000.0
     T_K: 298.15
-  dg: -8.599
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  dg: -12.493
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
+- id: d4
+  source: mackay2006handbook
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
+    free energies
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 6.0E+05 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 600000.0
+    T_K: 298.15
+  dg: -12.513
+  sigma: 0.35
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+  exclusion: superseded
+- id: d5
+  source: suntio1988critical
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
+    free energies
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 5.9E+05 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 590000.0
+    T_K: 298.15
+  dg: -12.503
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
 consensus:
-  value: -7.815
-  sigma: 1.468
+  value: -9.747
+  sigma: 5.059
   method: random_effects_hk
-  birge_ratio: 3.846
-  tau: 1.091
+  birge_ratio: 10.538
+  tau: 3.873
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - systematic
   tiers:
-  - A
+  - B
   - C
   n: 2
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -12.74 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Chao
-  2017). They range from -8.60 to -7.00 kcal/mol. The combined value is -7.82 ± 1.47 kcal/mol. FreeSolv''s value
+rationale: FreeSolv lists -12.74 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Chao
+  2017). They range from -12.50 to -7.00 kcal/mol. The combined value is -9.75 ± 5.06 kcal/mol. FreeSolv's value
   is kept until more of the original papers are read, because the only papers read use methods with a known bias
-  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers to read next: Kawamoto
-  1989.'
+  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. The unread values come only
+  from reviews, handbooks, databases or papers quoting others (Suntio 1988), which repeat or derive numbers from
+  other work, so the original measurements have to be identified first.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -97,36 +176,57 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
+    text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
       methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      Papers to read next: Kawamoto 1989.'
+      The unread values come only from reviews, handbooks, databases or papers quoting others (Suntio 1988), which
+      repeat or derive numbers from other work, so the original measurements have to be identified first.
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.491
+    weight: 0.501
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
       sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
+  - id: d3
+    year: 2015
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d4
+    year: 2006
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
   - id: d2
     year: 1989
+    trust: low
+    weight: null
+    appraisal: 'A direct headspace measurement over a range of concentrations with linear plots. Only the gas was
+      analyzed, equilibrium at 1 h was not tested, losses were not checked and no uncertainties are given, which
+      matters most for sparingly soluble, sorbing compounds. For this compound: Upper limit only.'
+  - id: d5
+    year: 1988
     trust: not assessed
-    weight: 0.509
+    weight: 0.499
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Kawamoto 1989 (51%) and Chao 2017 (49%). The measurements
-      scatter more than their uncertainties explain, so an extra 1.09 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −7.82 ± 1.47 kcal/mol. We rate this result provisional, because none of the
-      papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Chao 2017 (50%) and Suntio 1988 (50%). The measurements
+      scatter more than their uncertainties explain, so an extra 3.87 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −9.75 ± 5.06 kcal/mol. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). Read but set aside: Kawamoto 1989 (−8.60, an unresolved question).
+      We rate this result provisional, because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -8.599
+    - -12.503
     - -7.001
   references:
     Altschuh 1999: altschuh1999henry
@@ -135,10 +235,15 @@ explanation:
     Hiatt 2013: hiatt2013determination
     Kawamoto 1989: kawamoto1989parameters
     Sander 2023: sander2023compilation
+    Suntio 1988: suntio1988critical
     van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.
 decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
   Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

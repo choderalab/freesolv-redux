@@ -11,26 +11,28 @@ freesolv:
 determinations:
 - id: d1
   source: fang2006airwater
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 5416
   method: direct_partition
   tier: A
-  reported: Hscp = 8.4E-02 mol/(m3 Pa) at 298.15 K
+  reported: H = 11.9 Pa m3/mol at 25 C (RSD 25.1%)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.084
+    form: Hpc_Pa_m3_mol
+    value: 11.9
     T_K: 298.15
+    rel_sigma: 0.251
   dg: -3.163
-  sigma: 0.15
+  sigma: 0.149
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Gas purging, three or four runs.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/fang2006airwater.csv.
 - id: d2
   source: paasivirta2009environmentally
   via: sander2023compilation
@@ -53,7 +55,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 - id: d3
   source: burkhard1985henry
@@ -76,12 +78,12 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 consensus:
-  value: -3.207
-  sigma: 0.439
+  value: -3.184
+  sigma: 0.335
   method: random_effects_hk
-  birge_ratio: 0.337
+  birge_ratio: 0.37
   tau: 0.0
   method_split: null
   floors_applied:
@@ -90,12 +92,11 @@ consensus:
   - A
   - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -3.17 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -3.32 to -3.16 kcal/mol. The combined value is -3.21 ± 0.44 kcal/mol. 1 value far from the rest was
-  set aside. FreeSolv''s value is kept until an original paper is read. Papers to read next: Fang 2006. The values
-  found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -3.17 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Fang 2006).
+  They range from -3.32 to -3.16 kcal/mol. The combined value is -3.18 ± 0.34 kcal/mol. 1 value far from the rest
+  was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -108,15 +109,17 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Geballe 2012
-  trail: no_experiment
+  trail: candidate
   genealogy_summary: FreeSolv cites Geballe 2012, the SAMPL3 overview, which collected values from the literature.
-    We have not found the measurement behind it. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
+    The measurement by Fang 2006 gave nearly the same number, so FreeSolv's value may go back to it. The listed
+    uncertainty, 0.10, is a stated value.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Fang 2006. The values
-      found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −3.18 ± 0.34, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Fang 2006 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d2
     year: 2009
@@ -126,23 +129,25 @@ explanation:
       conditions are unchecked.
   - id: d1
     year: 2006
-    trust: not assessed
-    weight: 0.722
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.868
+    appraisal: 'A well-controlled relative purge method with cosolvent-free solutions, a mass balance and replicate
+      columns. Equilibrium was tested for one congener only, and glass sorption is a remaining risk for the highly
+      chlorinated ones, with 25% scatter for PCB 189. For this compound: PCB 189 by structure. One of three congeners
+      the paper singles out for large scatter (p. 5415).'
   - id: d3
     year: 1985
     trust: not assessed
-    weight: 0.278
+    weight: 0.132
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fang 2006 (72%) and Burkhard 1985 (28%). They agree
-      within their uncertainties. Result: −3.21 ± 0.44 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Fang 2006 (87%) and Burkhard 1985 (13%). They agree
+      within their uncertainties. Result: −3.18 ± 0.34 kcal/mol. A further 0.20 was added for an error shared by
+      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
+      one of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - -3.323
@@ -155,7 +160,7 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2

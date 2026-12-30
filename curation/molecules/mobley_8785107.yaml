@@ -10,12 +10,39 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: cabani1971thermodynamic
+  via: null
+  location: Table 2, p. 1944
+  method: direct_partition
+  tier: A
+  reported: dG = 1355 +/- 14 cal/mol at 25 C, from 1 atm gas to mole fraction 1
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 9.84514
+    T_K: 298.15
+    rel_sigma: 0.0236
+    compiler_rel_sigma: 0.2
+  dg: -2.917
+  sigma: 0.118
+  used: true
+  reason: Read in the paper. From the vapor pressure over dilute solutions, extrapolated to infinite dilution. The
+    printed free energy uses other standard states, so it was changed back to a pressure and then converted. The
+    sample was a mixture of the cis and trans forms, while FreeSolv has one of them, so 20% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/cabani1971thermodynamic.csv.
+- id: d2
   source: guthriesolv
   via: null
   location: GuthrieSolv, measured rows
   method: vp_solubility
   tier: B
-  reported: 'Cabani 1971a: limiting activity coefficient 118.3 at 25 C; vapor pressure 7.909 kPa at 25 C (NIST ThermoML,
+  reported: 'Cabani 1971b: limiting activity coefficient 118.3 at 25 C; vapor pressure 7.909 kPa at 25 C (NIST ThermoML,
     Urieta 2019)'
   inputs:
     kind: gamma_inf
@@ -36,24 +63,22 @@ determinations:
     date: '2026-12-28'
     note: See the papers named in the reported value.
 consensus:
-  value: -2.955
-  sigma: 0.45
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -2.92
+  sigma: 0.224
+  method: random_effects_hk
+  birge_ratio: 0.09
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
+  - A
   - B
-  n: 1
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.92 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -2.96 ± 0.45 kcal/mol. FreeSolv's value is kept
-  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
-  others (Guthrie), which repeat or derive numbers from other work, so the original measurements have to be identified
-  first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -2.92 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Cabani 1971b). They range from -2.96 to -2.92 kcal/mol. The combined value is -2.92 ± 0.22
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -95,55 +120,60 @@ explanation:
     link: documented
     sources:
     - cabani1981group
-    note: Table VII, p. 588. Its reference list gives Cabani 1971a as the source
+    note: Table VII, p. 588. Its reference list gives Cabani 1971b as the source
   - work: Cabani, Conti and Lepori
     year: 1971
     kind: measurement
     printed: ''
     dg: null
-    basis: cited
+    basis: paper_read
     link: documented
     sources:
     - cabani1971aqueous
     note: Not read for this compound
-    not_obtained: The Royal Society of Chemistry's sign-in does not list MSK
   trail: measurement_unread
-  genealogy_summary: The trail leads to Cabani 1971a, which we tried to get and could not, so this step has low
-    confidence. We can't check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  genealogy_summary: The trail leads to Cabani 1971a, which we have not read. We can't check how the number was
+    obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: The combined evidence, −2.92 ± 0.22, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+      Cabani 1971b may be the original source of FreeSolv's value, so it is not independent support.
   measurements:
   - id: d1
+    year: 1971
+    trust: good
+    weight: 0.908
+    appraisal: 'The same direct and well-tested static method as in Part 1 was used at real dilution, with pure
+      samples, analysis after each reading and stated errors. The solute pressure is obtained by subtracting that
+      of water, individual readings are not given, and the 2,5-dimethyltetrahydrofuran sample was an isomer mixture
+      of unknown composition. For this compound: Commercial cis-trans mixture; ratio not stated. All quantities,
+      including the vapour pressure, are for the mixture.'
+  - id: d2
     year: null
     trust: not assessed
-    weight: 1.0
+    weight: 0.092
     appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
       unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −2.96 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Cabani 1971b (91%) and Guthrie (9%). They agree within
+      their uncertainties. Result: −2.92 ± 0.22 kcal/mol. We rate this result provisional, because only one of the
+      papers used was read.'
     robustness: provisional
     leave_one_out:
     - -2.955
-    - -2.955
+    - -2.917
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1971a: cabani1971aqueous
+    Cabani 1971b: cabani1971thermodynamic
     Cabani 1981: cabani1981group
     Rizzo 2006: rizzo2006estimation
     Urieta 2019: urieta2019solubilities
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+  date: '2026-12-30'

@@ -8,7 +8,33 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1139/v98-084
   traced_to: null
-determinations: []
+determinations:
+- id: d1
+  source: guthrie1998thermodynamics
+  via: null
+  location: Table 4, p. 932
+  method: dg_solution
+  tier: E
+  reported: dG = -2.97 +/- 0.27 kcal/mol at 25 C, from 1 atm gas to 1 M in water
+  inputs:
+    kind: dg
+    value: -2.97
+    units: kcal
+    standard_state: 1atm/1M
+    sigma_kcal: 0.27
+  dg: -4.864
+  sigma: 0.27
+  used: false
+  reason: 'Not used: an estimate, not a measurement. Estimated by the authors from propanesulfonyl chloride; nothing
+    was measured for this compound.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/guthrie1998thermodynamics.csv.
+  exclusion: estimate
 consensus: null
 decision: insufficient_data
 flags: []
@@ -28,9 +54,21 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Guthrie 1998
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Guthrie 1998. The listed uncertainty, 0.60, is FreeSolv's placeholder for a
-    missing one, not a measured error.
+  - work: Guthrie et al.
+    year: 1998
+    kind: compilation
+    printed: -2.97 kcal/mol (1 atm to 1 M)
+    dg: -4.86
+    basis: read
+    link: documented
+    sources:
+    - guthrie1998thermodynamics
+    note: Table 4, p. 932, and p. 933. Estimated from propanesulfonyl chloride with a group contribution, whose
+      own value rests on a solubility from kinetics and an estimated vapor pressure. Nothing was measured for this
+      compound
+  trail: not_measured
+  genealogy_summary: Guthrie 1998 calculated this number. It is not a measurement of gas-water partitioning. The
+    listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   assessment_heading: Why it is not settled yet
   shortcomings:
   - kind: No usable measurement
@@ -47,4 +85,4 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

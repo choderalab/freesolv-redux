@@ -11,65 +11,161 @@ freesolv:
 determinations:
 - id: d1
   source: mabury1996pesticide
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 1922
   method: direct_partition
   tier: A
-  reported: Hscp = 9.9E+01 mol/(m3 Pa) at 298.15 K
+  reported: H < 1e-7 atm m3/mol
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 99.0
+    form: Hpc_atm_m3_mol
+    value: 1.0e-07
     T_K: 298.15
-  dg: -7.353
+  dg: -7.351
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Not used: a limit, not a value. Only an upper limit for the Henry constant.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/mabury1996pesticide.csv.
+  exclusion: pending
 - id: d2
   source: watanabe1993relationship
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 4, p. 205
   method: direct_partition
   tier: A
-  reported: Hscp = 3.6E+03 mol/(m3 Pa) at 298.15 K
+  reported: air/water partition coefficient <3e-6 (per gram of air and of water) at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 3.76429e-09
+    T_K: 298.15
+  dg: -11.493
+  sigma: 0.15
+  used: false
+  reason: 'Not used: a limit, not a value. The partition coefficient is defined per gram of air. Converted that
+    way it is 1000 to 20,000 times below the Henry constants in the same paper, so the unit is probably misstated.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/watanabe1993relationship.csv.
+  exclusion: pending
+- id: d3
+  source: duchowicz2020henry
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 3.0E+03 mol/(m3 Pa) at 298.15 K
   inputs:
     kind: henry
     form: Hcp_mol_m3_Pa
-    value: 3600.0
+    value: 3000.0
     T_K: 298.15
-  dg: -9.482
-  sigma: 0.15
+  dg: -9.374
+  sigma: 0.35
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+- id: d4
+  source: mackay2006handbook
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.2E+04 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 22000.0
+    T_K: 298.15
+  dg: -10.555
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+- id: d5
+  source: meylan1991contribution
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 2.3E+03 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 2300.0
+    T_K: 298.15
+  dg: -9.217
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
+- id: d6
+  source: suntio1988critical
+  via: sander2023compilation
+  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  method: vp_solubility
+  tier: B
+  reported: Hscp = 7.7E+02 mol/(m3 Pa) at 298.15 K
+  inputs:
+    kind: henry
+    form: Hcp_mol_m3_Pa
+    value: 770.0
+    T_K: 298.15
+  dg: -8.569
+  sigma: 0.35
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: compilation
+    by: scripted read of the bulk file
+    date: '2026-12-30'
 consensus:
-  value: -8.417
-  sigma: 1.956
+  value: -9.429
+  sigma: 0.534
   method: random_effects_hk
-  birge_ratio: 6.022
-  tau: 1.485
+  birge_ratio: 2.053
+  tau: 0.723
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - systematic
   tiers:
-  - A
-  n: 2
+  - B
+  n: 4
 decision: pending_primary
 flags: []
-rationale: 'FreeSolv lists -9.45 kcal/mol. 2 measurements were used, none of them read in the original paper. They
-  range from -9.48 to -7.35 kcal/mol. The combined value is -8.42 ± 1.96 kcal/mol. FreeSolv''s value is kept until
-  an original paper is read. Papers to read next: Mabury 1996, Watanabe 1993. The values found so far differ from
-  FreeSolv by 1.03 kcal/mol, so this one deserves priority.'
+rationale: FreeSolv lists -9.45 kcal/mol. 4 vapor pressure/solubility values were used, none of them read in the
+  original paper. They range from -10.55 to -8.57 kcal/mol. The combined value is -9.43 ± 0.53 kcal/mol. FreeSolv's
+  value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases
+  or papers quoting others (Duchowicz 2020, Mackay 2006, Meylan 1991, Suntio 1988), which repeat or derive numbers
+  from other work, so the original measurements have to be identified first. The values found so far agree with
+  FreeSolv within 0.2 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -89,38 +185,76 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Mabury 1996, Watanabe
-      1993. The values found so far differ from FreeSolv by 1.03 kcal/mol, so this one deserves priority.'
+    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
+      databases or papers quoting others (Duchowicz 2020, Mackay 2006, Meylan 1991, Suntio 1988), which repeat or
+      derive numbers from other work, so the original measurements have to be identified first. The values found
+      so far agree with FreeSolv within 0.2 kcal/mol.
   measurements:
-  - id: d1
-    year: 1996
+  - id: d3
+    year: 2020
     trust: not assessed
-    weight: 0.5
+    weight: 0.25
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d4
+    year: 2006
+    trust: not assessed
+    weight: 0.25
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1996
+    trust: low
+    weight: null
+    appraisal: The measurement only shows that no volatilization was detected and gives an upper limit. The conditions,
+      detection limit and replication are not described, so it can bound a value but not set one.
   - id: d2
     year: 1993
+    trust: low
+    weight: null
+    appraisal: 'Both phases were analyzed at 25 °C and the time to saturation was checked. The solutions seem to
+      have contained up to about 30% acetone, some exceeded the solubility, no replicates or errors are given, and
+      the unit of the ratio is doubtful, so the partition coefficients are weak as absolute values. For this compound:
+      Limit only; no carbaryl was detected in the headspace (p. 205).'
+  - id: d5
+    year: 1991
     trust: not assessed
-    weight: 0.5
+    weight: 0.25
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d6
+    year: 1988
+    trust: not assessed
+    weight: 0.25
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Mabury 1996 (50%) and Watanabe 1993 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 1.49 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −8.42 ± 1.96 kcal/mol. We rate this result provisional, because none of the
-      papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Duchowicz 2020 (25%), Mackay 2006 (25%) and Meylan
+      1991 (25%). The measurements scatter more than their uncertainties explain, so an extra 0.72 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −9.43 ± 0.53 kcal/mol. A further 0.20 was added
+      for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside: Mabury
+      1996 (−7.35, an unresolved question); Watanabe 1993 (−11.49, an unresolved question). We rate this result
+      provisional, because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -9.482
-    - -7.353
+    - -9.715
+    - -9.053
   references:
+    Duchowicz 2020: duchowicz2020henry
     Guthrie 2009: guthrie2009blind
     Mabury 1996: mabury1996pesticide
+    Mackay 2006: mackay2006handbook
+    Meylan 1991: meylan1991contribution
     Sander 2023: sander2023compilation
+    Suntio 1988: suntio1988critical
     Watanabe 1993: watanabe1993relationship
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

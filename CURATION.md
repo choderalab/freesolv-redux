@@ -133,6 +133,8 @@ left out.
 
 ## Review by a person
 
+One measurement with the lowest trust rating is not enough to change a value. FreeSolv's value is then kept until another paper has been read.
+
 A proposed change is offered for review only when every paper behind FreeSolv's number, and every measurement used for the
 new value, has been read or shown not to exist. Until then the missing papers are listed with the proposal. Each acceptance
 is logged in `extractions/reviews.csv` with the value, the reviewer and the UTC time. It lapses if the value later moves by

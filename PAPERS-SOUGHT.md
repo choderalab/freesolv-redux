@@ -10,20 +10,16 @@ measured values from it. "Cited" means FreeSolv gives it as the reference for it
 ## Top priority: papers behind the proposed changes
 
 Every unread paper behind a proposed new value: first those that FreeSolv's own number comes from, then those that give a
-value used in the new average. 10 papers, generated from the records on 2026-12-29.
+value used in the new average. 6 papers, generated from the records on 2026-12-29.
 
 | Paper | Why it matters | DOI |
 |---|---|---|
 | Jordan 1954. Jordan, T. E. Vapor Pressure of Organic Compounds. Interscience Publishers: New York, 1954; 266 pp. LCCN 52011414; OCLC 543188. | Origin of FreeSolv's number: 1,2-dichlorobenzene, 1,3-dichlorobenzene, 1,4-dichlorobenzene | none; a library request may be needed |
-| Abraham 1974. Abraham, M. H.; Grellier, P. L.; Mana, J. Limiting activity coefficients of triethylamine in 30 solvents by a simple gas-liquid chromatographic method. J. Chem. Thermodyn. 1974, 6, 1175-1179. | Origin of FreeSolv's number: N,N-diethylethanamine | 10.1016/0021-9614(74)90154-2 |
-| Abraham 1976. Abraham, M. H.; Grellier, P. L. Substitution at saturated carbon. Part XX. The effect of 39 solvents on the free energy of Et3N, EtI, and the Et3N-EtI transition state. J. Chem. Soc., Perkin Trans. 2 1976, 1735-1741. | Origin of FreeSolv's number: N,N-diethylethanamine | 10.1039/p29760001735 |
-| Fredenhagen 1932. Fredenhagen, K.; Liebster, H. Die Teildrucke und Verteilungszahlen der Essigsäure über ihren wässerigen Lösungen bei 25 °C. Z. Phys. Chem. 1932, 162A, 449-453. | Origin of FreeSolv's number: acetic acid | 10.1515/zpch-1932-16234 |
-| Irmann 1965. Irmann, F. Eine einfache Korrelation zwischen Wasserloslichkeit und Struktur von Kohlenwasserstoffen und Halogenkohlenwasserstoffen. Chem.-Ing.-Tech. 1965, 37, 789-798. | Origin of FreeSolv's number: 1,1,2-trichloro-1,2,2-trifluoro-ethane | 10.1002/CITE.330370802 |
+| Abraham 1972. Abraham, M. H. Substitution at saturated carbon. Part XIV. Solvent effects on the free energies of ions, ion-pairs, non-electrolytes, and transition states in some SN and SE reactions. J. Chem. Soc., Perkin Trans. 2 1972, 1343. | Origin of FreeSolv's number: 2-chloro-2-methyl-propane | 10.1039/P29720001343 |
 | Mash 1980. Mash, C. J.; Pemberton, R. C. National Physical Laboratory Report Chem 111. Teddington, UK, July 1980. | Origin of FreeSolv's number: formaldehyde | none; a library request may be needed |
 | Parmelee 1953. Parmelee, H. M. Water solubility of Freon refrigerants. Part I. Refrigerating Engineering 1953, 61, 1341. | Origin of FreeSolv's number: chloro-difluoro-methane | none; a library request may be needed |
-| Signer 1969. Signer, R.; Arm, H.; Daenicker, H. Dampfdrucke, Dichten, thermodynamische Mischfunktionen und Brechungsindices der binaren Systeme Wasser-Tetrahydrofuran und Wasser-Diathylather bei 25 deg. Helv. Chim. Acta 1969, 52, 2347-2351. | Origin of FreeSolv's number: ethoxyethane | 10.1002/HLCA.19690520816 |
 | Timmermans 1960. Timmermans, J. The Physico-Chemical Constants of Binary Systems in Concentrated Solutions, vol. 4. Interscience Publishers: New York, 1960. LCCN 59008839; OCLC 544463 (four-volume set, 1959-1960). | Origin of FreeSolv's number: acetonitrile | none; a library request may be needed |
-| Kim 2000. Kim, B. R.; Kalis, E. M.; DeWulf, T.; Andrews, K. M. Henry's law constants for paint solvents and their implications on volatile organic compound emissions from automotive painting. Water Environ. Res. 2000, 72, 65-74. | Value used in the average: formaldehyde | 10.2175/106143000X137121 |
+| Haimi 2006. Haimi, P.; Uusi-Kyyny, P.; Pokki, J.-P.; Aittamaa, J.; Keskinen, K. I. Infinite dilution activity coefficient measurements by inert gas stripping method. Fluid Phase Equilib. 2006, 243, 126-132. | Value used in the average: toluene | 10.1016/J.FLUID.2006.02.022 |
 
 ## 1. Tried and not available
 

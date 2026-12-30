@@ -110,6 +110,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
 - id: d5
+  source: oliver1985desorption
+  via: null
+  location: Table 1, p. 1091
+  method: direct_partition
+  tier: A
+  reported: H = 18e-4 atm m3/mol at 20 C
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.0018
+    T_K: 293.15
+    compiler_rel_sigma: 0.15
+    dlnH_dinvT_K: 4350.0
+  dg: -1.399
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Gas stripping with both phases analyzed at 20 C. No error is given and equilibrium
+    was not tested, so 15% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/oliver1985desorption.csv.
+- id: d6
   source: warner1980henry
   via: null
   location: Table 3, p. 11
@@ -133,7 +159,7 @@ determinations:
     by: one reading (AI agent); second reading pending
     date: '2026-12-28'
     note: See extractions/warner1980henry.csv.
-- id: d6
+- id: d7
   source: li2008dynamic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -148,16 +174,16 @@ determinations:
   dg: -1.169
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
-- id: d7
+- id: d8
   source: wolf1998novel
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -174,16 +200,16 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 295 K according to Sander''s
-    web page; corrected with the median of 6 listed temperature slopes (4350 K). Kept as a cross-check only: 4 papers
+    web page; corrected with the median of 6 listed temperature slopes (4350 K). Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
-- id: d8
+- id: d9
   source: hoff1993partitioning
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -198,40 +224,14 @@ determinations:
   dg: -1.263
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d9
-  source: oliver1985desorption
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 5.5E-03 mol/(m3 Pa) at 293.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0055
-    T_K: 293.15
-    dlnH_dinvT_K: 4350.0
-  dg: -1.4
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie''s
-    database; corrected with the median of 6 listed temperature slopes (4350 K). Kept as a cross-check only: 4 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 - id: d10
   source: sato1979structure
@@ -250,20 +250,20 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
-    web page; corrected with the median of 6 listed temperature slopes (4350 K). Kept as a cross-check only: 4 papers
+    web page; corrected with the median of 6 listed temperature slopes (4350 K). Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -1.311
+  value: -1.316
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.386
+  birge_ratio: 0.39
   tau: 0.0
   method_split: null
   floors_applied:
@@ -271,12 +271,12 @@ consensus:
   tiers:
   - A
   - C
-  n: 5
+  n: 6
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -0.98 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Ashworth 1988, Hiatt 2013, Hovorka 1997, Kondoh 1997, Warner 1980). They range from -1.52
-  to -1.27 kcal/mol. The combined value is -1.31 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -0.98 kcal/mol with a placeholder uncertainty. 6 measurements were used, 6 of them read
+  in the original paper (Ashworth 1988, Hiatt 2013, Hovorka 1997, Kondoh 1997, Oliver 1985, Warner 1980). They range
+  from -1.52 to -1.27 kcal/mol. The combined value is -1.32 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -369,12 +369,12 @@ explanation:
       of the Dow Chemical Company.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'All 5 measurements used are more negative than FreeSolv''s −0.98, and the combined value differs by 0.33
+    text: 'All 6 measurements used are more negative than FreeSolv''s −0.98, and the combined value differs by 0.34
       kcal/mol. All of them are newer than the 1947 source of FreeSolv''s number. Methods: Hovorka 1997, inert gas
       stripping of a very dilute solution, followed by gas chromatography; Ashworth 1988, headspace of paired bottles
       (EPICS); Warner 1980, gas stripping, followed by UV absorbance or gas chromatography of the water; Hiatt 2013,
       vacuum headspace recovery GC-MS, interpolated on internal standards. Hovorka 1997, Kondoh 1997, Ashworth 1988
-      and Warner 1980 measure the distribution between gas and water itself, while FreeSolv''s number was calculated
+      and Oliver 1985 measure the distribution between gas and water itself, while FreeSolv''s number was calculated
       from other quantities. We trust Hovorka 1997, Ashworth 1988 and Warner 1980 most: each reports a controlled
       temperature, solute purity, dilute solutions, repeat measurements and a calibration that doesn''t rely on
       other Henry constants. The others carry more doubt.'
@@ -382,7 +382,7 @@ explanation:
   - id: d2
     year: 2013
     trust: limited
-    weight: 0.029
+    weight: 0.027
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -390,13 +390,13 @@ explanation:
       from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for
       the most volatile, the most water-soluble and the highest-boiling compounds (p908). For this compound: Stated
       uncertainty 18% (p907).'
-  - id: d6
+  - id: d7
     year: 2008
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d7
+  - id: d8
     year: 1998
     trust: not assessed
     weight: null
@@ -405,13 +405,13 @@ explanation:
   - id: d3
     year: 1997
     trust: high
-    weight: 0.321
+    weight: 0.3
     appraisal: A careful direct method. Results were constant at low gas flow, and benzene agreed with an independent
       static measurement within 3%. Measured at 20 °C, so a temperature correction is needed.
   - id: d4
     year: 1997
     trust: limited
-    weight: 0.071
+    weight: 0.067
     appraisal: 'Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -419,7 +419,7 @@ explanation:
       time was tested at 60 C, not at 25 C (p85-86). The water was bottled mineral water, and neither purity nor
       losses were checked (p82). The scatter of individual compounds is not tabulated. For this compound: At the
       edge of the range of poor precision (0.1) (p84, 87).'
-  - id: d8
+  - id: d9
     year: 1993
     trust: not assessed
     weight: null
@@ -428,7 +428,7 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.257
+    weight: 0.24
     appraisal: 'Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
@@ -437,16 +437,17 @@ explanation:
       compounds (p33-34). Losses were not tested directly. For this compound: Scatter only 0.6% at 25 C, but the
       25 C value (0.00285) lies below the 20 C value (0.00294 atm m3/mol), so the true error is larger than the
       scatter (p28).'
-  - id: d9
-    year: 1985
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d5
+    year: 1985
+    trust: limited
+    weight: 0.067
+    appraisal: 'A direct purge measurement at trace concentrations with good temperature control. It was a side
+      calibration for a sediment study: gas-phase equilibrium was not shown at the high purge rate, and no uncertainty
+      is given, so the constants could be too low.'
+  - id: d6
     year: 1980
     trust: high
-    weight: 0.321
+    weight: 0.3
     appraisal: The method of Mackay 1979 with a deeper column. It checks gas flow, depth, mixing and adsorption,
       and reports every value as the mean of repeated runs.
   - id: d10
@@ -456,18 +457,18 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hovorka 1997 (32%), Warner 1980 (32%) and Ashworth
-      1988 (26%). They agree within their uncertainties. Result: −1.31 ± 0.08 kcal/mol. The uncertainty was raised
+      have not read, counts for less. The largest weights are Hovorka 1997 (30%), Warner 1980 (30%) and Ashworth
+      1988 (24%). They agree within their uncertainties. Result: −1.32 ± 0.08 kcal/mol. The uncertainty was raised
       to our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played
-      no part in the value, 5 direct measurements that we have seen only in compilations have a median of −1.26.
-      We rate this result strong, because 3 of the 5 papers used are rated good or better, and no single paper moves
+      no part in the value, 4 direct measurements that we have seen only in compilations have a median of −1.24.
+      We rate this result strong, because 3 of the 6 papers used are rated good or better, and no single paper moves
       the value by more than 0.01.'
     robustness: strong
     leave_one_out:
-    - -1.323
-    - -1.304
+    - -1.33
+    - -1.311
   references:
     Abraham 1990: abraham1990thermodynamics
     Ashworth 1988: ashworth1988air
@@ -481,6 +482,7 @@ explanation:
     Kondoh 1997: kondoh1997optimization
     Mackay 1979: mackay1979determination
     Mackay 1981: mackay1981critical
+    Oliver 1985: oliver1985desorption
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Stull 1947: stull1947vapor
@@ -488,4 +490,4 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

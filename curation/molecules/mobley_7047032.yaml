@@ -11,26 +11,32 @@ freesolv:
 determinations:
 - id: d1
   source: clarke1962manometric
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: p. 2294
   method: direct_partition
   tier: A
-  reported: Hscp = 1.6E-04 mol/(m3 Pa) at 298.15 K, temperature slope 5600 K
+  reported: h = (4.03 +/- 0.10)e-2 M/atm at 14.85 C, the value the authors prefer
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.00016
-    T_K: 298.15
-  dg: 0.548
-  sigma: 0.15
+    form: Hcp_M_atm
+    value: 0.0403
+    T_K: 288.0
+    rel_sigma: 0.025
+    compiler_rel_sigma: 0.1
+    dlnH_dinvT_K: 5509
+  dg: 0.395
+  sigma: 0.057
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. The compound hydrolyzes in water. The authors took the ratio of two rate constants,
+    because their direct readings (3.11e-2) were probably low. Moved to 25 C with the temperature trend of the direct
+    readings at 1 to 15 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/clarke1962manometric.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -45,33 +51,33 @@ determinations:
     T_K: 298.15
   dg: -0.383
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: 0.136
-  sigma: 0.873
-  method: random_effects_hk
-  birge_ratio: 1.963
-  tau: 0.566
+  value: 0.395
+  sigma: 0.25
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - A
-  - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_value
 flags: []
-rationale: 'FreeSolv lists 1.09 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -0.38 to 0.55 kcal/mol. The combined value is 0.14 ± 0.87 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Clarke 1962. The values found
-  so far differ from FreeSolv by 0.95 kcal/mol, so this one deserves priority.'
+rationale: FreeSolv lists 1.09 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read in
+  the original paper (Clarke 1962). The combined value is 0.40 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -119,58 +125,77 @@ explanation:
     kind: measurement
     printed: ''
     dg: null
-    basis: cited
+    basis: paper_read
     link: documented
     sources:
     - abraham1988substitution
     note: Not read for this compound
-    not_obtained: The Royal Society of Chemistry's sign-in does not list MSK
+  - work: Abraham
+    year: 1972
+    kind: measurement
+    printed: ''
+    dg: null
+    basis: cited
+    link: same_number
+    sources:
+    - abraham1972substitution
+    note: J. Chem. Soc., Perkin Trans. 2, 1343. Named by Abraham 1988a as the source of the value in water; not
+      read
   trail: measurement_unread
-  genealogy_summary: The trail leads to Abraham 1988a, which we tried to get and could not, so this step has low
-    confidence. We can't check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  genealogy_summary: The trail leads to Abraham 1972, which we have not read. We can't check how the number was
+    obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  cause: Value quoted from paper to paper
+  cause_confidence: likely
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Value quoted from paper to paper
+    confidence: likely
+    text: FreeSolv's 1.09 goes back through Abraham 1990 to Abraham 1988a, which describes no experiment in water
+      for this compound and quotes the value from a paper of 1972 that we have not read. The compound reacts with
+      water, so a measurement that ignores the reaction gives a wrong answer. Clarke 1962 followed the reaction
+      and corrected for it, and found the compound more soluble than FreeSolv says.
+  - kind: The measurement disagrees with it
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Clarke 1962. The values
-      found so far differ from FreeSolv by 0.95 kcal/mol, so this one deserves priority.'
+    text: 'The measurement we use is more negative than FreeSolv''s 1.09, and the combined value differs by 0.70
+      kcal/mol. Method: Clarke 1962, gaseous t-butyl chloride was let into a closed shaken vessel over water and
+      the pressure followed with a manometer. We trust Clarke 1962 most: it reports a controlled temperature, solute
+      purity, a check for losses and repeat measurements.'
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.442
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1962
-    trust: not assessed
-    weight: 0.558
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 1.0
+    appraisal: 'A clever and carefully tested way to find the solubility of a solute that hydrolyses in minutes,
+      with good temperature control and a varied phase ratio. The directly extrapolated values have a known low
+      bias of about 25% from dissolution before the first reading, and the better value depends on rate constants
+      from other laboratories; nothing was measured at 25 °C. For this compound: No value at 25 °C: the highest
+      temperature is 14.85 °C. Heat of solution: 10.0 ± 0.3 kcal/mol at 8 °C from kp/kc, printed as positive although
+      dissolution of the gas releases heat; 8.2 kcal/mol at 25 °C is a prediction by Robertson, Heppolette and Scott.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Clarke 1962 (56%) and Duchowicz 2020 (44%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.57 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: 0.14 ± 0.87 kcal/mol. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
-      has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: 0.40 ± 0.25 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -0.383
-    - 0.548
+    - 0.395
+    - 0.395
   references:
+    Abraham 1972: abraham1972substitution
     Abraham 1988a: abraham1988substitution
     Abraham 1990: abraham1990thermodynamics
     Clarke 1962: clarke1962manometric
-    Duchowicz 2020: duchowicz2020henry
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2

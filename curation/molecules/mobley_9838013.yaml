@@ -64,13 +64,13 @@ determinations:
   dg: -4.463
   sigma: 0.03
   used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (Bradtmöller 2016, Gierycz 2009).
+  reason: Data table as published by NIST (ThermoML); the paper was also read. Vapor pressure at 25 C from ThermoML
+    (Bradtmöller 2016, Gierycz 2009).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d3
@@ -99,10 +99,10 @@ determinations:
     note: See extractions/welke1998sorption.csv.
   exclusion: pending
 consensus:
-  value: -4.446
-  sigma: 0.283
+  value: -4.449
+  sigma: 0.252
   method: random_effects_hk
-  birge_ratio: 0.107
+  birge_ratio: 0.119
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -113,7 +113,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.43 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
   in the original paper (Butler 1935a, Fenclova 2010). They range from -4.46 to -4.43 kcal/mol. The combined value
-  is -4.45 ± 0.28 kcal/mol.
+  is -4.45 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -193,16 +193,17 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.45 ± 0.28, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.45 ± 0.25, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Butler 1935a may be the original source of FreeSolv's value, so it is not independent
       support.
   measurements:
   - id: d2
     year: 2010
-    trust: not assessed
-    weight: 0.474
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: limited
+    weight: 0.581
+    appraisal: Five different techniques overlap for each alcohol, each value has a full uncertainty, and the temperature
+      range brackets 298.15 K closely. No new value was taken at 298.15 K itself (the nearest are 293.15 and 303.15
+      K), and experimental details are mostly in earlier papers.
   - id: d3
     year: 1997
     trust: not assessed
@@ -212,7 +213,7 @@ explanation:
   - id: d1
     year: 1935
     trust: limited
-    weight: 0.526
+    weight: 0.419
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -223,8 +224,8 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Butler 1935a (53%) and Fenclova 2010 (47%). They agree
-      within their uncertainties. Result: −4.45 ± 0.28 kcal/mol. We rate this result provisional, because none of
+      have not read, counts for less. The largest weights are Fenclova 2010 (58%) and Butler 1935a (42%). They agree
+      within their uncertainties. Result: −4.45 ± 0.25 kcal/mol. We rate this result provisional, because none of
       the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
@@ -242,4 +243,4 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

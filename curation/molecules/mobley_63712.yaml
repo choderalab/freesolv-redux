@@ -11,43 +11,46 @@ freesolv:
 determinations:
 - id: d1
   source: cabani1971aqueous
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type T, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 2.9E-01 mol/(m3 Pa) at 298.15 K, temperature slope 7900 K
+  via: null
+  location: Table 3, p. 1940
+  method: direct_partition
+  tier: A
+  reported: dG = 382 +/- 6 cal/mol at 25 C, from 1 atm gas to mole fraction 1
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.29
+    form: Hpx_atm
+    value: 1.9055
     T_K: 298.15
-  dg: -3.897
-  sigma: 0.4
+    rel_sigma: 0.0101
+  dg: -3.89
+  sigma: 0.006
   used: true
-  reason: Free energy of hydration from a thermodynamic cycle, listed by Sander; the original paper was not read.
+  reason: Read in the paper. From the vapor pressure over dilute solutions, extrapolated to infinite dilution. The
+    printed free energy uses other standard states, so it was changed back to a pressure and then converted.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/cabani1971aqueous.csv.
 consensus:
-  value: -3.897
-  sigma: 0.447
+  value: -3.89
+  sigma: 0.15
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - single_determination
   tiers:
-  - C
+  - A
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: 'FreeSolv lists -3.88 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -3.90 ± 0.45 kcal/mol. FreeSolv''s value is kept until an original
-  paper is read. Papers to read next: Cabani 1971a. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists -3.88 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Cabani 1971a). The combined value is -3.89 ± 0.15 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -103,45 +106,47 @@ explanation:
   - work: Cabani, Conti and Lepori
     year: 1971
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -3.89 kcal/mol as we converted it
+    dg: -3.89
+    basis: read
     link: documented
     sources:
     - cabani1971aqueous
-    note: Not read for this compound
-    not_obtained: The Royal Society of Chemistry's sign-in does not list MSK
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Cabani 1971a, which we tried to get and could not, so this step has low
-    confidence. We can't check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+    note: Table 3, p. 1940
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Cabani 1971a. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Cabani 1971a. The values
-      found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, −3.89 ± 0.15, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Cabani 1971a may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d1
     year: 1971
-    trust: not assessed
+    trust: high
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: 'The method is direct and carefully controlled, with tight temperature control, pure degassed samples,
+      titration after each reading, correction for ionization, and successful tests with water and pyridine. The
+      solute pressure is a difference between total pressure and that of water, so the error grows for less volatile
+      amines, and the vapour was not analysed and non-ideality of the vapour is not discussed for solutions. For
+      this compound: dHh = -15720 ± 111 cal/mol.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −3.90 ± 0.45 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −3.89 ± 0.15 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
     robustness: provisional
     leave_one_out:
-    - -3.897
-    - -3.897
+    - -3.89
+    - -3.89
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1971a: cabani1971aqueous
     Cabani 1981: cabani1981group
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

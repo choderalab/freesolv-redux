@@ -37,6 +37,32 @@ determinations:
     note: See extractions/ashworth1988air.csv.
   exclusion: physical
 - id: d2
+  source: hellmann1987model
+  via: null
+  location: Tabelle 3, p. 478
+  method: other_cycle
+  tier: C
+  reported: water/air partition coefficient 160 at about 22 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 160.0
+    T_K: 295.15
+    compiler_rel_sigma: 0.25
+    dlnH_dinvT_K: 6000.0
+  dg: -2.892
+  sigma: 0.4
+  used: true
+  reason: Read in the paper. From the loss of ultraviolet absorbance of the water in a closed vessel at room temperature,
+    which was not controlled. No error is given, so 25% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/hellmann1987model.csv.
+- id: d3
   source: hiatt2013determination
   via: null
   location: Table 2, p. 906
@@ -62,7 +88,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d3
+- id: d4
   source: hovorka2019water
   via: null
   location: Table 3, p. 5767
@@ -87,7 +113,31 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hovorka2019water.csv.
-- id: d4
+- id: d5
+  source: kim2000henry
+  via: null
+  location: Table 1, p. 69
+  method: direct_partition
+  tier: A
+  reported: H = 256 atm cm3/mol at 25 C (stripping)
+  inputs:
+    kind: henry
+    form: Hpc_atm_m3_mol
+    value: 0.000256
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -2.702
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. No error is given for single compounds, so 10% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/kim2000henry.csv.
+- id: d6
   source: kim2014recent
   via: null
   location: Table 3, p. 84
@@ -112,7 +162,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kim2014recent.csv.
-- id: d5
+- id: d7
   source: sato1979partition
   via: null
   location: Table, p. 233
@@ -138,7 +188,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/sato1979partition.csv.
-- id: d6
+- id: d8
   source: welke1998sorption
   via: null
   location: Table 1, p. 1101
@@ -163,31 +213,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
-- id: d7
-  source: kim2000henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.9E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.039
-    T_K: 298.15
-  dg: -2.708
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d8
+- id: d9
   source: kolb1992partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -202,58 +228,35 @@ determinations:
   dg: -2.766
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d9
-  source: hellmann1987model
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 6.5E-02 mol/(m3 Pa) at 295 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.065
-    T_K: 295.0
-    dlnH_dinvT_K: 6000.0
-  dg: -2.884
-  sigma: 0.4
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 295 K according to Sander''s
-    web page; corrected with the median of 6 listed temperature slopes (6000 K). Kept as a cross-check only: 3 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -2.957
-  sigma: 0.09
+  value: -2.925
+  sigma: 0.115
   method: random_effects_hk
-  birge_ratio: 0.768
+  birge_ratio: 0.778
   tau: 0.0
-  method_split: null
-  floors_applied: []
+  method_split:
+    direct_partition: -2.847
+    other: -3.078
+  floors_applied:
+  - method_split
   tiers:
   - A
   - C
-  n: 5
-decision: revised_uncertainty
+  n: 7
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -3.05 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Hiatt 2013, Hovorka 2019, Kim 2014, Sato 1979a, Welke 1998). They range from -3.26 to -2.71
-  kcal/mol. The combined value is -2.96 ± 0.09 kcal/mol.
+rationale: FreeSolv lists -3.05 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them read
+  in the original paper (Hellmann 1987, Hiatt 2013, Hovorka 2019, Kim 2000, Kim 2014, Sato 1979a, Welke 1998). They
+  range from -3.26 to -2.70 kcal/mol. The combined value is -2.92 ± 0.12 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -335,23 +338,35 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Cabani 1981 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
-  assessment_heading: Why the value is kept
+  cause: Calculated from an estimated vapor pressure
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Calculated from an estimated vapor pressure
     confidence: shown
-    text: 'The combined evidence, −2.96 ± 0.09, is 0.09 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Cabani 1981 calculated this number from a vapor pressure and a solubility. The
-      vapor pressure (Ambrose 1975) was not measured for this ketone: it was estimated from the boiling temperature,
-      and the authors say the true value is probably higher, which would make the hydration free energy less negative.
-      The solubility (Gross 1939) was measured at 10 and 30 °C, not at 25 °C. Later measurements lie on both sides
-      of it, so nothing is clearly wrong; their average is about 0.1 less negative. Ashworth 1988’s −2.45 was not
-      used because it is outside the range that paper calls reliable. Sato 1979a may be the original source of FreeSolv''s
-      value, so it is not independent support.'
+    text: 'Cabani 1981 calculated this number from a vapor pressure and a solubility. The vapor pressure (Ambrose
+      1975) was not measured for this ketone: it was estimated from the boiling temperature, and the authors say
+      the true value is probably higher, which would make the hydration free energy less negative. The solubility
+      (Gross 1939) was measured at 10 and 30 °C, not at 25 °C. Later measurements lie on both sides of it, so nothing
+      is clearly wrong; their average is about 0.1 less negative. Ashworth 1988’s −2.45 was not used because it
+      is outside the range that paper calls reliable.'
+  - kind: The newer measurements shift it slightly
+    confidence: shown
+    text: '6 of the 7 measurements used are more positive than FreeSolv''s −3.05, and the combined value differs
+      by 0.12 kcal/mol. 5 of these 6 papers are newer than the 1981 source of FreeSolv''s number. Methods: Hovorka
+      2019, inert gas stripping; Kim 2014, static headspace at four gas-to-liquid ratios, gas and water both analysed
+      by thermal desorption GC-MS; Kim 2000, solvents of low volatility were equilibrated between air and water
+      in Tedlar bags for at least 24 h with GC analysis of both phases (formaldehyde by DNPH tubes and sulfite titration),
+      and the others were stripped from a 5 L stirred vessel with humidified air while the water was analysed by
+      GC; Welke 1998, static headspace isotherm slopes. Hovorka 2019, Kim 2014, Kim 2000 and Welke 1998 measure
+      the distribution between gas and water itself, while FreeSolv''s number was calculated from other quantities.
+      We trust Hovorka 2019 and Kim 2014 most: each reports a calibration that doesn''t rely on other Henry constants.
+      The others carry more doubt.'
   measurements:
-  - id: d3
+  - id: d4
     year: 2019
     trust: good
-    weight: 0.495
+    weight: 0.426
     appraisal: 'Nitrogen was bubbled through a very dilute ketone solution in a 13 mL charge, and the fall in the
       gas chromatographic signal with time gave the partition coefficient (p5766). The method is absolute. Purity
       was checked by the authors (98.7 to 99.8%), the gas was presaturated with water, temperature is known to 0.02
@@ -360,10 +375,10 @@ explanation:
       the recommended values in Table 6 are fits that also include literature data (p5768-5769). For this compound:
       Purity 99.8% (p5766). Two runs at 288.15 K differ by 4% (3.17 and 3.29 x 10^-3, p5767), more than the stated
       1 to 2%. One run at 25 C.'
-  - id: d4
+  - id: d6
     year: 2014
     trust: good
-    weight: 0.069
+    weight: 0.059
     appraisal: 'About 118 micrograms of each of 14 compounds were added to closed vials with four different ratios
       of gas to water at 25 C, and both phases were analysed on the same instrument (p79). The strong points are
       the measured pH, the complete mass balance, which closed within 5% for the oxygenates, and the close agreement
@@ -375,10 +390,10 @@ explanation:
       a soluble compound, a small error in the water analysis becomes a large error in the calculated gas pressure
       (p83, 85). I estimate that about 20% of the compound was in the gas in the vial with least water and under
       2% in the vial with most.'
-  - id: d2
+  - id: d3
     year: 2013
     trust: limited
-    weight: 0.056
+    weight: 0.048
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -386,16 +401,18 @@ explanation:
       from temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for
       the most volatile, the most water-soluble and the highest-boiling compounds (p908). For this compound: Stated
       uncertainty 18% (p906).'
-  - id: d7
+  - id: d5
     year: 2000
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d6
+    trust: limited
+    weight: 0.118
+    appraisal: 'Two complementary methods were used, equilibrium was tested, and butyl cellosolve was measured by
+      both. The work was made for engineering use: no uncertainties are given for the constants, plots scatter (r2
+      down to 0.83), solvents were sometimes run as mixtures, and toluene results span a factor of two because of
+      sample losses.'
+  - id: d8
     year: 1998
     trust: limited
-    weight: 0.19
+    weight: 0.164
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -403,7 +420,7 @@ explanation:
       values are quoted from that paper. Two rows in the table have visible errors: dichloromethane and tetrahydrofuran
       (p1101). For this compound: 95% interval 10% (p1101). The value is consistent with the cuticle-water coefficient
       in the same row.'
-  - id: d8
+  - id: d9
     year: 1992
     trust: not assessed
     weight: null
@@ -420,16 +437,17 @@ explanation:
       is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
       compounds (p33-34). Losses were not tested directly. For this compound: Not reliable. Scatter 36% at 25 C,
       no regular temperature trend (r2 0.002), and far below the limit of good precision (p29-31).'
-  - id: d9
+  - id: d2
     year: 1987
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
+    trust: low
+    weight: 0.021
+    appraisal: 'An indirect screening test: only the loss from water was measured, at an uncontrolled room temperature,
+      without errors, and any adsorption or leak counts as transfer to air. Several solutions contained methanol,
+      silicone grease was used on stoppers, and the author himself calls the closed system of very limited use.'
+  - id: d7
     year: 1979
     trust: limited
-    weight: 0.19
+    weight: 0.164
     appraisal: 'Equal doses of solute were put in vials with and without extra water, shaken at 37 C, and the drop
       in headspace peak height gave the water/air ratio directly. Five measurements with standard deviations are
       reported, and no literature value or absolute concentration is needed. Solute purity, bath tolerance and a
@@ -438,24 +456,27 @@ explanation:
       but is poorly suited to solutes that barely dissolve in water. For this compound: Well suited to the method:
       peak heights differ about 4-fold (my calculation). Scatter is fairly large, SD 9 on 79 (11%, n = 5, p233).'
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hovorka 2019 (50%), Welke 1998 (19%) and Sato 1979a
-      (19%). They agree within their uncertainties. Result: −2.96 ± 0.09 kcal/mol. Read but set aside: Ashworth
-      1988 (−2.45, a known problem with the measurement). We rate this result strong, because 2 of the 5 papers
-      used are rated good or better, and no single paper moves the value by more than 0.03.'
+      have not read, counts for less. The largest weights are Hovorka 2019 (43%), Welke 1998 (16%) and Sato 1979a
+      (16%). They agree within their uncertainties. Result: −2.92 ± 0.12 kcal/mol. The uncertainty covers half the
+      gap between direct and indirect methods. Read but set aside: Ashworth 1988 (−2.45, a known problem with the
+      measurement). We rate this result strong, because 2 of the 7 papers used are rated good or better, and no
+      single paper moves the value by more than 0.04.'
     robustness: strong
     leave_one_out:
-    - -2.99
-    - -2.931
+    - -2.955
+    - -2.882
   references:
     Abraham 1990: abraham1990thermodynamics
     Ambrose 1975: ambrose1975thermodynamic
     Ashworth 1988: ashworth1988air
     Cabani 1981: cabani1981group
     Gross 1939: gross1939energy
+    Hellmann 1987: hellmann1987model
     Hiatt 2013: hiatt2013determination
     Hovorka 2019: hovorka2019water
+    Kim 2000: kim2000henry
     Kim 2014: kim2014recent
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
@@ -466,4 +487,4 @@ open_questions:
   accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

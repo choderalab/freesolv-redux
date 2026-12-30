@@ -35,13 +35,13 @@ determinations:
   dg: -4.356
   sigma: 0.03
   used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from ThermoML (Aucejo 2003, Lepori 2017).
+  reason: Data table as published by NIST (ThermoML); the paper was also read. Vapor pressure at 25 C from ThermoML
+    (Aucejo 2003, Lepori 2017).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -66,11 +66,11 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: superseded
 consensus:
   value: -4.356
-  sigma: 0.3
+  sigma: 0.269
   method: single
   birge_ratio: null
   tau: null
@@ -83,7 +83,7 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.35 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
-  in the original paper (Fenclova 2010). The combined value is -4.36 ± 0.30 kcal/mol.
+  in the original paper (Fenclova 2010). The combined value is -4.36 ± 0.27 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -144,7 +144,7 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.36 ± 0.30, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.36 ± 0.27, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d2
@@ -155,12 +155,13 @@ explanation:
       conditions are unchecked.
   - id: d1
     year: 2010
-    trust: not assessed
+    trust: limited
     weight: 1.0
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    appraisal: Five different techniques overlap for each alcohol, each value has a full uncertainty, and the temperature
+      range brackets 298.15 K closely. No new value was taken at 298.15 K itself (the nearest are 293.15 and 303.15
+      K), and experimental details are mostly in earlier papers.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −4.36 ± 0.30 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −4.36 ± 0.27 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
@@ -179,7 +180,7 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2

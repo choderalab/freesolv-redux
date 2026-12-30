@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: cabani1975aqueous
+  via: null
+  location: Table 3, p. 1156
+  method: direct_partition
+  tier: A
+  reported: dG = -2.06 +/- 0.02 kcal/mol at 25 C, from 1 atm gas to mole fraction 1
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.0309036
+    T_K: 298.15
+    rel_sigma: 0.0338
+  dg: -6.332
+  sigma: 0.02
+  used: true
+  reason: Read in the paper. From the vapor pressure over dilute solutions, extrapolated to infinite dilution. The
+    printed free energy uses other standard states, so it was changed back to a pressure and then converted. The
+    authors do not say how they corrected for ionization of the amine.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/cabani1975aqueous.csv.
+- id: d2
   source: du2017volatility
   via: null
   location: Table 1, pp. 4-5
@@ -35,7 +61,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/du2017volatility.csv.
-- id: d2
+- id: d3
   source: guthrie1991distant
   via: null
   location: Table 7, p. 1900
@@ -60,7 +86,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/guthrie1991distant.csv.
   exclusion: pending
-- id: d3
+- id: d4
   source: leng2015temperature
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -74,20 +100,22 @@ determinations:
     T_K: 298.15
   dg: -6.103
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: pending
 consensus:
-  value: -6.281
-  sigma: 0.326
+  value: -6.375
+  sigma: 0.269
   method: random_effects_hk
-  birge_ratio: 1.004
-  tau: 0.023
+  birge_ratio: 0.409
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -96,8 +124,9 @@ consensus:
 decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.32 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Du 2017). They range from -6.46 to -6.10 kcal/mol. The combined value is -6.28 ± 0.33 kcal/mol.
+rationale: FreeSolv lists -6.32 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Cabani 1975a, Du 2017). They range from -6.46 to -6.33 kcal/mol. The combined value is
+  -6.38 ± 0.27 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -138,40 +167,48 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −6.28 ± 0.33, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: The combined evidence, −6.38 ± 0.27, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Cabani 1975a may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2017
     trust: not rated
-    weight: 0.5
+    weight: 0.342
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d3
+  - id: d4
     year: 2015
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1975
+    trust: limited
+    weight: 0.658
+    appraisal: 'The static method is direct and was validated in earlier parts. For these weakly volatile bases
+      the solute pressure is a very small difference between two nearly equal pressures, as the authors warn on
+      p. 1156, so the errors are large and the treatment of ionization in the pressure runs is not described. For
+      this compound: dHh = -16.41 ± 0.05 kcal/mol; the best determined of the five.'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Du 2017 (50%) and Leng 2015b (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.02 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −6.28 ± 0.33 kcal/mol. We rate this result provisional, because none of the
-      papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Cabani 1975a (66%) and Du 2017 (34%). They agree within
+      their uncertainties. Result: −6.38 ± 0.27 kcal/mol. We rate this result provisional, because none of the papers
+      used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -6.458
-    - -6.103
+    - -6.332
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
+    Cabani 1975a: cabani1975aqueous
     Cabani 1981: cabani1981group
     Du 2017: du2017volatility
-    Leng 2015b: leng2015temperature
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

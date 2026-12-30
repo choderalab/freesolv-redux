@@ -37,6 +37,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
 - id: d2
+  source: fendinger1990henry
+  via: null
+  location: Table 1, p. 733
+  method: direct_partition
+  tier: A
+  reported: H = 2.5e-6 +/- 0.6e-6 at 25 C (gas over water)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 2.5e-06
+    T_K: 298.15
+    rel_sigma: 0.24
+    compiler_rel_sigma: 0.1
+  dg: -7.643
+  sigma: 0.142
+  used: true
+  reason: Read in the paper. Wetted-wall column. The table says 25 C, while the text says 23 C; the difference is
+    about 0.1 kcal/mol at most.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/fendinger1990henry.csv.
+- id: d3
   source: rice1997henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -58,29 +84,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d3
-  source: fendinger1990henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.6E+02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 160.0
-    T_K: 298.15
-  dg: -7.638
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 - id: d4
   source: metcalfe1980volatilization
   via: sander2023compilation
@@ -103,26 +107,23 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 consensus:
-  value: -7.195
-  sigma: 0.375
+  value: -7.204
+  sigma: 0.374
   method: random_effects_hk
-  birge_ratio: 2.064
-  tau: 0.521
+  birge_ratio: 2.142
+  tau: 0.52
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
   n: 4
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -7.19 kcal/mol. 4 measurements were used, 1 of them read in the original paper (Chao
-  2017). They range from -7.66 to -6.30 kcal/mol. The combined value is -7.20 ± 0.38 kcal/mol. FreeSolv''s value
-  is kept until more of the original papers are read, because the only papers read use methods with a known bias
-  (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed. Papers to read next: Fendinger
-  1990, Metcalfe 1980, Rice 1997a.'
+rationale: FreeSolv lists -7.19 kcal/mol. 4 measurements were used, 2 of them read in the original paper (Chao 2017,
+  Fendinger 1990). They range from -7.66 to -6.30 kcal/mol. The combined value is -7.20 ± 0.37 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -138,66 +139,62 @@ explanation:
   trail: no_experiment
   genealogy_summary: FreeSolv cites Guthrie 2009, the SAMPL1 overview, which collected values from the literature.
     We have not found the measurement behind it. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
-      Papers to read next: Fendinger 1990, Metcalfe 1980, Rice 1997a.'
+    text: The combined evidence, −7.20 ± 0.37, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.233
+    weight: 0.23
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
       sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
-  - id: d2
+  - id: d3
     year: 1997
     trust: not assessed
-    weight: 0.25
+    weight: 0.246
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d2
     year: 1990
-    trust: not assessed
-    weight: 0.267
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.279
+    appraisal: 'A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs.
+      Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated
+      inconsistently (23 or 25 °C). For this compound: Only three determinations, although the text says averages
+      are of five to eight.'
   - id: d4
     year: 1980
     trust: not assessed
-    weight: 0.25
+    weight: 0.246
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fendinger 1990 (27%), Rice 1997a (25%) and Metcalfe
+      have not read, counts for less. The largest weights are Fendinger 1990 (28%), Rice 1997a (25%) and Metcalfe
       1980 (25%). The measurements scatter more than their uncertainties explain, so an extra 0.52 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −7.20 ± 0.38 kcal/mol. We rate this result provisional,
+      allowed for each and the final uncertainty is wider. Result: −7.20 ± 0.37 kcal/mol. We rate this result provisional,
       because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -7.478
+    - -7.496
     - -7.032
   references:
-    Altschuh 1999: altschuh1999henry
     Chao 2017: chao2017henry
     Fendinger 1990: fendinger1990henry
     Guthrie 2009: guthrie2009blind
-    Hiatt 2013: hiatt2013determination
     Metcalfe 1980: metcalfe1980volatilization
     Rice 1997a: rice1997henry
     Sander 2023: sander2023compilation
-    van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
+  date: '2026-12-30'

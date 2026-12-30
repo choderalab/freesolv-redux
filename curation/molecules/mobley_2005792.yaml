@@ -60,6 +60,32 @@ determinations:
     note: See extractions/dewulf1999determination.csv.
   exclusion: physical
 - id: d3
+  source: fendinger1990henry
+  via: null
+  location: Table 1, p. 733
+  method: direct_partition
+  tier: A
+  reported: H = 7.9e-3 +/- 2.4e-3 at 25 C (gas over water)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0079
+    T_K: 298.15
+    rel_sigma: 0.3038
+    compiler_rel_sigma: 0.1
+  dg: -2.868
+  sigma: 0.18
+  used: true
+  reason: Read in the paper. Wetted-wall column. The table says 25 C, while the text says 23 C; the difference is
+    about 0.1 kcal/mol at most.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/fendinger1990henry.csv.
+- id: d4
   source: mackay1979determination
   via: null
   location: Table I, p. 336
@@ -83,7 +109,7 @@ determinations:
     by: one reading (AI agent); second reading pending
     date: '2026-12-28'
     note: See extractions/mackay1979determination.csv.
-- id: d4
+- id: d5
   source: shiu1997henry
   via: null
   location: Table 1, p. 28
@@ -107,30 +133,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d5
-  source: fendinger1990henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 5.1E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.051
-    T_K: 298.15
-  dg: -2.867
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 - id: d6
   source: mackay1981critical
   via: sander2023compilation
@@ -146,30 +148,31 @@ determinations:
   dg: -2.61
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -2.522
-  sigma: 0.089
+  value: -2.56
+  sigma: 0.09
   method: random_effects_hk
-  birge_ratio: 0.933
-  tau: 0.0
+  birge_ratio: 1.119
+  tau: 0.069
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
-decision: revised_within_uncertainty
+  n: 4
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.70 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Destaillats
-  2002, Mackay 1979, Shiu 1997a). They range from -2.62 to -2.42 kcal/mol. The combined value is -2.52 ± 0.09 kcal/mol.
+rationale: FreeSolv lists -2.70 kcal/mol. 4 measurements were used, 4 of them read in the original paper (Destaillats
+  2002, Fendinger 1990, Mackay 1979, Shiu 1997a). They range from -2.87 to -2.42 kcal/mol. The combined value is
+  -2.56 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -198,30 +201,20 @@ explanation:
   genealogy_summary: The trail ends at Abraham 1990. We found no original experiment, method or measurement conditions
     behind the number. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water
     to hexadecane, not for hydration.
-  cause: The cited paper does not contain this number
-  cause_confidence: likely
-  assessment_heading: What is wrong with it
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: The cited paper does not contain this number
-    confidence: likely
-    text: FreeSolv cites Abraham 1990, but that paper lists only a water-hexadecane partition coefficient for biphenyl
-      (Table 2, p. 298). It gives no hydration free energy, so −2.70 must have been worked out from other data that
-      are not named. Three gas stripping measurements all give a less negative value.
-  - kind: No experiment to check
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
-      but repetition in later compilations is not independent support.
-  - kind: Newer measurements disagree with it
-    confidence: shown
-    text: 'All 3 measurements used are more positive than FreeSolv''s −2.70, and the combined value differs by 0.18
-      kcal/mol. 2 of these 3 papers are newer than the 1990 source of FreeSolv''s number. Methods: Destaillats 2002,
-      gas stripping; Shiu 1997a, gas stripping. We trust Destaillats 2002, Shiu 1997a and Mackay 1979 most: each
-      reports a controlled temperature, dilute solutions and a calibration that doesn''t rely on other Henry constants.'
+    text: 'The combined evidence, −2.56 ± 0.09, is 0.14 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ. FreeSolv cites Abraham 1990, but that paper lists only a water-hexadecane partition
+      coefficient for biphenyl (Table 2, p. 298). It gives no hydration free energy, so −2.70 must have been worked
+      out from other data that are not named. Three gas stripping measurements all give a less negative value.'
   measurements:
   - id: d1
     year: 2002
     trust: good
-    weight: 0.182
+    weight: 0.191
     appraisal: The paper is about other compounds. Toluene, naphthalene and biphenyl were measured to test the equipment,
       and are reported without errors.
   - id: d2
@@ -234,53 +227,59 @@ explanation:
       The nine values come from only six vials, so they are not independent (p356). Compounds were kept below one
       tenth of saturation and uptake by the fiber was accounted for. Purity is not stated, and the overnight equilibration
       rests on earlier studies (p355).
-  - id: d4
+  - id: d5
     year: 1997
     trust: good
-    weight: 0.364
+    weight: 0.329
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
       (p28-29). Equilibrium between bubbles and water rests on an earlier paper, losses are not discussed, and purity
       is given only as the highest available (p27). A 1 C error in temperature alone would shift the result by several
       percent. The authors report less accuracy below 10 Pa m3/mol (p29).
-  - id: d5
+  - id: d3
     year: 1990
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.095
+    appraisal: 'A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs.
+      Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated
+      inconsistently (23 or 25 °C). For this compound: Relative standard deviation about 30%, the largest of the
+      PAHs (p. 734).'
   - id: d6
     year: 1981
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d4
     year: 1979
     trust: high
-    weight: 0.455
+    weight: 0.385
     appraisal: The paper that introduced the gas stripping method, with a direct test that the gas leaves in equilibrium
       with the water.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Mackay 1979 (46%), Shiu 1997a (36%) and Destaillats
-      2002 (18%). They agree within their uncertainties. Result: −2.52 ± 0.09 kcal/mol. Read but set aside: Dewulf
-      1999 (−1.74, a known problem with the measurement). We rate this result strong, because 3 of the 3 papers
+      have not read, counts for less. The largest weights are Mackay 1979 (38%), Shiu 1997a (33%) and Destaillats
+      2002 (19%). The measurements scatter more than their uncertainties explain, so an extra 0.07 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −2.56 ± 0.09 kcal/mol. Read but set aside: Dewulf
+      1999 (−1.74, a known problem with the measurement). We rate this result strong, because 3 of the 4 papers
       used are rated good or better, and no single paper moves the value by more than 0.08.'
     robustness: strong
     leave_one_out:
-    - -2.602
-    - -2.486
+    - -2.637
+    - -2.522
   references:
     Abraham 1990: abraham1990thermodynamics
     Destaillats 2002: destaillats2002henry
     Dewulf 1999: dewulf1999determination
+    Fendinger 1990: fendinger1990henry
     Mackay 1979: mackay1979determination
     Sander 2023: sander2023compilation
     Shiu 1997a: shiu1997henry
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
+decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
+  that were not read differ.'

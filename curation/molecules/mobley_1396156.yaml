@@ -11,28 +11,29 @@ freesolv:
 determinations:
 - id: d1
   source: kawamoto1989parameters
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 3, p. 1995
   method: direct_partition
   tier: A
-  reported: Hscp = 2.7E+00 mol/(m3 Pa) at 298.15 K
+  reported: air/water partition coefficient 1.5e-4 at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.7
+    form: Kaw_cc
+    value: 0.00015
     T_K: 298.15
-  dg: -5.219
+    compiler_rel_sigma: 0.25
+  dg: -5.217
   sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
-    measurements, and the cause is not known.'
+  used: true
+  reason: Read in the paper. Headspace gas chromatography. No error is given and the concentration in water was
+    not measured, so 25% is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/kawamoto1989parameters.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -47,14 +48,16 @@ determinations:
     T_K: 298.15
   dg: -3.734
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d3
   source: hsdb2015substances
   via: sander2023compilation
@@ -70,15 +73,16 @@ determinations:
   dg: -3.734
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d4
   source: mackay2006handbook
   via: sander2023compilation
@@ -93,34 +97,33 @@ determinations:
     T_K: 298.15
   dg: -3.76
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -3.747
-  sigma: 0.561
-  method: random_effects_hk
-  birge_ratio: 0.046
-  tau: 0.0
+  value: -5.217
+  sigma: 0.391
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
-  - B
-  n: 2
-decision: pending_primary
+  - A
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.22 kcal/mol. 2 vapor pressure/solubility values were used, none of them read in the
-  original paper. They range from -3.76 to -3.73 kcal/mol. The combined value is -3.75 ± 0.56 kcal/mol. 1 value
-  far from the rest was set aside. FreeSolv's value is kept until an original paper is read. The unread values come
-  only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Mackay 2006), which repeat or
-  derive numbers from other work, so the original measurements have to be identified first. The values found so
-  far differ from FreeSolv by 1.47 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -5.22 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Kawamoto
+  1989). The combined value is -5.22 ± 0.39 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -138,7 +141,7 @@ explanation:
     kind: candidate
     printed: 1.50E-04 M/M
     dg: -5.22
-    basis: guthrie_database
+    basis: read
     link: same_number
     sources:
     - kawamoto1989parameters
@@ -147,19 +150,17 @@ explanation:
   genealogy_summary: FreeSolv cites Geballe 2010, the SAMPL2 overview, which collected values from the literature.
     The measurement by Kawamoto 1989 gave nearly the same number, so FreeSolv's value may go back to it. The listed
     uncertainty, 0.25, is a stated value.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020, Mackay 2006), which repeat or derive numbers from other
-      work, so the original measurements have to be identified first. The values found so far differ from FreeSolv
-      by 1.47 kcal/mol, so this one deserves priority.
+    text: The combined evidence, −5.22 ± 0.39, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+      Kawamoto 1989 may be the original source of FreeSolv's value, so it is not independent support.
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
@@ -171,36 +172,35 @@ explanation:
   - id: d4
     year: 2006
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1989
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: low
+    weight: 1.0
+    appraisal: 'A direct headspace measurement over a range of concentrations with linear plots. Only the gas was
+      analyzed, equilibrium at 1 h was not tested, losses were not checked and no uncertainties are given, which
+      matters most for sparingly soluble, sorbing compounds. For this compound: The Table 1 vapor pressure (1.3e-2
+      mmHg at 25 °C) and solubility (0.4 mg/L) quoted by the paper imply K_A near 0.5 (my calculation), against
+      1.5e-4 measured. The paper does not comment. Slow dissolution, sorption, or a wrong quoted property are all
+      possible.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Mackay 2006 (50%). They agree
-      within their uncertainties. Result: −3.75 ± 0.56 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −5.22 ± 0.39 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -3.76
-    - -3.734
+    - -5.217
+    - -5.217
   references:
-    Duchowicz 2020: duchowicz2020henry
     Geballe 2010: geballe2010sampl2
     Kawamoto 1989: kawamoto1989parameters
-    Mackay 2006: mackay2006handbook
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2

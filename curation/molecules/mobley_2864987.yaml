@@ -63,13 +63,13 @@ determinations:
   dg: -4.437
   sigma: 0.03
   used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Vapor pressure at 25 C
-    from NIST WebBook Antoine fit (Butler).
+  reason: Data table as published by NIST (ThermoML); the paper was also read. Vapor pressure at 25 C from NIST
+    WebBook Antoine fit (Butler).
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-28'
     note: See extractions/thermoml2020.csv.
 - id: d3
@@ -173,13 +173,13 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -4.4
-  sigma: 0.163
+  value: -4.406
+  sigma: 0.149
   method: random_effects_hk
-  birge_ratio: 0.141
+  birge_ratio: 0.154
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -190,7 +190,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -4.39 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
   in the original paper (Butler 1935a, Fenclova 2010, van Ruth 2001, van Ruth 2002b). They range from -4.44 to -4.32
-  kcal/mol. The combined value is -4.40 ± 0.16 kcal/mol.
+  kcal/mol. The combined value is -4.41 ± 0.15 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -260,20 +260,22 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.40 ± 0.16, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.41 ± 0.15, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Butler 1935a may be the original source of FreeSolv's value, so it is not independent
       support.
   measurements:
   - id: d2
     year: 2010
-    trust: not assessed
-    weight: 0.371
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: limited
+    weight: 0.476
+    appraisal: 'Five different techniques overlap for each alcohol, each value has a full uncertainty, and the temperature
+      range brackets 298.15 K closely. No new value was taken at 298.15 K itself (the nearest are 293.15 and 303.15
+      K), and experimental details are mostly in earlier papers. For this compound: FreeSolv draws one enantiomer;
+      the paper does not state stereochemistry (irrelevant in water).'
   - id: d5
     year: 2002
     trust: low
-    weight: 0.059
+    weight: 0.049
     appraisal: Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
@@ -288,7 +290,7 @@ explanation:
   - id: d4
     year: 2001
     trust: limited
-    weight: 0.158
+    weight: 0.132
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
@@ -304,7 +306,7 @@ explanation:
   - id: d1
     year: 1935
     trust: limited
-    weight: 0.412
+    weight: 0.344
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -315,12 +317,12 @@ explanation:
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Butler 1935a (41%), Fenclova 2010 (37%) and van Ruth
-      2001 (16%). They agree within their uncertainties. Result: −4.40 ± 0.16 kcal/mol. We rate this result provisional,
+      have not read, counts for less. The largest weights are Fenclova 2010 (48%), Butler 1935a (34%) and van Ruth
+      2001 (13%). They agree within their uncertainties. Result: −4.41 ± 0.15 kcal/mol. We rate this result provisional,
       because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -4.407
+    - -4.415
     - -4.379
   references:
     Abraham 1990: abraham1990thermodynamics
@@ -335,4 +337,4 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

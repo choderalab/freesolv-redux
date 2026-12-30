@@ -61,27 +61,28 @@ determinations:
     note: See extractions/rice1997henry.csv.
 - id: d3
   source: watanabe1993relationship
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 4, p. 205
   method: direct_partition
   tier: A
-  reported: Hscp = 9.1E-01 mol/(m3 Pa) at 298.15 K
+  reported: air/water partition coefficient 1.8e-4 (per gram of air and of water) at 25 C
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.91
+    form: Kaw_cc
+    value: 2.25858e-07
     T_K: 298.15
-  dg: -4.575
+  dg: -9.067
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
+  reason: Not used. The partition coefficient is defined per gram of air. Converted that way it is 1000 to 20,000
+    times below the Henry constants in the same paper, so the unit is probably misstated.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/watanabe1993relationship.csv.
   exclusion: pending
 consensus:
   value: -3.318
@@ -131,10 +132,13 @@ explanation:
       from the water. Purity is not given. Measured at 20 °C.
   - id: d3
     year: 1993
-    trust: not assessed
+    trust: low
     weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: 'Both phases were analyzed at 25 °C and the time to saturation was checked. The solutions seem to
+      have contained up to about 30% acetone, some exceeded the solubility, no replicates or errors are given, and
+      the unit of the ratio is doubtful, so the partition coefficients are weak as absolute values. For this compound:
+      Tested at 1-30 ppm, above its quoted solubility of 0.5 mg/L, so the water may not have been a true solution.
+      Converting Ka/w as defined gives about 2e-7 (volume basis), against about 4e-3 from the Table 1 Henry constant.'
   - id: d1
     year: 1989
     trust: not rated
@@ -145,8 +149,8 @@ explanation:
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Rice 1997a (55%) and Fendinger 1989 (45%). The measurements
       scatter more than their uncertainties explain, so an extra 0.34 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −3.32 ± 0.53 kcal/mol. We rate this result provisional, because leaving out
-      one paper moves the value by up to 0.32.'
+      uncertainty is wider. Result: −3.32 ± 0.53 kcal/mol. Read but set aside: Watanabe 1993 (−9.07, an unresolved
+      question). We rate this result provisional, because leaving out one paper moves the value by up to 0.32.'
     robustness: provisional
     leave_one_out:
     - -3.638
@@ -155,9 +159,8 @@ explanation:
     Fendinger 1989: fendinger1989comparison
     Guthrie 2009: guthrie2009blind
     Rice 1997a: rice1997henry
-    Sander 2023: sander2023compilation
     Watanabe 1993: watanabe1993relationship
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

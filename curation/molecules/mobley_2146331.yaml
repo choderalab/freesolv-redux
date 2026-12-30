@@ -137,38 +137,32 @@ determinations:
     date: '2026-12-29'
 - id: d6
   source: kim2000henry
-  via: sander2023compilation
-  location: Sander 2023 formaldehyde page, type M, note 88 (T = 295 K)
+  via: null
+  location: Table 1, p. 69
   method: other_cycle
   tier: C
-  reported: Hscp 9.9e1 mol/(m3 Pa) at 295 K
+  reported: H = 0.1 atm cm3/mol at 22 C ("hydrated formaldehyde", bag method)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 99.0
-    T_K: 295.0
+    form: Hpc_atm_m3_mol
+    value: 1.0e-07
+    T_K: 295.15
+    compiler_rel_sigma: 0.5
     hydrate:
       K_h: 2090.0
-  dg: -2.709
-  sigma: 0.411
+  dg: -2.712
+  sigma: 0.41
   used: true
-  reason: 'Effective Henry constant (free HCHO plus CH2(OH)2; Sander note 457). Equilibrium air-water partitioning
-    (abstract). Value at 295 K (Sander note 88; the Guthrie row, 0.1 atm cm3/mol at 22 C, is the same measurement).
-    Corrected with K_h at 295 K, 2.09e3: Tur''yan''s 25 C average (1.8e3) moved to 295 K with the hydration enthalpy
-    -8.4 +/- 0.5 kcal/mol that Tur''yan uses (Zavitsas 1970); Tur''yan''s own 20 C average, 2.2e3, is consistent.
-    The intrinsic value is then shifted to 298.15 K with the generic entropy (no measured slope for the intrinsic
-    constant). The K_h uncertainty is in the systematic block. Tier C: two measurements combined.'
+  reason: 'Read in the paper. An apparent constant that counts the hydrate, corrected with K_h = 2.09e3 at 22 C
+    (Tur''yan''s 25 C average moved with the hydration enthalpy -8.4 kcal/mol). Printed to one figure only, so it
+    could be anything from 0.05 to 0.15; a 50% uncertainty is used. Tier C: two measurements combined.'
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-1 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander: Kim et al. (2000), 9.9x10^1, type M, note 88 (''Value at T = 295 K'') and note 457. Guthrie:
-      0.1 atm cm3/mol (10%), KWG, 22 C, measured. That is 1e-7 atm m3/mol = 98.7 mol/(m3 Pa), the same value. The
-      OpenAlex abstract confirms equilibrium air-water partitioning that includes formaldehyde. K_h(295 K) = 1800
-      exp[8.4 kcal/mol / R (1/295 - 1/298.15)] = 2094, which matches 2.09e3. convert.py: -2.709 / 0.411 (-2.796
-      with K_h 1800).'
+    level: primary
+    by: subagent reading, value found in the text of the paper
+    date: '2026-12-29'
+    note: Kim et al. (2000), Table 1, p. 69. A second independent reading is pending.
 - id: d7
   source: abraham1990thermodynamics
   via: sander2023compilation
@@ -210,10 +204,10 @@ determinations:
   verification:
     status: unverified
 consensus:
-  value: -2.305
-  sigma: 0.183
+  value: -2.308
+  sigma: 0.182
   method: random_effects_hk
-  birge_ratio: 0.524
+  birge_ratio: 0.54
   tau: 0.0
   method_split: null
   floors_applied:
@@ -231,7 +225,7 @@ rationale: 'FreeSolv gives -2.75 +/- 0.60 kcal/mol and cites Rizzo 2006; its not
   constant (free HCHO plus the gem-diol) are each corrected to unhydrated HCHO with the measured hydration constant
   K_h = 1.8e3 at 25 C (Tur''yan 2000, an average of five recalculated dilute-solution determinations), which makes
   them tier C. The corrected values range from -2.71 to -2.19 kcal/mol, and their consensus with the shared K_h
-  uncertainty is -2.31 +/- 0.18 kcal/mol, 0.48 kcal/mol less negative than FreeSolv. FreeSolv''s 0.60 is a placeholder,
+  uncertainty is -2.31 +/- 0.18 kcal/mol, 0.44 kcal/mol less negative than FreeSolv. FreeSolv''s 0.60 is a placeholder,
   not a measured error, so it is not used to judge the difference. The K_h error is one-sided: the lower literature
   value 1.27e3 (Winkelman 2002, not read) would move every value about 0.2 kcal/mol more negative, toward FreeSolv.'
 explanation:
@@ -314,32 +308,35 @@ explanation:
   - id: d4
     year: 2015
     trust: limited
-    weight: 0.489
+    weight: 0.485
     appraisal: A direct method checked with two other aldehydes. The solutions are more concentrated than in the
       other studies, up to 1%, where formaldehyde forms chains in water.
   - id: d3
     year: 2011
     trust: good
-    weight: 0.109
+    weight: 0.108
     appraisal: 'A direct method tested by changing the gas flow and the concentration. The measurements stop at
       20 °C, so the 25 °C values are extrapolated by 5 °C. For this compound: the value counts the hydrate too.'
   - id: d5
     year: 2007
     trust: limited
-    weight: 0.097
+    weight: 0.096
     appraisal: Formaldehyde was stripped from a bubble column in triplicate at six temperatures. Equilibrium in
       the column was assumed from other studies. The result includes the hydrate, so it depends on a separate hydration
       constant.
   - id: d6
     year: 2000
-    trust: not assessed
-    weight: 0.085
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.092
+    appraisal: 'Two complementary methods were used, equilibrium was tested, and butyl cellosolve was measured by
+      both. The work was made for engineering use: no uncertainties are given for the constants, plots scatter (r2
+      down to 0.83), solvents were sometimes run as mixtures, and toluene results span a factor of two because of
+      sample losses. For this compound: Apparent constant for the hydrated solution, one significant figure, at
+      22 °C, from commercial 37% reagent. The authors state the free form is below 0.1% of the hydrated form.'
   - id: d2
     year: 1990
     trust: high
-    weight: 0.111
+    weight: 0.11
     appraisal: 'Air was bubbled through two bottles of dilute carbonyl solution at 10 to 45 C, within 0.1 C, and
       both phases were analyzed by liquid chromatography after conversion to hydrazones (p1864-1865). The result
       did not depend on the number of bottles or on flow rates of 100 to 400 mL/min, wall losses were not detectable,
@@ -352,20 +349,20 @@ explanation:
   - id: d1
     year: 1988
     trust: high
-    weight: 0.111
+    weight: 0.11
     appraisal: 'A direct method tested for equilibrium by changing liquid depth and gas flow. The constants count
       the aldehyde and its hydrate together, so formaldehyde and acetaldehyde need a hydration constant. For this
       compound: the 25 °C value has a 23% error, the largest of the volatile compounds.'
   synthesis:
     text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Liu 2015 (49%), Zhou 1990 (11%) and Betterton 1988
+      have not read, counts for less. The largest weights are Liu 2015 (48%), Zhou 1990 (11%) and Betterton 1988
       (11%). They agree within their uncertainties. Result: −2.31 ± 0.18 kcal/mol. A further 0.11 was added for
       an error shared by the measurements (hydration constant k_h). We rate this result strong, because 3 of the
       6 papers used are rated good or better, and no single paper moves the value by more than 0.08.'
     robustness: strong
     leave_one_out:
-    - -2.382
+    - -2.388
     - -2.267
   references:
     Abraham 1990: abraham1990thermodynamics
@@ -375,7 +372,6 @@ explanation:
     Liu 2015: liu2015henry
     Mash 1980: marsh1980npl
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Tur'yan 2000: turyan2000polarographic
     Winkelman 2002: winkelman2002kinetics
     Zhou 1990: zhou1990apparent
@@ -391,9 +387,9 @@ open_questions:
   K_h or intrinsic value behind -2.75; not read (paywalled).
 - How Abraham et al. (1990) derived log K(water/gas) = 2.02 (paper not read). It may itself be an effective constant
   corrected with a K_h; if so, it is not independent of the measurements here.
-- 'Kim et al. (2000) and Seyfioglu & Odabasi (2007) are 0.3-0.5 kcal/mol more negative than the other four, and
-  both are Sander-only (Kim: equilibrium partitioning, per the abstract; Seyfioglu: unusual 1600 K slope). No physical
-  reason to exclude them was found.'
+- Kim et al. (2000) and Seyfioglu & Odabasi (2007) are 0.3-0.5 kcal/mol more negative than the other four, (Kim
+  is printed to one figure only; Seyfioglu has an unusual 1600 K slope). No physical reason to exclude them was
+  found.
 - 'Zhou & Mopper (1990): confirm that the 25 C row used in d2 is the freshwater value.'
 - Liu et al. (2015) measured apparent constants at 0.01-1% (w/w); whether Sander's 298 K value is the dilute limit
   was not checked.

@@ -11,26 +11,30 @@ freesolv:
 determinations:
 - id: d1
   source: lee2013laboratory
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 498
   method: direct_partition
   tier: A
-  reported: Hscp = 2.9E-01 mol/(m3 Pa) at 298.15 K, temperature slope 5100 K
+  reported: H = 29.0 +/- 0.82 M/atm at 298 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.29
-    T_K: 298.15
-  dg: -3.897
-  sigma: 0.15
+    form: Hcp_M_atm
+    value: 29.0
+    T_K: 298.0
+    rel_sigma: 0.0283
+    compiler_rel_sigma: 0.15
+  dg: -3.887
+  sigma: 0.089
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Bubble column, a teaching experiment. The gas flow may not have been corrected to the
+    temperature of the column, which would make the value about 9% low, so 15% is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/lee2013laboratory.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -45,14 +49,16 @@ determinations:
     T_K: 298.15
   dg: -3.647
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d3
   source: hsdb2015substances
   via: sander2023compilation
@@ -68,15 +74,16 @@ determinations:
   dg: -3.647
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d4
   source: mackay2006handbook
   via: sander2023compilation
@@ -92,15 +99,16 @@ determinations:
   dg: -3.647
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d5
   source: schuurmann2000prediction
   via: sander2023compilation
@@ -122,7 +130,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 - id: d6
   source: mackay1995illustrated
   via: sander2023compilation
@@ -138,20 +146,21 @@ determinations:
   dg: -3.647
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Geometric mean
-    of several entries from the same paper. Same number as another entry, so taken to be the same data.
-  duplicate_of: d2
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Geometric mean
+    of several entries from the same paper. Not used: this is a database, handbook or review that lists or calculates
+    constants from other work, and a paper with a measurement was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -3.881
-  sigma: 0.319
+  value: -3.918
+  sigma: 0.363
   method: random_effects_hk
-  birge_ratio: 0.533
+  birge_ratio: 0.421
   tau: 0.0
   method_split: null
   floors_applied:
@@ -159,12 +168,12 @@ consensus:
   tiers:
   - A
   - B
-  n: 3
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -4.10 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
-  read in the original paper. They range from -4.07 to -3.65 kcal/mol. The combined value is -3.88 ± 0.32 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Lee 2013.'
+rationale: FreeSolv lists -4.10 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
+  in the original paper (Lee 2013). They range from -4.07 to -3.89 kcal/mol. The combined value is -3.92 ± 0.36
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -191,16 +200,17 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Abraham 1990 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Lee 2013.'
+    text: 'The combined evidence, −3.92 ± 0.36, is 0.18 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.217
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
@@ -211,10 +221,13 @@ explanation:
       conditions are unchecked.
   - id: d1
     year: 2013
-    trust: not assessed
-    weight: 0.565
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.833
+    appraisal: 'An undergraduate teaching experiment by gas stripping, with replicates but no stated purity, concentrations,
+      temperature control or test that bubbles reached equilibrium. The toluene values do not fall smoothly with
+      temperature (0.24 at 288 K, 0.23 at 293 K), so the real uncertainty is much larger than the printed standard
+      deviations. For this compound: 80 mL water and 700-1600 SCCM: a shallow, fast-stripped column, where incomplete
+      equilibrium is most likely.'
   - id: d4
     year: 2006
     trust: not assessed
@@ -224,7 +237,7 @@ explanation:
   - id: d5
     year: 2000
     trust: not assessed
-    weight: 0.217
+    weight: 0.167
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
@@ -234,28 +247,28 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Lee 2013 (56%), Duchowicz 2020 (22%) and Schuurmann
-      2000 (22%). They agree within their uncertainties. Result: −3.88 ± 0.32 kcal/mol. A further 0.20 was added
-      for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Lee 2013 (83%) and Schuurmann 2000 (17%). They agree
+      within their uncertainties. Result: −3.92 ± 0.36 kcal/mol. A further 0.20 was added for an error shared by
+      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
+      of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -3.946
-    - -3.828
+    - -4.073
+    - -3.887
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Duchowicz 2020: duchowicz2020henry
     Lee 2013: lee2013laboratory
     Sander 2023: sander2023compilation
     Schuurmann 2000: schuurmann2000prediction
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

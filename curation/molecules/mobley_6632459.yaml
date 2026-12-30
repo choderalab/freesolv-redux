@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: buttery1965water
+  via: null
+  location: Table I, p. 692
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 54e-4 +/- 7e-4 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0054
+    T_K: 298.15
+    rel_sigma: 0.1296
+  dg: -3.094
+  sigma: 0.077
+  used: false
+  reason: Not used without a hydration constant. Headspace of a 5 ppm solution. The value counts the hydrate as
+    dissolved aldehyde.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/buttery1965water.csv.
+  exclusion: pending
+- id: d2
   source: buttery1969food
   via: null
   location: Table I, p. 387
@@ -34,7 +60,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/buttery1969food.csv.
   exclusion: pending
-- id: d2
+- id: d3
   source: ji2007internal
   via: null
   location: Table 2, p. 234
@@ -61,7 +87,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ji2007internal.csv.
   exclusion: pending
-- id: d3
+- id: d4
   source: kim2014recent
   via: null
   location: Table 3, p. 84
@@ -88,7 +114,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/kim2014recent.csv.
   exclusion: pending
-- id: d4
+- id: d5
   source: richon1985infinite
   via: null
   location: Table VI, p. 1163
@@ -114,7 +140,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/richon1985infinite.csv.
   exclusion: pending
-- id: d5
+- id: d6
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -140,7 +166,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
   exclusion: pending
-- id: d6
+- id: d7
   source: liu2015henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -161,8 +187,8 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d7
+    date: '2026-12-30'
+- id: d8
   source: mazza1980relative
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -183,48 +209,26 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-- id: d8
-  source: buttery1965water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 7.5E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.075
-    T_K: 298.15
-  dg: -3.096
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 consensus:
-  value: -3.297
-  sigma: 0.191
+  value: -3.398
+  sigma: 0.325
   method: random_effects_hk
-  birge_ratio: 0.704
+  birge_ratio: 0.136
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
+  n: 2
 decision: pending_primary
 flags:
 - hydrates
-rationale: 'FreeSolv lists -3.43 kcal/mol with a placeholder uncertainty. 3 measurements were used, none of them
-  read in the original paper. They range from -3.42 to -3.10 kcal/mol. The combined value is -3.30 ± 0.19 kcal/mol.
+rationale: 'FreeSolv lists -3.43 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
+  read in the original paper. They range from -3.42 to -3.37 kcal/mol. The combined value is -3.40 ± 0.33 kcal/mol.
   This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule
-  FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next: Buttery 1965,
-  Liu 2015, Mazza 1980.'
+  FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next: Liu 2015,
+  Mazza 1980.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -306,15 +310,15 @@ explanation:
     confidence: shown
     text: 'This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the
       molecule FreeSolv describes. FreeSolv''s value is kept until an original paper is read. Papers to read next:
-      Buttery 1965, Liu 2015, Mazza 1980.'
+      Liu 2015, Mazza 1980.'
   measurements:
-  - id: d6
+  - id: d7
     year: 2015
     trust: not assessed
-    weight: 0.333
+    weight: 0.5
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d4
     year: 2014
     trust: good
     weight: null
@@ -324,7 +328,7 @@ explanation:
       of the four vials (p79-83). Against this, the equilibration time rests on a test that is not shown, all compounds
       were present together at up to about 118 mg/L each, and bath tolerance and exact purities are missing. The
       authors chose the better phase for each group by its repeatability.
-  - id: d2
+  - id: d3
     year: 2007
     trust: good
     weight: null
@@ -335,7 +339,7 @@ explanation:
       five vials and a measurement at 25 C itself support the number. The limits are that any error in the butyronitrile
       value passes straight to the result, and that the 30 min equilibration time and the bath tolerance were not
       documented by a test.
-  - id: d5
+  - id: d6
     year: 1990
     trust: high
     weight: null
@@ -345,18 +349,18 @@ explanation:
       and recovery from the gas was above 98% (p1865-1866). Values average at least four runs with 5 to 10% scatter
       (p1867), and pH 4 to 8 made no difference (p1866). Purity is not stated. The coefficients are apparent: they
       count the hydrated form together with the free aldehyde (p1865).'
-  - id: d4
+  - id: d5
     year: 1985
     trust: not rated
     weight: null
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d7
+  - id: d8
     year: 1980
     trust: not assessed
-    weight: 0.333
+    weight: 0.5
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d1
+  - id: d2
     year: 1969
     trust: good
     weight: null
@@ -366,24 +370,26 @@ explanation:
       (p386-387). Adsorption was examined, and the ratio did not change with concentration for hexanal and 2-heptanone
       up to saturation (p387-389). Equilibration was at least 30 min without a time course, and neither the final
       purity nor the bath tolerance is given (p385-386).
-  - id: d8
+  - id: d1
     year: 1965
-    trust: not assessed
-    weight: 0.333
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: null
+    appraisal: 'A direct and calibration-free measurement at high dilution with purified compounds and at least
+      five replicates. Equilibration was only 15 min, the bottle was squeezed to sample, and adsorption was tested
+      for only propanal and hexanal, which leaves the less volatile and more hydrophobic octanal and nonanal least
+      secure. For this compound: Partly hydrated in water; the paper measures total aldehyde.'
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Liu 2015 (33%), Mazza 1980 (33%) and Buttery 1965
-      (33%). They agree within their uncertainties. Result: −3.30 ± 0.19 kcal/mol. Read but set aside: Buttery 1969
-      (−3.44, an unresolved question); Ji 2007 (−3.41, an unresolved question); Kim 2014 (−3.21, an unresolved question);
-      Richon 1985 (−3.15, an unresolved question); Zhou 1990 (−3.38, an unresolved question). We rate this result
-      provisional, because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Liu 2015 (50%) and Mazza 1980 (50%). They agree within
+      their uncertainties. Result: −3.40 ± 0.33 kcal/mol. Read but set aside: Buttery 1965 (−3.09, an unresolved
+      question); Buttery 1969 (−3.44, an unresolved question); Ji 2007 (−3.41, an unresolved question); Kim 2014
+      (−3.21, an unresolved question); Richon 1985 (−3.15, an unresolved question). We rate this result provisional,
+      because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -3.398
-    - -3.235
+    - -3.422
+    - -3.374
   references:
     Abraham 1990: abraham1990thermodynamics
     Buttery 1965: buttery1965water
@@ -395,9 +401,8 @@ explanation:
     Richon 1985: richon1985infinite
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-    Zhou 1990: zhou1990apparent
 open_questions:
 - Literature values probably include the hydrate. A sourced hydration constant is needed to correct them.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

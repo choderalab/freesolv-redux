@@ -84,6 +84,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
 - id: d4
+  source: ramachandran1996water
+  via: null
+  location: Table 1, p. 1060
+  method: direct_partition
+  tier: A
+  reported: H = 0.0030 +/- 0.0018 at 25.0 C (gas over water)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.003
+    T_K: 298.15
+    rel_sigma: 0.6
+  dg: -3.442
+  sigma: 0.355
+  used: true
+  reason: Read in the paper. Headspace gas chromatography at four phase ratios, a teaching experiment.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/ramachandran1996water.csv.
+- id: d5
   source: ji2007internal
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -98,56 +122,32 @@ determinations:
   dg: -3.855
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
-- id: d5
-  source: ramachandran1996water
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.13
-    T_K: 298.15
-  dg: -3.422
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -3.505
-  sigma: 0.136
+  value: -3.501
+  sigma: 0.119
   method: random_effects_hk
-  birge_ratio: 0.433
+  birge_ratio: 0.365
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - C
-  n: 3
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.64 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Butler 1935b, Hawthorne 1985, Li 1993a). They range from -3.66 to -3.48 kcal/mol. The combined
-  value is -3.50 ± 0.14 kcal/mol.
+rationale: FreeSolv lists -3.64 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Butler 1935b, Hawthorne 1985, Li 1993a, Ramachandran 1996). They range from -3.66 to -3.44
+  kcal/mol. The combined value is -3.50 ± 0.12 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -227,27 +227,26 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −3.50 ± 0.14, is 0.14 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −3.50 ± 0.12, is 0.14 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
       were not read differ. Butler 1935b may be the original source of FreeSolv''s value, so it is not independent
       support.'
   measurements:
-  - id: d4
+  - id: d5
     year: 2007
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d5
+  - id: d4
     year: 1996
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.066
+    appraisal: A student experiment. The precision is poor for the least and the most soluble compounds.
   - id: d3
     year: 1993
     trust: good
-    weight: 0.065
+    weight: 0.06
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -257,7 +256,7 @@ explanation:
   - id: d2
     year: 1985
     trust: good
-    weight: 0.842
+    weight: 0.786
     appraisal: Air was bubbled through a 28 cm column of distilled water held at 25 +/- 0.1 C, and the constant
       came from how fast the compound disappeared from the water, so no literature value is needed. Two air flows
       gave nearly the same result, which supports equilibrium between the bubbles and the water. Each slope used
@@ -267,7 +266,7 @@ explanation:
   - id: d1
     year: 1935
     trust: low
-    weight: 0.094
+    weight: 0.087
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
@@ -275,27 +274,28 @@ explanation:
       ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hawthorne 1985 (84%), Butler 1935b (9%) and Li 1993a
-      (6%). They agree within their uncertainties. Result: −3.50 ± 0.14 kcal/mol. We rate this result moderate,
-      because 2 of the 3 papers used are rated good or better, and leaving out one paper moves the value by up to
-      0.15.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Hawthorne 1985 (79%), Butler 1935b (9%) and Ramachandran
+      1996 (7%). They agree within their uncertainties. Result: −3.50 ± 0.12 kcal/mol. We rate this result strong,
+      because 2 of the 4 papers used are rated good or better, and no single paper moves the value by more than
+      0.08.'
+    robustness: strong
     leave_one_out:
-    - -3.65
-    - -3.491
+    - -3.586
+    - -3.487
   references:
     Abraham 1990: abraham1990thermodynamics
     Butler 1935b: butler1935solubility
     Hawthorne 1985: hawthorne1985organic
     Hine 1975: hine1975structural
     Li 1993a: li1993measurement
+    Ramachandran 1996: ramachandran1996water
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
   that were not read differ.'

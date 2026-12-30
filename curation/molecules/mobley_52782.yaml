@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: fischer1998prediction
+  via: null
+  location: Table 3, p. 772
+  method: other_cycle
+  tier: E
+  reported: vapor pressure 196 Pa and solubility 154 mol/m3 at 298 K, both estimated
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 1.27273
+    T_K: 298.0
+  dg: -4.485
+  sigma: 0.6
+  used: false
+  reason: 'Not used: an estimate, not a measurement. Both numbers were worked out from chromatographic retention
+    times by comparison with other compounds. No partitioning, solubility or vapor pressure was measured.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/fischer1998prediction.csv.
+  exclusion: estimate
+- id: d2
   source: kames1992alkyl
   via: null
   location: Table IV, p. 92
@@ -37,30 +62,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/kames1992alkyl.csv.
-- id: d2
-  source: fischer1998prediction
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 7.8E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.78
-    T_K: 298.15
-  dg: -4.483
-  sigma: 0.4
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
-    measurements, and the cause is not known.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 consensus:
   value: -5.507
   sigma: 0.15
@@ -76,7 +77,7 @@ consensus:
 decision: revised_within_uncertainty
 flags: []
 rationale: FreeSolv lists -5.73 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Kames 1992).
-  The combined value is -5.51 ± 0.15 kcal/mol. 1 value far from the rest was set aside.
+  The combined value is -5.51 ± 0.15 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -129,12 +130,6 @@ explanation:
       repeat measurements and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d2
-    year: 1998
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d1
     year: 1992
     trust: good
     weight: 1.0
@@ -152,8 +147,7 @@ explanation:
   references:
     Guthrie 2009: guthrie2009blind
     Kames 1992: kames1992alkyl
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

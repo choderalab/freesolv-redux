@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: cabani1971thermodynamic
+  via: null
+  location: Table 2, p. 1944
+  method: direct_partition
+  tier: A
+  reported: dG = 1151 +/- 12 cal/mol at 25 C, from 1 atm gas to mole fraction 1
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 6.97733
+    T_K: 298.15
+    rel_sigma: 0.0203
+  dg: -3.121
+  sigma: 0.012
+  used: true
+  reason: Read in the paper. From the vapor pressure over dilute solutions, extrapolated to infinite dilution. The
+    printed free energy uses other standard states, so it was changed back to a pressure and then converted.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/cabani1971thermodynamic.csv.
+- id: d2
   source: ondo2007temperature
   via: null
   location: Tables 2 and 6, pp. 125 and 127
@@ -35,73 +60,22 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ondo2007temperature.csv.
-- id: d2
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.1
-    T_K: 298.15
-  dg: -3.266
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: superseded
-- id: d3
-  source: mackay1993illustrated
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.1
-    T_K: 298.15
-  dg: -3.266
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: superseded
 consensus:
-  value: -3.155
-  sigma: 0.25
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -3.138
+  sigma: 0.145
+  method: random_effects_hk
+  birge_ratio: 0.215
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - single_determination
-  - systematic
+  floors_applied: []
   tiers:
   - A
-  n: 1
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.12 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
-  in the original paper (Ondo 2007). The combined value is -3.15 ± 0.25 kcal/mol.
+rationale: FreeSolv lists -3.12 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Cabani 1971b, Ondo 2007). They range from -3.15 to -3.12 kcal/mol. The combined value is
+  -3.14 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -167,29 +141,28 @@ explanation:
   - work: Cabani, Conti and Lepori
     year: 1971
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -3.12 kcal/mol as we converted it
+    dg: -3.12
+    basis: read
     link: documented
     sources:
     - cabani1971thermodynamic
-    note: Not read for this compound
-    not_obtained: The Royal Society of Chemistry's sign-in does not list MSK
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Cabani 1971b, which we tried to get and could not, so this step has low
-    confidence. We can't check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
+    note: Table 2, p. 1944
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Cabani 1971b. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −3.15 ± 0.25, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes.
+    text: The combined evidence, −3.14 ± 0.14, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Cabani 1971b may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2007
     trust: good
-    weight: 1.0
+    weight: 0.5
     appraisal: 'An inert gas was bubbled through a very dilute ether solution and the fall in ether concentration
       was followed by gas chromatography, at ten temperatures from 0 to 55 C including 25 C. The result is absolute:
       no reference compound was needed, the ether was 99.7% pure, the water was purified, and the gas was presaturated
@@ -197,38 +170,31 @@ explanation:
       equilibrium are not given here. The tabulated 5405 kPa is a fit that also includes 35 literature points and
       calorimetry, so it is not fully independent of those earlier papers; the authors say the fit rests mainly
       on their own data and two other stripping studies.'
-  - id: d2
-    year: 2006
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
-    year: 1993
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+  - id: d1
+    year: 1971
+    trust: good
+    weight: 0.5
+    appraisal: 'The same direct and well-tested static method as in Part 1 was used at real dilution, with pure
+      samples, analysis after each reading and stated errors. The solute pressure is obtained by subtracting that
+      of water, individual readings are not given, and the 2,5-dimethyltetrahydrofuran sample was an isomer mixture
+      of unknown composition. For this compound: dHh = -11682 ± 16 cal/mol.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −3.15 ± 0.25 kcal/mol. The uncertainty was
-      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
-    robustness: provisional
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Ondo 2007 (50%) and Cabani 1971b (50%). They agree
+      within their uncertainties. Result: −3.14 ± 0.14 kcal/mol. We rate this result strong, because 2 of the 2
+      papers used are rated good or better, and no single paper moves the value by more than 0.02.'
+    robustness: strong
     leave_one_out:
     - -3.155
-    - -3.155
+    - -3.121
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1971b: cabani1971thermodynamic
     Cabani 1981: cabani1981group
     Ondo 2007: ondo2007temperature
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+  date: '2026-12-30'

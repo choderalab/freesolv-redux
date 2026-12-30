@@ -11,26 +11,29 @@ freesolv:
 determinations:
 - id: d1
   source: dohanyosova2004aqueous
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.7E-05 mol/(m3 Pa) at 298.15 K, temperature slope 4600 K
+  via: null
+  location: Table 2, p. 2808; Table 6, p. 2812
+  method: vp_solubility
+  tier: B
+  reported: Henry constant 2010 MPa at 298.15 K, from a measured solubility and a published vapor pressure
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.7e-05
+    form: Hpx_atm
+    value: 19837.2
     T_K: 298.15
-  dg: 1.602
-  sigma: 0.15
+    rel_sigma: 0.1
+  dg: 1.591
+  sigma: 0.059
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. The cis isomer, as drawn in FreeSolv. The solubility was measured by saturating water
+    in a generator column.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/dohanyosova2004aqueous.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -45,14 +48,16 @@ determinations:
     T_K: 298.15
   dg: 1.581
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d3
   source: abraham2007prediction
   via: sander2023compilation
@@ -75,7 +80,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 - id: d4
   source: mackay2006handbook
@@ -92,15 +97,16 @@ determinations:
   dg: 1.581
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d5
   source: meylan1991contribution
   via: sander2023compilation
@@ -115,16 +121,14 @@ determinations:
     T_K: 298.15
   dg: 1.581
   sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    date: '2026-12-30'
 - id: d6
   source: eastcott1988environmentally
   via: sander2023compilation
@@ -140,15 +144,16 @@ determinations:
   dg: 1.581
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d7
   source: hine1975structural
   via: sander2023compilation
@@ -166,32 +171,30 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d2
+  duplicate_of: d5
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: duplicate
 consensus:
-  value: 1.596
-  sigma: 0.439
+  value: 1.59
+  sigma: 0.281
   method: random_effects_hk
-  birge_ratio: 0.044
+  birge_ratio: 0.024
   tau: 0.0
   method_split: null
   floors_applied:
   - systematic
   tiers:
-  - A
   - B
   n: 2
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists 1.58 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from 1.58 to 1.60 kcal/mol. The combined value is 1.60 ± 0.44 kcal/mol.
-  1 value far from the rest was set aside. FreeSolv''s value is kept until an original paper is read. Papers to
-  read next: Dohanyosova 2004. The values found so far agree with FreeSolv within 0.2 kcal/mol.'
+rationale: FreeSolv lists 1.58 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
+  used, 1 of them read in the original paper (Dohanyosova 2004). They range from 1.58 to 1.59 kcal/mol. The combined
+  value is 1.59 ± 0.28 kcal/mol. 1 value far from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -229,17 +232,18 @@ explanation:
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
     for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Dohanyosova 2004. The
-      values found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: The combined evidence, 1.59 ± 0.28, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only
+      its uncertainty changes. Dohanyosova 2004 may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.278
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
@@ -256,14 +260,18 @@ explanation:
       conditions are unchecked.
   - id: d1
     year: 2004
-    trust: not assessed
-    weight: 0.722
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.929
+    appraisal: 'The solubilities are own raw data with several replicates at nine temperatures around 298 K, a purity
+      of about 99% and good temperature control. The air-water numbers also depend on a literature vapor pressure
+      extrapolated downward from about 320 K, and completeness of trapping was not demonstrated in the paper. For
+      this compound: FreeSolv SMILES C[C@@H]1CCCC[C@@H]1C is the (1R,2S), that is cis, isomer, so only the cis rows
+      were entered. The paper also measured the trans isomer: at 298.15 K x = 0.759e-6, S_w 4.72 g/m3, p 2580 Pa,
+      K_H 3400 MPa, K_aw 24.8, hydration energy 25.87 kJ/mol (Tables 2 and 4).'
   - id: d5
     year: 1991
     trust: not assessed
-    weight: null
+    weight: 0.071
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
@@ -281,25 +289,25 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Dohanyosova 2004 (72%) and Duchowicz 2020 (28%). They
-      agree within their uncertainties. Result: 1.60 ± 0.44 kcal/mol. A further 0.20 was added for an error shared
-      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Dohanyosova 2004 (93%) and Meylan 1991 (7%). They
+      agree within their uncertainties. Result: 1.59 ± 0.28 kcal/mol. A further 0.20 was added for an error shared
+      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
+      one of the papers used was read.'
     robustness: provisional
     leave_one_out:
     - 1.581
-    - 1.602
+    - 1.591
   references:
     Abraham 1990: abraham1990thermodynamics
     Dohanyosova 2004: dohanyosova2004aqueous
-    Duchowicz 2020: duchowicz2020henry
     Hine 1975: hine1975structural
+    Meylan 1991: meylan1991contribution
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2

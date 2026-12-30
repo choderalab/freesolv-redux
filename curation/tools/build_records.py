@@ -162,6 +162,9 @@ def sander_entry(V, skel, mol, mid):
     return None, None
 
 
+RATING = {r["key"]: r["rating"] for r in csv.DictReader(open(Path(__file__).resolve().parents[1] / "source_quality.csv", newline=""))}
+
+
 def trusted(d):
     """A direct measurement or better-understood route, read in its paper, without a known method bias."""
     return d["verification"]["level"] in READ and d["source"] not in CALIBRATED
@@ -251,7 +254,7 @@ def main(folder: str) -> None:
 
         for r in read.get(mid, []):
             use = r["use"]
-            reason = {"y": "Data table read as published by NIST (ThermoML); the paper itself was not read." if r["location"].startswith("ThermoML") else "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
+            reason = {"y": ("Data table as published by NIST (ThermoML); the paper was also read." if r["source"] in full else "Data table read as published by NIST (ThermoML); the paper itself was not read.") if r["location"].startswith("ThermoML") else "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
                       "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "estimate": "Not used: an estimate, not a measurement.", "pending": "Not used."}[use]
             tml = r["location"].startswith("ThermoML")
             gut = r["source"] == "guthriesolv"
@@ -426,6 +429,8 @@ def main(folder: str) -> None:
                 own_read = [d for d in used_now if d["verification"]["level"] in READ]
                 if own_read and all("a 30% floor is used" in d["reason"] for d in own_read):
                     unsupported = "the only measurement read lies outside the range that its own authors call precise"
+                elif len(own_read) == 1 and RATING.get(own_read[0]["source"]) == "4":
+                    unsupported = "a change would rest on one measurement whose method has the lowest trust rating"
                 elif len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):
                     unsupported = "a change would rest on one indirect measurement"
                 elif own * delta <= 0 or abs(own) <= 0.1 or (statistics.median(pv) - fsv) * math.copysign(1, delta) <= 0.1:

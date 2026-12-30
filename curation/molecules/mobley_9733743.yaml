@@ -35,6 +35,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/altschuh1999henry.csv.
 - id: d2
+  source: amoore1978partition
+  via: null
+  location: Table VI, p. 68
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 8.9e-4 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00089
+    T_K: 298.15
+    compiler_rel_sigma: 0.15
+  dg: -4.162
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Gas stream and titration. No error is given, so 15% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/amoore1978partition.csv.
+- id: d3
   source: butler1935solubility
   via: null
   location: p. 953
@@ -58,7 +82,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/butler1935solubility.csv.
-- id: d3
+- id: d4
   source: christie1967activity
   via: null
   location: Tables III-V, p. 13
@@ -84,7 +108,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/christie1967activity.csv.
-- id: d4
+- id: d5
   source: rytting1978thermodynamic
   via: null
   location: Table I, p. 616
@@ -110,22 +134,22 @@ determinations:
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
 consensus:
-  value: -4.287
-  sigma: 0.134
+  value: -4.26
+  sigma: 0.113
   method: random_effects_hk
-  birge_ratio: 0.196
+  birge_ratio: 0.311
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 4
+  n: 5
 decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -4.24 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
-  in the original paper (Altschuh 1999, Butler 1935b, Christie 1967, Rytting 1978). They range from -4.38 to -4.24
-  kcal/mol. The combined value is -4.29 ± 0.13 kcal/mol.
+rationale: FreeSolv lists -4.24 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
+  in the original paper (Altschuh 1999, Amoore 1978, Butler 1935b, Christie 1967, Rytting 1978). They range from
+  -4.38 to -4.16 kcal/mol. The combined value is -4.26 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -187,44 +211,51 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.29 ± 0.13, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.26 ± 0.11, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Rytting 1978 may be the original source of FreeSolv's value, so it is not independent
       support.
   measurements:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.113
+    weight: 0.089
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
       (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
-  - id: d4
+  - id: d2
     year: 1978
     trust: limited
-    weight: 0.277
+    weight: 0.217
+    appraisal: The flow method was tested for saturation, absorption and spray carry-over, and the pH was set so
+      that the neutral form was measured. No errors or replicates are reported, temperature was held only to 24-26
+      °C, the amine solutions were near 1% by weight, and few details are given for the GC measurements.
+  - id: d5
+    year: 1978
+    trust: limited
+    weight: 0.217
     appraisal: 'Alcohols and amines in dilute water were equilibrated in stoppered vials at 25 +/- 0.05 C and the
       vapor was analyzed by gas chromatography (p615-616). Purity was at least 99.5%, and the amines were kept neutral
       with 0.01 N sodium hydroxide. No scatter, number of repeats or vapor calibration is given, and the data behind
       the equilibration time are not shown (p616), so the error of the values cannot be judged from the paper. The
       alkane values are not measurements: they combine McAuliffe''s solubilities with literature vapor pressures
       (p616-617).'
-  - id: d3
+  - id: d4
     year: 1967
     trust: good
-    weight: 0.499
+    weight: 0.391
     appraisal: Air was bubbled through amine solutions at 25 +/- 0.05 C and the amine carried over was absorbed
       in acid and analyzed chemically (p11-12). The result did not depend on the bubbling rate, the solutions were
       dilute (mole fraction 1e-3 to 1e-4), and the pH was measured so that only the un-ionized amine is counted
       (p12-13). The maximum error of the chemical analysis is 2.8% for primary and 5.5% for tertiary amines, but
       the number of repeats is not given (p11). The ionization correction relies on literature pKa values, and the
       longest amines were obtained from solubility rather than bubbling (p12-13).
-  - id: d2
+  - id: d3
     year: 1935
     trust: low
-    weight: 0.111
+    weight: 0.087
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
@@ -232,21 +263,22 @@ explanation:
       ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Christie 1967 (50%), Rytting 1978 (28%) and Altschuh
-      1999 (11%). They agree within their uncertainties. Result: −4.29 ± 0.13 kcal/mol. We rate this result moderate,
-      because 1 of the 4 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.02.'
+      have not read, counts for less. The largest weights are Christie 1967 (39%), Amoore 1978 (22%) and Rytting
+      1978 (22%). They agree within their uncertainties. Result: −4.26 ± 0.11 kcal/mol. We rate this result moderate,
+      because 1 of the 5 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.03.'
     robustness: moderate
     leave_one_out:
-    - -4.304
-    - -4.276
+    - -4.287
+    - -4.239
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
     Altschuh 1999: altschuh1999henry
+    Amoore 1978: amoore1978partition
     Butler 1935b: butler1935solubility
     Christie 1967: christie1967activity
     Rizzo 2006: rizzo2006estimation
@@ -256,4 +288,4 @@ open_questions:
   accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

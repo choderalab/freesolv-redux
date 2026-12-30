@@ -91,6 +91,30 @@ determinations:
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
 - id: d4
+  source: jayasinghe1992henry
+  via: null
+  location: Table III, p. 2278
+  method: direct_partition
+  tier: A
+  reported: log H = -4.09 +/- 0.04 at 298 K (gas over water)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 8.12831e-05
+    T_K: 298.0
+    rel_sigma: 0.092
+  dg: -5.577
+  sigma: 0.054
+  used: true
+  reason: Read in the paper. Flow method at three concentrations.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/jayasinghe1992henry.csv.
+- id: d5
   source: heal1995accommodation
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -107,37 +131,15 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 283 K according to Sander''s
-    web page; corrected with the median of 2 listed temperature slopes (6650 K). Set aside: it lies far from the
-    other measurements, and the cause is not known.'
+    web page; corrected with the median of 2 listed temperature slopes (6650 K). Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
-- id: d5
-  source: jayasinghe1992henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 5.0E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 5.0
-    T_K: 298.15
-  dg: -5.584
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
 - id: d6
   source: dallos1983liquid
   via: sander2023compilation
@@ -161,13 +163,13 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -5.53
-  sigma: 0.163
+  value: -5.555
+  sigma: 0.11
   method: random_effects_hk
-  birge_ratio: 0.25
+  birge_ratio: 0.286
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -177,9 +179,9 @@ consensus:
   n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 4 measurements were used, 3 of them read
-  in the original paper (Altschuh 1999, Bernauer 2006, Chao 2017). They range from -5.60 to -5.46 kcal/mol. The
-  combined value is -5.53 ± 0.16 kcal/mol. 1 value far from the rest was set aside.
+rationale: FreeSolv lists -5.49 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Altschuh 1999, Bernauer 2006, Chao 2017, Jayasinghe 1992). They range from -5.60 to -5.46
+  kcal/mol. The combined value is -5.55 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -220,13 +222,13 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −5.53 ± 0.16, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −5.55 ± 0.11, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d3
     year: 2017
     trust: limited
-    weight: 0.168
+    weight: 0.077
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -236,31 +238,33 @@ explanation:
   - id: d2
     year: 2006
     trust: not assessed
-    weight: 0.369
+    weight: 0.169
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.168
+    weight: 0.077
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
       (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
-  - id: d4
+  - id: d5
     year: 1995
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d5
+  - id: d4
     year: 1992
-    trust: not assessed
-    weight: 0.295
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.677
+    appraisal: 'A direct dynamic method with controlled pH, checks of equilibrium and depletion, and no dependence
+      on concentration. The equilibrium tests are only described in a thesis, and the uncertainty is one pooled
+      estimate (0.04 log unit, about 0.05 kcal/mol). For this compound: Pure-water value was measured directly (three
+      concentrations), then also fitted; all agree within 0.02 log unit.'
   - id: d6
     year: 1983
     trust: not assessed
@@ -270,12 +274,13 @@ explanation:
   synthesis:
     text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bernauer 2006 (37%), Jayasinghe 1992 (30%) and Chao
-      2017 (17%). They agree within their uncertainties. Result: −5.53 ± 0.16 kcal/mol. We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Jayasinghe 1992 (68%), Bernauer 2006 (17%) and Chao
+      2017 (8%). They agree within their uncertainties. Result: −5.55 ± 0.11 kcal/mol. We rate this result moderate,
+      because 1 of the 4 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.05.'
+    robustness: moderate
     leave_one_out:
-    - -5.568
+    - -5.573
     - -5.507
   references:
     Abraham 1990: abraham1990thermodynamics
@@ -293,4 +298,4 @@ open_questions:
   accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: amoore1978partition
+  via: null
+  location: Table VII, p. 68
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 0.000034 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 3.4e-05
+    T_K: 298.15
+    compiler_rel_sigma: 0.15
+  dg: -6.096
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Gas stream and titration. No error is given, so 15% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/amoore1978partition.csv.
+- id: d2
   source: khan1995solubilities
   via: null
   location: Table I, p. 289
@@ -34,7 +58,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/khan1995solubilities.csv.
-- id: d2
+- id: d3
   source: kim2016simple
   via: null
   location: Table 2, p. 782
@@ -60,7 +84,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/kim2016simple.csv.
-- id: d3
+- id: d4
   source: vonhartungen2004proton
   via: null
   location: Table 2, p. 247
@@ -87,47 +111,23 @@ determinations:
     date: '2026-12-28'
     note: See extractions/vonhartungen2004proton.csv.
   exclusion: physical
-- id: d4
-  source: amoore1978partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.2E+01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 12.0
-    T_K: 298.15
-  dg: -6.103
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: pending
 consensus:
-  value: -6.291
-  sigma: 0.439
+  value: -6.209
+  sigma: 0.193
   method: random_effects_hk
-  birge_ratio: 1.878
-  tau: 0.29
+  birge_ratio: 1.353
+  tau: 0.165
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.09 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Khan 1995, Kim 2016). They range from -6.58 to -6.09 kcal/mol. The combined value is -6.29
-  ± 0.44 kcal/mol.
+rationale: FreeSolv lists -6.09 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Amoore 1978, Khan 1995, Kim 2016). They range from -6.58 to -6.09 kcal/mol. The combined
+  value is -6.21 ± 0.19 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -173,32 +173,33 @@ explanation:
   - work: Amoore and Buttery
     year: 1978
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -6.10 kcal/mol as we converted it
+    dg: -6.1
+    basis: read
     link: documented
     sources:
     - amoore1978partition
-    note: Not read for this compound
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Amoore 1978, which we have not read. We can't check how the number was obtained.
-    The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+    note: Table VII, p. 68
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Amoore 1978. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −6.29 ± 0.44, is 0.20 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
+    text: 'The combined evidence, −6.21 ± 0.19, is 0.12 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
+      Amoore 1978 may be the original source of FreeSolv''s value, so it is not independent support.'
   measurements:
-  - id: d2
+  - id: d3
     year: 2016
     trust: limited
-    weight: 0.411
+    weight: 0.239
     appraisal: 'A headspace method designed for compounds that stick to surfaces. Much of the vapor was lost on
       the syringe walls, 20% for propionic acid and 75% for hexanoic acid, and the result depends on the correction
       for it. A second route in the same paper, from the liquid phase, gave constants 20 to 120 times smaller, and
       the authors set it aside. The pH is not given. For this compound: the correction lowers the constant 2-fold.'
-  - id: d3
+  - id: d4
     year: 2004
     trust: limited
     weight: null
@@ -208,30 +209,32 @@ explanation:
       rests on calculated response factors with an estimated accuracy of 15%, not on a gas standard. The pH was
       not reported or corrected for, although acetic acid is partly ionized at these concentrations. The only temperature
       is 40 C, 15 C above the target.
-  - id: d1
+  - id: d2
     year: 1995
     trust: good
-    weight: 0.589
+    weight: 0.491
     appraisal: Partial pressures were measured over dilute solutions acidified so that the acid is not ionized.
       The result did not depend on the nitrogen flow, so equilibrium was reached.
-  - id: d4
+  - id: d1
     year: 1978
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.27
+    appraisal: 'The flow method was tested for saturation, absorption and spray carry-over, and the pH was set so
+      that the neutral form was measured. No errors or replicates are reported, temperature was held only to 24-26
+      °C, the amine solutions were near 1% by weight, and few details are given for the GC measurements. For this
+      compound: Measured in 0.1 N H2SO4, so it refers to the undissociated acid; vapor dimerization is not discussed.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Khan 1995 (59%) and Kim 2016 (41%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.29 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −6.29 ± 0.44 kcal/mol. Read but set aside: von Hartungen 2004 (−6.78, a known
-      problem with the measurement). We rate this result provisional, because leaving out one paper moves the value
-      by up to 0.28.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Khan 1995 (49%), Amoore 1978 (27%) and Kim 2016 (24%).
+      The measurements scatter more than their uncertainties explain, so an extra 0.17 kcal/mol was allowed for
+      each and the final uncertainty is wider. Result: −6.21 ± 0.19 kcal/mol. Read but set aside: von Hartungen
+      2004 (−6.78, a known problem with the measurement). We rate this result moderate, because 1 of the 3 papers
+      used is rated good or better, and leaving out one paper moves the value by up to 0.12.'
+    robustness: moderate
     leave_one_out:
-    - -6.576
-    - -6.091
+    - -6.326
+    - -6.092
   references:
     Abraham 1990: abraham1990thermodynamics
     Amoore 1978: amoore1978partition
@@ -243,5 +246,5 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

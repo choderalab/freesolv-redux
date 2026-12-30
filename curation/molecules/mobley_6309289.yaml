@@ -10,6 +10,30 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: amoore1978partition
+  via: null
+  location: Table VI, p. 68
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 2.0e-4 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0002
+    T_K: 298.15
+    compiler_rel_sigma: 0.15
+  dg: -5.046
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Gas stream and titration. No error is given, so 15% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/amoore1978partition.csv.
+- id: d2
   source: bernauer2009temperature
   via: null
   location: Table 8, p. 106
@@ -33,47 +57,49 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/bernauer2009temperature.csv.
-- id: d2
-  source: amoore1978partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.0E+00 mol/(m3 Pa) at 298.15 K
+- id: d3
+  source: cabani1971aqueous
+  via: null
+  location: Table 3, p. 1940
+  method: direct_partition
+  tier: A
+  reported: dG = -833 +/- 13 cal/mol at 25 C, from 1 atm gas to mole fraction 1
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.0
+    form: Hpx_atm
+    value: 0.245136
     T_K: 298.15
-  dg: -5.041
-  sigma: 0.35
+    rel_sigma: 0.0219
+  dg: -5.105
+  sigma: 0.013
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in the paper. From the vapor pressure over dilute solutions, extrapolated to infinite dilution. The
+    printed free energy uses other standard states, so it was changed back to a pressure and then converted.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/cabani1971aqueous.csv.
 consensus:
-  value: -5.145
-  sigma: 0.561
+  value: -5.102
+  sigma: 0.117
   method: random_effects_hk
-  birge_ratio: 0.365
+  birge_ratio: 0.319
   tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
-  - B
+  - A
   - C
-  n: 2
-decision: confirmed
+  n: 3
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -5.11 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Bernauer 2009). They range from -5.25 to -5.04 kcal/mol. The combined value is -5.14 ±
-  0.56 kcal/mol.
+rationale: FreeSolv lists -5.11 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Amoore 1978, Bernauer 2009, Cabani 1971a). They range from -5.25 to -5.05 kcal/mol. The
+  combined value is -5.10 ± 0.12 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -119,28 +145,28 @@ explanation:
   - work: Cabani, Conti and Lepori
     year: 1971
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -5.11 kcal/mol as we converted it
+    dg: -5.11
+    basis: read
     link: documented
     sources:
     - cabani1971aqueous
-    note: Not read for this compound
-    not_obtained: The Royal Society of Chemistry's sign-in does not list MSK
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Cabani 1971a, which we tried to get and could not, so this step has low
-    confidence. We can't check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
+    note: Table 3, p. 1940
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Cabani 1971a. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −5.14 ± 0.56, is 0.03 kcal/mol from FreeSolv's value, so the value is kept.
+    text: The combined evidence, −5.10 ± 0.12, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Cabani 1971a may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2009
     trust: good
-    weight: 0.5
+    weight: 0.048
     appraisal: 'Dilute solutions of pure, dried solute were distilled slowly, or boiled for a day or more in a circulating
       still, and the enrichment of the vapor gave the activity coefficient at 333 to 373 K (p100-102). Purity was
       checked, no concentration calibration is needed for pyridine, and the loss of neutral base by reaction with
@@ -152,35 +178,40 @@ explanation:
       in the fit is a literature value given a 20% uncertainty (p102), so the 298.15 K result is in effect an extrapolation
       over 35 K guided by calorimetry. 13 to 15% of the base was hydrolyzed in the runs and was corrected for (p101-102);
       the vapor pressure equation was fitted by the authors to literature data (p102-103).'
-  - id: d2
+  - id: d1
     year: 1978
-    trust: not assessed
-    weight: 0.5
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.173
+    appraisal: The flow method was tested for saturation, absorption and spray carry-over, and the pH was set so
+      that the neutral form was measured. No errors or replicates are reported, temperature was held only to 24-26
+      °C, the amine solutions were near 1% by weight, and few details are given for the GC measurements.
+  - id: d3
+    year: 1971
+    trust: high
+    weight: 0.779
+    appraisal: 'The method is direct and carefully controlled, with tight temperature control, pure degassed samples,
+      titration after each reading, correction for ionization, and successful tests with water and pyridine. The
+      solute pressure is a difference between total pressure and that of water, so the error grows for less volatile
+      amines, and the vapour was not analysed and non-ideality of the vapour is not discussed for solutions. For
+      this compound: dHh = -15634 ± 9 cal/mol.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bernauer 2009 (50%) and Amoore 1978 (50%). They agree
-      within their uncertainties. Result: −5.14 ± 0.56 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because only
-      one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Cabani 1971a (78%), Amoore 1978 (17%) and Bernauer
+      2009 (5%). They agree within their uncertainties. Result: −5.10 ± 0.12 kcal/mol. We rate this result strong,
+      because 2 of the 3 papers used are rated good or better, and no single paper moves the value by more than
+      0.01.'
+    robustness: strong
     leave_one_out:
-    - -5.249
-    - -5.041
+    - -5.113
+    - -5.09
   references:
     Amoore 1978: amoore1978partition
     Bernauer 2009: bernauer2009temperature
     Cabani 1971a: cabani1971aqueous
     Chambers 1996: chambers1996model
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+  date: '2026-12-30'

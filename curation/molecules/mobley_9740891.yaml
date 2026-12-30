@@ -11,26 +11,29 @@ freesolv:
 determinations:
 - id: d1
   source: schoene1985henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 540
   method: direct_partition
   tier: A
-  reported: Hscp = 4.8E-01 mol/(m3 Pa) at 298.15 K, temperature slope 5400 K
+  reported: 4 values from 59.0 °C to 88.3 °C; 4.7e-3 at 59.0 °C (gas over water)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.48
+    form: Kaw_cc
+    value: 0.000849941
     T_K: 298.15
-  dg: -4.196
-  sigma: 0.15
+    compiler_rel_sigma: 0.3
+  dg: -4.189
+  sigma: 0.178
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Headspace gas chromatography. The lowest temperature is 59.0 °C, so the value at 25
+    C is extrapolated with the paper's own temperature trend, over 34 degrees; a 30% uncertainty is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-29'
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/schoene1985henry.csv.
 - id: d2
   source: duchowicz2020henry
   via: sander2023compilation
@@ -45,14 +48,16 @@ determinations:
     T_K: 298.15
   dg: -4.619
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d3
   source: hsdb2015substances
   via: sander2023compilation
@@ -67,14 +72,17 @@ determinations:
     T_K: 298.15
   dg: -4.625
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d4
   source: mackay2006handbook
   via: sander2023compilation
@@ -89,14 +97,17 @@ determinations:
     T_K: 298.15
   dg: -4.871
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 - id: d5
   source: schuurmann2000prediction
   via: sander2023compilation
@@ -118,7 +129,7 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
 - id: d6
   source: suntio1988critical
   via: sander2023compilation
@@ -133,16 +144,14 @@ determinations:
     T_K: 298.15
   dg: -4.871
   sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d4
+  used: true
+  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
-  exclusion: duplicate
+    date: '2026-12-30'
 - id: d7
   source: burkhard1981volatilisation
   via: sander2023compilation
@@ -165,27 +174,25 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: duplicate
 consensus:
-  value: -4.523
-  sigma: 0.268
+  value: -4.518
+  sigma: 0.391
   method: random_effects_hk
-  birge_ratio: 0.888
-  tau: 0.0
+  birge_ratio: 1.393
+  tau: 0.311
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
   - B
-  n: 5
-decision: pending_primary
+  n: 3
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -4.71 kcal/mol. 5 measurements were used, none of them read in the original paper. They
-  range from -4.87 to -4.20 kcal/mol. The combined value is -4.52 ± 0.27 kcal/mol. FreeSolv''s value is kept until
-  an original paper is read. Papers to read next: Schoene 1985. The values found so far agree with FreeSolv within
-  0.2 kcal/mol.'
+rationale: FreeSolv lists -4.71 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Schoene
+  1985). They range from -4.87 to -4.19 kcal/mol. The combined value is -4.52 ± 0.39 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -201,49 +208,53 @@ explanation:
   trail: no_experiment
   genealogy_summary: FreeSolv cites Guthrie 2009, the SAMPL1 overview, which collected values from the literature.
     We have not found the measurement behind it. The listed uncertainty, 1.93, is a stated value.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Schoene 1985. The values
-      found so far agree with FreeSolv within 0.2 kcal/mol.'
+    text: 'The combined evidence, −4.52 ± 0.39, is 0.19 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.152
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
     year: 2015
     trust: not assessed
-    weight: 0.152
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
     year: 2006
     trust: not assessed
-    weight: 0.152
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
     year: 2000
     trust: not assessed
-    weight: 0.152
+    weight: 0.249
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
     year: 1988
     trust: not assessed
-    weight: null
+    weight: 0.249
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1985
-    trust: not assessed
-    weight: 0.394
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: high
+    weight: 0.502
+    appraisal: 'A direct method with independent gas and liquid calibration, tested equilibration times and replicates
+      of a few percent. Nothing was measured near 25 °C except 2-nitrophenol at 29.4 °C, so room-temperature values
+      are extrapolations, by 39 °C for 2,6-dichlorobenzonitrile, and for toluene and trichloroethene a large share
+      of the solute (about half, by our estimate for 10 ml water in a 22.28 ml vial) is in the gas phase, which
+      amplifies errors in the amount left in water. For this compound: Only measured at 59-88.3 °C; heat of transfer
+      from four points with r = 0.990.'
   - id: d7
     year: 1981
     trust: not assessed
@@ -251,26 +262,29 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Schoene 1985 (39%), Duchowicz 2020 (15%) and HSDB
-      2015 (15%). They agree within their uncertainties. Result: −4.52 ± 0.27 kcal/mol. A further 0.20 was added
+      have not read, counts for less. The largest weights are Schoene 1985 (50%), Schuurmann 2000 (25%) and Suntio
+      1988 (25%). The measurements scatter more than their uncertainties explain, so an extra 0.31 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −4.52 ± 0.39 kcal/mol. A further 0.20 was added
       for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+      because only one of the papers used was read.'
     robustness: provisional
     leave_one_out:
-    - -4.736
-    - -4.461
+    - -4.851
+    - -4.407
   references:
-    Duchowicz 2020: duchowicz2020henry
     Guthrie 2009: guthrie2009blind
     Sander 2023: sander2023compilation
     Schoene 1985: schoene1985henry
+    Schuurmann 2000: schuurmann2000prediction
+    Suntio 1988: suntio1988critical
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

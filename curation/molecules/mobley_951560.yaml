@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: cabani1975aqueous
+  via: null
+  location: Table 3, p. 1156
+  method: direct_partition
+  tier: A
+  reported: dG = -3.1 +/- 0.3 kcal/mol at 25 C, from 1 atm gas to mole fraction 1
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.00534175
+    T_K: 298.15
+    rel_sigma: 0.5063
+  dg: -7.372
+  sigma: 0.3
+  used: true
+  reason: Read in the paper. From the vapor pressure over dilute solutions, extrapolated to infinite dilution. The
+    printed free energy uses other standard states, so it was changed back to a pressure and then converted. The
+    authors do not say how they corrected for ionization of the amine.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/cabani1975aqueous.csv.
+- id: d2
   source: nguyen2013amine
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -23,33 +49,33 @@ determinations:
     T_K: 298.15
   dg: -9.615
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Set aside: it lies far from the other
+    measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: pending
 consensus:
-  value: -9.615
-  sigma: 0.4
+  value: -7.372
+  sigma: 0.335
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied:
-  - single_determination
+  floors_applied: []
   tiers:
   - A
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: 'FreeSolv lists -7.40 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read
-  in the original paper. The combined value is -9.62 ± 0.40 kcal/mol. FreeSolv''s value is kept until an original
-  paper is read. Papers to read next: Nguyen 2013. The values found so far differ from FreeSolv by 2.21 kcal/mol,
-  so this one deserves priority.'
+rationale: FreeSolv lists -7.40 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Cabani 1975a). The combined value is -7.37 ± 0.34 kcal/mol. 1 value far from the rest was
+  set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -62,36 +88,45 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Rizzo 2006
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Rizzo 2006, a solvation-model paper that reused published values. We have not
-    found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one,
-    not a measured error.
-  assessment_heading: Why it is not settled yet
+  trail: candidate
+  genealogy_summary: FreeSolv cites Rizzo 2006, a solvation-model paper that reused published values. The measurement
+    by Cabani 1975a gave nearly the same number, so FreeSolv's value may go back to it. The listed uncertainty,
+    0.60, is FreeSolv's placeholder for a missing one, not a measured error.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Nguyen 2013. The values
-      found so far differ from FreeSolv by 2.21 kcal/mol, so this one deserves priority.'
+    text: The combined evidence, −7.37 ± 0.34, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Cabani 1975a may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2013
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1975
+    trust: limited
+    weight: 1.0
+    appraisal: 'The static method is direct and was validated in earlier parts. For these weakly volatile bases
+      the solute pressure is a very small difference between two nearly equal pressures, as the authors warn on
+      p. 1156, so the errors are large and the treatment of ionization in the pressure runs is not described. For
+      this compound: Solid; dGh comes only from the solution pressure. dHh = -21.6 ± 0.3 kcal/mol from a sublimation
+      enthalpy of 17.4 ± 0.3.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.62 ± 0.40 kcal/mol. The uncertainty was
-      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
-      paper.'
+    text: 'One measurement was usable, so its value is taken directly: −7.37 ± 0.34 kcal/mol. We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -9.615
-    - -9.615
+    - -7.372
+    - -7.372
   references:
-    Nguyen 2013: nguyen2013amine
+    Cabani 1975a: cabani1975aqueous
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'

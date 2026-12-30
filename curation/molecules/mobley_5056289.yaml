@@ -10,6 +10,31 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: cabani1971thermodynamic
+  via: null
+  location: Table 2, p. 1944
+  method: direct_partition
+  tier: A
+  reported: dG = 973 +/- 16 cal/mol at 25 C, from 1 atm gas to mole fraction 1
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 5.16671
+    T_K: 298.15
+    rel_sigma: 0.027
+  dg: -3.299
+  sigma: 0.016
+  used: true
+  reason: Read in the paper. From the vapor pressure over dilute solutions, extrapolated to infinite dilution. The
+    printed free energy uses other standard states, so it was changed back to a pressure and then converted.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/cabani1971thermodynamic.csv.
+- id: d2
   source: mackay1993illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
@@ -24,33 +49,34 @@ determinations:
     T_K: 298.15
   dg: -0.778
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -0.778
-  sigma: 0.45
+  value: -3.299
+  sigma: 0.25
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
-  - B
+  - A
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.30 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -0.78 ± 0.45 kcal/mol. FreeSolv's value is kept
-  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
-  others (Mackay 1993), which repeat or derive numbers from other work, so the original measurements have to be
-  identified first. The values found so far differ from FreeSolv by 2.52 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -3.30 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Cabani 1971b). The combined value is -3.30 ± 0.25 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -106,52 +132,55 @@ explanation:
   - work: Cabani, Conti and Lepori
     year: 1971
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -3.30 kcal/mol as we converted it
+    dg: -3.3
+    basis: read
     link: documented
     sources:
     - cabani1971thermodynamic
-    note: Not read for this compound
-    not_obtained: The Royal Society of Chemistry's sign-in does not list MSK
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Cabani 1971b, which we tried to get and could not, so this step has low
-    confidence. We can't check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+    note: Table 2, p. 1944
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Cabani 1971b. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Mackay 1993), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far differ from FreeSolv by 2.52 kcal/mol, so
-      this one deserves priority.
+    text: The combined evidence, −3.30 ± 0.25, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+      Cabani 1971b may be the original source of FreeSolv's value, so it is not independent support.
   measurements:
-  - id: d1
+  - id: d2
     year: 1993
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1971
+    trust: good
+    weight: 1.0
+    appraisal: 'The same direct and well-tested static method as in Part 1 was used at real dilution, with pure
+      samples, analysis after each reading and stated errors. The solute pressure is obtained by subtracting that
+      of water, individual readings are not given, and the 2,5-dimethyltetrahydrofuran sample was an isomer mixture
+      of unknown composition. For this compound: dHh = -12280 ± 16 cal/mol.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −0.78 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −3.30 ± 0.25 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -0.778
-    - -0.778
+    - -3.299
+    - -3.299
   references:
     Abraham 1990: abraham1990thermodynamics
     Cabani 1971b: cabani1971thermodynamic
     Cabani 1981: cabani1981group
-    Mackay 1993: mackay1993illustrated
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2

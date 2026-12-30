@@ -10,6 +10,55 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: amoore1978partition
+  via: null
+  location: Table VI, p. 68
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 3.7e-4 at 25 C
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00037
+    T_K: 298.15
+    compiler_rel_sigma: 0.15
+  dg: -4.682
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Gas chromatography of both phases. No error is given, so 15% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/amoore1978partition.csv.
+- id: d2
+  source: cabani1971thermodynamic
+  via: null
+  location: Table 2, p. 1944
+  method: direct_partition
+  tier: A
+  reported: dG = -780 +/- 5 cal/mol at 25 C, from 1 atm gas to mole fraction 1
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.268075
+    T_K: 298.15
+    rel_sigma: 0.0084
+  dg: -5.052
+  sigma: 0.005
+  used: true
+  reason: Read in the paper. From the vapor pressure over dilute solutions, extrapolated to infinite dilution. The
+    printed free energy uses other standard states, so it was changed back to a pressure and then converted.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/cabani1971thermodynamic.csv.
+- id: d3
   source: hiatt2013determination
   via: null
   location: Table 2, p. 906
@@ -35,7 +84,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d2
+- id: d4
   source: ioffe1984preparation
   via: null
   location: Table I, p. 2502
@@ -60,7 +109,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ioffe1984preparation.csv.
-- id: d3
+- id: d5
   source: ondo2007temperature
   via: null
   location: Tables 2 and 6, pp. 125 and 127
@@ -86,7 +135,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ondo2007temperature.csv.
-- id: d4
+- id: d6
   source: park1987experimental
   via: null
   location: Table III, p. 1974
@@ -110,7 +159,7 @@ determinations:
     by: one reading (AI agent); second reading pending
     date: '2026-12-28'
     note: See extractions/park1987experimental.csv.
-- id: d5
+- id: d7
   source: welke1998sorption
   via: null
   location: Table 1, p. 1101
@@ -135,7 +184,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
-- id: d6
+- id: d8
   source: kolb1992partition
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -150,16 +199,16 @@ determinations:
   dg: -4.83
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
-- id: d7
+- id: d9
   source: friant1979interactive
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -176,16 +225,16 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 303 K according to Sander''s
-    web page; corrected with the median of 4 listed temperature slopes (5800 K). Kept as a cross-check only: 4 papers
+    web page; corrected with the median of 4 listed temperature slopes (5800 K). Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
-- id: d8
+- id: d10
   source: rohrschneider1973solvent
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -200,20 +249,20 @@ determinations:
   dg: -5.098
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-29'
+    date: '2026-12-30'
   exclusion: pending
 consensus:
-  value: -5.058
+  value: -5.029
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.112
+  birge_ratio: 0.7
   tau: 0.0
   method_split: null
   floors_applied:
@@ -221,12 +270,12 @@ consensus:
   tiers:
   - A
   - C
-  n: 5
+  n: 7
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.06 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Hiatt 2013, Ioffe 1984, Ondo 2007, Park 1987, Welke 1998). They range from -5.13 to -5.05
-  kcal/mol. The combined value is -5.06 ± 0.08 kcal/mol.
+rationale: FreeSolv lists -5.06 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them read
+  in the original paper (Amoore 1978, Cabani 1971b, Hiatt 2013, Ioffe 1984, Ondo 2007, Park 1987, Welke 1998). They
+  range from -5.13 to -4.68 kcal/mol. The combined value is -5.03 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -282,38 +331,38 @@ explanation:
   - work: Cabani, Conti and Lepori
     year: 1971
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -5.05 kcal/mol as we converted it
+    dg: -5.05
+    basis: read
     link: documented
     sources:
     - cabani1971thermodynamic
-    note: Not read for this compound
-    not_obtained: The Royal Society of Chemistry's sign-in does not list MSK
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Cabani 1971b, which we tried to get and could not, so this step has low
-    confidence. We can't check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder
-    for a missing one, not a measured error.
+    note: Table 2, p. 1944
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Cabani 1971b. The listed uncertainty, 0.60, is
+    FreeSolv''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −5.06 ± 0.08, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+    text: The combined evidence, −5.03 ± 0.08, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Cabani 1971b may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
-  - id: d1
+  - id: d3
     year: 2013
     trust: limited
-    weight: 0.044
+    weight: 0.029
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
       older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
       temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
       most volatile, the most water-soluble and the highest-boiling compounds (p908).
-  - id: d3
+  - id: d5
     year: 2007
     trust: good
-    weight: 0.386
+    weight: 0.258
     appraisal: 'An inert gas was bubbled through a very dilute ether solution and the fall in ether concentration
       was followed by gas chromatography, at ten temperatures from 0 to 55 C including 25 C. The result is absolute:
       no reference compound was needed, the ether was 99.7% pure, the water was purified, and the gas was presaturated
@@ -321,60 +370,77 @@ explanation:
       equilibrium are not given here. The tabulated 5405 kPa is a fit that also includes 35 literature points and
       calorimetry, so it is not fully independent of those earlier papers; the authors say the fit rests mainly
       on their own data and two other stripping studies.'
-  - id: d5
+  - id: d7
     year: 1998
     trust: limited
-    weight: 0.148
+    weight: 0.099
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
       check on a known compound are not described here; the reader is referred to an earlier paper. The 14 alcohol
       values are quoted from that paper. Two rows in the table have visible errors: dichloromethane and tetrahydrofuran
       (p1101).'
-  - id: d6
+  - id: d8
     year: 1992
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d6
     year: 1987
     trust: good
-    weight: 0.386
+    weight: 0.258
     appraisal: Made to correct an earlier data set. Several concentrations and two ways of reading the signal were
       used to confirm that the solutions were dilute enough.
-  - id: d2
+  - id: d4
     year: 1984
     trust: not rated
-    weight: 0.037
+    weight: 0.025
     appraisal: The value was read in the paper, but its method has not been described here yet.
-  - id: d7
+  - id: d9
     year: 1979
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d8
+  - id: d1
+    year: 1978
+    trust: limited
+    weight: 0.072
+    appraisal: The flow method was tested for saturation, absorption and spray carry-over, and the pH was set so
+      that the neutral form was measured. No errors or replicates are reported, temperature was held only to 24-26
+      °C, the amine solutions were near 1% by weight, and few details are given for the GC measurements.
+  - id: d10
     year: 1973
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d2
+    year: 1971
+    trust: good
+    weight: 0.258
+    appraisal: 'The same direct and well-tested static method as in Part 1 was used at real dilution, with pure
+      samples, analysis after each reading and stated errors. The solute pressure is obtained by subtracting that
+      of water, individual readings are not given, and the 2,5-dimethyltetrahydrofuran sample was an isomer mixture
+      of unknown composition. For this compound: dHh = -11466 ± 9 cal/mol; activity data at mole fractions up to
+      0.25.'
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Ondo 2007 (39%), Park 1987 (39%) and Welke 1998 (15%).
-      They agree within their uncertainties. Result: −5.06 ± 0.08 kcal/mol. The uncertainty was raised to our minimum
-      of 0.08, because errors shared by several papers can''t be ruled out. As a check that played no part in the
-      value, 3 direct measurements that we have seen only in compilations have a median of −5.01. We rate this result
-      strong, because 2 of the 5 papers used are rated good or better, and no single paper moves the value by as
-      much as 0.01.'
+      have not read, counts for less. The largest weights are Ondo 2007 (26%), Park 1987 (26%) and Cabani 1971b
+      (26%). They agree within their uncertainties. Result: −5.03 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played no
+      part in the value, 3 direct measurements that we have seen only in compilations have a median of −5.01. We
+      rate this result strong, because 3 of the 7 papers used are rated good or better, and no single paper moves
+      the value by more than 0.03.'
     robustness: strong
     leave_one_out:
-    - -5.06
-    - -5.055
+    - -5.056
+    - -5.019
   references:
     Abraham 1990: abraham1990thermodynamics
+    Amoore 1978: amoore1978partition
     Cabani 1971b: cabani1971thermodynamic
     Cabani 1981: cabani1981group
     Hiatt 2013: hiatt2013determination
@@ -389,4 +455,4 @@ open_questions:
   accuracy, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-29'
+  date: '2026-12-30'
