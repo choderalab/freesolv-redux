@@ -41,7 +41,7 @@ REFS = {
     "10.1007/s10822-010-9350-8": ("Geballe et al. (2010)", "the SAMPL2 overview, which collected values from the literature", 2010),
     "10.1007/s10822-012-9568-8": ("Geballe and Guthrie (2012)", "the SAMPL3 overview, which collected values from the literature", 2012),
     "SAMPL4_Guthrie": ("Guthrie (2014)", "the SAMPL4 overview, which collected values from the literature", 2014),
-    "10.1021/je00018a020 and Terres, E., Gebert, F., Hulsemann, H., Petereit, H., Toepsch, H., Ruppert, W., Brennstoff-Chemie 1955, 36, 272-274": ("Varhanickova (1995) and Terres (1955)", "two sets of solubilities and vapor pressures", 1995),
+    "10.1021/je00018a020 and Terres, E., Gebert, F., Hulsemann, H., Petereit, H., Toepsch, H., Ruppert, W., Brennstoff-Chemie 1955, 36, 272-274": ("Varhanickova 1995a and Terres 1955", "two sets of solubilities and vapor pressures", 1995),
     "J. Lu, 1994, Ph.D. Thesis, University of Western Ontario": ("Lu (1994)", "a Ph.D. thesis", 1994),
     "10.1139/v91-2": ("10.1139/v91-2", "a DOI that does not exist", 1991),
 }
