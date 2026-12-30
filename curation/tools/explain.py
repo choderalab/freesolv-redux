@@ -571,12 +571,6 @@ def justify(rec: dict) -> dict:
     return out
 
 
-def reviews() -> dict:
-    """Decisions made by a person. Kept in one file so that rebuilding the records can't lose them."""
-    p = CUR / "extractions/reviews.csv"
-    return {r["mobley_id"]: r for r in csv.DictReader(p.open())} if p.exists() else {}
-
-
 def share(keys: set) -> None:
     global in_use
     in_use = lambda: keys  # noqa: E731
@@ -590,7 +584,7 @@ def update(p: Path) -> int:
     rec = restyle(rec)
     refs = rec.pop("_refs")
     new = explain(rec, refs)
-    status = "complete" if reviews().get(rec["mobley_id"], {}).get("action") == "accepted" else "draft"
+    status = "draft"  # until the values are written to the database files
     if rec.get("explanation") == new and rec["status"] == status and all(rec[k] == old[k] for k in ("rationale", "determinations")):
         return 0
     rec["status"] = status

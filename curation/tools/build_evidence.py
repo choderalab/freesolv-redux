@@ -18,7 +18,7 @@ ABOUT = {
     "description": "Experimental evidence behind each FreeSolv hydration free energy, with the decision and reason for every measurement.",
     "quantity": "Gas-to-water transfer free energy of the neutral compound, kcal/mol, 298.15 K, 1 M ideal gas to 1 M ideal dilute solution.",
     "baseline": "FreeSolv v0.52",
-    "status_note": "Records with status 'draft' have not been reviewed by a person.",
+    "status_note": "Values follow from the rules in CURATION.md. Records with status 'draft' have not been written to the database files.",
     "determination_fields": {
         "source": "key into 'sources'", "via": "compilation the number was taken from, if the paper itself was not read",
         "reported": "value as printed", "inputs": "conversion inputs", "dg": "converted value", "sigma": "standard uncertainty",

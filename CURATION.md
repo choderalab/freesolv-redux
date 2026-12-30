@@ -37,7 +37,7 @@ state of the gas; using a 1 atm gas standard state would shift every value by 1.
    - The record counts as supported, with the value kept, when the combined value is within 0.1 kcal/mol of FreeSolv and a
      paper that was read is within 0.2, or when the sound papers read average within 0.1 and only unread values differ.
      Agreement with FreeSolv decides only whether the value is kept. It never decides which measurements are used.
-6. Each batch is reviewed by J. D. Chodera.
+6. J. D. Chodera looks over each batch and flags molecules where a rule seems to have failed.
 
 The reading, second reading and checking were done with AI agents (Claude), under his direction.
 
@@ -131,14 +131,17 @@ record with its reason, and `tools/validate.py` fails if the rule is not followe
 evaluation in general: judge the method first, require independent agreement, state the rule beforehand, and show what was
 left out.
 
-## Review by a person
+## Rules instead of case-by-case acceptance
 
 One measurement with the lowest trust rating is not enough to change a value. FreeSolv's value is then kept until another paper has been read.
 
-A proposed change is offered for review only when every paper behind FreeSolv's number, and every measurement used for the
-new value, has been read or shown not to exist. Until then the missing papers are listed with the proposal. Each acceptance
-is logged in `extractions/reviews.csv` with the value, the reviewer and the UTC time. It lapses if the value later moves by
-more than 0.03 kcal/mol.
+No value is accepted or adjusted by hand. A person flags molecules whose result looks wrong. Each flag is logged in
+`extractions/flags.csv` with the problem, the rule that failed and how the rule was changed. The new rule then applies to every
+molecule, and all the changes it causes are listed. An earlier version of this process had a person accept values one by one;
+that history is kept in `extractions/reviews.csv` but has no effect.
+
+A proposed change counts as complete only when every paper behind FreeSolv's number, and every measurement used for the
+new value, has been read or shown not to exist. Until then the missing papers are listed with the proposal.
 
 ## Known ways the literature goes wrong
 

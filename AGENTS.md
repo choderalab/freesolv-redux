@@ -35,14 +35,14 @@ ones, and `expt_reference` the source of the experimental value. That source is 
 ## The experimental audit
 
 Every experimental value is being checked against the original measurements. **The database files still hold the v0.52
-values.** Proposed values exist only in `curation/`. A record is a draft unless `curation/extractions/reviews.csv` lists it
-as accepted by a person.
+values.** Proposed values exist only in `curation/`. They follow from the rules in
+`CURATION.md`; no value is accepted or adjusted by hand.
 
 | Path in `curation/` | Content |
 |---|---|
 | `molecules/<id>.yaml` | The record for one molecule, and the source of truth: each measurement as printed, its conversion, whether it was used and why, the combined value, the decision and its rationale |
 | `experimental_evidence.json` | All records and sources in one file. Generated: never edit it |
-| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time; `reviews.csv` holds the values a person accepted; `not_obtained.csv` lists sources we tried and could not get, which count as low confidence (only a person sets `search_closed` to `yes`) |
+| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time; `flags.csv` lists molecules a person flagged because a rule gave a doubtful result; `reviews.csv` is the history of an earlier acceptance step and is no longer used; `not_obtained.csv` lists sources we tried and could not get, which count as low confidence (only a person sets `search_closed` to `yes`) |
 | `sources.csv`, `source_quality.csv` | Citations and whether each paper was read; quality ratings of papers read |
 | `schema/`, `baseline/` | JSON Schema for the records; reference copy of the original data |
 | `tools/` | Conversion, combination, building and checking code |
@@ -91,9 +91,9 @@ its inputs or the rules, not the YAML file.
    text, and give a complete citation for a work that has no DOI.
    A lower trust rating adds uncertainty, so the paper counts for less. A measurement is left out for quality only if its paper has the
    lowest rating **and** it disagrees with at least two better-rated papers that agree with each other. Age alone is never a reason.
-9. Don't mark a record as reviewed. Only a person can. An acceptance in `reviews.csv` lapses, and `validate.py` fails, if the
-   value later moves by more than 0.03 kcal/mol. A proposal is ready for review only when every paper behind FreeSolv's
-   number, and every measurement used, has been read or shown not to exist.
+9. Values come from the rules, not from case-by-case acceptance. When a person flags a molecule, log it in `flags.csv`, find which
+   rule failed, change the rule for every molecule, and list everything else that changed. Never patch the one record. A proposal
+   is complete only when every paper behind FreeSolv's number, and every measurement used, has been read or shown not to exist.
 10. Don't change calculated values, structures, compound IDs or existing field names as part of the experimental audit.
 11. When database values are changed, update `.txt`, `.json` and `.pickle` together, and log each change with the old and new
     value, reason, citation and UTC time.

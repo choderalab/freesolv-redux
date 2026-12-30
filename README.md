@@ -15,8 +15,8 @@ Releases are automatically assigned unique DOIs via Zenodo. Latest release: [![D
 This curation was driven primarily by Anthropic Claude Opus 5.6, with manual retrieval of primary literature.
 
 Every experimental value in FreeSolv is being checked against the original measurements. The evidence, the reasoning and the proposed
-values are in `curation/`, and `CURATION.md` describes the process. This work is in progress: a proposed value counts only once a
-person has accepted it, and **the database files still hold the v0.52 values**.
+values are in `curation/`, and `CURATION.md` describes the process. This work is in progress: the proposed values
+follow from written rules, and **the database files still hold the v0.52 values**.
 
 # Abstract:
 

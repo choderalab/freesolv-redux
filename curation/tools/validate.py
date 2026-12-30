@@ -23,7 +23,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from consensus import consensus, low_trust_conflicts, suggest_decision  # noqa: E402
 from convert import dg_from_inputs  # noqa: E402
-from explain import PROPOSED, explain, restyle, reviews, unresolved  # noqa: E402
+from explain import PROPOSED, explain, restyle, unresolved  # noqa: E402
 from freesolv_io import REPO, read_database  # noqa: E402
 
 AUDIT = REPO / "curation"
