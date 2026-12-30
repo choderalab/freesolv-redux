@@ -10,6 +10,33 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: varhanickova1995aqueous
+  via: null
+  location: Table 1, p. 449
+  method: vp_solubility
+  tier: B
+  reported: solubility 14042 +/- 213 g/m3 at 25 C; vapor pressure 20.86 Pa at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 20.86
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.1149
+    S_units: M
+    S_T_K: 298.15
+  dg: -5.642
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was read in the paper. The vapor pressures, by Biddiscombe 1963 (278
+    to 318 K), are taken from the Guthrie database; that paper was not read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/varhanickova1995aqueous.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,15 +50,17 @@ determinations:
     T_K: 298.15
   dg: -5.07
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -46,16 +75,17 @@ determinations:
   dg: -5.07
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d1
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
-  exclusion: duplicate
-- id: d3
+  exclusion: superseded
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -69,34 +99,34 @@ determinations:
     T_K: 298.15
   dg: -5.651
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-30'
+  exclusion: superseded
 consensus:
-  value: -5.36
-  sigma: 0.57
-  method: random_effects_hk
-  birge_ratio: 1.019
-  tau: 0.079
+  value: -5.642
+  sigma: 0.43
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -5.66 kcal/mol. 2 vapor pressure/solubility values were used, none of them read in the
-  original paper. They range from -5.65 to -5.07 kcal/mol. The combined value is -5.36 ± 0.57 kcal/mol. FreeSolv's
-  value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases
-  or papers quoting others (Duchowicz 2020, Mackay 2006), which repeat or derive numbers from other work, so the
-  original measurements have to be identified first.
+rationale: FreeSolv lists -5.66 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Varhanickova 1995). The combined value is -5.64 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -123,49 +153,53 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Guthrie 2014 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020, Mackay 2006), which repeat or derive numbers from other
-      work, so the original measurements have to be identified first.
+    text: The combined evidence, −5.64 ± 0.43, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Varhanickova 1995 may be the original source of FreeSolv's value, so it is not
+      independent support.
   measurements:
-  - id: d1
-    year: 2020
-    trust: not assessed
-    weight: 0.5
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d2
-    year: 2015
+    year: 2020
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d3
-    year: 2006
+    year: 2015
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d4
+    year: 2006
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1995
+    trust: limited
+    weight: 1.0
+    appraisal: A standard shake-flask study with pure compounds, weighed standards, measured pH and repeat analyses.
+      Equilibrium was not tested over time, and undissolved material in the samples would make the solubilities
+      too high; 4-tert-butylphenol came out 3.2 times higher than in earlier work. Only the solubility was measured,
+      so the result also depends on a vapor pressure from another paper.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Mackay 2006 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.08 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −5.36 ± 0.57 kcal/mol. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
-      has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −5.64 ± 0.43 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.651
-    - -5.07
+    - -5.642
+    - -5.642
   references:
-    Duchowicz 2020: duchowicz2020henry
+    Biddiscombe 1963: biddiscombe1963ethylphenols
     Guthrie 2014: guthrie2014sampl4
-    Mackay 2006: mackay2006handbook
     Sander 2023: sander2023compilation
+    Varhanickova 1995: varhanickova1995aqueous
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
