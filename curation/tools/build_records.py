@@ -31,7 +31,9 @@ Rules applied here (the rest are in convert.py and consensus.py):
   applies whether or not the number agrees with FreeSolv.
 - Values from thermodynamic cycles (Sander type T) are listed only when there is no measured or vapor pressure/solubility value.
 - Aliphatic aldehydes form hydrates in water. Literature values usually include the hydrate, so no value is changed
-  without a sourced hydration constant.
+  without a measured hydration constant. Where constants have been measured (extractions/hydration_constants.csv), every
+  value that counts the hydrate is multiplied by 1 + K_h, with K_h at the temperature of the measurement. Values known only
+  from a compilation are then left out, because it is not known whether they count the hydrate.
 - FreeSolv's value is kept (pending_primary) unless at least one used value was read in its paper or abstract.
 
 Usage: python curation/tools/build_records.py SANDER_DIR   (folder holding HscpSI.f90 and henry.bib)
@@ -64,6 +66,21 @@ ME = "build_records.py (scripted by an AI agent)"
 CUR = REPO / "curation"
 TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 ALDEHYDE = Chem.MolFromSmarts("[CX4,#1][CX3H1,CX3H2]=O")
+HYDRATION_H = {"mobley_1967551": -6.44, "mobley_6632459": -5.80, "mobley_1827204": -7.10}  # kcal/mol; Elrod 2021 (Table 1), Kutsuna 2021 (Table 5)
+HYDRATION_H_OTHER = -6.4  # mean of the three
+
+
+def hydration_constants() -> dict:
+    """{mobley_id: (geometric mean K_h at 25 C, standard deviation of ln K_h, number of measurements)}"""
+    found = {}
+    with open(CUR / "extractions" / "hydration_constants.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["used"] == "y":
+                found.setdefault(r["mobley_id"], []).append(math.log(float(r["K_h"])))
+    return {k: (math.exp(statistics.mean(v)), statistics.stdev(v), len(v)) for k, v in found.items()}
+
+
+K_HYDRATE = hydration_constants()
 IONIZABLE = [Chem.MolFromSmarts(s) for s in ("C(=O)[OH]", "[NX3;H2,H1,H0;!$(N-C=[O,S,N]);!$(N-S=O);!$(N-[#6;a])]([CX4])", "[OH]c")]
 # Same group as van Ruth 2001, which measured at 37 C and whose values Sander's bulk file lists unchanged at 298 K.
 # Papers that cannot justify a change by themselves. Compared with the median of the other measured values for the same
@@ -273,6 +290,9 @@ def main(folder: str) -> None:
 
         for r in read.get(mid, []):
             use = r["use"]
+            counts_hydrate = use == "hydrate" and mid in K_HYDRATE and r["source"] != "strekowski2005henry"  # its authors report no hydrate
+            if counts_hydrate:
+                use = "y"
             reason = {"y": ("Data table as published by NIST (ThermoML); the paper was also read." if r["source"] in full else "Data table read as published by NIST (ThermoML); the paper itself was not read.") if r["location"].startswith("ThermoML") else "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
                       "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "estimate": "Not used: an estimate, not a measurement.", "quoted": "Not used: quoted from another paper, not measured in this one.", "pending": "Not used."}[use]
             tml = r["location"].startswith("ThermoML")
@@ -284,6 +304,11 @@ def main(folder: str) -> None:
                 reason = "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read."
             quoted = {"Welke 1998": "welke1998sorption", "Solubility by": "rytting1978thermodynamic"}.get(r["location"][:10 if r["location"].startswith("Welke") else 13])
             inputs = json.loads(r["inputs"])
+            if counts_hydrate:
+                t_h = float(inputs.get("T_K", 298.15))
+                k_h = K_HYDRATE[mid][0] * math.exp(HYDRATION_H.get(mid, HYDRATION_H_OTHER) / 0.0019872 * (1 / 298.15 - 1 / t_h))
+                inputs["hydrate"] = dict(K_h=float(f"{k_h:.3g}"))
+                reason += f" It counts the hydrate, so it was corrected to the free aldehyde with a measured hydration constant, {k_h:.2g} at {t_h - 273.15:.0f} C."
             if r["source"] in CALIBRATED:  # 0.5 in ln K is 0.30 kcal/mol, the size of the offsets seen for these methods
                 inputs["compiler_rel_sigma"] = max(0.5, inputs.get("compiler_rel_sigma", 0))
             d = add(source=r["source"], via=quoted, location=r["location"],
@@ -409,6 +434,14 @@ def main(folder: str) -> None:
         if vp and any(d["tier"] == "B" for d in dets):
             rec["systematic"] = [dict(name="shared vapor pressures and solubilities", sigma=0.2,
                                       reason="Type V values often reuse the same handbook data, so they are not fully independent.")]
+        if mid in K_HYDRATE:
+            k_h, sd, n_h = K_HYDRATE[mid]
+            for d in dets:
+                if d["used"] and d["verification"]["level"] not in ("primary", "transcription", "abstract"):
+                    d["used"], d["exclusion"] = False, "pending"
+                    d["reason"] += " Left out: the paper was not read, so it is not known whether the value counts the hydrate."
+            rec["systematic"] = [dict(name="shared hydration constant", sigma=round(0.5925 * sd * k_h / (1 + k_h), 3),
+                                      reason=f"All values were corrected with one hydration constant, {k_h:.2g}, the geometric mean of {n_h} measurements that scatter by about {100 * sd:.0f}%.")]
         refresh(rec)
         out = outliers([d for d in dets if d["used"]])
         for d in out:
@@ -427,7 +460,9 @@ def main(folder: str) -> None:
                 d.update(used=False, exclusion="duplicate", duplicate_of=twin["id"])
                 d["reason"] += " Same number from the same authors as another entry, so taken to be the same data."
         rec["decision"] = refresh(rec)
-        aldehyde = mol.HasSubstructMatch(ALDEHYDE)
+        aldehyde = mol.HasSubstructMatch(ALDEHYDE) and mid not in K_HYDRATE
+        if mid in K_HYDRATE:
+            flags.append("hydrates")
         if aldehyde:
             flags.append("hydrates")
             questions.append("Literature values probably include the hydrate. A sourced hydration constant is needed to correct them.")
@@ -536,6 +571,9 @@ def main(folder: str) -> None:
                 txt += f"{len(out)} value{'s' if len(out) > 1 else ''} far from the rest {'were' if len(out) > 1 else 'was'} set aside. "
             if aldehyde:
                 txt += "This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule FreeSolv describes. "
+            if mid in K_HYDRATE:
+                txt += (f"This aldehyde partly forms a hydrate in water, and most papers report the total. The values were corrected to the free aldehyde with a hydration constant of {K_HYDRATE[mid][0]:.2g}, "
+                        f"the mean of {K_HYDRATE[mid][2]} measurements. ")
             if copied and rec["decision"] in ("revised_value", "revised_within_uncertainty"):
                 txt += ("The new value rests on this one measurement. FreeSolv's number came from the same paper but does not match it, "
                         "so the copying error is corrected. ")

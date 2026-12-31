@@ -224,6 +224,23 @@ correctly cited original data by three to one. We checked our process against ea
 - **Wrong isomer in a compilation.** Sander files the iso-pentyl alcohol of Kaneko et al. (1994) under 2-methyl-1-butanol.
 - **Seawater or saline.** Values in seawater are not used. Values in 0.3 M salt are used, with a note.
 
+## Aldehydes and their hydrates
+
+In water, part of an aliphatic aldehyde turns into a hydrate (a gem-diol). FreeSolv draws the free aldehyde, but most papers
+measure the total. `extractions/hydration_constants.csv` lists the hydration constants K_h = [hydrate]/[free aldehyde]
+measured for acetaldehyde, propanal, butanal, 2-methylpropanal, pentanal and hexanal. For these six:
+
+- every air/water ratio that counts the hydrate is multiplied by 1 + K_h, with K_h at the temperature of the measurement;
+- K_h is the geometric mean of the measured constants. Reviews, calculations, values replaced by their own authors and values
+  measured in heavy water are left out;
+- the scatter of K_h is added once to the combined uncertainty, because all values share it;
+- values known only from a compilation are left out, because it is not known whether they count the hydrate.
+
+Most constants were taken from Doussin 2013, which cites the original papers; we have not read those. The correction assumes
+that the hydrate was at equilibrium during the measurement. Kutsuna 2021 found that hexanal takes minutes to reach it, so fast
+gas-stripping measurements may be slightly overcorrected. Heptanal, octanal and nonanal have no measured constant that we
+know of, so their values are kept until one is found. Formaldehyde has its own record, with its own constant.
+
 ## Limits
 
 - A record marked `pending_primary` names the papers to read next. When the only unread values come from reviews, handbooks or
