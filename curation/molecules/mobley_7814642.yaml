@@ -187,6 +187,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ryu1999rapid.csv.
 - id: d8
+  source: tenhulscher1992temperature
+  via: null
+  location: Table 1, p. 1599
+  method: direct_partition
+  tier: A
+  reported: H = 101 +/- 10 Pa m3/mol at 20 C (95% interval, six runs)
+  inputs:
+    kind: henry
+    form: Hpc_Pa_m3_mol
+    value: 101.0
+    T_K: 293.15
+    rel_sigma: 0.0505
+    compiler_rel_sigma: 0.1
+    dlnH_dinvT_K: 4500.0
+  dg: -1.744
+  sigma: 0.058
+  used: true
+  reason: Read in the paper. Gas stripping of a buffered solution. The result did not change with the height of
+    the water column, which shows equilibrium. The printed interval covers only the scatter, so 10% is used.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/tenhulscher1992temperature.csv.
+- id: d9
   source: warner1980henry
   via: null
   location: Table 3, p. 11
@@ -210,52 +237,26 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/warner1980henry.csv.
-- id: d9
-  source: tenhulscher1992temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 9.9E-03 mol/(m3 Pa) at 293 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0099
-    T_K: 293.0
-    dlnH_dinvT_K: 4500.0
-  dg: -1.739
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Sander''s
-    web page; corrected with the median of 6 listed temperature slopes (4500 K). Kept as a cross-check only: 6 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: pending
 consensus:
-  value: -1.494
-  sigma: 0.15
+  value: -1.53
+  sigma: 0.13
   method: random_effects_hk
-  birge_ratio: 1.803
-  tau: 0.245
+  birge_ratio: 1.862
+  tau: 0.24
   method_split:
-    direct_partition: -1.461
+    direct_partition: -1.502
     other: -1.762
   floors_applied:
   - method_split
   tiers:
   - A
   - C
-  n: 8
+  n: 9
 decision: revised_value
 flags: []
-rationale: FreeSolv lists -1.12 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them read
-  in the original paper (Ashworth 1988, Dewulf 1999, Hiatt 2013, Kondoh 1997, Lee 2012, Oliver 1985, Ryu 1999, Warner
-  1980). They range from -1.94 to -1.09 kcal/mol. The combined value is -1.49 ± 0.15 kcal/mol.
+rationale: FreeSolv lists -1.12 kcal/mol with a placeholder uncertainty. 9 measurements were used, 9 of them read
+  in the original paper (Ashworth 1988, Dewulf 1999, Hiatt 2013, Kondoh 1997, Lee 2012, Oliver 1985, Ryu 1999, ten
+  Hulscher 1992, Warner 1980). They range from -1.94 to -1.09 kcal/mol. The combined value is -1.53 ± 0.13 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -317,20 +318,20 @@ explanation:
     confidence: shown
     text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
       but repetition in later compilations is not independent support.
-  - kind: Newer measurements disagree with it
+  - kind: The measurements disagree with it
     confidence: shown
-    text: '6 of the 8 measurements used are more negative than FreeSolv''s −1.12, and the combined value differs
-      by 0.37 kcal/mol. 3 of these 6 papers are newer than the 1994 source of FreeSolv''s number. Methods: Hiatt
+    text: '7 of the 9 measurements used are more negative than FreeSolv''s −1.12, and the combined value differs
+      by 0.41 kcal/mol. 3 of these 7 papers are newer than the 1994 source of FreeSolv''s number. Methods: Hiatt
       2013, vacuum headspace recovery GC-MS, interpolated on internal standards; Lee 2012, diffusion between two
       silicone disks, through air and through water; Kondoh 1997, headspace of paired bottles (EPICS) with cryofocus
-      headspace GC-MS, 54 compounds together. We trust Ashworth 1988 and Warner 1980 most: each reports a controlled
-      temperature, solute purity, dilute solutions, repeat measurements and a calibration that doesn''t rely on
-      other Henry constants. The others carry more doubt.'
+      headspace GC-MS, 54 compounds together. We trust ten Hulscher 1992, Ashworth 1988 and Warner 1980 most: each
+      reports solute purity, dilute solutions, repeat measurements and a calibration that doesn''t rely on other
+      Henry constants. The others carry more doubt.'
   measurements:
   - id: d3
     year: 2013
     trust: limited
-    weight: 0.074
+    weight: 0.062
     appraisal: 'The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander''s compilation, so the results are not independent of
@@ -342,7 +343,7 @@ explanation:
   - id: d5
     year: 2012
     trust: limited
-    weight: 0.074
+    weight: 0.062
     appraisal: 'An indirect method. Neither air nor water concentrations were measured: the result is the ratio
       of two transfer rates, multiplied by estimated diffusion coefficients and an assumed thickness of still air.
       The authors find general agreement with published values, but any error in those estimates shifts all compounds
@@ -350,7 +351,7 @@ explanation:
   - id: d2
     year: 1999
     trust: good
-    weight: 0.173
+    weight: 0.148
     appraisal: 'Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace
       signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was
       held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357).
@@ -363,7 +364,7 @@ explanation:
   - id: d7
     year: 1999
     trust: limited
-    weight: 0.119
+    weight: 0.101
     appraisal: 'Air was recirculated for about an hour through two columns holding different volumes of water, and
       the ratio of headspace concentrations gave the constant without literature calibration. Temperature was held
       at 25 +/- 0.1 C, solutes were above 99.8% pure and additions were weighed. The one-hour equilibration was
@@ -375,7 +376,7 @@ explanation:
   - id: d4
     year: 1997
     trust: limited
-    weight: 0.09
+    weight: 0.076
     appraisal: 'Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -385,16 +386,16 @@ explanation:
       range of poor precision (p87). The value rises 2.1-fold from 25.4 to 35 C (p84), steeper than expected (my
       judgment). A heavy, slowly equilibrating solute left 30 min without mixing (p85) may not have reached equilibrium
       at 25 C.'
-  - id: d9
+  - id: d8
     year: 1992
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.148
+    appraisal: The authors showed that the result does not depend on the height of the water column, which is the
+      usual weakness of this method. The values had to be corrected by 5 degrees.
   - id: d1
     year: 1988
     trust: good
-    weight: 0.173
+    weight: 0.148
     appraisal: 'Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
@@ -405,28 +406,28 @@ explanation:
   - id: d6
     year: 1985
     trust: limited
-    weight: 0.119
+    weight: 0.101
     appraisal: 'A direct purge measurement at trace concentrations with good temperature control. It was a side
       calibration for a sediment study: gas-phase equilibrium was not shown at the high purge rate, and no uncertainty
       is given, so the constants could be too low.'
-  - id: d8
+  - id: d9
     year: 1980
     trust: high
-    weight: 0.179
+    weight: 0.154
     appraisal: The method of Mackay 1979 with a deeper column. It checks gas flow, depth, mixing and adsorption,
       and reports every value as the mean of repeated runs.
   synthesis:
-    text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 9 measurements from 9 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Warner 1980 (18%), Dewulf 1999 (17%) and Ashworth
-      1988 (17%). The measurements scatter more than their uncertainties explain, so an extra 0.24 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −1.49 ± 0.15 kcal/mol. The uncertainty covers
-      half the gap between direct and indirect methods. We rate this result moderate, because 3 of the 8 papers
+      have not read, counts for less. The largest weights are Warner 1980 (15%), Dewulf 1999 (15%) and ten Hulscher
+      1992 (15%). The measurements scatter more than their uncertainties explain, so an extra 0.24 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −1.53 ± 0.13 kcal/mol. The uncertainty covers
+      half the gap between direct and indirect methods. We rate this result moderate, because 4 of the 9 papers
       used are rated good or better, and leaving out one paper moves the value by up to 0.08.'
     robustness: moderate
     leave_one_out:
-    - -1.577
-    - -1.45
+    - -1.614
+    - -1.494
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -441,8 +442,8 @@ explanation:
     Park 1997: park1997water
     Rizzo 2006: rizzo2006estimation
     Ryu 1999: ryu1999rapid
-    Sander 2023: sander2023compilation
     Warner 1980: warner1980henry
+    ten Hulscher 1992: tenhulscher1992temperature
   evidence_class: supported
 open_questions: []
 provenance:

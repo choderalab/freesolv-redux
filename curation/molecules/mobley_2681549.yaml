@@ -89,44 +89,47 @@ determinations:
     note: See extractions/oliver1985desorption.csv.
 - id: d4
   source: tenhulscher1992temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 1599
   method: direct_partition
   tier: A
-  reported: Hscp = 5.2E-03 mol/(m3 Pa) at 298.15 K
+  reported: H = 192 +/- 19 Pa m3/mol at 20 C (95% interval, six runs)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0052
-    T_K: 298.15
-  dg: -1.515
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
-    with sound methods were read, and they set the value.'
+    form: Hpc_Pa_m3_mol
+    value: 192.0
+    T_K: 293.15
+    rel_sigma: 0.0505
+    compiler_rel_sigma: 0.1
+    dlnH_dinvT_K: 4100.0
+  dg: -1.377
+  sigma: 0.058
+  used: true
+  reason: Read in the paper. Gas stripping of a buffered solution. The result did not change with the height of
+    the water column, which shows equilibrium. The printed interval covers only the scatter, so 10% is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-31'
-  exclusion: pending
+    note: See extractions/tenhulscher1992temperature.csv.
 consensus:
-  value: -1.109
-  sigma: 0.419
+  value: -1.206
+  sigma: 0.23
   method: random_effects_hk
-  birge_ratio: 1.927
-  tau: 0.279
+  birge_ratio: 2.196
+  tau: 0.264
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
-decision: revised_uncertainty
+  n: 3
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -0.78 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Dewulf 1999, Oliver 1985). They range from -1.38 to -0.91 kcal/mol. The combined value
-  is -1.11 ± 0.42 kcal/mol.
+rationale: FreeSolv lists -0.78 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Dewulf 1999, Oliver 1985, ten Hulscher 1992). They range from -1.38 to -0.91 kcal/mol.
+  The combined value is -1.21 ± 0.23 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -167,22 +170,30 @@ explanation:
     status: not_found
     note: The number was calculated from values taken from other publications. We have not found the experiments
       that those values came from.
-  assessment_heading: Why the value is kept
+  cause: Indirect estimate from vapor pressure and solubility
+  cause_confidence: likely
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Difference too small or uncertain to act on
-    confidence: shown
-    text: 'The combined evidence, −1.11 ± 0.42, is 0.33 kcal/mol from FreeSolv''s value, so the value is kept and
-      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.
-      FreeSolv''s −0.78 comes from Abraham 1994a, which calculated it from a solubility and a vapor pressure taken
-      from other publications, not from a gas-water measurement. All three partitioning measurements we read are
-      more negative. The two better documented ones are Dewulf 1999, −0.91, and Oliver 1985, −1.38. They disagree
+  - kind: Indirect estimate from vapor pressure and solubility
+    confidence: likely
+    text: FreeSolv's −0.78 comes from Abraham 1994a, which calculated it from a solubility and a vapor pressure
+      taken from other publications, not from a gas-water measurement. All three partitioning measurements we read
+      are more negative. The two better documented ones are Dewulf 1999, −0.91, and Oliver 1985, −1.38. They disagree
       with each other, so the size of the change is uncertain. Hellmann 1987 gives −2.57, but it is an indirect
-      value at an uncontrolled room temperature, far from both, and was left out.'
+      value at an uncontrolled room temperature, far from both, and was left out.
+  - kind: The measurements disagree with it
+    confidence: shown
+    text: 'All 3 measurements used are more negative than FreeSolv''s −0.78, and the combined value differs by 0.43
+      kcal/mol. 1 of these 3 papers is newer than the 1994 source of FreeSolv''s number. Methods: Dewulf 1999, headspace
+      of paired bottles (EPICS) with SPME sampling. These measure the distribution between gas and water itself,
+      while FreeSolv''s number was calculated from other quantities. We trust Dewulf 1999 and ten Hulscher 1992
+      most: each reports a check for losses, dilute solutions, repeat measurements and a calibration that doesn''t
+      rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d1
     year: 1999
     trust: good
-    weight: 0.576
+    weight: 0.368
     appraisal: Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace
       signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was
       held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357).
@@ -191,10 +202,10 @@ explanation:
       rests on earlier studies (p355).
   - id: d4
     year: 1992
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.368
+    appraisal: The authors showed that the result does not depend on the height of the water column, which is the
+      usual weakness of this method. The values had to be corrected by 5 degrees.
   - id: d2
     year: 1987
     trust: low
@@ -205,22 +216,23 @@ explanation:
   - id: d3
     year: 1985
     trust: limited
-    weight: 0.424
+    weight: 0.264
     appraisal: 'A direct purge measurement at trace concentrations with good temperature control. It was a side
       calibration for a sediment study: gas-phase equilibrium was not shown at the high purge rate, and no uncertainty
       is given, so the constants could be too low.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Dewulf 1999 (58%) and Oliver 1985 (42%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.28 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −1.11 ± 0.42 kcal/mol. Read but set aside: Hellmann 1987 (−2.57, a poorly documented
-      method, and in conflict with at least two better measurements that agree). We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.27.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Dewulf 1999 (37%), ten Hulscher 1992 (37%) and Oliver
+      1985 (26%). The measurements scatter more than their uncertainties explain, so an extra 0.26 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −1.21 ± 0.23 kcal/mol. Read but set aside: Hellmann
+      1987 (−2.57, a poorly documented method, and in conflict with at least two better measurements that agree).
+      We rate this result moderate, because 2 of the 3 papers used are rated good or better, and leaving out one
+      paper moves the value by up to 0.17.'
+    robustness: moderate
     leave_one_out:
-    - -1.375
-    - -0.913
+    - -1.377
+    - -1.109
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -228,10 +240,9 @@ explanation:
     Hellmann 1987: hellmann1987model
     Oliver 1985: oliver1985desorption
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
+    ten Hulscher 1992: tenhulscher1992temperature
   evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

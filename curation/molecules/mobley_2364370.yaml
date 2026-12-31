@@ -174,6 +174,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
 - id: d7
+  source: ruth2002influence
+  via: null
+  location: Table 4, p. 1032
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 13.99 x 10^-3 at 37 C without emulsifier (three vials, mean CV 5.1%)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.01399
+    T_K: 310.15
+    rel_sigma: 0.1
+    dlnH_dinvT_K: 6300.0
+    compiler_rel_sigma: 0.5
+  dg: -2.99
+  sigma: 0.308
+  used: true
+  reason: Read in the paper. Headspace gas chromatography at 37 C, although the compilation lists some of these
+    numbers at 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/ruth2002influence.csv.
+- id: d8
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -198,7 +225,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
-- id: d8
+- id: d9
   source: welke1998sorption
   via: null
   location: Table 1, p. 1101
@@ -222,7 +249,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
-- id: d9
+- id: d10
   source: helburn2008henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -239,32 +266,6 @@ determinations:
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: pending
-- id: d10
-  source: ruth2002influence
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.8E-02 mol/(m3 Pa) at 310 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.028
-    T_K: 310.0
-    dlnH_dinvT_K: 6300.0
-  dg: -2.99
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
-    web page; corrected with the median of 6 listed temperature slopes (6300 K). Not used: the same group''s 2001
-    paper measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
@@ -297,22 +298,23 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -2.599
+  value: -2.61
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.5
+  birge_ratio: 0.614
   tau: 0.0
   method_split: null
   floors_applied:
   - consensus_floor
   tiers:
   - A
-  n: 8
+  n: 9
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.64 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them read
+rationale: FreeSolv lists -2.64 kcal/mol with a placeholder uncertainty. 9 measurements were used, 9 of them read
   in the original paper (Fenclova 2014, Ioffe 1984, Kaneko 1994, Kieckbusch 1979, Kim 2014, van Ruth 2001, van Ruth
-  2002b, Welke 1998). They range from -2.84 to -2.42 kcal/mol. The combined value is -2.60 ± 0.08 kcal/mol.
+  2002a, van Ruth 2002b, Welke 1998). They range from -2.99 to -2.42 kcal/mol. The combined value is -2.61 ± 0.08
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -377,39 +379,39 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −2.60 ± 0.08, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −2.61 ± 0.08, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Ioffe 1984 and Kieckbusch 1979 may be the original source of FreeSolv's value,
       so it is not independent support.
   measurements:
   - id: d1
     year: 2014
     trust: not assessed
-    weight: 0.066
+    weight: 0.064
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d5
     year: 2014
     trust: good
-    weight: 0.036
+    weight: 0.035
     appraisal: About 118 micrograms of each of 14 compounds were added to closed vials with four different ratios
       of gas to water at 25 C, and both phases were analysed on the same instrument (p79). The strong points are
       the measured pH, the complete mass balance, which closed within 5% for the oxygenates, and the close agreement
       of the four vials (p79-83). Against this, the equilibration time rests on a test that is not shown, all compounds
       were present together at up to about 118 mg/L each, and bath tolerance and exact purities are missing. The
       authors chose the better phase for each group by its repeatability.
-  - id: d9
+  - id: d10
     year: 2008
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d10
-    year: 2002
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d7
+    year: 2002
+    trust: limited
+    weight: 0.027
+    appraisal: The compounds were mixed together and shaken for only 6 minutes. The values must be corrected from
+      37 °C.
+  - id: d8
     year: 2002
     trust: low
     weight: 0.01
@@ -421,17 +423,17 @@ explanation:
   - id: d6
     year: 2001
     trust: limited
-    weight: 0.028
+    weight: 0.027
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
       Equilibration was only 6 min, justified by preliminary tests that are not shown. Purity and losses are not
       discussed. The measurement was made at 37 C only, so it gives no 25 C value without a temperature coefficient
       from elsewhere.
-  - id: d8
+  - id: d9
     year: 1998
     trust: limited
-    weight: 0.073
+    weight: 0.071
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -441,7 +443,7 @@ explanation:
   - id: d3
     year: 1994
     trust: good
-    weight: 0.262
+    weight: 0.255
     appraisal: Water and air from the same sealed vial were injected into one gas chromatograph, so the partition
       coefficient is a simple ratio that needs no standards. Compounds were over 99% pure, each was measured five
       times, and methanol gave the same result at three concentrations and three liquid volumes. All values are
@@ -456,7 +458,7 @@ explanation:
   - id: d2
     year: 1984
     trust: good
-    weight: 0.262
+    weight: 0.255
     appraisal: 'The constants come from ratios of peak areas in repeated extractions, so no literature value or
       detector calibration is needed. Scatter is 1 to 4% over wide concentration ranges, and n-butyl acetate gave
       87 and 86 at 25 °C by two different methods. The continuous extraction method is described in another paper,
@@ -466,23 +468,22 @@ explanation:
   - id: d4
     year: 1979
     trust: good
-    weight: 0.262
+    weight: 0.255
     appraisal: 'A careful direct measurement: both phases analysed on one detector, close temperature control, sorption
       errors identified and removed, and at least four cells per compound. Purity and pH are not stated, the volume
       calibration was checked with one compound only, and errors are ranges.'
   synthesis:
-    text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 9 measurements from 9 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Kaneko 1994 (26%), Ioffe 1984 (26%) and Kieckbusch
-      1979 (26%). They agree within their uncertainties. Result: −2.60 ± 0.08 kcal/mol. The uncertainty was raised
-      to our minimum of 0.08, because errors shared by several papers can''t be ruled out. As a check that played
-      no part in the value, 3 direct measurements that we have seen only in compilations have a median of −2.40.
-      We rate this result strong, because 4 of the 8 papers used are rated good or better, and no single paper moves
-      the value by more than 0.03.'
+      1979 (26%). They agree within their uncertainties. Result: −2.61 ± 0.08 kcal/mol. The uncertainty was raised
+      to our minimum of 0.08, because errors shared by several papers can''t be ruled out. We rate this result strong,
+      because 4 of the 9 papers used are rated good or better, and no single paper moves the value by more than
+      0.03.'
     robustness: strong
     leave_one_out:
-    - -2.624
-    - -2.582
+    - -2.638
+    - -2.597
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -496,6 +497,7 @@ explanation:
     Sander 2023: sander2023compilation
     Welke 1998: welke1998sorption
     van Ruth 2001: ruth2001interactions
+    van Ruth 2002a: ruth2002influence
     van Ruth 2002b: ruth2002lactoglobulin
   evidence_class: supported
 open_questions:

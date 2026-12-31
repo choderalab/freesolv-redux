@@ -38,6 +38,39 @@ determinations:
     date: '2026-12-28'
     note: See extractions/podoll1986tetrachlorodibenzodioxin.csv.
 - id: d2
+  source: schroy1985physical
+  via: null
+  location: Physical property data sheet, p. 879
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure log10(p/mmHg) = 12.89784 - 6477.132/T, 1.49E-09 mmHg at 25 C, measured from 30.1 to 71
+    C; solubility 0.000317 mg/L at 25 C, quoted
+  inputs:
+    kind: vp_solubility
+    P: 1.491e-09
+    P_units: mmHg
+    P_T_K: 298.15
+    P_T_range_K:
+    - 303.25
+    - 344.15
+    S: 9.846e-10
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.4
+  dg: -5.579
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The vapor pressure was measured by the authors. The solubility is quoted from another
+    laboratory and is 16 times the one used by Podoll 1986, which explains most of the difference between the two
+    values.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/schroy1985physical.csv.
+- id: d3
   source: shiu1988physical
   via: null
   location: Table V, p. 656
@@ -62,173 +95,23 @@ determinations:
     date: '2026-12-30'
     note: See extractions/shiu1988physical.csv.
   exclusion: estimate
-- id: d3
-  source: duchowicz2020henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.2
-    T_K: 298.15
-  dg: -3.677
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
-    a paper with a measurement was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
-- id: d4
-  source: hsdb2015substances
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.2
-    T_K: 298.15
-  dg: -3.677
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
-- id: d5
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.3
-    T_K: 298.15
-  dg: -3.917
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
-- id: d6
-  source: govers1998partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 3.0E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.3
-    T_K: 298.15
-  dg: -3.917
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement
-    was read. Its number may come from that same measurement.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
-- id: d7
-  source: mclachlan1990conceptual
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 5.8E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.58
-    T_K: 298.15
-  dg: -4.308
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement
-    was read. Its number may come from that same measurement.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
-- id: d8
-  source: schroy1985physical
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 4.7E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.7
-    T_K: 298.15
-  dg: -5.548
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
-    lies far from the other measurements, and the cause is not known.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: pending
 consensus:
-  value: -4.336
-  sigma: 0.502
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -4.985
+  sigma: 1.141
+  method: random_effects_hk
+  birge_ratio: 2.079
+  tau: 0.771
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 1
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.37 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
-  paper (Podoll 1986). The combined value is -4.34 ± 0.50 kcal/mol. 1 value far from the rest was set aside. FreeSolv's
-  value is kept until more of the original papers are read, because a change would rest on one measurement whose
-  method has the lowest trust rating.
+rationale: FreeSolv lists -3.37 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in the original
+  paper (Podoll 1986, Schroy 1985). They range from -5.58 to -4.34 kcal/mol. The combined value is -4.99 ± 1.14
+  kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+  too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -295,44 +178,14 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
-      measurement whose method has the lowest trust rating. The compound is therefore only in the unsafe database,
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol). The compound is therefore only in the unsafe database,
       with its v0.52 value.
   measurements:
-  - id: d3
-    year: 2020
-    trust: not assessed
-    weight: null
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
-  - id: d4
-    year: 2015
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
-    year: 2006
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d6
-    year: 1998
-    trust: not assessed
-    weight: null
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
-  - id: d7
-    year: 1990
-    trust: not assessed
-    weight: null
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
   - id: d1
     year: 1986
     trust: low
-    weight: 1.0
+    weight: 0.478
     appraisal: 'Nitrogen was passed over the labeled solid for two days and the trapped radioactivity gave the vapor
       pressure. Five runs agreed within about 10%, and changing the flow made no difference, so the gas was saturated.
       Purity of the labeled compound is not given, which matters because any more volatile labeled impurity would
@@ -340,34 +193,33 @@ explanation:
       For this compound: Only the vapor pressure was measured here. The solubility is quoted from Marple 1986 as
       about 19.3 parts per trillion, with no uncertainty or temperature given (p490). Both quantities are extremely
       small, so contamination or suspended particles could matter.'
-  - id: d8
+  - id: d2
     year: 1985
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: limited
+    weight: 0.522
+    appraisal: The vapor pressure was measured from just above room temperature, so little extrapolation is needed.
+      How it was measured is described in a conference paper that we have not read.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −4.34 ± 0.50 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Schroy 1985 (52%) and Podoll 1986 (48%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.77 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −4.99 ± 1.14 kcal/mol. We rate this result provisional, because none of the
+      papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -4.336
+    - -5.579
     - -4.336
   references:
     Geballe 2012: geballe2012sampl3
     Harner 2000: harner2000measurements
     Podoll 1986: podoll1986tetrachlorodibenzodioxin
-    Sander 2023: sander2023compilation
+    Schroy 1985: schroy1985physical
     Shiu 1988: shiu1988physical
   evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: a change would rest on one measurement whose method has the lowest
-  trust rating.'
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'

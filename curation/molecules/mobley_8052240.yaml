@@ -10,6 +10,40 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: nishida1977vapour
+  via: null
+  location: Table 2, p. 53; second vapor pressure and solubility quoted from GuthrieSolv
+  method: vp_solubility
+  tier: B
+  reported: log10(p/mmHg) = 10.8 - 24700/(2.303 x 1.987 T), 4.97e-08 mmHg at 25 C; vapor pressure log10(p/mmHg)
+    = -8.309 at 25 C (Shimizu 1987); solubility 1.29E-06 M at 25 C (Kuroiwa 1973)
+  inputs:
+    kind: vp_solubility
+    P:
+    - 4.968e-08
+    - 4.908e-09
+    P_units: mmHg
+    P_T_K: 298.15
+    P_T_range_K:
+    - 393
+    - 488
+    S: 1.29e-06
+    S_units: M
+    S_T_K: 298.15
+  dg: -8.44
+  sigma: 1.07
+  used: true
+  reason: Read in the paper. The vapor pressure was measured above 120 C and extrapolated about 100 degrees. The
+    authors say that their method can carry dye particles along with the gas, which makes the pressure too high.
+    The pressure of Shimizu 1987 and the solubility are measurements that we have not read in their papers.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/nishida1977vapour.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,18 +57,20 @@ determinations:
     T_K: 298.15
   dg: -9.134
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
+    a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
+  exclusion: superseded
 consensus:
-  value: -9.134
-  sigma: 0.45
+  value: -8.44
+  sigma: 1.129
   method: single
   birge_ratio: null
   tau: null
@@ -46,10 +82,9 @@ consensus:
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -9.44 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -9.13 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020), which
-  repeat or derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -9.44 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Nishida 1977). The combined value is -8.44 ± 1.13 kcal/mol. FreeSolv's value is kept until more of the
+  original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -80,30 +115,37 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020), which repeat or derive numbers from other work, so the
-      original measurements have to be identified first. The compound is therefore only in the unsafe database,
-      with its v0.52 value.
+    text: FreeSolv's value is kept until more of the original papers are read, because the one usable measurement
+      is too uncertain (above 0.6 kcal/mol). The compound is therefore only in the unsafe database, with its v0.52
+      value.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
+  - id: d1
+    year: 1977
+    trust: low
+    weight: 1.0
+    appraisal: The authors write that effusion results from another laboratory are probably more correct than theirs.
+      The pressures were extrapolated by about 100 degrees, and two-figure constants add rounding error.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.13 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −8.44 ± 1.13 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -9.134
-    - -9.134
+    - -8.44
+    - -8.44
   references:
-    Duchowicz 2020: duchowicz2020henry
     Guthrie 2014: guthrie2014sampl4
+    Kuroiwa 1973: kuroiwa1973solubilities
+    Nishida 1977: nishida1977vapour
     Sander 2023: sander2023compilation
-  evidence_class: compiled_only
+    Shimizu 1987: shimizu1987vapour
+  evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -112,3 +154,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the one usable measurement is too uncertain (above 0.6 kcal/mol).'

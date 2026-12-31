@@ -165,6 +165,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
 - id: d7
+  source: ruth2002influence
+  via: null
+  location: Table 4, p. 1032
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 61.02 x 10^-3 at 37 C without emulsifier (three vials, mean CV 5.1%)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.06102
+    T_K: 310.15
+    rel_sigma: 0.1
+    dlnH_dinvT_K: 3500.0
+    compiler_rel_sigma: 0.5
+  dg: -1.902
+  sigma: 0.308
+  used: true
+  reason: Read in the paper. Headspace gas chromatography at 37 C, although the compilation lists some of these
+    numbers at 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/ruth2002influence.csv.
+- id: d8
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -189,7 +216,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
-- id: d8
+- id: d9
   source: schuhfried2011measurements
   via: null
   location: Table 1, p. 312
@@ -214,7 +241,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/schuhfried2011measurements.csv.
-- id: d9
+- id: d10
   source: straver2005henry
   via: null
   location: ThermoML v2020-09-30, 10.1021/je0495942
@@ -254,7 +281,7 @@ determinations:
     by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-30'
     note: See extractions/thermoml2020.csv.
-- id: d10
+- id: d11
   source: falabella2007water
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -277,7 +304,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: physical
-- id: d11
+- id: d12
   source: coquelet2005henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -301,7 +328,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: pending
-- id: d12
+- id: d13
   source: iliuta2005liquid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -325,7 +352,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: pending
-- id: d13
+- id: d14
   source: rosa2003heterogeneous
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -342,32 +369,6 @@ determinations:
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 7 papers
     with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: pending
-- id: d14
-  source: ruth2002influence
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.4E-03 mol/(m3 Pa) at 310 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0064
-    T_K: 310.0
-    dlnH_dinvT_K: 3500.0
-  dg: -1.903
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
-    web page; corrected with the median of 20 listed temperature slopes (3500 K). Not used: the same group''s 2001
-    paper measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
@@ -546,10 +547,10 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -1.489
+  value: -1.499
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.578
+  birge_ratio: 0.685
   tau: 0.0
   method_split: null
   floors_applied:
@@ -557,13 +558,13 @@ consensus:
   tiers:
   - A
   - B
-  n: 8
+  n: 9
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -1.61 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them read
-  in the original paper (Bruneel 2016, Hine 1965, Pollien 2003, Przyjazny 1983, van Ruth 2001, van Ruth 2002b, Schuhfried
-  2011, Straver 2005). They range from -2.11 to -1.45 kcal/mol. The combined value is -1.49 ± 0.08 kcal/mol. 1 value
-  far from the rest was set aside.
+rationale: FreeSolv lists -1.61 kcal/mol with a placeholder uncertainty. 9 measurements were used, 9 of them read
+  in the original paper (Bruneel 2016, Hine 1965, Pollien 2003, Przyjazny 1983, van Ruth 2001, van Ruth 2002a, van
+  Ruth 2002b, Schuhfried 2011, Straver 2005). They range from -2.11 to -1.45 kcal/mol. The combined value is -1.50
+  ± 0.08 kcal/mol. 1 value far from the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -631,8 +632,8 @@ explanation:
       but repetition in later compilations is not independent support.
   - kind: The newer measurements shift it slightly
     confidence: shown
-    text: '6 of the 8 measurements used are more positive than FreeSolv''s −1.61, and the combined value differs
-      by 0.12 kcal/mol. 5 of these 6 papers are newer than the 1981 source of FreeSolv''s number. Methods: Bruneel
+    text: '6 of the 9 measurements used are more positive than FreeSolv''s −1.61, and the combined value differs
+      by 0.11 kcal/mol. 5 of these 6 papers are newer than the 1981 source of FreeSolv''s number. Methods: Bruneel
       2016, dynamic absorption; Schuhfried 2011, inert gas stripping of 120 mL solution with proton-transfer-reaction
       mass spectrometry; Straver 2005, gas chromatography on a column loaded with water, relative to a reference
       compound; Przyjazny 1983, static headspace GC calibrated with stock solutions. We trust Bruneel 2016, Schuhfried
@@ -642,7 +643,7 @@ explanation:
   - id: d1
     year: 2016
     trust: good
-    weight: 0.226
+    weight: 0.221
     appraisal: 'Nitrogen carrying a constant trace of the compound was bubbled through 20 mL of deionised water
       at 25 C until the outlet concentration matched the inlet, and the amount absorbed gave the partition coefficient
       (p546-548). The method is absolute, does not need each bubble to reach equilibrium, was corrected with a blank
@@ -651,42 +652,42 @@ explanation:
       and pressure to which the metered gas flow refers are not stated, which could hide a systematic error of up
       to about 9% (my estimate). For this compound: Five repeats at 25 C with a relative standard deviation of 2.3%
       (p548). The inlet concentration of this compound drifted by 4.3% RSD over 6 h (p547). Purity not stated.'
-  - id: d8
+  - id: d9
     year: 2011
     trust: good
-    weight: 0.226
+    weight: 0.221
     appraisal: 'Nitrogen was bubbled through very dilute solutions at 25 C and the constant came from how fast the
       vapor signal fell, with a separately calibrated gas flow, so no literature value enters. Purity is given for
       every compound, and three to five independent runs agree within 3-11%. The temperature tolerance is not stated.
       The equilibrium check was made for diethyl sulfide only and its result is not shown. For this compound: Largest
       relative scatter, 11%, over four runs (p312).'
-  - id: d10
+  - id: d11
     year: 2007
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d11
+  - id: d10
     year: 2005
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.221
+    appraisal: 'A careful relative method: retention on water is compared with that of a reference compound. All
+      values depend on a literature average for methanol, which the authors say could add a 3% error (0.02 kcal/mol).
+      For this compound: eight runs with three reference compounds gave 170 to 185; the scatter is larger because
+      the compound is barely retained (p. 1175).'
   - id: d12
     year: 2005
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d9
-    year: 2005
-    trust: good
-    weight: 0.226
-    appraisal: 'A careful relative method: retention on water is compared with that of a reference compound. All
-      values depend on a literature average for methanol, which the authors say could add a 3% error (0.02 kcal/mol).
-      For this compound: eight runs with three reference compounds gave 170 to 185; the scatter is larger because
-      the compound is barely retained (p. 1175).'
   - id: d13
+    year: 2005
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d14
     year: 2003
     trust: not assessed
     weight: null
@@ -695,19 +696,19 @@ explanation:
   - id: d4
     year: 2003
     trust: limited
-    weight: 0.087
+    weight: 0.085
     appraisal: 'Air was bubbled through a dilute solution at 25 C and the constant was obtained from how fast the
       vapor signal fell, so no calibration or literature value enters. Compound purity, temperature tolerance, flow
       calibration and the concentrations in water are not reported. The equilibrium test was done in an earlier
       paper with a different gas disperser. Most compounds have three or four determinations, but dimethyl sulfide
       has only one. For this compound: Only one measurement in water, so no standard deviation is given (p74).'
-  - id: d14
-    year: 2002
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d7
+    year: 2002
+    trust: limited
+    weight: 0.024
+    appraisal: The compounds were mixed together and shaken for only 6 minutes. The values must be corrected from
+      37 °C.
+  - id: d8
     year: 2002
     trust: low
     weight: 0.009
@@ -774,7 +775,7 @@ explanation:
   - id: d5
     year: 1983
     trust: good
-    weight: 0.113
+    weight: 0.111
     appraisal: 'Sulfur compounds in water were equilibrated for 90 min at 25, 35, 45 and 70 C, within 0.1 C, and
       the vapor was analyzed against injections of the stock solution (p250-252). Only glass and Teflon touched
       the solutions, and results at 0.1, 1 and 10 ppm mostly agree (p250, 255). The scatter is about 5% on average,
@@ -799,25 +800,25 @@ explanation:
   - id: d2
     year: 1965
     trust: limited
-    weight: 0.087
+    weight: 0.085
     appraisal: Most of Table III is collected from other work, but five compounds were measured. Dimethyl ether
       and methanethiol were let into a flask of known volume, water was added stepwise, and the uptake was read
       from gas volumes and pressures; repeated runs agreed within 2%. Dimethyl sulfide, thiophenol and thioanisole
       were stirred with water for at least 4 hours and the clear solutions measured by ultraviolet absorption. Purity
       is not stated and the bath for the liquids was held only to 2 °C.
   synthesis:
-    text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 9 measurements from 9 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bruneel 2016 (23%), Schuhfried 2011 (23%) and Straver
-      2005 (23%). They agree within their uncertainties. Result: −1.49 ± 0.08 kcal/mol. The uncertainty was raised
+      have not read, counts for less. The largest weights are Bruneel 2016 (22%), Schuhfried 2011 (22%) and Straver
+      2005 (22%). They agree within their uncertainties. Result: −1.50 ± 0.08 kcal/mol. The uncertainty was raised
       to our minimum of 0.08, because errors shared by several papers can''t be ruled out. Read but set aside: Marin
-      1999 (−2.19, an unresolved question). As a check that played no part in the value, 10 direct measurements
-      that we have seen only in compilations have a median of −1.50. We rate this result strong, because 4 of the
-      8 papers used are rated good or better, and no single paper moves the value by more than 0.01.'
+      1999 (−2.19, an unresolved question). As a check that played no part in the value, 9 direct measurements that
+      we have seen only in compilations have a median of −1.49. We rate this result strong, because 4 of the 9 papers
+      used are rated good or better, and no single paper moves the value by more than 0.01.'
     robustness: strong
     leave_one_out:
-    - -1.502
-    - -1.481
+    - -1.514
+    - -1.489
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -835,6 +836,7 @@ explanation:
     Schuhfried 2011: schuhfried2011measurements
     Straver 2005: straver2005henry
     van Ruth 2001: ruth2001interactions
+    van Ruth 2002a: ruth2002influence
     van Ruth 2002b: ruth2002lactoglobulin
   evidence_class: supported
 open_questions:

@@ -92,6 +92,34 @@ determinations:
     date: '2026-12-29'
     note: See extractions/rice1997henry.csv.
 - id: d4
+  source: spencer1979parathion
+  via: null
+  location: p. 276; solubility quoted from GuthrieSolv
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure 1.80E-05 mmHg at 25 C from the fitted line; solubilities 1.44E-04 M at 20 C and 2.22E-04
+    M at 30 C (Bowman 1985)
+  inputs:
+    kind: vp_solubility
+    P: 1.8e-05
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 0.0001788
+    S_units: M
+    S_T_K: 298.15
+  dg: -7.185
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The vapor pressure was measured at 25 C by gas saturation. The solubility is the geometric
+    mean of the values at 20 and 30 C, measurements that we have not read in their paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/spencer1979parathion.csv.
+- id: d5
   source: metcalfe1980volatilization
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -107,7 +135,7 @@ determinations:
   sigma: 0.212
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Guthrie''s
-    database; corrected with a generic entropy of hydration. Kept as a cross-check only: 2 papers with sound methods
+    database; corrected with a generic entropy of hydration. Kept as a cross-check only: 3 papers with sound methods
     were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -117,20 +145,21 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -7.65
-  sigma: 0.288
+  value: -7.574
+  sigma: 0.189
   method: random_effects_hk
-  birge_ratio: 0.054
+  birge_ratio: 0.852
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  - B
+  n: 3
 decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv lists -7.19 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Fendinger
-  1990, Rice 1997a). They range from -7.66 to -7.64 kcal/mol. The combined value is -7.65 ± 0.29 kcal/mol.
+rationale: FreeSolv lists -7.19 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Fendinger
+  1990, Rice 1997a, Spencer 1979). They range from -7.66 to -7.18 kcal/mol. The combined value is -7.57 ± 0.19 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -261,9 +290,9 @@ explanation:
       to the method can''t be excluded.'
   - kind: The measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more negative than FreeSolv''s −7.19, and the combined value differs by 0.46
-      kcal/mol. Methods: Rice 1997a, wetted-wall column; Fendinger 1990, wetted-wall column. We trust Rice 1997a
-      most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions, repeat
+    text: '2 of the 3 measurements used are more negative than FreeSolv''s −7.19, and the combined value differs
+      by 0.38 kcal/mol. Methods: Rice 1997a, wetted-wall column; Fendinger 1990, wetted-wall column. We trust Rice
+      1997a most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions, repeat
       measurements and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
   measurements:
   - id: d1
@@ -279,35 +308,41 @@ explanation:
   - id: d3
     year: 1997
     trust: good
-    weight: 0.425
+    weight: 0.355
     appraisal: 'A direct method that analyzes both phases, checked by loading the compound from the air as well
       as from the water. Purity is not given. Measured at 20 °C. For this compound: three runs with a 31% standard
       error.'
   - id: d2
     year: 1990
     trust: limited
-    weight: 0.575
+    weight: 0.481
     appraisal: 'A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs.
       Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated
       inconsistently (23 or 25 °C). For this compound: Only three determinations, although the text says averages
       are of five to eight.'
-  - id: d4
+  - id: d5
     year: 1980
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d4
+    year: 1979
+    trust: good
+    weight: 0.164
+    appraisal: The vapor pressure was measured at 25 °C itself, many times, and the purity of the sample made no
+      difference. Older values are several times higher; two more recent ones agree with it.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fendinger 1990 (57%) and Rice 1997a (42%). They agree
-      within their uncertainties. Result: −7.65 ± 0.29 kcal/mol. Read but set aside: Chao 2017 (−6.30, a known problem
-      with the measurement). We rate this result moderate, because 1 of the 2 papers used is rated good or better,
-      and leaving out one paper moves the value by less than 0.01.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Fendinger 1990 (48%), Rice 1997a (36%) and Spencer
+      1979 (16%). They agree within their uncertainties. Result: −7.57 ± 0.19 kcal/mol. Read but set aside: Chao
+      2017 (−6.30, a known problem with the measurement). We rate this result strong, because 2 of the 3 papers
+      used are rated good or better, and no single paper moves the value by more than 0.08.'
+    robustness: strong
     leave_one_out:
-    - -7.66
-    - -7.643
+    - -7.65
+    - -7.493
   references:
     Bowman 1979: bowman1979aqueous
     Chao 2017: chao2017henry

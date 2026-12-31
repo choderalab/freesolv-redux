@@ -51,10 +51,9 @@ determinations:
       K_h: 0.64
   dg: -2.8
   sigma: 0.088
-  used: false
-  reason: 'Read in the paper. It counts the hydrate, so it was corrected to the free aldehyde with a hydration constant
-    of 0.64 at 25 C. Headspace of a 5 ppm solution. The value counts the hydrate as dissolved aldehyde. Set aside:
-    it lies far from the other measurements, and the cause is not known.'
+  used: true
+  reason: Read in the paper. It counts the hydrate, so it was corrected to the free aldehyde with a hydration constant
+    of 0.64 at 25 C. Headspace of a 5 ppm solution. The value counts the hydrate as dissolved aldehyde.
   duplicate_of: null
   verification:
     status: verified
@@ -62,7 +61,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-31'
     note: See extractions/buttery1965water.csv.
-  exclusion: pending
 - id: d3
   source: buttery1969food
   via: null
@@ -149,6 +147,36 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
 - id: d6
+  source: ruth2002influence
+  via: null
+  location: Table 4, p. 1032
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 18.27 x 10^-3 at 37 C without emulsifier (three vials, mean CV 5.1%)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.01827
+    T_K: 310.15
+    rel_sigma: 0.1
+    dlnH_dinvT_K: 7350.0
+    hydrate:
+      K_h: 0.421
+    compiler_rel_sigma: 0.5
+  dg: -2.705
+  sigma: 0.308
+  used: true
+  reason: Read in the paper. It counts the hydrate, so it was corrected to the free aldehyde with a hydration constant
+    of 0.42 at 37 C. Headspace gas chromatography at 37 C, although the compilation lists some of these numbers
+    at 25 C. The measured value counts the hydrate (gem-diol) as dissolved aldehyde.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/ruth2002influence.csv.
+- id: d7
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -177,7 +205,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
-- id: d7
+- id: d8
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -205,52 +233,28 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
-- id: d8
-  source: ruth2002influence
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.1E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.021
-    T_K: 298.15
-  dg: -2.342
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
-    measured at 37 C, not 25 C, so the temperature must be checked first.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: pending
 consensus:
-  value: -2.069
-  sigma: 0.116
+  value: -2.321
+  sigma: 0.204
   method: random_effects_hk
-  birge_ratio: 0.533
-  tau: 0.0
+  birge_ratio: 2.32
+  tau: 0.367
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - A
   - C
-  n: 5
-decision: revised_within_uncertainty
+  n: 7
+decision: revised_uncertainty
 flags:
 - hydrates
-rationale: FreeSolv lists -2.29 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read
-  in the original paper (Buttery 1969, Li 1993a, van Ruth 2001, van Ruth 2002b, Zhou 1990). They range from -2.51
-  to -2.00 kcal/mol. The combined value is -2.07 ± 0.12 kcal/mol. 1 value far from the rest was set aside. This
-  aldehyde partly forms a hydrate in water, and most papers report the total. The values were corrected to the free
-  aldehyde with a hydration constant of 0.64, the mean of 8 measurements on butanal, pentanal and hexanal, because
-  none was found for this aldehyde and the constant does not depend on chain length.
+rationale: FreeSolv lists -2.29 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them read
+  in the original paper (Buttery 1965, Buttery 1969, Li 1993a, van Ruth 2001, van Ruth 2002a, van Ruth 2002b, Zhou
+  1990). They range from -2.80 to -2.00 kcal/mol. The combined value is -2.32 ± 0.20 kcal/mol. This aldehyde partly
+  forms a hydrate in water, and most papers report the total. The values were corrected to the free aldehyde with
+  a hydration constant of 0.64, the mean of 8 measurements on butanal, pentanal and hexanal, because none was found
+  for this aldehyde and the constant does not depend on chain length.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -326,48 +330,39 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Buttery 1969. The listed uncertainty, 0.60, is
     FreeSolv''s placeholder for a missing one, not a measured error.'
-  cause: The value counts the hydrate
-  cause_confidence: shown
-  assessment_heading: What is wrong with it
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: The value counts the hydrate
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's number is the air/water ratio measured by Buttery 1969. They measured all the aldehyde in the
-      water. Part of it reacts with water to form a hydrate (a gem-diol), which is a different molecule from the
-      one FreeSolv draws and does not evaporate. At 25 °C there are about 0.6 hydrate molecules for each free aldehyde
-      molecule, taken from published measurements on butanal, pentanal and hexanal listed by Doussin 2013, because
-      none was found for this aldehyde and the ratio does not depend on chain length. Counting them makes the aldehyde
-      look about 0.29 kcal/mol too soluble. The measurement itself is supported by the later ones; what was missing
-      is the correction. FreeSolv already treats formaldehyde as the free molecule, so this makes the aldehydes
-      consistent.
-  - kind: Newer measurements disagree with it
-    confidence: shown
-    text: '4 of the 5 measurements used are more positive than FreeSolv''s −2.29, and the combined value differs
-      by 0.22 kcal/mol. 3 of these 4 papers are newer than the 1969 source of FreeSolv''s number. Methods: Li 1993a,
-      headspace GC water-hexadecane partition combined with separate gas-hexadecane coefficient; Zhou 1990, bubble
-      column with two bottles in series, DNPH derivatization and HPLC; van Ruth 2001, static headspace GC with external
-      calibration. We trust Li 1993a, Zhou 1990 and Buttery 1969 most: each reports a controlled temperature, dilute
-      solutions and repeat measurements. The others carry more doubt.'
+    text: The combined evidence, −2.32 ± 0.20, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. FreeSolv's number is the air/water ratio measured by Buttery 1969. They measured
+      all the aldehyde in the water. Part of it reacts with water to form a hydrate (a gem-diol), which is a different
+      molecule from the one FreeSolv draws and does not evaporate. At 25 °C there are about 0.6 hydrate molecules
+      for each free aldehyde molecule, taken from published measurements on butanal, pentanal and hexanal listed
+      by Doussin 2013, because none was found for this aldehyde and the ratio does not depend on chain length. Counting
+      them makes the aldehyde look about 0.29 kcal/mol too soluble. The measurement itself is supported by the later
+      ones; what was missing is the correction. FreeSolv already treats formaldehyde as the free molecule, so this
+      makes the aldehydes consistent.
   measurements:
   - id: d6
     year: 2002
+    trust: limited
+    weight: 0.117
+    appraisal: The compounds were mixed together and shaken for only 6 minutes. The values must be corrected from
+      37 °C.
+  - id: d7
+    year: 2002
     trust: low
-    weight: 0.017
+    weight: 0.066
     appraisal: Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
       the liquid concentration was corrected for what had moved into the gas. The measurement is 12 C above 25 C,
       with no other temperature from which to correct it.
-  - id: d8
-    year: 2002
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d5
     year: 2001
     trust: limited
-    weight: 0.046
+    weight: 0.117
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
@@ -377,17 +372,17 @@ explanation:
   - id: d4
     year: 1993
     trust: good
-    weight: 0.034
+    weight: 0.099
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
       and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
-  - id: d7
+  - id: d8
     year: 1990
     trust: high
-    weight: 0.545
+    weight: 0.204
     appraisal: 'Air was bubbled through two bottles of dilute carbonyl solution at 10 to 45 C, within 0.1 C, and
       both phases were analyzed by liquid chromatography after conversion to hydrazones (p1864-1865). The result
       did not depend on the number of bottles or on flow rates of 100 to 400 mL/min, wall losses were not detectable,
@@ -397,7 +392,7 @@ explanation:
   - id: d3
     year: 1969
     trust: good
-    weight: 0.357
+    weight: 0.197
     appraisal: Vapor and solution samples from a Teflon bottle at 25 C were injected alternately into the same gas
       chromatograph, so the ratio of peak areas gives the partition coefficient without any calibration (p386).
       Each value averages 4 to 10 determinations, with standard deviations of about 2 to 15% for most compounds
@@ -407,23 +402,23 @@ explanation:
   - id: d2
     year: 1965
     trust: good
-    weight: null
+    weight: 0.2
     appraisal: 'A direct and calibration-free measurement at high dilution with purified compounds and at least
       five replicates. Equilibration was only 15 min, the bottle was squeezed to sample, and adsorption was tested
       for only propanal and hexanal, which leaves the less volatile and more hydrophobic octanal and nonanal least
       secure. For this compound: Adsorption not tested.'
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Zhou 1990 (55%), Buttery 1969 (36%) and van Ruth 2001
-      (5%). They agree within their uncertainties. Result: −2.07 ± 0.12 kcal/mol. A further 0.08 was added for an
-      error shared by the measurements (shared hydration constant). Read but set aside: Buttery 1965 (−2.80, an
-      unresolved question). We rate this result strong, because 3 of the 5 papers used are rated good or better,
-      and no single paper moves the value by more than 0.04.'
-    robustness: strong
+      have not read, counts for less. The largest weights are Zhou 1990 (20%), Buttery 1965 (20%) and Buttery 1969
+      (20%). The measurements scatter more than their uncertainties explain, so an extra 0.37 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −2.32 ± 0.20 kcal/mol. A further 0.08 was added for an
+      error shared by the measurements (shared hydration constant). We rate this result provisional, because leaving
+      out one paper moves the value by up to 0.22.'
+    robustness: provisional
     leave_one_out:
-    - -2.11
-    - -2.038
+    - -2.399
+    - -2.097
   references:
     Abraham 1990: abraham1990thermodynamics
     Buttery 1965: buttery1965water
@@ -431,9 +426,9 @@ explanation:
     Doussin 2013: doussin2013structure
     Li 1993a: li1993measurement
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Zhou 1990: zhou1990apparent
     van Ruth 2001: ruth2001interactions
+    van Ruth 2002a: ruth2002influence
     van Ruth 2002b: ruth2002lactoglobulin
   evidence_class: supported
 open_questions: []

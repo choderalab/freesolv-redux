@@ -101,7 +101,7 @@ IONIZABLE = [Chem.MolFromSmarts(s) for s in ("C(=O)[OH]", "[NX3;H2,H1,H0;!$(N-C=
 # temperature fits fail for several compounds.
 READ = ("primary", "transcription")  # the paper itself, or its data table as published by NIST (ThermoML)
 CALIBRATED = ("hiatt2013determination", "altschuh1999henry", "chao2017henry", "ruth2001interactions",
-              "ruth2002lactoglobulin", "kim2014recent", "karl2003dynamic", "hansen1993determination",
+              "ruth2002lactoglobulin", "ruth2002influence", "kim2014recent", "karl2003dynamic", "hansen1993determination",
               "ji2008henry", "lee2012determination", "ofarrell2010henry")  # Ji 2008 is relative to a benzaldehyde value taken from another paper
 
 
@@ -136,7 +136,7 @@ SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or 
     "shiu1988physical", "burkhard1985henry", "compernolle2014henry", "lide1995handbook", "abraham1984thermodynamics",
     "abraham1994hydrogen", "paasivirta2009environmentally", "govers1998partition", "yaws2003solubility",
     "plyasunov2001semiempirical", "schuurmann2000prediction", "irmann1965einfache", "sacan2005physico", "guthriesolv",
-    "dilling1977interphase", "sanders1983chamber", "siebers1994pesticides", "wauchope1992pesticide", "siebers1996airborne", "khan1980pesticides", "gunther1968reported", "bailey1965herbicides", "glotfelty1987pesticides", "spencer1976literature", "kidd1991agrochemicals", "merck1996index", "mackay1997handbook", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
+    "dilling1977interphase", "sanders1983chamber", "siebers1994pesticides", "burkhard1981volatilisation", "chiou1980evaporation", "yoshida1983steady", "wauchope1992pesticide", "siebers1996airborne", "khan1980pesticides", "gunther1968reported", "bailey1965herbicides", "glotfelty1987pesticides", "spencer1976literature", "kidd1991agrochemicals", "merck1996index", "mackay1997handbook", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
 }
 
 DATABASES = {"hsdb2015substances", "mackay2006handbook", "mackay1993illustrated", "mackay1995illustrated", "eastcott1988environmentally"}  # collections of numbers from elsewhere, not measurements

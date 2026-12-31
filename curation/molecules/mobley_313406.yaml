@@ -212,6 +212,33 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
 - id: d9
+  source: ruth2002influence
+  via: null
+  location: Table 4, p. 1032
+  method: direct_partition
+  tier: A
+  reported: air/water partition coefficient 1.2 x 10^-3 at 37 C without emulsifier (three vials, mean CV 5.1%)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.0012
+    T_K: 310.15
+    rel_sigma: 0.1
+    dlnH_dinvT_K: 6900.0
+    compiler_rel_sigma: 0.5
+  dg: -4.491
+  sigma: 0.308
+  used: true
+  reason: Read in the paper. Headspace gas chromatography at 37 C, although the compilation lists some of these
+    numbers at 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/ruth2002influence.csv.
+- id: d10
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -237,7 +264,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
   exclusion: physical
-- id: d10
+- id: d11
   source: rytting1978thermodynamic
   via: null
   location: Table I, p. 616
@@ -261,7 +288,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/rytting1978thermodynamic.csv.
-- id: d11
+- id: d12
   source: straver2005henry
   via: null
   location: ThermoML v2020-09-30, 10.1021/je0495942
@@ -303,7 +330,7 @@ determinations:
     by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-30'
     note: See extractions/thermoml2020.csv.
-- id: d12
+- id: d13
   source: vrbka2005measurement
   via: null
   location: ThermoML v2020-09-30, 10.1016/j.fluid.2005.08.018
@@ -347,7 +374,7 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-30'
     note: See extractions/thermoml2020.csv.
-- id: d13
+- id: d14
   source: vitenberg2008chromatographic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -371,7 +398,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: pending
-- id: d14
+- id: d15
   source: falabella2006henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -388,30 +415,6 @@ determinations:
   used: false
   reason: 'Measured value listed by Sander; we read that paper, but have not matched this number to one in it. Kept
     as a cross-check only: 8 papers with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: pending
-- id: d15
-  source: ruth2002influence
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 3.2E-01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.32
-    T_K: 298.15
-  dg: -3.956
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Not used: the same group''s 2001 paper
-    measured at 37 C, not 25 C, so the temperature must be checked first.'
   duplicate_of: null
   verification:
     status: verified
@@ -516,10 +519,10 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -4.914
+  value: -4.903
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.456
+  birge_ratio: 0.579
   tau: 0.0
   method_split: null
   floors_applied:
@@ -527,13 +530,13 @@ consensus:
   tiers:
   - A
   - C
-  n: 10
+  n: 11
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -4.85 kcal/mol with a placeholder uncertainty. 10 measurements were used, 10 of them read
+rationale: FreeSolv lists -4.85 kcal/mol with a placeholder uncertainty. 11 measurements were used, 11 of them read
   in the original paper (Altschuh 1999, Butler 1933, Butler 1935a, Kaneko 1994, Li 1993a, Richon 1985, van Ruth
-  2001, Rytting 1978, Straver 2005, Vrbka 2005). They range from -5.22 to -4.83 kcal/mol. The combined value is
-  -4.91 ± 0.08 kcal/mol.
+  2001, van Ruth 2002a, Rytting 1978, Straver 2005, Vrbka 2005). They range from -5.22 to -4.49 kcal/mol. The combined
+  value is -4.90 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -613,41 +616,35 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −4.91 ± 0.08, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −4.90 ± 0.08, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Butler 1935a and Rytting 1978 may be the original source of FreeSolv's value,
       so it is not independent support.
   measurements:
-  - id: d13
+  - id: d14
     year: 2008
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d14
+  - id: d15
     year: 2006
     trust: not assessed
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d11
-    year: 2005
-    trust: good
-    weight: 0.254
-    appraisal: 'A careful relative method: retention on water is compared with that of a reference compound. All
-      values depend on a literature average for methanol, which the authors say could add a 3% error (0.02 kcal/mol).'
   - id: d12
     year: 2005
+    trust: good
+    weight: 0.247
+    appraisal: 'A careful relative method: retention on water is compared with that of a reference compound. All
+      values depend on a literature average for methanol, which the authors say could add a 3% error (0.02 kcal/mol).'
+  - id: d13
+    year: 2005
     trust: not assessed
-    weight: 0.064
+    weight: 0.062
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
-  - id: d15
-    year: 2002
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d9
+  - id: d10
     year: 2002
     trust: low
     weight: null
@@ -656,10 +653,16 @@ explanation:
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
       the liquid concentration was corrected for what had moved into the gas. The measurement is 12 C above 25 C,
       with no other temperature from which to correct it.
+  - id: d9
+    year: 2002
+    trust: limited
+    weight: 0.026
+    appraisal: The compounds were mixed together and shaken for only 6 minutes. The values must be corrected from
+      37 °C.
   - id: d8
     year: 2001
     trust: limited
-    weight: 0.027
+    weight: 0.026
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
@@ -675,7 +678,7 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.029
+    weight: 0.028
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -691,7 +694,7 @@ explanation:
   - id: d4
     year: 1994
     trust: good
-    weight: 0.254
+    weight: 0.247
     appraisal: 'Water and air from the same sealed vial were injected into one gas chromatograph, so the partition
       coefficient is a simple ratio that needs no standards. Compounds were over 99% pure, each was measured five
       times, and methanol gave the same result at three concentrations and three liquid volumes. All values are
@@ -701,7 +704,7 @@ explanation:
   - id: d5
     year: 1993
     trust: good
-    weight: 0.02
+    weight: 0.019
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -717,7 +720,7 @@ explanation:
   - id: d7
     year: 1985
     trust: high
-    weight: 0.141
+    weight: 0.137
     appraisal: 'Helium was bubbled through a very dilute solution and the Henry constant followed from the decay
       of the solute signal, an absolute method. Temperature was held to 0.01 K, and changing the gas flow threefold
       moved the acetone result by less than 1%, which shows the bubbles were saturated. For the other compounds
@@ -729,10 +732,10 @@ explanation:
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d10
+  - id: d11
     year: 1978
     trust: limited
-    weight: 0.071
+    weight: 0.069
     appraisal: 'Alcohols and amines in dilute water were equilibrated in stoppered vials at 25 +/- 0.05 C and the
       vapor was analyzed by gas chromatography (p615-616). Purity was at least 99.5%, and the amines were kept neutral
       with 0.01 N sodium hydroxide. No scatter, number of repeats or vapor calibration is given, and the data behind
@@ -748,7 +751,7 @@ explanation:
   - id: d3
     year: 1935
     trust: limited
-    weight: 0.071
+    weight: 0.069
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -759,24 +762,24 @@ explanation:
   - id: d2
     year: 1933
     trust: limited
-    weight: 0.071
+    weight: 0.069
     appraisal: 'Partial pressures were measured directly at 25 C with purified alcohols, duplicate runs and weighed
       calibration solutions. The main weakness is concentration: the most dilute solutions hold 1 mol% alcohol,
       so the values at infinite dilution come from extrapolating activity coefficients that are still rising. How
       saturation of the air was checked is left to an earlier paper.'
   synthesis:
-    text: 'We combined 10 measurements from 10 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 11 measurements from 11 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Straver 2005 (25%), Kaneko 1994 (25%) and Richon 1985
-      (14%). They agree within their uncertainties. Result: −4.91 ± 0.08 kcal/mol. The uncertainty was raised to
+      (14%). They agree within their uncertainties. Result: −4.90 ± 0.08 kcal/mol. The uncertainty was raised to
       our minimum of 0.08, because errors shared by several papers can''t be ruled out. Read but set aside: van
-      Ruth 2002b (−4.35, a known problem with the measurement). As a check that played no part in the value, 8 direct
-      measurements that we have seen only in compilations have a median of −4.82. We rate this result strong, because
-      4 of the 10 papers used are rated good or better, and no single paper moves the value by more than 0.02.'
+      Ruth 2002b (−4.35, a known problem with the measurement). As a check that played no part in the value, 7 direct
+      measurements that we have seen only in compilations have a median of −4.85. We rate this result strong, because
+      4 of the 11 papers used are rated good or better, and no single paper moves the value by more than 0.02.'
     robustness: strong
     leave_one_out:
-    - -4.931
-    - -4.897
+    - -4.916
+    - -4.883
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
@@ -801,6 +804,7 @@ explanation:
     Vrbka 2005: vrbka2005measurement
     Welke 1998: welke1998sorption
     van Ruth 2001: ruth2001interactions
+    van Ruth 2002a: ruth2002influence
     van Ruth 2002b: ruth2002lactoglobulin
   evidence_class: supported
 open_questions: []

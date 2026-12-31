@@ -35,26 +35,30 @@ determinations:
     note: See extractions/shiu1997henry.csv.
 - id: d2
   source: tenhulscher1992temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 1, p. 1599
   method: direct_partition
   tier: A
-  reported: Hscp = 1.0E-02 mol/(m3 Pa) at 298.15 K
+  reported: H = 99 +/- 10 Pa m3/mol at 20 C (95% interval, six runs)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.01
-    T_K: 298.15
-  dg: -1.902
-  sigma: 0.15
+    form: Hpc_Pa_m3_mol
+    value: 99.0
+    T_K: 293.15
+    rel_sigma: 0.0515
+    compiler_rel_sigma: 0.1
+  dg: -1.741
+  sigma: 0.161
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Gas stripping of a buffered solution. The result did not change with the height of
+    the water column, which shows equilibrium. The printed interval covers only the scatter, so 10% is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-31'
+    note: See extractions/tenhulscher1992temperature.csv.
 - id: d3
   source: mackay1981critical
   via: sander2023compilation
@@ -70,22 +74,21 @@ determinations:
   dg: -1.628
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; we read that paper, but have not matched this number to one in it. Not
-    used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number
-    may come from that same measurement.'
+  reason: 'Measured value listed by Sander; we read that paper, but have not matched this number to one in it. Kept
+    as a cross-check only: 2 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-  exclusion: superseded
+  exclusion: pending
 consensus:
-  value: -1.673
-  sigma: 0.195
+  value: -1.66
+  sigma: 0.171
   method: random_effects_hk
-  birge_ratio: 1.015
-  tau: 0.034
+  birge_ratio: 0.578
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -93,9 +96,9 @@ consensus:
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -1.62 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them read
-  in the original paper (Shiu 1997a). They range from -1.90 to -1.62 kcal/mol. The combined value is -1.67 ± 0.20
-  kcal/mol.
+rationale: FreeSolv lists -1.62 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Shiu 1997a, ten Hulscher 1992). They range from -1.74 to -1.62 kcal/mol. The combined value
+  is -1.66 ± 0.17 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -151,13 +154,13 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −1.67 ± 0.20, is 0.05 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −1.66 ± 0.17, is 0.04 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d1
     year: 1997
     trust: good
-    weight: 0.823
+    weight: 0.695
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
@@ -166,10 +169,10 @@ explanation:
       percent. The authors report less accuracy below 10 Pa m3/mol (p29).
   - id: d2
     year: 1992
-    trust: not assessed
-    weight: 0.177
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.305
+    appraisal: The authors showed that the result does not depend on the height of the water column, which is the
+      usual weakness of this method. The values had to be corrected by 5 degrees.
   - id: d3
     year: 1981
     trust: not assessed
@@ -179,13 +182,12 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Shiu 1997a (82%) and ten Hulscher 1992 (18%). The
-      measurements scatter more than their uncertainties explain, so an extra 0.03 kcal/mol was allowed for each
-      and the final uncertainty is wider. Result: −1.67 ± 0.20 kcal/mol. We rate this result provisional, because
-      only one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Shiu 1997a (70%) and ten Hulscher 1992 (30%). They
+      agree within their uncertainties. Result: −1.66 ± 0.17 kcal/mol. We rate this result strong, because 2 of
+      the 2 papers used are rated good or better, and no single paper moves the value by more than 0.08.'
+    robustness: strong
     leave_one_out:
-    - -1.902
+    - -1.741
     - -1.624
   references:
     Abraham 1990: abraham1990thermodynamics
