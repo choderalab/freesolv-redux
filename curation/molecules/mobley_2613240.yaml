@@ -42,7 +42,7 @@ determinations:
 - id: d2
   source: varfolomeev2010methoxyphenols
   via: null
-  location: Table 2, p. 16506; solubility quoted from GuthrieSolv
+  location: Table 2, p. 16506; solubility from Table 1, p. 961 of Lun 1995
   method: vp_solubility
   tier: B
   reported: ln(p/Pa) = 321.05/R - 89037.85/(R T) - (82.2/R) ln(T/298.15), 14.82 Pa at 25 C, measured from 20 to
@@ -59,8 +59,8 @@ determinations:
   dg: -5.332
   sigma: 0.35
   used: true
-  reason: Read in the paper. The vapor pressure was measured by transpiration across 25 C. The solubility is a measurement
-    that we have not read in its paper.
+  reason: Read in the paper. The vapor pressure was measured by transpiration across 25 C. The solubility was measured
+    by shaking for 24 h and settling for 48 h at (25 ± 2) C, 6690 ± 59 g/m3.
   duplicate_of: null
   verification:
     status: verified
@@ -111,10 +111,43 @@ explanation:
     feeds:
     - step: 0
       how: copied
+  - work: Lun, Shiu and Mackay
+    year: 1995
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: paper_read
+    link: documented
+    sources:
+    - lun1995aqueous
+    note: 'Table 1, p. 961: 6690 ± 59 g/m³ at 25 °C, by shaking and settling'
+    input_for: solubility
+    evidence: measured
+    quantity: solubility
+    feeds:
+    - step: 1
+      how: calculated
+  - work: Varfolomeev, Abaidullina and co-workers
+    year: 2010
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: paper_read
+    link: documented
+    sources:
+    - varfolomeev2010methoxyphenols
+    note: 'Table 2, p. 16506: 14.82 Pa at 25 °C, by transpiration'
+    input_for: vapor pressure
+    evidence: measured
+    quantity: vapor pressure
+    feeds:
+    - step: 1
+      how: calculated
   trail: inputs
-  genealogy_summary: There is no gas-water measurement behind this number. Guthrie 2014 calculated it from a vapor
-    pressure and a solubility taken from other publications. The listed uncertainty, 0.10 kcal/mol, is a stated
-    value.
+  genealogy_summary: There is no gas-water measurement behind this number. Varfolomeev 2010 calculated it from a
+    vapor pressure and a solubility taken from other publications. It does cite its sources. The solubility was
+    measured by Lun 1995, which we read. The vapor pressure was measured by Varfolomeev 2010, which we read. The
+    listed uncertainty, 0.10 kcal/mol, is a stated value.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
@@ -142,6 +175,7 @@ explanation:
     - -5.332
   references:
     Guthrie 2014: guthrie2014sampl4
+    Lun 1995: lun1995aqueous
     Varfolomeev 2010: varfolomeev2010methoxyphenols
   evidence_class: supported
 open_questions: []
