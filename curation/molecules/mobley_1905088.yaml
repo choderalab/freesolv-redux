@@ -13,10 +13,9 @@ consensus: null
 decision: insufficient_data
 flags: []
 rationale: 'FreeSolv lists -2.38 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander 2023, so FreeSolv''s value is kept. The only published number found is repeated from one compilation
-  to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander 2023,
-  GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source
-  or measure the compound.'
+  or in Sander 2023, so FreeSolv''s value is kept. The only published number found is one Abraham and co-workers
+  calculated in 1990 from a solubility and a vapor pressure, without naming the source of either. Guthrie, Nicholls,
+  FreeSolv and Sander repeat it. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -32,20 +31,20 @@ explanation:
   - work: Nicholls et al.
     year: 2008
     kind: reuse
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -2.38 kcal/mol
+    dg: -2.38
+    basis: read
     link: documented
     sources:
     - nicholls2008predicting
-    note: The source FreeSolv cites. Not read yet
+    note: Table 1, p. 772. It gives Guthrie 1991 and Abraham 1990 as the sources
   - work: Mobley et al.
     year: 2008
     kind: reuse
     printed: -2.38 kcal/mol
     dg: -2.38
     basis: read
-    link: same_number
+    link: parallel
     sources:
     - mobley2008treating
     note: Supporting information, Table 1. It gives Guthrie 1991 as the source
@@ -68,7 +67,9 @@ explanation:
     link: documented
     sources:
     - abraham1990thermodynamics
-    note: Table 1, p. 296. Its footnote says the number was calculated there from solubilities and vapor pressures
+    note: Table 1, p. 296. Its footnote says the number was calculated there from solubilities and vapor pressures.
+      It does not name the sources of the solubility and vapor pressure, so the origin of this number is unknown
+    dead_end: Does not say where the number was measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Abraham 1990 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.20, is a stated value.
@@ -76,14 +77,13 @@ explanation:
     status: not_found
     note: The number was calculated from values taken from other publications. We have not found the experiments
       that those values came from.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is withdrawn
   shortcomings:
-  - kind: No usable measurement
+  - kind: No measurement identified
     confidence: shown
-    text: 'No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv''s
-      value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers,
-      then Sander) without saying where it was measured. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the
-      open literature. To settle it, someone has to trace that number to its source or measure the compound.'
+    text: The trail was followed to its end, Abraham 1990. It does not say where the number was measured. We know
+      of no other measurement of this compound. The value is taken out of the database files and kept in withdrawn.txt.
+      It can return if a measurement is found.
   measurements: []
   synthesis: null
   references:
@@ -91,6 +91,7 @@ explanation:
     Guthrie 1991: guthrie1991distant
     Nicholls 2008: nicholls2008predicting
     Sander 2023: sander2023compilation
+  origin_class: no_measurement
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

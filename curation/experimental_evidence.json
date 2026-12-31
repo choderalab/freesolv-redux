@@ -2142,11 +2142,58 @@
     "expt_reference": "J. Peter Guthrie, unpublished data, as provided to D. Mobley 2007/2008, and as cited in 10.1021/jp0764384",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "nicholls2008predicting",
+     "via": null,
+     "location": "Methods, section B, p. 770",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.0541 +/- 0.0008 M; vapor pressure 1.04 +/- 0.10 Torr at 25 C; the authors give -4.08 +/- 0.06 kcal/mol",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 1.04,
+      "P_units": "mmHg",
+      "P_T_K": 298.15,
+      "S": 0.0541,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "rel_sigma": 0.1
+     },
+     "dg": -4.073,
+     "sigma": 0.059,
+     "used": true,
+     "reason": "Read in the paper. The solubility was measured there by ultraviolet absorption, in 0.1 N potassium chloride. The vapor pressure was extrapolated from boiling points measured at reduced pressures by Laato 1964, whose paper was not read. The authors say the true error is probably larger than stated, because there were few experiments.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-31",
+      "note": "See extractions/nicholls2008predicting.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -4.073,
+    "sigma": 0.403,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "single_determination",
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -3.82 kcal/mol with a placeholder uncertainty. No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. FreeSolv's value comes from J. P. Guthrie. It is cited as unpublished data, so it cannot be checked. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature.",
+   "rationale": "FreeSolv lists -3.82 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Nicholls 2008). The combined value is -4.07 ± 0.40 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -2176,50 +2223,66 @@
       "note": "Supporting information, Table 1. It gives Guthrie, \"manuscript in preparation\", as the source"
      },
      {
-      "work": "Guthrie",
-      "year": 2007,
-      "kind": "inputs",
-      "printed": "",
-      "dg": null,
-      "basis": "cited",
-      "link": "documented",
+      "work": "Nicholls et al.",
+      "year": 2008,
+      "kind": "measurement",
+      "printed": "-3.82 kcal/mol; -4.08 in parentheses",
+      "dg": -3.82,
+      "basis": "read",
+      "link": "same_number",
       "sources": [
-       "guthrie2007manuscript"
+       "nicholls2008predicting"
       ],
-      "note": "Named by Mobley 2008 as the source. An unpublished manuscript, so we cannot tell whether the number was measured",
-      "not_obtained": "Unpublished manuscript; no later publication found in Crossref"
+      "note": "Table 1, p. 772, and Methods, p. 770. The solubility was measured there. The table keeps −3.82, which rests on older vapor pressure data, and gives −4.08 as the potentially more accurate value"
      }
     ],
-    "trail": "measurement_unread",
-    "genealogy_summary": "The trail leads to Guthrie 2007a, which we tried to get and could not, so this step has low confidence. We can't check how the number was obtained. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
-    "assessment_heading": "Why the value is kept, with low confidence",
+    "trail": "measurement_read",
+    "genealogy_summary": "The original measurement was found and read: Nicholls 2008. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Source known but not obtainable",
+      "kind": "Difference too small or uncertain to act on",
       "confidence": "shown",
-      "text": "The trail leads to Guthrie 2007a, which we looked for and could not obtain. That is not a reason to drop the value, so FreeSolv's value is kept, with low confidence. The record will be reopened if the paper turns up."
-     },
-     {
-      "kind": "No usable measurement",
-      "confidence": "shown",
-      "text": "No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. FreeSolv's value comes from J. P. Guthrie. It is cited as unpublished data, so it cannot be checked. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature."
+      "text": "The combined evidence, −4.07 ± 0.40, is 0.25 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value."
      }
     ],
-    "measurements": [],
-    "synthesis": null,
+    "measurements": [
+     {
+      "id": "d1",
+      "year": 2008,
+      "trust": "limited",
+      "weight": 1.0,
+      "appraisal": "The solubility was measured for this work with a sound optical method. The description is short, and the vapor pressure was extrapolated from boiling points in another paper."
+     }
+    ],
+    "synthesis": {
+     "text": "One measurement was usable, so its value is taken directly: −4.07 ± 0.40 kcal/mol. The uncertainty was raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
+     "robustness": "provisional",
+     "leave_one_out": [
+      -4.073,
+      -4.073
+     ]
+    },
     "references": {
-     "Guthrie 2007a": "guthrie2007manuscript",
+     "Laato 1964": "laato1964darstellung",
      "Mobley 2007": "mobley2007comparison",
      "Mobley 2008": "mobley2008treating",
-     "Sander 2023": "sander2023compilation"
-    },
-    "origin_class": "not_obtainable"
+     "Nicholls 2008": "nicholls2008predicting"
+    }
    },
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-31"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ],
+   "decision_override": "FreeSolv's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_1075836": {
    "mobley_id": "mobley_1075836",
@@ -26901,7 +26964,7 @@
    "consensus": null,
    "decision": "insufficient_data",
    "flags": [],
-   "rationale": "FreeSolv lists -2.38 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound.",
+   "rationale": "FreeSolv lists -2.38 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. The only published number found is one Abraham and co-workers calculated in 1990 from a solubility and a vapor pressure, without naming the source of either. Guthrie, Nicholls, FreeSolv and Sander repeat it. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature.",
    "explanation": {
     "genealogy": [
      {
@@ -26921,14 +26984,14 @@
       "work": "Nicholls et al.",
       "year": 2008,
       "kind": "reuse",
-      "printed": "",
-      "dg": null,
-      "basis": "cited",
+      "printed": "-2.38 kcal/mol",
+      "dg": -2.38,
+      "basis": "read",
       "link": "documented",
       "sources": [
        "nicholls2008predicting"
       ],
-      "note": "The source FreeSolv cites. Not read yet"
+      "note": "Table 1, p. 772. It gives Guthrie 1991 and Abraham 1990 as the sources"
      },
      {
       "work": "Mobley et al.",
@@ -26937,7 +27000,7 @@
       "printed": "-2.38 kcal/mol",
       "dg": -2.38,
       "basis": "read",
-      "link": "same_number",
+      "link": "parallel",
       "sources": [
        "mobley2008treating"
       ],
@@ -26967,7 +27030,8 @@
       "sources": [
        "abraham1990thermodynamics"
       ],
-      "note": "Table 1, p. 296. Its footnote says the number was calculated there from solubilities and vapor pressures"
+      "note": "Table 1, p. 296. Its footnote says the number was calculated there from solubilities and vapor pressures. It does not name the sources of the solubility and vapor pressure, so the origin of this number is unknown",
+      "dead_end": "Does not say where the number was measured"
      }
     ],
     "trail": "inputs",
@@ -26976,12 +27040,12 @@
      "status": "not_found",
      "note": "The number was calculated from values taken from other publications. We have not found the experiments that those values came from."
     },
-    "assessment_heading": "Why it is not settled yet",
+    "assessment_heading": "Why the value is withdrawn",
     "shortcomings": [
      {
-      "kind": "No usable measurement",
+      "kind": "No measurement identified",
       "confidence": "shown",
-      "text": "No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. The only published number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying where it was measured. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure the compound."
+      "text": "The trail was followed to its end, Abraham 1990. It does not say where the number was measured. We know of no other measurement of this compound. The value is taken out of the database files and kept in withdrawn.txt. It can return if a measurement is found."
      }
     ],
     "measurements": [],
@@ -26991,7 +27055,8 @@
      "Guthrie 1991": "guthrie1991distant",
      "Nicholls 2008": "nicholls2008predicting",
      "Sander 2023": "sander2023compilation"
-    }
+    },
+    "origin_class": "no_measurement"
    },
    "open_questions": [],
    "provenance": {
@@ -95450,17 +95515,15 @@
      {
       "work": "Smith",
       "year": 1942,
-      "kind": "inputs",
-      "printed": "",
+      "kind": "measurement",
+      "printed": "5.0% by mass at 25 °C",
       "dg": null,
-      "basis": "cited",
-      "link": "documented",
+      "basis": "read",
+      "link": "same_number",
       "sources": [
        "smith1942solubility"
       ],
-      "note": "Named by Guthrie 1991 as the source of the solubility. Not read yet",
-      "input_for": "solubility",
-      "evidence": "likely"
+      "note": "Table 1, p. 230. Named by Guthrie 1991 as the source of the solubility, and measured there by titration to the cloud point"
      },
      {
       "work": "Morrison and Shaw",
@@ -95479,11 +95542,7 @@
      }
     ],
     "trail": "inputs",
-    "genealogy_summary": "There is no gas-water measurement behind this number. Guthrie 1991 calculated it from a vapor pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably measured by Smith 1942, but we have not read it, so the method is unchecked. The vapor pressure was probably measured by Morrison 1933, but we have not read it, so the method is unchecked. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
-    "origin_gap": {
-     "status": "not_confirmed",
-     "note": "The trail leads to Smith 1942 and Morrison 1933, but we could not read them, so the method and conditions are unchecked."
-    },
+    "genealogy_summary": "There is no gas-water measurement behind this number. Guthrie 1991 calculated it from a vapor pressure and a solubility taken from other publications. It does cite its sources. The vapor pressure was probably measured by Morrison 1933, but we have not read it, so the method is unchecked. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
     "assessment_heading": "Why it is not settled yet",
     "shortcomings": [
      {
@@ -95511,8 +95570,7 @@
     },
     "references": {
      "Guthrie 1991": "guthrie1991distant",
-     "Morrison 1933": "morrison1933byproducts",
-     "Smith 1942": "smith1942solubility"
+     "Morrison 1933": "morrison1933byproducts"
     }
    },
    "open_questions": [],
@@ -98876,14 +98934,14 @@
       "work": "Nicholls et al.",
       "year": 2008,
       "kind": "reuse",
-      "printed": "",
-      "dg": null,
-      "basis": "cited",
+      "printed": "-4.23 kcal/mol",
+      "dg": -4.23,
+      "basis": "read",
       "link": "documented",
       "sources": [
        "nicholls2008predicting"
       ],
-      "note": "The source FreeSolv cites. Not read yet"
+      "note": "Table 1, p. 772. It gives Guthrie 1991 and Abraham 1990 as the sources"
      },
      {
       "work": "Mobley et al.",
@@ -98892,7 +98950,7 @@
       "printed": "-4.23 kcal/mol",
       "dg": -4.23,
       "basis": "read",
-      "link": "same_number",
+      "link": "parallel",
       "sources": [
        "mobley2008treating"
       ],
@@ -139153,7 +139211,7 @@
       "kind": "inputs",
       "printed": "-3.51 kcal/mol in Guthrie 2009",
       "dg": -3.51,
-      "basis": "cited",
+      "basis": "read",
       "link": "documented",
       "sources": [
        "shen2005compilation"
@@ -208751,6 +208809,16 @@
    "tier": "",
    "notes": "Citation from Sander (2023) bibliography, reference 3507. Paper not read."
   },
+  "laato1964darstellung": {
+   "citation": "Laato, H.; Lehtonen, P. Ueber die Darstellung von Ameisensaeurephenylester und Phenyl-dichloromethylaether. Suom. Kemistil. B 1964, 37, 169-172.",
+   "doi": "",
+   "url": "",
+   "crossref_verified": "n",
+   "full_text_read": "n",
+   "access": "not read",
+   "tier": "",
+   "notes": "Named by Nicholls 2008 as the source of the boiling points of phenyl formate"
+  },
   "lamarche1989stripping": {
    "citation": "Lamarche, P.; Droste, R. L. Air stripping mass transfer correlations for volatile organics. J. Am. Water Works Assoc. 1989, 81, 78-89.",
    "doi": "10.1002/J.1551-8833.1989.TB03326.X",
@@ -210026,8 +210094,8 @@
    "doi": "10.1021/jm070549+",
    "url": "https://doi.org/10.1021/jm070549+",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "not checked",
+   "full_text_read": "y",
+   "access": "full text read through institutional access",
    "tier": "",
    "notes": "Named in the origin chain of a FreeSolv value."
   },
@@ -211286,8 +211354,8 @@
    "doi": "10.1021/je049693f",
    "url": "https://doi.org/10.1021/je049693f",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "paywalled",
+   "full_text_read": "y",
+   "access": "full text read through institutional access",
    "tier": "",
    "notes": "Critical review; tier D."
   },
@@ -211476,8 +211544,8 @@
    "doi": "10.1021/j150416a004",
    "url": "https://doi.org/10.1021/j150416a004",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "not read",
+   "full_text_read": "y",
+   "access": "full text read through institutional access",
    "tier": "",
    "notes": "Named by Guthrie (1991) as the source of a solubility."
   },
