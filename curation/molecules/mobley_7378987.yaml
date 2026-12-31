@@ -10,6 +10,41 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: emelyanenko2008caffeine
+  via: null
+  location: Table 3, p. 1663; solubility quoted from GuthrieSolv
+  method: vp_solubility
+  tier: B
+  reported: ln(p/Pa) = 307.56/R - 116102.54/(RT) - (26.8/R) ln(T/298.15) from 366 to 410 K, 5.305E-05 Pa at 25 C;
+    solubility 0.03895 M at 25 C (Cesaro 1976)
+  inputs:
+    kind: vp_solubility
+    P: 5.305e-05
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 366.2
+    - 410.1
+    S: 0.03895
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.5
+  dg: -12.633
+  sigma: 0.405
+  used: true
+  reason: Read in the paper. Transpiration above the solid. We have not read Cesaro 1976. Its value is less than
+    half the total solubility of about 0.09 M measured by others. Caffeine molecules stack in water, so it may be
+    corrected to the ideal dilute solution; this was not confirmed, and the added uncertainty covers part of the
+    difference. In water the stable solid is a hydrate, while the vapor pressure is for the dry solid, which adds
+    a further error of unknown size.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/emelyanenko2008caffeine.csv.
+- id: d2
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,17 +58,20 @@ determinations:
     T_K: 298.15
   dg: -12.754
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
+  exclusion: superseded
 consensus:
-  value: -12.754
-  sigma: 0.45
+  value: -12.633
+  sigma: 0.494
   method: single
   birge_ratio: null
   tau: null
@@ -43,13 +81,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -12.64 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the
-  original paper. The combined value is -12.75 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper
-  is read. The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB 2015),
-  which repeat or derive numbers from other work, so the original measurements have to be identified first. The
-  values found so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -12.64 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Emel'yanenko 2008). The combined value is -12.63 ± 0.49 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -119,28 +154,32 @@ explanation:
   origin_gap:
     status: not_confirmed
     note: The trail leads to Cesaro 1976, but we could not read it, so the method and conditions are unchecked.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: The combined evidence, −12.63 ± 0.49, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
-  - id: d1
+  - id: d2
     year: 2015
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 2008
+    trust: not rated
+    weight: 1.0
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −12.75 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −12.63 ± 0.49 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -12.754
-    - -12.754
+    - -12.633
+    - -12.633
   references:
     Boller 1998: boller1998vapor
     Cesaro 1976: cesaro1976caffeine

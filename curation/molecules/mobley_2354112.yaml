@@ -10,6 +10,35 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: biddiscombe1963ethylphenols
+  via: null
+  location: Table 2, p. 5765; solubility from ThermoML v2020-09-30 (Jasperson 2017)
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure 0.0503 mmHg at 25.05 C; solubility 0.0034 mole fraction at 300 K
+  inputs:
+    kind: vp_solubility
+    P: 0.0503
+    P_units: mmHg
+    P_T_K: 298.2
+    S: 0.1882
+    S_units: M
+    S_T_K: 298.2
+    compiler_rel_sigma: 0.4
+  dg: -6.607
+  sigma: 0.35
+  used: true
+  reason: 'Read in the paper. The solubility is scattered: 0.0034 at 300 K, 0.0021 at 320 K and 0.0026 at 340 K.
+    The organic liquid takes up much water, which lowers its vapor pressure below that of the dry liquid used here;
+    the added uncertainty covers this.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/biddiscombe1963ethylphenols.csv.
+- id: d2
   source: karl2003dynamic
   via: null
   location: Table 2, p. 393
@@ -37,23 +66,24 @@ determinations:
     date: '2026-12-28'
     note: See extractions/karl2003dynamic.csv.
 consensus:
-  value: -5.576
-  sigma: 0.332
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -6.075
+  sigma: 0.947
+  method: random_effects_hk
+  birge_ratio: 2.041
+  tau: 0.636
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 1
+  - B
+  n: 2
 decision: pending_primary
 flags:
 - ionizable
-rationale: FreeSolv lists -6.25 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
-  in the original paper (Karl 2003). The combined value is -5.58 ± 0.33 kcal/mol. FreeSolv's value is kept until
-  more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+rationale: FreeSolv lists -6.25 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Biddiscombe 1963, Karl 2003). They range from -6.61 to -5.58 kcal/mol. The combined value
+  is -6.08 ± 0.95 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the measurements
+  disagree too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -110,39 +140,47 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol).
   measurements:
-  - id: d1
+  - id: d2
     year: 2003
     trust: limited
-    weight: 1.0
+    weight: 0.516
     appraisal: Clean air was bubbled through a dilute solution in doubly distilled water at 22 C, and the fall of
       the gas signal with time gave the Henry constant (p385-386). The method is absolute, because it needs only
       the gas flow, the liquid volume and relative signals. The authors checked that bubbles reached equilibrium
       by changing the water depth, but show this only for compounds that are far more soluble than the aromatics
       (p387). Purity and concentration are not given, and repeats scatter by 4 to 24% depending on the compound
       (p393).
+  - id: d1
+    year: 1963
+    trust: limited
+    weight: 0.484
+    appraisal: Very pure samples, with nine vapor pressures measured between 5 and 45 C, so no extrapolation to
+      25 C is needed. Only the vapor pressure was measured, so the result also depends on a solubility from another
+      paper.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.58 ± 0.33 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Karl 2003 (52%) and Biddiscombe 1963 (48%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.64 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −6.08 ± 0.95 kcal/mol. We rate this result provisional, because none of the
+      papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -5.576
+    - -6.607
     - -5.576
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Altschuh 1999: altschuh1999henry
-    Chao 2017: chao2017henry
-    Hiatt 2013: hiatt2013determination
+    Biddiscombe 1963: biddiscombe1963ethylphenols
     Karl 2003: karl2003dynamic
     Leahy 1992: leahy1992model
     Rizzo 2006: rizzo2006estimation
-    van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'
+decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
+  kcal/mol).'

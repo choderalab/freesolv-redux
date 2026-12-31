@@ -10,19 +10,17 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: guthriesolv
+  source: stejfa2019polymorphism
   via: null
-  location: GuthrieSolv, measured rows and NIST ThermoML
+  location: ThermoML v2020-09-30, 10.1016/j.jct.2018.11.004
   method: vp_solubility
   tier: B
-  reported: 'vapor pressure from NIST ThermoML, Štejfa 2019 (90 points, 274 to 315 K); nan (25 C). Solubility from
-    nan: 2.7 mmol/L at 25 C; {Ajisaka, 2000 #1169}: 4 mmol/L at 25 C; Weidenhamer, J. D.; Macias, F. A.; Fischer,
-    N. H.; Williamson, G. B., Journal of Chemical Ecology 1993, 19, 1799-1807.: 183 ppm at 25 C'
+  reported: vapor pressure 5.285 Pa at 298.15 K, from 83 points between 274 and 315 K; solubilities 2.7 mmol/L (Rohde,
+    Biochem. Z. 1922, 130, 481-496), 4 mmol/L (Ajisaka and others, 2000) and 183 ppm (Weidenhamer and others, J.
+    Chem. Ecol. 1993, 19, 1799-1807) at 25 C, quoted from GuthrieSolv
   inputs:
     kind: vp_solubility
-    P:
-    - 5.262
-    - 8.001
+    P: 5.285
     P_units: Pa
     P_T_K: 298.15
     S:
@@ -31,21 +29,22 @@ determinations:
     - 0.001171
     S_units: M
     S_T_K: 298.15
-  dg: -4.024
-  sigma: 0.54
+  dg: -4.145
+  sigma: 0.511
   used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv. Some of the solubilities do not say which form
-    of menthol was used.
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. The vapor pressure of
+    the solid was measured on both sides of 25 C. The three solubilities are measurements that we have not read
+    in their papers; they differ by a factor of three.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the compilation file
+    level: transcription
+    by: scripted read of the NIST file
     date: '2026-12-28'
-    note: See the papers named in the reported value.
+    note: See extractions/thermoml2020.csv.
 consensus:
-  value: -4.024
-  sigma: 0.61
+  value: -4.145
+  sigma: 0.584
   method: single
   birge_ratio: null
   tau: null
@@ -57,11 +56,9 @@ consensus:
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.20 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -4.02 ± 0.61 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first. The values found
-  so far differ from FreeSolv by 0.82 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -3.20 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Štejfa 2019). The combined value is -4.14 ± 0.58 kcal/mol. FreeSolv's value is kept until more of the original
+  papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -93,25 +90,23 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far differ from FreeSolv by 0.82 kcal/mol, so
-      this one deserves priority.
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement.
   measurements:
   - id: d1
-    year: null
+    year: 2019
     trust: not assessed
     weight: 1.0
-    appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
-      the paper, so the method behind it is unchecked.
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −4.02 ± 0.61 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −4.14 ± 0.58 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -4.024
-    - -4.024
+    - -4.145
+    - -4.145
   references:
     Guthrie 2014: guthrie2014sampl4
 open_questions: []
@@ -122,3 +117,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

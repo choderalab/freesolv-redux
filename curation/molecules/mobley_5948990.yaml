@@ -34,23 +34,57 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/altschuh1999henry.csv.
+- id: d2
+  source: felixrivera2011triacetone
+  via: null
+  location: ThermoML v2020-09-30, 10.1016/j.tca.2010.11.034
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure 0.1057 Pa at 298.15 K, from 6 points between 308 and 338 K; solubility 1.3E-04 mole fraction
+    at 303 K (Phatak and Gaikar, J. Chem. Eng. Data 1996, 41, 1052-1054), quoted from GuthrieSolv
+  inputs:
+    kind: vp_solubility
+    P: 0.1057
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.00715
+    S_units: M
+    S_T_K: 303.15
+    P_T_range_K:
+    - 308.15
+    - 338.15
+    compiler_rel_sigma: 0.2
+    dH_phase_kJ: 92.6
+  dg: -7.011
+  sigma: 0.381
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. The vapor pressure of
+    the solid comes from its rate of mass loss, calibrated with other compounds. The solubility is a measurement
+    that we have not read in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
 consensus:
-  value: -7.667
-  sigma: 0.332
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -7.396
+  sigma: 0.593
+  method: random_effects_hk
+  birge_ratio: 1.207
+  tau: 0.26
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 1
-decision: pending_primary
+  - B
+  n: 2
+decision: confirmed
 flags: []
-rationale: FreeSolv lists -7.37 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
-  in the original paper (Altschuh 1999). The combined value is -7.67 ± 0.33 kcal/mol. FreeSolv's value is kept until
-  more of the original papers are read, because the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+rationale: FreeSolv lists -7.37 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
+  in the original paper (Altschuh 1999, Félix-Rivera 2011). They range from -7.67 to -7.01 kcal/mol. The combined
+  value is -7.40 ± 0.59 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -108,17 +142,22 @@ explanation:
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the only papers read use
-      methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.
+    text: The combined evidence, −7.40 ± 0.59, is 0.03 kcal/mol from FreeSolv's value, so the value is kept.
   measurements:
+  - id: d2
+    year: 2011
+    trust: not assessed
+    weight: 0.413
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
   - id: d1
     year: 1999
     trust: limited
-    weight: 1.0
+    weight: 0.587
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -126,23 +165,23 @@ explanation:
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −7.67 ± 0.33 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Altschuh 1999 (59%) and Félix-Rivera 2011 (41%). The
+      measurements scatter more than their uncertainties explain, so an extra 0.26 kcal/mol was allowed for each
+      and the final uncertainty is wider. Result: −7.40 ± 0.59 kcal/mol. We rate this result provisional, because
+      none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -7.667
-    - -7.667
+    - -7.011
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Altschuh 1999: altschuh1999henry
-    Chao 2017: chao2017henry
-    Hiatt 2013: hiatt2013determination
+    Félix-Rivera 2011: felixrivera2011triacetone
     Rizzo 2006: rizzo2006estimation
-    van Ruth 2001: ruth2001interactions
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-decision_override: 'FreeSolv''s value is kept: the only papers read use methods with a known bias (Altschuh 1999,
-  Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

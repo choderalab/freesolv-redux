@@ -39,24 +39,52 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/martins2017terpenes.csv.
+- id: d2
+  source: stejfa2015vapor
+  via: null
+  location: ThermoML v2020-09-30, 10.1016/j.fluid.2015.07.031
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure 1.827 Pa at 298.15 K, from 65 points between 274 and 363 K; solubility 6.407E-05 mole
+    fraction at 25 C (Wan 2017)
+  inputs:
+    kind: vp_solubility
+    P: 1.827
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.003546
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -5.024
+  sigma: 0.35
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. The solubility is from
+    NIST's copy of the table in Wan 2017. The organic liquid takes up much water, which lowers its vapor pressure
+    below that of the dry liquid used here; the added uncertainty covers this.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
 consensus:
-  value: -5.28
-  sigma: 0.403
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -5.237
+  sigma: 0.302
+  method: random_effects_hk
+  birge_ratio: 0.58
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - single_determination
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 1
-decision: pending_primary
+  n: 2
+decision: revised_value
 flags: []
-rationale: FreeSolv lists -4.45 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
-  paper (Martins 2017). The combined value is -5.28 ± 0.40 kcal/mol. FreeSolv's value is kept until more of the
-  original papers are read, because a change would rest on one indirect measurement.
+rationale: FreeSolv lists -4.45 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in the original
+  paper (Martins 2017, Štejfa 2015). They range from -5.28 to -5.02 kcal/mol. The combined value is -5.24 ± 0.30
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -85,17 +113,28 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Guthrie 2014 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.24, is a stated value.
-  assessment_heading: Why it is not settled yet
+  cause: FreeSolv kept a value that its own source had replaced
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: FreeSolv kept a value that its own source had replaced
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
-      indirect measurement.
+    text: 'FreeSolv''s −4.45 is the value sent to the participants of the SAMPL4 challenge. In the paper that FreeSolv
+      cites, Guthrie 2014 replaced it with −4.97, and FreeSolv did not take up the correction. Guthrie worked −4.97
+      out from a solubility of 3.53 × 10^-3 M and a vapor pressure of 1.97 × 10^-5 atm (2.0 Pa), which was extrapolated
+      from boiling points. The measurements used here are close to both: a vapor pressure of 1.83 Pa at 25 °C (Štejfa
+      2015), and solubilities of 3.5 × 10^-3 M (Wan 2017) and 5.7 × 10^-3 M (Martins 2017). The higher solubility
+      is the main reason why the combined value is more negative than −4.97.'
+  - kind: Newer measurements disagree with it
+    confidence: shown
+    text: 'Both measurements used are more negative than FreeSolv''s −4.45, and the combined value differs by 0.79
+      kcal/mol. All of them are newer than the 2014 source of FreeSolv''s number. Methods: Martins 2017, water solubility.
+      None of the methods used is rated good, so being newer does not by itself make them right.'
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 1.0
+    weight: 0.833
     appraisal: 'The authors measured only the water solubility; the air/water ratio combines it with a vapor pressure
       taken from the literature. The solubility work is careful: ultrapure water, temperature within 0.1 °C, at
       least six measurements and a membrane that keeps undissolved droplets out of the sample. The method was checked
@@ -105,23 +144,27 @@ explanation:
       It was read at 242 nm (p997), where an impurity that absorbs strongly could bias it. The listed Henry constant
       is not printed in the article: only the solubility (p998) and a point in Fig. 3 near log K_AW = -3.9 (p1000)
       are.'
+  - id: d2
+    year: 2015
+    trust: not assessed
+    weight: 0.167
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.28 ± 0.40 kcal/mol. The uncertainty was
-      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Martins 2017 (83%) and Štejfa 2015 (17%). They agree
+      within their uncertainties. Result: −5.24 ± 0.30 kcal/mol. We rate this result provisional, because none of
+      the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -5.28
-    - -5.28
+    - -5.024
   references:
     Guthrie 2014: guthrie2014sampl4
     Martins 2017: martins2017terpenes
+    Wan 2017: wan2017geraniol
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

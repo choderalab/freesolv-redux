@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: sutton1975solubility
+  via: null
+  location: Table I, p. 321; vapor pressure from the NIST WebBook
+  method: vp_solubility
+  tier: B
+  reported: solubility 75.2 +/- 0.6 ppm at 25.0 C; vapor pressure 198.4 Pa at 25 C from the Antoine equation of
+    Forziati and others (1949)
+  inputs:
+    kind: vp_solubility
+    P: 198.4
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 363.5
+    - 450.3
+    S: 0.0006238
+    S_units: M
+    S_T_K: 298.15
+  dg: -1.217
+  sigma: 0.401
+  used: true
+  reason: Read in the paper. The solubility was measured by gas chromatography after equilibration. The vapor pressure
+    was measured above 90 C and extrapolated to 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/sutton1975solubility.csv.
+- id: d2
   source: jarnberg1995liquid
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -31,7 +62,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d2
+- id: d3
   source: sanemasa1982solubility
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -54,21 +85,22 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
 consensus:
-  value: -0.826
-  sigma: 0.425
+  value: -0.886
+  sigma: 0.242
   method: random_effects_hk
-  birge_ratio: 1.31
-  tau: 0.211
+  birge_ratio: 1.09
+  tau: 0.129
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
-decision: pending_primary
+  - B
+  n: 3
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv lists -1.21 kcal/mol with a placeholder uncertainty. 2 measurements were used, none of them
-  read in the original paper. They range from -1.06 to -0.59 kcal/mol. The combined value is -0.83 ± 0.42 kcal/mol.
-  FreeSolv''s value is kept until an original paper is read. Papers to read next: Jarnberg 1995, Sanemasa 1982.'
+rationale: FreeSolv lists -1.21 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them read
+  in the original paper (Sutton 1975). They range from -1.22 to -0.59 kcal/mol. The combined value is -0.89 ± 0.24
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -109,36 +141,43 @@ explanation:
     status: not_found
     note: The number was calculated from values taken from other publications. We have not found the experiments
       that those values came from.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'FreeSolv''s value is kept until an original paper is read. Papers to read next: Jarnberg 1995, Sanemasa
-      1982.'
+    text: 'The combined evidence, −0.89 ± 0.24, is 0.32 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only values that
+      were not read differ. Sutton 1975 may be the original source of FreeSolv''s value, so it is not independent
+      support.'
   measurements:
-  - id: d1
+  - id: d2
     year: 1995
     trust: not assessed
-    weight: 0.5
+    weight: 0.423
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 1982
     trust: not assessed
-    weight: 0.5
+    weight: 0.423
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1975
+    trust: not rated
+    weight: 0.154
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Jarnberg 1995 (50%) and Sanemasa 1982 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.21 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −0.83 ± 0.42 kcal/mol. We rate this result provisional, because none of the
-      papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Jarnberg 1995 (42%), Sanemasa 1982 (42%) and Sutton
+      1975 (15%). The measurements scatter more than their uncertainties explain, so an extra 0.13 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −0.89 ± 0.24 kcal/mol. We rate this result provisional,
+      because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -1.057
-    - -0.594
+    - -1.095
+    - -0.795
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -146,7 +185,10 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Sanemasa 1982: sanemasa1982solubility
+    Sutton 1975: sutton1975solubility
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
+decision_override: 'FreeSolv''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only values
+  that were not read differ.'

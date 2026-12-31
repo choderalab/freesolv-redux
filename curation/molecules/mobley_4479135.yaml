@@ -10,39 +10,34 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: guthriesolv
+  source: andrews1950solubility
   via: null
-  location: GuthrieSolv, measured rows
+  location: Table I, p. 5035; vapor pressure quoted from GuthrieSolv
   method: vp_solubility
   tier: B
-  reported: 'vapor pressure from nan (8 points, 298 to 331 K, extrapolated to 25 C with the fitted enthalpy 70 kJ/mol).
-    Solubility from Andrews, L. J.; Keefer, R. M., JACS 72 5034         1950 TT 1950.: 0.00066 g/100mL at 25 C'
+  reported: solubility 6.6E-04 g/100 mL at 25.0 C; vapor pressure 0.7948 Pa at 298.2 K (Verevkin 1999)
   inputs:
     kind: vp_solubility
-    P:
-    - 0.8244
+    P: 0.7948
     P_units: Pa
-    P_T_K: 298.15
-    S:
-    - 3.662e-05
+    P_T_K: 298.2
+    S: 3.66e-05
     S_units: M
-    S_T_K: 298.15
-    P_T_range_K:
-    - 298.2
-    - 331.4
-  dg: -2.786
+    S_T_K: 298.2
+  dg: -2.807
   sigma: 0.35
   used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv.
+  reason: Read in the paper. The solubility was measured by ultraviolet absorption after extraction into hexane.
+    The vapor pressure is a measurement that we have not read in its paper.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the compilation file
-    date: '2026-12-28'
-    note: See the papers named in the reported value.
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-29'
+    note: See extractions/andrews1950solubility.csv.
 consensus:
-  value: -2.786
+  value: -2.807
   sigma: 0.45
   method: single
   birge_ratio: null
@@ -53,13 +48,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -2.79 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first. The values found
-  so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -2.78 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Andrews 1950b). The combined value is -2.81 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -86,28 +78,27 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Guthrie 2014 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: The combined evidence, −2.81 ± 0.45, is 0.03 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Andrews 1950b may be the original source of FreeSolv's value, so it is not independent
+      support.
   measurements:
   - id: d1
-    year: null
-    trust: not assessed
+    year: 1950
+    trust: not rated
     weight: 1.0
-    appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
-      the paper, so the method behind it is unchecked.
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −2.79 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −2.81 ± 0.45 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -2.786
-    - -2.786
+    - -2.807
+    - -2.807
   references:
     Andrews 1950b: andrews1950solubility
     Guthrie 2014: guthrie2014sampl4

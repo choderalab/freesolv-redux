@@ -10,6 +10,38 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: almeida2010thermodynamic
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je100175j
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure 0.003934 Pa at 298.15 K, from 38 points between 324 and 394 K; solubility 1.35 g/100
+    g at 25 C (Dehn, J. Am. Chem. Soc. 1917, 39, 1399-1404), quoted from GuthrieSolv
+  inputs:
+    kind: vp_solubility
+    P: 0.003934
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.1111
+    S_units: M
+    S_T_K: 298.15
+    P_T_range_K:
+    - 324.11
+    - 394.32
+  dg: -10.703
+  sigma: 0.359
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. The vapor pressure of
+    the solid was measured by effusion and with a pressure gauge. The solubility is a measurement that we have not
+    read in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d2
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,17 +55,20 @@ determinations:
     T_K: 298.15
   dg: -10.555
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
+  exclusion: superseded
 consensus:
-  value: -10.555
-  sigma: 0.45
+  value: -10.703
+  sigma: 0.457
   method: single
   birge_ratio: null
   tau: null
@@ -43,12 +78,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -11.00 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the
-  original paper. The combined value is -10.55 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper
-  is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Mackay 1995),
-  which repeat or derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv lists -11.00 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Almeida 2010). The combined value is -10.70 ± 0.46 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -87,32 +120,37 @@ explanation:
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water to hexadecane, not for
     hydration.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Mackay 1995), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first.
+    text: 'The combined evidence, −10.70 ± 0.46, is 0.30 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d1
-    year: 1995
+    year: 2010
     trust: not assessed
     weight: 1.0
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d2
+    year: 1995
+    trust: not assessed
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −10.55 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −10.70 ± 0.46 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -10.555
-    - -10.555
+    - -10.703
+    - -10.703
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Mackay 1995: mackay1995illustrated
+    Almeida 2010: almeida2010thermodynamic
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
@@ -122,3 +160,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

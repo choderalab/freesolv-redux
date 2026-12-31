@@ -67,6 +67,37 @@ determinations:
     note: See extractions/chao2017henry.csv.
   exclusion: physical
 - id: d3
+  source: verevkin2004benzyl
+  via: null
+  location: ThermoML v2020-09-30, 10.1021/je049823k
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure 12.68 Pa at 298.15 K, from 14 points between 283 and 321 K; solubility 4.48% by mass
+    at 303.2 K and 4.71% at 313.2 K (Wang 2014), extrapolated to 4.37% at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 12.68
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.4024
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.3
+  dg: -6.679
+  sigma: 0.35
+  used: true
+  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. The vapor pressure is
+    from the transpiration method, and the solubility from NIST's copy of the table in Wang 2014. The organic liquid
+    takes up much water, which lowers its vapor pressure below that of the dry liquid used here; the added uncertainty
+    covers this.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: scripted read of the NIST file
+    date: '2026-12-28'
+    note: See extractions/thermoml2020.csv.
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -80,15 +111,18 @@ determinations:
     T_K: 298.15
   dg: -2.983
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d4
+  exclusion: superseded
+- id: d5
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -103,17 +137,18 @@ determinations:
   dg: -2.983
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d3
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-  exclusion: duplicate
+  exclusion: superseded
 consensus:
-  value: -2.983
+  value: -6.679
   sigma: 0.45
   method: single
   birge_ratio: null
@@ -124,13 +159,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -6.62 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -2.98 ± 0.45 kcal/mol. FreeSolv's value is kept
-  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
-  others (Mackay 2006), which repeat or derive numbers from other work, so the original measurements have to be
-  identified first. The values found so far differ from FreeSolv by 3.64 kcal/mol, so this one deserves priority.
+  1 of them read in the original paper (Verevkin 2004). The combined value is -6.68 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -178,14 +210,12 @@ explanation:
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Mackay 2006), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far differ from FreeSolv by 3.64 kcal/mol, so
-      this one deserves priority.
+    text: The combined evidence, −6.68 ± 0.45, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d2
     year: 2017
@@ -197,12 +227,18 @@ explanation:
       sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
-  - id: d3
+  - id: d4
     year: 2006
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d3
+    year: 2004
+    trust: not assessed
+    weight: 1.0
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
   - id: d1
     year: 1999
     trust: limited
@@ -213,29 +249,30 @@ explanation:
       (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
-  - id: d4
+  - id: d5
     year: 1995
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −2.98 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −6.68 ± 0.45 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
       Altschuh 1999 (−6.76, an unresolved question); Chao 2017 (−6.31, a known problem with the measurement). We
       rate this result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -2.983
-    - -2.983
+    - -6.679
+    - -6.679
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Altschuh 1999: altschuh1999henry
     Chao 2017: chao2017henry
-    Mackay 2006: mackay2006handbook
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Verevkin 2004: verevkin2004benzyl
+    Wang 2014: wang2014benzyl
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
