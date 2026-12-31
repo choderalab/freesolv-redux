@@ -48,12 +48,13 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_value
 flags:
 - ionizable
 rationale: FreeSolv lists -8.83 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  1 of them read in the original paper (Parsons 1971). The combined value is -10.47 ± 0.45 kcal/mol. FreeSolv's
-  value is kept until more of the original papers are read, because a change would rest on one indirect measurement.
+  1 of them read in the original paper (Parsons 1971). The combined value is -10.47 ± 0.45 kcal/mol. The new value
+  rests on this one measurement. FreeSolv's number came from the same paper but does not match it, so the copying
+  error is corrected.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -111,12 +112,20 @@ explanation:
   trail: copying
   genealogy_summary: 'The compilations disagree on what their common source says: the number changed when it was
     copied. The listed uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
-  assessment_heading: Why it is not settled yet
+  cause: Misprint in a compilation
+  cause_confidence: likely
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Misprint in a compilation
+    confidence: likely
+    text: FreeSolv's −8.83 matches log L = 6.48 in Abraham 1994a. That paper gives Cabani 1981 as its source, and
+      Cabani et al. list −43.83 kJ/mol, which is log L = 7.68. An earlier table by the same group, Abraham 1990,
+      also has 7.68. So 6.48 is probably a misprint. The measurement behind both is by Parsons 1971, and gives −10.47.
+  - kind: The measurement disagrees with it
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
-      indirect measurement.
+    text: 'The measurement we use is more negative than FreeSolv''s −8.83, and the combined value differs by 1.64
+      kcal/mol. Method: Parsons 1971, vapor pressure of the solid by Knudsen effusion, combined with a published
+      solubility. Its method is not rated good, so the new value remains provisional.'
   measurements:
   - id: d1
     year: 1971
@@ -136,6 +145,7 @@ explanation:
     - -10.473
   references:
     Abraham 1990: abraham1990thermodynamics
+    Abraham 1994a: abraham1994hydrogen
     Cabani 1981: cabani1981group
     Parsons 1971: parsons1971effect
     Rizzo 2006: rizzo2006estimation
@@ -147,4 +157,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

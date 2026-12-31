@@ -33,7 +33,13 @@ state of the gas; using a 1 atm gas standard state would shift every value by 1.
    - A compilation, handbook, review or paper that quotes others is never averaged with a paper that was read, because its number may come from that same paper. (Extended on 2026-12-29 from databases to all such sources. Entries in the Guthrie database name their original papers, so they are left out only when they repeat a number already read.)
    - Papers whose methods have shown consistent offsets can't justify a change alone, and have an uncertainty of at least
      0.30 kcal/mol.
-   - A single value for one molecule read from an indirect method can't change a FreeSolv value.
+   - A single value for one molecule read from an indirect method can't change a FreeSolv value, except to correct a copying error.
+   - **Copying errors** (added 2026-12-31). FreeSolv's value is corrected even if it rests on one measurement when the trail of
+     FreeSolv's number ends in a paper we have read, the paper reports a measurement and not an estimate, and the result printed
+     there, correctly converted, differs from FreeSolv's by more than 0.1 kcal/mol. The number must have been read twice, the
+     usual limit on the uncertainty applies, and the record says that the value rests on one measurement. The rule doesn't apply
+     when FreeSolv copied its source correctly and only our own calculation from the same data differs, or when the source
+     selected or combined several values.
    - No change is made when the difference is smaller than the uncertainty of the combined value.
    - The record counts as supported, with the value kept, when the combined value is within 0.1 kcal/mol of FreeSolv and a
      paper that was read is within 0.2, or when the sound papers read average within 0.1 and only unread values differ.

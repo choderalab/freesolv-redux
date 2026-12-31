@@ -26,14 +26,14 @@ determinations:
   sigma: 0.3
   used: true
   reason: Read in the paper. From the solubility measured in the paper (3.16 M) and a vapor pressure of 0.331 Torr,
-    which the authors extrapolated from a published value at 101 C. The saturated solution is not dilute. The uncertainty
-    is raised to 0.3 for these two reasons.
+    which the authors extrapolated from a published value at 101 C with an estimated heat of vaporization. The saturated
+    solution is not dilute. The uncertainty is raised to 0.3 for these two reasons.
   duplicate_of: null
   verification:
     status: verified
     level: primary
-    by: one reading (AI agent); second reading pending
-    date: '2026-12-28'
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
     note: See extractions/guthrie1998thermodynamics.csv.
 consensus:
   value: -7.164
@@ -47,11 +47,11 @@ consensus:
   tiers:
   - C
   n: 1
-decision: pending_primary
+decision: revised_value
 flags: []
 rationale: FreeSolv lists -4.87 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
-  in the original paper (Guthrie 1998). The combined value is -7.16 ± 0.40 kcal/mol. FreeSolv's value is kept until
-  more of the original papers are read, because a change would rest on one indirect measurement.
+  in the original paper (Guthrie 1998). The combined value is -7.16 ± 0.40 kcal/mol. The new value rests on this
+  one measurement. FreeSolv's number came from the same paper but does not match it, so the copying error is corrected.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -79,15 +79,21 @@ explanation:
   trail: copying
   genealogy_summary: 'The compilations disagree on what their common source says: the number changed when it was
     copied. The listed uncertainty, 0.60, is FreeSolv''s placeholder for a missing one, not a measured error.'
-  assessment_heading: Why it is not settled yet
+  cause: Another compound's value was entered
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Another compound's value was entered
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
-      indirect measurement. FreeSolv lists −4.87 for both methyl methanesulfonate and methanesulfonyl chloride and
-      cites Guthrie 1998 for both. Table 4 of that paper gives −5.27 for the ester and −2.97 for the chloride, from
-      a gas at 1 atm. With a 1 M gas these become −7.16 and −4.86. So −4.87 belongs to the chloride, and was entered
-      for the ester too.
+    text: FreeSolv lists −4.87 for both methyl methanesulfonate and methanesulfonyl chloride and cites Guthrie 1998
+      for both. Table 4 of that paper gives −5.27 for the ester and −2.97 for the chloride, from a gas at 1 atm.
+      With a 1 M gas these become −7.16 and −4.86. So −4.87 belongs to the chloride, and was entered for the ester
+      too.
+  - kind: The measurement disagrees with it
+    confidence: shown
+    text: 'The measurement we use is more negative than FreeSolv''s −4.87, and the combined value differs by 2.29
+      kcal/mol. Method: Guthrie 1998, calorimetric heats of formation were combined with transfer free energies.
+      Its method is not rated good, so the new value remains provisional.'
   measurements:
   - id: d1
     year: 1998
@@ -112,4 +118,3 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'

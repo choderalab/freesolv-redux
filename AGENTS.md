@@ -83,7 +83,8 @@ its inputs or the rules, not the YAML file.
 4. A compilation shows where to look. It isn't an independent measurement, and the same number in several compilations is
    one measurement.
 5. A value changes only if a paper that was read supports it. Large differences usually mean a unit, temperature, standard
-   state or compound mix-up, so check those first.
+   state or compound mix-up, so check those first. One indirect measurement can't change a value, unless FreeSolv took its number
+   from that same paper and miscopied or misconverted it (the copying-error rule in `CURATION.md`).
 6. Watch for species: ionized acids and amines, and aldehydes that form hydrates in water, don't match the drawn molecule.
 7. Keep excluded measurements in the record, with the reason. **Every proposed change must also explain why and how FreeSolv went
    wrong**, in `curation/extractions/freesolv_diagnosis.csv`, marked `shown`, `likely` or `unknown`, and trace the number towards

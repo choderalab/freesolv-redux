@@ -164,6 +164,25 @@ def sander_entry(V, skel, mol, mid):
 
 RATING = {r["key"]: r["rating"] for r in csv.DictReader(open(Path(__file__).resolve().parents[1] / "source_quality.csv", newline=""))}
 
+TRAIL = {}
+with open(REPO / "curation/extractions/genealogy.csv", newline="") as _f:
+    for _r in csv.DictReader(_f):
+        TRAIL.setdefault(_r["mobley_id"], []).append(_r)
+
+
+def miscopied(mid, fsv, d):
+    """True if FreeSolv's number came from the measurement `d` and does not match it: the copying-error rule.
+
+    The trail of FreeSolv's value must end in the paper of `d`, that paper must have been read and be a measurement (not an
+    estimate, a selection or one of several inputs), and the result printed there, correctly converted, must differ from
+    FreeSolv's value by more than 0.1 kcal/mol and be the value of `d`. A number that FreeSolv copied correctly does not
+    qualify, even if we would calculate the free energy differently.
+    """
+    rows = [r for r in TRAIL.get(mid, ()) if r["link"] != "parallel"]
+    end = rows[-1] if rows else None
+    return bool(end and end["kind"] == "measurement" and end["basis"] == "read" and end["source"] == d["source"] and end["dg"]
+                and abs(float(end["dg"]) - fsv) > 0.1 and abs(float(end["dg"]) - d["dg"]) <= 0.1)
+
 
 def trusted(d):
     """A direct measurement or better-understood route, read in its paper, without a known method bias."""
@@ -415,7 +434,7 @@ def main(folder: str) -> None:
             if rec["decision"] not in ("insufficient_data", "pending_primary"):
                 rec["decision"] = "pending_primary"
                 rec["decision_override"] = "The values include the hydrated form and have not been corrected, so FreeSolv's value is kept."
-        unsupported = ""
+        unsupported, copied = "", False
         if not aldehyde and rec["decision"] not in ("insufficient_data", "pending_primary"):
             fsv, cv = rec["freesolv"]["expt"], rec["consensus"]
             pv = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ and d["source"] not in CALIBRATED]
@@ -443,6 +462,8 @@ def main(folder: str) -> None:
                     unsupported = "the only measurement read lies outside the range that its own authors call precise"
                 elif len(own_read) == 1 and RATING.get(own_read[0]["source"]) == "4":
                     unsupported = "a change would rest on one measurement whose method has the lowest trust rating"
+                elif len(used_now) == 1 and len(own_read) == 1 and miscopied(mid, fsv, own_read[0]):
+                    copied = True  # FreeSolv's number is this measurement, copied or converted wrongly
                 elif len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):
                     unsupported = "a change would rest on one indirect measurement"
                 elif own * delta <= 0 or abs(own) <= 0.1 or (statistics.median(pv) - fsv) * math.copysign(1, delta) <= 0.1:
@@ -515,6 +536,9 @@ def main(folder: str) -> None:
                 txt += f"{len(out)} value{'s' if len(out) > 1 else ''} far from the rest {'were' if len(out) > 1 else 'was'} set aside. "
             if aldehyde:
                 txt += "This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule FreeSolv describes. "
+            if copied and rec["decision"] in ("revised_value", "revised_within_uncertainty"):
+                txt += ("The new value rests on this one measurement. FreeSolv's number came from the same paper but does not match it, "
+                        "so the copying error is corrected. ")
             if rec["decision"] == "pending_primary":
                 txt += "FreeSolv's value is kept until " + (f"more of the original papers are read, because {unsupported}." if unsupported
                                                              else "a hydration constant is found." if rec.get("decision_override") else "an original paper is read.")

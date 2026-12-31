@@ -47,12 +47,12 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_within_uncertainty
 flags:
 - ionizable
 rationale: FreeSolv lists -5.85 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
-  paper (Parsons 1971). The combined value is -7.13 ± 0.43 kcal/mol. FreeSolv's value is kept until more of the
-  original papers are read, because a change would rest on one indirect measurement.
+  paper (Parsons 1971). The combined value is -7.13 ± 0.43 kcal/mol. The new value rests on this one measurement.
+  FreeSolv's number came from the same paper but does not match it, so the copying error is corrected.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -75,7 +75,8 @@ explanation:
     sources:
     - cabani1981group
     note: Table VII, p. 590. Its reference list gives Parsons 1971 as the source. FreeSolv cites this paper and
-      Parsons 1971, and both give −7.13. We have not found where FreeSolv's −5.85 comes from
+      Parsons 1971, and both give −7.13. The note in FreeSolv says −5.85 is an average of −7.13 and −5.24, which
+      are this one measurement with a 1 M and a 1 atm gas
   - work: Parsons et al.
     year: 1971
     kind: measurement
@@ -89,12 +90,21 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Parsons 1971. The listed uncertainty, 0.83, is
     a stated value.'
-  assessment_heading: Why it is not settled yet
+  cause: One measurement was averaged with itself on two different scales
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: One measurement was averaged with itself on two different scales
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
-      indirect measurement.
+    text: FreeSolv's own note says −5.85 is a weighted average of −7.13, from Cabani 1981, and −5.24, from Parsons
+      1971. These are the same measurement. Parsons et al. printed −5.24 for a gas at 1 atm, and Cabani et al. took
+      it from them and converted it to a 1 M gas, which gives −7.13. FreeSolv uses a 1 M gas, so −5.24 should have
+      been converted before it was used.
+  - kind: The measurement disagrees with it
+    confidence: shown
+    text: 'The measurement we use is more negative than FreeSolv''s −5.85, and the combined value differs by 1.28
+      kcal/mol. Method: Parsons 1971, vapor pressure of the solid by Knudsen effusion, combined with a published
+      solubility. Its method is not rated good, so the new value remains provisional.'
   measurements:
   - id: d1
     year: 1971
@@ -122,4 +132,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'
