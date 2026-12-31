@@ -42,38 +42,44 @@ determinations:
 - id: d2
   source: stejfa2015vapor
   via: null
-  location: ThermoML v2020-09-30, 10.1016/j.fluid.2015.07.031
+  location: Tables 2 and 3, pp. 128-129; solubility from Wan 2017, Table 3, p. 111
   method: vp_solubility
   tier: B
-  reported: vapor pressure 1.827 Pa at 298.15 K, from 65 points between 274 and 363 K; solubility 6.407E-05 mole
-    fraction at 25 C (Wan 2017)
+  reported: vapor pressure 1.851, 1.857 and 1.858 Pa (Lyon) and 1.894, 1.904 and 1.905 Pa (Prague) at 298.15 K;
+    solubility 0.6407E-04 mole fraction at 298.15 K (Wan 2017)
   inputs:
     kind: vp_solubility
-    P: 1.827
+    P:
+    - 1.851
+    - 1.857
+    - 1.858
+    - 1.894
+    - 1.904
+    - 1.905
     P_units: Pa
     P_T_K: 298.15
     S: 0.003546
     S_units: M
     S_T_K: 298.15
     compiler_rel_sigma: 0.2
-  dg: -5.024
+  dg: -5.007
   sigma: 0.35
   used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. The solubility is from
-    NIST's copy of the table in Wan 2017. The organic liquid takes up much water, which lowers its vapor pressure
-    below that of the dry liquid used here; the added uncertainty covers this.
+  reason: Read in the paper. Vapor pressure and solubility were each read in the paper that measured them. The organic
+    liquid holds 23 mol% water at saturation (Wan 2017), which lowers its vapor pressure below that of the dry liquid
+    used here; the added uncertainty covers this.
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-31'
-    note: See extractions/thermoml2020.csv.
+    note: See extractions/stejfa2015vapor.csv.
 consensus:
-  value: -5.237
-  sigma: 0.302
+  value: -5.23
+  sigma: 0.299
   method: random_effects_hk
-  birge_ratio: 0.58
+  birge_ratio: 0.648
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -83,7 +89,7 @@ consensus:
 decision: revised_value
 flags: []
 rationale: FreeSolv lists -4.45 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in the original
-  paper (Martins 2017, Štejfa 2015). They range from -5.28 to -5.02 kcal/mol. The combined value is -5.24 ± 0.30
+  paper (Martins 2017, Štejfa 2015). They range from -5.28 to -5.01 kcal/mol. The combined value is -5.23 ± 0.30
   kcal/mol.
 explanation:
   genealogy:
@@ -122,19 +128,20 @@ explanation:
     text: 'FreeSolv''s −4.45 is the value sent to the participants of the SAMPL4 challenge. In the paper that FreeSolv
       cites, Guthrie 2014 replaced it with −4.97, and FreeSolv did not take up the correction. Guthrie worked −4.97
       out from a solubility of 3.53 × 10^-3 M and a vapor pressure of 1.97 × 10^-5 atm (2.0 Pa), which was extrapolated
-      from boiling points. The measurements used here are close to both: a vapor pressure of 1.83 Pa at 25 °C (Štejfa
+      from boiling points. The measurements used here are close to both: a vapor pressure of 1.88 Pa at 25 °C (Štejfa
       2015), and solubilities of 3.5 × 10^-3 M (Wan 2017) and 5.7 × 10^-3 M (Martins 2017). The higher solubility
       is the main reason why the combined value is more negative than −4.97.'
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more negative than FreeSolv''s −4.45, and the combined value differs by 0.79
-      kcal/mol. All of them are newer than the 2014 source of FreeSolv''s number. Methods: Martins 2017, water solubility.
-      None of the methods used is rated good, so being newer does not by itself make them right.'
+    text: 'Both measurements used are more negative than FreeSolv''s −4.45, and the combined value differs by 0.78
+      kcal/mol. All of them are newer than the 2014 source of FreeSolv''s number. Methods: Martins 2017, water solubility;
+      Štejfa 2015, vapor pressure of the dry liquid by static manometry in two laboratories. None of the methods
+      used is rated good, so being newer does not by itself make them right.'
   measurements:
   - id: d1
     year: 2017
     trust: limited
-    weight: 0.833
+    weight: 0.817
     appraisal: 'The authors measured only the water solubility; the air/water ratio combines it with a vapor pressure
       taken from the literature. The solubility work is careful: ultrapure water, temperature within 0.1 °C, at
       least six measurements and a membrane that keeps undissolved droplets out of the sample. The method was checked
@@ -146,20 +153,21 @@ explanation:
       are.'
   - id: d2
     year: 2015
-    trust: not assessed
-    weight: 0.167
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    trust: limited
+    weight: 0.183
+    appraisal: Two laboratories measured the vapor pressure of the dry liquid with separate static apparatus and
+      agree within about 3% at 25 °C. The air/water value combines it with a solubility from Wan 2017, measured
+      on 98% pure geraniol.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Martins 2017 (83%) and Štejfa 2015 (17%). They agree
-      within their uncertainties. Result: −5.24 ± 0.30 kcal/mol. We rate this result provisional, because none of
+      have not read, counts for less. The largest weights are Martins 2017 (82%) and Štejfa 2015 (18%). They agree
+      within their uncertainties. Result: −5.23 ± 0.30 kcal/mol. We rate this result provisional, because none of
       the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -5.28
-    - -5.024
+    - -5.007
   references:
     Guthrie 2014: guthrie2014sampl4
     Martins 2017: martins2017terpenes

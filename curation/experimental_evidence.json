@@ -170626,13 +170626,20 @@
      "id": "d2",
      "source": "stejfa2015vapor",
      "via": null,
-     "location": "ThermoML v2020-09-30, 10.1016/j.fluid.2015.07.031",
+     "location": "Tables 2 and 3, pp. 128-129; solubility from Wan 2017, Table 3, p. 111",
      "method": "vp_solubility",
      "tier": "B",
-     "reported": "vapor pressure 1.827 Pa at 298.15 K, from 65 points between 274 and 363 K; solubility 6.407E-05 mole fraction at 25 C (Wan 2017)",
+     "reported": "vapor pressure 1.851, 1.857 and 1.858 Pa (Lyon) and 1.894, 1.904 and 1.905 Pa (Prague) at 298.15 K; solubility 0.6407E-04 mole fraction at 298.15 K (Wan 2017)",
      "inputs": {
       "kind": "vp_solubility",
-      "P": 1.827,
+      "P": [
+       1.851,
+       1.857,
+       1.858,
+       1.894,
+       1.904,
+       1.905
+      ],
       "P_units": "Pa",
       "P_T_K": 298.15,
       "S": 0.003546,
@@ -170640,25 +170647,25 @@
       "S_T_K": 298.15,
       "compiler_rel_sigma": 0.2
      },
-     "dg": -5.024,
+     "dg": -5.007,
      "sigma": 0.35,
      "used": true,
-     "reason": "Data table read as published by NIST (ThermoML); the paper itself was not read. The solubility is from NIST's copy of the table in Wan 2017. The organic liquid takes up much water, which lowers its vapor pressure below that of the dry liquid used here; the added uncertainty covers this.",
+     "reason": "Read in the paper. Vapor pressure and solubility were each read in the paper that measured them. The organic liquid holds 23 mol% water at saturation (Wan 2017), which lowers its vapor pressure below that of the dry liquid used here; the added uncertainty covers this.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "transcription",
-      "by": "scripted read of the NIST file",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
       "date": "2026-12-31",
-      "note": "See extractions/thermoml2020.csv."
+      "note": "See extractions/stejfa2015vapor.csv."
      }
     }
    ],
    "consensus": {
-    "value": -5.237,
-    "sigma": 0.302,
+    "value": -5.23,
+    "sigma": 0.299,
     "method": "random_effects_hk",
-    "birge_ratio": 0.58,
+    "birge_ratio": 0.648,
     "tau": 0.0,
     "method_split": null,
     "floors_applied": [],
@@ -170669,7 +170676,7 @@
    },
    "decision": "revised_value",
    "flags": [],
-   "rationale": "FreeSolv lists -4.45 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in the original paper (Martins 2017, Štejfa 2015). They range from -5.28 to -5.02 kcal/mol. The combined value is -5.24 ± 0.30 kcal/mol.",
+   "rationale": "FreeSolv lists -4.45 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in the original paper (Martins 2017, Štejfa 2015). They range from -5.28 to -5.01 kcal/mol. The combined value is -5.23 ± 0.30 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -170708,12 +170715,12 @@
      {
       "kind": "FreeSolv kept a value that its own source had replaced",
       "confidence": "shown",
-      "text": "FreeSolv's −4.45 is the value sent to the participants of the SAMPL4 challenge. In the paper that FreeSolv cites, Guthrie 2014 replaced it with −4.97, and FreeSolv did not take up the correction. Guthrie worked −4.97 out from a solubility of 3.53 × 10^-3 M and a vapor pressure of 1.97 × 10^-5 atm (2.0 Pa), which was extrapolated from boiling points. The measurements used here are close to both: a vapor pressure of 1.83 Pa at 25 °C (Štejfa 2015), and solubilities of 3.5 × 10^-3 M (Wan 2017) and 5.7 × 10^-3 M (Martins 2017). The higher solubility is the main reason why the combined value is more negative than −4.97."
+      "text": "FreeSolv's −4.45 is the value sent to the participants of the SAMPL4 challenge. In the paper that FreeSolv cites, Guthrie 2014 replaced it with −4.97, and FreeSolv did not take up the correction. Guthrie worked −4.97 out from a solubility of 3.53 × 10^-3 M and a vapor pressure of 1.97 × 10^-5 atm (2.0 Pa), which was extrapolated from boiling points. The measurements used here are close to both: a vapor pressure of 1.88 Pa at 25 °C (Štejfa 2015), and solubilities of 3.5 × 10^-3 M (Wan 2017) and 5.7 × 10^-3 M (Martins 2017). The higher solubility is the main reason why the combined value is more negative than −4.97."
      },
      {
       "kind": "Newer measurements disagree with it",
       "confidence": "shown",
-      "text": "Both measurements used are more negative than FreeSolv's −4.45, and the combined value differs by 0.79 kcal/mol. All of them are newer than the 2014 source of FreeSolv's number. Methods: Martins 2017, water solubility. None of the methods used is rated good, so being newer does not by itself make them right."
+      "text": "Both measurements used are more negative than FreeSolv's −4.45, and the combined value differs by 0.78 kcal/mol. All of them are newer than the 2014 source of FreeSolv's number. Methods: Martins 2017, water solubility; Štejfa 2015, vapor pressure of the dry liquid by static manometry in two laboratories. None of the methods used is rated good, so being newer does not by itself make them right."
      }
     ],
     "measurements": [
@@ -170721,23 +170728,23 @@
       "id": "d1",
       "year": 2017,
       "trust": "limited",
-      "weight": 0.833,
+      "weight": 0.817,
       "appraisal": "The authors measured only the water solubility; the air/water ratio combines it with a vapor pressure taken from the literature. The solubility work is careful: ultrapure water, temperature within 0.1 °C, at least six measurements and a membrane that keeps undissolved droplets out of the sample. The method was checked with toluene and p-xylene. For geraniol at 25 °C the scatter is nonetheless large, and the paper does not say which vapor pressure was used for each compound. For this compound: The 95% interval at 298.15 K is ±32% (1.027 ± 0.330 times 1e-4, p998), and the solubility rises 12-fold by 323.15 K, so it is sensitive to temperature. It was read at 242 nm (p997), where an impurity that absorbs strongly could bias it. The listed Henry constant is not printed in the article: only the solubility (p998) and a point in Fig. 3 near log K_AW = -3.9 (p1000) are."
      },
      {
       "id": "d2",
       "year": 2015,
-      "trust": "not assessed",
-      "weight": 0.167,
-      "appraisal": "The numbers and their uncertainty come from NIST's published transcription of the paper's data tables. The paper itself was not read, so the method was not judged."
+      "trust": "limited",
+      "weight": 0.183,
+      "appraisal": "Two laboratories measured the vapor pressure of the dry liquid with separate static apparatus and agree within about 3% at 25 °C. The air/water value combines it with a solubility from Wan 2017, measured on 98% pure geraniol."
      }
     ],
     "synthesis": {
-     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Martins 2017 (83%) and Štejfa 2015 (17%). They agree within their uncertainties. Result: −5.24 ± 0.30 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good or better.",
+     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Martins 2017 (82%) and Štejfa 2015 (18%). They agree within their uncertainties. Result: −5.23 ± 0.30 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good or better.",
      "robustness": "provisional",
      "leave_one_out": [
       -5.28,
-      -5.024
+      -5.007
      ]
     },
     "references": {
@@ -206214,10 +206221,10 @@
    "doi": "10.1016/J.CHEMOSPHERE.2005.05.003",
    "url": "https://doi.org/10.1016/J.CHEMOSPHERE.2005.05.003",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "not checked",
+   "full_text_read": "y",
+   "access": "ScienceDirect via MSK",
    "tier": "",
-   "notes": "Citation from Sander (2023) bibliography, reference 2124. Paper not read."
+   "notes": "Direct Henry constants of ten terpenes, none of them in FreeSolv. Paper read."
   },
   "coquelet2005henry": {
    "citation": "Coquelet, C.; Richon, D. Measurement of Henry's law constants and infinite dilution activity coefficients of propyl mercaptan, butyl mercaptan, and dimethyl sulfide in methyldiethanolamine (1) + water (2) with w1 = 0.50 using a gas stripping technique. J. Chem. Eng. Data 2005, 50, 2053-2057.",
@@ -211764,10 +211771,10 @@
    "doi": "10.1016/j.fluid.2015.07.031",
    "url": "https://doi.org/10.1016/j.fluid.2015.07.031",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "data tables via NIST ThermoML",
+   "full_text_read": "y",
+   "access": "ScienceDirect via MSK",
    "tier": "",
-   "notes": "Vapor pressures of geraniol and other monoterpenoids, taken as published by NIST (ThermoML). Paper not read."
+   "notes": "Vapor pressure of geraniol measured in two laboratories with static apparatus. Paper read."
   },
   "stejfa2019polymorphism": {
    "citation": "Štejfa, V.; Bazyleva, A.; Fulem, M.; Rohlíček, J.; Skořepová, E.; Růžička, K.; Blokhin, A. V. Polymorphism and thermophysical properties of l- and dl-menthol. The Journal of Chemical Thermodynamics 2019, 131, 524-543.",
@@ -212374,10 +212381,10 @@
    "doi": "10.1016/j.jct.2016.12.011",
    "url": "https://doi.org/10.1016/j.jct.2016.12.011",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "data tables via NIST ThermoML",
+   "full_text_read": "y",
+   "access": "ScienceDirect via MSK",
    "tier": "B",
-   "notes": "Data read as published by NIST in ThermoML (extractions/thermoml2020_pairs.csv or the record); the paper itself was not read."
+   "notes": "Solubility of geraniol and linalool in water at three temperatures. Paper read."
   },
   "wang2014benzyl": {
    "citation": "Wang, H.; Wang, Q.; Xiong, Z.; Chen, C.. Liquid–Liquid Equilibria for the Ternary System Water + Benzyl Alcohol + Methylbenzene at (303.2 to 343.2) K. Journal of Chemical & Engineering Data 2014, 59, 2045-2053.",
