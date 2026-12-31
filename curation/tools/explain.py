@@ -493,7 +493,8 @@ def averaged_words(steps: list[dict], e: float) -> str:
         t += f" We have not been able to check what {join(by['unknown'])} did."
     if deeper:
         likely = [name(x["sources"][0]) for x in steps if x.get("evidence") == "likely"]
-        t += f" They took their data from {join([d for d in deeper if d not in likely])}."
+        if set(deeper) - set(likely):
+            t += f" They took their data from {join([d for d in deeper if d not in likely])}."
         if likely:
             return t + f" The original experiment is probably {join(likely)}, which we have not been able to read."
     return t + ("" if by["measured"] else " No published experiment behind the number has been identified.")
