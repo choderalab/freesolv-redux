@@ -301,26 +301,43 @@ explanation:
   - work: Chambers et al.
     year: 1996
     kind: compilation
-    printed: ''
-    dg: null
-    basis: paper_read
+    printed: -0.7 kcal/mol
+    dg: -0.7
+    basis: read
     link: documented
     sources:
     - chambers1996model
-    note: Another solvation-model paper. Not read yet
+    note: Table 6, pp. 16394-16395, printed to one decimal. Another solvation-model paper, with no measurements.
+      It took its experimental numbers from eight earlier works, listed in order of preference on p. 16387, and
+      does not say which one each number came from
     quantity: hydration free energy
     feeds:
     - step: 1
-      how: not_seen
-    trail_end: to_check
+      how: copied
+  - work: Wagman et al.
+    year: 1982
+    kind: compilation
+    printed: 'formation energies: gas -33.56, in water -27.83 kJ/mol'
+    dg: -0.53
+    basis: read
+    link: same_number
+    sources:
+    - wagman1982nbs
+    note: Table 14:S, p. 2-57. Of the eight works Chambers 1996 names, this one covers inorganic compounds, but
+      its number is 0.17 kcal/mol from the one in FreeSolv v0.52. We have not found where -0.70 kcal/mol comes from
+    dead_end: The source of this number is not stated
+    quantity: hydration free energy
+    feeds:
+    - step: 2
+      how: same_number
+    trail_end: cold
   trail: no_experiment
-  genealogy_summary: The trail leads to Chambers 1996, which we have not read. We can't check yet where the number
-    was measured. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not
-    a measured error.
+  genealogy_summary: The trail ends at Wagman 1982. No original experiment, method or measurement conditions behind
+    the number are known to us. The end of the trail below says why. The listed uncertainty, 0.60 kcal/mol, is FreeSolv
+    v0.52's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
-    note: 'Not checked yet: we read Chambers 1996, but still have to look for the measurement behind the number
-      there.'
+    note: 'Cold trail: we read Wagman 1982, and no published measurement is named there.'
   cause: Source of FreeSolv v0.52's number not found
   cause_confidence: unknown
   assessment_heading: What is wrong with it
@@ -335,13 +352,14 @@ explanation:
     confidence: shown
     text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
       but repetition in later compilations is not independent support.
-  - kind: The measurements shift it slightly
+  - kind: The newer measurements shift it slightly
     confidence: shown
     text: 'All 4 measurements used are more positive than FreeSolv v0.52''s −0.70 kcal/mol, and the combined value
-      differs by 0.15 kcal/mol. 1 of these 4 papers is newer than the 1996 source of FreeSolv v0.52''s number. Methods:
-      Munder 2000, pressure drop of a known amount of gas over stirred, degassed water. We trust Clarke 1971 most:
-      it reports a controlled temperature, a check that equilibrium was reached, a check for losses, dilute solutions,
-      repeat measurements and a calibration that doesn''t rely on other Henry constants. The others carry more doubt.'
+      differs by 0.15 kcal/mol. 2 of these 4 papers are newer than the 1982 source of FreeSolv v0.52''s number.
+      Methods: Munder 2000, pressure drop of a known amount of gas over stirred, degassed water. We trust Clarke
+      1971 most: it reports a controlled temperature, a check that equilibrium was reached, a check for losses,
+      dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants. The others
+      carry more doubt.'
   measurements:
   - id: d2
     year: 2000
@@ -422,6 +440,7 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Schoenfeld 1855: schoenfeld1855ueber
+    Wagman 1982: wagman1982nbs
   evidence_class: supported
 open_questions: []
 provenance:
