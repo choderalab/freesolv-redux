@@ -151,6 +151,18 @@ An unsettled value can be hard to check for two very different reasons, and they
 In all three cases the molecule is left out of FreeSolv redux, and the record says which case applies.
 If a measurement we have read exists, the usual rules use it, whatever the trail shows.
 
+Each trail continues to the works that the last source names for that compound, for example the solubility and the vapor pressure
+that a review cites. Every branch that stops short of a measurement is marked in the record (`trail_end`):
+
+| `trail_end` | Meaning |
+|---|---|
+| `cold` | We read the work, and it does not say where the number was measured |
+| `not_obtained` | We looked for the next source and could not get it |
+| `to_check` | Work still to do: a source has to be retrieved, read, or followed further |
+
+On the dashboard an hourglass marks a cited work that we still have to retrieve or read. A longer trail explains an old number. It
+never changes a value by itself.
+
 ### FreeSolv redux and FreeSolv unsafe
 
 *Decided on 2026-12-31. Before that there was one set of files, in which unverified values were kept, and a few were withdrawn.*
@@ -246,7 +258,7 @@ correctly cited original data by three to one. We checked our process against ea
 | "Good agreement with the literature" taken as proof | Agreement with FreeSolv v0.52 is not evidence. Method bias is judged against other laboratories | In place |
 | Data judged by a trend within a chemical series | Trends may prompt a second look but never decide a value | In place |
 | Direct, indirect and calculated values mixed together | Evidence is ranked in tiers; calculated values are never used | In place |
-| Poorly documented experiments | Papers that were read are rated in `curation/source_quality.csv` on eight points: temperature control, purity, water and pH, precision, equilibrium, losses, concentration and independence. Each point counts 0 if documented and adequate, 0.5 if partly, 1 if missing or inadequate. A total of 0 to 1 is rating 1 (high trust: well controlled and reported), 1.5 to 2.5 is 2 (good: minor gaps), 3 to 4 is 3 (limited: several gaps), and above 4 is 4 (low: weak). An indirect method, or one calibrated on earlier values of the same quantity, cannot rate better than 3. The rating also sets part of the uncertainty of each value, and so its weight: 0, 0.05, 0.15 or 0.30 kcal/mol is added in quadrature for ratings 1 to 4, and 0.20 for a paper that was not read. Neither the age of a paper nor its agreement with others changes its weight | 247 papers rated. Ratings were made by one reader and have not been checked by a second |
+| Poorly documented experiments | Papers that were read are rated in `curation/source_quality.csv` on eight points: temperature control, purity, water and pH, precision, equilibrium, losses, concentration and independence. Each point counts 0 if documented and adequate, 0.5 if partly, 1 if missing or inadequate. A total of 0 to 1 is rating 1 (high trust: well controlled and reported), 1.5 to 2.5 is 2 (good: minor gaps), 3 to 4 is 3 (limited: several gaps), and above 4 is 4 (low: weak). An indirect method, or one calibrated on earlier values of the same quantity, cannot rate better than 3. The rating also sets part of the uncertainty of each value, and so its weight: 0, 0.05, 0.15 or 0.30 kcal/mol is added in quadrature for ratings 1 to 4, and 0.20 for a paper that was not read. Neither the age of a paper nor its agreement with others changes its weight | 249 papers rated. Ratings were made by one reader and have not been checked by a second |
 | Very insoluble compounds, where solubilities can be wrong by orders of magnitude | Vapor pressure/solubility values get a larger uncertainty and cannot justify a change unless read in the paper | Partly in place: no separate rule for the least soluble compounds yet |
 | Incomplete searches | The compilation is supplemented by separate literature searches | In progress |
 - **A printed "Henry constant" that isn't one.** In Tabai et al. (1997) it equals the activity coefficient times the vapor

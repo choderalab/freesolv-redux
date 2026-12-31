@@ -412,13 +412,15 @@ explanation:
     link: documented
     sources:
     - deno1960activity
-    note: Hine 1975 cites it for the solubility in water. A collection of data from other works, not a measurement
+    note: Hine 1975 cites it for the solubility in water. A collection of data from other works, not a measurement.
+      This compound is not in its tables, so the citation seems to be an error
     input_for: solubility
     evidence: compiled
     quantity: solubility
     feeds:
     - step: 4
       how: calculated
+    trail_end: to_check
   - work: Irmann
     year: 1965
     kind: inputs
@@ -452,6 +454,7 @@ explanation:
     feeds:
     - step: 4
       how: calculated
+    trail_end: to_check
   - work: Stull
     year: 1947
     kind: compilation
@@ -471,6 +474,7 @@ explanation:
     feeds:
     - step: 4
       how: calculated
+    trail_end: cold
   - work: Jordan
     year: 1954
     kind: inputs
@@ -488,17 +492,54 @@ explanation:
     feeds:
     - step: 4
       how: calculated
+    trail_end: not_obtained
+  - work: Andrews and Keefer
+    year: 1950
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    sources:
+    - andrews1950benzene
+    note: Irmann 1965 cites it for the solubility (Table 3, reference 39b)
+    input_for: solubility in Irmann 1965
+    evidence: likely
+    quantity: solubility
+    feeds:
+    - step: 6
+      how: copied
+  - work: Seidell and Solubilities of Organic Compounds
+    year: 1941
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: paper_read
+    link: documented
+    sources:
+    - seidell1941solubilities
+    note: Irmann 1965 cites it for the solubility (Table 3, reference 40). We have read parts of it, but have not
+      looked up this compound in it
+    input_for: solubility in Irmann 1965
+    evidence: compiled
+    quantity: solubility
+    feeds:
+    - step: 6
+      how: copied
+    trail_end: to_check
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. For the solubility, the cited
-    works are Deno 1960, Irmann 1965 and Hansch 1968. They collect data from other works, so the original measurement
-    has not been identified. For the vapor pressure, the cited works are Stull 1947 and Jordan 1954. They collect
-    data from other works, so the original measurement has not been identified. Jordan 1954 could not be obtained.
-    The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured error.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
+    measured by Andrews 1950a, but we have not read it, so the method is unchecked. Deno 1960, Irmann 1965, Hansch
+    1968 and Seidell 1941 are also cited for it. For the vapor pressure, the cited works are Stull 1947 and Jordan
+    1954. They collect data from other works, so the original measurement has not been identified. Jordan 1954 could
+    not be obtained. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not
+    a measured error.
   origin_gap:
     status: not_found
-    note: 'The original measurement of the solubility and vapor pressure has not been identified: the works cited
-      for it are collections of data, or we have not been able to check them.'
+    note: 'Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we
+      looked for Jordan 1954 and could not get it. Not checked yet: we read Deno 1960, Hansch 1968 and Seidell 1941,
+      but still have to look for the measurement behind the number there.'
   cause: Vapor pressure and solubility refer to different states
   cause_confidence: likely
   assessment_heading: What is wrong with it
@@ -512,10 +553,9 @@ explanation:
       by about 0.5 kcal/mol. The direct measurements avoid the problem.
   - kind: Part of it can't be checked at the source
     confidence: shown
-    text: The solubility comes from Deno 1960, Irmann 1965 and Hansch 1968, not from a paper known to have measured
-      it. Its method, conditions and uncertainty are therefore unknown. The vapor pressure comes from Stull 1947
-      and Jordan 1954, not from a paper known to have measured it. Its method, conditions and uncertainty are therefore
-      unknown. This is a gap in the evidence, not proof that the number is wrong.
+    text: The vapor pressure comes from Stull 1947 and Jordan 1954, not from a paper known to have measured it.
+      Its method, conditions and uncertainty are therefore unknown. This is a gap in the evidence, not proof that
+      the number is wrong.
   - kind: Newer measurements disagree with it
     confidence: shown
     text: 'All 8 measurements used are more negative than FreeSolv v0.52''s −1.01 kcal/mol, and the combined value
@@ -640,6 +680,7 @@ explanation:
     - -1.33
   references:
     Abraham 1990: abraham1990thermodynamics
+    Andrews 1950a: andrews1950benzene
     Ashworth 1988: ashworth1988air
     Deno 1960: deno1960activity
     Hansch 1968: hansch1968linear
@@ -655,6 +696,7 @@ explanation:
     Oliver 1985: oliver1985desorption
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Seidell 1941: seidell1941solubilities
     Shiu 1997a: shiu1997henry
     Stull 1947: stull1947vapor
     Warner 1980: warner1980henry

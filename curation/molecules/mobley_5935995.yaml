@@ -127,13 +127,122 @@ explanation:
     feeds:
     - step: 1
       how: same_number
-  trail: no_experiment
-  genealogy_summary: The trail ends at Abraham 1994a. We found no original experiment, method or measurement conditions
-    behind the number. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one,
-    not a measured error.
+  - work: Hine and Mookerjee
+    year: 1975
+    kind: compilation
+    printed: log L = -1.9
+    dg: 2.59
+    basis: read
+    link: documented
+    sources:
+    - hine1975structural
+    note: Table IV. Calculated from a vapor pressure of 319.1 mmHg and a solubility of 10^-3.67 M. It cites McAuliffe
+      1966 and Irmann 1965 for the solubility, and Dreisbach 1959, Jordan 1954 and Stull 1947 for the vapor pressure
+    quantity: hydration free energy
+    feeds:
+    - step: 2
+      how: copied
+    problem: The number changed at this step. Abraham 1994a gives 2.51 kcal/mol, but this work gives 2.59 kcal/mol
+      for this compound.
+  - work: McAuliffe
+    year: 1966
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: read
+    link: documented
+    sources:
+    - mcauliffe1966solubility
+    note: Hine 1975 cites it for the solubility. Table I, p. 1270
+    input_for: solubility in Hine 1975
+    evidence: measured
+    quantity: solubility
+    feeds:
+    - step: 3
+      how: calculated
+  - work: Irmann
+    year: 1965
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: paper_read
+    link: documented
+    sources:
+    - irmann1965einfache
+    note: Hine 1975 cites it for the solubility. We have read parts of it, but have not looked up this compound
+      in it
+    input_for: solubility in Hine 1975
+    evidence: compiled
+    quantity: solubility
+    feeds:
+    - step: 3
+      how: calculated
+    trail_end: to_check
+  - work: Dreisbach
+    year: 1959
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    sources:
+    - dreisbach1959physical
+    note: Hine 1975 cites it for the vapor pressure
+    not_obtained: 'ACS: MSK sign-in worked, but its subscription does not include this book series'
+    input_for: vapor pressure in Hine 1975
+    evidence: compiled
+    quantity: vapor pressure
+    feeds:
+    - step: 3
+      how: calculated
+    trail_end: not_obtained
+  - work: Jordan
+    year: 1954
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    sources:
+    - jordan1954vapor
+    note: Hine 1975 cites it for the vapor pressure
+    not_obtained: Exists only in print, so it cannot be obtained
+    input_for: vapor pressure in Hine 1975
+    evidence: compiled
+    quantity: vapor pressure
+    feeds:
+    - step: 3
+      how: calculated
+    trail_end: not_obtained
+  - work: Stull
+    year: 1947
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: paper_read
+    link: documented
+    sources:
+    - stull1947vapor
+    note: Hine 1975 cites it for the vapor pressure. We have read parts of it, but have not looked up this compound
+      in it
+    input_for: vapor pressure in Hine 1975
+    evidence: compiled
+    quantity: vapor pressure
+    feeds:
+    - step: 3
+      how: calculated
+    trail_end: to_check
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by McAuliffe 1966, which we read. Irmann 1965 is also cited for it. For the vapor pressure, the cited works
+    are Dreisbach 1959, Jordan 1954 and Stull 1947. They collect data from other works, so the original measurement
+    has not been identified. Dreisbach 1959 and Jordan 1954 could not be obtained. The listed uncertainty, 0.60
+    kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
-    note: We have not found where this number was measured, so there is no method or set of conditions to check.
+    note: 'Not obtainable so far: we looked for Dreisbach 1959 and Jordan 1954 and could not get them. Not checked
+      yet: we read Irmann 1965 and Stull 1947, but still have to look for the measurement behind the number there.'
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
@@ -174,10 +283,14 @@ explanation:
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
+    Dreisbach 1959: dreisbach1959physical
     Hine 1975: hine1975structural
+    Irmann 1965: irmann1965einfache
+    Jordan 1954: jordan1954vapor
     McAuliffe 1966: mcauliffe1966solubility
     Polak 1973: polak1973mutual
     Rizzo 2006: rizzo2006estimation
+    Stull 1947: stull1947vapor
   evidence_class: supported
 open_questions: []
 provenance:

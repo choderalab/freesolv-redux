@@ -63,16 +63,18 @@ def tables():
 
 
 def year(key: str) -> int:
-    m = re.search(r"(1[89]\d\d|20\d\d)", key)
+    m = None if key.startswith("boilingpoints_") else re.search(r"(1[89]\d\d|20\d\d)", key)
     return int(m[1]) if m else 9999
 
 
-CORPORATE = {"beilstein4iii": "Beilstein", "hsdb2015": "HSDB", "hsdb2015hazardous": "HSDB", "hsdb2015substances": "HSDB", "nist2020thermoml": "NIST ThermoML"}
+CORPORATE = {"beilstein4iii": "Beilstein", "beilstein1958supplement": "Beilstein", "landolt1962zahlenwerte": "Landolt-Börnstein", "pennsalt1958datasheet": "Pennsalt", "hsdb2015": "HSDB", "hsdb2015hazardous": "HSDB", "hsdb2015substances": "HSDB", "nist2020thermoml": "NIST ThermoML"}
 
 
 def surname(key: str) -> str:
     if key in CORPORATE:
         return CORPORATE[key]
+    if key.startswith("boilingpoints_"):  # one entry for all the boiling points behind an extrapolated vapor pressure
+        return re.sub(r"^Boiling points in (\d+) papers.*", r"Boiling points (\1 papers)", tables()[2][key]["citation"])
     return re.split(r"[,;]", tables()[2].get(key, {}).get("citation", key))[0].strip()
 
 
@@ -457,6 +459,8 @@ def inputs_words(steps: list[dict]) -> str:
             s = f"The {q} was measured by {one(m)}" + (", which we read" if len(read) == len(m) else ", which we have not read" if not read else f"; we read {one(read)}") + "."
             if p + c + u:
                 s += f" {one(p + c + u)} {'is' if len(p + c + u) == 1 else 'are'} also cited for it."
+        elif p and all(x["sources"][0].startswith("boilingpoints_") for x in p):
+            s = f"The {q} was not measured near 25 °C. It was extrapolated from boiling points in {re.search('[0-9]+ papers', name(p[0]['sources'][0]))[0]}, which we have not read."
         elif p:
             s = f"The {q} was probably measured by {one(p)}, but we have not read {'it' if len(p) == 1 else 'them'}, so the method is unchecked."
             if c + u:
@@ -495,6 +499,50 @@ def averaged_words(steps: list[dict], e: float) -> str:
     return t + ("" if by["measured"] else " No published experiment behind the number has been identified.")
 
 
+@lru_cache(maxsize=None)
+def tried() -> frozenset:
+    """Works that we looked for and could not obtain."""
+    with (CUR / "extractions/not_obtained.csv").open() as fh:
+        return frozenset(r["source"] for r in csv.DictReader(fh))
+
+
+def mark_ends(steps: list[dict]) -> None:
+    """For every step where a branch of the trail stops short of a measurement, say why (`trail_end`), so that a cold trail is
+    never confused with work we have not done. Call after `connect`.
+    cold: we read the work, and it does not say where the number was measured. not_obtained: we could not get the work.
+    to_check: we still have to read the work, or to follow the sources it names."""
+    used = {f["step"] for g in steps for f in g.get("feeds", [])}
+    for k, g in enumerate(steps):
+        if k in used or g["link"] == "parallel" or g["kind"] in ("measurement", "candidate") or g.get("own") or g.get("evidence") in ("measured", "likely"):
+            continue
+        unread = g["basis"] in ("cited", "guthrie_database")
+        g["trail_end"] = "cold" if g.get("dead_end") else "not_obtained" if unread and (g.get("not_obtained") or set(g["sources"]) <= tried()) else "to_check"
+
+
+def ends_words(steps: list[dict]) -> str:
+    """One sentence for each kind of ending in the trail."""
+    by = {v: [g for g in steps if g.get("trail_end") == v] for v in ("cold", "not_obtained", "to_check")}
+    one = lambda xs: join(list(dict.fromkeys(name(s) for x in xs for s in x["sources"])) or ["the next source"])  # noqa: E731
+    say = []
+    est = [g for g in by["cold"] if g["dead_end"].startswith("Estimated")]
+    rest = [g for g in by["cold"] if g not in est]
+    if est:
+        say.append(f"Cold trail: {one(est)} estimated the number and did not measure it.")
+    if rest:
+        say.append(f"Cold trail: we read {one(rest)}, and no published measurement is named there.")
+    if by["not_obtained"]:
+        say.append(f"Not obtainable so far: we looked for {one(by['not_obtained'])} and could not get {'it' if len({s for g in by['not_obtained'] for s in g['sources']}) == 1 else 'them'}.")
+    unread = [g for g in by["to_check"] if g["basis"] in ("cited", "guthrie_database")]
+    follow = [g for g in by["to_check"] if g not in unread and g["kind"] != "freesolv"]
+    if unread:
+        say.append(f"Not checked yet: we still have to read {one(unread)}.")
+    if follow:
+        say.append(f"Not checked yet: we read {one(follow)}, but still have to look for the measurement behind the number there.")
+    if any(g["kind"] == "freesolv" for g in by["to_check"]):
+        say.append("Not checked yet: we still have to find this number in the work that FreeSolv cites.")
+    return " ".join(say)
+
+
 def origin_gap(steps: list[dict], trail: str) -> dict | None:
     """What to say at the end of a trail that does not reach an experiment, or None if it reaches (or names) one."""
     if trail in ("measurement_read", "measurement_unread", "candidate") or any(x["kind"] in ("measurement", "candidate") for x in steps):
@@ -502,7 +550,7 @@ def origin_gap(steps: list[dict], trail: str) -> dict | None:
     if trail == "averaged":
         likely = [name(x["sources"][0]) for x in steps if x.get("evidence") == "likely"]
         if likely:
-            return dict(status="not_confirmed", note=f"The trail leads to {join(likely)}, but we could not read {'it' if len(likely) == 1 else 'them'}, so the method and conditions are unchecked.")
+            return dict(status="not_confirmed", note=f"The trail leads to {join(likely).replace('Boiling points', 'boiling points')}, but we have not read {'it' if len(likely) == 1 else 'them'}, so the method and conditions are unchecked.")
         return None if any(x.get("evidence") == "measured" for x in steps) else dict(status="not_found", note="Every source named for this number is a review, a handbook or an unpublished communication. As far as we can tell, none is a published measurement, so we have no method or conditions to check.")
     last = [x for x in steps if x["link"] != "parallel"][-1]
     ts = inputs_trail(steps)
@@ -510,7 +558,7 @@ def origin_gap(steps: list[dict], trail: str) -> dict | None:
         lost = [t["quantity"] for t in ts if not t["reached"] and not t["likely"]]
         if not lost:
             likely = [name(x["sources"][0]) for t in ts if not t["reached"] for x in t["likely"]]
-            return dict(status="not_confirmed", note=f"The trail leads to {join(likely)}, but we could not read {'it' if len(likely) == 1 else 'them'}, so the method and conditions are unchecked.") if likely else None
+            return dict(status="not_confirmed", note=f"The trail leads to {join(likely).replace('Boiling points', 'boiling points')}, but we have not read {'it' if len(likely) == 1 else 'them'}, so the method and conditions are unchecked.") if likely else None
         return dict(status="not_found", note=f"The original measurement of the {join(lost)} has not been identified: the works cited for it are collections of data, or we have not been able to check them.")
     if last["kind"] == "inputs" and not last.get("dead_end"):
         return None  # the sources of the inputs are named
@@ -528,9 +576,11 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
     steps = [dict(work="FreeSolv v0.52", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
     if rows:
         for r in rows:
-            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"], **{q: r[q] for q in ("dead_end", "not_obtained", "input_for", "evidence") if r.get(q)}))
+            steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"], **{q: r[q] for q in ("dead_end", "not_obtained", "input_for", "evidence", "also_for") if r.get(q)}))
         trail, last = rows[0]["trail"], rows[-1]
-        calc = next((r for r in reversed(rows) if r["kind"] != "inputs" and r["dg"]), last)
+        if trail == "no_experiment":
+            last = next((r for r in reversed(rows) if r["kind"] != "inputs"), last)
+        calc = next((r for r in reversed(rows) if r["kind"] != "inputs" and r["dg"]), None) or next((r for r in reversed(rows) if r["dg"]), last)
         who = join([name(k) for k in (calc if trail == "not_measured" else last)["source"].split(";")])
         meas = next((name(r["source"].split(";")[0]) for r in rows if r["kind"] == "measurement"), who)
         comp = next((name(r["source"]) for r in rows if r["kind"] == "compilation" and r["work"].startswith("Hine")), name(calc["source"].split(";")[0]))
@@ -541,7 +591,7 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
             "inputs": f"There is no gas-water measurement behind this number. {comp} calculated it from " + ("a gas solubility" if " at 1 atm" in " ".join(r["note"] for r in rows) else "a vapor pressure and a solubility") + " taken from other publications.",
             "copying": "The original source was found and read. FreeSolv's number differs from it because " + (f"another compound's value was copied and converted." if tables()[1].get(rec["mobley_id"], {}).get("cause", "").startswith("Another compound") else "it changed when it was copied."),
             "not_measured": f"{who} calculated this number. It is not a measurement of gas-water partitioning.",
-            "no_experiment": f"The trail ends at {who}. We found no original experiment, method or measurement conditions behind the number.",
+            "no_experiment": f"The trail ends at {who}. No original experiment, method or measurement conditions behind the number are known to us. The end of the trail below says why.",
         }[trail] + borrowed_words(steps, trail)
     t, _, own = origin(rec)
     d = cited_measurement(rec)
@@ -737,6 +787,13 @@ def connect(steps: list[dict], cause: str = "") -> None:
             whole = [k for k in before if not steps[k].get("input_for")]
             ups = [whole[-1] if q else next(k for k in reversed(before) if steps[k]["kind"] in ("freesolv", "reuse", "selection", "compilation") and not steps[k].get("input_for"))]
         g["feeds"] = [dict(step=k, how=_how(g, steps[k], k, bool(inside) or _names(steps[k]["note"], g) or _names(citing, steps[k]) if not inside else True, cause)) for k in sorted(set(ups))]
+    for i, g in enumerate(steps):  # a work that several others took the number from
+        for lab in filter(None, g.pop("also_for", "").split(";")):
+            for k, t in enumerate(steps):
+                if k != i and f"{t['work'].split(' ')[0].rstrip(',')} {t['year']}" == lab and k not in [f["step"] for f in g["feeds"]]:
+                    g["feeds"].append(dict(step=k, how=_how(g, t, k, True, cause)))
+        if "feeds" in g:
+            g["feeds"].sort(key=lambda f: f["step"])
     for k, t in enumerate(steps):
         got = {q for g in steps if k in [f["step"] for f in g.get("feeds", [])] for q in ("solubility", "vapor pressure") if q in g["quantity"]}
         # an `inputs` step counts only if its note says that the paper measured the vapor pressure itself
@@ -787,8 +844,12 @@ def justify(rec: dict) -> dict:
     mark_problems(steps, hand.get("cause", ""), hand.get("confidence", ""))
     more = inputs_words(steps) if trail == "inputs" else ""
     out = dict(genealogy=steps, trail=trail, genealogy_summary=" ".join(x for x in (words, more, unc) if x))
+    mark_ends(steps)
     gap = origin_gap(steps, trail)
     if gap:
+        ends = ends_words(steps)
+        if ends:
+            gap["note"] = ("The number was calculated, not measured. " if gap["status"] == "no_experiment" else gap["note"] + " " if gap["status"] == "not_confirmed" else "") + ends
         out["origin_gap"] = gap
     if dec in PROPOSED:
         out.update(cause=hand.get("cause", ""), cause_confidence=hand.get("confidence", ""), assessment_heading="What is wrong with it")
@@ -796,7 +857,7 @@ def justify(rec: dict) -> dict:
         pts = [dict(kind=r["cause"], confidence=r["confidence"], text=r["text"]) for r in hand.get("more", [])]
         if not hand or trail == "no_experiment":  # the other endings are already the subject of the hand-written cause
             pts.append(dict(kind=k, confidence=conf, text=txt))
-        lost = [t for t in inputs_trail(steps) if not t["reached"]] if trail == "inputs" else []
+        lost = [t for t in inputs_trail(steps) if not t["reached"] and not t["likely"]] if trail == "inputs" else []
         if lost:
             pts.append(dict(kind="Part of it can't be checked at the source", confidence="shown", text=" ".join(f"The {t['quantity']} comes from {join([name(x['sources'][0]) for x in t['compiled'] + t['unknown']])}, not from a paper known to have measured it. Its method, conditions and uncertainty are therefore unknown." for t in lost) + " This is a gap in the evidence, not proof that the number is wrong."))
         pts.append(against(rec, steps, trail, ms))

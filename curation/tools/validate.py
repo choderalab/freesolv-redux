@@ -126,12 +126,23 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
     if rec["decision"] in PROPOSED and not rec["explanation"].get("cause"):
         errs.append("a proposed change needs an entry in extractions/freesolv_diagnosis.csv saying why and how FreeSolv went wrong")
     trail = rec["explanation"]["genealogy"]
+    for i in range(len(trail)):  # every step must lead to FreeSolv, never back to itself
+        seen, todo = set(), [x["step"] for x in trail[i].get("feeds", [])]
+        while todo:
+            k = todo.pop()
+            if k not in seen and k < len(trail):
+                seen.add(k)
+                todo += [x["step"] for x in trail[k].get("feeds", [])]
+        if i in seen:
+            errs.append(f"trail step {i} ({trail[i]['work']}) feeds itself in a circle")
+        if i and 0 not in seen:
+            errs.append(f"trail step {i} ({trail[i]['work']}) does not lead to FreeSolv")
     for i, g in enumerate(trail):
         if i and not g.get("feeds"):
             errs.append(f"trail step {i} ({g['work']}) does not say which later work took something from it")
         for x in g.get("feeds", []):
-            if x["step"] >= i:
-                errs.append(f"trail step {i} feeds step {x['step']}, which is not a later work")
+            if x["step"] >= len(trail):
+                errs.append(f"trail step {i} feeds step {x['step']}, which does not exist")
             elif g["quantity"] != "hydration free energy" and trail[x["step"]]["kind"] in ("freesolv", "reuse"):
                 errs.append(f"trail step {i}: a {g['quantity']} cannot feed {trail[x['step']]['work']}, which calculated nothing")
     from completeness import evidence_class

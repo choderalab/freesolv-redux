@@ -294,6 +294,7 @@ explanation:
     feeds:
     - step: 5
       how: calculated
+    trail_end: not_obtained
   - work: Jordan
     year: 1954
     kind: inputs
@@ -311,6 +312,7 @@ explanation:
     feeds:
     - step: 5
       how: calculated
+    trail_end: not_obtained
   - work: Stull
     year: 1947
     kind: inputs
@@ -328,6 +330,7 @@ explanation:
     feeds:
     - step: 5
       how: calculated
+    trail_end: cold
   - work: Seidell
     year: 1941
     kind: inputs
@@ -343,6 +346,8 @@ explanation:
     evidence: compiled
     quantity: solubility
     feeds:
+    - step: 6
+      how: copied
     - step: 8
       how: copied
   - work: Fühner
@@ -360,34 +365,52 @@ explanation:
     evidence: unknown
     quantity: solubility
     feeds:
+    - step: 7
+      how: copied
     - step: 12
       how: copied
+    trail_end: not_obtained
+  - work: Landolt-Börnstein
+    year: 1962
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    sources:
+    - landolt1962zahlenwerte
+    note: Irmann 1965 cites it for the solubility (Table 3, reference 7)
+    input_for: solubility in Irmann 1965
+    evidence: compiled
+    quantity: solubility
+    feeds:
+    - step: 7
+      how: copied
+    trail_end: to_check
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. For the solubility, the cited
-    works are Deno 1960, Irmann 1965, Hansch 1968, Seidell 1941 and Fühner 1924. Deno 1960, Irmann 1965, Hansch
-    1968 and Seidell 1941 collect data from other works, so the original measurement has not been identified. We
-    have not established whether Fühner 1924 measured it. Fühner 1924 could not be obtained. For the vapor pressure,
-    the cited works are Dreisbach 1961, Jordan 1954 and Stull 1947. They collect data from other works, so the original
-    measurement has not been identified. Dreisbach 1961 and Jordan 1954 could not be obtained. The listed uncertainty,
-    0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured error.
+    works are Deno 1960, Irmann 1965, Hansch 1968, Seidell 1941, Landolt-Börnstein 1962 and Fühner 1924. Deno 1960,
+    Irmann 1965, Hansch 1968, Seidell 1941 and Landolt-Börnstein 1962 collect data from other works, so the original
+    measurement has not been identified. We have not established whether Fühner 1924 measured it. Fühner 1924 could
+    not be obtained. For the vapor pressure, the cited works are Dreisbach 1961, Jordan 1954 and Stull 1947. They
+    collect data from other works, so the original measurement has not been identified. Dreisbach 1961 and Jordan
+    1954 could not be obtained. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing
+    one, not a measured error.
   origin_gap:
     status: not_found
-    note: 'The original measurement of the solubility and vapor pressure has not been identified: the works cited
-      for it are collections of data, or we have not been able to check them.'
+    note: 'Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we
+      looked for Dreisbach 1961, Jordan 1954 and Fühner 1924 and could not get them. Not checked yet: we still have
+      to read Landolt-Börnstein 1962.'
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
-  - kind: Source known but not obtained
-    confidence: shown
-    text: The trail leads to Dreisbach 1961, Jordan 1954 and Fühner 1924, which we looked for and could not obtain.
-      That says nothing against the value, but it leaves it unverified, so the compound is only in the unsafe database,
-      with its v0.52 value. The record will be reopened if the paper turns up.
   - kind: Original papers still to be read
     confidence: shown
     text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
       handbooks, databases or papers quoting others (Abraham 1984, Duchowicz 2020, Hine 1975, Mackay 2006), which
       repeat or derive numbers from other work, so the original measurements have to be identified first. The values
-      found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.
+      found so far agree with FreeSolv v0.52 within 0.2 kcal/mol. The compound is therefore only in the unsafe database,
+      with its v0.52 value.
   measurements:
   - id: d1
     year: 2020
@@ -441,13 +464,13 @@ explanation:
     Hine 1975: hine1975structural
     Irmann 1965: irmann1965einfache
     Jordan 1954: jordan1954vapor
+    Landolt-Börnstein 1962: landolt1962zahlenwerte
     Mackay 2006: mackay2006handbook
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Seidell 1941: seidell1941solubilities
     Stull 1947: stull1947vapor
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+  evidence_class: compiled_only
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
