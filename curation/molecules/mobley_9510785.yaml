@@ -10,6 +10,38 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: wania1994measurement
+  via: null
+  location: Table 5, p. 575; solubility from Miller 1984, Table II, p. 186
+  method: vp_solubility
+  tier: B
+  reported: log10(P/Pa) = 12.10 - 4632/T; solubility 7.17E-8 mol/L at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 0.0003666
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 253.15
+    - 293.15
+    S: 7.17e-08
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -3.664
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The vapor pressure of the solid was measured by gas saturation from -20 to 20 C and
+    extrapolated 5 degrees to 25 C. The solubility of the solid was measured with a generator column, three times
+    or more. Both papers were read.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/wania1994measurement.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,16 +55,18 @@ determinations:
     T_K: 298.15
   dg: -1.878
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
+    a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: paasivirta2009environmentally
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -56,7 +90,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: estimate
-- id: d3
+- id: d4
   source: burkhard1985henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -82,8 +116,8 @@ determinations:
     date: '2026-12-31'
   exclusion: estimate
 consensus:
-  value: -1.878
-  sigma: 0.45
+  value: -3.664
+  sigma: 0.43
   method: single
   birge_ratio: null
   tau: null
@@ -93,13 +127,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -3.48 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -1.88 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020), which
-  repeat or derive numbers from other work, so the original measurements have to be identified first. The values
-  found so far differ from FreeSolv by 1.60 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -3.48 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Wania 1994). The combined value is -3.66 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -129,13 +160,13 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - miller1984aqueous
-    note: Named by Geballe 2012 as a source of the solubility. Not read yet
+    note: Named by Geballe 2012 as a source of the solubility. It measured this quantity
     input_for: solubility
-    evidence: likely
+    evidence: measured
   - work: Weil et al.
     year: 1974
     kind: inputs
@@ -165,60 +196,58 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - wania1994measurement
-    note: Named by Geballe 2012 as a source of the vapor pressure. Not read yet
+    note: Named by Geballe 2012 as a source of the vapor pressure. It measured this quantity
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2012 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Miller 1984, Weil 1974 and Shiu 1997b, but we have not read them, so the method is unchecked. The
-    vapor pressure was probably measured by Wania 1994, but we have not read it, so the method is unchecked. The
-    listed uncertainty, 1.00, is a stated value.
-  origin_gap:
-    status: not_confirmed
-    note: The trail leads to Miller 1984, Weil 1974, Shiu 1997b and Wania 1994, but we could not read them, so the
-      method and conditions are unchecked.
-  assessment_heading: Why it is not settled yet
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Miller 1984, which we read. Weil 1974 and Shiu 1997b are also cited for it. The vapor pressure was measured
+    by Wania 1994, which we read. The listed uncertainty, 1.00, is a stated value.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020), which repeat or derive numbers from other work, so the
-      original measurements have to be identified first. The values found so far differ from FreeSolv by 1.60 kcal/mol,
-      so this one deserves priority.
+    text: 'The combined evidence, −3.66 ± 0.43, is 0.18 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d2
+  - id: d3
     year: 2009
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d1
+    year: 1994
+    trust: limited
+    weight: 1.0
+    appraisal: Saturation was tested by changing the flow rate, and naphthalene gave the accepted vapor pressure.
+      The measurements reach or come close to 25 °C, so little or no extrapolation is needed.
+  - id: d4
     year: 1985
     trust: not assessed
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −1.88 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −3.66 ± 0.43 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -1.878
-    - -1.878
+    - -3.664
+    - -3.664
   references:
-    Duchowicz 2020: duchowicz2020henry
     Geballe 2012: geballe2012sampl3
     Miller 1984: miller1984aqueous
     Sander 2023: sander2023compilation
@@ -233,3 +262,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

@@ -275,11 +275,12 @@ determinations:
   via: guthriesolv
   location: 'Vapor pressures: Farmer et al. (1980) Table 2, Sears & Hopke (1949) p. 1632-1634 (Guthrie gives p1663),
     Wania et al. (1994) Table 3 (all Guthrie rows, measured). Solubilities: Shiu et al. (1997) Table 2 and Weil
-    et al. (1974) Table 2 (Guthrie rows, measured).'
+    et al. (1974) Table 2 (Guthrie rows, measured). Third solubility: Miller 1984, Table I, p. 186.'
   method: vp_solubility
   tier: B
   reported: 'solid vapor pressures at 25 °C: 1.91E-05 ± 2.0E-06 Torr (Farmer), 2.085E-05 Torr (Sears & Hopke), 1.09E-03
-    ± 1.23E-04 Pa at 20 °C (Wania); solid solubilities at 25 °C: 0.00544 ± 0.00018 g m-3 (Shiu), 5 µg/L (Weil)'
+    ± 1.23E-04 Pa at 20 °C (Wania); solid solubilities at 25 °C: 0.00544 ± 0.00018 g m-3 (Shiu), 5 µg/L (Weil);
+    1.65E-07 M at 25 °C (Miller)'
   inputs:
     kind: vp_solubility
     P:
@@ -291,13 +292,14 @@ determinations:
     S:
     - 5.44e-06
     - 5.0e-06
+    - 4.699e-05
     S_units: g_L
     S_T_K: 298.15
     MW: 284.78
-  dg: -1.752
-  sigma: 0.374
+  dg: -2.186
+  sigma: 0.839
   used: true
-  reason: 'One tier B determination with the three independent solid vapor pressures and the two independent solid
+  reason: 'One tier B determination with the three independent solid vapor pressures and the three independent solid
     solubilities as lists (v3 no-pairing rule); the tool uses their geometric means and adds both spreads to sigma.
     This replaces the earlier pairings (Wania-Shiu, Farmer-Weil, Sears-Shiu). The Wania 1994 20 °C pressure is moved
     to 25 °C with convert.shift_pressure and dH_sub = 77.4 kJ/mol (NIST WebBook, Wania 253-303 K fit): 1.09e-3 Pa
@@ -306,7 +308,10 @@ determinations:
     0.03-0.1 kcal/mol more uncertainty than the list spread shows. Whether Sears & Hopke measured at 25 °C or extrapolated
     is not known (not read). Phase identity: every pressure and solubility is for the crystalline solid; no hydrate
     of hexachlorobenzene is known to this record, and polymorphs were not checked. The solubility list leaves out
-    Hollifield 1979, 110 µg/L (omitted_leads). Under ideal-dilute conditions P_sat/S estimates H; it is not a bound.'
+    Hollifield 1979, 110 µg/L (omitted_leads). Under ideal-dilute conditions P_sat/S estimates H; it is not a bound.
+    Wania 1994 and Miller 1984 have now been read. The solubility in Miller 1984, 1.65E-07 M or 47 µg/L, is about
+    nine times the other two. No fault was found in it, so it is included, and the spread of the three is added
+    to the error.'
   duplicate_of: null
   verification:
     status: verified
@@ -608,7 +613,7 @@ rationale: 'FreeSolv gives -2.33 ± 1.16 kcal/mol from the SAMPL2 overview. The 
   The partition measurements fall into two groups: Altschuh 1999, Jantunen 2006, ten Hulscher 1992, Oliver 1985
   and McPhedran 2013 give -2.1 to -2.8, while Warner 1980 and Lee 2012 give -1.6 and -1.7. Warner 1980 has now been
   read. It is a careful stripping measurement at 25 °C, so the less negative group cannot be set aside. The two
-  unread Atlas papers are held back, with an added uncertainty of 0.43 kcal/mol. The combined value is -2.19 ± 0.48
+  unread Atlas papers are held back, with an added uncertainty of 0.43 kcal/mol. The combined value is -2.23 ± 0.49
   kcal/mol. It differs from FreeSolv''s value by less than its own uncertainty, so FreeSolv''s value is kept with
   the smaller uncertainty.'
 explanation:
@@ -631,21 +636,21 @@ explanation:
     note: We have not found where this number was measured, so there is no method or set of conditions to check.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: 'The combined evidence, −2.19 ± 0.48, is 0.14 kcal/mol from FreeSolv''s value, so the value is kept and
+    text: 'The combined evidence, −2.23 ± 0.49, is 0.10 kcal/mol from FreeSolv''s value, so the value is kept and
       only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d7
     year: 2013
     trust: not assessed
-    weight: 0.124
+    weight: 0.131
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
   - id: d8
     year: 2012
     trust: not assessed
-    weight: 0.103
+    weight: 0.109
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d13
@@ -657,7 +662,7 @@ explanation:
   - id: d6
     year: 2006
     trust: good
-    weight: 0.141
+    weight: 0.148
     appraisal: The compound was stripped from water at five temperatures with repeated runs, and only relative concentrations
       were needed. Equilibrium between bubbles and water was shown for other compounds only. The authors discuss,
       without testing it, that adsorption on bubble surfaces could speed the loss of very hydrophobic compounds,
@@ -665,7 +670,7 @@ explanation:
   - id: d5
     year: 1999
     trust: limited
-    weight: 0.137
+    weight: 0.144
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -675,9 +680,9 @@ explanation:
   - id: d10
     year: 1994
     trust: not assessed
-    weight: 0.091
-    appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
-      are unchecked.
+    weight: 0.042
+    appraisal: We read this paper, but this number comes from a later source in Guthrie and has not been matched
+      to one in the paper, so the method behind it is unchecked.
   - id: d15
     year: 1993
     trust: good
@@ -698,7 +703,7 @@ explanation:
   - id: d4
     year: 1992
     trust: not assessed
-    weight: 0.124
+    weight: 0.131
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d14
@@ -710,7 +715,7 @@ explanation:
   - id: d3
     year: 1985
     trust: limited
-    weight: 0.131
+    weight: 0.138
     appraisal: 'A direct purge measurement at trace concentrations with good temperature control. It was a side
       calibration for a sediment study: gas-phase equilibrium was not shown at the high purge rate, and no uncertainty
       is given, so the constants could be too low. For this compound: Low-volatility, sorbing compound at 15 ng/L;
@@ -736,7 +741,7 @@ explanation:
   - id: d9
     year: 1980
     trust: high
-    weight: 0.149
+    weight: 0.156
     appraisal: The method of Mackay 1979 with a deeper column. It checks gas flow, depth, mixing and adsorption,
       and reports every value as the mean of repeated runs.
   - id: d12
@@ -748,17 +753,17 @@ explanation:
   synthesis:
     text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Warner 1980 (15%), Jantunen 2006 (14%) and Altschuh
+      have not read, counts for less. The largest weights are Warner 1980 (16%), Jantunen 2006 (15%) and Altschuh
       1999 (14%). The measurements scatter more than their uncertainties explain, so an extra 0.51 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −2.19 ± 0.48 kcal/mol. A further 0.43 was added
+      allowed for each and the final uncertainty is wider. Result: −2.23 ± 0.49 kcal/mol. A further 0.43 was added
       for an error shared by the measurements (unread partition values held back). Read but set aside: Hansen 1993
       (1.38, a known problem with the measurement). As a check that played no part in the value, 4 direct measurements
       that we have seen only in compilations have a median of −2.12. We rate this result moderate, because 2 of
-      the 8 papers used are rated good or better, and leaving out one paper moves the value by up to 0.16.'
+      the 8 papers used are rated good or better, and leaving out one paper moves the value by up to 0.17.'
     robustness: moderate
     leave_one_out:
-    - -2.349
-    - -2.102
+    - -2.401
+    - -2.143
   references:
     Altschuh 1999: altschuh1999henry
     Farmer 1980: farmer1980hexachlorobenzene
@@ -769,6 +774,7 @@ explanation:
     Mackay 1979: mackay1979determination
     Mackay 1997: mackay1997handbook
     McPhedran 2013: mcphedran2013evaluation
+    Miller 1984: miller1984aqueous
     Oliver 1985: oliver1985desorption
     Sander 2023: sander2023compilation
     Shen 2005: shen2005compilation
@@ -810,8 +816,8 @@ omitted_leads:
     little to the 20-25 °C solid vapor pressures already used.
 - lead: 'Guthrie database: Hollifield (1979) aqueous solubility 110 µg/L at 24 °C (status measured)'
   reason: About 20 times higher than the Shiu (5.44 µg/L) and Weil (5 µg/L) values; a P_sat/S value from it would
-    be inconsistent with every direct measurement. Probably a supersaturated or colloidal sample, but the paper
-    was not read.
+    be inconsistent with every direct measurement. It is also more than twice the value in Miller 1984. Probably
+    a supersaturated or colloidal sample, but the paper was not read.
 - lead: 'Guthrie database: Hansen et al. (1993) second row, 29.587 kPa m3/mol at 46 °C'
   reason: Same study as d15 (excluded, physical); the pair shows the implausibly flat temperature dependence.
 - lead: 'Guthrie database: Nizzetto et al. (2011) second row, 62 ± 6 Pa m3/mol at 25 °C'
@@ -836,11 +842,11 @@ provenance:
   verified_by: verify-4 (AI agent)
   lead_review: lead review (Claude, 2026-12-07)
 consensus:
-  value: -2.19
-  sigma: 0.483
+  value: -2.232
+  sigma: 0.486
   method: random_effects_hk
-  birge_ratio: 2.76
-  tau: 0.506
+  birge_ratio: 2.746
+  tau: 0.51
   method_split: null
   floors_applied:
   - systematic
