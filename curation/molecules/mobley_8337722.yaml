@@ -12,15 +12,15 @@ determinations:
 - id: d1
   source: stejfa2019polymorphism
   via: null
-  location: ThermoML v2020-09-30, 10.1016/j.jct.2018.11.004
+  location: Table 12, p. 540; solubilities quoted from GuthrieSolv
   method: vp_solubility
   tier: B
-  reported: vapor pressure 5.285 Pa at 298.15 K, from 83 points between 274 and 315 K; solubilities 2.7 mmol/L (Rohde,
-    Biochem. Z. 1922, 130, 481-496), 4 mmol/L (Ajisaka and others, 2000) and 183 ppm (Weidenhamer and others, J.
-    Chem. Ecol. 1993, 19, 1799-1807) at 25 C, quoted from GuthrieSolv
+  reported: Gibbs energy of sublimation 24590.5 +/- 6.4 J/mol at 298.15 K and 1E5 Pa, a vapor pressure of 4.92 Pa
+    above the stable crystal; solubilities 2.7 mmol/L (Rohde, Biochem. Z. 1922, 130, 481-496), 4 mmol/L (Ajisaka
+    and others, 2000) and 183 ppm (Weidenhamer and others, J. Chem. Ecol. 1993, 19, 1799-1807) at 25 C
   inputs:
     kind: vp_solubility
-    P: 5.285
+    P: 4.92
     P_units: Pa
     P_T_K: 298.15
     S:
@@ -29,22 +29,22 @@ determinations:
     - 0.001171
     S_units: M
     S_T_K: 298.15
-  dg: -4.145
+  dg: -4.188
   sigma: 0.511
   used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. The vapor pressure of
-    the solid was measured on both sides of 25 C. The three solubilities are measurements that we have not read
-    in their papers; they differ by a factor of three.
+  reason: Read in the paper. The vapor pressure of the solid was measured with a pressure gauge on both sides of
+    25 C. The three solubilities are measurements that we have not read in their papers; they differ by a factor
+    of three.
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-31'
-    note: See extractions/thermoml2020.csv.
+    note: See extractions/stejfa2019polymorphism.csv.
 consensus:
-  value: -4.145
-  sigma: 0.584
+  value: -4.188
+  sigma: 0.549
   method: single
   birge_ratio: null
   tau: null
@@ -57,7 +57,7 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: FreeSolv lists -3.20 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
-  paper (Štejfa 2019). The combined value is -4.14 ± 0.58 kcal/mol. FreeSolv's value is kept until more of the original
+  paper (Štejfa 2019). The combined value is -4.19 ± 0.55 kcal/mol. FreeSolv's value is kept until more of the original
   papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
@@ -95,18 +95,19 @@ explanation:
   measurements:
   - id: d1
     year: 2019
-    trust: not assessed
+    trust: high
     weight: 1.0
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    appraisal: The vapor pressure of menthol was measured directly with two instruments and fitted together with
+      heat capacities. This half of the value is far better known than the solubility, which this paper does not
+      report.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −4.14 ± 0.58 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −4.19 ± 0.55 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -4.145
-    - -4.145
+    - -4.188
+    - -4.188
   references:
     Guthrie 2014: guthrie2014sampl4
   evidence_class: weak_evidence
