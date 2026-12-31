@@ -166,6 +166,18 @@ doesn't keep a molecule out of redux if the new value rests on measurements we d
 A molecule moves to redux as soon as its evidence meets the rule, and back if that evidence fails. `REVISIONS.md` logs each move,
 and `tools/test_database_files.py` checks that the two sets agree with each other, with the records and with v0.52.
 
+### Steps where the number went wrong
+
+`mark_problems` in `tools/explain.py` marks the step of a trail at which a number was miscopied, misconverted or misattributed, and the
+dashboard draws that step as a dotted red line. A step is marked if we read the cited work and
+
+1. the work that took the number gives a value that differs by more than 0.06 kcal/mol, which is more than rounding (averages, and numbers
+   that we converted ourselves, don't count); or
+2. the number was measured at 20 °C and used as if it were for 25 °C; or
+3. the number is not in the cited work.
+
+The mark explains FreeSolv's number. It has no effect on the new value.
+
 ## How papers are cited
 
 Every paper is named the same way everywhere: first author and year, for example Guthrie 1976, with a letter added when several sources share both. Each label links to the DOI. Works without a DOI carry a complete citation in `sources.csv`. A step in the origin of a FreeSolv value is marked as a dead end when it is a compilation that does not name its primary data.

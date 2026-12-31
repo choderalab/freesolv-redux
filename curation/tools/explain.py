@@ -486,7 +486,7 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
             "measurement_unread": f"The trail leads to {who}, which we " + ("tried to get and could not, so this step has low confidence" if last.get("not_obtained") else "have not read") + ". We can't check how the number was obtained.",
             "averaged": averaged_words(steps, fs["expt"]) if trail == "averaged" else "",
             "inputs": f"There is no gas-water measurement behind this number. {comp} calculated it from " + ("a gas solubility" if " at 1 atm" in " ".join(r["note"] for r in rows) else "a vapor pressure and a solubility") + " taken from other publications.",
-            "copying": "The compilations disagree on what their common source says: the number changed when it was copied.",
+            "copying": "The original source was found and read. FreeSolv's number differs from it because it changed when it was copied.",
             "not_measured": f"{who} calculated this number. It is not a measurement of gas-water partitioning.",
             "no_experiment": f"The trail ends at {who}. We found no original experiment, method or measurement conditions behind the number.",
         }[trail]
@@ -622,6 +622,29 @@ def against(rec: dict, steps: list[dict], trail: str, ms: list[dict]) -> dict:
     return dict(kind=kind, confidence="shown", text=t)
 
 
+def mark_problems(steps: list, cause: str) -> None:
+    """Say at which step a number went wrong. The note goes on the cited work: the problem is between it and the work that took
+    its number. The rules are the same for every molecule:
+    1. A work gives a number that differs by more than 0.06 kcal/mol (more than rounding) from the work it took it from, and we read
+       that work. Averages and numbers that we converted ourselves don't count.
+    2. A value measured at 20 C was used as if it were for 25 C.
+    3. The cited work was read and doesn't contain the number.
+    """
+    chain = [g for g in steps if g["link"] != "parallel"]
+    for taker, g in zip(chain, chain[1:]):
+        if g.get("input_for") or g["basis"] != "read":
+            continue
+        a, b = taker["dg"], g["dg"]
+        if g["kind"] == "measurement" and cause.startswith("Value for 20 °C used") and re.search(r"at (20 °C|293 K)", g["printed"]):
+            g["problem"] = "This value is for 20 °C, but it was used as if it were for 25 °C."
+        elif taker["kind"] == "freesolv" and cause.startswith("The cited paper does not contain"):
+            g["problem"] = "FreeSolv cites this work, but its number is not there."
+        elif (a is not None and b is not None and abs(a - b) > 0.06 and g["link"] == "documented" and taker["kind"] != "selection"
+              and taker["basis"] == "read" and "as we converted it" not in g["printed"] and not cause.startswith("Average")):
+            who = "FreeSolv" if taker["kind"] == "freesolv" else f"{taker['work']} ({taker['year']})"
+            g["problem"] = f"The number changed at this step: {who} gives {num(a)} kcal/mol, but this work gives {num(b)}."
+
+
 def _explain(rec: dict, refs: dict | None = None) -> dict:
     refs = dict(refs or {})
     out = cite(justify(rec), rec, refs)
@@ -636,6 +659,7 @@ def justify(rec: dict) -> dict:
     unc = f"The listed uncertainty, {fs['d_expt']:.2f}, " + ("is " + ("the cited paper's suggested error for transfer from water to hexadecane, not for hydration." if fs["expt_reference"] == "10.1039/P29900000291" else "a stated value.") if stated else "is FreeSolv's placeholder for a missing one, not a measured error.")
     hand = tables()[1].get(rec["mobley_id"], {})
     used = [d for d in rec["determinations"] if d["used"]]
+    mark_problems(steps, hand.get("cause", ""))
     more = inputs_words(steps) if trail == "inputs" else ""
     out = dict(genealogy=steps, trail=trail, genealogy_summary=" ".join(x for x in (words, more, unc) if x))
     gap = origin_gap(steps, trail)
