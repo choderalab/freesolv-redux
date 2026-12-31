@@ -97,7 +97,7 @@ determinations:
       3.4e4), so it does not contain the 25 °C number. 1700 × exp(8300 K × (1/273.15 − 1/298.15)) ≈ 2.0e4, the low
       end of the abstract''s 0 °C range. So the 25 °C value fits an extrapolation from 0 °C with the paper''s own
       slope, and the T_range_K [273.15, 273.15] assumption is conservative and clearly stated. convert.py gives
-      −4.407 and σ 0.292, which matches the record. Tier A matches sources.csv and direct_partition.'
+      −4.407 kcal/mol and σ 0.292, which matches the record. Tier A matches sources.csv and direct_partition.'
 - id: d4
   source: altschuh1999henry
   location: Table 1, p. 1875, entry 57
@@ -176,9 +176,9 @@ determinations:
     level: compilation
     by: verify-4 (AI agent)
     date: '2026-12-07'
-    note: 'Sander: Merk & Riederer (1997), type M, 8.1e-1 mol m-3 Pa-1, no temperature note. convert.py gives -4.506.
-      DOI is OK (J. Exp. Bot. 48(5), 1095-1104). The abstract on the publisher page (static headspace GC, 5-40 °C)
-      was not re-read by me.'
+    note: 'Sander: Merk & Riederer (1997), type M, 8.1e-1 mol m-3 Pa-1, no temperature note. convert.py gives -4.506
+      kcal/mol. DOI is OK (J. Exp. Bot. 48(5), 1095-1104). The abstract on the publisher page (static headspace
+      GC, 5-40 °C) was not re-read by me.'
 - id: d7
   source: hiatt2013determination
   via: sander2023compilation
@@ -244,8 +244,8 @@ determinations:
   dg: -4.475
   sigma: 0.6
   used: false
-  reason: Compiled value with no primary named; it is the source of the Rizzo 2006 value that FreeSolv uses. The
-    primary measurements are entered directly above.
+  reason: Compiled value with no primary named; it is the source of the Rizzo 2006 value that FreeSolv v0.52 uses.
+    The primary measurements are entered directly above.
   duplicate_of: null
   verification:
     status: unverified
@@ -264,7 +264,7 @@ determinations:
   dg: -4.47
   sigma: 0.6
   used: false
-  reason: FreeSolv's cited source; the value equals Abraham 1990 log Kw 3.28 (d9) converted to 1 M/1 M.
+  reason: FreeSolv v0.52's cited source; the value equals Abraham 1990 log Kw 3.28 (d9) converted to 1 M/1 M.
   duplicate_of: d9
   verification:
     status: unverified
@@ -312,19 +312,19 @@ determinations:
     note: See extractions/thermoml2020.csv.
 flags:
 - concentration_dependent
-rationale: 'FreeSolv gives -4.47 ± 0.60 kcal/mol from Rizzo 2006, which is Abraham 1990’s compiled log Kw 3.28 converted
-  to 1 M/1 M. Six direct air-water measurements (Butler 1935a, Rytting 1978, Snider & Dawson 1985, Merk & Riederer
-  1997, Altschuh 1999, and the headspace value of Fenclová 2007) and one calibrated headspace study (Hiatt 2013)
-  span -4.83 to -4.41 kcal/mol and agree within their uncertainties. Koga 1990 is held pending because it may not
-  be an infinite-dilution value. The random-effects consensus is -4.51 ± 0.09 kcal/mol, close to the critical evaluation
-  of Fenclová et al. (-4.50). The value moves by only 0.04 kcal/mol, but the uncertainty shrinks from 0.60, so the
-  rule gives revised_uncertainty. tert-Butanol self-associates in water above a few mM (Koga 1995), so only dilute-solution
-  values describe the hydration free energy; the papers were not read to confirm their concentrations. Update of
-  2026-12-28: values from 4 sources were read in the paper or its published data table; the combined value is now
-  -4.54 ± 0.10 kcal/mol.'
+rationale: 'FreeSolv v0.52 gives -4.47 ± 0.60 kcal/mol from Rizzo 2006, which is Abraham 1990’s compiled log Kw
+  3.28 converted to 1 M/1 M. Six direct air-water measurements (Butler 1935a, Rytting 1978, Snider & Dawson 1985,
+  Merk & Riederer 1997, Altschuh 1999, and the headspace value of Fenclová 2007) and one calibrated headspace study
+  (Hiatt 2013) span -4.83 to -4.41 kcal/mol and agree within their uncertainties. Koga 1990 is held pending because
+  it may not be an infinite-dilution value. The random-effects consensus is -4.51 ± 0.09 kcal/mol, close to the
+  critical evaluation of Fenclová et al. (-4.50 kcal/mol). The value moves by only 0.04 kcal/mol, but the uncertainty
+  shrinks from 0.60, so the rule gives revised_uncertainty. tert-Butanol self-associates in water above a few mM
+  (Koga 1995), so only dilute-solution values describe the hydration free energy; the papers were not read to confirm
+  their concentrations. Update of 2026-12-28: values from 4 sources were read in the paper or its published data
+  table; the combined value is now -4.54 ± 0.10 kcal/mol.'
 explanation:
   genealogy:
-  - work: FreeSolv
+  - work: FreeSolv v0.52
     year: 2017
     kind: freesolv
     printed: -4.47 ± 0.6 kcal/mol
@@ -392,15 +392,15 @@ explanation:
     - step: 3
       how: units_converted
   trail: measurement_read
-  genealogy_summary: 'The original measurement was found and read: Rytting 1978. The listed uncertainty, 0.60, is
-    FreeSolv''s placeholder for a missing one, not a measured error.'
+  genealogy_summary: 'The original measurement was found and read: Rytting 1978. The listed uncertainty, 0.60 kcal/mol,
+    is FreeSolv v0.52''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −4.54 ± 0.10, is 0.07 kcal/mol from FreeSolv's value, so the value is kept and
-      only its uncertainty changes. Rytting 1978 may be the original source of FreeSolv's value, so it is not independent
-      support.
+    text: The combined evidence, −4.54 ± 0.10 kcal/mol, is 0.07 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Rytting 1978 may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
   measurements:
   - id: d7
     year: 2013

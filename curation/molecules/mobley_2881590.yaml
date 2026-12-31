@@ -48,8 +48,8 @@ determinations:
   reason: The same Kames & Schurath measurement. The Guthrie value reproduces the 293.15 K value of the fit (Hscp
     9.4e-3 mol m-3 Pa-1 from 7.0e-3 and 5200 K) scaled by T to 298.15 K, which assumes a zero hydration enthalpy.
     The same 0.17-0.19 kcal/mol offset from Sander's 298.15 K values appears for the other Kames alkyl nitrates
-    in Guthrie's database (methyl, 1-propyl, 1-butyl). So the FreeSolv value is probably a 20 °C value, not a 25
-    °C value.
+    in Guthrie's database (methyl, 1-propyl, 1-butyl). So the FreeSolv v0.52 value is probably a 20 °C value, not
+    a 25 °C value.
   duplicate_of: d1
   verification:
     status: unverified
@@ -99,19 +99,20 @@ determinations:
     the authors measured H_aq 'to corroborate literature H_aq values'. This is an independent tier A measurement.
     The full text (CC BY-NC 3.0) returned HTTP 403 from the publisher, so no printed H_aq was read. The value here
     is inferred from two abstract numbers, and K_OW is an average over temperature, so it is only a cross-check.
-    It agrees with d1 (-1.69) and not with FreeSolv's -1.88. Pending until the printed H_aq (table and fit) is read.
+    It agrees with d1 (-1.69) and not with FreeSolv v0.52's -1.88 kcal/mol. Pending until the printed H_aq (table
+    and fit) is read.
   duplicate_of: null
   verification:
     status: unverified
     level: abstract
   exclusion: pending
 flags: []
-rationale: FreeSolv gives -1.88 ± 0.10 kcal/mol from Guthrie 2009. That is the Henry constant of Kames 1992, 0.96
-  M/atm, used as if it had been measured at 25 °C. The paper gives 20 °C. Moved to 25 °C with the measured enthalpy
-  it gives -1.69 ± 0.16 kcal/mol, 0.19 from FreeSolv.
+rationale: FreeSolv v0.52 gives -1.88 ± 0.10 kcal/mol from Guthrie 2009. That is the Henry constant of Kames 1992,
+  0.96 M/atm, used as if it had been measured at 25 °C. The paper gives 20 °C. Moved to 25 °C with the measured
+  enthalpy it gives -1.69 ± 0.16 kcal/mol, 0.19 kcal/mol from FreeSolv v0.52.
 explanation:
   genealogy:
-  - work: FreeSolv
+  - work: FreeSolv v0.52
     year: 2017
     kind: freesolv
     printed: -1.88 ± 0.1 kcal/mol
@@ -145,15 +146,16 @@ explanation:
     link: documented
     sources:
     - kames1992alkyl
-    note: Table II, p. 87. The column is headed "H at 293 K". FreeSolv uses the number as if it were for 298 K
+    note: Table II, p. 87. The column is headed "H at 293 K". FreeSolv v0.52 uses the number as if it were for 298
+      K
     quantity: hydration free energy
     feeds:
     - step: 1
       how: units_converted
     problem: This value is for 20 °C, but it was used as if it were for 25 °C.
   trail: measurement_read
-  genealogy_summary: 'The original measurement was found and read: Kames 1992. The listed uncertainty, 0.10, is
-    a stated value.'
+  genealogy_summary: 'The original measurement was found and read: Kames 1992. The listed uncertainty, 0.10 kcal/mol,
+    is a stated value.'
   cause: Value for 20 °C used as if it were for 25 °C
   cause_confidence: shown
   assessment_heading: What is wrong with it
@@ -161,14 +163,15 @@ explanation:
   - kind: Value for 20 °C used as if it were for 25 °C
     confidence: shown
     text: Guthrie 2009 lists 0.96 M/atm and credits Kames 1992 without a temperature. Their Table II (p. 87) gives
-      that same number, in a column headed “H at 293 K”. Seven nitrates in FreeSolv come from this paper and all
-      seven are 20 °C values. With the enthalpy measured in the same paper the value becomes −1.69 at 25 °C.
+      that same number, in a column headed “H at 293 K”. Seven nitrates in FreeSolv v0.52 come from this paper and
+      all seven are 20 °C values. With the enthalpy measured in the same paper the value becomes −1.69 kcal/mol
+      at 25 °C.
   - kind: The measurement disagrees with it
     confidence: shown
-    text: 'The measurement we use is more positive than FreeSolv''s −1.88, and the combined value differs by 0.19
-      kcal/mol. Method: Kames 1992, gas-phase concentration over water in a rotating thermostatted bulb. We trust
-      Kames 1992 most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions,
-      repeat measurements and a calibration that doesn''t rely on other Henry constants.'
+    text: 'The measurement we use is more positive than FreeSolv v0.52''s −1.88 kcal/mol, and the combined value
+      differs by 0.19 kcal/mol. Method: Kames 1992, gas-phase concentration over water in a rotating thermostatted
+      bulb. We trust Kames 1992 most: it reports a controlled temperature, a check that equilibrium was reached,
+      dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d4
     year: 2026
@@ -183,7 +186,8 @@ explanation:
       Only concentration ratios are needed, so calibration errors cancel.
   synthesis:
     text: 'One measurement was usable, so its value is taken directly: −1.69 ± 0.16 kcal/mol. Read but set aside:
-      Buss 2026 (−1.71, an unresolved question). We rate this result provisional, because it rests on a single paper.'
+      Buss 2026 (−1.71 kcal/mol, an unresolved question). We rate this result provisional, because it rests on a
+      single paper.'
     robustness: provisional
     leave_one_out:
     - -1.687
@@ -234,7 +238,7 @@ resolution_log:
   resolution: Added as d4 (tier A, new source row buss2026measurement), pending. The full text returned HTTP 403
     (publisher and web fetch), and Europe PMC has no full text. The abstract prints no H_aq. Rationale updated.
 - finding: Read Buss et al. and enter the printed H_aq; independent reviewer infers about 0.73 M/atm (-1.71 kcal/mol)
-    from H_oct at 298.15 K and K_OW = 130, which supports Kames (-1.69) and not FreeSolv (-1.88).
+    from H_oct at 298.15 K and K_OW = 130, which supports Kames (-1.69) and not FreeSolv v0.52 (-1.88).
   by: independent reviewer
   resolution: Not resolved in full, because the printed value could not be read. The inference was re-derived from
     the abstract (H_oct(298.15 K) = 94.5 M/atm, / 130 = 0.727 M/atm, -1.705 kcal/mol) and entered in d4 as a pending

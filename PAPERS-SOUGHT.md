@@ -10,7 +10,7 @@ to a molecule that already has a value from papers we read are not listed.
 <!-- lists: start -->
 ## Papers we still need that we were not able to obtain
 
-In priority order: (1) papers with a measurement for a molecule that is only in the unsafe set, so reading one could move it into FreeSolv redux; (2) works that FreeSolv's number for such a molecule came from, which may lead to its measurement; (3) works behind FreeSolv's old number for a molecule already in redux, which would explain that number but not change the value; (4) extra checks.
+In priority order: (1) papers with a measurement for a molecule that is only in the unsafe set, so reading one could move it into FreeSolv redux; (2) works that FreeSolv v0.52's number for such a molecule came from, which may lead to its measurement; (3) works behind FreeSolv v0.52's old number for a molecule already in redux, which would explain that number but not change the value; (4) extra checks.
 
 | Paper | Needed for | Status |
 |---|---|---|
@@ -54,7 +54,7 @@ In priority order: (1) papers with a measurement for a molecule that is only in 
 | Stephen, H.; Stephen, T., Eds. Solubilities of Inorganic and Organic Compounds, Vol. I, Part 1. Pergamon Press: London, 1963. | origin of the value for propane, benzene | No DOI, so it cannot be downloaded; needs a library request or a printed copy |
 | Weil, L.; Dure, G.; Quentin, K.-E. Z. Wasser Abwasser Forsch. 1974, 7, 169-175 (title not given in the Guthrie reference list). | origin of the value for 1,2,3,4,5-pentachloro-6-(2,3,4,5,6-pentachlorophenyl)benzene, 1,2,3,4-tetrachloro-5-phenyl-benzene | No DOI, so it cannot be downloaded; needs a library request or a printed copy |
 | Allison, M. A.; Baldwin, J. C.; Rochester, C. H. Unpublished result, quoted by Parsons et al. (1971), J. Chem. Soc. B 1971, 533. | 4-bromophenol | Unpublished result; nothing to retrieve |
-| Beilstein. Handbuch der organischen Chemie, 4th ed., Vol. 4, Supplement III, p. 11. (Cited by Guthrie 1998 as "Vol. 4 III. p. 11".) | methyl methanesulfonate | Printed handbook volume with no DOI; needs a library request |
+| Beilstein. Handbuch der organischen Chemie, 4th ed., Vol. 4, Supplement III, p. 11. (Cited by Guthrie 1998 as "Vol. 4 III. p. 11".) | methyl methanesulfonate | Printed handbook volume with no DOI; needs a library request. The copy on archive.org (handbuchsderorga04beil) is another edition: the fourth supplement to the third edition, with literature to 1903. The volume needed is the third supplement to volume 4 of the fourth edition, with literature of 1930 to 1949 |
 | Bowman, B. T.; Sans, W. W. Determination of octanol-water partitioning coefficients (KOW) of 61 organophosphorus and carbamate insecticides and their relationship to respective water solubility (S) values. J. Environ. Sci. Health B 1983, 18, 667-683. [10.1080/03601238309372398](https://doi.org/10.1080/03601238309372398) | diethyl (2R)-2-dimethoxyphosphinothioylsulfanylbutanedioate | Taylor & Francis: MSK's subscription does not cover this journal (tested on another article) |
 | De Maré, G. R.; Lehman, T.; Termonia, M. The vapour pressure of benzaldehyde between 273 and 376 K. The Journal of Chemical Thermodynamics 1973, 5, 829-832. [10.1016/s0021-9614(73)80044-8](https://doi.org/10.1016/s0021-9614(73)80044-8) | origin of the value for benzaldehyde | ScienceDirect says MSK's subscription does not cover it |
 | Ferro, D.; Piacente, V. Heat of vaporization of o-, m- and p-nitroaniline. Thermochim. Acta 1985, 90, 387-389. [10.1016/0040-6031(85)87121-5](https://doi.org/10.1016/0040-6031(85)87121-5) | origin of the value for 4-nitroaniline | ScienceDirect: signed in through MSK, but the subscription does not cover this article. Abstract or first page seen |
@@ -140,7 +140,7 @@ The search for these is closed. Values that depend on them are marked low confid
 
 ## Unpublished, or reference unclear
 
-| Item | FreeSolv entries | Question |
+| Item | FreeSolv v0.52 entries | Question |
 |---|---|---|
 | J. P. Guthrie, unpublished data given to D. Mobley, 2007-2008 | phenyl formate, diethoxymethoxybenzene, methylsulfonylmethane | Does David Mobley still have the original notes? |
 | J. Lu, Ph.D. thesis, University of Western Ontario, 1994 | 1,2,2-trifluoroethoxybenzene | Library or thesis archive request |

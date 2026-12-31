@@ -14,7 +14,7 @@ Releases are automatically assigned unique DOIs via Zenodo. Latest release: [![D
 
 This curation was driven primarily by Anthropic Claude Opus 5.6, with manual retrieval of primary literature.
 
-Every experimental value in FreeSolv is being checked against the original measurements. The evidence, the reasoning and the proposed
+Every experimental value in FreeSolv v0.52 is being checked against the original measurements. The evidence, the reasoning and the proposed
 values are in `curation/`, and `CURATION.md` describes the process. Values follow from written rules, not from case-by-case choices.
 
 **This work is in progress.** `curation/REVISIONS.md` lists every change with its time, old and new values, rationale and sources.

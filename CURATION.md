@@ -1,6 +1,6 @@
 # How the experimental values were curated
 
-This describes the audit of the experimental hydration free energies in FreeSolv v0.52. It is a working draft. Values reach
+This describes the audit of the experimental hydration free energies in FreeSolv v0.52. It is a working draft. "FreeSolv v0.52" always means the published data that are being audited. In the tables in `extractions/`, "FreeSolv" alone means the same. Values reach
 the database files only once they are settled and read twice (see `scripts/update_experimental.py`).
 
 ## What a value means
@@ -29,34 +29,34 @@ contradict it and were left alone.
 
 ## Process
 
-1. Measured values are located through Sander's 2023 compilation and the references cited by FreeSolv.
+1. Measured values are located through Sander's 2023 compilation and the references cited by FreeSolv v0.52.
 2. Papers are read, and their tables are copied as printed. A second reader who has not seen the first copy reads the page
    images again. All differences are resolved against the page.
 3. Scripts convert each value to the standard state above. Every stored number is recomputed from its inputs on each check.
 4. Measurements are combined with a random-effects mean. Each measurement has a minimum uncertainty that depends on the
    kind of evidence, and values known only from a compilation get a larger one.
-5. A FreeSolv value changes only if papers that were read support the change. Otherwise it is kept, and the record says why. A value that could not be checked is kept only in the unsafe files (see "FreeSolv redux and FreeSolv unsafe").
+5. A FreeSolv v0.52 value changes only if papers that were read support the change. Otherwise it is kept, and the record says why. A value that could not be checked is kept only in the unsafe files (see "FreeSolv redux and FreeSolv unsafe").
    - When two or more papers with sound methods were read, those papers set the value, and numbers known only from a
-     compilation are kept as a cross-check. This applies whether or not the result agrees with FreeSolv.
+     compilation are kept as a cross-check. This applies whether or not the result agrees with FreeSolv v0.52.
    - A compilation, handbook, review or paper that quotes others is never averaged with a paper that was read, because its number may come from that same paper. (Extended on 2026-12-29 from databases to all such sources. Entries in the Guthrie database name their original papers, so they are left out only when they repeat a number already read.)
    - Papers whose methods have shown consistent offsets can't justify a change alone, and have an uncertainty of at least
      0.30 kcal/mol.
-   - A single value for one molecule read from an indirect method can't change a FreeSolv value, except to correct a copying error.
-   - **Copying errors** (added 2026-12-31). FreeSolv's value is corrected even if it rests on one measurement when the trail of
-     FreeSolv's number ends in a paper we have read, the paper reports a measurement and not an estimate, and the result printed
-     there, correctly converted, differs from FreeSolv's by more than 0.1 kcal/mol. The number must have been read twice, the
+   - A single value for one molecule read from an indirect method can't change a FreeSolv v0.52 value, except to correct a copying error.
+   - **Copying errors** (added 2026-12-31). FreeSolv v0.52's value is corrected even if it rests on one measurement when the trail of
+     FreeSolv v0.52's number ends in a paper we have read, the paper reports a measurement and not an estimate, and the result printed
+     there, correctly converted, differs from FreeSolv v0.52's by more than 0.1 kcal/mol. The number must have been read twice, the
      usual limit on the uncertainty applies, and the record says that the value rests on one measurement. The rule doesn't apply
-     when FreeSolv copied its source correctly and only our own calculation from the same data differs, or when the source
+     when FreeSolv v0.52 copied its source correctly and only our own calculation from the same data differs, or when the source
      selected or combined several values.
    - No change is made when the difference is smaller than the uncertainty of the combined value.
-   - The record counts as supported, with the value kept, when the combined value is within 0.1 kcal/mol of FreeSolv and a
+   - The record counts as supported, with the value kept, when the combined value is within 0.1 kcal/mol of FreeSolv v0.52 and a
      paper that was read is within 0.2, or when the sound papers read average within 0.1 and only unread values differ.
-     Agreement with FreeSolv decides only whether the value is kept. It never decides which measurements are used.
+     Agreement with FreeSolv v0.52 decides only whether the value is kept. It never decides which measurements are used.
 6. J. D. Chodera looks over each batch and flags molecules where a rule seems to have failed.
 
 The reading, second reading and checking were done with AI agents (Claude), under his direction.
 
-Two things are never used as evidence: calculated values, and agreement with the current FreeSolv value.
+Two things are never used as evidence: calculated values, and agreement with the current FreeSolv v0.52 value.
 
 Verification levels in the records:
 
@@ -81,12 +81,12 @@ have had a second reading are listed in `extractions/second_readings.csv`.
 
 Each record has an `explanation`, written as a scientific justification by `tools/explain.py`:
 
-1. **Genealogy.** The path from FreeSolv back towards the original experiment, one step per publication: what it prints, whether
+1. **Genealogy.** The path from FreeSolv v0.52 back towards the original experiment, one step per publication: what it prints, whether
    we read it, saw it in Guthrie's database or only saw it cited, and whether the newer work names it or merely lists the same
    number. `trail` says how the path ends: a measurement that was read, a measurement that is named but unread, inputs to an
    indirect estimate, a copying discrepancy, a number that is not a measurement, or no experiment found. Paths for
    proposed changes were traced by hand. For other molecules they come from Table IV of Hine and Mookerjee (1975) and Table 1
-   of Abraham et al. (1990), transcribed in `extractions/`, when those list FreeSolv's number. All are in
+   of Abraham et al. (1990), transcribed in `extractions/`, when those list FreeSolv v0.52's number. All are in
    `extractions/genealogy.csv`. Its `source` column gives the key in `sources.csv` of every
    work in the chain, so each step has a full citation. Works are written as first author and year ("Abraham 1994"),
    with a letter where two share both; `references` in each explanation says which source a label means.
@@ -95,13 +95,13 @@ Each record has an `explanation`, written as a scientific justification by `tool
    with a solubility), `averaged`, `same_number` (the numbers agree, but no citation was found) or `not_seen` (cited as the source, but
    we haven't seen the number there). `quantity` says what was taken. The work that took it is the one that names it. A paper
    that measured one quantity and took the other from an earlier work has `own`, the quantity it measured; the earlier work feeds that
-   paper, not FreeSolv, which calculated nothing. `validate.py` rejects a solubility or vapor pressure that feeds FreeSolv directly.
-2. **Shortcomings** of FreeSolv's value, or why it is kept. Each is marked `shown`, `likely` or `unknown`. A source we could not
+   paper, not FreeSolv v0.52, which calculated nothing. `validate.py` rejects a solubility or vapor pressure that feeds FreeSolv v0.52 directly.
+2. **Shortcomings** of FreeSolv v0.52's value, or why it is kept. Each is marked `shown`, `likely` or `unknown`. A source we could not
    read is a reason for caution, not evidence of an error. A number with no experiment behind it can't be audited, which does not
    prove it wrong either.
 3. **Measurements**, most recent first. Each has a trust grade and an appraisal of how the experiment was done: temperature
    control, purity, replicates, equilibrium, losses, calibration, and anything specific to the compound. The appraisals come from
-   `source_quality.csv`. They never depend on whether a value agrees with FreeSolv or with other papers. A value known only from a
+   `source_quality.csv`. They never depend on whether a value agrees with FreeSolv v0.52 or with other papers. A value known only from a
    compilation or a data table is marked "not assessed".
 4. **Synthesis.** The weights, the scatter, what was set aside, and the range of results when any one paper is left out. Each
    result is graded:
@@ -111,21 +111,21 @@ Each record has an `explanation`, written as a scientific justification by `tool
 
    The grade is a guide for reviewers. It does not change the value, its uncertainty or the decision.
 
-**Every proposed change must say why and how FreeSolv went wrong.** The cause is written by hand in
+**Every proposed change must say why and how FreeSolv v0.52 went wrong.** The cause is written by hand in
 `extractions/freesolv_diagnosis.csv`. `validate.py` rejects a proposal without one.
 
-- `extractions/freesolv_origins.csv` lists older publications that print FreeSolv's number (`tools/origins.py`). An equal number
+- `extractions/freesolv_origins.csv` lists older publications that print FreeSolv v0.52's number (`tools/origins.py`). An equal number
   shows a likely route, not proof of one.
 
 Two findings came from this:
 
-- 22 entries cite Abraham et al. (1990). For 21 of them, FreeSolv's note says the paper was used only for the 0.20 kcal/mol
+- 22 entries cite Abraham et al. (1990). For 21 of them, FreeSolv v0.52's note says the paper was used only for the 0.20 kcal/mol
   uncertainty, but the paper gives that figure for water-to-hexadecane transfer, not hydration.
 - Sander's bulk file does not flag every value measured away from 25 °C. For 28 values, Guthrie's database lists the same number
   at another temperature. They are in `extractions/guthrie_temperatures.csv` and are corrected to 25 °C. The temperature is
   taken from that database, not from the papers, unless a record says otherwise.
 
-- Eleven FreeSolv values turned out to be measurements at 20 °C listed as if made at 25 °C: seven nitrates from Kames and
+- Eleven FreeSolv v0.52 values turned out to be measurements at 20 °C listed as if made at 25 °C: seven nitrates from Kames and
   Schurath (1992) and four heterocycles from Wolfenden (1987). The papers state 20 °C, and the values are now corrected.
 - Sander's compilation lists 2-chlorophenol from Sheikheldin (2001) at 298 K, but the paper measured it at 20 °C. Correcting
   that removed a proposed change.
@@ -175,7 +175,7 @@ compare with earlier work. So there are two sets, written by the same script fro
 | `no_usable_number` | No usable measurement found yet | unsafe only |
 | `no_measurement` | All sources were read, and none reports a measurement | unsafe only |
 
-Agreement with FreeSolv or with calculated values plays no part in this. A paper behind *FreeSolv's own* number that we have not read
+Agreement with FreeSolv v0.52 or with calculated values plays no part in this. A paper behind *FreeSolv v0.52's own* number that we have not read
 doesn't keep a molecule out of redux if the new value rests on measurements we did read; the paper stays on the list of papers sought.
 A molecule moves to redux as soon as its evidence meets the rule, and back if that evidence fails. `REVISIONS.md` logs each move,
 and `tools/test_database_files.py` checks that the two sets agree with each other, with the records and with v0.52.
@@ -190,11 +190,11 @@ dashboard draws that step as a dotted red line. A step is marked if we read the 
 2. the number was measured at 20 °C and used as if it were for 25 °C; or
 3. the number is not in the cited work.
 
-The mark explains FreeSolv's number. It has no effect on the new value.
+The mark explains FreeSolv v0.52's number. It has no effect on the new value.
 
 ## How papers are cited
 
-Every paper is named the same way everywhere: first author and year, for example Guthrie 1976, with a letter added when several sources share both. Each label links to the DOI. Works without a DOI carry a complete citation in `sources.csv`. A step in the origin of a FreeSolv value is marked as a dead end when it is a compilation that does not name its primary data.
+Every paper is named the same way everywhere: first author and year, for example Guthrie 1976, with a letter added when several sources share both. Each label links to the DOI. Works without a DOI carry a complete citation in `sources.csv`. A step in the origin of a FreeSolv v0.52 value is marked as a dead end when it is a compilation that does not name its primary data.
 
 ## When a value is left out because of its quality
 
@@ -211,22 +211,22 @@ down before being applied to any molecule, except the addition to rule 2 dated b
    molecule changed.)
 
 A paper's age is never a reason. Old papers are often rated low because they say little about purity, temperature or
-equilibrium, but some are excellent. FreeSolv's value and calculated values play no part. A value that is left out stays in the
+equilibrium, but some are excellent. FreeSolv v0.52's value and calculated values play no part. A value that is left out stays in the
 record with its reason, and `tools/validate.py` fails if the rule is not followed. This is the approach of critical data
 evaluation in general: judge the method first, require independent agreement, state the rule beforehand, and show what was
 left out.
 
 ## Rules instead of case-by-case acceptance
 
-One measurement with the lowest trust rating is not enough to change a value. FreeSolv's value is then kept until another paper has been read.
+One measurement with the lowest trust rating is not enough to change a value. FreeSolv v0.52's value is then kept until another paper has been read.
 
 No value is accepted or adjusted by hand. A person flags molecules whose result looks wrong. Each flag is logged in
 `extractions/flags.csv` with the problem, the rule that failed and how the rule was changed. The new rule then applies to every
 molecule, and all the changes it causes are listed. An earlier version of this process had a person accept values one by one;
 that history is kept in `extractions/reviews.csv` but has no effect.
 
-A new value needs every measurement it uses to have been read. Papers behind FreeSolv's own number that are still unread are listed
-with the proposal; reading them can explain better how FreeSolv's number arose.
+A new value needs every measurement it uses to have been read. Papers behind FreeSolv v0.52's own number that are still unread are listed
+with the proposal; reading them can explain better how FreeSolv v0.52's number arose.
 
 ## Known ways the literature goes wrong
 
@@ -237,13 +237,13 @@ correctly cited original data by three to one. We checked our process against ea
 | Problem | What we do | Status |
 |---|---|---|
 | Later papers repeat a number, which then looks like independent agreement | Only entries marked as measured are used. The same number from the same authors counts once. A change must survive counting every repeated number once, except when both papers were read and each made its own measurement | In place |
-| Wrong, incomplete or non-existent references | Each DOI is checked against Crossref for existence, year, volume and first page. This found one wrong reference in the compilation (Nelson and Hoff 1968) and one non-existent DOI in FreeSolv (10.1139/v91-2) | In place; sources without a DOI are unchecked |
+| Wrong, incomplete or non-existent references | Each DOI is checked against Crossref for existence, year, volume and first page. This found one wrong reference in the compilation (Nelson and Hoff 1968) and one non-existent DOI in FreeSolv v0.52 (10.1139/v91-2) | In place; sources without a DOI are unchecked |
 | Garbled digits | Two independent readings of each paper. 567 values read in papers were compared with the compilation's listing of the same papers: 530 agree within 0.06 kcal/mol, and the largest difference is 0.35 | In place for papers read |
 | Wrong quantity, isomer, temperature or medium | Structures are matched by InChIKey, not by name. Isotope-labelled compounds, the other E/Z isomer and other diastereomers are rejected; enantiomers are treated as the same compound. Units are converted explicitly. Temperature and seawater notes missing from the compilation's data file are read from its web pages | In place |
 | Values with no stated origin | Never used | In place |
 | "Recommended" or "selected" values | Never counted as measurements | In place |
 | Averages that hide copies and understate the uncertainty | Repeats are removed, between-laboratory scatter is included, and minimum uncertainties apply | In place |
-| "Good agreement with the literature" taken as proof | Agreement with FreeSolv is not evidence. Method bias is judged against other laboratories | In place |
+| "Good agreement with the literature" taken as proof | Agreement with FreeSolv v0.52 is not evidence. Method bias is judged against other laboratories | In place |
 | Data judged by a trend within a chemical series | Trends may prompt a second look but never decide a value | In place |
 | Direct, indirect and calculated values mixed together | Evidence is ranked in tiers; calculated values are never used | In place |
 | Poorly documented experiments | Papers that were read are rated from 1 (well documented) to 4 for temperature control, purity, water, precision, equilibrium, losses, concentration and independence, in `curation/source_quality.csv`. The rating also sets part of the uncertainty of each value, and so its weight: 0, 0.05, 0.15 or 0.30 kcal/mol is added in quadrature for ratings 1 to 4, and 0.20 for a paper that was not read. Neither the age of a paper nor its agreement with others changes its weight | 62 papers rated. Ratings were made by one reader and have not been checked by a second |
@@ -253,7 +253,7 @@ correctly cited original data by three to one. We checked our process against ea
   pressure *minus* the vapor pressure of water, and compilations copied it. Check a printed Henry constant against the
   activity coefficient and vapor pressure in the same table.
 - **Gas standard state of 1 atm.** Guthrie's free energies of transfer go from 1 atm to 1 M, so 1.89 kcal/mol is subtracted.
-- **Estimates listed as experiments.** Some values in FreeSolv come from papers that estimated the solubility, the vapor
+- **Estimates listed as experiments.** Some values in FreeSolv v0.52 come from papers that estimated the solubility, the vapor
   pressure or both, for example methyl trifluoroacetate in Guthrie (1976).
 - **Losses too small for the method.** Chao et al. (2017) follow how fast a compound evaporates from an open dish. A value is
   left out if evaporation would remove less than 15% in their longest run (18 h), because they accepted 15% differences
@@ -275,13 +275,13 @@ correctly cited original data by three to one. We checked our process against ea
 - **Quoted values inside a measuring paper.** Some tables mix new measurements with values repeated from earlier papers. The
   repeated ones are kept in the record but not averaged. Example: the unfluorinated alkanols in Eger 1999.
 - **Measurements inside a collecting paper.** The reverse also happens. Hine 1965 was first treated as a collection only, but it
-  measured five compounds itself, including the dimethyl ether value that FreeSolv uses.
+  measured five compounds itself, including the dimethyl ether value that FreeSolv v0.52 uses.
 - **Wrong isomer in a compilation.** Sander files the iso-pentyl alcohol of Kaneko et al. (1994) under 2-methyl-1-butanol.
 - **Seawater or saline.** Values in seawater are not used. Values in 0.3 M salt are used, with a note.
 
 ## Aldehydes and their hydrates
 
-In water, part of an aliphatic aldehyde turns into a hydrate (a gem-diol). FreeSolv draws the free aldehyde, but most papers
+In water, part of an aliphatic aldehyde turns into a hydrate (a gem-diol). FreeSolv v0.52 draws the free aldehyde, but most papers
 measure the total. `extractions/hydration_constants.csv` lists the hydration constants K_h = [hydrate]/[free aldehyde]
 measured for acetaldehyde, propanal, butanal, 2-methylpropanal, pentanal and hexanal. For these six:
 
@@ -305,5 +305,5 @@ those three, with one and a half times its scatter. This is an inference, not a 
 - A record marked `insufficient_data` carries a reason from `curation/extractions/unresolved.csv`.
 - Most measurements are still known only through Sander's compilation. The records mark these.
 - A copied number that was rounded or converted differently may escape the check for repeats.
-- Many FreeSolv values derive from papers that are also used here as evidence, through earlier compilations. Agreement
-  between FreeSolv and those papers confirms the conversions, not the measurements.
+- Many FreeSolv v0.52 values derive from papers that are also used here as evidence, through earlier compilations. Agreement
+  between FreeSolv v0.52 and those papers confirms the conversions, not the measurements.

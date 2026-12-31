@@ -89,8 +89,8 @@ determinations:
   sigma: 0.6
   used: false
   reason: The same Kames & Schurath measurement. convert.py with dh_hyd_kcal = 0 (the 293.15 K value scaled by 298.15/293.15)
-    reproduces -4.94 kcal/mol, so the FreeSolv value assumes a zero hydration enthalpy. The generic hydration entropy
-    used in d1 gives -4.74 kcal/mol instead.
+    reproduces -4.94 kcal/mol, so the FreeSolv v0.52 value assumes a zero hydration enthalpy. The generic hydration
+    entropy used in d1 gives -4.74 kcal/mol instead.
   duplicate_of: d1
   verification:
     status: unverified
@@ -141,13 +141,14 @@ determinations:
     level: compilation
   exclusion: estimate
 flags: []
-rationale: FreeSolv gives -4.95 ± 0.10 kcal/mol from Guthrie 2009. That is the Henry constant of Kames 1992, 175
-  M/atm, used as if it had been measured at 25 °C. The paper gives 20 °C. Moved to 25 °C it gives -4.73 ± 0.20 kcal/mol,
-  0.22 from FreeSolv. Fischer 1998a is an estimate from chromatographic retention and is not used. The FreeSolv
-  SMILES names one enantiomer; the measurement used the racemate, and enantiomers have the same hydration free energy.
+rationale: FreeSolv v0.52 gives -4.95 ± 0.10 kcal/mol from Guthrie 2009. That is the Henry constant of Kames 1992,
+  175 M/atm, used as if it had been measured at 25 °C. The paper gives 20 °C. Moved to 25 °C it gives -4.73 ± 0.20
+  kcal/mol, 0.22 kcal/mol from FreeSolv v0.52. Fischer 1998a is an estimate from chromatographic retention and is
+  not used. The FreeSolv v0.52 SMILES names one enantiomer; the measurement used the racemate, and enantiomers have
+  the same hydration free energy.
 explanation:
   genealogy:
-  - work: FreeSolv
+  - work: FreeSolv v0.52
     year: 2017
     kind: freesolv
     printed: -4.95 ± 0.1 kcal/mol
@@ -181,15 +182,16 @@ explanation:
     link: documented
     sources:
     - kames1992alkyl
-    note: Table IV, p. 92. The column is headed "H at 293 K". FreeSolv uses the number as if it were for 298 K
+    note: Table IV, p. 92. The column is headed "H at 293 K". FreeSolv v0.52 uses the number as if it were for 298
+      K
     quantity: hydration free energy
     feeds:
     - step: 1
       how: units_converted
     problem: This value is for 20 °C, but it was used as if it were for 25 °C.
   trail: measurement_read
-  genealogy_summary: 'The original measurement was found and read: Kames 1992. The listed uncertainty, 0.10, is
-    a stated value.'
+  genealogy_summary: 'The original measurement was found and read: Kames 1992. The listed uncertainty, 0.10 kcal/mol,
+    is a stated value.'
   cause: Value for 20 °C used as if it were for 25 °C
   cause_confidence: shown
   assessment_heading: What is wrong with it
@@ -197,14 +199,14 @@ explanation:
   - kind: Value for 20 °C used as if it were for 25 °C
     confidence: shown
     text: Guthrie 2009 lists 175 M/atm and credits Kames 1992 without a temperature. Their Table IV (p. 92) gives
-      that same number, in a column headed “H at 293 K”. Seven nitrates in FreeSolv come from this paper and all
-      seven are 20 °C values. The paper gives no enthalpy for this compound, so our correction is an estimate.
+      that same number, in a column headed “H at 293 K”. Seven nitrates in FreeSolv v0.52 come from this paper and
+      all seven are 20 °C values. The paper gives no enthalpy for this compound, so our correction is an estimate.
   - kind: The measurement disagrees with it
     confidence: shown
-    text: 'The measurement we use is more positive than FreeSolv''s −4.95, and the combined value differs by 0.22
-      kcal/mol. Method: Kames 1992, gas-phase concentration over water in a rotating thermostatted bulb. We trust
-      Kames 1992 most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions,
-      repeat measurements and a calibration that doesn''t rely on other Henry constants.'
+    text: 'The measurement we use is more positive than FreeSolv v0.52''s −4.95 kcal/mol, and the combined value
+      differs by 0.22 kcal/mol. Method: Kames 1992, gas-phase concentration over water in a rotating thermostatted
+      bulb. We trust Kames 1992 most: it reports a controlled temperature, a check that equilibrium was reached,
+      dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.'
   measurements:
   - id: d1
     year: 1992

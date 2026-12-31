@@ -177,6 +177,41 @@ def unresolved(rec: dict) -> list[str]:
     return sorted(set(out))
 
 
+VERSION = re.compile(r"\bFreeSolv\b(?! (?:v?0\.\d|redux|unsafe|[Dd]atabase|molecules?|compound|files|2006|20\d\d|primary literature)|:)")
+_N = r"[−+-]?\d+\.\d+"
+_NU = rf"(?<![\w.–/^])({_N}(?: (?:±|\+/-) \d+\.\d+)?)(?!\.?\d|[\w%/°^]| ?(?:±|\+/-|kcal|kJ|to |and [−-]?\d|or [−-]?\d|× ?10|[°%])|, [−-]\d)"
+_BARE = rf"(?! (?:M|mM|mol|N|K|Pa|kPa|hPa|mmHg|Torr|torr|atm|g|mg|µg|ng|L|mL|ml|cc|ppm|ppb|cm|h|min|s|days?|per|times|percent|wt|log)\b)"
+_SIGNED = re.compile(r"(?<![\w.–/^\[])([−-]\d+\.\d\d(?: (?:±|\+/-) \d+\.\d+)?)(?!\.?\d|[\w%/°^\]]| ?(?:±|\+/-|kcal|kJ|and [−+-]?\d+\.|or [−+-]?\d+\.|to [−+-]?\d+\.|× ?10|[°%])|, [−-]\d|, and [−-]\d)" + _BARE)
+_LOG = re.compile(r"(?:\b(?:log\w*|ln|exponent|slope|coefficient|constant)\b[^.;]{0,22}|×|\d )$")
+ENERGY = [re.compile(x) for x in (  # phrases in which a number can only be a free energy or its uncertainty
+    rf"(?<=uncertainty, ){_NU}", rf"(?<=evidence, ){_NU}", rf"(?<=our minimum of ){_NU}", rf"(?<=A further ){_NU}(?= was added)", rf"(?<=have a median of ){_NU}",
+    rf"(?<=the value by up to ){_NU}", rf"(?<=the value by more than ){_NU}", rf"(?<=the value by less than ){_NU}", rf"(?<=the value by as much as ){_NU}",
+    rf"(?<=FreeSolv's ){_NU}{_BARE}", rf"(?<=v0\.52's ){_NU}{_BARE}", rf"(?<=this work gives ){_NU}{_BARE}", rf"(?<=the final average, ){_NU}", rf"(?<=SAMPL2 challenge, ){_NU}", rf"(?<=with an error of ){_NU}(?=, which Guthrie)",
+    rf"{_NU}(?= from FreeSolv)", rf"(?<=convert\.py gives ){_NU}{_BARE}", rf"(?<=and sigma ){_NU}{_BARE}", rf"(?<=rule-based result is ){_NU}{_BARE}", rf"(?<= \d{{4}} \(){_NU}(?=, )", rf"(?<= \d{{4}}[a-z] \(){_NU}(?=, )")]
+
+
+def versioned(node, skip: tuple = ()):
+    """Text with the version of FreeSolv that is meant, and kcal/mol after every energy that lacked it. Applying it twice changes nothing."""
+    if isinstance(node, dict):
+        return {k: node[k] if k in skip else versioned(v, skip) for k, v in node.items()}
+    if isinstance(node, list):
+        return [versioned(v, skip) for v in node]
+    if not isinstance(node, str):
+        return node
+    t = VERSION.sub("FreeSolv v0.52", node)
+    for r in ENERGY:
+        t = r.sub(lambda m: m[1] + " kcal/mol", t)
+    return t
+
+
+def signed(t: str) -> str:
+    """kcal/mol after every negative number with two decimals that has no unit. For running text about free energies only."""
+    return _SIGNED.sub(lambda m: m[0] if _LOG.search(t[max(0, m.start() - 34):m.start()]) else m[1] + " kcal/mol", t)
+
+
+STYLED = ("rationale", "determinations", "decision_override", "open_questions", "resolution_log", "omitted_leads")
+
+
 def restyle(rec: dict) -> dict:
     """The record with every reference in its rationale, reasons and reported values in the one style; adds what they mean to `_refs`."""
     old, refs = (rec.get("explanation") or {}).get("references") or {}, {}
@@ -189,6 +224,10 @@ def restyle(rec: dict) -> dict:
                 t = re.sub(rf"\b{re.escape(lab)}\b", name(k), t)
         return cite(t, rec, refs)
     rec = dict(rec, rationale=f(rec["rationale"]), determinations=[dict(d, reason=f(d["reason"]), reported=f(d["reported"])) for d in rec["determinations"]])
+    for k in ("rationale", "decision_override", "open_questions", "resolution_log", "omitted_leads"):
+        if rec.get(k):
+            rec[k] = signed(versioned(rec[k])) if k in ("rationale", "decision_override") else versioned(rec[k])
+    rec["determinations"] = [versioned(d, ("source", "id", "via", "inputs", "location", "reported", "smiles")) for d in rec["determinations"]]
     rec["_refs"] = refs
     return rec
 
@@ -486,7 +525,7 @@ def origin_gap(steps: list[dict], trail: str) -> dict | None:
 
 def trace(rec: dict) -> tuple[list[dict], str, str]:
     fs, rows = rec["freesolv"], genealogies().get(rec["mobley_id"], [])
-    steps = [dict(work="FreeSolv", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
+    steps = [dict(work="FreeSolv v0.52", year=2017, kind="freesolv", printed=f"{fs['expt']} ± {fs['d_expt']} kcal/mol", dg=fs["expt"], basis="read", link="", sources=["duarteramosmatos2017approaches"], note=f"Cites {REFS[fs['expt_reference']][0] if fs['expt_reference'] in REFS else fs['expt_reference']}")]
     if rows:
         for r in rows:
             steps.append(dict(work=r["work"], year=int(r["year"]), kind=r["kind"], printed=re.sub(r"(?<=\d) (?=\.\d)", "", re.sub(r"  +", " ", r["printed"])), dg=float(r["dg"]) if r["dg"] else None, basis=r["basis"], link=r["link"], sources=r["source"].split(";"), note=r["note"], **{q: r[q] for q in ("dead_end", "not_obtained", "input_for", "evidence") if r.get(q)}))
@@ -768,7 +807,7 @@ def justify(rec: dict) -> dict:
         a = f"The combined evidence, {num(c['value'])} ± {num(c['sigma'])}, " + (f"is {gap:.2f} kcal/mol from FreeSolv's value, so the value is kept" if gap > .005 else "equals FreeSolv's value, so it is kept")
         a += "." if dec == "confirmed" else " and only its uncertainty changes."
         if rec.get("decision_override"):
-            a += " " + re.sub(r"^FreeSolv's value is kept: ", "Reason: ", " ".join(rec["decision_override"].split()))
+            a += " " + re.sub(r"^FreeSolv(?: v0\.52)?'s value is kept: ", "Reason: ", " ".join(rec["decision_override"].split()))
         if hand:
             a += " " + hand["text"]
         _, _, own = origin(rec)
@@ -777,10 +816,10 @@ def justify(rec: dict) -> dict:
         out.update(assessment_heading="Why the value is kept", shortcomings=[dict(kind="Evidence agrees with FreeSolv" if gap <= .1 else "Difference too small or uncertain to act on", confidence="shown", text=a)])
     else:
         r = " ".join(rec["rationale"].split())
-        m = re.search(r"(This aldehyde partly|FreeSolv's value is kept until).*", r)
+        m = re.search(r"(This aldehyde partly|FreeSolv(?: v0\.52)?'s value is kept until).*", r)
         a = m[0] if m else r
         if dec == "insufficient_data":
-            a = re.sub(r"^FreeSolv lists.*?(?=No measured value)", "", r)
+            a = re.sub(r"^FreeSolv(?: v0\.52)? lists.*?(?=No measured value)", "", r)
         if hand:
             a += " " + hand["text"]
         out.update(assessment_heading="Why it is not settled yet", shortcomings=[dict(kind="Original papers still to be read" if used else "No usable measurement", confidence="shown", text=a)])
@@ -810,7 +849,10 @@ def explain(rec: dict, refs: dict | None = None) -> dict:
     if new["evidence_class"] != "supported" and not kind:
         new["assessment_heading"] = "Why it is not in FreeSolv redux"
         new["shortcomings"][-1]["text"] += " The compound is therefore only in the unsafe database, with its v0.52 value."
-    return new
+    new = versioned(new, ("references", "sources", "printed"))
+    new["shortcomings"] = [dict(x, text=signed(x["text"])) for x in new["shortcomings"]]
+    new["genealogy"] = [dict(g, **{k: signed(g[k]) for k in ("note", "problem") if k in g}) for g in new["genealogy"]]
+    return dict(new, genealogy_summary=signed(new["genealogy_summary"]))
 
 
 def share(keys: set) -> None:
@@ -827,7 +869,7 @@ def update(p: Path) -> int:
     refs = rec.pop("_refs")
     new = explain(rec, refs)
     status = "draft"  # until the values are written to the database files
-    if rec.get("explanation") == new and rec["status"] == status and all(rec[k] == old[k] for k in ("rationale", "determinations")):
+    if rec.get("explanation") == new and rec["status"] == status and all(rec.get(k) == old.get(k) for k in STYLED):
         return 0
     rec["status"] = status
     out = {}

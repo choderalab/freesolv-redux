@@ -82,20 +82,22 @@ its inputs or the rules, not the YAML file.
 ## Rules
 
 1. **Never invent or fill in a number, citation or DOI.** If a source wasn't read, say so in the record.
-2. **Don't use calculated values, predictions or agreement with FreeSolv to choose, weight or exclude a measurement.**
+2. **Don't use calculated values, predictions or agreement with FreeSolv v0.52 to choose, weight or exclude a measurement.**
 3. Copy numbers as printed, with table and page, then convert with `convert.py`. Never type in a converted value.
 4. A compilation shows where to look. It isn't an independent measurement, and the same number in several compilations is
    one measurement.
 5. A value changes only if a paper that was read supports it. Large differences usually mean a unit, temperature, standard
-   state or compound mix-up, so check those first. One indirect measurement can't change a value, unless FreeSolv took its number
+   state or compound mix-up, so check those first. One indirect measurement can't change a value, unless FreeSolv v0.52 took its number
    from that same paper and miscopied or misconverted it (the copying-error rule in `CURATION.md`).
 6. Watch for species: ionized acids and amines, and aldehydes that form hydrates in water, don't match the drawn molecule.
-7. Keep excluded measurements in the record, with the reason. **Every proposed change must also explain why and how FreeSolv went
+7. Keep excluded measurements in the record, with the reason. **Every proposed change must also explain why and how FreeSolv v0.52 went
    wrong**, in `curation/extractions/freesolv_diagnosis.csv`, marked `shown`, `likely` or `unknown`, and trace the number towards
    its original experiment in `curation/extractions/genealogy.csv`. Appraise each paper read in `curation/source_quality.csv`, from
    its methods and never from its agreement with other values. An unread source is a reason for caution, not proof of an error.
 8. Every number copied from a paper needs a second, independent reading. Add the paper to `second_readings.csv` only after
    the two readings have been compared; until then its records say the second reading is pending.
+   In all text, write `FreeSolv v0.52` for the published data, not only `FreeSolv`, and give the unit with every value (kcal/mol for free
+   energies and their uncertainties). `explain.py` adds both to the records.
    Use one reference style in all text: first author and year, such as `Guthrie 1976`, with a letter (`Guthrie 1976a`) when several
    entries in `sources.csv` share both. `explain.py` writes these labels and links each to its DOI. Never leave a bare DOI in running
    text, and give a complete citation for a work that has no DOI.
@@ -104,7 +106,7 @@ its inputs or the rules, not the YAML file.
    every better-rated paper, by more than they differ from each other). Age alone is never a reason.
 9. Values come from the rules, not from case-by-case acceptance. When a person flags a molecule, log it in `flags.csv`, find which
    rule failed, change the rule for every molecule, and list everything else that changed. Never patch the one record. A new
-   value needs every measurement it uses to have been read. Unread papers behind FreeSolv's own number are listed with the proposal, but
+   value needs every measurement it uses to have been read. Unread papers behind FreeSolv v0.52's own number are listed with the proposal, but
    don't hold it back. `evidence_class` in `curation/tools/completeness.py` then puts every molecule in redux or only in the unsafe
    files, by the same rule for all. A source that is known but could not be obtained (paywall, library, out of print) says nothing
    against a value: record it as `source_not_obtained`, never as `no_measurement`, which needs every source to have been read.

@@ -61,8 +61,9 @@ determinations:
       0.1 mg/L at 25 C, measured. 0.3 mg/L / 238.24 g/mol = 1.259e-6 M, so the hand conversion is correct. Crossref
       confirms Bird, J. Soc. Dyers Colour. 70, 68-77 (1954); its title is longer than the citation in sources.csv.
       NIST WebBook (C128950) gives Nishida GS based on data from 473 to 553 K, so P_T_range_K is correct. convert.py
-      gives -11.652 and sigma 1.447, which matches. Tier B is correct. All values were checked against Guthrie or
-      NIST only (Kuroiwa was checked against the primary in an earlier pass), so this is compilation level.'
+      gives -11.652 kcal/mol and sigma 1.447 kcal/mol, which matches. Tier B is correct. All values were checked
+      against Guthrie or NIST only (Kuroiwa was checked against the primary in an earlier pass), so this is compilation
+      level.'
 - id: d2
   source: shimizu1987vapour
   via: guthriesolv
@@ -94,7 +95,7 @@ determinations:
       at 25 C. Guthrie''s comment reads ''from 2 parameter equations, no uncertainties''; 10^x = 1.173e-11 Torr.
       I checked the solubility against the primary paper: the Kuroiwa & Ogasawara (1973) J-STAGE PDF, Table 3, gives
       1,4-NH2 as 0.560 x 10^-6 mol/L at 25 C (dHs 17.9 kcal/mol). The vapor pressure was checked against a compilation
-      only. convert.py gives -12.208, sigma 0.350.'
+      only. convert.py gives -12.208 kcal/mol, sigma 0.350.'
   exclusion: superseded
 - id: d3
   source: guthrie2014sampl4
@@ -110,9 +111,9 @@ determinations:
   dg: -11.85
   sigma: 0.35
   used: false
-  reason: FreeSolv's source (tier D); Guthrie's derivation was not read. It lies between the two old cycles and
-    does not reproduce either, so it is not shown to be a duplicate. Not used because tier B data exist. It may
-    include a heat-capacity correction for the pressure extrapolation (unknown).
+  reason: FreeSolv v0.52's source (tier D); Guthrie's derivation was not read. It lies between the two old cycles
+    and does not reproduce either, so it is not shown to be a duplicate. Not used because tier B data exist. It
+    may include a heat-capacity correction for the pressure extrapolation (unknown).
   duplicate_of: null
   verification:
     status: unverified
@@ -131,16 +132,16 @@ consensus:
 decision: pending_primary
 flags:
 - solid
-rationale: 'FreeSolv gives -11.85 +/- 0.35 kcal/mol from Guthrie''s SAMPL4 set; the derivation was not read. No
-  direct air-water measurement exists, so the value rests on solid vapor pressure and solubility. The two vapor
+rationale: 'FreeSolv v0.52 gives -11.85 +/- 0.35 kcal/mol from Guthrie''s SAMPL4 set; the derivation was not read.
+  No direct air-water measurement exists, so the value rests on solid vapor pressure and solubility. The two vapor
   pressures (Nishida 1977; Shimizu 1987) are 25 C extrapolations from high-temperature data (Nishida: 473-553 K)
   and differ by a factor of 20; the three 25 C solubilities (Kuroiwa & Ogasawara 1973; Baughman & Weber 1991; Bird
   1954) span 0.56-1.4e-6 M. Combined as lists, they give -11.65 +/- 1.46 kcal/mol. The value is within 0.2 kcal/mol
-  of FreeSolv''s, but the realistic uncertainty is about four times FreeSolv''s 0.35 kcal/mol; the audit cannot
-  improve the central value.'
+  of FreeSolv v0.52''s, but the realistic uncertainty is about four times FreeSolv v0.52''s 0.35 kcal/mol; the audit
+  cannot improve the central value.'
 explanation:
   genealogy:
-  - work: FreeSolv
+  - work: FreeSolv v0.52
     year: 2017
     kind: freesolv
     printed: -11.85 ± 0.35 kcal/mol
@@ -168,18 +169,20 @@ explanation:
       how: copied
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Guthrie 2014 calculated it from a vapor
-    pressure and a solubility taken from other publications. The listed uncertainty, 0.35, is a stated value.
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.35 kcal/mol, is a stated
+    value.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: 'FreeSolv gives -11.85 +/- 0.35 kcal/mol from Guthrie''s SAMPL4 set; the derivation was not read. No direct
-      air-water measurement exists, so the value rests on solid vapor pressure and solubility. The two vapor pressures
-      (Nishida 1977; Shimizu 1987) are 25 C extrapolations from high-temperature data (Nishida: 473-553 K) and differ
-      by a factor of 20; the three 25 C solubilities (Kuroiwa & Ogasawara 1973; Baughman & Weber 1991; Bird 1954)
-      span 0.56-1.4e-6 M. Combined as lists, they give -11.65 +/- 1.46 kcal/mol. The value is within 0.2 kcal/mol
-      of FreeSolv''s, but the realistic uncertainty is about four times FreeSolv''s 0.35 kcal/mol; the audit cannot
-      improve the central value. The compound is therefore only in the unsafe database, with its v0.52 value.'
+    text: 'FreeSolv v0.52 gives -11.85 +/- 0.35 kcal/mol from Guthrie''s SAMPL4 set; the derivation was not read.
+      No direct air-water measurement exists, so the value rests on solid vapor pressure and solubility. The two
+      vapor pressures (Nishida 1977; Shimizu 1987) are 25 C extrapolations from high-temperature data (Nishida:
+      473-553 K) and differ by a factor of 20; the three 25 C solubilities (Kuroiwa & Ogasawara 1973; Baughman &
+      Weber 1991; Bird 1954) span 0.56-1.4e-6 M. Combined as lists, they give -11.65 +/- 1.46 kcal/mol. The value
+      is within 0.2 kcal/mol of FreeSolv v0.52''s, but the realistic uncertainty is about four times FreeSolv v0.52''s
+      0.35 kcal/mol; the audit cannot improve the central value. The compound is therefore only in the unsafe database,
+      with its v0.52 value.'
   measurements:
   - id: d2
     year: 1987
@@ -268,11 +271,11 @@ resolution_log:
     & Weber is titled as an estimation paper.'
   by: independent reviewer
   resolution: Recorded in the reason and open questions; the solubility spread enters sigma through the S list.
-- finding: 'independent reviewer recommendation: about -11.6 +/- 1.5, or keep FreeSolv''s -11.85 with sigma about
-    1.5.'
+- finding: 'independent reviewer recommendation: about -11.6 +/- 1.5, or keep FreeSolv v0.52''s -11.85 kcal/mol
+    with sigma about 1.5.'
   by: independent reviewer
-  resolution: The rule-based result is -11.65 +/- 1.45 (revised_within_uncertainty), consistent with the recommendation;
-    no override.
+  resolution: The rule-based result is -11.65 +/- 1.45 kcal/mol (revised_within_uncertainty), consistent with the
+    recommendation; no override.
 - finding: 'Method v3: solid-phase identity.'
   by: lead review
   resolution: Both pressures and all solubilities are for the solid; the polymorph is not stated in the sources
