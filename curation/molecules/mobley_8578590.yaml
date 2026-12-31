@@ -10,6 +10,36 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: benoit1974dimethyl
+  via: null
+  location: Eq. 1 and parameters, pp. 719-720; Table 2, p. 721
+  method: vp_solubility
+  tier: B
+  reported: excess free energy 2.303 RT x1 x2 [B + C(2 x1 - 1)] with B = -0.86 and C = 0.38 at 25 C, a limiting
+    activity coefficient of 0.0575 in water; vapor pressure 0.599 mmHg at 25 C
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 0.05754
+    psat_kPa_298:
+    - 0.07986
+    compiler_rel_sigma: 0.25
+  dg: -10.198
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. From the total vapor pressure over mixtures at 25 C. The most dilute one had 5 mol%
+    dimethyl sulfoxide, where the activity coefficient was 0.092, so the limit is an extrapolation. There the solute
+    gives only 0.003 mmHg of 22.43 mmHg, so its pressure rests on the Gibbs-Duhem equation and not on a separate
+    measurement.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/benoit1974dimethyl.csv.
+- id: d2
   source: lee1994aqueous
   via: null
   location: p. 4 of the paper (text)
@@ -34,7 +64,7 @@ determinations:
     date: '2026-12-31'
     note: See extractions/lee1994aqueous.csv.
   exclusion: pending
-- id: d2
+- id: d3
   source: watts1987henry
   via: null
   location: Table 1 and Eq. 1, p. 485
@@ -61,7 +91,7 @@ determinations:
     date: '2026-12-31'
     note: See extractions/watts1987henry.csv.
   exclusion: physical
-- id: d3
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -75,15 +105,18 @@ determinations:
     T_K: 298.15
   dg: -5.508
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d4
+  exclusion: superseded
+- id: d5
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -98,34 +131,34 @@ determinations:
   dg: -5.508
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d3
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-  exclusion: duplicate
+  exclusion: superseded
 consensus:
-  value: -5.508
-  sigma: 0.45
+  value: -10.198
+  sigma: 0.447
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - B
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -9.28 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -5.51 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Mackay 2006), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first. The values found
-  so far differ from FreeSolv by 3.77 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -9.28 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Lam 1974). The combined value is -10.20 ± 0.45 kcal/mol. FreeSolv's value is kept until more of the original
+  papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -138,61 +171,91 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Watts 1987 and Taft 1985
-  trail: no_experiment
-  genealogy_summary: 'FreeSolv cites Watts 1987 and Taft 1985. We read Watts 1987: it gives −8.70 (gas-water partition).
-    The listed uncertainty, 0.57, is a stated value.'
-  origin_gap:
-    status: not_found
-    note: We have not found where this number was measured, so there is no method or set of conditions to check.
+  - work: Watts and Brimblecombe
+    year: 1987
+    kind: inputs
+    printed: KH = 136600 - 1570 t mol/(kg atm), 97350 at 25 °C
+    dg: -8.7
+    basis: read
+    link: documented
+    sources:
+    - watts1987henry
+    note: Measured by headspace gas chromatography. The partial pressures have a maximum that is not possible in
+      a stable mixture
+    problem: 'The number changed at this step: FreeSolv gives −9.28 kcal/mol, but this work gives −8.70.'
+  - work: Taft et al.
+    year: 1985
+    kind: inputs
+    printed: log K = -7.21 (quoted from GuthrieSolv)
+    dg: -9.84
+    basis: cited
+    link: documented
+    sources:
+    - taft1985molecular
+    note: Table 1. We have not read this paper, so we do not know where its number was measured. The plain average
+      of −9.84 and −8.70 is −9.27, and half their difference is 0.57, which are almost exactly the value and the
+      uncertainty that FreeSolv lists
+  trail: measurement_unread
+  genealogy_summary: The trail leads to Taft 1985, which we have not read. We can't check how the number was obtained.
+    The listed uncertainty, 0.57, is a stated value.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Mackay 2006), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far differ from FreeSolv by 3.77 kcal/mol, so
-      this one deserves priority. The compound is therefore only in the unsafe database, with its v0.52 value.
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement. FreeSolv's −9.28 ± 0.57 matches the plain average of its two cited sources, −9.84 from
+      Taft 1985 and −8.70 from Watts 1987. In the second paper the partial pressure of the solute rises to a maximum
+      and then falls by half as the mole fraction increases. That cannot happen in a stable mixture, so those pressures
+      are unsound. Lee 1994 also found that dimethyl sulfoxide is at least ten times more soluble than that. We
+      have not read Taft 1985. The compound is therefore only in the unsafe database, with its v0.52 value.
   measurements:
-  - id: d3
+  - id: d4
     year: 2006
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 1995
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d1
+  - id: d2
     year: 1994
     trust: low
     weight: null
     appraisal: The paper shows only that dimethyl sulfoxide is at least this soluble. It does not measure how soluble
       it is.
-  - id: d2
+  - id: d3
     year: 1987
     trust: low
     weight: null
     appraisal: The partial pressure of the solute falls by half between 0.2 and 0.7 mole fraction. In a stable mixture
       it can only rise, so the measured pressures, or their calibration, are wrong.
+  - id: d1
+    year: 1974
+    trust: good
+    weight: 1.0
+    appraisal: The whole composition range was measured at 25 °C with a calibrated gauge, and the vapor pressure
+      of the pure compound agrees with an earlier paper. The value at infinite dilution depends on the fitted equation.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.51 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
-      Lee 1994 (−10.08, an unresolved question); Watts 1987 (−8.70, a known problem with the measurement). We rate
-      this result provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −10.20 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
+      (shared vapor pressures and solubilities). Read but set aside: Lee 1994 (−10.08, an unresolved question);
+      Watts 1987 (−8.70, a known problem with the measurement). We rate this result provisional, because it rests
+      on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.508
-    - -5.508
+    - -10.198
+    - -10.198
   references:
+    Lam 1974: benoit1974dimethyl
     Lee 1994: lee1994aqueous
-    Mackay 2006: mackay2006handbook
     Sander 2023: sander2023compilation
     Taft 1985: taft1985molecular
     Watts 1987: watts1987henry
-  evidence_class: compiled_only
+  evidence_class: weak_evidence
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.
@@ -203,3 +266,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'
