@@ -106,13 +106,62 @@ explanation:
     - duarteramosmatos2017approaches
     note: Cites Geballe 2012
     quantity: hydration free energy
-    trail_end: to_check
-  trail: no_experiment
-  genealogy_summary: FreeSolv v0.52 cites Geballe 2012, the SAMPL3 overview, which collected values from the literature.
-    We have not found the measurement behind it. The listed uncertainty, 0.10 kcal/mol, is a stated value.
+  - work: Geballe and Guthrie (SAMPL3)
+    year: 2012
+    kind: compilation
+    printed: -2.69 kcal/mol
+    dg: -2.69
+    basis: read
+    link: documented
+    sources:
+    - geballe2012sampl3
+    note: Table 1, p. 491. The supplement gives a value and its sources; "measured" there means that the source
+      gives experimental details, "cited" that it only quotes a number. It uses one measured solubility and one
+      measured vapor pressure
+    quantity: hydration free energy
+    feeds:
+    - step: 0
+      how: copied
+  - work: Miller et al.
+    year: 1984
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: read
+    link: documented
+    sources:
+    - miller1984aqueous
+    note: Named by Geballe 2012 as a source of the solubility. It measured this quantity
+    input_for: solubility
+    evidence: measured
+    quantity: solubility
+    feeds:
+    - step: 1
+      how: calculated
+  - work: Ferro et al.
+    year: 1983
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    sources:
+    - ferro1983torsion
+    note: Named by Geballe 2012 as a source of the vapor pressure. Not read yet
+    input_for: vapor pressure
+    evidence: likely
+    quantity: vapor pressure
+    feeds:
+    - step: 1
+      how: calculated
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Geballe 2012 calculated it from a vapor
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Miller 1984, which we read. The vapor pressure was probably measured by Ferro 1983, but we have not read
+    it, so the method is unchecked. The listed uncertainty, 0.10 kcal/mol, is a stated value.
   origin_gap:
-    status: not_found
-    note: 'Not checked yet: we still have to find this number in the work that FreeSolv v0.52 cites.'
+    status: not_confirmed
+    note: The trail leads to Ferro 1983, but we have not read it, so the method and conditions are unchecked.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
@@ -152,8 +201,10 @@ explanation:
   references:
     Bamford 2000: bamford2000henry
     Charles 2005: charles2005experimental
+    Ferro 1983: ferro1983torsion
     Geballe 2012: geballe2012sampl3
     Lau 2006: lau2006evaluation
+    Miller 1984: miller1984aqueous
     Sander 2023: sander2023compilation
   evidence_class: supported
 open_questions:

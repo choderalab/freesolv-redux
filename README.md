@@ -38,10 +38,10 @@ we could not trace the number to a measurement, or could not get or settle that 
 |---|---|
 | In FreeSolv redux: the value rests on a measurement we have read (`supported`) | 463 |
 | Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value (`weak_evidence`) | 25 |
-| Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 64 |
-| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 54 |
+| Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 65 |
+| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 52 |
 | Unsafe only: no usable measurement found yet (`no_usable_number`) | 24 |
-| Unsafe only: the sources were read to the end, and none reports a measurement (`no_measurement`) | 12 |
+| Unsafe only: the sources were read to the end, and none reports a measurement (`no_measurement`) | 13 |
 | Total, all in the unsafe set | 642 |
 <!-- evidence classes: end -->
 

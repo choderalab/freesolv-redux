@@ -484,7 +484,7 @@ def averaged_words(steps: list[dict], e: float) -> str:
     deeper = list(dict.fromkeys(name(x["sources"][0]) for x in steps if " in " in x.get("input_for", "")))
     by = {v: list(dict.fromkeys(name(x["sources"][0]) for x in xs if x["evidence"] == v)) for v in ("measured", "compiled", "unknown")}
     sel = next(name(x["sources"][0]) for x in steps if x["kind"] == "selection")
-    t = f"{sel} put this number together from {len(xs)} other source{'s' if len(xs) != 1 else ''}."
+    t = f"{sel} took this number from one other source." if len(xs) == 1 else f"{sel} put this number together from {len(xs)} other sources."
     if by["measured"]:
         t += f" Measurements are reported by {join(by['measured'])}."
     if by["compiled"]:
@@ -584,14 +584,21 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
         who = join([name(k) for k in (calc if trail == "not_measured" else last)["source"].split(";")])
         meas = next((name(r["source"].split(";")[0]) for r in rows if r["kind"] == "measurement"), who)
         comp = next((name(r["source"]) for r in rows if r["kind"] == "compilation" and r["work"].startswith("Hine")), name(calc["source"].split(";")[0]))
+        direct = any(g.get("input_for", "").strip() == "gas-water partitioning" and g.get("evidence") in ("measured", "likely") for g in steps)
+        other = next((g for g in steps if g.get("dead_end", "").startswith("Measured on another compound")), None)
+        unread = last["basis"] in ("cited", "guthrie_database")
+        if all(r["kind"] == "inputs" for r in rows):
+            comp = "FreeSolv"
         return steps, trail, {
             "measurement_read": f"{meas} calculated this number from data in other papers." if len(inputs_trail(steps)) == 2 else f"The original measurement was found and read: {meas}.",
             "measurement_unread": f"The trail ends at {who}, which we read, but we found no measurement of this number there." if last["basis"] == "read" and last["kind"] != "measurement" else f"The trail leads to {who}, which we " + ("tried to get and could not, so this step has low confidence" if last.get("not_obtained") else "have not read") + ". We can't check how the number was obtained.",
             "averaged": averaged_words(steps, fs["expt"]) if trail == "averaged" else "",
-            "inputs": f"There is no gas-water measurement behind this number. {comp} calculated it from " + ("a gas solubility" if " at 1 atm" in " ".join(r["note"] for r in rows) else "a vapor pressure and a solubility") + " taken from other publications.",
+            "inputs": f"{comp} put this number together from published data, which include a direct gas-water measurement." if direct else f"There is no gas-water measurement behind this number. {comp} calculated it from " + ("a gas solubility" if " at 1 atm" in " ".join(r["note"] for r in rows) else "a vapor pressure and a solubility") + " taken from other publications.",
             "copying": "The original source was found and read. FreeSolv's number differs from it because " + (f"another compound's value was copied and converted." if tables()[1].get(rec["mobley_id"], {}).get("cause", "").startswith("Another compound") else "it changed when it was copied."),
             "not_measured": f"{who} calculated this number. It is not a measurement of gas-water partitioning.",
-            "no_experiment": f"The trail ends at {who}. No original experiment, method or measurement conditions behind the number are known to us. The end of the trail below says why.",
+            "no_experiment": f"The trail ends at {name(other['sources'][0])}, which measured another compound. No measurement of this compound is behind the number, so it does not belong to this entry." if other
+            else f"The trail leads to {who}, which we " + ("tried to get and could not" if last.get("not_obtained") else "have not read") + ". We can't check yet where the number was measured." if unread
+            else f"The trail ends at {who}. No original experiment, method or measurement conditions behind the number are known to us. The end of the trail below says why.",
         }[trail] + borrowed_words(steps, trail)
     t, _, own = origin(rec)
     d = cited_measurement(rec)
@@ -777,6 +784,8 @@ def connect(steps: list[dict], cause: str = "") -> None:
         if not i:
             continue
         before = [k for k in range(i) if steps[k]["link"] != "parallel"]
+        if g["quantity"] != "hydration free energy" and any(steps[k]["kind"] != "reuse" for k in before if k):  # who only copied a number took no quantity to calculate with
+            before = [k for k in before if steps[k]["kind"] != "reuse"]
         # the work that took it: named inside `input_for`; or named by this step's note as citing it; or an earlier work whose note names it
         ups = [k for k in before if inside and steps[k]["work"].startswith(inside[2]) and str(steps[k]["year"]) == inside[3]]
         if not ups:

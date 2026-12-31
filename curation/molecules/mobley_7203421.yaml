@@ -13,9 +13,11 @@ consensus: null
 decision: insufficient_data
 flags: []
 rationale: 'FreeSolv v0.52 lists -9.31 kcal/mol with a placeholder uncertainty. No measured value that can be used
-  was found in the papers read so far or in Sander 2023, so FreeSolv v0.52''s value is kept. FreeSolv v0.52''s value
-  comes through Rizzo 2006. No measured value is listed for hexanamide, but no solubility or vapor pressure was
-  found, so no value can be worked out. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature.'
+  was found in the papers read so far or in Sander 2023, so FreeSolv v0.52''s value is kept. FreeSolv v0.52''s number
+  belongs to another compound. Gibbs 1991 measured −9.28 ± 0.12 kcal/mol for N-butylacetamide. Abraham 1994a lists
+  it as "n-Butylacetamide", Rizzo 2006 as "n-butylacetamide", and the "n" was then read as part of the butyl group,
+  which gives hexanamide, an isomer. No solubility, vapor pressure or gas-water measurement of hexanamide itself
+  was found. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -29,29 +31,75 @@ explanation:
     - duarteramosmatos2017approaches
     note: Cites Rizzo 2006
     quantity: hydration free energy
-    trail_end: to_check
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: -9.31 kcal/mol
+    dg: -9.31
+    basis: paper_read
+    link: documented
+    sources:
+    - rizzo2006estimation
+    note: Solvation-model paper; reused published values
+    quantity: hydration free energy
+    feeds:
+    - step: 0
+      how: copied
+  - work: Abraham et al.
+    year: 1994
+    kind: compilation
+    printed: log L = 6.83
+    dg: -9.32
+    basis: read
+    link: same_number
+    sources:
+    - abraham1994hydrogen
+    note: Table 4, p. 1783. The name printed is "n-Butylacetamide". Its reference list gives Gibbs 1991 as the source
+    quantity: hydration free energy
+    feeds:
+    - step: 1
+      how: same_number
+  - work: Gibbs et al.
+    year: 1991
+    kind: compilation
+    printed: K = 6.7 × 10⁶, or -9.28 ± 0.12 kcal/mol, for N-butylacetamide
+    dg: null
+    basis: read
+    link: documented
+    sources:
+    - gibbs1991anomalous
+    note: 'Table I, p. 4714. A real measurement, but on another compound, N-butylacetamide: they made it from butylamine
+      and acetic anhydride. Its log K is 6.83, exactly the number in Abraham 1994a. The small "n" there was later
+      read as part of the butyl group, which turned N-butylacetamide into hexanamide. The two are isomers'
+    dead_end: Measured on another compound, not on this one
+    quantity: hydration free energy
+    feeds:
+    - step: 2
+      how: units_converted
+    trail_end: cold
   trail: no_experiment
-  genealogy_summary: FreeSolv v0.52 cites Rizzo 2006, a solvation-model paper that reused published values. We have
-    not found the measurement behind it. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder
-    for a missing one, not a measured error.
+  genealogy_summary: The trail ends at Gibbs 1991, which measured another compound. No measurement of this compound
+    is behind the number, so it does not belong to this entry. The listed uncertainty, 0.60 kcal/mol, is FreeSolv
+    v0.52's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
-    note: 'Not checked yet: we still have to find this number in the work that FreeSolv v0.52 cites.'
+    note: 'Cold trail: we read Gibbs 1991, and no published measurement is named there.'
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
-  - kind: No usable measurement
+  - kind: No measurement identified
     confidence: shown
-    text: 'No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv
-      v0.52''s value is kept. FreeSolv v0.52''s value comes through Rizzo 2006. No measured value is listed for
-      hexanamide, but no solubility or vapor pressure was found, so no value can be worked out. Searched: Sander
-      2023, GuthrieSolv, NIST ThermoML and the open literature. The compound is therefore only in the unsafe database,
-      with its v0.52 value.'
+    text: The trail was followed to its end, Gibbs 1991. It does not say where the number was measured. We know
+      of no other measurement of this compound. The compound is therefore only in the unsafe database, with its
+      v0.52 value. It can move to FreeSolv redux if a measurement is found.
   measurements: []
   synthesis: null
   references:
+    Abraham 1994a: abraham1994hydrogen
+    Gibbs 1991: gibbs1991anomalous
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-  evidence_class: no_usable_number
+  origin_class: no_measurement
+  evidence_class: no_measurement
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
