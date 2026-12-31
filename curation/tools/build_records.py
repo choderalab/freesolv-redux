@@ -68,6 +68,10 @@ TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 ALDEHYDE = Chem.MolFromSmarts("[CX4,#1][CX3H1,CX3H2]=O")
 HYDRATION_H = {"mobley_1967551": -6.44, "mobley_6632459": -5.80, "mobley_1827204": -7.10}  # kcal/mol; Elrod 2021 (Table 1), Kutsuna 2021 (Table 5)
 HYDRATION_H_OTHER = -6.4  # mean of the three
+# The constant does not depend on the length of a straight chain (Buschmann 1982, as cited in Li 2014), and the measured ones for
+# butanal, pentanal and hexanal agree. Heptanal, octanal and nonanal use their pooled constant, with 1.5 times its scatter.
+N_ALKANALS = ("mobley_8573194", "mobley_8492526", "mobley_1827204")
+LONGER_ALKANALS = ("mobley_7859387", "mobley_4694328", "mobley_1976156")
 
 
 def hydration_constants() -> dict:
@@ -77,7 +81,11 @@ def hydration_constants() -> dict:
         for r in csv.DictReader(f):
             if r["used"] == "y":
                 found.setdefault(r["mobley_id"], []).append(math.log(float(r["K_h"])))
-    return {k: (math.exp(statistics.mean(v)), statistics.stdev(v), len(v)) for k, v in found.items()}
+    out = {k: (math.exp(statistics.mean(v)), statistics.stdev(v), len(v)) for k, v in found.items()}
+    pool = [x for k in N_ALKANALS for x in found[k]]
+    for k in LONGER_ALKANALS:
+        out[k] = (math.exp(statistics.mean(pool)), 1.5 * statistics.stdev(pool), len(pool))
+    return out
 
 
 K_HYDRATE = hydration_constants()
@@ -308,7 +316,7 @@ def main(folder: str) -> None:
                 t_h = float(inputs.get("T_K", 298.15))
                 k_h = K_HYDRATE[mid][0] * math.exp(HYDRATION_H.get(mid, HYDRATION_H_OTHER) / 0.0019872 * (1 / 298.15 - 1 / t_h))
                 inputs["hydrate"] = dict(K_h=float(f"{k_h:.3g}"))
-                reason += f" It counts the hydrate, so it was corrected to the free aldehyde with a measured hydration constant, {k_h:.2g} at {t_h - 273.15:.0f} C."
+                reason += f" It counts the hydrate, so it was corrected to the free aldehyde with a hydration constant of {k_h:.2g} at {t_h - 273.15:.0f} C."
             if r["source"] in CALIBRATED:  # 0.5 in ln K is 0.30 kcal/mol, the size of the offsets seen for these methods
                 inputs["compiler_rel_sigma"] = max(0.5, inputs.get("compiler_rel_sigma", 0))
             d = add(source=r["source"], via=quoted, location=r["location"],
@@ -441,7 +449,8 @@ def main(folder: str) -> None:
                     d["used"], d["exclusion"] = False, "pending"
                     d["reason"] += " Left out: the paper was not read, so it is not known whether the value counts the hydrate."
             rec["systematic"] = [dict(name="shared hydration constant", sigma=round(0.5925 * sd * k_h / (1 + k_h), 3),
-                                      reason=f"All values were corrected with one hydration constant, {k_h:.2g}, the geometric mean of {n_h} measurements that scatter by about {100 * sd:.0f}%.")]
+                                      reason=(f"No constant has been measured for this aldehyde. All values were corrected with {k_h:.2g}, the mean of {n_h} measurements on butanal, pentanal and hexanal, because the constant does not depend on the chain length. One and a half times their scatter was used."
+                                              if mid in LONGER_ALKANALS else f"All values were corrected with one hydration constant, {k_h:.2g}, the geometric mean of {n_h} measurements that scatter by about {100 * sd:.0f}%."))]
         refresh(rec)
         out = outliers([d for d in dets if d["used"]])
         for d in out:
@@ -573,7 +582,7 @@ def main(folder: str) -> None:
                 txt += "This aldehyde partly forms a hydrate in water, so the measured values are probably too negative for the molecule FreeSolv describes. "
             if mid in K_HYDRATE:
                 txt += (f"This aldehyde partly forms a hydrate in water, and most papers report the total. The values were corrected to the free aldehyde with a hydration constant of {K_HYDRATE[mid][0]:.2g}, "
-                        f"the mean of {K_HYDRATE[mid][2]} measurements. ")
+                        f"the mean of {K_HYDRATE[mid][2]} measurements{' on butanal, pentanal and hexanal, because none was found for this aldehyde and the constant does not depend on chain length' if mid in LONGER_ALKANALS else ''}. ")
             if copied and rec["decision"] in ("revised_value", "revised_within_uncertainty"):
                 txt += ("The new value rests on this one measurement. FreeSolv's number came from the same paper but does not match it, "
                         "so the copying error is corrected. ")

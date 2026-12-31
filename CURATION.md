@@ -238,8 +238,10 @@ measured for acetaldehyde, propanal, butanal, 2-methylpropanal, pentanal and hex
 
 Most constants were taken from Doussin 2013, which cites the original papers; we have not read those. The correction assumes
 that the hydrate was at equilibrium during the measurement. Kutsuna 2021 found that hexanal takes minutes to reach it, so fast
-gas-stripping measurements may be slightly overcorrected. Heptanal, octanal and nonanal have no measured constant that we
-know of, so their values are kept until one is found. Formaldehyde has its own record, with its own constant.
+gas-stripping measurements may be slightly overcorrected. Heptanal, octanal and nonanal have no measured constant
+that we know of. Li 2014 states, citing Buschmann 1982, that the constant does not depend on the length of a straight chain, and the
+constants of butanal, pentanal and hexanal agree with each other. The three longer aldehydes therefore use the pooled constant of
+those three, with one and a half times its scatter. This is an inference, not a measurement. Formaldehyde has its own record, with its own constant.
 
 ## Limits
 

@@ -47,11 +47,13 @@ determinations:
     value: 0.0057
     T_K: 298.15
     rel_sigma: 0.2456
-  dg: -3.062
+    hydrate:
+      K_h: 0.64
+  dg: -2.768
   sigma: 0.146
-  used: false
-  reason: Not used without a hydration constant. Headspace of a 5 ppm solution. The value counts the hydrate as
-    dissolved aldehyde.
+  used: true
+  reason: Read in the paper. It counts the hydrate, so it was corrected to the free aldehyde with a hydration constant
+    of 0.64 at 25 C. Headspace of a 5 ppm solution. The value counts the hydrate as dissolved aldehyde.
   duplicate_of: null
   verification:
     status: verified
@@ -59,7 +61,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-31'
     note: See extractions/buttery1965water.csv.
-  exclusion: pending
 - id: d3
   source: buttery1969food
   via: null
@@ -73,10 +74,13 @@ determinations:
     value: 0.03
     T_K: 298.15
     rel_sigma: 0.1333
-  dg: -2.078
+    hydrate:
+      K_h: 0.64
+  dg: -1.784
   sigma: 0.079
-  used: false
-  reason: Not used without a hydration constant. Total solute in water, including the hydrated form.
+  used: true
+  reason: Read in the paper. It counts the hydrate, so it was corrected to the free aldehyde with a hydration constant
+    of 0.64 at 25 C. Total solute in water, including the hydrated form.
   duplicate_of: null
   verification:
     status: verified
@@ -84,7 +88,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/buttery1969food.csv.
-  exclusion: pending
 - id: d4
   source: zhou1990apparent
   via: null
@@ -99,10 +102,13 @@ determinations:
     T_K: 298.15
     rel_sigma: 0.0833
     compiler_rel_sigma: 0.07
-  dg: -2.002
+    hydrate:
+      K_h: 0.64
+  dg: -1.709
   sigma: 0.049
-  used: false
-  reason: Not used without a hydration constant. The measured value counts the hydrate (gem-diol) as dissolved aldehyde.
+  used: true
+  reason: Read in the paper. It counts the hydrate, so it was corrected to the free aldehyde with a hydration constant
+    of 0.64 at 25 C. The measured value counts the hydrate (gem-diol) as dissolved aldehyde.
   duplicate_of: null
   verification:
     status: verified
@@ -110,15 +116,27 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/zhou1990apparent.csv.
-  exclusion: pending
-consensus: null
-decision: insufficient_data
+consensus:
+  value: -2.076
+  sigma: 0.454
+  method: random_effects_hk
+  birge_ratio: 4.247
+  tau: 0.493
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - A
+  n: 3
+decision: revised_uncertainty
 flags:
 - hydrates
-rationale: FreeSolv lists -2.07 kcal/mol with a placeholder uncertainty. No measured value that can be used was
-  found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. Every measurement found counts
-  the hydrate as dissolved aldehyde, and no measured hydration constant was found to correct for it. The number
-  in Amoore 1978 is calculated, not measured.
+rationale: FreeSolv lists -2.07 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Buttery 1965, Buttery 1969, Zhou 1990). They range from -2.77 to -1.71 kcal/mol. The combined
+  value is -2.08 ± 0.45 kcal/mol. This aldehyde partly forms a hydrate in water, and most papers report the total.
+  The values were corrected to the free aldehyde with a hydration constant of 0.64, the mean of 8 measurements on
+  butanal, pentanal and hexanal, because none was found for this aldehyde and the constant does not depend on chain
+  length.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -184,7 +202,7 @@ explanation:
   - work: Buttery et al.
     year: 1969
     kind: measurement
-    printed: -2.08 kcal/mol as we converted it
+    printed: -2.08 kcal/mol as we converted it, counting the hydrate
     dg: -2.08
     basis: read
     link: documented
@@ -194,18 +212,17 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Buttery 1969. The listed uncertainty, 0.60, is
     FreeSolv''s placeholder for a missing one, not a measured error.'
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: No usable measurement
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's
-      value is kept. Every measurement found counts the hydrate as dissolved aldehyde, and no measured hydration
-      constant was found to correct for it. The number in Amoore 1978 is calculated, not measured.
+    text: The combined evidence, −2.08 ± 0.45, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes.
   measurements:
   - id: d4
     year: 1990
     trust: high
-    weight: null
+    weight: 0.34
     appraisal: 'Air was bubbled through two bottles of dilute carbonyl solution at 10 to 45 C, within 0.1 C, and
       both phases were analyzed by liquid chromatography after conversion to hydrazones (p1864-1865). The result
       did not depend on the number of bottles or on flow rates of 100 to 400 mL/min, wall losses were not detectable,
@@ -215,7 +232,7 @@ explanation:
   - id: d3
     year: 1969
     trust: good
-    weight: null
+    weight: 0.337
     appraisal: Vapor and solution samples from a Teflon bottle at 25 C were injected alternately into the same gas
       chromatograph, so the ratio of peak areas gives the partition coefficient without any calibration (p386).
       Each value averages 4 to 10 determinations, with standard deviations of about 2 to 15% for most compounds
@@ -225,20 +242,36 @@ explanation:
   - id: d2
     year: 1965
     trust: good
-    weight: null
+    weight: 0.323
     appraisal: 'A direct and calibration-free measurement at high dilution with purified compounds and at least
       five replicates. Equilibration was only 15 min, the bottle was squeezed to sample, and adsorption was tested
       for only propanal and hexanal, which leaves the less volatile and more hydrophobic octanal and nonanal least
       secure. For this compound: Adsorption not tested.'
-  synthesis: null
+  synthesis:
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Zhou 1990 (34%), Buttery 1969 (34%) and Buttery 1965
+      (32%). The measurements scatter more than their uncertainties explain, so an extra 0.49 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −2.08 ± 0.45 kcal/mol. A further 0.08 was added for an
+      error shared by the measurements (shared hydration constant). We rate this result provisional, because leaving
+      out one paper moves the value by up to 0.33.'
+    robustness: provisional
+    leave_one_out:
+    - -2.27
+    - -1.742
   references:
     Abraham 1990: abraham1990thermodynamics
-    Amoore 1978: amoore1978partition
+    Buttery 1965: buttery1965water
     Buttery 1969: buttery1969food
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
-open_questions:
-- Literature values probably include the hydrate. A sourced hydration constant is needed to correct them.
+    Zhou 1990: zhou1990apparent
+open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
+systematic:
+- name: shared hydration constant
+  sigma: 0.08
+  reason: No constant has been measured for this aldehyde. All values were corrected with 0.64, the mean of 8 measurements
+    on butanal, pentanal and hexanal, because the constant does not depend on the chain length. One and a half times
+    their scatter was used.
