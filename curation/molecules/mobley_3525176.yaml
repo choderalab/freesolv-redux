@@ -59,24 +59,51 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ryu1999rapid.csv.
+- id: d3
+  source: tewari1982aqueous
+  via: null
+  location: Table I, p. 452; vapor pressure from Verevkin 2006 (NIST ThermoML)
+  method: vp_solubility
+  tier: B
+  reported: solubility 2.59E-05 M at 25 C; vapor pressure 48.3 Pa at 25 C, from a fit to the points within 20 K
+  inputs:
+    kind: vp_solubility
+    P: 48.3
+    P_units: Pa
+    P_T_K: 298.15
+    S: 2.59e-05
+    S_units: M
+    S_T_K: 298.15
+  dg: -0.169
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured with a generator column at 25 C and is the mean of at least
+    three measurements. The vapor pressures were measured from 11 to 50 C. They were taken from the NIST data file;
+    we have not read that paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/tewari1982aqueous.csv.
 consensus:
-  value: -0.664
-  sigma: 0.855
+  value: -0.487
+  sigma: 0.408
   method: random_effects_hk
-  birge_ratio: 2.15
-  tau: 0.587
+  birge_ratio: 1.611
+  tau: 0.392
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 2
-decision: pending_primary
+  n: 3
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -0.23 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Ben-Naim 1980, Ryu 1999). They range from -1.19 to -0.25 kcal/mol. The combined value is
-  -0.66 ± 0.85 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the measurements
-  disagree too much (combined uncertainty above 0.6 kcal/mol).
+rationale: FreeSolv lists -0.23 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Ben-Naim 1980, Ryu 1999, Tewari 1982). They range from -1.19 to -0.17 kcal/mol. The combined
+  value is -0.49 ± 0.41 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -137,22 +164,17 @@ explanation:
   origin_gap:
     status: not_traced
     note: The trail stops at a compilation that we have not read, so the original experiment has not been identified.
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The trail leads to Abraham 1984 and Abraham 1988b, which we looked for and could not obtain. That says
-      nothing against the value, but it leaves it unverified, so the compound is only in the unsafe database, with
-      its v0.52 value. The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the measurements disagree
-      too much (combined uncertainty above 0.6 kcal/mol).
+    text: 'The combined evidence, −0.49 ± 0.41, is 0.26 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
   - id: d2
     year: 1999
     trust: limited
-    weight: 0.557
+    weight: 0.421
     appraisal: Air was recirculated for about an hour through two columns holding different volumes of water, and
       the ratio of headspace concentrations gave the constant without literature calibration. Temperature was held
       at 25 +/- 0.1 C, solutes were above 99.8% pure and additions were weighed. The one-hour equilibration was
@@ -160,10 +182,16 @@ explanation:
       and the air loop contained a silicone-rubber septum and a peristaltic pump, materials that can absorb chlorinated
       solutes, with no test for losses. It comes from the same laboratory as Park 1997, so the two are not fully
       independent.
+  - id: d3
+    year: 1982
+    trust: good
+    weight: 0.3
+    appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
+      so the 1% precision is not the accuracy.
   - id: d1
     year: 1980
     trust: limited
-    weight: 0.443
+    weight: 0.28
     appraisal: 'Very pure alkylbenzenes were stirred with water for two days, left to settle for one, and measured
       by ultraviolet absorption, with 1% reproducibility. For benzene, toluene and ethylbenzene, saturating the
       water through the vapor gave almost the same solubility, which argues against suspended droplets. Heavier
@@ -172,16 +200,16 @@ explanation:
       contact with the liquid only, so suspended droplets were not ruled out; this matters more as solubility falls
       (p584).'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Ryu 1999 (56%) and Ben-Naim 1980 (44%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.59 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −0.66 ± 0.85 kcal/mol. We rate this result provisional, because none of the
-      papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Ryu 1999 (42%), Tewari 1982 (30%) and Ben-Naim 1980
+      (28%). The measurements scatter more than their uncertainties explain, so an extra 0.39 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −0.49 ± 0.41 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.26.'
     robustness: provisional
     leave_one_out:
-    - -1.186
-    - -0.249
+    - -0.668
+    - -0.228
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -190,11 +218,10 @@ explanation:
     Park 1997: park1997water
     Rizzo 2006: rizzo2006estimation
     Ryu 1999: ryu1999rapid
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+    Tewari 1982: tewari1982aqueous
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
-  kcal/mol).'
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

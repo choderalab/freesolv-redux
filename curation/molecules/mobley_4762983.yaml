@@ -10,6 +10,34 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: tewari1982aqueous
+  via: null
+  location: Table II, p. 452; vapor pressure from Table 6, p. 410 of Forziati 1950
+  method: vp_solubility
+  tier: B
+  reported: solubility 1.85E-04 M at 25 C; vapor pressure 56.33 mmHg at 25 C, from log10(p/mmHg) = 6.90069 - 1257.505/(219.179
+    + t)
+  inputs:
+    kind: vp_solubility
+    P: 56.33
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 0.000185
+    S_units: M
+    S_T_K: 298.15
+  dg: 1.656
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured with a generator column at 25 C and is the mean of at least
+    three measurements. The vapor pressure was measured from 21.6 to 94.5 C, so 25 C lies inside the range.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/tewari1982aqueous.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,16 +51,18 @@ determinations:
     T_K: 298.15
   dg: 1.697
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
+    a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -47,16 +77,17 @@ determinations:
   dg: 1.697
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d1
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-  exclusion: duplicate
-- id: d3
+  exclusion: superseded
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -70,15 +101,18 @@ determinations:
     T_K: 298.15
   dg: 1.648
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d4
+  exclusion: superseded
+- id: d5
   source: mackay1993illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -93,35 +127,32 @@ determinations:
   dg: 1.648
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d3
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-  exclusion: duplicate
+  exclusion: superseded
 consensus:
-  value: 1.673
-  sigma: 0.561
-  method: random_effects_hk
-  birge_ratio: 0.086
-  tau: 0.0
+  value: 1.656
+  sigma: 0.406
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists 1.66 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from 1.65 to 1.70 kcal/mol. The combined value is 1.67
-  ± 0.56 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from reviews,
-  handbooks, databases or papers quoting others (Duchowicz 2020, Mackay 2006), which repeat or derive numbers from
-  other work, so the original measurements have to be identified first. The values found so far agree with FreeSolv
-  within 0.2 kcal/mol.
+rationale: FreeSolv lists 1.66 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Tewari 1982). The combined value is 1.66 ± 0.41 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -172,65 +203,59 @@ explanation:
   origin_gap:
     status: not_traced
     note: The trail stops at a compilation that we have not read, so the original experiment has not been identified.
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The trail leads to Abraham 1984 and Abraham 1988b, which we looked for and could not obtain. That says
-      nothing against the value, but it leaves it unverified, so the compound is only in the unsafe database, with
-      its v0.52 value. The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020, Mackay 2006), which repeat or derive numbers from other
-      work, so the original measurements have to be identified first. The values found so far agree with FreeSolv
-      within 0.2 kcal/mol.
+    text: The combined evidence, 1.66 ± 0.41, equals FreeSolv's value, so it is kept and only its uncertainty changes.
+      Tewari 1982 may be the original source of FreeSolv's value, so it is not independent support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d2
+  - id: d3
     year: 2015
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d4
     year: 2006
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 1993
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1982
+    trust: good
+    weight: 1.0
+    appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
+      so the 1% precision is not the accuracy.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Mackay 2006 (50%). They agree
-      within their uncertainties. Result: 1.67 ± 0.56 kcal/mol. A further 0.20 was added for an error shared by
-      the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: 1.66 ± 0.41 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - 1.648
-    - 1.697
+    - 1.656
+    - 1.656
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
-    Duchowicz 2020: duchowicz2020henry
-    Mackay 2006: mackay2006handbook
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+    Tewari 1982: tewari1982aqueous
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

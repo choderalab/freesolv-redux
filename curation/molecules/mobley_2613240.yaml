@@ -29,34 +29,60 @@ determinations:
     S_T_K: 298.15
   dg: -5.333
   sigma: 0.35
-  used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv.
-  duplicate_of: null
+  used: false
+  reason: Original papers not read; numbers taken from GuthrieSolv. Same data as the paper that was read.
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
     by: scripted read of the compilation file
     date: '2026-12-28'
     note: See the papers named in the reported value.
+  exclusion: duplicate
+- id: d2
+  source: varfolomeev2010methoxyphenols
+  via: null
+  location: Table 2, p. 16506; solubility quoted from GuthrieSolv
+  method: vp_solubility
+  tier: B
+  reported: ln(p/Pa) = 321.05/R - 89037.85/(R T) - (82.2/R) ln(T/298.15), 14.82 Pa at 25 C, measured from 20 to
+    59 C; solubility 6690 g/m3 at 25 C (Lun 1995)
+  inputs:
+    kind: vp_solubility
+    P: 14.82
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.048422
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -5.332
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The vapor pressure was measured by transpiration across 25 C. The solubility is a measurement
+    that we have not read in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/varfolomeev2010methoxyphenols.csv.
 consensus:
-  value: -5.333
-  sigma: 0.45
+  value: -5.332
+  sigma: 0.354
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.33 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -5.33 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first. The values found
-  so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -5.33 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Varfolomeev 2010). The combined value is -5.33 ± 0.35 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -83,38 +109,35 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Guthrie 2014 calculated it from a vapor
     pressure and a solubility taken from other publications. The listed uncertainty, 0.10, is a stated value.
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
-      The compound is therefore only in the unsafe database, with its v0.52 value.
+    text: The combined evidence, −5.33 ± 0.35, equals FreeSolv's value, so it is kept and only its uncertainty changes.
   measurements:
+  - id: d2
+    year: 2010
+    trust: good
+    weight: 1.0
+    appraisal: An established method used across the temperature needed, on well purified samples.
   - id: d1
     year: null
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
       the paper, so the method behind it is unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.33 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+    text: 'One measurement was usable, so its value is taken directly: −5.33 ± 0.35 kcal/mol. We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.333
-    - -5.333
+    - -5.332
+    - -5.332
   references:
     Guthrie 2014: guthrie2014sampl4
     Varfolomeev 2010: varfolomeev2010methoxyphenols
-  evidence_class: compiled_only
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

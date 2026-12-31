@@ -87,6 +87,37 @@ determinations:
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
 - id: d4
+  source: widegren2010nitrotoluenes
+  via: null
+  location: Table 2, p. 163; solubility from Table 2, p. 1098 of Benes 1999
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure 12.51 Pa at 25 C from a fit to the four temperatures (10 to 40 C); second vapor pressure
+    12.02 Pa from Bikelyte 2017 (NIST ThermoML); solubilities 0.491 and 0.534 g/L at 20 and 30 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 12.51
+    - 12.02
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.0037338
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.07
+  dg: -3.926
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Both the vapor pressure (gas saturation) and the solubility were read in their papers.
+    The solubility at 25 C is the geometric mean of the values at 20 and 30 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/widegren2010nitrotoluenes.csv.
+- id: d5
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -110,7 +141,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: pending
-- id: d5
+- id: d6
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -134,7 +165,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: pending
-- id: d6
+- id: d7
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -159,23 +190,24 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -4.47
-  sigma: 0.369
+  value: -4.327
+  sigma: 0.289
   method: random_effects_hk
-  birge_ratio: 1.284
-  tau: 0.301
+  birge_ratio: 1.311
+  tau: 0.312
   method_split: null
   floors_applied: []
   tiers:
   - A
+  - B
   - C
-  n: 3
+  n: 4
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -3.45 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
-  in the original paper (Altschuh 1999, Chao 2017, Li 1993a). They range from -4.78 to -3.87 kcal/mol. The combined
-  value is -4.47 ± 0.37 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because 2
-  different vapor pressure/solubility values (median -3.44) agree better with FreeSolv than with the measurements
+rationale: FreeSolv lists -3.45 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Altschuh 1999, Chao 2017, Li 1993a, Widegren 2010). They range from -4.78 to -3.87 kcal/mol.
+  The combined value is -4.33 ± 0.29 kcal/mol. FreeSolv's value is kept until more of the original papers are read,
+  because 2 different vapor pressure/solubility values (median -3.44) agree better with FreeSolv than with the measurements
   used, and the conflict is not explained.
 explanation:
   genealogy:
@@ -305,7 +337,7 @@ explanation:
   - id: d2
     year: 2017
     trust: limited
-    weight: 0.381
+    weight: 0.28
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
@@ -313,6 +345,12 @@ explanation:
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
   - id: d4
+    year: 2010
+    trust: good
+    weight: 0.262
+    appraisal: A careful method with a control compound measured at the same time. The stated uncertainty of 14%
+      (k = 2) is about 0.04 kcal/mol.
+  - id: d5
     year: 2006
     trust: not assessed
     weight: null
@@ -321,14 +359,14 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.316
+    weight: 0.234
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
       (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
-  - id: d5
+  - id: d6
     year: 1995
     trust: not assessed
     weight: null
@@ -337,34 +375,36 @@ explanation:
   - id: d3
     year: 1993
     trust: good
-    weight: 0.302
+    weight: 0.224
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
       and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
-  - id: d6
+  - id: d7
     year: 1975
     trust: not assessed
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Chao 2017 (38%), Altschuh 1999 (32%) and Li 1993a
-      (30%). The measurements scatter more than their uncertainties explain, so an extra 0.30 kcal/mol was allowed
-      for each and the final uncertainty is wider. Result: −4.47 ± 0.37 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.26.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Chao 2017 (28%), Widegren 2010 (26%) and Altschuh
+      1999 (23%). The measurements scatter more than their uncertainties explain, so an extra 0.31 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −4.33 ± 0.29 kcal/mol. We rate this result moderate,
+      because 2 of the 4 papers used are rated good or better, and leaving out one paper moves the value by up to
+      0.18.'
+    robustness: moderate
     leave_one_out:
-    - -4.731
-    - -4.277
+    - -4.47
+    - -4.149
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
     Altschuh 1999: altschuh1999henry
+    Bikelyte 2017: bikelyte2017benchmark
     Chao 2017: chao2017henry
     Deno 1960: deno1960activity
     Hine 1975: hine1975structural
@@ -373,6 +413,7 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Stull 1947: stull1947vapor
+    Widegren 2010: widegren2010nitrotoluenes
   origin_class: not_obtainable
   evidence_class: source_not_obtained
 open_questions:
