@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: atik2004measurement
+  via: null
+  location: Table 1, p. 1430; vapor pressure from Richon 1985, Table I, p. 1162
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 53.79 at 303.25 K; vapor pressure 305.86 mmHg at 303.15 K
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 21.65
+    T_K: 303.15
+    rel_sigma: 0.025
+    compiler_rel_sigma: 0.05
+  dg: -2.626
+  sigma: 0.153
+  used: true
+  reason: Read in the paper. Inert gas stripping. The Henry constant is the activity coefficient times the vapor
+    pressure of the pure liquid at the same temperature.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/atik2004measurement.csv.
+- id: d2
   source: kutsuna2005henry
   via: null
   location: Table 1, p. 5887
@@ -34,7 +60,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/kutsuna2005henry.csv.
-- id: d2
+- id: d3
   source: richon1985infinite
   via: null
   location: Table VI, p. 1163
@@ -58,7 +84,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/richon1985infinite.csv.
-- id: d3
+- id: d4
   source: wittig2001vapor
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -73,7 +99,7 @@ determinations:
   dg: -2.723
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -82,7 +108,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: pending
-- id: d4
+- id: d5
   source: hartkopf1973interfacial
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -97,7 +123,7 @@ determinations:
   dg: -0.918
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -107,21 +133,21 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -2.617
-  sigma: 0.182
+  value: -2.62
+  sigma: 0.11
   method: random_effects_hk
-  birge_ratio: 0.204
+  birge_ratio: 0.148
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -2.56 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Kutsuna 2005, Richon 1985). They range from -2.63 to -2.58 kcal/mol. The combined value
-  is -2.62 ± 0.18 kcal/mol.
+rationale: FreeSolv lists -2.56 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read
+  in the original paper (Atik 2004, Kutsuna 2005, Richon 1985). They range from -2.63 to -2.58 kcal/mol. The combined
+  value is -2.62 ± 0.11 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -186,14 +212,14 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −2.62 ± 0.18, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −2.62 ± 0.11, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes. Richon 1985 may be the original source of FreeSolv's value, so it is not independent
       support.
   measurements:
-  - id: d1
+  - id: d2
     year: 2005
     trust: good
-    weight: 0.782
+    weight: 0.552
     appraisal: 'Nitrogen was bubbled through a dilute aqueous solution at five temperatures including 25 C, and
       Henry''s constant was taken from how the decay rate changed with gas flow (p5886-5887). The method is absolute:
       the signal needs no calibration, the flow was calibrated for every run, the temperature was held within 0.5
@@ -202,41 +228,49 @@ explanation:
       The quoted errors are 95% limits for precision only (p5884). For this compound: Lowest purity of the set,
       >97% (p5885); impurities not identified. The gas chromatograph separates the ester, so the effect should be
       small (my judgment).'
-  - id: d3
+  - id: d1
+    year: 2004
+    trust: high
+    weight: 0.295
+    appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
+      was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
+      separately published vapor pressures.
+  - id: d4
     year: 2001
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 1985
     trust: high
-    weight: 0.218
+    weight: 0.153
     appraisal: 'Helium was bubbled through a very dilute solution and the Henry constant followed from the decay
       of the solute signal, an absolute method. Temperature was held to 0.01 K, and changing the gas flow threefold
       moved the acetone result by less than 1%, which shows the bubbles were saturated. For the other compounds
       one value is given without replicates or scatter, and the 1% accuracy is the authors'' estimate. For this
       compound: Lowest stated purity of all solutes, 97% (p1162).'
-  - id: d4
+  - id: d5
     year: 1973
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Kutsuna 2005 (78%) and Richon 1985 (22%). They agree
-      within their uncertainties. Result: −2.62 ± 0.18 kcal/mol. We rate this result strong, because 2 of the 2
-      papers used are rated good or better, and no single paper moves the value by more than 0.04.'
+      have not read, counts for less. The largest weights are Kutsuna 2005 (55%), Atik 2004 (30%) and Richon 1985
+      (15%). They agree within their uncertainties. Result: −2.62 ± 0.11 kcal/mol. We rate this result strong, because
+      3 of the 3 papers used are rated good or better, and no single paper moves the value by more than 0.01.'
     robustness: strong
     leave_one_out:
-    - -2.628
-    - -2.579
+    - -2.627
+    - -2.61
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
+    Atik 2004: atik2004measurement
     Kutsuna 2005: kutsuna2005henry
     Richon 1985: richon1985infinite
     Rizzo 2006: rizzo2006estimation

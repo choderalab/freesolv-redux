@@ -25858,11 +25858,63 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "oja1999vapor",
+     "via": null,
+     "location": "Table 2, p. 28; solubility from Goldberg 1989, pp. 846-847",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "ln(P/Pa) = 46.29 - 19006/T from 370 to 395 K; solubility 8.3 mol/kg with activity coefficient 1.28 at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 2.623e-08,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "P_T_range_K": [
+       370.0,
+       395.0
+      ],
+      "S": 10.593,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "high_solubility_ok": true,
+      "rel_sigma": 0.142,
+      "compiler_rel_sigma": 1.008
+     },
+     "dg": -20.464,
+     "sigma": 0.635,
+     "used": true,
+     "reason": "Read in the paper. The vapor pressure of the solid was measured by Knudsen effusion and extrapolated about 72 degrees to 25 C. The saturated solution is far from dilute, so the solubility was multiplied by its activity coefficient, which refers it to the ideal dilute solution. In water the sugar is a mixture of ring forms, about 36.5% alpha (Goldberg 1989, Table 8, p. 827, in heavy water). FreeSolv draws the alpha form. The free energy of one form can differ from that of the mixture by up to 0.6 kcal/mol, which is included in the uncertainty. The solubility is an unpublished measurement by the authors of the review.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-30",
+      "note": "See extractions/oja1999vapor.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -20.464,
+    "sigma": 0.682,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -20.52 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. A solubility (58 g per 100 g) and a sublimation pressure near 98 C are known, but the solution is far from dilute and the sugar changes form in water, so they do not give the value for the drawn form. The reviewed hydration energy of Plyasunov 2003 is not a direct measurement.",
+   "rationale": "FreeSolv lists -20.52 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Oja 1999). The combined value is -20.46 ± 0.68 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol).",
    "explanation": {
     "genealogy": [
      {
@@ -25897,12 +25949,12 @@
       "kind": "inputs",
       "printed": "",
       "dg": null,
-      "basis": "cited",
+      "basis": "read",
       "link": "documented",
       "sources": [
        "goldberg1989carbohydrates"
       ],
-      "note": "Named by Geballe 2010 as the source of the solubility. A review of data",
+      "note": "Named by Geballe 2010 as the source of the solubility. A review of data from other papers",
       "input_for": "solubility",
       "evidence": "compiled"
      },
@@ -25931,26 +25983,47 @@
     "assessment_heading": "Why it is not settled yet",
     "shortcomings": [
      {
-      "kind": "No usable measurement",
+      "kind": "Original papers still to be read",
       "confidence": "shown",
-      "text": "No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. A solubility (58 g per 100 g) and a sublimation pressure near 98 C are known, but the solution is far from dilute and the sugar changes form in water, so they do not give the value for the drawn form. The reviewed hydration energy of Plyasunov 2003 is not a direct measurement."
+      "text": "FreeSolv's value is kept until more of the original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol)."
      }
     ],
-    "measurements": [],
-    "synthesis": null,
+    "measurements": [
+     {
+      "id": "d1",
+      "year": 1999,
+      "trust": "limited",
+      "weight": 1.0,
+      "appraisal": "The vapor pressures were measured far above 25 °C, because the sugars hardly evaporate at room temperature. The long extrapolation dominates the uncertainty."
+     }
+    ],
+    "synthesis": {
+     "text": "One measurement was usable, so its value is taken directly: −20.46 ± 0.68 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
+     "robustness": "provisional",
+     "leave_one_out": [
+      -20.464,
+      -20.464
+     ]
+    },
     "references": {
      "Geballe 2010": "geballe2010sampl2",
      "Goldberg 1989": "goldberg1989carbohydrates",
-     "Oja 1999": "oja1999vapor",
-     "Plyasunov 2003": "plyasunov2003prediction",
-     "Sander 2023": "sander2023compilation"
+     "Oja 1999": "oja1999vapor"
     }
    },
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-31"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ],
+   "decision_override": "FreeSolv's value is kept: the one usable measurement is too uncertain (above 0.6 kcal/mol)."
   },
   "mobley_1899443": {
    "mobley_id": "mobley_1899443",
@@ -37991,6 +38064,35 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "atik2004measurement",
+     "via": null,
+     "location": "Table 1, p. 1430; vapor pressure from Richon 1985, Table I, p. 1162",
+     "method": "direct_partition",
+     "tier": "A",
+     "reported": "limiting activity coefficient 53.79 at 303.25 K; vapor pressure 305.86 mmHg at 303.15 K",
+     "inputs": {
+      "kind": "henry",
+      "form": "Hpx_atm",
+      "value": 21.65,
+      "T_K": 303.15,
+      "rel_sigma": 0.025,
+      "compiler_rel_sigma": 0.05
+     },
+     "dg": -2.626,
+     "sigma": 0.153,
+     "used": true,
+     "reason": "Read in the paper. Inert gas stripping. The Henry constant is the activity coefficient times the vapor pressure of the pure liquid at the same temperature.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-30",
+      "note": "See extractions/atik2004measurement.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "kutsuna2005henry",
      "via": null,
      "location": "Table 1, p. 5887",
@@ -38018,7 +38120,7 @@
      }
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "richon1985infinite",
      "via": null,
      "location": "Table VI, p. 1163",
@@ -38046,7 +38148,7 @@
      }
     },
     {
-     "id": "d3",
+     "id": "d4",
      "source": "wittig2001vapor",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -38062,7 +38164,7 @@
      "dg": -2.723,
      "sigma": 0.15,
      "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -38073,7 +38175,7 @@
      "exclusion": "pending"
     },
     {
-     "id": "d4",
+     "id": "d5",
      "source": "hartkopf1973interfacial",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -38089,7 +38191,7 @@
      "dg": -0.918,
      "sigma": 0.15,
      "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -38101,21 +38203,21 @@
     }
    ],
    "consensus": {
-    "value": -2.617,
-    "sigma": 0.182,
+    "value": -2.62,
+    "sigma": 0.11,
     "method": "random_effects_hk",
-    "birge_ratio": 0.204,
+    "birge_ratio": 0.148,
     "tau": 0.0,
     "method_split": null,
     "floors_applied": [],
     "tiers": [
      "A"
     ],
-    "n": 2
+    "n": 3
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -2.56 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read in the original paper (Kutsuna 2005, Richon 1985). They range from -2.63 to -2.58 kcal/mol. The combined value is -2.62 ± 0.18 kcal/mol.",
+   "rationale": "FreeSolv lists -2.56 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them read in the original paper (Atik 2004, Kutsuna 2005, Richon 1985). They range from -2.63 to -2.58 kcal/mol. The combined value is -2.62 ± 0.11 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -38196,33 +38298,40 @@
      {
       "kind": "Evidence agrees with FreeSolv",
       "confidence": "shown",
-      "text": "The combined evidence, −2.62 ± 0.18, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Richon 1985 may be the original source of FreeSolv's value, so it is not independent support."
+      "text": "The combined evidence, −2.62 ± 0.11, is 0.06 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Richon 1985 may be the original source of FreeSolv's value, so it is not independent support."
      }
     ],
     "measurements": [
      {
-      "id": "d1",
+      "id": "d2",
       "year": 2005,
       "trust": "good",
-      "weight": 0.782,
+      "weight": 0.552,
       "appraisal": "Nitrogen was bubbled through a dilute aqueous solution at five temperatures including 25 C, and Henry's constant was taken from how the decay rate changed with gas flow (p5886-5887). The method is absolute: the signal needs no calibration, the flow was calibrated for every run, the temperature was held within 0.5 K, and hydrolysis would appear as an intercept (p5886). It relies on the bubbles leaving in equilibrium with the water, which is supported by linear plots but was not tested by changing the liquid volume in this paper. The quoted errors are 95% limits for precision only (p5884). For this compound: Lowest purity of the set, >97% (p5885); impurities not identified. The gas chromatograph separates the ester, so the effect should be small (my judgment)."
      },
      {
-      "id": "d3",
+      "id": "d1",
+      "year": 2004,
+      "trust": "high",
+      "weight": 0.295,
+      "appraisal": "A well established absolute method. The gas flow is the main source of error. The lowest temperature was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with separately published vapor pressures."
+     },
+     {
+      "id": "d4",
       "year": 2001,
       "trust": "not assessed",
       "weight": null,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
-      "id": "d2",
+      "id": "d3",
       "year": 1985,
       "trust": "high",
-      "weight": 0.218,
+      "weight": 0.153,
       "appraisal": "Helium was bubbled through a very dilute solution and the Henry constant followed from the decay of the solute signal, an absolute method. Temperature was held to 0.01 K, and changing the gas flow threefold moved the acetone result by less than 1%, which shows the bubbles were saturated. For the other compounds one value is given without replicates or scatter, and the 1% accuracy is the authors' estimate. For this compound: Lowest stated purity of all solutes, 97% (p1162)."
      },
      {
-      "id": "d4",
+      "id": "d5",
       "year": 1973,
       "trust": "not assessed",
       "weight": null,
@@ -38230,17 +38339,18 @@
      }
     ],
     "synthesis": {
-     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Kutsuna 2005 (78%) and Richon 1985 (22%). They agree within their uncertainties. Result: −2.62 ± 0.18 kcal/mol. We rate this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves the value by more than 0.04.",
+     "text": "We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Kutsuna 2005 (55%), Atik 2004 (30%) and Richon 1985 (15%). They agree within their uncertainties. Result: −2.62 ± 0.11 kcal/mol. We rate this result strong, because 3 of the 3 papers used are rated good or better, and no single paper moves the value by more than 0.01.",
      "robustness": "strong",
      "leave_one_out": [
-      -2.628,
-      -2.579
+      -2.627,
+      -2.61
      ]
     },
     "references": {
      "Abraham 1984": "abraham1984thermodynamics",
      "Abraham 1988b": "abraham1988temperature",
      "Abraham 1990": "abraham1990thermodynamics",
+     "Atik 2004": "atik2004measurement",
      "Kutsuna 2005": "kutsuna2005henry",
      "Richon 1985": "richon1985infinite",
      "Rizzo 2006": "rizzo2006estimation",
@@ -195779,11 +195889,63 @@
     "expt_reference": "10.1007/s10822-010-9350-8",
     "traced_to": null
    },
-   "determinations": [],
-   "consensus": null,
-   "decision": "insufficient_data",
+   "determinations": [
+    {
+     "id": "d1",
+     "source": "oja1999vapor",
+     "via": null,
+     "location": "Table 2, p. 28; solubility from Goldberg 1989, pp. 846-847",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "ln(P/Pa) = 53.16 - 23382/T from 395 to 406 K; solubility 11.27 mol/kg with activity coefficient 1.56 at 25 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 1.067e-11,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "P_T_range_K": [
+       395.0,
+       406.0
+      ],
+      "S": 17.529,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "high_solubility_ok": true,
+      "rel_sigma": 0.262,
+      "compiler_rel_sigma": 0.968
+     },
+     "dg": -25.388,
+     "sigma": 0.643,
+     "used": true,
+     "reason": "Read in the paper. The vapor pressure of the solid was measured by Knudsen effusion and extrapolated about 97 degrees to 25 C. The saturated solution is far from dilute, so the solubility was multiplied by its activity coefficient, which refers it to the ideal dilute solution. In water the sugar is a mixture of ring forms, about 38% alpha (Goldberg 1989, Table 8, p. 827, in heavy water). FreeSolv draws the beta form, while the vapor pressure was measured on the alpha form. The free energy of one form can differ from that of the mixture by up to 0.6 kcal/mol, which is included in the uncertainty. The solubility comes from Jackson 1922, which we have not read.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-30",
+      "note": "See extractions/oja1999vapor.csv."
+     }
+    }
+   ],
+   "consensus": {
+    "value": -25.388,
+    "sigma": 0.69,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
+    "method_split": null,
+    "floors_applied": [
+     "systematic"
+    ],
+    "tiers": [
+     "B"
+    ],
+    "n": 1
+   },
+   "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv lists -25.47 kcal/mol. No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. A solubility and sublimation pressures near 122 C are known for glucose, but the solution is far from dilute and the sugar changes form in water, so they do not give the value for the drawn form. The reviewed hydration energy of Plyasunov 2003 is not a direct measurement.",
+   "rationale": "FreeSolv lists -25.47 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Oja 1999). The combined value is -25.39 ± 0.69 kcal/mol. FreeSolv's value is kept until more of the original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol).",
    "explanation": {
     "genealogy": [
      {
@@ -195818,12 +195980,12 @@
       "kind": "inputs",
       "printed": "",
       "dg": null,
-      "basis": "cited",
+      "basis": "read",
       "link": "documented",
       "sources": [
        "goldberg1989carbohydrates"
       ],
-      "note": "Named by Geballe 2010 as the source of the solubility. A review of data",
+      "note": "Named by Geballe 2010 as the source of the solubility. A review of data from other papers",
       "input_for": "solubility",
       "evidence": "compiled"
      },
@@ -195852,26 +196014,47 @@
     "assessment_heading": "Why it is not settled yet",
     "shortcomings": [
      {
-      "kind": "No usable measurement",
+      "kind": "Original papers still to be read",
       "confidence": "shown",
-      "text": "No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's value is kept. A solubility and sublimation pressures near 122 C are known for glucose, but the solution is far from dilute and the sugar changes form in water, so they do not give the value for the drawn form. The reviewed hydration energy of Plyasunov 2003 is not a direct measurement."
+      "text": "FreeSolv's value is kept until more of the original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol)."
      }
     ],
-    "measurements": [],
-    "synthesis": null,
+    "measurements": [
+     {
+      "id": "d1",
+      "year": 1999,
+      "trust": "limited",
+      "weight": 1.0,
+      "appraisal": "The vapor pressures were measured far above 25 °C, because the sugars hardly evaporate at room temperature. The long extrapolation dominates the uncertainty."
+     }
+    ],
+    "synthesis": {
+     "text": "One measurement was usable, so its value is taken directly: −25.39 ± 0.69 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
+     "robustness": "provisional",
+     "leave_one_out": [
+      -25.388,
+      -25.388
+     ]
+    },
     "references": {
      "Geballe 2010": "geballe2010sampl2",
      "Goldberg 1989": "goldberg1989carbohydrates",
-     "Oja 1999": "oja1999vapor",
-     "Plyasunov 2003": "plyasunov2003prediction",
-     "Sander 2023": "sander2023compilation"
+     "Oja 1999": "oja1999vapor"
     }
    },
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2026-12-31"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ],
+   "decision_override": "FreeSolv's value is kept: the one usable measurement is too uncertain (above 0.6 kcal/mol)."
   },
   "mobley_9557440": {
    "mobley_id": "mobley_9557440",
@@ -206377,12 +206560,12 @@
    "notes": "Its Henry constants (Table 1, column H) were calculated from vapor densities and solubilities in the literature, without naming the sources. What it measured is the distribution between natural fog and air, which it shows can differ from pure water by a factor of thousands."
   },
   "goldberg1989carbohydrates": {
-   "citation": "Goldberg, R. N.; Tewari, Y. B. Thermodynamic and Transport Properties of Carbohydrates and their Monophosphates. J. Phys. Chem. Ref. Data 1989, 18, 809-880.",
+   "citation": "Goldberg, R. N.; Tewari, Y. B. Thermodynamic and Transport Properties of Carbohydrates and their Monophosphates: The Pentoses and Hexoses. J. Phys. Chem. Ref. Data 1989, 18, 809-880.",
    "doi": "10.1063/1.555831",
    "url": "https://doi.org/10.1063/1.555831",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "not read",
+   "full_text_read": "y",
+   "access": "full text read; free reprint from NIST",
    "tier": "",
    "notes": "Named by Geballe 2010 as a source"
   },

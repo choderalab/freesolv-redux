@@ -8,14 +8,62 @@ freesolv:
   d_expt: 0.27
   expt_reference: 10.1007/s10822-010-9350-8
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: oja1999vapor
+  via: null
+  location: Table 2, p. 28; solubility from Goldberg 1989, pp. 846-847
+  method: vp_solubility
+  tier: B
+  reported: ln(P/Pa) = 46.29 - 19006/T from 370 to 395 K; solubility 8.3 mol/kg with activity coefficient 1.28 at
+    25 C
+  inputs:
+    kind: vp_solubility
+    P: 2.623e-08
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 370.0
+    - 395.0
+    S: 10.593
+    S_units: M
+    S_T_K: 298.15
+    high_solubility_ok: true
+    rel_sigma: 0.142
+    compiler_rel_sigma: 1.008
+  dg: -20.464
+  sigma: 0.635
+  used: true
+  reason: Read in the paper. The vapor pressure of the solid was measured by Knudsen effusion and extrapolated about
+    72 degrees to 25 C. The saturated solution is far from dilute, so the solubility was multiplied by its activity
+    coefficient, which refers it to the ideal dilute solution. In water the sugar is a mixture of ring forms, about
+    36.5% alpha (Goldberg 1989, Table 8, p. 827, in heavy water). FreeSolv draws the alpha form. The free energy
+    of one form can differ from that of the mixture by up to 0.6 kcal/mol, which is included in the uncertainty.
+    The solubility is an unpublished measurement by the authors of the review.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/oja1999vapor.csv.
+consensus:
+  value: -20.464
+  sigma: 0.682
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: FreeSolv lists -20.52 kcal/mol. No measured value that can be used was found in the papers read so far
-  or in Sander 2023, so FreeSolv's value is kept. A solubility (58 g per 100 g) and a sublimation pressure near
-  98 C are known, but the solution is far from dilute and the sugar changes form in water, so they do not give the
-  value for the drawn form. The reviewed hydration energy of Plyasunov 2003 is not a direct measurement.
+rationale: FreeSolv lists -20.52 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Oja 1999). The combined value is -20.46 ± 0.68 kcal/mol. FreeSolv's value is kept until more of the original
+  papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv
@@ -45,11 +93,11 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - goldberg1989carbohydrates
-    note: Named by Geballe 2010 as the source of the solubility. A review of data
+    note: Named by Geballe 2010 as the source of the solubility. A review of data from other papers
     input_for: solubility
     evidence: compiled
   - work: Oja and Suuberg
@@ -75,21 +123,35 @@ explanation:
       of data, or we have not been able to check them.'
   assessment_heading: Why it is not settled yet
   shortcomings:
-  - kind: No usable measurement
+  - kind: Original papers still to be read
     confidence: shown
-    text: No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv's
-      value is kept. A solubility (58 g per 100 g) and a sublimation pressure near 98 C are known, but the solution
-      is far from dilute and the sugar changes form in water, so they do not give the value for the drawn form.
-      The reviewed hydration energy of Plyasunov 2003 is not a direct measurement.
-  measurements: []
-  synthesis: null
+    text: FreeSolv's value is kept until more of the original papers are read, because the one usable measurement
+      is too uncertain (above 0.6 kcal/mol).
+  measurements:
+  - id: d1
+    year: 1999
+    trust: limited
+    weight: 1.0
+    appraisal: The vapor pressures were measured far above 25 °C, because the sugars hardly evaporate at room temperature.
+      The long extrapolation dominates the uncertainty.
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −20.46 ± 0.68 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -20.464
+    - -20.464
   references:
     Geballe 2010: geballe2010sampl2
     Goldberg 1989: goldberg1989carbohydrates
     Oja 1999: oja1999vapor
-    Plyasunov 2003: plyasunov2003prediction
-    Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the one usable measurement is too uncertain (above 0.6 kcal/mol).'
