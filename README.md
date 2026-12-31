@@ -36,10 +36,10 @@ we could not trace the number to a measurement, or could not get or settle that 
 <!-- evidence classes: start -->
 | Evidence | Molecules |
 |---|---|
-| In FreeSolv redux: the value rests on a measurement we have read (`supported`) | 445 |
-| Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value (`weak_evidence`) | 24 |
-| Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 71 |
-| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 66 |
+| In FreeSolv redux: the value rests on a measurement we have read (`supported`) | 450 |
+| Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value (`weak_evidence`) | 23 |
+| Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 68 |
+| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 65 |
 | Unsafe only: no usable measurement found yet (`no_usable_number`) | 24 |
 | Unsafe only: the sources were read to the end, and none reports a measurement (`no_measurement`) | 12 |
 | Total, all in the unsafe set | 642 |
@@ -238,6 +238,7 @@ Same as the above but initiates Zenodo DOIs. DOI http://dx.doi.org/10.5281/zenod
 - Begin re-curating experimental values and uncertainties against primary literature; changes are logged in `curation/REVISIONS.md`
 - Add the evidence behind each experimental value in `curation/`, and describe the process in `CURATION.md`
 - State the standard states and conditions of the experimental values
+- Correct four compound names that disagreed with their SMILES or had typing errors (`curation/extractions/name_corrections.csv`); `iupac_to_cid.*` finds both the old and the new names
 - Add `scripts/update_experimental.py`, which writes the re-curated values to the database files
 
 # Contributors

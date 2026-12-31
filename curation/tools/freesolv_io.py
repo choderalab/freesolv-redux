@@ -1,6 +1,7 @@
 """Read and write FreeSolv's semicolon-delimited database.txt without changing its formatting."""
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -10,7 +11,14 @@ FIELDS = ["id", "smiles", "iupac", "expt", "d_expt", "calc", "d_calc", "expt_ref
 CURATION = REPO / "curation"
 BASELINE_TXT = CURATION / "baseline/database_v0.52.txt"  # the values the audit starts from; never edited
 BASELINE_JSON = CURATION / "baseline/database_v0.52.json"
+NAMES_CSV = CURATION / "extractions/name_corrections.csv"  # names that disagreed with the SMILES, which is authoritative
 PLACEHOLDER_SIGMA = 0.60  # FreeSolv's default when it had no experimental uncertainty
+
+
+def corrected_names() -> dict[str, dict]:
+    """{mobley_id: row of name_corrections.csv}. The SMILES says which compound an entry is; the name has to follow it."""
+    with open(NAMES_CSV, newline="") as f:
+        return {r["mobley_id"]: r for r in csv.DictReader(f)}
 
 
 def sigma_stated(d_expt: float) -> bool:

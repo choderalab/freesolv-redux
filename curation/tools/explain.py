@@ -22,6 +22,9 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from consensus import consensus, effective_sigma  # noqa: E402
+from freesolv_io import corrected_names  # noqa: E402
+
+OLD_NAME = {r["name"]: r["name_v0.52"] for r in corrected_names().values()}  # reading notes use the v0.52 names
 
 CUR = Path(__file__).resolve().parents[1]
 PROPOSED = ("revised_value", "revised_within_uncertainty")
@@ -312,7 +315,7 @@ def appraise(d: dict, iupac: str) -> tuple[str, str]:
     """(trust, appraisal) of one measurement, from the paper's own description of its method, never from its agreement with other values."""
     q, lv = quality().get(d["source"]), level(d)
     if lv == "primary" and q and q.get("appraisal"):
-        note = json.loads(q["compound_notes"] or "{}").get(iupac, "")
+        note = json.loads(q["compound_notes"] or "{}").get(OLD_NAME.get(iupac, iupac), "")
         return TRUST.get(q["rating"], "not rated"), q["appraisal"] + (f" For this compound: {note}" if note else "")
     if lv == "primary":
         return TRUST.get(q["rating"], "not rated") if q else "not rated", "The value was read in the paper, but its method has not been described here yet."

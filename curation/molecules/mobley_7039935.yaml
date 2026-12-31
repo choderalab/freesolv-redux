@@ -10,6 +10,36 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: colomina1974naphthol
+  via: null
+  location: Table 3, p. 574; solubility from Hassett 1980, Table 5.5, p. 103
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure of the solid 4.29E-04 Torr at 296.76 K to 2.947E-03 Torr at 313.05 K, 5.11E-04 Torr at
+    25 C from a fit to the six points; solubility 866 +/- 31 ug/mL at 24 C
+  inputs:
+    kind: vp_solubility
+    P: 0.0005108
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 0.006007
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -7.285
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Both halves were read in the papers. The vapor pressure was measured on both sides
+    of 25 C, by effusion. The solubility was measured with a radioactive label at 24 C and is used at 25 C without
+    correction, which matters by about 3%.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/colomina1974naphthol.csv.
+- id: d2
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,15 +53,18 @@ determinations:
     T_K: 298.15
   dg: -7.638
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -45,35 +78,34 @@ determinations:
     T_K: 298.15
   dg: -6.626
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
+  exclusion: superseded
 consensus:
-  value: -7.132
-  sigma: 0.951
-  method: random_effects_hk
-  birge_ratio: 1.775
-  tau: 0.591
+  value: -7.285
+  sigma: 0.406
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -7.67 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -7.64 to -6.63 kcal/mol. The combined value is
-  -7.13 ± 0.95 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from
-  reviews, handbooks, databases or papers quoting others (HSDB 2015, Mackay 2006), which repeat or derive numbers
-  from other work, so the original measurements have to be identified first. The values found so far differ from
-  FreeSolv by 0.54 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -7.67 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Colomina 1974). The combined value is -7.29 ± 0.41 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -121,47 +153,47 @@ explanation:
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (HSDB 2015, Mackay 2006), which repeat or derive numbers from other work,
-      so the original measurements have to be identified first. The values found so far differ from FreeSolv by
-      0.54 kcal/mol, so this one deserves priority. The compound is therefore only in the unsafe database, with
-      its v0.52 value.
+    text: 'The combined evidence, −7.29 ± 0.41, is 0.38 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
-  - id: d1
+  - id: d2
     year: 2015
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 2006
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1974
+    trust: good
+    weight: 1.0
+    appraisal: The vapor pressures were found by weighing what escaped through a hole of known size. The points
+      lie within about 1% of a straight line. The 1-naphthol data include 25 °C, and those for 2-naphthol start
+      7 degrees above it.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are HSDB 2015 (50%) and Mackay 2006 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.59 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −7.13 ± 0.95 kcal/mol. A further 0.20 was added for an error shared by the measurements
-      (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used
-      has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −7.29 ± 0.41 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -7.638
-    - -6.626
+    - -7.285
+    - -7.285
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Mackay 2006: mackay2006handbook
+    Colomina 1974: colomina1974naphthol
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-  evidence_class: compiled_only
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -170,3 +202,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

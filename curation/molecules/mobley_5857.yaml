@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: steele1988quinoline
+  via: null
+  location: Table 12, p. 1256; solubility quoted from GuthrieSolv
+  method: vp_solubility
+  tier: B
+  reported: vapor pressure of the dry liquid 11.26 Pa at 25 C, from the Cox equation fitted between 298 and 559
+    K; solubility 6100 and 6110 mg/L at 20 C (Albersmeyer, GWF Gas- Wasserfach 1958, 99, 269)
+  inputs:
+    kind: vp_solubility
+    P: 11.26
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.04727
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.4
+  dg: -5.481
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The vapor pressure was measured from 25 C up. The solubility was measured at 20 C and
+    is used at 25 C without correction. It is a measurement that we have not read in its paper. The organic liquid
+    takes up much water, which lowers its vapor pressure below that of the dry liquid used here; the added uncertainty
+    covers this.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/steele1988quinoline.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,16 +54,18 @@ determinations:
     T_K: 298.15
   dg: -5.682
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
+    a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -46,15 +79,18 @@ determinations:
     T_K: 298.15
   dg: -5.672
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d3
+  exclusion: superseded
+- id: d4
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -69,16 +105,17 @@ determinations:
   dg: -6.786
   sigma: 0.35
   used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Set aside: it
-    lies far from the other measurements, and the cause is not known.'
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-  exclusion: pending
-- id: d4
+  exclusion: superseded
+- id: d5
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -93,16 +130,17 @@ determinations:
   dg: -6.786
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d3
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-  exclusion: duplicate
-- id: d5
+  exclusion: superseded
+- id: d6
   source: meylan1991contribution
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -116,15 +154,18 @@ determinations:
     T_K: 298.15
   dg: -5.692
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
+    from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d6
+  exclusion: superseded
+- id: d7
   source: smith1980prediction
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -149,25 +190,22 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -5.682
-  sigma: 0.367
-  method: random_effects_hk
-  birge_ratio: 0.025
-  tau: 0.0
+  value: -5.481
+  sigma: 0.406
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 3
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.72 kcal/mol with a placeholder uncertainty. 3 vapor pressure/solubility values were
-  used, none of them read in the original paper. They range from -5.69 to -5.67 kcal/mol. The combined value is
-  -5.68 ± 0.37 kcal/mol. 2 values far from the rest were set aside. FreeSolv's value is kept until an original paper
-  is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020,
-  HSDB 2015, Meylan 1991), which repeat or derive numbers from other work, so the original measurements have to
-  be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -5.72 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
+  1 of them read in the original paper (Steele 1988). The combined value is -5.48 ± 0.41 kcal/mol. 1 value far from
+  the rest was set aside.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -215,70 +253,70 @@ explanation:
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Duchowicz 2020, HSDB 2015, Meylan 1991), which repeat or derive numbers
-      from other work, so the original measurements have to be identified first. The values found so far agree with
-      FreeSolv within 0.2 kcal/mol. The compound is therefore only in the unsafe database, with its v0.52 value.
+    text: 'The combined evidence, −5.48 ± 0.41, is 0.24 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.333
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d2
-    year: 2015
-    trust: not assessed
-    weight: 0.333
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d3
-    year: 2006
+    year: 2015
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d4
-    year: 1995
+    year: 2006
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d5
-    year: 1991
+    year: 1995
     trust: not assessed
-    weight: 0.333
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d6
+    year: 1991
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d1
+    year: 1988
+    trust: good
+    weight: 1.0
+    appraisal: The vapor pressure was measured over a very wide range on a pure sample. Near 25 °C it is only about
+      11 Pa, and earlier measurements there differ from it by up to 4 Pa.
+  - id: d7
     year: 1980
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (33%), HSDB 2015 (33%) and Meylan 1991
-      (33%). They agree within their uncertainties. Result: −5.68 ± 0.37 kcal/mol. A further 0.20 was added for
-      an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −5.48 ± 0.41 kcal/mol. A further 0.20 was
+      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
+      provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.687
-    - -5.677
+    - -5.481
+    - -5.481
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Duchowicz 2020: duchowicz2020henry
-    Meylan 1991: meylan1991contribution
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
-  evidence_class: compiled_only
+    Steele 1988: steele1988quinoline
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -287,3 +325,4 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'

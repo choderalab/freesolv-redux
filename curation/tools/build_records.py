@@ -60,7 +60,9 @@ import sander  # noqa: E402
 from consensus import far_outside, low_trust_conflicts  # noqa: E402
 from edit_record import refresh, save  # noqa: E402
 from explain import name as label  # noqa: E402
-from freesolv_io import REPO, read_database, sigma_stated  # noqa: E402
+from freesolv_io import REPO, corrected_names, read_database, sigma_stated  # noqa: E402
+
+NAMES = corrected_names()
 
 ME = "build_records.py (scripted by an AI agent)"
 CUR = REPO / "curation"
@@ -134,7 +136,7 @@ SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or 
     "shiu1988physical", "burkhard1985henry", "compernolle2014henry", "lide1995handbook", "abraham1984thermodynamics",
     "abraham1994hydrogen", "paasivirta2009environmentally", "govers1998partition", "yaws2003solubility",
     "plyasunov2001semiempirical", "schuurmann2000prediction", "irmann1965einfache", "sacan2005physico", "guthriesolv",
-    "dilling1977interphase", "wauchope1992pesticide", "siebers1996airborne", "khan1980pesticides", "gunther1968reported", "bailey1965herbicides", "glotfelty1987pesticides", "spencer1976literature", "kidd1991agrochemicals", "merck1996index", "mackay1997handbook", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
+    "dilling1977interphase", "sanders1983chamber", "siebers1994pesticides", "wauchope1992pesticide", "siebers1996airborne", "khan1980pesticides", "gunther1968reported", "bailey1965herbicides", "glotfelty1987pesticides", "spencer1976literature", "kidd1991agrochemicals", "merck1996index", "mackay1997handbook", "mclachlan1990conceptual", "mackay1981critical", "hine1975structural", "guthrie1991distant", "guthrie1978oxy", "welke1998sorption",
 }
 
 DATABASES = {"hsdb2015substances", "mackay2006handbook", "mackay1993illustrated", "mackay1995illustrated", "eastcott1988environmentally"}  # collections of numbers from elsewhere, not measurements
@@ -434,7 +436,7 @@ def main(folder: str) -> None:
             for k, rows in groups["T"].items():
                 if k not in have:
                     add_sander("T", k, rows)
-        rec = dict(mobley_id=mid, iupac=e["iupac"], smiles=e["smiles"], status="draft", cas=(entry or {}).get("cas") or None,
+        rec = dict(mobley_id=mid, iupac=NAMES[mid]["name"] if mid in NAMES else e["iupac"], smiles=e["smiles"], status="draft", cas=(entry or {}).get("cas") or None,
                    freesolv=dict(expt=float(e["expt"]), d_expt=float(e["d_expt"]), expt_reference=e["expt_reference"],
                                  traced_to=None),
                    determinations=dets, consensus=None, decision="insufficient_data", flags=flags, rationale="",

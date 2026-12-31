@@ -14,6 +14,8 @@ published comparisons. `README.md` is the user documentation. This file is for A
 - `expt_h` and `expt_s` come from their own source, and `expt_s` uses a 1 atm gas standard state. Don't recompute them from `expt`.
 - Compounds are identified by ID (`mobley_<number>`). Match on the ID, not the name or SMILES string,
   because both can be written in several ways.
+- The SMILES is authoritative for which compound an entry is. If a name disagrees with it, correct the name through
+  `curation/extractions/name_corrections.csv`, never the SMILES. A measurement counts only if it was made on the compound in the SMILES.
 
 ## What is here
 

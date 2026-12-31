@@ -8,6 +8,7 @@ Two sets of files are written:
   database.*         FreeSolv redux: only the molecules whose value rests on a measurement that was read
   database_unsafe.*  every molecule. Those in redux have the same values there; all others keep their v0.52 values and are marked
 Values come only from the records in curation/molecules; evidence_class in completeness.py decides who is in redux. Calculated values, structures, compound IDs and field names never change.
+A name that disagrees with its SMILES is corrected (curation/extractions/name_corrections.csv), here and in groups.txt and iupac_to_cid.*.
 expt_h and expt_s are left alone: they come from their own source, and expt_s uses a 1 atm gas standard state.
 Each run starts from the v0.52 values in curation/baseline, so running it again gives the same result.
 """
@@ -27,7 +28,7 @@ REPO = Path(__file__).resolve().parents[1]
 CUR = REPO / "curation"
 sys.path.insert(0, str(CUR / "tools"))
 from completeness import CLASSES, VALUE, evidence_class  # noqa: E402
-from freesolv_io import BASELINE_JSON, BASELINE_TXT, FIELDS  # noqa: E402
+from freesolv_io import BASELINE_JSON, BASELINE_TXT, FIELDS, corrected_names  # noqa: E402
 
 LOG, REPORT = CUR / "REVISIONS.jsonl", CUR / "REVISIONS.md"
 PLACEHOLDER = "Experimental uncertainty not presently available"
@@ -75,6 +76,21 @@ def text_line(line, new):
     return ";".join(parts)
 
 
+def rename(names, base):
+    """Correct the names in groups.txt and iupac_to_cid.*. The lookup keeps the old names too, so existing code still finds the compound."""
+    page = (REPO / "groups.txt").read_text()
+    lookup = json.loads((REPO / "iupac_to_cid.json").read_text())
+    for mid, r in names.items():
+        assert r["name_v0.52"] == base[mid]["iupac"], mid
+        page = page.replace(f"{mid}; \t {r['name_v0.52']} \t;", f"{mid}; \t {r['name']} \t;")
+        assert f"{mid}; \t {r['name']} \t;" in page, mid
+        lookup[r["name"]] = mid
+    (REPO / "groups.txt").write_text(page)
+    (REPO / "iupac_to_cid.json").write_text(json.dumps(lookup))
+    with open(REPO / "iupac_to_cid.pickle", "wb") as f:
+        pickle.dump(lookup, f, protocol=3)
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--apply", action="store_true")
@@ -113,6 +129,13 @@ def main():
             e.update({k: base[mid][k] for k in CHANGED})
             if mid in changes:
                 e.update(changes[mid][0])
+    names = corrected_names()
+    said = {m: f"Name corrected from {r['name_v0.52']} to agree with the SMILES." for m, r in names.items()}
+    for data in (db, full, primary):
+        for mid, r in names.items():
+            data[mid]["iupac"] = r["name"]
+            data[mid]["notes"] = list(data[mid]["notes"]) + [said[mid]]
+    rename(names, base)
     for data in (db, full):
         for mid, e in data.items():
             e["evidence_class"] = left_out[mid][0] if mid in left_out else "supported"
@@ -136,6 +159,14 @@ def main():
         else:
             every.append(text_line(line, changes[mid][0]) if mid in changes else line)
             safe.append(every[-1])
+        if mid in names:
+            parts = every[-1].split(";")
+            parts[FIELDS.index("iupac")] = " " + names[mid]["name"]
+            parts[-1] = parts[-1].rstrip() + "  " + plain(said[mid]) + "  "
+            assert len(parts) == len(FIELDS)
+            if mid not in left_out:
+                safe[-1] = ";".join(parts)
+            every[-1] = ";".join(parts)
     assert len(every) == len(base) and len(safe) == len(base) - len(left_out)
     top = [f"#FreeSolv redux, a re-curation of v0.52 in progress: the {len(safe)} of {len(base)} compounds whose experimental value rests on a measurement that was read.",
            "#All compounds, including the unverified ones, are in database_unsafe.txt. See README.md."]
@@ -155,7 +186,8 @@ def main():
 
     # log: one entry each time what is written for a molecule changes
     log = [json.loads(x) for x in LOG.read_text().splitlines()] if LOG.exists() else []
-    last = {e["mobley_id"]: e for e in log}
+    last = {e["mobley_id"]: e for e in log if "field" not in e}
+    renamed = {(e["mobley_id"], e["new"]) for e in log if e.get("field") == "iupac"}
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     state = lambda e: {k: e[k] for k in ("expt", "d_expt", "expt_reference")}  # noqa: E731
     for mid in base:
@@ -164,13 +196,17 @@ def main():
         if new != old:
             kind, rec = left_out[mid] if mid in left_out else ("supported", changes[mid][2] if mid in changes else None)
             text = CLASSES[kind] + " The compound is only in the unsafe database, with its v0.52 value." if mid in left_out else rec["rationale"] if rec else "The v0.52 value and uncertainty are supported."
-            log.append(dict(time_utc=now, mobley_id=mid, iupac=base[mid]["iupac"], old=old, new=new, evidence_class=kind,
+            log.append(dict(time_utc=now, mobley_id=mid, iupac=names[mid]["name"] if mid in names else base[mid]["iupac"], old=old, new=new, evidence_class=kind,
                             decision="left out of FreeSolv redux" if mid in left_out else rec["decision"] if rec else "confirmed", rationale=text,
                             citations=[src[k]["citation"] for k in dict.fromkeys(d["source"] for d in rec["determinations"] if d["used"])] if rec else []))
+    for mid, r in names.items():
+        if (mid, r["name"]) not in renamed:
+            log.append(dict(time_utc=now, mobley_id=mid, iupac=r["name"], field="iupac", old=r["name_v0.52"], new=r["name"], decision="name corrected",
+                            rationale=r["reason"] + " The SMILES is authoritative for the identity of an entry.", citations=[]))
     LOG.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in log))
     out = ["# Revisions to the experimental values", "", "Changes to `database.*` (FreeSolv redux). Generated by `scripts/update_experimental.py` from `REVISIONS.jsonl`. Values in kcal/mol, times in UTC. \"Not in redux\" means that the compound is only in `database_unsafe.*`, with its v0.52 value; before 2026-12-31 this was called \"withdrawn\".", "",
            "| Time | Compound | ID | Old | New | Rationale |", "|---|---|---|---|---|---|"]
-    val = lambda x: "not in redux" if x["expt"] is None else f"{x['expt']:.2f} ± {x['d_expt']:.2f}"  # noqa: E731
+    val = lambda x: f"name: {x}" if isinstance(x, str) else "not in redux" if x["expt"] is None else f"{x['expt']:.2f} ± {x['d_expt']:.2f}"  # noqa: E731
     for e in reversed(log):
         o, n = e["old"], e["new"]
         text = e["rationale"].replace("|", "/").replace("\n", " ")

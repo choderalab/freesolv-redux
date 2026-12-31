@@ -211,14 +211,17 @@ determinations:
     T_K: 298.15
   dg: -9.901
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement
+    was read. Its number may come from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
+  exclusion: superseded
 - id: d9
   source: mackay1981critical
   via: sander2023compilation
@@ -246,24 +249,22 @@ determinations:
     date: '2026-12-31'
   exclusion: superseded
 consensus:
-  value: -9.511
-  sigma: 0.728
-  method: random_effects_hk
-  birge_ratio: 1.366
-  tau: 0.367
+  value: -9.139
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - A
-  - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_value
 flags: []
-rationale: 'FreeSolv lists -8.15 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Fendinger
-  1990). They range from -9.90 to -9.14 kcal/mol. The combined value is -9.51 ± 0.73 kcal/mol. FreeSolv''s value
-  is kept until more of the original papers are read, because the measurements disagree too much (combined uncertainty
-  above 0.6 kcal/mol). Papers to read next: Sanders 1983.'
+rationale: FreeSolv lists -8.15 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Fendinger
+  1990). The combined value is -9.14 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -354,17 +355,23 @@ explanation:
   genealogy_summary: Guthrie 2009 put this number together from 5 other sources. Measurements are reported by Bowman
     1983a, Kim 1984 and Fendinger 1990. Suntio 1988 and Wauchope 1992 are reviews or collections of data, not measurements.
     The listed uncertainty, 0.21, is a stated value.
-  assessment_heading: Why it is not in FreeSolv redux
+  cause: Average dominated by reviews, not measurements
+  cause_confidence: likely
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Average dominated by reviews, not measurements
+    confidence: likely
+    text: FreeSolv's −8.15 is Guthrie 2009’s average of five sources, weighted by their stated errors. Two of them,
+      Suntio 1988 at −8.14 and Wauchope 1992 at −8.15, are critical reviews that combine selected solubilities and
+      vapor pressures, partly at 20 °C, not measurements. The only direct air-water measurement in the average,
+      Fendinger 1990, gave −9.15, a full 1.0 kcal/mol more negative, but the average ended at the value of the reviews.
+      Guthrie also used a measured solubility and a measured vapor pressure, in two papers that we have not read,
+      so we cannot rule out that they support −8.15.
+  - kind: The measurement disagrees with it
     confidence: shown
-    text: The trail leads to Bowman 1983a and Kim 1984, which we looked for and could not obtain. That says nothing
-      against the value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52
-      value. The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: 'FreeSolv''s value is kept until more of the original papers are read, because the measurements disagree
-      too much (combined uncertainty above 0.6 kcal/mol). Papers to read next: Sanders 1983.'
+    text: 'The measurement we use is more negative than FreeSolv''s −8.15, and the combined value differs by 0.99
+      kcal/mol. Method: Fendinger 1990, wetted-wall column. Its method is not rated good, so the new value remains
+      provisional.'
   measurements:
   - id: d1
     year: 2017
@@ -393,7 +400,7 @@ explanation:
   - id: d2
     year: 1990
     trust: limited
-    weight: 0.512
+    weight: 1.0
     appraisal: 'A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs.
       Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated
       inconsistently (23 or 25 °C). For this compound: Relative uncertainty about 60%.'
@@ -418,9 +425,9 @@ explanation:
   - id: d8
     year: 1983
     trust: not assessed
-    weight: 0.488
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    weight: null
+    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
+      to one in the paper, so the method behind it is unchecked.
   - id: d9
     year: 1981
     trust: not assessed
@@ -428,17 +435,14 @@ explanation:
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fendinger 1990 (51%) and Sanders 1983 (49%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.37 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −9.51 ± 0.73 kcal/mol. A further 0.20 was added for an error shared by the measurements
+    text: 'One measurement was usable, so its value is taken directly: −9.14 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 was added for an error shared by the measurements
       (shared vapor pressures and solubilities). Read but set aside: Chao 2017 (−6.21, a known problem with the
-      measurement); Watanabe 1993 (−12.55, an unresolved question). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+      measurement); Watanabe 1993 (−12.55, an unresolved question). We rate this result provisional, because it
+      rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -9.901
+    - -9.139
     - -9.139
   references:
     Bowman 1983a: bowman1983determination
@@ -447,12 +451,10 @@ explanation:
     Guthrie 2009: guthrie2009blind
     Kim 1984: kim1984evaluation
     Sander 2023: sander2023compilation
-    Sanders 1983: sanders1983chamber
     Suntio 1988: suntio1988critical
     Watanabe 1993: watanabe1993relationship
     Wauchope 1992: wauchope1992pesticide
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -461,5 +463,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: the measurements disagree too much (combined uncertainty above 0.6
-  kcal/mol).'

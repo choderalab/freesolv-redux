@@ -9,6 +9,14 @@ Transfer free energy of the neutral molecule drawn in the SMILES, from gas to wa
 1 M ideal gas and 1 M ideal dilute solution. A pressure of 1 atm is the condition of the measurement, not the standard
 state of the gas; using a 1 atm gas standard state would shift every value by 1.89 kcal/mol.
 
+**The SMILES says which compound an entry is.** The calculations were run on that structure. If a name disagrees with the SMILES, the name
+is corrected, and a measurement counts only if it was made on the compound in the SMILES. We compared all 642 names with the structures
+using the OPSIN name parser. It could read 610 of them; for the other 32, mostly common names of pesticides
+and drugs, an AI agent compared the formula and the connections between atoms with the known structure, but not the stereochemistry.
+Four names were corrected: two described another form of the compound (an ion for dinoseb, another tautomer for propanil), and two had a
+typing error. They are in `extractions/name_corrections.csv`. Another 32 names leave out stereochemistry that the SMILES gives; they do not
+contradict it and were left alone.
+
 ## Where the evidence is
 
 | File | Content |

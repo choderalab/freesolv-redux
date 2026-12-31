@@ -4,9 +4,10 @@ import pickle
 
 import yaml
 
-from freesolv_io import BASELINE_JSON, FIELDS, REPO
+from freesolv_io import BASELINE_JSON, FIELDS, REPO, corrected_names
 
 BASE = json.loads(BASELINE_JSON.read_text())
+NAMES = corrected_names()
 KEYS = ("expt", "d_expt", "expt_reference")
 
 
@@ -34,5 +35,17 @@ def test_two_sets():
         if m not in redux[0]:
             assert all(every[0][m][k] == every[1][m][k] == b[k] for k in KEYS)
             assert every[2][m]["notes"].startswith("UNVERIFIED") and every[0][m]["notes"][0].startswith("UNVERIFIED")
-        assert all(every[0][m][k] == b[k] for k in b if k not in KEYS + ("notes",))
+        assert all(every[0][m][k] == b[k] for k in b if k not in KEYS + ("notes", "iupac"))
+        assert every[0][m]["iupac"] == every[1][m]["iupac"] == (NAMES[m]["name"] if m in NAMES else b["iupac"])
         assert float(every[2][m]["expt"]) == round(every[0][m]["expt"], 2)
+
+
+def test_corrected_names():
+    lookup = json.loads((REPO / "iupac_to_cid.json").read_text())
+    with open(REPO / "iupac_to_cid.pickle", "rb") as f:
+        assert pickle.load(f) == lookup
+    groups = (REPO / "groups.txt").read_text()
+    table = (REPO / "database_unsafe.txt").read_text()
+    for m, r in NAMES.items():
+        assert BASE[m]["iupac"] == r["name_v0.52"] != r["name"] and lookup[r["name"]] == lookup[r["name_v0.52"]] == m
+        assert f"{m}; \t {r['name']} \t;" in groups and f"{m}; {BASE[m]['smiles']}; {r['name']};" in table
