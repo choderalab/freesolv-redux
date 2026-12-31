@@ -10,6 +10,35 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: natarajan1972olefins
+  via: null
+  location: Table I, p. 328; vapor pressure from the NIST WebBook fit to Scott 1949
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.00461 +/- 0.0002 M at 25 C in 0.001 M nitric acid; vapor pressure 62.14 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 62.14
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.00461
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.043
+  dg: 1.003
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Solubility of 2-methyl-2-butene by bromine titration of the water layer. The 0.001
+    M acid does not change it measurably. The authors judged by eye that no droplets were left. The vapor pressure
+    was measured from 3 to 71 C, so 25 C lies inside the range.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/natarajan1972olefins.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,16 +52,18 @@ determinations:
     T_K: 298.15
   dg: 1.313
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
+    a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -46,15 +77,18 @@ determinations:
     T_K: 298.15
   dg: 1.005
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-- id: d3
+  exclusion: superseded
+- id: d4
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -69,35 +103,32 @@ determinations:
   dg: 1.313
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it. Same number as another entry, so taken to be the same data.
-  duplicate_of: d1
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement
+    was read. Its number may come from that same measurement.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
-  exclusion: duplicate
+  exclusion: superseded
 consensus:
-  value: 1.159
-  sigma: 0.561
-  method: random_effects_hk
-  birge_ratio: 0.54
-  tau: 0.0
+  value: 1.003
+  sigma: 0.43
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists 1.31 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values
-  were used, none of them read in the original paper. They range from 1.00 to 1.31 kcal/mol. The combined value
-  is 1.16 ± 0.56 kcal/mol. FreeSolv v0.52's value is kept until an original paper is read. The unread values come
-  only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Mackay 2006), which repeat or
-  derive numbers from other work, so the original measurements have to be identified first. The values found so
-  far agree with FreeSolv v0.52 within 0.2 kcal/mol.
+rationale: FreeSolv v0.52 lists 1.31 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
+  was used, 1 of them read in the original paper (Natarajan 1972). The combined value is 1.00 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -260,57 +291,60 @@ explanation:
     status: not_found
     note: 'Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we
       looked for Dreisbach 1959 and Jordan 1954 and could not get them.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Duchowicz 2020, Mackay 2006), which repeat or derive numbers
-      from other work, so the original measurements have to be identified first. The values found so far agree with
-      FreeSolv v0.52 within 0.2 kcal/mol. The compound is therefore only in the unsafe database, with its v0.52
-      value.
+    text: 'The combined evidence, 1.00 ± 0.43 kcal/mol, is 0.31 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value.'
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d2
+  - id: d3
     year: 2006
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d4
     year: 1975
     trust: not assessed
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
+  - id: d1
+    year: 1972
+    trust: limited
+    weight: 1.0
+    appraisal: 'The solubilities of ten olefins were measured by shaking them with dilute acid at a controlled temperature
+      and titrating the dissolved olefin with bromine, with at least four determinations each (pp. 328-329). The
+      compounds were pure. Two things are weak: nobody checked for fine droplets except by eye, which would make
+      the solubility of the least soluble olefins too high, and evaporation from the water layer is not discussed.
+      A vapor pressure from another work is needed for each value.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Mackay 2006 (50%). They agree
-      within their uncertainties. Result: 1.16 ± 0.56 kcal/mol. A further 0.20 kcal/mol was added for an error shared
-      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: 1.00 ± 0.43 kcal/mol. A further 0.20 kcal/mol
+      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
+      result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - 1.005
-    - 1.313
+    - 1.003
+    - 1.003
   references:
     Bordner 2002: bordner2002accurate
     Dreisbach 1959: dreisbach1959physical
-    Duchowicz 2020: duchowicz2020henry
     Eberz 1937: lucas1937isobutene
     Hine 1975: hine1975structural
     Irmann 1965: irmann1965einfache
     Jordan 1954: jordan1954vapor
-    Mackay 2006: mackay2006handbook
+    Natarajan 1972: natarajan1972olefins
     Sander 2023: sander2023compilation
     Stull 1947: stull1947vapor
-  evidence_class: compiled_only
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -319,3 +353,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'

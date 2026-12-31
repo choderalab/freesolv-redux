@@ -10,6 +10,34 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: natarajan1972olefins
+  via: null
+  location: Table I, p. 328; vapor pressure from Table 6, p. 410 of Forziati 1950
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.000281 +/- 1.2e-05 M at 25 C in 0.001 M nitric acid; vapor pressure 56.33 mmHg at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 56.33
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 0.000281
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.043
+  dg: 1.409
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Solubility of 1-heptene by bromine titration of the water layer. The 0.001 M acid does
+    not change it measurably. The authors judged by eye that no droplets were left.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/natarajan1972olefins.csv.
+- id: d2
   source: tewari1982aqueous
   via: null
   location: Table II, p. 452; vapor pressure from Table 6, p. 410 of Forziati 1950
@@ -37,122 +65,22 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-31'
     note: See extractions/tewari1982aqueous.csv.
-- id: d2
-  source: duchowicz2020henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.3E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.3e-05
-    T_K: 298.15
-  dg: 1.697
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
-    a paper with a measurement was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
-- id: d3
-  source: hsdb2015substances
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.3E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.3e-05
-    T_K: 298.15
-  dg: 1.697
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
-- id: d4
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.5E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.5e-05
-    T_K: 298.15
-  dg: 1.648
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
-- id: d5
-  source: mackay1993illustrated
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 2.5E-05 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 2.5e-05
-    T_K: 298.15
-  dg: 1.648
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: superseded
 consensus:
-  value: 1.656
-  sigma: 0.406
-  method: single
-  birge_ratio: null
-  tau: null
+  value: 1.542
+  sigma: 0.476
+  method: random_effects_hk
+  birge_ratio: 0.475
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 1
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists 1.66 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
-  was used, 1 of them read in the original paper (Tewari 1982). The combined value is 1.66 ± 0.41 kcal/mol.
+rationale: FreeSolv v0.52 lists 1.66 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values
+  were used, 2 of them read in the original paper (Natarajan 1972, Tewari 1982). They range from 1.41 to 1.66 kcal/mol.
+  The combined value is 1.54 ± 0.48 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -219,63 +147,48 @@ explanation:
     note: 'Not obtainable so far: we looked for Abraham 1984 and Abraham 1988b and could not get them.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv v0.52
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, 1.66 ± 0.41 kcal/mol, equals FreeSolv v0.52's value, so it is kept and only its
-      uncertainty changes. Tewari 1982 may be the original source of FreeSolv v0.52's value, so it is not independent
-      support.
+    text: 'The combined evidence, 1.54 ± 0.48 kcal/mol, is 0.12 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value. Tewari 1982 may be the original source of FreeSolv v0.52''s value, so it is not independent support.'
   measurements:
   - id: d2
-    year: 2020
-    trust: not assessed
-    weight: null
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
-  - id: d3
-    year: 2015
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d4
-    year: 2006
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
-    year: 1993
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d1
     year: 1982
     trust: good
-    weight: 1.0
+    weight: 0.537
     appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
       so the 1% precision is not the accuracy.
+  - id: d1
+    year: 1972
+    trust: limited
+    weight: 0.463
+    appraisal: 'The solubilities of ten olefins were measured by shaking them with dilute acid at a controlled temperature
+      and titrating the dissolved olefin with bromine, with at least four determinations each (pp. 328-329). The
+      compounds were pure. Two things are weak: nobody checked for fine droplets except by eye, which would make
+      the solubility of the least soluble olefins too high, and evaporation from the water layer is not discussed.
+      A vapor pressure from another work is needed for each value.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: 1.66 ± 0.41 kcal/mol. A further 0.20 kcal/mol
-      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
-      result provisional, because it rests on a single paper.'
-    robustness: provisional
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Tewari 1982 (54%) and Natarajan 1972 (46%). They agree
+      within their uncertainties. Result: 1.54 ± 0.48 kcal/mol. We rate this result moderate, because 1 of the 2
+      papers used is rated good or better, and leaving out one paper moves the value by up to 0.13 kcal/mol.'
+    robustness: moderate
     leave_one_out:
-    - 1.656
+    - 1.409
     - 1.656
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
+    Natarajan 1972: natarajan1972olefins
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Tewari 1982: tewari1982aqueous
   evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'

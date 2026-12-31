@@ -286,6 +286,34 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
 - id: d11
+  source: tewari1982aqueous
+  via: null
+  location: Table VI, p. 453; vapor pressure from ThermoML (10.1021/je060184i)
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.2 M at 25 C; vapor pressure 4.5141 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 4.5141
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.2
+    S_units: M
+    S_T_K: 298.15
+  dg: -2.784
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured with a generator column at 25 C and is the mean of at least
+    three measurements. The vapor pressure comes from NIST data; we have not read those papers.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/tewari1982aqueous.csv.
+- id: d12
   source: welke1998sorption
   via: null
   location: Table 1, p. 1101
@@ -313,23 +341,23 @@ consensus:
   value: -2.785
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.425
+  birge_ratio: 0.405
   tau: 0.0
   method_split:
     direct_partition: -2.824
-    vp_solubility: -2.834
+    vp_solubility: -2.817
   floors_applied:
   - consensus_floor
   tiers:
   - A
   - B
-  n: 11
+  n: 12
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -2.79 kcal/mol with a placeholder uncertainty. 11 measurements were used, 11 of
+rationale: FreeSolv v0.52 lists -2.79 kcal/mol with a placeholder uncertainty. 12 measurements were used, 12 of
   them read in the original paper (Atik 2004, Butler 1935b, Fenclova 2014, Kaneko 1994, Kieckbusch 1979, NIST ThermoML
-  2020, Richon 1985, van Ruth 2001, van Ruth 2002a, van Ruth 2002b, Welke 1998). They range from -3.17 to -2.67
-  kcal/mol. The combined value is -2.79 ± 0.08 kcal/mol.
+  2020, Richon 1985, van Ruth 2001, van Ruth 2002a, van Ruth 2002b, Tewari 1982, Welke 1998). They range from -3.17
+  to -2.67 kcal/mol. The combined value is -2.79 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -415,8 +443,8 @@ explanation:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
     text: The combined evidence, −2.79 ± 0.08 kcal/mol, equals FreeSolv v0.52's value, so it is kept and only its
-      uncertainty changes. Kieckbusch 1979 may be the original source of FreeSolv v0.52's value, so it is not independent
-      support.
+      uncertainty changes. Kieckbusch 1979 and Tewari 1982 may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
   measurements:
   - id: d6
     year: 2020
@@ -426,13 +454,13 @@ explanation:
   - id: d3
     year: 2014
     trust: not assessed
-    weight: 0.056
+    weight: 0.055
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d1
     year: 2004
     trust: high
-    weight: 0.281
+    weight: 0.275
     appraisal: A well established absolute method. The gas flow is the main source of error. The lowest temperature
       was 30 °C (36 °C for benzene and toluene), so the 25 °C value is a short extrapolation, combined here with
       separately published vapor pressures.
@@ -448,23 +476,23 @@ explanation:
   - id: d9
     year: 2002
     trust: limited
-    weight: 0.024
+    weight: 0.023
     appraisal: The compounds were mixed together and shaken for only 6 minutes. The values must be corrected from
       37 °C.
   - id: d8
     year: 2001
     trust: limited
-    weight: 0.024
+    weight: 0.023
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
       Equilibration was only 6 min, justified by preliminary tests that are not shown. Purity and losses are not
       discussed. The measurement was made at 37 C only, so it gives no 25 C value without a temperature coefficient
       from elsewhere.
-  - id: d11
+  - id: d12
     year: 1998
     trust: limited
-    weight: 0.063
+    weight: 0.061
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -474,7 +502,7 @@ explanation:
   - id: d4
     year: 1994
     trust: good
-    weight: 0.225
+    weight: 0.22
     appraisal: Water and air from the same sealed vial were injected into one gas chromatograph, so the partition
       coefficient is a simple ratio that needs no standards. Compounds were over 99% pure, each was measured five
       times, and methanol gave the same result at three concentrations and three liquid volumes. All values are
@@ -483,7 +511,7 @@ explanation:
   - id: d7
     year: 1985
     trust: high
-    weight: 0.063
+    weight: 0.061
     appraisal: 'Helium was bubbled through a very dilute solution and the Henry constant followed from the decay
       of the solute signal, an absolute method. Temperature was held to 0.01 K, and changing the gas flow threefold
       moved the acetone result by less than 1%, which shows the bubbles were saturated. For the other compounds
@@ -491,10 +519,16 @@ explanation:
       compound: Table I gives the same vapor pressure, 28.57 mmHg, for propyl acetate and 1-propanol at 303.15 K
       (p1162), which looks like a copying error. The Henry constant should not depend on it if both steps used the
       same number, but the paper does not show this.'
+  - id: d11
+    year: 1982
+    trust: good
+    weight: 0.022
+    appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
+      so the 1% precision is not the accuracy.
   - id: d5
     year: 1979
     trust: good
-    weight: 0.225
+    weight: 0.22
     appraisal: 'A careful direct measurement: both phases analysed on one detector, close temperature control, sorption
       errors identified and removed, and at least four cells per compound. Purity and pH are not stated, the volume
       calibration was checked with one compound only, and errors are ranges.'
@@ -509,12 +543,12 @@ explanation:
       ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
-    text: 'We combined 11 measurements from 11 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 12 measurements from 12 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Atik 2004 (28%), Kaneko 1994 (22%) and Kieckbusch
       1979 (22%). They agree within their uncertainties. Result: −2.79 ± 0.08 kcal/mol. The uncertainty was raised
       to our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. We rate this
-      result strong, because 4 of the 11 papers used are rated good or better, and no single paper moves the value
+      result strong, because 5 of the 12 papers used are rated good or better, and no single paper moves the value
       by as much as 0.01 kcal/mol.'
     robustness: strong
     leave_one_out:
@@ -535,6 +569,7 @@ explanation:
     Richon 1985: richon1985infinite
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Tewari 1982: tewari1982aqueous
     Welke 1998: welke1998sorption
     van Ruth 2001: ruth2001interactions
     van Ruth 2002a: ruth2002influence

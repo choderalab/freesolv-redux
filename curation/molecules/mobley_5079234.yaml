@@ -134,23 +134,54 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/shunthirasingham2013large.csv.
+- id: d6
+  source: tewari1982aqueous
+  via: null
+  location: Table VII, p. 453; vapor pressure from ThermoML (10.1021/je049600u, 10.1021/je049561m)
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.0113 M at 25 C; vapor pressure 0.029, 0.0327 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 0.029
+    - 0.0327
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.0113
+    S_units: M
+    S_T_K: 298.15
+  dg: -4.037
+  sigma: 0.354
+  used: true
+  reason: Read in the paper. The solubility was measured with a generator column at 25 C and is the mean of at least
+    three measurements. The vapor pressure comes from NIST data; we have not read those papers.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/tewari1982aqueous.csv.
 consensus:
-  value: -4.115
-  sigma: 0.102
+  value: -4.111
+  sigma: 0.094
   method: random_effects_hk
-  birge_ratio: 0.818
+  birge_ratio: 0.716
   tau: 0.0
-  method_split: null
+  method_split:
+    direct_partition: -4.218
+    vp_solubility: -4.14
   floors_applied: []
   tiers:
   - A
   - B
-  n: 4
+  n: 5
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -4.21 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them
-  read in the original paper (Altschuh 1999, Butler 1935a, Lei 2007, Shunthirasingham 2013). They range from -4.54
-  to -4.03 kcal/mol. The combined value is -4.12 ± 0.10 kcal/mol.
+rationale: FreeSolv v0.52 lists -4.21 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them
+  read in the original paper (Altschuh 1999, Butler 1935a, Lei 2007, Shunthirasingham 2013, Tewari 1982). They range
+  from -4.54 to -4.03 kcal/mol. The combined value is -4.11 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -235,25 +266,25 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −4.12 ± 0.10 kcal/mol, is 0.09 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −4.11 ± 0.09 kcal/mol, is 0.10 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes.
   measurements:
   - id: d5
     year: 2013
     trust: high
-    weight: 0.722
+    weight: 0.684
     appraisal: Measured at 25 °C itself. The large bubbles remove an error that made earlier stripping results for
       long alcohols too high.
   - id: d3
     year: 2007
     trust: good
-    weight: 0.162
+    weight: 0.154
     appraisal: Agrees with the best earlier work on the shorter alcohols. The values at 25 °C come from a 25 °C
       extrapolation, and the stated errors are large.
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.066
+    weight: 0.062
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -270,10 +301,16 @@ explanation:
       (p28-29). Equilibrium between bubbles and water rests on an earlier paper, losses are not discussed, and purity
       is given only as the highest available (p27). A 1 C error in temperature alone would shift the result by several
       percent. The authors report less accuracy below 10 Pa m3/mol (p29).
+  - id: d6
+    year: 1982
+    trust: good
+    weight: 0.053
+    appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
+      so the 1% precision is not the accuracy.
   - id: d2
     year: 1935
     trust: limited
-    weight: 0.05
+    weight: 0.047
     appraisal: Partial pressures of the lower alcohols over dilute solutions (mole fraction about 1e-3) were measured
       at 25 C by bubbling air through the solution and analyzing the condensed vapor (p282-283). The alcohols were
       carefully distilled and characterized by boiling range, density and refractive index (p282). At least two
@@ -282,16 +319,16 @@ explanation:
       pressures were extrapolated to 25 C (p282-283). The water, losses and a check on a known substance are not
       described.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Shunthirasingham 2013 (72%), Lei 2007 (16%) and Altschuh
-      1999 (7%). They agree within their uncertainties. Result: −4.12 ± 0.10 kcal/mol. Read but set aside: Shiu
-      1997a (−3.61 kcal/mol, a known problem with the measurement). We rate this result strong, because 2 of the
-      4 papers used are rated good or better, and no single paper moves the value by more than 0.07 kcal/mol.'
+      have not read, counts for less. The largest weights are Shunthirasingham 2013 (68%), Lei 2007 (15%) and Altschuh
+      1999 (6%). They agree within their uncertainties. Result: −4.11 ± 0.09 kcal/mol. Read but set aside: Shiu
+      1997a (−3.61 kcal/mol, a known problem with the measurement). We rate this result strong, because 3 of the
+      5 papers used are rated good or better, and no single paper moves the value by more than 0.05 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - -4.186
-    - -4.085
+    - -4.161
+    - -4.083
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -303,6 +340,7 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Shiu 1997a: shiu1997henry
     Shunthirasingham 2013: shunthirasingham2013large
+    Tewari 1982: tewari1982aqueous
   evidence_class: supported
 open_questions: []
 provenance:

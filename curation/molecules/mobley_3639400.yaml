@@ -57,6 +57,44 @@ determinations:
     date: '2026-12-28'
     note: See extractions/li1993stripping.csv.
 - id: d3
+  source: tewari1982aqueous
+  via: null
+  location: Table III, p. 452; vapor pressure from ThermoML (10.1016/j.fluid.2012.10.015, 10.1016/j.jct.2009.04.005,
+    10.1016/j.jct.2003.09.009, 10.1016/j.fluid.2011.06.001, 10.1016/j.fluid.2015.09.031, 10.1016/j.jct.2007.03.008,
+    10.1016/j.jct.2009.04.006, 10.1016/j.jct.2012.02.039)
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.00943 M at 25 C; vapor pressure 13.636, 13.515, 13.53, 13.5042, 13.5042, 13.7291, 13.636,
+    13.5042 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 13.636
+    - 13.515
+    - 13.53
+    - 13.5042
+    - 13.5042
+    - 13.7291
+    - 13.636
+    - 13.5042
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.00943
+    S_units: M
+    S_T_K: 298.15
+  dg: -0.322
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured with a generator column at 25 C and is the mean of at least
+    three measurements. The vapor pressure comes from NIST data; we have not read those papers.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/tewari1982aqueous.csv.
+- id: d4
   source: dohnal1999exponential
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -73,7 +111,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Sander''s
-    web page; corrected with the median of 2 listed temperature slopes (4000 K). Kept as a cross-check only: 2 papers
+    web page; corrected with the median of 2 listed temperature slopes (4000 K). Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -82,7 +120,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2026-12-31'
   exclusion: pending
-- id: d4
+- id: d5
   source: sato1979structure
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -99,7 +137,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 310 K according to Sander''s
-    web page; corrected with the median of 2 listed temperature slopes (4000 K). Kept as a cross-check only: 2 papers
+    web page; corrected with the median of 2 listed temperature slopes (4000 K). Kept as a cross-check only: 3 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -109,21 +147,22 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -0.193
-  sigma: 0.2
+  value: -0.204
+  sigma: 0.137
   method: random_effects_hk
-  birge_ratio: 0.28
+  birge_ratio: 0.316
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  - B
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -0.16 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
-  read in the original paper (Leighton 1981, Li 1993b). They range from -0.23 to -0.16 kcal/mol. The combined value
-  is -0.19 ± 0.20 kcal/mol.
+rationale: FreeSolv v0.52 lists -0.16 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them
+  read in the original paper (Leighton 1981, Li 1993b, Tewari 1982). They range from -0.32 to -0.16 kcal/mol. The
+  combined value is -0.20 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -284,10 +323,10 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −0.19 ± 0.20 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −0.20 ± 0.14 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes.
   measurements:
-  - id: d3
+  - id: d4
     year: 1999
     trust: not assessed
     weight: null
@@ -296,39 +335,45 @@ explanation:
   - id: d2
     year: 1993
     trust: high
-    weight: 0.526
+    weight: 0.481
     appraisal: Helium saturated with water was bubbled through a dilute solution at 25 +/- 0.02 C, and the fall
       in the gas chromatographic signal with time gave the volatility (p3214-3215). Equilibrium was shown by constant
       results for benzene at flow rates below 11 mL/min, with 0.2% scatter (p3216). Every solute was measured relative
       to benzene, whose value the authors determined themselves (p3216). Repeat scatter for the other solutes is
       not given, and purity is described only as the highest available (p3215). The method becomes unreliable for
       very volatile solutes, at gas-to-water coefficients below about 0.3 to 0.46 (p3217-3218).
+  - id: d3
+    year: 1982
+    trust: good
+    weight: 0.087
+    appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
+      so the 1% precision is not the accuracy.
   - id: d1
     year: 1981
     trust: good
-    weight: 0.474
+    weight: 0.433
     appraisal: Air was bubbled through a stirred solution (about 5 uL of solute in 2.3 L of distilled water), and
       the amounts in measured volumes of air and water were compared on the same gas chromatograph (p382-383). The
       bath held within 0.25 C, though the authors allow 0.5 C for the thermometer (p382-383). Overall errors are
       2 to 15% depending on the compound (p383-384). Data span about 1 to 27 C, so 25 C lies inside the range but
       near its end. Purity is not stated. The authors warn that ratios above about 1500 may be low at the higher
       temperatures because the bubbles do not reach equilibrium (p384).
-  - id: d4
+  - id: d5
     year: 1979
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Li 1993b (53%) and Leighton 1981 (47%). They agree
-      within their uncertainties. Result: −0.19 ± 0.20 kcal/mol. We rate this result strong, because 2 of the 2
-      papers used are rated good or better, and no single paper moves the value by more than 0.03 kcal/mol.'
+      have not read, counts for less. The largest weights are Li 1993b (48%), Leighton 1981 (43%) and Tewari 1982
+      (9%). They agree within their uncertainties. Result: −0.20 ± 0.14 kcal/mol. We rate this result strong, because
+      3 of the 3 papers used are rated good or better, and no single paper moves the value by more than 0.04 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - -0.225
-    - -0.164
+    - -0.241
+    - -0.188
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
@@ -342,6 +387,7 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Stull 1947: stull1947vapor
+    Tewari 1982: tewari1982aqueous
   evidence_class: supported
 open_questions: []
 provenance:

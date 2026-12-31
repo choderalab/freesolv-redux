@@ -71,23 +71,51 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/sobotka1931sparingly.csv.
+- id: d3
+  source: tewari1982aqueous
+  via: null
+  location: Table VI, p. 453; vapor pressure from NIST WebBook Antoine fit (Pol&aacute;k and Mertl)
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.148 M at 25 C; vapor pressure 4.967 kPa at 25 C
+  inputs:
+    kind: vp_solubility
+    P:
+    - 4.967
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.148
+    S_units: M
+    S_T_K: 298.15
+  dg: -2.549
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured with a generator column at 25 C and is the mean of at least
+    three measurements. The vapor pressure comes from NIST data; we have not read those papers.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/tewari1982aqueous.csv.
 consensus:
-  value: -2.711
-  sigma: 0.355
+  value: -2.674
+  sigma: 0.224
   method: random_effects_hk
-  birge_ratio: 0.286
+  birge_ratio: 0.349
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -2.68 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
-  read in the original paper (Fenclova 2014, Sobotka 1931). They range from -2.74 to -2.62 kcal/mol. The combined
-  value is -2.71 ± 0.35 kcal/mol.
+rationale: FreeSolv v0.52 lists -2.68 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them
+  read in the original paper (Fenclova 2014, Sobotka 1931, Tewari 1982). They range from -2.74 to -2.55 kcal/mol.
+  The combined value is -2.67 ± 0.22 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -172,34 +200,41 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −2.71 ± 0.35 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −2.67 ± 0.22 kcal/mol, is 0.01 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes.
   measurements:
   - id: d1
     year: 2014
     trust: not assessed
-    weight: 0.747
+    weight: 0.575
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
+  - id: d3
+    year: 1982
+    trust: good
+    weight: 0.23
+    appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
+      so the 1% precision is not the accuracy.
   - id: d2
     year: 1931
     trust: good
-    weight: 0.253
+    weight: 0.195
     appraisal: Ester was added drop by drop to water at 20 °C, with shaking after each drop, until a dye showed
       that a second liquid had formed. The esters were distilled repeatedly and checked by refractive index. The
       authors claim an accuracy of 0.01 mL per liter, which is ample for the esters used here, but give no replicates.
       The end point is judged by eye, some vapor can escape into the bottle, and the hydration free energy also
       needs a vapor pressure from other work.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fenclova 2014 (75%) and Sobotka 1931 (25%). They agree
-      within their uncertainties. Result: −2.71 ± 0.35 kcal/mol. We rate this result moderate, because 1 of the
-      2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.09 kcal/mol.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Fenclova 2014 (57%), Tewari 1982 (23%) and Sobotka
+      1931 (20%). They agree within their uncertainties. Result: −2.67 ± 0.22 kcal/mol. We rate this result strong,
+      because 2 of the 3 papers used are rated good or better, and no single paper moves the value by more than
+      0.09 kcal/mol.'
+    robustness: strong
     leave_one_out:
-    - -2.743
-    - -2.616
+    - -2.711
+    - -2.58
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -208,6 +243,7 @@ explanation:
     Fenclova 2014: fenclova2014temperature
     Rizzo 2006: rizzo2006estimation
     Sobotka 1931: sobotka1931sparingly
+    Tewari 1982: tewari1982aqueous
   evidence_class: supported
 open_questions: []
 provenance:
