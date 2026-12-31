@@ -125,6 +125,9 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
     errs.extend(f"{x}: name the paper as author and year, with an entry in sources.csv" for x in unresolved(rec))
     if rec["decision"] in PROPOSED and not rec["explanation"].get("cause"):
         errs.append("a proposed change needs an entry in extractions/freesolv_diagnosis.csv saying why and how FreeSolv went wrong")
+    from completeness import evidence_class
+    if (rec.get("explanation") or {}).get("evidence_class") != evidence_class(rec):
+        errs.append("explanation.evidence_class does not follow the rule in completeness.py; run explain.py")
     if rec["status"] == "complete":
         for r in rec.get("resolution_log") or []:
             if not r["resolution"].strip():

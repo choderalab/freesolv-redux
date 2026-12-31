@@ -681,7 +681,7 @@ def justify(rec: dict) -> dict:
 def explain(rec: dict, refs: dict | None = None) -> dict:
     """The explanation of one record, with what the end of its trail means (rule in completeness.py)."""
     new = _explain(rec, refs)
-    from completeness import TRIED, origin_class
+    from completeness import TRIED, evidence_class, origin_class
     kind = origin_class({**rec, "explanation": new})
     if kind:
         steps = [g for g in new["genealogy"] if g["kind"] != "freesolv" and g["link"] != "parallel"]
@@ -690,12 +690,16 @@ def explain(rec: dict, refs: dict | None = None) -> dict:
         new["references"].update({name(k): k for k in keys})
         new["origin_class"] = kind
         if kind == "no_measurement":
-            new["assessment_heading"] = "Why the value is withdrawn"
-            point = dict(kind="No measurement identified", confidence="shown", text=f"The trail was followed to its end, {who}. " + ("The number is an estimate there, not a measurement." if steps[-1]["dead_end"].startswith("Estimated") else "It does not say where the number was measured.") + " We know of no other measurement of this compound. The value is taken out of the database files and kept in withdrawn.txt. It can return if a measurement is found.")
+            new["assessment_heading"] = "Why it is not in FreeSolv redux"
+            point = dict(kind="No measurement identified", confidence="shown", text=f"The trail was followed to its end, {who}. " + ("The number is an estimate there, not a measurement." if steps[-1]["dead_end"].startswith("Estimated") else "It does not say where the number was measured.") + " We know of no other measurement of this compound. The compound is therefore only in the unsafe database, with its v0.52 value. It can move to FreeSolv redux if a measurement is found.")
             new["shortcomings"] = [point]
         else:
-            new["assessment_heading"] = "Why the value is kept, with low confidence"
-            new["shortcomings"].insert(0, dict(kind="Source known but not obtainable", confidence="shown", text=f"The trail leads to {who}, which we looked for and could not obtain. That is not a reason to drop the value, so FreeSolv's value is kept, with low confidence. The record will be reopened if the paper turns up."))
+            new["assessment_heading"] = "Why it is not in FreeSolv redux"
+            new["shortcomings"].insert(0, dict(kind="Source known but not obtained", confidence="shown", text=f"The trail leads to {who}, which we looked for and could not obtain. That says nothing against the value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value. The record will be reopened if the paper turns up."))
+    new["evidence_class"] = evidence_class({**rec, "explanation": new})
+    if new["evidence_class"] != "supported" and not kind:
+        new["assessment_heading"] = "Why it is not in FreeSolv redux"
+        new["shortcomings"][-1]["text"] += " The compound is therefore only in the unsafe database, with its v0.52 value."
     return new
 
 

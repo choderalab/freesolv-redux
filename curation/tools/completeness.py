@@ -28,7 +28,7 @@ def unread_origin(rec: dict) -> list[str]:
 
 def unread_evidence(rec: dict) -> list[str]:
     """Sources averaged for the new value whose paper was not read."""
-    return list(dict.fromkeys(d["source"] for d in rec["determinations"] if d["used"] and d["verification"].get("level") != "primary"))
+    return list(dict.fromkeys(d["source"] for d in rec["determinations"] if d["used"] and d["verification"].get("level") not in READ))
 
 
 def without_second_reading(rec: dict) -> list[str]:
@@ -41,8 +41,8 @@ def origin_class(rec: dict) -> str | None:
     """What the end of the trail means for an unsettled value. The same rule for every molecule.
 
     no_measurement: every work in the trail was read, the last one is an estimate or names no measurement, and no other
-    evidence is known. The value is withdrawn from the data files.
-    not_obtainable: the source is known, but was looked for and could not be obtained. The value is kept, with low confidence.
+    evidence is known.
+    not_obtainable: the source is known, but was looked for and could not be obtained.
     """
     if rec["decision"] not in ("pending_primary", "insufficient_data"):
         return None
@@ -56,11 +56,37 @@ def origin_class(rec: dict) -> str | None:
 
 
 def waiting_for(rec: dict) -> str | None:
-    """Why the record cannot be written to the data files yet, or None if it can."""
+    """Why the record is not settled yet, or None if it is. Papers behind FreeSolv's own number that were not read don't hold up a
+    new value that rests on measurements that were read; they stay on the list of papers sought."""
     if origin_class(rec):
         return None
     if rec["decision"] not in SETTLED:
         return "open"
-    if rec["decision"] in VALUE and (unread_origin(rec) or unread_evidence(rec)):
+    if rec["decision"] in VALUE and unread_evidence(rec):
         return "papers"
     return "second reading" if without_second_reading(rec) else None
+
+
+CLASSES = {
+    "supported": "The value rests on at least one measurement that we have read.",
+    "weak_evidence": "A measurement was read, but it is too weak, or conflicts too much with others, to confirm or change the value.",
+    "compiled_only": "Numbers are known only from compilations or later works. The original measurement has not been read.",
+    "source_not_obtained": "The source of the value is known, but we looked for it and could not obtain it.",
+    "no_usable_number": "No usable measurement has been found yet.",
+    "no_measurement": "Every work behind the value was read, and none reports a measurement of it. The value is an estimate, or its origin is not stated.",
+}
+
+
+def evidence_class(rec: dict) -> str:
+    """Which database files a molecule belongs to: FreeSolv redux holds only 'supported', the unsafe files hold every molecule.
+
+    The same rule for every molecule. A paywall is no evidence against a value, so 'source_not_obtained' is kept apart from
+    'no_measurement'. Agreement with FreeSolv or with calculated values plays no part.
+    """
+    used = [d["verification"].get("level") for d in rec["determinations"] if d["used"]]
+    if rec["decision"] in SETTLED and waiting_for(rec) is None and any(v in READ for v in used):
+        return "supported"
+    kind = origin_class(rec)
+    if kind:
+        return "no_measurement" if kind == "no_measurement" else "source_not_obtained"
+    return "weak_evidence" if any(v in READ for v in used) else "compiled_only" if used else "no_usable_number"

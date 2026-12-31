@@ -17,9 +17,38 @@ This curation was driven primarily by Anthropic Claude Opus 5.6, with manual ret
 Every experimental value in FreeSolv is being checked against the original measurements. The evidence, the reasoning and the proposed
 values are in `curation/`, and `CURATION.md` describes the process. Values follow from written rules, not from case-by-case choices.
 
-**This work is in progress.** The database files hold a re-curated value or uncertainty only where every paper behind a new value was
-read and every number used was read twice. All other molecules keep their v0.52 values. `curation/REVISIONS.md` lists
-every change with its time, old and new values, rationale and sources.
+**This work is in progress.** `curation/REVISIONS.md` lists every change with its time, old and new values, rationale and sources.
+
+## Two sets of files: FreeSolv redux and FreeSolv unsafe
+
+| Files | Molecules | Experimental values |
+|---|---|---|
+| **FreeSolv redux**: `database.txt`, `database.json`, `database.pickle` | Only those whose experimental value is supported by at least one measurement that we have read | Re-curated value and uncertainty, or the v0.52 value where the measurements agree with it |
+| **FreeSolv unsafe**: `database_unsafe.txt`, `database_unsafe.json`, `database_unsafe.pickle` | All 642 molecules of v0.52 | The same as redux for the molecules in redux. All others keep their **unverified v0.52 values** |
+
+**Use FreeSolv redux to test or train methods.** Use the unsafe set only if you need all of the original molecules, for example to
+compare with work done on v0.52, and report results for the verified and unverified molecules separately.
+
+"Unsafe" doesn't mean that a value is wrong, or say anything about chemical hazards. It means that we found no good evidence either way:
+we could not trace the number to a measurement, or could not get or settle that measurement. In `database_unsafe.json` and
+`.pickle` the field `evidence_class` gives the reason, and in every format the notes of such a molecule start with `UNVERIFIED`.
+
+<!-- evidence classes: start -->
+| Evidence | Molecules |
+|---|---|
+| In FreeSolv redux: the value rests on a measurement we have read (`supported`) | 445 |
+| Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value (`weak_evidence`) | 24 |
+| Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 71 |
+| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 66 |
+| Unsafe only: no usable measurement found yet (`no_usable_number`) | 24 |
+| Unsafe only: the sources were read to the end, and none reports a measurement (`no_measurement`) | 12 |
+| Total, all in the unsafe set | 642 |
+<!-- evidence classes: end -->
+
+A molecule moves from the unsafe set to redux when a measurement is found, read and checked. If you have a paper listed in
+`PAPERS-SOUGHT.md`, please open an issue. The rule is the same for every molecule and is described in `CURATION.md`.
+Compared with v0.52, `database.*` therefore has fewer molecules. The structure archives, simulation files, lookup files, `groups.txt`
+and `primary-data/` still cover all 642.
 
 ## What the experimental values mean
 
@@ -49,7 +78,7 @@ The current set and format is motivated by several factors:
 
 The database consists of a .tar.gz file containing:
 * `database.txt`: A semicolon delimited text file containing compound IDs, SMILES, IUPAC names or similar, experimental values and uncertainties, calculated values, DOIs for references, and notes. Format described in the header
-* `withdrawn.txt`, `withdrawn.json`: compounds taken out of the database files because no measurement could be identified behind the experimental value, with the v0.52 entry and the reason. They still appear in the structure archives, the lookup files, `groups.txt` and `primary-data/`.
+* `database_unsafe.txt`, `database_unsafe.json`, `database_unsafe.pickle`: The same formats for all 642 molecules, including those whose experimental values could not be verified. See "Two sets of files" above.
 * `database.pickle`: Python pickle file containing the same database, with some extra fields as well including 'groups', which provides functional groups for the compounds as assigned by checkmol), PubChem compound IDs, calculated enthalpies of hydration, some experimental enthalpies of hydration (from ORCHYD), and components of the enthalpy of hydration and hydration free energy (as described in our forthcoming paper, to be linked here soon).
 * `groups.txt`: Functional groups for compounds as assigned by checkmol. Semicolon delimited. First field is compound ID, second field is compound name, and subsequent fields are functional groups.
 * `iupac_to_cid.pickle, smiles_to_cid.pickle`: Python pickle files containing conversion of IUPAC name to compound id and SMILES string to compound id, stored in dictionaries
@@ -96,9 +125,10 @@ To the extent possible/allowable by law, the data here is covered by the enclose
 - `curation/REVISIONS.jsonl` and `curation/REVISIONS.md`: Log of every change to an experimental value, for programs and for readers
 - `PAPERS-SOUGHT.md`: Papers the re-curation still needs
 - `AGENTS.md`: Guide for AI agents and other automated tools
-- `database.pickle`: Python pickle file of the FreeSolv database
-- `database.json`: JSON format version of the FreeSolv database also stored in `database.pickle`
+- `database.pickle`: Python pickle file of FreeSolv redux, the molecules with verified experimental values
+- `database.json`: JSON format version of the same database
 - `database.txt`: Text format version of some of the fields from the database
+- `database_unsafe.pickle`, `database_unsafe.json`, `database_unsafe.txt`: All 642 molecules, with unverified v0.52 values where no good evidence was found
 - `groups.txt`: Functional groups assigned to the different compounds in the database
 - `iupac_to_cid.pickle` and `.json`: Python pickle file and JSON file containing a dictionary for converting IUPAC names to FreeSolv compound IDs
 - `smiles_to_cid.pickle` and `.json`: Python pickle and JSON file containing a dictionary for converting SMILES strings to FreeSolv compound IDs
@@ -137,7 +167,7 @@ On 12/20/2013 this database was moved to the eScholarship site of the University
   * dimethyl sulfoxide (methanesulfinylmethane)
 * Notes were added in a few other cases, especially for formaldehyde, and a number of IUPAC names were standardized
 
-Version 0.52 contains 642 molecules; the re-curation has moved a few to `withdrawn.txt`. Full details will be provided in a paper reporting this database.
+Version 0.52 contains 642 molecules. In this re-curation all of them are in `database_unsafe.*`, and those with verified experimental values are in `database.*`. Full details will be provided in a paper reporting this database.
 Please also note that some discrepancies between experimental values here and values in J. Peter Guthrie's database are still being investigated, so we expect that a new version will be released relatively shortly which will update some subset of the experimental values (less than 60, but more than zero).
 
 ## Version 0.2:

@@ -27,7 +27,7 @@ state of the gas; using a 1 atm gas standard state would shift every value by 1.
 3. Scripts convert each value to the standard state above. Every stored number is recomputed from its inputs on each check.
 4. Measurements are combined with a random-effects mean. Each measurement has a minimum uncertainty that depends on the
    kind of evidence, and values known only from a compilation get a larger one.
-5. A FreeSolv value changes only if papers that were read support the change. Otherwise it is kept, and the record says why.
+5. A FreeSolv value changes only if papers that were read support the change. Otherwise it is kept, and the record says why. A value that could not be checked is kept only in the unsafe files (see "FreeSolv redux and FreeSolv unsafe").
    - When two or more papers with sound methods were read, those papers set the value, and numbers known only from a
      compilation are kept as a cross-check. This applies whether or not the result agrees with FreeSolv.
    - A compilation, handbook, review or paper that quotes others is never averaged with a paper that was read, because its number may come from that same paper. (Extended on 2026-12-29 from databases to all such sources. Entries in the Guthrie database name their original papers, so they are left out only when they repeat a number already read.)
@@ -128,14 +128,43 @@ person has decided that the work can't be obtained. It then no longer holds up r
 An unsettled value can be hard to check for two very different reasons, and they are treated differently. The rule is
 `origin_class` in `tools/completeness.py`. It applies to every molecule alike.
 
-| What was found at the end of the trail | What happens |
+| What was found at the end of the trail | What it means |
 |---|---|
-| **No measurement identified.** Every work in the trail was read, the last one is an estimate or does not say where the number was measured, and no other evidence is known | The value is withdrawn. The compound moves from the database files to `withdrawn.txt` and `withdrawn.json`, with the v0.52 entry and the reason |
-| **Source known but not obtainable.** The trail leads to a named work that we looked for and could not get, for example because of a paywall | The value is kept, with a note that confidence is low. This is never a reason to drop a value. The record is reopened if the paper turns up |
-| **Not followed to the end yet**, or other evidence is still unread | Neither applies. The v0.52 value stays, and the work continues |
+| **No measurement identified.** Every work in the trail was read, the last one is an estimate or does not say where the number was measured, and no other evidence is known | Nothing supports the value |
+| **Source known but not obtained.** The trail leads to a named work that we looked for and could not get, for example because of a paywall | The value may be good, but we could not check it. This says nothing against it |
+| **Not followed to the end yet**, or other evidence is still unread or too weak | The work continues |
 
-If a measurement we have read exists, the usual rules use it, whatever the trail shows. A withdrawn compound can return when a
-measurement is found.
+In all three cases the molecule is left out of FreeSolv redux, and the record says which case applies.
+If a measurement we have read exists, the usual rules use it, whatever the trail shows.
+
+### FreeSolv redux and FreeSolv unsafe
+
+*Decided on 2026-12-31. Before that there was one set of files, in which unverified values were kept, and a few were withdrawn.*
+
+People use FreeSolv to test and train methods, and rarely read a note about one value. A label such as "low confidence" in a single
+file would be missed, and the value used like any other. Removing the unverified molecules altogether would make it impossible to
+compare with earlier work. So there are two sets, written by the same script from the same records:
+
+- **FreeSolv redux** (`database.*`) holds a molecule only if its record is settled, at least one measurement behind the value was read,
+  and every number used from a paper was read twice. A *new* value also needs every source it uses to have been read.
+- **FreeSolv unsafe** (`database_unsafe.*`) holds all 642 molecules. Those in redux have the same values. The others keep their v0.52
+  values and uncertainties unchanged, and are marked `UNVERIFIED`.
+
+`evidence_class` in `tools/completeness.py` assigns each molecule, by the same rule for all:
+
+| Class | Meaning | Files |
+|---|---|---|
+| `supported` | The value rests on at least one measurement that we have read | redux and unsafe |
+| `weak_evidence` | A measurement was read, but it is too weak, or conflicts too much with others, to settle the value | unsafe only |
+| `compiled_only` | Numbers are known only from compilations or later works | unsafe only |
+| `source_not_obtained` | The source is known, but we could not obtain it | unsafe only |
+| `no_usable_number` | No usable measurement found yet | unsafe only |
+| `no_measurement` | All sources were read, and none reports a measurement | unsafe only |
+
+Agreement with FreeSolv or with calculated values plays no part in this. A paper behind *FreeSolv's own* number that we have not read
+doesn't keep a molecule out of redux if the new value rests on measurements we did read; the paper stays on the list of papers sought.
+A molecule moves to redux as soon as its evidence meets the rule, and back if that evidence fails. `REVISIONS.md` logs each move,
+and `tools/test_database_files.py` checks that the two sets agree with each other, with the records and with v0.52.
 
 ## How papers are cited
 
@@ -170,8 +199,8 @@ No value is accepted or adjusted by hand. A person flags molecules whose result 
 molecule, and all the changes it causes are listed. An earlier version of this process had a person accept values one by one;
 that history is kept in `extractions/reviews.csv` but has no effect.
 
-A proposed change counts as complete only when every paper behind FreeSolv's number, and every measurement used for the
-new value, has been read or shown not to exist. Until then the missing papers are listed with the proposal.
+A new value needs every measurement it uses to have been read. Papers behind FreeSolv's own number that are still unread are listed
+with the proposal; reading them can explain better how FreeSolv's number arose.
 
 ## Known ways the literature goes wrong
 

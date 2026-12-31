@@ -4,10 +4,11 @@
     python scripts/update_experimental.py           # preview: changes nothing
     python scripts/update_experimental.py --apply   # update the files and log every change
 
-Values come only from the records in curation/molecules. A record is used when it is settled, every paper behind a new value
-was read, and every number used was read twice. Calculated values, structures, compound IDs and field names never change.
+Two sets of files are written:
+  database.*         FreeSolv redux: only the molecules whose value rests on a measurement that was read
+  database_unsafe.*  every molecule. Those in redux have the same values there; all others keep their v0.52 values and are marked
+Values come only from the records in curation/molecules; evidence_class in completeness.py decides who is in redux. Calculated values, structures, compound IDs and field names never change.
 expt_h and expt_s are left alone: they come from their own source, and expt_s uses a 1 atm gas standard state.
-A molecule whose value rests on no identifiable measurement moves to withdrawn.txt and withdrawn.json (rule in completeness.py).
 Each run starts from the v0.52 values in curation/baseline, so running it again gives the same result.
 """
 import argparse
@@ -25,12 +26,19 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 CUR = REPO / "curation"
 sys.path.insert(0, str(CUR / "tools"))
-from completeness import VALUE, origin_class, waiting_for  # noqa: E402
+from completeness import CLASSES, VALUE, evidence_class  # noqa: E402
 from freesolv_io import BASELINE_JSON, BASELINE_TXT, FIELDS  # noqa: E402
 
 LOG, REPORT = CUR / "REVISIONS.jsonl", CUR / "REVISIONS.md"
 PLACEHOLDER = "Experimental uncertainty not presently available"
-LOW = "Low confidence: the source of the experimental value is known but could not be obtained, see curation/molecules."
+UNSAFE = "UNVERIFIED experimental value, not in FreeSolv redux ({}): {} See curation/molecules/{}.yaml."
+UNSAFE_LABEL = {
+    "weak_evidence": "Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value",
+    "compiled_only": "Unsafe only: numbers are known only from compilations, and the original measurement has not been read",
+    "source_not_obtained": "Unsafe only: the source is known, but we could not obtain it, for example because of a paywall",
+    "no_usable_number": "Unsafe only: no usable measurement found yet",
+    "no_measurement": "Unsafe only: the sources were read to the end, and none reports a measurement",
+}
 CHANGED = ("expt", "d_expt", "expt_reference", "notes")
 
 
@@ -74,28 +82,19 @@ def main():
     base = json.loads(BASELINE_JSON.read_text())
     with open(CUR / "sources.csv", newline="") as f:
         src = {r["key"]: r for r in csv.DictReader(f)}
-    changes, withdrawn, count = {}, {}, collections.Counter()
+    changes, left_out, count = {}, {}, collections.Counter()
     for mid in base:
         rec = yaml.load((CUR / f"molecules/{mid}.yaml").read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-        kind = origin_class(rec)
-        if kind == "no_measurement":
-            withdrawn[mid] = rec
-            count["withdrawn: no measurement identified"] += 1
-            continue
-        if kind == "not_obtainable":
-            new = {k: base[mid][k] for k in CHANGED}
-            new["notes"] = new["notes"] + [LOW]
-            changes[mid] = (new, [], rec)
-            count["value kept, source not obtainable"] += 1
-            continue
-        why = waiting_for(rec)
-        if why:
-            count["waiting: " + why] += 1
+        kind = evidence_class(rec)
+        if kind != "supported":
+            left_out[mid] = (kind, rec)
+            count["unsafe only: " + kind] += 1
             continue
         new, refs = revised(base[mid], rec, src)
         if any(new[k] != base[mid][k] for k in CHANGED):
             changes[mid] = (new, refs, rec)
-        count["value and uncertainty" if new["expt"] != base[mid]["expt"] else "uncertainty only" if mid in changes else "unchanged"] += 1
+        count["redux: " + ("new value and uncertainty" if new["expt"] != base[mid]["expt"] else "new uncertainty" if mid in changes else "unchanged")] += 1
+    why = {m: UNSAFE.format(k, CLASSES[k], m) for m, (k, _) in left_out.items()}
     for k, n in sorted(count.items()):
         print(f"{n:4d}  {k}")
     if not apply:
@@ -103,38 +102,56 @@ def main():
         return
 
     db = json.loads(BASELINE_JSON.read_text())
-    pickles = {}
-    for path, protocol in ((REPO / "database.pickle", 3), (REPO / "primary-data/primary-data.pickle", 0)):
-        with open(path, "rb") as f:
-            pickles[path] = (pickle.load(f, encoding="latin1"), protocol)
-    for data in [db] + [d for d, _ in pickles.values()]:
+    with open(REPO / "database_unsafe.pickle" if (REPO / "database_unsafe.pickle").exists() else REPO / "database.pickle", "rb") as f:
+        full = pickle.load(f, encoding="latin1")
+    with open(REPO / "primary-data/primary-data.pickle", "rb") as f:
+        primary = pickle.load(f, encoding="latin1")
+    for data in (db, full, primary):  # start every molecule from v0.52, then apply the settled records
         for mid in base:
-            data.setdefault(mid, copy.deepcopy(base[mid]))  # one that was withdrawn earlier
+            data.setdefault(mid, copy.deepcopy(base[mid]))
         for mid, e in data.items():
             e.update({k: base[mid][k] for k in CHANGED})
             if mid in changes:
                 e.update(changes[mid][0])
-    reason = {m: " ".join(p["text"] for p in r["explanation"]["shortcomings"]) for m, r in withdrawn.items()}
-    out = {m: dict(db[m], withdrawn_reason=reason[m]) for m in withdrawn}
-    (REPO / "withdrawn.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    for data in [db] + [d for p, (d, _) in pickles.items() if p.name == "database.pickle"]:  # primary-data.pickle keeps every compound
-        for mid in withdrawn:
-            del data[mid]
-    (REPO / "database.json").write_text(json.dumps(db))
-    for path, (data, protocol) in pickles.items():
-        with open(path, "wb") as f:
-            pickle.dump(data, f, protocol=protocol)
-    lines, gone = [], []
+    for data in (db, full):
+        for mid, e in data.items():
+            e["evidence_class"] = left_out[mid][0] if mid in left_out else "supported"
+            if mid in left_out:
+                e["notes"] = [why[mid]] + list(e["notes"])
+    assert set(db) == set(full) == set(base)
+    for name, keep in (("database", lambda m: m not in left_out), ("database_unsafe", lambda m: True)):
+        (REPO / f"{name}.json").write_text(json.dumps({m: e for m, e in db.items() if keep(m)}))
+        with open(REPO / f"{name}.pickle", "wb") as f:
+            pickle.dump({m: e for m, e in full.items() if keep(m)}, f, protocol=3)
+    with open(REPO / "primary-data/primary-data.pickle", "wb") as f:
+        pickle.dump(primary, f, protocol=0)
+
+    head, safe, every = [], [], []
     for line in BASELINE_TXT.read_text().splitlines():
         mid = line.split(";")[0].strip()
-        if mid in withdrawn:
-            gone.append(text_line(line, {k: base[mid][k] for k in CHANGED} | {"notes": base[mid]["notes"] + [reason[mid]]}))
+        if mid not in base:
+            head.append(line)
+        elif mid in left_out:
+            every.append(text_line(line, {k: base[mid][k] for k in CHANGED} | {"notes": [why[mid]] + base[mid]["notes"]}))
         else:
-            lines.append(text_line(line, changes[mid][0]) if mid in changes else line)
-    head = ["# Compounds taken out of database.txt because no measurement could be identified behind the experimental value.",
-            "# Same fields as database.txt. The experimental values below are the v0.52 ones and should not be used as measurements; the reason is in the notes."]
-    (REPO / "withdrawn.txt").write_text("\n".join(head + gone) + "\n")
-    (REPO / "database.txt").write_text("\n".join(lines) + "\n")
+            every.append(text_line(line, changes[mid][0]) if mid in changes else line)
+            safe.append(every[-1])
+    assert len(every) == len(base) and len(safe) == len(base) - len(left_out)
+    top = [f"#FreeSolv redux, a re-curation of v0.52 in progress: the {len(safe)} of {len(base)} compounds whose experimental value rests on a measurement that was read.",
+           "#All compounds, including the unverified ones, are in database_unsafe.txt. See README.md."]
+    (REPO / "database.txt").write_text("\n".join(head[:1] + top + head[1:] + safe) + "\n")
+    top = [f"#UNSAFE: all {len(base)} compounds. {len(left_out)} of them have experimental values that could not be verified; they keep their v0.52 values and their notes begin with UNVERIFIED.",
+           "#Use database.txt (FreeSolv redux) unless you need these compounds. See README.md."]
+    (REPO / "database_unsafe.txt").write_text("\n".join(head[:1] + top + head[1:] + every) + "\n")
+
+    # the table of counts in README.md
+    n = collections.Counter(k for k, _ in left_out.values())
+    rows = [f"| In FreeSolv redux: the value rests on a measurement we have read (`supported`) | {len(safe)} |"]
+    rows += [f"| {UNSAFE_LABEL[k]} (`{k}`) | {n[k]} |" for k in CLASSES if k != "supported"]
+    page = (REPO / "README.md").read_text()
+    a, b = "<!-- evidence classes: start -->\n", "<!-- evidence classes: end -->"
+    i, j = page.index(a) + len(a), page.index(b)
+    (REPO / "README.md").write_text(page[:i] + "| Evidence | Molecules |\n|---|---|\n" + "\n".join(rows) + f"\n| Total, all in the unsafe set | {len(base)} |\n" + page[j:])
 
     # log: one entry each time what is written for a molecule changes
     log = [json.loads(x) for x in LOG.read_text().splitlines()] if LOG.exists() else []
@@ -143,22 +160,23 @@ def main():
     state = lambda e: {k: e[k] for k in ("expt", "d_expt", "expt_reference")}  # noqa: E731
     for mid in base:
         old = last[mid]["new"] if mid in last else state(base[mid])
-        new = dict.fromkeys(("expt", "d_expt", "expt_reference")) if mid in withdrawn else state(changes[mid][0]) if mid in changes else state(base[mid])
+        new = dict.fromkeys(("expt", "d_expt", "expt_reference")) if mid in left_out else state(changes[mid][0]) if mid in changes else state(base[mid])
         if new != old:
-            rec = withdrawn.get(mid) or (changes[mid][2] if mid in changes else None)
-            log.append(dict(time_utc=now, mobley_id=mid, iupac=base[mid]["iupac"], old=old, new=new,
-                            decision="withdrawn" if mid in withdrawn else rec["decision"] if rec else "restored", rationale=reason[mid] if mid in withdrawn else rec["rationale"] if rec else "The record is no longer settled, so the v0.52 value was restored.",
+            kind, rec = left_out[mid] if mid in left_out else ("supported", changes[mid][2] if mid in changes else None)
+            text = CLASSES[kind] + " The compound is only in the unsafe database, with its v0.52 value." if mid in left_out else rec["rationale"] if rec else "The v0.52 value and uncertainty are supported."
+            log.append(dict(time_utc=now, mobley_id=mid, iupac=base[mid]["iupac"], old=old, new=new, evidence_class=kind,
+                            decision="left out of FreeSolv redux" if mid in left_out else rec["decision"] if rec else "confirmed", rationale=text,
                             citations=[src[k]["citation"] for k in dict.fromkeys(d["source"] for d in rec["determinations"] if d["used"])] if rec else []))
     LOG.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in log))
-    out = ["# Revisions to the experimental values", "", "Generated by `scripts/update_experimental.py` from `REVISIONS.jsonl`. Values in kcal/mol, times in UTC.", "",
+    out = ["# Revisions to the experimental values", "", "Changes to `database.*` (FreeSolv redux). Generated by `scripts/update_experimental.py` from `REVISIONS.jsonl`. Values in kcal/mol, times in UTC. \"Not in redux\" means that the compound is only in `database_unsafe.*`, with its v0.52 value; before 2026-12-31 this was called \"withdrawn\".", "",
            "| Time | Compound | ID | Old | New | Rationale |", "|---|---|---|---|---|---|"]
-    val = lambda x: "withdrawn" if x["expt"] is None else f"{x['expt']:.2f} ± {x['d_expt']:.2f}"  # noqa: E731
+    val = lambda x: "not in redux" if x["expt"] is None else f"{x['expt']:.2f} ± {x['d_expt']:.2f}"  # noqa: E731
     for e in reversed(log):
         o, n = e["old"], e["new"]
         text = e["rationale"].replace("|", "/").replace("\n", " ")
         out.append(f"| {e['time_utc']} | {e['iupac']} | {e['mobley_id']} | {val(o)} | {val(n)} | {text} Sources: {' / '.join(e['citations']) or 'none'} |")
     REPORT.write_text("\n".join(out) + "\n")
-    print(f"Files updated. {len(changes)} molecules differ from v0.52, {len(withdrawn)} withdrawn.")
+    print(f"Files updated. FreeSolv redux: {len(safe)} molecules, {len(changes)} of them changed from v0.52. Unsafe only: {len(left_out)}.")
 
 
 if __name__ == "__main__":

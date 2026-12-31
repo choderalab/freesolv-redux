@@ -1,0 +1,38 @@
+"""FreeSolv redux (database.*) and the unsafe files (database_unsafe.*) must agree with each other, the records and v0.52."""
+import json
+import pickle
+
+import yaml
+
+from freesolv_io import BASELINE_JSON, FIELDS, REPO
+
+BASE = json.loads(BASELINE_JSON.read_text())
+KEYS = ("expt", "d_expt", "expt_reference")
+
+
+def text(name):
+    rows = [x.split(";") for x in (REPO / name).read_text().splitlines() if x and not x.startswith("#")]
+    assert all(len(r) == len(FIELDS) for r in rows)
+    return {r[0].strip(): {k: r[FIELDS.index(k)].strip() for k in KEYS + ("notes",)} for r in rows}
+
+
+def load(name):
+    with open(REPO / f"{name}.pickle", "rb") as f:
+        return json.loads((REPO / f"{name}.json").read_text()), pickle.load(f), text(f"{name}.txt")
+
+
+def test_two_sets():
+    redux, every = load("database"), load("database_unsafe")
+    for r, e in zip(redux, every):
+        assert set(e) == set(BASE) and set(r) < set(e)
+        assert all(r[m] == e[m] for m in r)
+    assert set(redux[0]) == set(redux[1]) == set(redux[2])
+    for m, b in BASE.items():
+        cls = yaml.safe_load((REPO / f"curation/molecules/{m}.yaml").read_text().split("\n  evidence_class:")[1].split("\n")[0])
+        assert (m in redux[0]) == (cls == "supported")
+        assert every[0][m]["evidence_class"] == every[1][m]["evidence_class"] == cls
+        if m not in redux[0]:
+            assert all(every[0][m][k] == every[1][m][k] == b[k] for k in KEYS)
+            assert every[2][m]["notes"].startswith("UNVERIFIED") and every[0][m]["notes"][0].startswith("UNVERIFIED")
+        assert all(every[0][m][k] == b[k] for k in b if k not in KEYS + ("notes",))
+        assert float(every[2][m]["expt"]) == round(every[0][m]["expt"], 2)

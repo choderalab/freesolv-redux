@@ -56,9 +56,9 @@ def main():
         r = yaml.load((REPO / "curation/molecules" / f"{mid}.yaml").read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         old, ch = float(e["expt"]), r["decision"] in CHANGED
         pts.append(dict(id=mid, name=e["iupac"], calc=float(e["calc"]), old=old,
-                        new=r["consensus"]["value"] if ch else old, changed=ch))
+                        new=r["consensus"]["value"] if ch else old, changed=ch, redux=r["explanation"]["evidence_class"] == "supported"))
     rows = []
-    for label, sel in (("All molecules", pts), ("Changed molecules only", [p for p in pts if p["changed"]])):
+    for label, sel in (("All molecules", pts), ("FreeSolv redux", [p for p in pts if p["redux"]]), ("Changed molecules only", [p for p in pts if p["changed"]])):
         for s in compare(*([p[k] for p in sel] for k in ("calc", "old", "new"))):
             rows.append(dict(set=label, n=len(sel), **{k: (round(float(v), 4) if not isinstance(v, str) else v) for k, v in s.items()}))
     return pts, rows

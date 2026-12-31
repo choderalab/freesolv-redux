@@ -125,8 +125,6 @@ The search for these is closed. Values that depend on them are marked low confid
 
 | Paper | Needed for | Status |
 |---|---|---|
-| Cotham, W. E.; Bidleman, T. F. Degradation of malathion, endosulfan, and fenvalerate in seawater and seawater/sediment microcosms. J. Agric. Food Chem. 1989, 37, 824-828. [10.1021/JF00087A055](https://doi.org/10.1021/JF00087A055) | measurement for diethyl (2R)-2-dimethoxyphosphinothioylsulfanylbutanedioate | Not requested yet |
-| Emel'yanenko, V. N.; Dabrowska, A.; Sergey P. Verevkin; Hertel, M. O.; Scheuren, H.; Sommer, K. Vapor Pressures, Enthalpies of Vaporization, and Limiting Activity Coefficients in Water at 100 °C of 2-Furanaldehyde, Benzaldehyde, Phenylethanal, and 2-Phenylethanol. Journal of Chemical & Engineering Data 2007, 52, 468-471. [10.1021/je060406c](https://doi.org/10.1021/je060406c) | measurement for 2-phenylethanol | Not requested yet |
 | Smith, J. H.; Bomberger, D. C. Prediction of volatilization rate of chemicals in water. Hydrocarbons and Halogenated Hydrocarbons in the Aquatic Environment 1980, 445-451. | measurement for quinoline | Not requested yet |
 | Smith, J. H.; et al. Environmental pathways of selected chemicals in freshwater systems. Part II. Laboratory studies. EPA-600/7-78-074; U.S. Environmental Protection Agency: Athens, GA, 1978. | measurement for quinoline | Not requested yet |
 | Štejfa, V.; Bazyleva, A.; Fulem, M.; Rohlíček, J.; Skořepová, E.; Růžička, K.; Blokhin, A. V. Polymorphism and thermophysical properties of l- and dl-menthol. The Journal of Chemical Thermodynamics 2019, 131, 524-543. [10.1016/j.jct.2018.11.004](https://doi.org/10.1016/j.jct.2018.11.004) | measurement for (1R,2S,5R)-2-isopropyl-5-methylcyclohexanol | Not requested yet |

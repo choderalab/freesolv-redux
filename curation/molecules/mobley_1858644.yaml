@@ -37,34 +37,37 @@ determinations:
 - id: d2
   source: emelyanenko2007vapor
   via: null
-  location: ThermoML v2020-09-30, 10.1021/je060406c
+  location: Table 3 and its footnote, p. 470; solubility from ThermoML v2020-09-30, 10.1021/je700122y
   method: vp_solubility
   tier: B
-  reported: vapor pressure 102.8 Pa at 333.15 K, from 21 points between 288 and 363 K; solubility 0.0051 mole fraction
-    at 333.15 K (Hertel 2007)
+  reported: limiting activity coefficient in water 194.6 +/- 6.1 at 100 C; ln(p/Pa) = 317.2/R - 89904.2/(RT) - (76.3/R)
+    ln(T/298.15), valid from 283.5 to 492.6 K, 6.58 Pa at 25 C; solubility 0.0051 mole fraction at 333.15 K (Hertel
+    2007), an activity coefficient of 196
   inputs:
-    kind: vp_solubility
-    P: 102.8
-    P_units: Pa
-    P_T_K: 333.15
-    S: 0.2785
-    S_units: M
-    S_T_K: 333.15
-    compiler_rel_sigma: 0.4
-  dg: -6.783
-  sigma: 1.107
+    kind: gamma_inf
+    gamma:
+    - - 333.15
+      - 196.0
+    - - 373.15
+      - 194.6
+    psat_kPa_298:
+    - 0.00658
+    compiler_rel_sigma: 0.3
+  dg: -6.853
+  sigma: 0.495
   used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. Both quantities are at
-    60 C, and the result was brought to 25 C with the default temperature slope. The organic liquid takes up much
-    water, which lowers its vapor pressure below that of the dry liquid used here; the added uncertainty covers
-    this.
+  reason: Read in the paper. The vapor pressure covers 25 C. The activity coefficient was measured at 100 C, and
+    the solubility measured by the same group at 60 C gives nearly the same one, so it changes little with temperature.
+    It was extended to 25 C, which adds 0.35 kcal/mol to the uncertainty. The inverse of the solubility ignores
+    the water dissolved in the organic liquid, which makes the activity coefficient somewhat too high; the added
+    uncertainty covers this.
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2026-12-31'
-    note: See extractions/thermoml2020.csv.
+    note: See extractions/emelyanenko2007vapor.csv.
 - id: d3
   source: hsdb2015substances
   via: sander2023compilation
@@ -91,8 +94,8 @@ determinations:
     date: '2026-12-31'
   exclusion: superseded
 consensus:
-  value: -6.783
-  sigma: 1.143
+  value: -6.853
+  sigma: 0.555
   method: single
   birge_ratio: null
   tau: null
@@ -102,12 +105,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: confirmed
 flags: []
 rationale: FreeSolv lists -6.79 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  1 of them read in the original paper (Emel'yanenko 2007). The combined value is -6.78 ± 1.14 kcal/mol. FreeSolv's
-  value is kept until more of the original papers are read, because the one usable measurement is too uncertain
-  (above 0.6 kcal/mol).
+  1 of them read in the original paper (Emel'yanenko 2007). The combined value is -6.85 ± 0.56 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -155,12 +156,11 @@ explanation:
   trail: not_measured
   genealogy_summary: Abraham 1994a calculated this number. It is not a measurement of gas-water partitioning. The
     listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until more of the original papers are read, because the one usable measurement
-      is too uncertain (above 0.6 kcal/mol).
+    text: The combined evidence, −6.85 ± 0.56, is 0.06 kcal/mol from FreeSolv's value, so the value is kept.
   measurements:
   - id: d3
     year: 2015
@@ -170,10 +170,11 @@ explanation:
       conditions are unchecked.
   - id: d2
     year: 2007
-    trust: not assessed
+    trust: limited
     weight: 1.0
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    appraisal: The vapor pressure was measured across 25 °C and agrees with most earlier work. The activity coefficient
+      in water comes from measurements at the boiling point, and the authors replaced their own earlier value of
+      167 by 194.6 after correcting the vapor pressure. Bringing it to 25 °C is the main uncertainty.
   - id: d1
     year: 1999
     trust: limited
@@ -185,14 +186,14 @@ explanation:
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −6.78 ± 1.14 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −6.85 ± 0.56 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
       Altschuh 1999 (−6.76, an unresolved question). We rate this result provisional, because it rests on a single
       paper.'
     robustness: provisional
     leave_one_out:
-    - -6.783
-    - -6.783
+    - -6.853
+    - -6.853
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -201,6 +202,7 @@ explanation:
     Hertel 2007: hertel2007solubilities
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -209,4 +211,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv''s value is kept: the one usable measurement is too uncertain (above 0.6 kcal/mol).'

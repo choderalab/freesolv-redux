@@ -1,6 +1,6 @@
 # Guide for agents working in FreeSolv
 
-FreeSolv is a database of experimental and calculated hydration free energies for 642 small neutral molecules (v0.52; the audit has withdrawn a few). People use
+FreeSolv is a database of experimental and calculated hydration free energies for 642 small neutral molecules (v0.52). People use
 it to test force fields, free energy methods and machine-learned models, so one wrong experimental value affects many
 published comparisons. `README.md` is the user documentation. This file is for AI agents and other automated tools.
 
@@ -19,9 +19,9 @@ published comparisons. `README.md` is the user documentation. This file is for A
 
 | Path | Content |
 |---|---|
-| `database.txt` | Main table, semicolon-delimited; the header describes the fields |
-| `withdrawn.txt`, `withdrawn.json` | Compounds taken out of the database files because no measurement could be identified behind the value, with the reason |
-| `database.json`, `database.pickle` | The same data with extra fields: groups, PubChem IDs, enthalpies and their components |
+| `database.txt` | **FreeSolv redux**, the main table: only molecules whose experimental value rests on a measurement that was read. Semicolon-delimited; the header describes the fields |
+| `database.json`, `database.pickle` | The same molecules with extra fields: groups, PubChem IDs, enthalpies and their components |
+| `database_unsafe.txt`, `.json`, `.pickle` | **FreeSolv unsafe**: all 642 molecules. Those not in redux have unverified v0.52 values, notes that start with `UNVERIFIED`, and a reason in `evidence_class` |
 | `primary-data/primary-data.pickle` | Data from which the database files can be regenerated |
 | `groups.txt`, `iupac_to_cid.*`, `smiles_to_cid.*` | Functional groups, and lookups from name or SMILES to compound ID |
 | `*.tar.gz` | Structures, and simulation input files for several packages |
@@ -36,9 +36,11 @@ ones, and `expt_reference` the source of the experimental value. That source is 
 
 ## The experimental audit
 
-Every experimental value is being checked against the original measurements. **The database files
-hold a re-curated value only where the record is settled, every paper behind a new value was read, and every number used was read twice.**
-The rest keep their v0.52 values. `scripts/update_experimental.py` decides this and writes the files; never edit them by hand. Values follow
+Every experimental value is being checked against the original measurements. **`database.*`
+(FreeSolv redux) holds a molecule only where the record is settled, a measurement behind the value was read, and every number used was
+read twice. `database_unsafe.*` holds every molecule, and the rest keep their v0.52 values there, marked as unverified.** Use redux for any
+benchmark or training set unless the user asks for all molecules; if you use the unsafe set, say so and report the unverified
+molecules separately. `evidence_class` in `curation/tools/completeness.py` decides, and `scripts/update_experimental.py` writes the files; never edit them by hand. Values follow
 from the rules in `CURATION.md`; no value is accepted or adjusted by hand.
 
 | Path in `curation/` | Content |
@@ -55,7 +57,7 @@ from the rules in `CURATION.md`; no value is accepted or adjusted by hand.
 
 - `revised_value`, `revised_within_uncertainty`: a new value is proposed.
 - `revised_uncertainty`, `confirmed`: the value is kept, and papers that were read support it.
-- `pending_primary`: the value is kept until original papers are read. Its `consensus` is **not** a proposed value and can
+- `pending_primary`: not settled, so the molecule is only in the unsafe files, with its v0.52 value. Its `consensus` is **not** a proposed value and can
   be badly wrong.
 - `insufficient_data`: no usable measurement found yet. The reason is in `curation/extractions/unresolved.csv`.
 - `unreliable`: may only be set by a person.
@@ -99,12 +101,11 @@ its inputs or the rules, not the YAML file.
    lowest rating **and** it disagrees with at least two better-rated papers that agree with each other (or with
    every better-rated paper, by more than they differ from each other). Age alone is never a reason.
 9. Values come from the rules, not from case-by-case acceptance. When a person flags a molecule, log it in `flags.csv`, find which
-   rule failed, change the rule for every molecule, and list everything else that changed. Never patch the one record. A proposal
-   is complete only when every paper behind FreeSolv's number, and every measurement used, has been read or shown not to exist.
-   When the trail behind an unsettled value ends, `origin_class` in `curation/tools/completeness.py` decides what happens, for every
-   molecule alike. If every work was read, the last one is an estimate or names no measurement, and no other evidence is known, the value
-   is withdrawn. If the source is known but could not be obtained (paywall, library, out of print), the value is **kept** with low
-   confidence: that is never a reason to drop it. If a trail has not been followed to its end, neither applies.
+   rule failed, change the rule for every molecule, and list everything else that changed. Never patch the one record. A new
+   value needs every measurement it uses to have been read. Unread papers behind FreeSolv's own number are listed with the proposal, but
+   don't hold it back. `evidence_class` in `curation/tools/completeness.py` then puts every molecule in redux or only in the unsafe
+   files, by the same rule for all. A source that is known but could not be obtained (paywall, library, out of print) says nothing
+   against a value: record it as `source_not_obtained`, never as `no_measurement`, which needs every source to have been read.
 10. Don't change calculated values, structures, compound IDs or existing field names as part of the experimental audit.
 11. When database values are changed, update `.txt`, `.json` and `.pickle` together, and log each change with the old and new
     value, reason, citation and UTC time.

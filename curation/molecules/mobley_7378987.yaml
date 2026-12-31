@@ -12,11 +12,12 @@ determinations:
 - id: d1
   source: emelyanenko2008caffeine
   via: null
-  location: Table 3, p. 1663; solubility quoted from GuthrieSolv
+  location: Table 3, p. 1663; solubility from Cesaro 1976, p. 337
   method: vp_solubility
   tier: B
   reported: ln(p/Pa) = 307.56/R - 116102.54/(RT) - (26.8/R) ln(T/298.15) from 366 to 410 K, 5.305E-05 Pa at 25 C;
-    solubility 0.03895 M at 25 C (Cesaro 1976)
+    total solubility 0.1092 mol/kg and association constant 9.4 kg/mol at 25 C (Cesaro 1976), which leave 0.0404
+    M of single molecules
   inputs:
     kind: vp_solubility
     P: 5.305e-05
@@ -25,18 +26,18 @@ determinations:
     P_T_range_K:
     - 366.2
     - 410.1
-    S: 0.03895
+    S: 0.0404
     S_units: M
     S_T_K: 298.15
-    compiler_rel_sigma: 0.5
-  dg: -12.633
+    compiler_rel_sigma: 0.4
+  dg: -12.655
   sigma: 0.405
   used: true
-  reason: Read in the paper. Transpiration above the solid. We have not read Cesaro 1976. Its value is less than
-    half the total solubility of about 0.09 M measured by others. Caffeine molecules stack in water, so it may be
-    corrected to the ideal dilute solution; this was not confirmed, and the added uncertainty covers part of the
-    difference. In water the stable solid is a hydrate, while the vapor pressure is for the dry solid, which adds
-    a further error of unknown size.
+  reason: Read in the paper. Transpiration above the solid. Caffeine molecules stack in water. Cesaro 1976 measured
+    the total solubility and the constant for stacking, the same for every step; in that model the single molecules
+    are m1 = m (1 - K m1)^2, and only they belong to the ideal dilute solution. In water the stable solid is a hydrate,
+    while the vapor pressure is for the dry solid. The dry solid is somewhat more soluble, by an unknown amount
+    that the added uncertainty covers.
   duplicate_of: null
   verification:
     status: verified
@@ -70,7 +71,7 @@ determinations:
     date: '2026-12-31'
   exclusion: superseded
 consensus:
-  value: -12.633
+  value: -12.655
   sigma: 0.476
   method: single
   birge_ratio: null
@@ -84,7 +85,7 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv lists -12.64 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
-  paper (Emel'yanenko 2008). The combined value is -12.63 ± 0.48 kcal/mol.
+  paper (Emel'yanenko 2008). The combined value is -12.65 ± 0.48 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -114,13 +115,13 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - cesaro1976caffeine
-    note: Named by Geballe 2010 as the source of the solubility. Not read yet
+    note: Named by Geballe 2010 as the source of the solubility. It measured this quantity
     input_for: solubility
-    evidence: likely
+    evidence: measured
   - work: Boller and Wiedemann
     year: 1998
     kind: inputs
@@ -147,18 +148,14 @@ explanation:
     evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2010 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Cesaro 1976, but we have not read it, so the method is unchecked. The vapor pressure was measured
-    by Emel'yanenko 2008, which we read. Boller 1998 is also cited for it. The listed uncertainty, 0.74, is a stated
-    value.
-  origin_gap:
-    status: not_confirmed
-    note: The trail leads to Cesaro 1976, but we could not read it, so the method and conditions are unchecked.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Cesaro 1976, which we read. The vapor pressure was measured by Emel'yanenko 2008, which we read. Boller 1998
+    is also cited for it. The listed uncertainty, 0.74, is a stated value.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: The combined evidence, −12.63 ± 0.48, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+    text: The combined evidence, −12.65 ± 0.48, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
       only its uncertainty changes.
   measurements:
   - id: d2
@@ -175,19 +172,20 @@ explanation:
       120 °C, so the value at 25 °C rests on a long extrapolation. Published sublimation enthalpies differ by 11
       kJ/mol. The solubility has to come from another source.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −12.63 ± 0.48 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −12.65 ± 0.48 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -12.633
-    - -12.633
+    - -12.655
+    - -12.655
   references:
     Boller 1998: boller1998vapor
     Cesaro 1976: cesaro1976caffeine
     Emel'yanenko 2008: emelyanenko2008caffeine
     Geballe 2010: geballe2010sampl2
     Sander 2023: sander2023compilation
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

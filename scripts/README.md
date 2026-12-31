@@ -11,3 +11,8 @@ This contains utility scripts and other tools relating to maintaining, building,
 - `make_supporting_files.py`: From database pickle file, makes json version, database.txt, groups.txt, and supporting smiles_to_cid and iupac_to_cid in json and pickle formats. 
 - `rebuild_freesolv.py`: Rebuilding the contents of the FreeSolv database from primary data (SMILES strings) for use repeating all of the GROMACS calculations for the early 2017 update to the database. Requires the Chodera Lab's `openmoltools` and the Mobley lab's `SolvationToolkit`, both of which are available from the `omnia` conda channel and on GitHub.
 - `utils.py`: Shared utilities (very short at present) 
+- `update_experimental.py`: Writes the re-curated experimental values from `curation/` to `database.*` (FreeSolv redux) and `database_unsafe.*` (all molecules), and logs each change. Preview by default; `--apply` writes.
+
+`database.pickle` holds only the molecules with verified experimental values. The older scripts here read that file. To rebuild files that
+cover all 642 molecules, such as `groups.txt`, the lookup files or the structure archives, run them on a copy of `database_unsafe.pickle`,
+and don't overwrite `database.*` or `database_unsafe.*` with the result.

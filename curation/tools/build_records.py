@@ -130,7 +130,7 @@ def load_sources():
 UNRESOLVED = {r["mobley_id"]: r["reason"] for r in csv.DictReader((REPO / "curation/extractions/unresolved.csv").open())}
 SECONDARY = {  # handbooks, reviews, databases and correlations: they repeat or derive values, so reading them settles nothing
     "duchowicz2020henry", "mackay2006handbook", "mackay1992illustrated", "mackay1993illustrated", "mackay1995illustrated",
-    "hsdb2015substances", "suntio1988critical", "meylan1991contribution", "eastcott1988environmentally", "cabani1981group",
+    "hsdb2015substances", "cotham1989degradation", "suntio1988critical", "meylan1991contribution", "eastcott1988environmentally", "cabani1981group",
     "shiu1988physical", "burkhard1985henry", "compernolle2014henry", "lide1995handbook", "abraham1984thermodynamics",
     "abraham1994hydrogen", "paasivirta2009environmentally", "govers1998partition", "yaws2003solubility",
     "plyasunov2001semiempirical", "schuurmann2000prediction", "irmann1965einfache", "sacan2005physico", "guthriesolv",
