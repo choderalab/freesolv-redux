@@ -73,7 +73,7 @@ CLASSES = {
     "compiled_only": "Numbers are known only from compilations or later works. The original measurement has not been read.",
     "source_not_obtained": "The source of the value is known, but we looked for it and could not obtain it.",
     "no_usable_number": "No usable measurement has been found yet.",
-    "no_measurement": "Every work behind the value was read, and none reports a measurement of it. The value is an estimate, or its origin is not stated.",
+    "no_measurement": "Every work behind the value was read, and none reports a measurement of it. The value is an estimate, belongs to another compound, or its origin is not stated.",
 }
 
 
