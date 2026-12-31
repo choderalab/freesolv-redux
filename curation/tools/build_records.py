@@ -202,10 +202,13 @@ def miscopied(mid, fsv, d):
 
     The trail of FreeSolv's value must end in the paper of `d`, that paper must have been read and be a measurement (not an
     estimate, a selection or one of several inputs), and the result printed there, correctly converted, must differ from
-    FreeSolv's value by more than 0.1 kcal/mol and be the value of `d`. A number that FreeSolv copied correctly does not
+    FreeSolv's value by more than 0.1 kcal/mol and be the value of `d`. Steps after it that only say where that paper took a
+    solubility or vapor pressure from don't count. A number that FreeSolv copied correctly does not
     qualify, even if we would calculate the free energy differently.
     """
     rows = [r for r in TRAIL.get(mid, ()) if r["link"] != "parallel"]
+    while rows and rows[-1]["kind"] == "inputs" and rows[-1]["input_for"] and any(r["kind"] == "measurement" for r in rows):
+        rows.pop()  # where that paper took a solubility or vapor pressure from, which is not where FreeSolv's number came from
     end = rows[-1] if rows else None
     return bool(end and end["kind"] == "measurement" and end["basis"] == "read" and end["source"] == d["source"] and end["dg"]
                 and abs(float(end["dg"]) - fsv) > 0.1 and abs(float(end["dg"]) - d["dg"]) <= 0.1)
