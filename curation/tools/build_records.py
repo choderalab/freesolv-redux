@@ -324,7 +324,7 @@ def main(folder: str) -> None:
                          + (f", temperature slope {slopes[0]:.0f} K" if slopes else ""),
                 inputs=inp, dg=0.0, sigma=1.0, used=True,
                 reason=("Measured value listed by Sander" if kind == "M" else "Free energy of hydration from a thermodynamic cycle, listed by Sander" if kind == "T" else "Vapor pressure divided by solubility, listed by Sander")
-                       + "; the original paper was not read."
+                       + ("; we read that paper, but have not matched this number to one in it." if k in full else "; the original paper was not read.")
                        + (" Geometric mean of several entries from the same paper." if len(rows) > 1 else "") + how_t,
                 duplicate_of=None,
                 verification=dict(status="verified", level="compilation", by="scripted read of the bulk file", date=TODAY))

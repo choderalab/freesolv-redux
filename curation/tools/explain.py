@@ -288,6 +288,11 @@ def quality() -> dict:
 
 
 @lru_cache
+def read_in_full() -> set:
+    return {r["key"] for r in csv.DictReader(open(CUR / "sources.csv")) if r["full_text_read"] == "y"}
+
+
+@lru_cache
 def genealogies() -> dict:
     g = defaultdict(list)
     for r in csv.DictReader(open(CUR / "extractions/genealogy.csv")):
@@ -316,6 +321,8 @@ def appraise(d: dict, iupac: str) -> tuple[str, str]:
     if lv == "transcription":
         return "not assessed", "The numbers and their uncertainty come from NIST's published transcription of the paper's data tables. The paper itself was not read, so the method was not judged."
     via = f" in {name(d['via'])}" if d.get("via") else ""
+    if d["source"] in read_in_full():
+        return "not assessed", f"We read this paper, but this number comes from a later source{via} and has not been matched to one in the paper, so the method behind it is unchecked."
     return "not assessed", f"The original paper was not read. The value is listed as measured{via}, so its method and conditions are unchecked."
 
 
