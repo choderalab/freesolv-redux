@@ -90,6 +90,12 @@ Each record has an `explanation`, written as a scientific justification by `tool
    `extractions/genealogy.csv`. Its `source` column gives the key in `sources.csv` of every
    work in the chain, so each step has a full citation. Works are written as first author and year ("Abraham 1994"),
    with a letter where two share both; `references` in each explanation says which source a label means.
+   Each step also says where its number went. `feeds` names the later work that took it, by its position in the list, and how:
+   `copied`, `units_converted`, `standard_state_converted`, `calculated` (used in a calculation, such as a vapor pressure combined
+   with a solubility), `averaged`, `same_number` (the numbers agree, but no citation was found) or `not_seen` (cited as the source, but
+   we haven't seen the number there). `quantity` says what was taken. The work that took it is the one that names it. A paper
+   that measured one quantity and took the other from an earlier work has `own`, the quantity it measured; the earlier work feeds that
+   paper, not FreeSolv, which calculated nothing. `validate.py` rejects a solubility or vapor pressure that feeds FreeSolv directly.
 2. **Shortcomings** of FreeSolv's value, or why it is kept. Each is marked `shown`, `likely` or `unknown`. A source we could not
    read is a reason for caution, not evidence of an error. A number with no experiment behind it can't be audited, which does not
    prove it wrong either.

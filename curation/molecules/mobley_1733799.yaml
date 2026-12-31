@@ -65,6 +65,7 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Parsons 1971 and Cabani 1981
+    quantity: hydration free energy
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -77,6 +78,10 @@ explanation:
     note: Table VII, p. 590. Its reference list gives Parsons 1971 as the source. FreeSolv cites this paper and
       Parsons 1971, and both give −7.13. The note in FreeSolv says −5.85 is an average of −7.13 and −5.24, which
       are this one measurement with a 1 M and a 1 atm gas
+    quantity: hydration free energy
+    feeds:
+    - step: 0
+      how: averaged
     problem: One measurement was averaged with itself on two different scales. FreeSolv gives −5.85 kcal/mol, but
       this work gives −7.13 for this compound.
   - work: Parsons et al.
@@ -89,6 +94,14 @@ explanation:
     sources:
     - parsons1971effect
     note: Table 6, p. 535. Measured vapor pressure of the solid, combined with a solubility
+    quantity: hydration free energy
+    feeds:
+    - step: 0
+      how: averaged
+    - step: 1
+      how: standard_state_converted
+    own:
+    - vapor pressure
   - work: Allison, Baldwin and Rochester
     year: 1971
     kind: inputs
@@ -102,10 +115,14 @@ explanation:
     not_obtained: Unpublished result; nothing to retrieve
     input_for: solubility
     evidence: measured
+    quantity: solubility
+    feeds:
+    - step: 2
+      how: calculated
   trail: measurement_read
-  genealogy_summary: 'The original measurement was found and read: Parsons 1971. Parsons 1971 measured only the
-    vapor pressure itself. The solubility was measured by Allison 1971, which we have not read. The listed uncertainty,
-    0.83, is a stated value.'
+  genealogy_summary: 'The original measurement was found and read: Parsons 1971. Parsons 1971 measured the vapor
+    pressure and calculated the hydration free energy from it and a solubility taken from an earlier work. The solubility
+    was measured by Allison 1971, which we have not read. The listed uncertainty, 0.83, is a stated value.'
   cause: One measurement was averaged with itself on two different scales
   cause_confidence: shown
   assessment_heading: What is wrong with it

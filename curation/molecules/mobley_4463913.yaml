@@ -63,6 +63,7 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites 10.1139/v91-2
+    quantity: hydration free energy
   - work: Guthrie
     year: 1991
     kind: compilation
@@ -73,17 +74,27 @@ explanation:
     sources:
     - guthrie1991distant
     note: Table 7, p. 1901. Calculated there from a solubility and a vapor pressure taken from two other works
+    quantity: hydration free energy
+    feeds:
+    - step: 0
+      how: standard_state_converted
   - work: Smith
     year: 1942
-    kind: measurement
+    kind: inputs
     printed: 5.0% by mass at 25 °C
     dg: null
     basis: read
-    link: same_number
+    link: documented
     sources:
     - smith1942solubility
     note: Table 1, p. 230. Named by Guthrie 1991 as the source of the solubility, and measured there by titration
       to the cloud point
+    input_for: solubility
+    evidence: measured
+    quantity: solubility
+    feeds:
+    - step: 1
+      how: calculated
   - work: Morrison and Shaw
     year: 1933
     kind: inputs
@@ -96,11 +107,19 @@ explanation:
     note: Named by Guthrie 1991 as the source of the vapor pressure. Not read yet
     input_for: vapor pressure
     evidence: likely
+    quantity: vapor pressure
+    feeds:
+    - step: 1
+      how: calculated
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Guthrie 1991 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The vapor pressure was probably
-    measured by Morrison 1933, but we have not read it, so the method is unchecked. The listed uncertainty, 0.60,
-    is FreeSolv's placeholder for a missing one, not a measured error.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Smith 1942, which we read. The vapor pressure was probably measured by Morrison 1933, but we have not read
+    it, so the method is unchecked. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
+    a measured error.
+  origin_gap:
+    status: not_confirmed
+    note: The trail leads to Morrison 1933, but we could not read it, so the method and conditions are unchecked.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
   - kind: Original papers still to be read
@@ -127,6 +146,7 @@ explanation:
   references:
     Guthrie 1991: guthrie1991distant
     Morrison 1933: morrison1933byproducts
+    Smith 1942: smith1942solubility
   evidence_class: compiled_only
 open_questions: []
 provenance:

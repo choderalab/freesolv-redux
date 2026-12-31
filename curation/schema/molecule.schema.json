@@ -326,7 +326,8 @@
               "basis",
               "note",
               "link",
-              "sources"
+              "sources",
+              "quantity"
             ],
             "properties": {
               "work": {
@@ -404,8 +405,59 @@
                 "description": "What went wrong when the next work took its number from this one: it was miscopied, misconverted, used at the wrong temperature, or is not in this work. Set by mark_problems in tools/explain.py."
               },
               "evidence": {
-                "enum": ["measured", "likely", "compiled", "unknown"],
+                "enum": [
+                  "measured",
+                  "likely",
+                  "compiled",
+                  "unknown"
+                ],
                 "description": "Whether this work measured that quantity, collected it from other works, or we do not know. likely: probably the original measurement, but it was not read."
+              },
+              "quantity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "feeds": {
+                "type": "array",
+                "minItems": 1,
+                "description": "The later works that took something from this one",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "step",
+                    "how"
+                  ],
+                  "properties": {
+                    "step": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Position of the later work in this list"
+                    },
+                    "how": {
+                      "enum": [
+                        "copied",
+                        "units_converted",
+                        "standard_state_converted",
+                        "calculated",
+                        "averaged",
+                        "same_number",
+                        "not_seen"
+                      ],
+                      "description": "What that later work did with it"
+                    }
+                  }
+                }
+              },
+              "own": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "solubility",
+                    "vapor pressure"
+                  ]
+                },
+                "description": "What this paper measured itself, when it took the rest of its calculation from earlier works. Empty if it took both the solubility and the vapor pressure from them"
               }
             }
           }
@@ -423,24 +475,45 @@
           ]
         },
         "origin_class": {
-          "enum": ["no_measurement", "not_obtainable"],
+          "enum": [
+            "no_measurement",
+            "not_obtainable"
+          ],
           "description": "Set by rule for unsettled values. no_measurement: the trail was read to its end and names no measurement, and no other evidence is known; not_obtainable: the source is known but could not be obtained."
         },
         "evidence_class": {
-          "enum": ["supported", "weak_evidence", "compiled_only", "source_not_obtained", "no_usable_number", "no_measurement"],
+          "enum": [
+            "supported",
+            "weak_evidence",
+            "compiled_only",
+            "source_not_obtained",
+            "no_usable_number",
+            "no_measurement"
+          ],
           "description": "Set by rule (completeness.py). Molecules marked supported are in database.*; all molecules are in database_unsafe.*, where the others keep their v0.52 values."
         },
         "origin_gap": {
           "type": "object",
           "description": "Present when the trail does not reach an original experiment.",
-          "required": ["status", "note"],
+          "required": [
+            "status",
+            "note"
+          ],
           "additionalProperties": false,
           "properties": {
             "status": {
-              "enum": ["not_found", "not_confirmed", "not_traced", "no_experiment"],
+              "enum": [
+                "not_found",
+                "not_confirmed",
+                "not_traced",
+                "no_experiment"
+              ],
               "description": "not_found: no original experiment was identified. not_confirmed: a likely one was identified but could not be read. not_traced: the trail stops at a compilation that was not read. no_experiment: the number was calculated."
             },
-            "note": {"type": "string", "minLength": 1}
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "genealogy_summary": {

@@ -401,7 +401,7 @@ def borrowed_words(steps: list[dict], trail: str) -> str:
     m = next((x for x in reversed(steps) if x["kind"] == "measurement"), None)
     own = [q for q in ("solubility", "vapor pressure") if q not in [t["quantity"] for t in ts]]
     who = name(m["sources"][0]) if m else "That paper"
-    return (f" {who} measured only the {own[0]} itself. " if len(own) == 1 else f" {who} measured neither the solubility nor the vapor pressure itself. ") + inputs_words(steps).replace("It does cite its sources. ", "")
+    return (f" {who} measured the {own[0]} and calculated the hydration free energy from it and a {ts[0]['quantity']} taken from an earlier work. " if len(own) == 1 else f" {who} measured neither the solubility nor the vapor pressure itself. ") + inputs_words(steps).replace("It does cite its sources. ", "")
 
 
 def inputs_words(steps: list[dict]) -> str:
@@ -636,6 +636,75 @@ def against(rec: dict, steps: list[dict], trail: str, ms: list[dict]) -> dict:
     return dict(kind=kind, confidence="shown", text=t)
 
 
+HOW = {"copied": "copied without change", "units_converted": "copied, with the units converted", "standard_state_converted": "copied, with the standard state (and any units) converted",
+       "calculated": "used in a calculation", "averaged": "averaged or selected with other values", "same_number": "the same number, but no citation was found", "not_seen": "cited as the source; we have not seen the number there"}
+
+
+def _unit(printed: str) -> tuple[str, str]:
+    """(unit, gas standard state) of a printed free energy or partition value."""
+    p = printed.lower()
+    u = "kcal" if "kcal" in p else "kJ" if "kj/mol" in p else "log" if re.search(r"\blog\b", p) else "other" if p else ""
+    return u, "1 atm" if "1 atm" in p and u in ("kcal", "kJ") else "1 M"
+
+
+def _names(text: str, g: dict) -> bool:
+    """The text names this work: its first author, then its year."""
+    who = re.split(r"[ ,;(]", g["work"])[0]
+    if any((tables()[2].get(k, {}).get("doi") or "~").lower() in text.lower() for k in g["sources"]) or "v91-2" in text and (g["work"], g["year"]) == ("Guthrie", 1991):
+        return True
+    return bool(g["year"] and re.search(rf"\b{re.escape(who)}\b(?:(?!\d{{4}})[^;]){{0,60}}?\(?{g['year']}", text))
+
+
+def _how(g: dict, t: dict, up: int, cited: bool, cause: str) -> str:
+    """What the later work t did with what it took from g."""
+    whole, tn = g["quantity"] == "hydration free energy", t["note"]
+    if whole and not cited:
+        return "same_number"
+    if not whole and t["quantity"] != "hydration free energy" and "alculated" not in tn:
+        return "copied"
+    if g.get("input_for") == "air-water value" and t["kind"] == "selection" or whole and up == 0 and cause.startswith("One measurement was averaged") or whole and "observed values" in tn:
+        return "averaged"
+    if not whole:
+        return "calculated"
+    if not g["printed"] or not t["printed"] or "not listed" in g["printed"] or "no free energy" in g["printed"]:
+        return "not_seen"
+    (a, b), (c, d) = _unit(g["printed"]), _unit(t["printed"])
+    return "standard_state_converted" if b != d else "copied" if a == c != "other" and "as we converted it" not in g["printed"] else "units_converted"
+
+
+def connect(steps: list[dict], cause: str = "") -> None:
+    """Say for every step which later work took something from it (`feeds`: the position of that work in the trail, and what it did, see HOW)
+    and what was taken (`quantity`). `own` lists what a paper measured itself when it borrowed the rest of its calculation.
+    The work that took it is the one that names it; only if no step names it is it the nearest earlier step that could have used it.
+    """
+    for i, g in enumerate(steps):
+        q = g.get("input_for", "")
+        inside = re.search(r"^(.*) in ([A-Z][^ ]*) (\d{4})$", q)
+        note = g["note"]
+        g["quantity"] = inside[1] if inside else q or ("partition coefficient" if g["kind"] == "inputs" and g["dg"] is None and re.search("partition coefficient|water to alkane|water and dodecane", note) else
+                                                       "partial pressure" if g["kind"] == "inputs" and g["dg"] is None and "partial pressure" in note else
+                                                       "solubility" if g["kind"] in ("inputs", "selection") and g["dg"] is None and re.search("[Ss]olubilit|g per 100|g/100 g|two liquid layers|solution with an interferometer", note + g["printed"]) else
+                                                       "vapor pressure" if g["kind"] == "inputs" and g["dg"] is None and "vapor pressure" in note else "hydration free energy")
+        if not i:
+            continue
+        before = [k for k in range(i) if steps[k]["link"] != "parallel"]
+        # the work that took it: named inside `input_for`; or named by this step's note as citing it; or an earlier work whose note names it
+        ups = [k for k in before if inside and steps[k]["work"].startswith(inside[2]) and str(steps[k]["year"]) == inside[3]]
+        if not ups:
+            citing = " ".join(re.findall(r"[Nn]amed(?:, with [^,]*,)? by [^,;:]*|[^.;]*\b(?:gives? it as|cites? it|uses? it|name it)\b", note))
+            ups = [k for k in before if k and _names(citing, steps[k])]
+            ups += [k for k in before if k not in ups and _names(steps[k]["note"], g) and (not ups or k == 0)]
+        if not ups:
+            whole = [k for k in before if not steps[k].get("input_for")]
+            ups = [whole[-1] if q else next(k for k in reversed(before) if steps[k]["kind"] in ("freesolv", "reuse", "selection", "compilation") and not steps[k].get("input_for"))]
+        g["feeds"] = [dict(step=k, how=_how(g, steps[k], k, bool(inside) or _names(steps[k]["note"], g) or _names(citing, steps[k]) if not inside else True, cause)) for k in sorted(set(ups))]
+    for k, t in enumerate(steps):
+        got = {q for g in steps if k in [f["step"] for f in g.get("feeds", [])] for q in ("solubility", "vapor pressure") if q in g["quantity"]}
+        # an `inputs` step counts only if its note says that the paper measured the vapor pressure itself
+        if got and (t["kind"] == "measurement" or t["kind"] == "inputs" and t["quantity"] == "hydration free energy" and re.search(r"vapor pressure of the solid measured", t["note"])):
+            t["own"] = [q for q in ("solubility", "vapor pressure") if q not in got]
+
+
 def mark_problems(steps: list, cause: str, confidence: str = "") -> None:
     """Say at which step a number went wrong. The note goes on the cited work: the problem is between it and the work that took
     its number. The rules are the same for every molecule:
@@ -675,6 +744,7 @@ def justify(rec: dict) -> dict:
     unc = f"The listed uncertainty, {fs['d_expt']:.2f}, " + ("is " + ("the cited paper's suggested error for transfer from water to hexadecane, not for hydration." if fs["expt_reference"] == "10.1039/P29900000291" else "a stated value.") if stated else "is FreeSolv's placeholder for a missing one, not a measured error.")
     hand = tables()[1].get(rec["mobley_id"], {})
     used = [d for d in rec["determinations"] if d["used"]]
+    connect(steps, hand.get("cause", ""))
     mark_problems(steps, hand.get("cause", ""), hand.get("confidence", ""))
     more = inputs_words(steps) if trail == "inputs" else ""
     out = dict(genealogy=steps, trail=trail, genealogy_summary=" ".join(x for x in (words, more, unc) if x))

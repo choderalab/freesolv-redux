@@ -67,6 +67,7 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Rizzo 2006
+    quantity: hydration free energy
   - work: Rizzo et al.
     year: 2006
     kind: reuse
@@ -77,6 +78,10 @@ explanation:
     sources:
     - rizzo2006estimation
     note: Table S1, no. 369. Reused for testing a solvation model; credits Abraham 1990
+    quantity: hydration free energy
+    feeds:
+    - step: 0
+      how: copied
   - work: Abraham et al.
     year: 1994
     kind: compilation
@@ -89,6 +94,10 @@ explanation:
     note: Table 4, p. 1785. Its reference list gives Cabani 1981 as the source. The number is not the one in that
       source, which corresponds to log L = 7.68. Abraham 1990 lists 7.68 (Table 1, p. 294), so 6.48 is probably
       a misprint
+    quantity: hydration free energy
+    feeds:
+    - step: 1
+      how: same_number
   - work: Cabani et al.
     year: 1981
     kind: compilation
@@ -99,6 +108,10 @@ explanation:
     sources:
     - cabani1981group
     note: Table VII, p. 590. Its reference list gives Parsons 1971 as the source
+    quantity: hydration free energy
+    feeds:
+    - step: 2
+      how: units_converted
     problem: 'Likely cause: misprint in a compilation. Abraham 1994a gives −8.84 kcal/mol, but this work gives −10.48
       for this compound.'
   - work: Parsons et al.
@@ -111,6 +124,12 @@ explanation:
     sources:
     - parsons1971effect
     note: Table 6, p. 535. Measured vapor pressure of the solid, combined with a solubility
+    quantity: hydration free energy
+    feeds:
+    - step: 3
+      how: standard_state_converted
+    own:
+    - vapor pressure
   - work: Sidgwick and Allott
     year: 1923
     kind: inputs
@@ -124,11 +143,15 @@ explanation:
       temperatures
     input_for: solubility
     evidence: measured
+    quantity: solubility
+    feeds:
+    - step: 4
+      how: calculated
   trail: copying
   genealogy_summary: The original source was found and read. FreeSolv's number differs from it because it changed
-    when it was copied. Parsons 1971 measured only the vapor pressure itself. The solubility was measured by Sidgwick
-    1923, which we have not read. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not
-    a measured error.
+    when it was copied. Parsons 1971 measured the vapor pressure and calculated the hydration free energy from it
+    and a solubility taken from an earlier work. The solubility was measured by Sidgwick 1923, which we have not
+    read. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.
   cause: Misprint in a compilation
   cause_confidence: likely
   assessment_heading: What is wrong with it
