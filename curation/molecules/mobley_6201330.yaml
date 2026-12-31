@@ -34,35 +34,63 @@ determinations:
     - 333.1
   dg: -9.359
   sigma: 0.356
-  used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv.
-  duplicate_of: null
+  used: false
+  reason: Original papers not read; numbers taken from GuthrieSolv. Same data as the paper that was read.
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
     by: scripted read of the compilation file
     date: '2026-12-28'
     note: See the papers named in the reported value.
+  exclusion: duplicate
+- id: d2
+  source: perlovich2005parabens
+  via: null
+  location: Table 1, p. 27; Tables 5 and 6, pp. 30-31
+  method: vp_solubility
+  tier: B
+  reported: ln(P/Pa) = 42.6 - 14883/T; solubility in water 3.7E-5 mole fraction at 25 C (from Alexander 1978)
+  inputs:
+    kind: vp_solubility
+    P: 0.0007003
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.002048
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -9.359
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Vapor pressure of the solid measured by gas saturation between 30 and 60 C, each point
+    at least five times. We fitted the listed points again and extrapolated to 25 C; the paper prints its own fit
+    with rounded coefficients. The solubility was measured in another paper, which was not read. The error of 20%
+    covers the short extrapolation and the unread solubility.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/perlovich2005parabens.csv.
 consensus:
   value: -9.359
-  sigma: 0.455
+  sigma: 0.4
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
-  - systematic
+  - single_determination
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -9.37 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -9.36 ± 0.46 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first. The values found
-  so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -9.37 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Perlovich 2005). The combined value is -9.36 ± 0.40 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -104,41 +132,45 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - perlovich2005parabens
-    note: Named by Geballe 2010 as the source of the vapor pressure. Not read yet
+    note: Named by Geballe 2010 as the source of the vapor pressure. It measured this quantity
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2010 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Alexander 1978, but we have not read it, so the method is unchecked. The vapor pressure was probably
-    measured by Perlovich 2005, but we have not read it, so the method is unchecked. The listed uncertainty, 0.22,
-    is a stated value.
+    measured by Alexander 1978, but we have not read it, so the method is unchecked. The vapor pressure was measured
+    by Perlovich 2005, which we read. The listed uncertainty, 0.22, is a stated value.
   origin_gap:
     status: not_confirmed
-    note: The trail leads to Alexander 1978 and Perlovich 2005, but we could not read them, so the method and conditions
-      are unchecked.
-  assessment_heading: Why it is not settled yet
+    note: The trail leads to Alexander 1978, but we could not read it, so the method and conditions are unchecked.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: The combined evidence, −9.36 ± 0.40, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Perlovich 2005 may be the original source of FreeSolv's value, so it is not
+      independent support.
   measurements:
+  - id: d2
+    year: 2005
+    trust: limited
+    weight: 1.0
+    appraisal: The vapor pressures were measured close to 25 °C, at 14 to 16 temperatures, five or more times each,
+      and the apparatus was checked against benzoic acid. The solubilities come from another paper.
   - id: d1
     year: null
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
       unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.36 ± 0.46 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −9.36 ± 0.40 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
     robustness: provisional
     leave_one_out:
     - -9.359
@@ -150,8 +182,4 @@ explanation:
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-30'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+  date: '2026-12-31'

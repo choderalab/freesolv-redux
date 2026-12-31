@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: perlovich2006diflunisal
+  via: null
+  location: Tables 1 and 2, p. 153
+  method: vp_solubility
+  tier: B
+  reported: solubility 6.19E-6 mole fraction at pH 2.0 and 25 C; free energies of solution and solvation that differ
+    by 41.6 kJ/mol, the free energy of sublimation (1 atm gas)
+  inputs:
+    kind: vp_solubility
+    P: 0.005219
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.0003426
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.3
+  dg: -7.11
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Measured on the right-handed (+) form. The free energy of sublimation comes from the
+    same group; its original vapor pressures are in a paper that was not read. The solubility was measured at pH
+    2.0, where the acid is almost entirely un-ionized, three times or more, with an error of 2 to 2.5%. The error
+    of 30% allows for the extrapolation of the vapor pressure to 25 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-30'
+    note: See extractions/perlovich2006diflunisal.csv.
+- id: d2
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, same skeleton; racemate and enantiomers have equal hydration
@@ -24,17 +55,20 @@ determinations:
     T_K: 298.15
   dg: -7.113
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-30'
+    date: '2026-12-31'
+  exclusion: superseded
 consensus:
-  value: -7.113
-  sigma: 0.45
+  value: -7.11
+  sigma: 0.43
   method: single
   birge_ratio: null
   tau: null
@@ -44,14 +78,11 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -7.00 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -7.11 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB 2015), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first. The values found
-  so far agree with FreeSolv within 0.2 kcal/mol.
+rationale: FreeSolv lists -7.00 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Perlovich 2006). The combined value is -7.11 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -110,38 +141,45 @@ explanation:
     status: not_found
     note: 'The original measurement of the solubility has not been identified: the works cited for it are collections
       of data, or we have not been able to check them.'
-  assessment_heading: Why it is not settled yet
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.
+    text: 'The combined evidence, −7.11 ± 0.43, is 0.11 kcal/mol from FreeSolv''s value, so the value is kept and
+      only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value.'
   measurements:
-  - id: d1
+  - id: d2
     year: 2015
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 2006
+    trust: limited
+    weight: 1.0
+    appraisal: The solubilities were measured at 25 °C in a buffer of pH 2.0, so nearly all of the acid is un-ionized,
+      as FreeSolv requires. The buffer contains salt, which may lower the solubility slightly.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −7.11 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −7.11 ± 0.43 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -7.113
-    - -7.113
+    - -7.11
+    - -7.11
   references:
     Avdeef 2007: avdeef2007solubility
     Geballe 2010: geballe2010sampl2
     Perlovich 2004c: perlovich2004sublimation
+    Perlovich 2006: perlovich2006diflunisal
     Sander 2023: sander2023compilation
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-30'
+  date: '2026-12-31'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: the difference is smaller than the uncertainty of the combined value.'
