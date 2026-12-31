@@ -14,9 +14,10 @@ decision: insufficient_data
 flags: []
 rationale: 'FreeSolv lists 1.07 kcal/mol with a placeholder uncertainty. No measured value that can be used was
   found in the papers read so far or in Sander 2023, so FreeSolv''s value is kept. No measurement was found for
-  this compound. FreeSolv lists the same value, 1.07 kcal/mol, for the 1,3 isomer, and that value matches Guthrie
-  1991, which covers only the 1,3 isomer. The value for the 1,2 isomer may be a mix-up. Searched: Sander 2023, GuthrieSolv,
-  NIST ThermoML and the open literature.'
+  this compound. FreeSolv cites Rizzo 2006, but the table there does not list any bis(trifluoromethyl)benzene. FreeSolv
+  lists the same value, 1.07 kcal/mol, for the 1,3 isomer, and that value comes from Guthrie 1991, which covers
+  only the 1,3 isomer. The value for the 1,2 isomer is probably a mix-up. Searched: Sander 2023, GuthrieSolv, NIST
+  ThermoML and the open literature.'
 explanation:
   genealogy:
   - work: FreeSolv
@@ -29,27 +30,41 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Rizzo 2006
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Rizzo 2006, a solvation-model paper that reused published values. We have not
-    found the measurement behind it. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one,
-    not a measured error.
+  - work: Rizzo et al.
+    year: 2006
+    kind: reuse
+    printed: not listed
+    dg: null
+    basis: read
+    link: documented
+    sources:
+    - rizzo2006estimation
+    note: Table S1 of the supporting information. The source FreeSolv cites, but its table has no bis(trifluoromethyl)benzene.
+      FreeSolv lists the same value for the 1,3 isomer, which comes from Guthrie 1991, so the origin of this number
+      is unknown
+    dead_end: Does not say where the number was measured
+  trail: inputs
+  genealogy_summary: There is no gas-water measurement behind this number. Rizzo 2006 calculated it from a vapor
+    pressure and a solubility taken from other publications. The listed uncertainty, 0.60, is FreeSolv's placeholder
+    for a missing one, not a measured error.
   origin_gap:
     status: not_found
-    note: We have not found where this number was measured, so there is no method or set of conditions to check.
-  assessment_heading: Why it is not settled yet
+    note: The number was calculated from values taken from other publications. We have not found the experiments
+      that those values came from.
+  assessment_heading: Why the value is withdrawn
   shortcomings:
-  - kind: No usable measurement
+  - kind: No measurement identified
     confidence: shown
-    text: 'No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv''s
-      value is kept. No measurement was found for this compound. FreeSolv lists the same value, 1.07 kcal/mol, for
-      the 1,3 isomer, and that value matches Guthrie 1991, which covers only the 1,3 isomer. The value for the 1,2
-      isomer may be a mix-up. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature.'
+    text: The trail was followed to its end, Rizzo 2006. It does not say where the number was measured. We know
+      of no other measurement of this compound. The value is taken out of the database files and kept in withdrawn.txt.
+      It can return if a measurement is found.
   measurements: []
   synthesis: null
   references:
     Guthrie 1991: guthrie1991distant
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+  origin_class: no_measurement
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
