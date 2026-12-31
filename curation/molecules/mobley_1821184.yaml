@@ -35,6 +35,33 @@ determinations:
     note: See extractions/wetlaufer1964nonpolar.csv.
   exclusion: physical
 - id: d2
+  source: wolfenden1981affinities
+  via: null
+  location: Results, p. 851; Table I, column 3 (p. 850, log -4.33)
+  method: direct_partition
+  tier: A
+  reported: equilibrium constant water to vapor 4.7e-5 at 25 C, average for solutions of 0.0025, 0.005 and 0.01
+    M
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 4.7e-05
+    T_K: 298.15
+    compiler_rel_sigma: 0.2
+  dg: -5.904
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Ultraviolet absorbance of the vapor over solutions of known concentration at 25 C;
+    the reading was stable within 45 s. The vapor concentration rests on an absorption coefficient measured in cyclohexane,
+    not in the vapor. No uncertainty is given, so a 20% error is allowed.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-07'
+    note: See extractions/wolfenden1981affinities.csv.
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -48,17 +75,20 @@ determinations:
     T_K: 298.15
   dg: -5.548
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2026-12-31'
+  exclusion: superseded
 consensus:
-  value: -5.548
-  sigma: 0.45
+  value: -5.904
+  sigma: 0.255
   method: single
   birge_ratio: null
   tau: null
@@ -66,15 +96,12 @@ consensus:
   floors_applied:
   - systematic
   tiers:
-  - B
+  - A
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv lists -5.88 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used,
-  none of them read in the original paper. The combined value is -5.55 ± 0.45 kcal/mol. FreeSolv's value is kept
-  until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting
-  others (HSDB 2015), which repeat or derive numbers from other work, so the original measurements have to be identified
-  first.
+rationale: FreeSolv lists -5.88 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read
+  in the original paper (Wolfenden 1981). The combined value is -5.90 ± 0.26 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -87,26 +114,39 @@ explanation:
     sources:
     - duarteramosmatos2017approaches
     note: Cites Wolfenden 1981
-  trail: no_experiment
-  genealogy_summary: FreeSolv cites Wolfenden 1981. The listed uncertainty, 0.60, is FreeSolv's placeholder for
-    a missing one, not a measured error.
-  origin_gap:
-    status: not_found
-    note: We have not found where this number was measured, so there is no method or set of conditions to check.
-  assessment_heading: Why it is not settled yet
+  - work: Wolfenden et al.
+    year: 1981
+    kind: measurement
+    printed: 4.7e-5; -5.88 kcal/mol
+    dg: -5.91
+    basis: read
+    link: documented
+    sources:
+    - wolfenden1981affinities
+    note: Table I, p. 850, and text, p. 851
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Wolfenden 1981. The listed uncertainty, 0.60,
+    is FreeSolv''s placeholder for a missing one, not a measured error.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first.
+    text: The combined evidence, −5.90 ± 0.26, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and
+      only its uncertainty changes. Wolfenden 1981 may be the original source of FreeSolv's value, so it is not
+      independent support.
   measurements:
-  - id: d2
+  - id: d3
     year: 2015
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d2
+    year: 1981
+    trust: good
+    weight: 1.0
+    appraisal: The method measures the vapor directly at 25 °C, over at least a fivefold range of concentration,
+      and the identity of what was carried over was checked. The weaknesses are the 0.3 M salt and the missing uncertainties.
   - id: d1
     year: 1964
     trust: good
@@ -114,14 +154,14 @@ explanation:
     appraisal: Direct gas solubilities. The authors say that their values are 1 to 1.5% too low because some gas
       stayed in the water, which is negligible here.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.55 ± 0.45 kcal/mol. A further 0.20 was
+    text: 'One measurement was usable, so its value is taken directly: −5.90 ± 0.26 kcal/mol. A further 0.20 was
       added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside:
       Wetlaufer 1964 (1.72, a known problem with the measurement). We rate this result provisional, because it rests
       on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.548
-    - -5.548
+    - -5.904
+    - -5.904
   references:
     Sander 2023: sander2023compilation
     Wetlaufer 1964: wetlaufer1964nonpolar

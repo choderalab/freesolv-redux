@@ -18374,6 +18374,34 @@
     },
     {
      "id": "d2",
+     "source": "wolfenden1981affinities",
+     "via": null,
+     "location": "Results, p. 851; Table I, column 3 (p. 850, log -4.33)",
+     "method": "direct_partition",
+     "tier": "A",
+     "reported": "equilibrium constant water to vapor 4.7e-5 at 25 C, average for solutions of 0.0025, 0.005 and 0.01 M",
+     "inputs": {
+      "kind": "henry",
+      "form": "Kaw_cc",
+      "value": 4.7e-05,
+      "T_K": 298.15,
+      "compiler_rel_sigma": 0.2
+     },
+     "dg": -5.904,
+     "sigma": 0.15,
+     "used": true,
+     "reason": "Read in the paper. Ultraviolet absorbance of the vapor over solutions of known concentration at 25 C; the reading was stable within 45 s. The vapor concentration rests on an absorption coefficient measured in cyclohexane, not in the vapor. No uncertainty is given, so a 20% error is allowed.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-07",
+      "note": "See extractions/wolfenden1981affinities.csv."
+     }
+    },
+    {
+     "id": "d3",
      "source": "hsdb2015substances",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -18388,20 +18416,21 @@
      },
      "dg": -5.548,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read.",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement was read.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2026-12-31"
-     }
+     },
+     "exclusion": "superseded"
     }
    ],
    "consensus": {
-    "value": -5.548,
-    "sigma": 0.45,
+    "value": -5.904,
+    "sigma": 0.255,
     "method": "single",
     "birge_ratio": null,
     "tau": null,
@@ -18410,13 +18439,13 @@
      "systematic"
     ],
     "tiers": [
-     "B"
+     "A"
     ],
     "n": 1
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -5.88 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -5.55 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so the original measurements have to be identified first.",
+   "rationale": "FreeSolv lists -5.88 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them read in the original paper (Wolfenden 1981). The combined value is -5.90 ± 0.26 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -18431,29 +18460,45 @@
        "duarteramosmatos2017approaches"
       ],
       "note": "Cites Wolfenden 1981"
+     },
+     {
+      "work": "Wolfenden et al.",
+      "year": 1981,
+      "kind": "measurement",
+      "printed": "4.7e-5; -5.88 kcal/mol",
+      "dg": -5.91,
+      "basis": "read",
+      "link": "documented",
+      "sources": [
+       "wolfenden1981affinities"
+      ],
+      "note": "Table I, p. 850, and text, p. 851"
      }
     ],
-    "trail": "no_experiment",
-    "genealogy_summary": "FreeSolv cites Wolfenden 1981. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
-    "origin_gap": {
-     "status": "not_found",
-     "note": "We have not found where this number was measured, so there is no method or set of conditions to check."
-    },
-    "assessment_heading": "Why it is not settled yet",
+    "trail": "measurement_read",
+    "genealogy_summary": "The original measurement was found and read: Wolfenden 1981. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Original papers still to be read",
+      "kind": "Evidence agrees with FreeSolv",
       "confidence": "shown",
-      "text": "FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so the original measurements have to be identified first."
+      "text": "The combined evidence, −5.90 ± 0.26, is 0.02 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Wolfenden 1981 may be the original source of FreeSolv's value, so it is not independent support."
      }
     ],
     "measurements": [
      {
-      "id": "d2",
+      "id": "d3",
       "year": 2015,
       "trust": "not assessed",
-      "weight": 1.0,
+      "weight": null,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
+     },
+     {
+      "id": "d2",
+      "year": 1981,
+      "trust": "good",
+      "weight": 1.0,
+      "appraisal": "The method measures the vapor directly at 25 °C, over at least a fivefold range of concentration, and the identity of what was carried over was checked. The weaknesses are the 0.3 M salt and the missing uncertainties."
      },
      {
       "id": "d1",
@@ -18464,11 +18509,11 @@
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −5.55 ± 0.45 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside: Wetlaufer 1964 (1.72, a known problem with the measurement). We rate this result provisional, because it rests on a single paper.",
+     "text": "One measurement was usable, so its value is taken directly: −5.90 ± 0.26 kcal/mol. A further 0.20 was added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set aside: Wetlaufer 1964 (1.72, a known problem with the measurement). We rate this result provisional, because it rests on a single paper.",
      "robustness": "provisional",
      "leave_one_out": [
-      -5.548,
-      -5.548
+      -5.904,
+      -5.904
      ]
     },
     "references": {
@@ -118694,7 +118739,7 @@
     "ionizable",
     "tautomers"
    ],
-   "rationale": "FreeSolv gives -10.27 ± 0.60 kcal/mol from Wolfenden 1981, which is that paper's value at pH 7. The neutral base was measured at pH 10 and gives -10.24 kcal/mol at 25 °C. A later measurement from the same laboratory (Wolfenden 1987, 20 °C) is less negative by more than the stated errors explain, and we could not find why. The two together give -9.87 ± 0.71 kcal/mol, 0.39 from FreeSolv. The wide uncertainty reflects the disagreement.",
+   "rationale": "FreeSolv gives -10.27 ± 0.60 kcal/mol from Wolfenden 1981, which is that paper's value at pH 7. The neutral base was measured at pH 10 and gives -10.24 kcal/mol at 25 °C. A later measurement from the same laboratory (Wolfenden 1987, 20 °C) is less negative by more than the stated errors explain, and we could not find why. The two together give -9.89 ± 0.71 kcal/mol, 0.39 from FreeSolv. The wide uncertainty reflects the disagreement.",
    "explanation": {
     "genealogy": [
      {
@@ -118731,7 +118776,7 @@
      {
       "kind": "Difference too small or uncertain to act on",
       "confidence": "shown",
-      "text": "The combined evidence, −9.87 ± 0.71, is 0.40 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value. Wolfenden 1981 may be the original source of FreeSolv's value, so it is not independent support."
+      "text": "The combined evidence, −9.89 ± 0.71, is 0.38 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value. Wolfenden 1981 may be the original source of FreeSolv's value, so it is not independent support."
      }
     ],
     "measurements": [
@@ -118739,19 +118784,19 @@
       "id": "d3",
       "year": 1987,
       "trust": "limited",
-      "weight": 0.485,
+      "weight": 0.454,
       "appraisal": "Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured enthalpy."
      },
      {
       "id": "d1",
       "year": 1981,
-      "trust": "not rated",
-      "weight": 0.515,
-      "appraisal": "The value was read in the paper, but its method has not been described here yet."
+      "trust": "good",
+      "weight": 0.546,
+      "appraisal": "The method measures the vapor directly at 25 °C, over at least a fivefold range of concentration, and the identity of what was carried over was checked. The weaknesses are the 0.3 M salt and the missing uncertainties."
      }
     ],
     "synthesis": {
-     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Wolfenden 1981 (52%) and Wolfenden 1987 (48%). The measurements scatter more than their uncertainties explain, so an extra 0.49 kcal/mol was allowed for each and the final uncertainty is wider. Result: −9.87 ± 0.71 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good or better.",
+     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Wolfenden 1981 (55%) and Wolfenden 1987 (45%). The measurements scatter more than their uncertainties explain, so an extra 0.51 kcal/mol was allowed for each and the final uncertainty is wider. Result: −9.89 ± 0.71 kcal/mol. We rate this result provisional, because leaving out one paper moves the value by up to 0.42.",
      "robustness": "provisional",
      "leave_one_out": [
       -10.244,
@@ -118779,11 +118824,11 @@
     "lead_review": "Claude (lead reviewer), 2026-12-07"
    },
    "consensus": {
-    "value": -9.869,
-    "sigma": 0.709,
+    "value": -9.894,
+    "sigma": 0.706,
     "method": "random_effects_hk",
-    "birge_ratio": 2.253,
-    "tau": 0.489,
+    "birge_ratio": 2.73,
+    "tau": 0.508,
     "method_split": null,
     "floors_applied": [],
     "tiers": [
@@ -161606,8 +161651,8 @@
      },
      "dg": -6.474,
      "sigma": 0.15,
-     "used": false,
-     "reason": "Read in the paper. Association of the acid in the vapor was not corrected for; the paper calls the effect small, and a 15% floor is used. Left out: its method has the lowest trust rating, and it disagrees with every better documented measurement, by more than they disagree with one another.",
+     "used": true,
+     "reason": "Read in the paper. Association of the acid in the vapor was not corrected for; the paper calls the effect small, and a 15% floor is used.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -161615,8 +161660,7 @@
       "by": "two independent readings (AI agents)",
       "date": "2026-12-28",
       "note": "See extractions/butler1935solubility.csv."
-     },
-     "exclusion": "low_trust"
+     }
     },
     {
      "id": "d2",
@@ -161706,6 +161750,34 @@
     },
     {
      "id": "d5",
+     "source": "wolfenden1981affinities",
+     "via": null,
+     "location": "Table I, column 3, footnote h (p. 850)",
+     "method": "direct_partition",
+     "tier": "A",
+     "reported": "log(RH vapor/RH water) = -4.74 at 25 C (measured in this study)",
+     "inputs": {
+      "kind": "henry",
+      "form": "log10_Kwa_cc",
+      "value": 4.74,
+      "T_K": 298.15,
+      "compiler_rel_sigma": 0.15
+     },
+     "dg": -6.467,
+     "sigma": 0.15,
+     "used": true,
+     "reason": "Read in the paper. Water-saturated nitrogen carried the radioactive acid from 0.01 M solution into water traps at 25.0 C. The pH was adjusted to keep the acid un-ionized. The solution held 0.3 M KCl, which was not corrected for; it would make the value slightly too positive. No uncertainty is given for this compound, so a 15% error is allowed.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-07",
+      "note": "See extractions/wolfenden1981affinities.csv."
+     }
+    },
+    {
+     "id": "d6",
      "source": "servant1991carboxylic",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -161721,7 +161793,7 @@
      "dg": -7.066,
      "sigma": 0.15,
      "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -161733,23 +161805,23 @@
     }
    ],
    "consensus": {
-    "value": -7.044,
-    "sigma": 0.185,
+    "value": -6.803,
+    "sigma": 0.217,
     "method": "random_effects_hk",
-    "birge_ratio": 0.538,
-    "tau": 0.0,
+    "birge_ratio": 1.925,
+    "tau": 0.3,
     "method_split": null,
     "floors_applied": [],
     "tiers": [
      "A"
     ],
-    "n": 2
+    "n": 4
    },
-   "decision": "revised_value",
+   "decision": "revised_within_uncertainty",
    "flags": [
     "ionizable"
    ],
-   "rationale": "FreeSolv lists -6.46 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read in the original paper (Khan 1995, Kim 2016). They range from -7.16 to -7.02 kcal/mol. The combined value is -7.04 ± 0.18 kcal/mol.",
+   "rationale": "FreeSolv lists -6.46 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read in the original paper (Butler 1935b, Khan 1995, Kim 2016, Wolfenden 1981). They range from -7.16 to -6.47 kcal/mol. The combined value is -6.80 ± 0.22 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -161846,19 +161918,19 @@
     ],
     "trail": "measurement_read",
     "genealogy_summary": "The original measurement was found and read: Butler 1935b. The listed uncertainty, 0.60, is FreeSolv's placeholder for a missing one, not a measured error.",
-    "cause": "Old measurement without a correction for pairing in the vapor",
+    "cause": "Rests on one old measurement; later measurements disagree",
     "cause_confidence": "likely",
     "assessment_heading": "What is wrong with it",
     "shortcomings": [
      {
-      "kind": "Old measurement without a correction for pairing in the vapor",
+      "kind": "Rests on one old measurement; later measurements disagree",
       "confidence": "likely",
-      "text": "The number goes back to one real measurement, by Butler 1935b. Carboxylic acids pair up in the vapor, so the total pressure counts more acid than Henry's law allows and the acid looks too volatile. The authors corrected acetic acid for this but say they did not correct this acid, because they thought the effect small. They also give no error, no pH and no test for losses, and we rate the paper low for acids. Khan 1995 worked in acidified water and found −7.02; Kim 2016 found −7.16. Both newer values are more negative. How much of the gap the pairing explains is not shown."
+      "text": "The number goes back to one measurement, by Butler 1935b. Wolfenden 1981 later found almost the same value, −6.47, with a different method, so the old number is not simply wrong. But Khan 1995 and Kim 2016 found −7.02 and −7.16. FreeSolv used only one side of this disagreement. Each side has a possible weakness. Butler and Ramchandani did not correct for the pairing of acid molecules in the vapor, which makes the acid look too volatile. Wolfenden et al. worked in 0.3 M salt, which has a small effect in the same direction. Kim and Kim do not state the pH, so part of their acid may have been ionized, which has the opposite effect. We cannot show which side is right, so all four are combined and the uncertainty covers the spread."
      },
      {
       "kind": "Newer measurements disagree with it",
       "confidence": "shown",
-      "text": "Both measurements used are more negative than FreeSolv's −6.46, and the combined value differs by 0.58 kcal/mol. All of them are newer than the 1935 source of FreeSolv's number. Methods: Khan 1995, partial pressure over acidified solutions, by a nitrogen flow method; Kim 2016, headspace of water in closed vials, trapped on a sorbent tube and analyzed by gas chromatography. We trust Khan 1995 most: it reports a controlled temperature, a check that equilibrium was reached, dilute solutions, repeat measurements and a calibration that doesn't rely on other Henry constants. The others carry more doubt."
+      "text": "All 4 measurements used are more negative than FreeSolv's −6.46, and the combined value differs by 0.34 kcal/mol. 3 of these 4 papers are newer than the 1935 source of FreeSolv's number. Methods: Khan 1995, partial pressure over acidified solutions, by a nitrogen flow method; Wolfenden 1981, radioactive solute carried from water by water-saturated nitrogen and caught in water traps; Kim 2016, headspace of water in closed vials, trapped on a sorbent tube and analyzed by gas chromatography. We trust Khan 1995 and Wolfenden 1981 most: each reports a controlled temperature and dilute solutions. The others carry more doubt."
      }
     ],
     "measurements": [
@@ -161866,7 +161938,7 @@
       "id": "d3",
       "year": 2016,
       "trust": "limited",
-      "weight": 0.187,
+      "weight": 0.229,
       "appraisal": "A headspace method designed for compounds that stick to surfaces. Much of the vapor was lost on the syringe walls, 20% for propionic acid and 75% for hexanoic acid, and the result depends on the correction for it. A second route in the same paper, from the liquid phase, gave constants 20 to 120 times smaller, and the authors set it aside. The pH is not given."
      },
      {
@@ -161880,30 +161952,37 @@
       "id": "d2",
       "year": 1995,
       "trust": "good",
-      "weight": 0.813,
+      "weight": 0.322,
       "appraisal": "Partial pressures were measured over dilute solutions acidified so that the acid is not ionized. The result did not depend on the nitrogen flow, so equilibrium was reached."
      },
      {
-      "id": "d5",
+      "id": "d6",
       "year": 1991,
       "trust": "not assessed",
       "weight": null,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
+      "id": "d5",
+      "year": 1981,
+      "trust": "good",
+      "weight": 0.287,
+      "appraisal": "The method measures the vapor directly at 25 °C, over at least a fivefold range of concentration, and the identity of what was carried over was checked. The weaknesses are the 0.3 M salt and the missing uncertainties."
+     },
+     {
       "id": "d1",
       "year": 1935,
       "trust": "low",
-      "weight": null,
+      "weight": 0.163,
       "appraisal": "Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is given (p953). Losses and an independent check are not described, and amines and acids were not corrected for ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the hydrocarbon gases come from other people's data (p953)."
      }
     ],
     "synthesis": {
-     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Khan 1995 (81%) and Kim 2016 (19%). They agree within their uncertainties. Result: −7.04 ± 0.18 kcal/mol. Read but set aside: Butler 1935b (−6.47, a poorly documented method, and in conflict with at least two better measurements that agree); von Hartungen 2004 (−6.87, a known problem with the measurement). We rate this result moderate, because 1 of the 2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.11.",
+     "text": "We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Khan 1995 (32%), Wolfenden 1981 (29%) and Kim 2016 (23%). The measurements scatter more than their uncertainties explain, so an extra 0.30 kcal/mol was allowed for each and the final uncertainty is wider. Result: −6.80 ± 0.22 kcal/mol. Read but set aside: von Hartungen 2004 (−6.87, a known problem with the measurement). We rate this result moderate, because 2 of the 4 papers used are rated good or better, and leaving out one paper moves the value by up to 0.17.",
      "robustness": "moderate",
      "leave_one_out": [
-      -7.157,
-      -7.018
+      -6.974,
+      -6.693
      ]
     },
     "references": {
@@ -161913,6 +161992,7 @@
      "Kim 2016": "kim2016simple",
      "Rizzo 2006": "rizzo2006estimation",
      "Sander 2023": "sander2023compilation",
+     "Wolfenden 1981": "wolfenden1981affinities",
      "von Hartungen 2004": "vonhartungen2004proton"
     }
    },
@@ -173125,47 +173205,51 @@
    "determinations": [
     {
      "id": "d1",
-     "source": "plyasunov2001semiempirical",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type T, exact structure",
-     "method": "other_cycle",
-     "tier": "C",
-     "reported": "Hscp = 3.3E+03 mol/(m3 Pa) at 298.15 K, temperature slope 8800 K",
+     "source": "wolfenden1981affinities",
+     "via": null,
+     "location": "Table I, column 3, footnote h (p. 850)",
+     "method": "direct_partition",
+     "tier": "A",
+     "reported": "log(RH vapor/RH water) = -6.90 at 25 C (measured in this study)",
      "inputs": {
       "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 3300.0,
-      "T_K": 298.15
+      "form": "log10_Kwa_cc",
+      "value": 6.9,
+      "T_K": 298.15,
+      "compiler_rel_sigma": 0.15
      },
-     "dg": -9.431,
-     "sigma": 0.4,
+     "dg": -9.413,
+     "sigma": 0.15,
      "used": true,
-     "reason": "Free energy of hydration from a thermodynamic cycle, listed by Sander; we read that paper, but have not matched this number to one in it.",
+     "reason": "Read in the paper. Water-saturated nitrogen carried the radioactive solute from 0.01 M solution into water traps at 25.0 C. The solution held 0.3 M KCl, which was not corrected for; it would make the value slightly too positive. No uncertainty is given for this compound, so a 15% error is allowed.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2026-12-31"
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2026-12-07",
+      "note": "See extractions/wolfenden1981affinities.csv."
      }
     }
    ],
    "consensus": {
-    "value": -9.431,
-    "sigma": 0.447,
+    "value": -9.413,
+    "sigma": 0.4,
     "method": "single",
     "birge_ratio": null,
     "tau": null,
     "method_split": null,
-    "floors_applied": [],
+    "floors_applied": [
+     "single_determination"
+    ],
     "tiers": [
-     "C"
+     "A"
     ],
     "n": 1
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv lists -9.40 kcal/mol. 1 measurement was used, none of them read in the original paper. The combined value is -9.43 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Plyasunov 2001), which repeat or derive numbers from other work, so the original measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol.",
+   "rationale": "FreeSolv lists -9.40 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Wolfenden 1981). The combined value is -9.41 ± 0.40 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -173182,55 +173266,49 @@
       "note": "Cites Abraham 1990"
      },
      {
-      "work": "Mobley et al.",
-      "year": 2007,
-      "kind": "compilation",
-      "printed": "-9.4 kCal/mol",
-      "dg": -9.4,
-      "basis": "paper_read",
-      "link": "same_number",
+      "work": "Wolfenden et al.",
+      "year": 1981,
+      "kind": "measurement",
+      "printed": "log -6.90; -9.38 kcal/mol",
+      "dg": -9.41,
+      "basis": "read",
+      "link": "documented",
       "sources": [
-       "mobley2007comparison"
+       "wolfenden1981affinities"
       ],
-      "note": "Lists the same number"
+      "note": "Table I, p. 850. FreeSolv cites Abraham 1990 instead, where we did not find this compound"
      }
     ],
-    "trail": "no_experiment",
-    "genealogy_summary": "FreeSolv cites Abraham 1990, but its own note says the paper was used for the uncertainty. The value matches Mobley 2007, a simulation paper that lists it to one decimal. We have not found the measurement behind it. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water to hexadecane, not for hydration.",
-    "origin_gap": {
-     "status": "not_found",
-     "note": "We have not found where this number was measured, so there is no method or set of conditions to check."
-    },
-    "assessment_heading": "Why it is not settled yet",
+    "trail": "measurement_read",
+    "genealogy_summary": "The original measurement was found and read: Wolfenden 1981. The listed uncertainty, 0.20, is the cited paper's suggested error for transfer from water to hexadecane, not for hydration.",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Original papers still to be read",
+      "kind": "Evidence agrees with FreeSolv",
       "confidence": "shown",
-      "text": "FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Plyasunov 2001), which repeat or derive numbers from other work, so the original measurements have to be identified first. The values found so far agree with FreeSolv within 0.2 kcal/mol."
+      "text": "The combined evidence, −9.41 ± 0.40, is 0.01 kcal/mol from FreeSolv's value, so the value is kept and only its uncertainty changes. Wolfenden 1981 may be the original source of FreeSolv's value, so it is not independent support."
      }
     ],
     "measurements": [
      {
       "id": "d1",
-      "year": 2001,
-      "trust": "not assessed",
+      "year": 1981,
+      "trust": "good",
       "weight": 1.0,
-      "appraisal": "We read this paper, but this number comes from a later source in Sander 2023 and has not been matched to one in the paper, so the method behind it is unchecked."
+      "appraisal": "The method measures the vapor directly at 25 °C, over at least a fivefold range of concentration, and the identity of what was carried over was checked. The weaknesses are the 0.3 M salt and the missing uncertainties."
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −9.43 ± 0.45 kcal/mol. We rate this result provisional, because it rests on a single paper.",
+     "text": "One measurement was usable, so its value is taken directly: −9.41 ± 0.40 kcal/mol. The uncertainty was raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single paper.",
      "robustness": "provisional",
      "leave_one_out": [
-      -9.431,
-      -9.431
+      -9.413,
+      -9.413
      ]
     },
     "references": {
      "Abraham 1990": "abraham1990thermodynamics",
-     "Mobley 2007": "mobley2007comparison",
-     "Plyasunov 2001": "plyasunov2001semiempirical",
-     "Sander 2023": "sander2023compilation"
+     "Wolfenden 1981": "wolfenden1981affinities"
     }
    },
    "open_questions": [],
@@ -211473,7 +211551,7 @@
    "full_text_read": "y",
    "access": "PDF on a university course site",
    "tier": "A",
-   "notes": "4-methylimidazole: 3.1 (±0.4) × 10^-8 at pH 10, 25 °C (p. 851); Table I log -7.51, pH 7 hydration potential -10.27."
+   "notes": "4-methylimidazole: 3.1 (±0.4) × 10^-8 at pH 10, 25 °C (p. 851); Table I log -7.51, pH 7 hydration potential -10.27. Also measured here: propionamide log -6.90, propionic acid log -4.74, 3-methylindole 4.7 × 10^-5."
   },
   "wolfenden1983affinities": {
    "citation": "Wolfenden, R.; Williams, R. Affinities of phosphoric acids, esters, and amides for solvent water. J. Am. Chem. Soc. 1983, 105, 1028-1031.",

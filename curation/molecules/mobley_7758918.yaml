@@ -24,10 +24,9 @@ determinations:
     compiler_rel_sigma: 0.15
   dg: -6.474
   sigma: 0.15
-  used: false
-  reason: 'Read in the paper. Association of the acid in the vapor was not corrected for; the paper calls the effect
-    small, and a 15% floor is used. Left out: its method has the lowest trust rating, and it disagrees with every
-    better documented measurement, by more than they disagree with one another.'
+  used: true
+  reason: Read in the paper. Association of the acid in the vapor was not corrected for; the paper calls the effect
+    small, and a 15% floor is used.
   duplicate_of: null
   verification:
     status: verified
@@ -35,7 +34,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/butler1935solubility.csv.
-  exclusion: low_trust
 - id: d2
   source: khan1995solubilities
   via: null
@@ -116,6 +114,33 @@ determinations:
     note: See extractions/vonhartungen2004proton.csv.
   exclusion: physical
 - id: d5
+  source: wolfenden1981affinities
+  via: null
+  location: Table I, column 3, footnote h (p. 850)
+  method: direct_partition
+  tier: A
+  reported: log(RH vapor/RH water) = -4.74 at 25 C (measured in this study)
+  inputs:
+    kind: henry
+    form: log10_Kwa_cc
+    value: 4.74
+    T_K: 298.15
+    compiler_rel_sigma: 0.15
+  dg: -6.467
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Water-saturated nitrogen carried the radioactive acid from 0.01 M solution into water
+    traps at 25.0 C. The pH was adjusted to keep the acid un-ionized. The solution held 0.3 M KCl, which was not
+    corrected for; it would make the value slightly too positive. No uncertainty is given for this compound, so
+    a 15% error is allowed.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-07'
+    note: See extractions/wolfenden1981affinities.csv.
+- id: d6
   source: servant1991carboxylic
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -130,7 +155,7 @@ determinations:
   dg: -7.066
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 3 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -140,22 +165,22 @@ determinations:
     date: '2026-12-31'
   exclusion: pending
 consensus:
-  value: -7.044
-  sigma: 0.185
+  value: -6.803
+  sigma: 0.217
   method: random_effects_hk
-  birge_ratio: 0.538
-  tau: 0.0
+  birge_ratio: 1.925
+  tau: 0.3
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
-decision: revised_value
+  n: 4
+decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv lists -6.46 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them read
-  in the original paper (Khan 1995, Kim 2016). They range from -7.16 to -7.02 kcal/mol. The combined value is -7.04
-  ± 0.18 kcal/mol.
+rationale: FreeSolv lists -6.46 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read
+  in the original paper (Butler 1935b, Khan 1995, Kim 2016, Wolfenden 1981). They range from -7.16 to -6.47 kcal/mol.
+  The combined value is -6.80 ± 0.22 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -231,31 +256,32 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Butler 1935b. The listed uncertainty, 0.60, is
     FreeSolv''s placeholder for a missing one, not a measured error.'
-  cause: Old measurement without a correction for pairing in the vapor
+  cause: Rests on one old measurement; later measurements disagree
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Old measurement without a correction for pairing in the vapor
+  - kind: Rests on one old measurement; later measurements disagree
     confidence: likely
-    text: The number goes back to one real measurement, by Butler 1935b. Carboxylic acids pair up in the vapor,
-      so the total pressure counts more acid than Henry's law allows and the acid looks too volatile. The authors
-      corrected acetic acid for this but say they did not correct this acid, because they thought the effect small.
-      They also give no error, no pH and no test for losses, and we rate the paper low for acids. Khan 1995 worked
-      in acidified water and found −7.02; Kim 2016 found −7.16. Both newer values are more negative. How much of
-      the gap the pairing explains is not shown.
+    text: The number goes back to one measurement, by Butler 1935b. Wolfenden 1981 later found almost the same value,
+      −6.47, with a different method, so the old number is not simply wrong. But Khan 1995 and Kim 2016 found −7.02
+      and −7.16. FreeSolv used only one side of this disagreement. Each side has a possible weakness. Butler and
+      Ramchandani did not correct for the pairing of acid molecules in the vapor, which makes the acid look too
+      volatile. Wolfenden et al. worked in 0.3 M salt, which has a small effect in the same direction. Kim and Kim
+      do not state the pH, so part of their acid may have been ionized, which has the opposite effect. We cannot
+      show which side is right, so all four are combined and the uncertainty covers the spread.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more negative than FreeSolv''s −6.46, and the combined value differs by 0.58
-      kcal/mol. All of them are newer than the 1935 source of FreeSolv''s number. Methods: Khan 1995, partial pressure
-      over acidified solutions, by a nitrogen flow method; Kim 2016, headspace of water in closed vials, trapped
-      on a sorbent tube and analyzed by gas chromatography. We trust Khan 1995 most: it reports a controlled temperature,
-      a check that equilibrium was reached, dilute solutions, repeat measurements and a calibration that doesn''t
-      rely on other Henry constants. The others carry more doubt.'
+    text: 'All 4 measurements used are more negative than FreeSolv''s −6.46, and the combined value differs by 0.34
+      kcal/mol. 3 of these 4 papers are newer than the 1935 source of FreeSolv''s number. Methods: Khan 1995, partial
+      pressure over acidified solutions, by a nitrogen flow method; Wolfenden 1981, radioactive solute carried from
+      water by water-saturated nitrogen and caught in water traps; Kim 2016, headspace of water in closed vials,
+      trapped on a sorbent tube and analyzed by gas chromatography. We trust Khan 1995 and Wolfenden 1981 most:
+      each reports a controlled temperature and dilute solutions. The others carry more doubt.'
   measurements:
   - id: d3
     year: 2016
     trust: limited
-    weight: 0.187
+    weight: 0.229
     appraisal: A headspace method designed for compounds that stick to surfaces. Much of the vapor was lost on the
       syringe walls, 20% for propionic acid and 75% for hexanoic acid, and the result depends on the correction
       for it. A second route in the same paper, from the liquid phase, gave constants 20 to 120 times smaller, and
@@ -273,19 +299,25 @@ explanation:
   - id: d2
     year: 1995
     trust: good
-    weight: 0.813
+    weight: 0.322
     appraisal: Partial pressures were measured over dilute solutions acidified so that the acid is not ionized.
       The result did not depend on the nitrogen flow, so equilibrium was reached.
-  - id: d5
+  - id: d6
     year: 1991
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d5
+    year: 1981
+    trust: good
+    weight: 0.287
+    appraisal: The method measures the vapor directly at 25 °C, over at least a fivefold range of concentration,
+      and the identity of what was carried over was checked. The weaknesses are the 0.3 M salt and the missing uncertainties.
   - id: d1
     year: 1935
     trust: low
-    weight: null
+    weight: 0.163
     appraisal: 'Air was bubbled through solutions of mole fraction 0.01 to 0.001 at 25 C, and the condensed vapor
       was analyzed with an interferometer (p952-953). The substances were distilled within narrow boiling ranges
       (p952), and each result is the mean of at least two reasonably concordant determinations, but no scatter is
@@ -293,17 +325,17 @@ explanation:
       ionization. Several entries were not measured here: acetic acid, acetone, the ethers, propyl acetate and the
       hydrocarbon gases come from other people''s data (p953).'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Khan 1995 (81%) and Kim 2016 (19%). They agree within
-      their uncertainties. Result: −7.04 ± 0.18 kcal/mol. Read but set aside: Butler 1935b (−6.47, a poorly documented
-      method, and in conflict with at least two better measurements that agree); von Hartungen 2004 (−6.87, a known
-      problem with the measurement). We rate this result moderate, because 1 of the 2 papers used is rated good
-      or better, and leaving out one paper moves the value by up to 0.11.'
+      have not read, counts for less. The largest weights are Khan 1995 (32%), Wolfenden 1981 (29%) and Kim 2016
+      (23%). The measurements scatter more than their uncertainties explain, so an extra 0.30 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −6.80 ± 0.22 kcal/mol. Read but set aside: von Hartungen
+      2004 (−6.87, a known problem with the measurement). We rate this result moderate, because 2 of the 4 papers
+      used are rated good or better, and leaving out one paper moves the value by up to 0.17.'
     robustness: moderate
     leave_one_out:
-    - -7.157
-    - -7.018
+    - -6.974
+    - -6.693
   references:
     Abraham 1990: abraham1990thermodynamics
     Butler 1935b: butler1935solubility
@@ -311,6 +343,7 @@ explanation:
     Kim 2016: kim2016simple
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Wolfenden 1981: wolfenden1981affinities
     von Hartungen 2004: vonhartungen2004proton
 open_questions: []
 provenance:
