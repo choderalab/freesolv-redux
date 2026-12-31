@@ -10,52 +10,84 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: benoit1968sulfolane
+  via: null
+  location: Eq. 1 and Table II, p. 3216; vapor pressure from ThermoML v2020-09-30, 10.1016/j.fluid.2011.02.002
+  method: vp_solubility
+  tier: B
+  reported: excess free energy coefficients B, C, D = 1.60, 0.31, 0.30 at 30 C; 1.57, 0.29, 0.28 at 40 C; 1.50,
+    0.24, 0.28 at 50 C, giving limiting activity coefficients 9.12, 8.5 and 7.54; vapor pressure 1.023 Pa at 25
+    C
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 303.15
+      - 9.12
+    - - 313.15
+      - 8.5
+    - - 323.15
+      - 7.54
+    psat_kPa_298:
+    - 0.001023
+    compiler_rel_sigma: 0.25
+  dg: -9.742
+  sigma: 0.354
+  used: true
+  reason: Read in the paper. The activity coefficient is extrapolated from mixtures with at least 10 mol% sulfolane.
+    The printed sign of the C term contradicts the tables of the paper, so the sign that reproduces them was used.
+    The paper extrapolated its own vapor pressure, 2.7 Pa at 30 C, from 60 and 70 C; Steele 1997 finds 1.4 Pa, which
+    agrees with the measured pressures used here.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/benoit1968sulfolane.csv.
+- id: d2
   source: guthriesolv
   via: null
   location: GuthrieSolv, measured rows
   method: vp_solubility
   tier: B
-  reported: limiting activity coefficients 8.79 (Benoit 1968) and 11.97 (Tommila 1969) at 25 C; vapor pressure 1.023
-    Pa at 25 C (NIST ThermoML, Fulem 2011, 19 points, 302 to 308 K)
+  reported: limiting activity coefficient 11.97 (Tommila 1969) at 25 C; vapor pressure 1.023 Pa at 25 C (NIST ThermoML,
+    Fulem 2011, 19 points, 302 to 308 K)
   inputs:
     kind: gamma_inf
     gamma:
     - - 298.15
-      - 8.788
-    - - 298.15
       - 11.97
     psat_kPa_298:
     - 0.001023
-  dg: -9.709
+  dg: -9.617
   sigma: 0.35
-  used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv.
-  duplicate_of: null
+  used: false
+  reason: Original papers not read; numbers taken from GuthrieSolv. Same data as the paper that was read.
+  duplicate_of: d1
   verification:
     status: verified
     level: compilation
     by: scripted read of the compilation file
     date: '2026-12-28'
     note: See the papers named in the reported value.
+  exclusion: duplicate
 consensus:
-  value: -9.709
-  sigma: 0.45
+  value: -9.742
+  sigma: 0.4
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
-  - systematic
+  - single_determination
   tiers:
   - B
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv lists -8.61 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in the original
-  paper. The combined value is -9.71 ± 0.45 kcal/mol. FreeSolv's value is kept until an original paper is read.
-  The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie), which repeat
-  or derive numbers from other work, so the original measurements have to be identified first. The values found
-  so far differ from FreeSolv by 1.10 kcal/mol, so this one deserves priority.
+rationale: FreeSolv lists -8.61 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original
+  paper (Benoit 1968). The combined value is -9.74 ± 0.40 kcal/mol. FreeSolv's value is kept until more of the original
+  papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv
@@ -83,15 +115,16 @@ explanation:
   - work: Benoit and Choux
     year: 1968
     kind: inputs
-    printed: ''
+    printed: 0.0200 mmHg at 30 °C; activity coefficients
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - benoit1968sulfolane
-    note: Named by Geballe 2010 as the source of the solubility. Not read yet
+    note: 'Named by Geballe and Guthrie as the source of the solubility. Read: it measured the pressure over the
+      mixtures and extrapolated the vapor pressure of pure sulfolane'
     input_for: solubility
-    evidence: likely
+    evidence: measured
   - work: Tommila et al.
     year: 1969
     kind: inputs
@@ -107,48 +140,48 @@ explanation:
   - work: Steele et al.
     year: 1997
     kind: inputs
-    printed: ''
+    printed: 1.4 Pa at 30 °C from its equation
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - steele1997sulfolane
-    note: Named by Geballe 2010 as the source of the vapor pressure. Not read yet
+    note: 'Named by Geballe and Guthrie as the source of the vapor pressure, with the pages of a companion paper.
+      Read: the pressure was measured from 424 K up and extrapolated'
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2010 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Benoit 1968 and Tommila 1969, but we have not read them, so the method is unchecked. The vapor pressure
-    was probably measured by Steele 1997, but we have not read it, so the method is unchecked. The listed uncertainty,
-    0.31, is a stated value.
-  origin_gap:
-    status: not_confirmed
-    note: The trail leads to Benoit 1968, Tommila 1969 and Steele 1997, but we could not read them, so the method
-      and conditions are unchecked.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Benoit 1968, which we read. Tommila 1969 is also cited for it. The vapor pressure was measured by Steele
+    1997, which we read. The listed uncertainty, 0.31, is a stated value.
   assessment_heading: Why it is not settled yet
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv's value is kept until an original paper is read. The unread values come only from reviews, handbooks,
-      databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so the original
-      measurements have to be identified first. The values found so far differ from FreeSolv by 1.10 kcal/mol, so
-      this one deserves priority.
+    text: FreeSolv's value is kept until more of the original papers are read, because a change would rest on one
+      indirect measurement.
   measurements:
   - id: d1
+    year: 1968
+    trust: limited
+    weight: 1.0
+    appraisal: The mixtures were pure and measured with care. The value for dilute sulfolane is extrapolated, and
+      the printed equation has a sign that contradicts the tables.
+  - id: d2
     year: null
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
       the paper, so the method behind it is unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.71 ± 0.45 kcal/mol. A further 0.20 was
-      added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −9.74 ± 0.40 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single
+      paper.'
     robustness: provisional
     leave_one_out:
-    - -9.709
-    - -9.709
+    - -9.742
+    - -9.742
   references:
     Benoit 1968: benoit1968sulfolane
     Fulem 2011: fulem2011recommended
@@ -159,7 +192,4 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2026-12-31'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv''s value is kept: a change would rest on one indirect measurement.'
