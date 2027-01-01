@@ -10,6 +10,38 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: gross1933slightly
+  via: null
+  location: Table I, p. 651
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.0479 mol per 1000 g of water at 30 C, estimated error 1%; vapor pressure 8910 Pa at 40
+    C, Garcia-Gimenez 2004 (NIST ThermoML)
+  inputs:
+    kind: vp_solubility
+    P: 8910
+    P_units: Pa
+    P_T_K: 313.15
+    S: 0.0475
+    S_units: M
+    S_T_K: 303.15
+    compiler_rel_sigma: 0.05
+    dH_phase_kJ: 36.1
+    dH_phase_sigma_kJ: 2.0
+  dg: -1.966
+  sigma: 0.381
+  used: true
+  reason: Read in the paper. The solubility was measured with an interferometer. The vapor pressure at 40 C is carried
+    to 30 C with the enthalpy that follows from it and the boiling point Gross 1933 gives (106.67 C at 1 atm), 36.1
+    kJ/mol. 0.0479 mol/kg of water is 0.0475 M.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/gross1933slightly.csv.
+- id: d2
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,18 +55,20 @@ determinations:
     T_K: 298.15
   dg: -1.959
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement
+    was read. Its number may come from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
+  exclusion: superseded
 consensus:
-  value: -1.959
-  sigma: 0.45
+  value: -1.966
+  sigma: 0.433
   method: single
   birge_ratio: null
   tau: null
@@ -44,13 +78,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists -1.95 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
-  was used, none of them read in the original paper. The combined value is -1.96 ± 0.45 kcal/mol. FreeSolv v0.52's
-  value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases
-  or papers quoting others (Hine 1975), which repeat or derive numbers from other work, so the original measurements
-  have to be identified first. The values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.
+  was used, 1 of them read in the original paper (Gross 1933). The combined value is -1.97 ± 0.43 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -220,8 +251,8 @@ explanation:
     link: documented
     sources:
     - gross1933slightly
-    note: 'Seidell 1941, p. 98, names it as a source of the solubility. Table I, p. 651: 6.88 g per 1000 g of water
-      at 30 °C, with an estimated error of 1%, measured with an interferometer'
+    note: 'Seidell 1941, p. 98, names it as a source of the solubility. Table I, p. 651. Table I, p. 651: 6.88 g
+      per 1000 g of water at 30 °C, with an estimated error of 1%, measured with an interferometer'
     input_for: solubility in Seidell 1941
     evidence: measured
     quantity: solubility
@@ -239,34 +270,34 @@ explanation:
     status: not_found
     note: 'Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we
       looked for Jordan 1954 and could not get it.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The trail leads to Jordan 1954, which we looked for and could not obtain. That says nothing against the
-      value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value.
-      The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Hine 1975), which repeat or derive numbers from other work,
-      so the original measurements have to be identified first. The values found so far agree with FreeSolv v0.52
-      within 0.2 kcal/mol.
+    text: The combined evidence, −1.97 ± 0.43 kcal/mol, is 0.02 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Gross 1933 may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
   measurements:
-  - id: d1
+  - id: d2
     year: 1975
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
+  - id: d1
+    year: 1933
+    trust: good
+    weight: 1.0
+    appraisal: The solubilities of 16 compounds were measured by interferometry at 30 °C. The nitroanilines differ
+      from earlier values by more than the authors expected.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −1.96 ± 0.45 kcal/mol. A further 0.20 kcal/mol
+    text: 'One measurement was usable, so its value is taken directly: −1.97 ± 0.43 kcal/mol. A further 0.20 kcal/mol
       was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
       result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -1.959
-    - -1.959
+    - -1.966
+    - -1.966
   references:
     Chambers 1996: chambers1996model
     Deno 1960: deno1960activity
@@ -278,8 +309,7 @@ explanation:
     Sander 2023: sander2023compilation
     Seidell 1941: seidell1941solubilities
     Stull 1947: stull1947vapor
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

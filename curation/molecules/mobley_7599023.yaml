@@ -10,6 +10,35 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: andrews1950benzene
+  via: null
+  location: Table I, p. 3113
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.041 g per 100 cc of saturated solution at 25.0 C; vapor pressure 550.8 Pa at 25 C, NIST
+    ThermoML, Verevkin 2015a
+  inputs:
+    kind: vp_solubility
+    P: 550.8
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.0026113
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.06
+  dg: -1.46
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Measured by shaking to saturation at 25.0 C, extraction with hexane and ultraviolet
+    absorption. The vapor pressure was read in the NIST data file, not in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/andrews1950benzene.csv.
+- id: d2
   source: hansen1993determination
   via: null
   location: Tables II and III, p. 548
@@ -35,7 +64,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hansen1993determination.csv.
-- id: d2
+- id: d3
   source: hiatt2013determination
   via: null
   location: Table 2, p. 907
@@ -61,7 +90,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/hiatt2013determination.csv.
-- id: d3
+- id: d4
   source: hovorka1997determination
   via: null
   location: Table 2, p. 928
@@ -87,7 +116,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/hovorka1997determination.csv.
-- id: d4
+- id: d5
   source: kondoh1997optimization
   via: null
   location: Table 3, p. 84
@@ -112,7 +141,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/kondoh1997optimization.csv.
-- id: d5
+- id: d6
   source: lau2010measuring
   via: null
   location: ThermoML v2020-09-30, 10.1021/je100701w
@@ -137,7 +166,7 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-30'
     note: See extractions/thermoml2020.csv.
-- id: d6
+- id: d7
   source: li1993measurement
   via: null
   location: Table III, p. 1448
@@ -162,7 +191,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
-- id: d7
+- id: d8
   source: shiu1997henry
   via: null
   location: Table 1, p. 29
@@ -186,7 +215,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
-- id: d8
+- id: d9
   source: wolf1998novel
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -203,7 +232,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 295 K according to Sander''s
-    web page; corrected with the median of 6 listed temperature slopes (4250 K). Kept as a cross-check only: 5 papers
+    web page; corrected with the median of 6 listed temperature slopes (4250 K). Kept as a cross-check only: 6 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -212,7 +241,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
-- id: d9
+- id: d10
   source: mackay1981critical
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -228,7 +257,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; we read that paper, but have not matched this number to one in it. Kept
-    as a cross-check only: 5 papers with sound methods were read, and they set the value.'
+    as a cross-check only: 6 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -237,10 +266,10 @@ determinations:
     date: '2027-01-01'
   exclusion: pending
 consensus:
-  value: -1.432
+  value: -1.433
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.396
+  birge_ratio: 0.367
   tau: 0.0
   method_split:
     direct_partition: -1.46
@@ -249,13 +278,14 @@ consensus:
   - consensus_floor
   tiers:
   - A
+  - B
   - C
-  n: 7
+  n: 8
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -1.46 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them
-  read in the original paper (Hansen 1993, Hiatt 2013, Hovorka 1997, Kondoh 1997, Lau 2010, Li 1993a, Shiu 1997a).
-  They range from -1.60 to -1.36 kcal/mol. The combined value is -1.43 ± 0.08 kcal/mol.
+rationale: FreeSolv v0.52 lists -1.46 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them
+  read in the original paper (Andrews 1950a, Hansen 1993, Hiatt 2013, Hovorka 1997, Kondoh 1997, Lau 2010, Li 1993a,
+  Shiu 1997a). They range from -1.60 to -1.36 kcal/mol. The combined value is -1.43 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -452,25 +482,24 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - andrews1950benzene
-    note: Irmann 1965 cites it for the solubility (Table 3, reference 39b)
+    note: Irmann 1965 cites it for the solubility (Table 3, reference 39b). Table I, p. 3113
     input_for: solubility in Irmann 1965
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 6
       how: copied
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Andrews 1949 and Andrews 1950a, but we have not read them, so the method is unchecked. Irmann 1965
-    and Deno 1960 are also cited for it. For the vapor pressure, the cited works are Dreisbach 1955, Jordan 1954
-    and Stull 1947. They collect data from other works, so the original measurement has not been identified. Dreisbach
-    1955 and Jordan 1954 could not be obtained. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder
-    for a missing one, not a measured error.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Andrews 1950a, which we read. Andrews 1949, Irmann 1965 and Deno 1960 are also cited for it. For the vapor
+    pressure, the cited works are Dreisbach 1955, Jordan 1954 and Stull 1947. They collect data from other works,
+    so the original measurement has not been identified. Dreisbach 1955 and Jordan 1954 could not be obtained. The
+    listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
     note: 'Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we
@@ -480,60 +509,61 @@ explanation:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
     text: The combined evidence, −1.43 ± 0.08 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
-      is kept and only its uncertainty changes.
+      is kept and only its uncertainty changes. Andrews 1950a may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
   measurements:
-  - id: d2
+  - id: d3
     year: 2013
     trust: limited
-    weight: 0.039
+    weight: 0.038
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
       older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
       temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
       most volatile, the most water-soluble and the highest-boiling compounds (p908).
-  - id: d5
+  - id: d6
     year: 2010
     trust: not assessed
-    weight: 0.067
+    weight: 0.065
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
-  - id: d8
+  - id: d9
     year: 1998
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
-    year: 1997
-    trust: high
-    weight: 0.427
-    appraisal: A careful direct method. Results were constant at low gas flow, and benzene agreed with an independent
-      static measurement within 3%. Measured at 20 °C, so a temperature correction is needed.
   - id: d4
     year: 1997
+    trust: high
+    weight: 0.414
+    appraisal: A careful direct method. Results were constant at low gas flow, and benzene agreed with an independent
+      static measurement within 3%. Measured at 20 °C, so a temperature correction is needed.
+  - id: d5
+    year: 1997
     trust: limited
-    weight: 0.054
+    weight: 0.053
     appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
       the dimensionless constant is below about 0.1 (p87). The vials stood for only 30 min without mixing, and this
       time was tested at 60 C, not at 25 C (p85-86). The water was bottled mineral water, and neither purity nor
       losses were checked (p82). The scatter of individual compounds is not tabulated.
-  - id: d7
+  - id: d8
     year: 1997
     trust: good
-    weight: 0.341
+    weight: 0.331
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
       (p28-29). Equilibrium between bubbles and water rests on an earlier paper, losses are not discussed, and purity
       is given only as the highest available (p27). A 1 C error in temperature alone would shift the result by several
       percent. The authors report less accuracy below 10 Pa m3/mol (p29).
-  - id: d1
+  - id: d2
     year: 1993
     trust: good
-    weight: 0.046
+    weight: 0.045
     appraisal: 'Pairs of sealed bottles received the same amount of compound but different volumes of water, and
       the constant came from the ratio of the two vapor signals, so no literature value or absolute calibration
       enters. The compounds were at least 99 mol% pure, the water was distilled, and the bottles stood for at least
@@ -541,34 +571,40 @@ explanation:
       built from only three pairs of bottles, and neither equilibrium time nor leakage was tested. Some figures
       in the tables are identical for different compounds, which suggests a possible copying error elsewhere in
       the paper, though not in the rows used here.'
-  - id: d6
+  - id: d7
     year: 1993
     trust: good
-    weight: 0.026
+    weight: 0.025
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
       and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
-  - id: d9
+  - id: d10
     year: 1981
     trust: not assessed
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
+  - id: d1
+    year: 1950
+    trust: limited
+    weight: 0.029
+    appraisal: The water solubilities were a check on a method for silver complexes. They are plausible, but single
+      values without errors.
   synthesis:
-    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hovorka 1997 (43%), Shiu 1997a (34%) and Lau 2010
-      (7%). They agree within their uncertainties. Result: −1.43 ± 0.08 kcal/mol. The uncertainty was raised to
+      have not read, counts for less. The largest weights are Hovorka 1997 (41%), Shiu 1997a (33%) and Lau 2010
+      (6%). They agree within their uncertainties. Result: −1.43 ± 0.08 kcal/mol. The uncertainty was raised to
       our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. We rate this result
-      strong, because 4 of the 7 papers used are rated good or better, and no single paper moves the value by more
+      strong, because 4 of the 8 papers used are rated good or better, and no single paper moves the value by more
       than 0.04 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - -1.47
-    - -1.416
+    - -1.469
+    - -1.418
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -590,6 +626,7 @@ explanation:
     Sander 2023: sander2023compilation
     Shiu 1997a: shiu1997henry
     Stull 1947: stull1947vapor
+    Verevkin 2015a: verevkin2015thermochemistry
   evidence_class: supported
 open_questions:
 - Sander also lists Hwang et al. (1992), but that paper estimated its values, by its own account only to order-of-magnitude

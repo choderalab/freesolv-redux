@@ -62,6 +62,35 @@ determinations:
     date: '2026-12-28'
     note: See extractions/chao2017henry.csv.
 - id: d3
+  source: gross1933slightly
+  via: null
+  location: Table I, p. 651
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.00479 mol per 1000 g of water at 30 C, estimated error 2%; vapor pressure 29.7 Pa at 30
+    C, measured by Widegren 2010 (Table 2, p. 163)
+  inputs:
+    kind: vp_solubility
+    P: 29.7
+    P_units: Pa
+    P_T_K: 303.15
+    S: 0.00476
+    S_units: M
+    S_T_K: 303.15
+    compiler_rel_sigma: 0.1
+  dg: -3.74
+  sigma: 0.381
+  used: true
+  reason: Read in the paper. The solubility was measured with an interferometer; the vapor pressure, measured at
+    the same temperature by gas saturation, was read in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/gross1933slightly.csv.
+- id: d4
   source: widegren2010nitrotoluenes
   via: null
   location: Table 2, p. 163; solubility from Table 2, p. 1098 of Benes 1999
@@ -92,7 +121,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-31'
     note: See extractions/widegren2010nitrotoluenes.csv.
-- id: d4
+- id: d5
   source: mackay2006handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -116,7 +145,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
-- id: d5
+- id: d6
   source: schuurmann2000prediction
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -140,7 +169,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
-- id: d6
+- id: d7
   source: lide1995handbook
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -164,7 +193,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
-- id: d7
+- id: d8
   source: mackay1995illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -188,7 +217,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
-- id: d8
+- id: d9
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -213,25 +242,25 @@ determinations:
     date: '2027-01-01'
   exclusion: pending
 consensus:
-  value: -4.31
-  sigma: 0.327
+  value: -4.179
+  sigma: 0.27
   method: random_effects_hk
-  birge_ratio: 1.219
-  tau: 0.245
+  birge_ratio: 1.254
+  tau: 0.272
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
   - C
-  n: 3
+  n: 4
 decision: pending_primary
 flags: []
-rationale: FreeSolv v0.52 lists -3.58 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them
-  read in the original paper (Altschuh 1999, Chao 2017, Widegren 2010). They range from -4.61 to -3.81 kcal/mol.
-  The combined value is -4.31 ± 0.33 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers
-  are read, because 4 different vapor pressure/solubility values (median -3.63 kcal/mol) agree better with FreeSolv
-  v0.52 than with the measurements used, and the conflict is not explained.
+rationale: FreeSolv v0.52 lists -3.58 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them
+  read in the original paper (Altschuh 1999, Chao 2017, Gross 1933, Widegren 2010). They range from -4.61 to -3.74
+  kcal/mol. The combined value is -4.18 ± 0.27 kcal/mol. FreeSolv v0.52's value is kept until more of the original
+  papers are read, because 4 different vapor pressure/solubility values (median -3.63 kcal/mol) agree better with
+  FreeSolv v0.52 than with the measurements used, and the conflict is not explained.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -396,8 +425,8 @@ explanation:
     link: documented
     sources:
     - gross1933slightly
-    note: 'Seidell 1941 names it as a source of the solubility. Table I, p. 651: 0.652 g per 1000 g of water at
-      30 °C, with an estimated error of 2%, measured with an interferometer'
+    note: 'Seidell 1941 names it as a source of the solubility. Table I, p. 651. Table I, p. 651: 0.652 g per 1000
+      g of water at 30 °C, with an estimated error of 2%, measured with an interferometer'
     input_for: solubility in Seidell 1941
     evidence: measured
     quantity: solubility
@@ -431,26 +460,26 @@ explanation:
   - id: d2
     year: 2017
     trust: limited
-    weight: 0.36
+    weight: 0.276
     appraisal: 'The constant was not measured at equilibrium: it was calculated from the rate at which the compound
       disappeared from an open, stirred dish at 25 C (p239-240). The calculation uses gas-film coefficients from
       the evaporation of nine pure liquids (p241) and assumes that all loss is evaporation, with no control for
       sorption or degradation. Duplicates at five stirring rates scatter by 0.7 to 13%, and purity is above 98%
       (p240, 242). The scatter does not include errors in the film coefficients. The method does not apply to volatile
       compounds, with constants far above 1e-3 (p243), and pH is not reported.'
-  - id: d3
+  - id: d4
     year: 2010
     trust: good
-    weight: 0.328
+    weight: 0.253
     appraisal: A careful method with a control compound measured at the same time. The stated uncertainty of 14%
       (k = 2) is about 0.04 kcal/mol.
-  - id: d4
+  - id: d5
     year: 2006
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d5
+  - id: d6
     year: 2000
     trust: not assessed
     weight: null
@@ -459,19 +488,13 @@ explanation:
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.312
+    weight: 0.242
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
       (p1877). Most compounds have 4 to 7 runs, but the standard deviations are often 10 to 50%, and the phenols,
       aliphatic alcohols and amines have a single run (p1874-1875, 1877). Purity and temperature tolerance are not
       stated, and the equilibrium test is only cited (p1873).
-  - id: d6
-    year: 1995
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d7
     year: 1995
     trust: not assessed
@@ -479,22 +502,35 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d8
+    year: 1995
+    trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
+      conditions are unchecked.
+  - id: d9
     year: 1975
     trust: not assessed
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
+  - id: d3
+    year: 1933
+    trust: good
+    weight: 0.229
+    appraisal: The solubilities of 16 compounds were measured by interferometry at 30 °C. The nitroanilines differ
+      from earlier values by more than the authors expected.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Chao 2017 (36%), Widegren 2010 (33%) and Altschuh
-      1999 (31%). The measurements scatter more than their uncertainties explain, so an extra 0.24 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −4.31 ± 0.33 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.24 kcal/mol.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Chao 2017 (28%), Widegren 2010 (25%) and Altschuh
+      1999 (24%). The measurements scatter more than their uncertainties explain, so an extra 0.27 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −4.18 ± 0.27 kcal/mol. We rate this result moderate,
+      because 2 of the 4 papers used are rated good or better, and leaving out one paper moves the value by up to
+      0.16 kcal/mol.'
+    robustness: moderate
     leave_one_out:
-    - -4.554
-    - -4.146
+    - -4.31
+    - -4.018
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen

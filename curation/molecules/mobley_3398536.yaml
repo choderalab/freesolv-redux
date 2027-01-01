@@ -155,28 +155,58 @@ determinations:
     status: unverified
     level: compilation
   exclusion: duplicate
+- id: d6
+  source: andrews1950benzene
+  via: null
+  location: Table I, p. 3113
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.018 g per 100 cc of saturated solution at 25.0 C; vapor pressure 136.6 Pa at 25 C, NIST
+    ThermoML, Verevkin 2015a
+  inputs:
+    kind: vp_solubility
+    P: 136.6
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.00088231
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.06
+  dg: -1.643
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Measured by shaking to saturation at 25.0 C, extraction with hexane and ultraviolet
+    absorption. The vapor pressure was read in the NIST data file, not in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/andrews1950benzene.csv.
 consensus:
-  value: -1.738
-  sigma: 0.526
+  value: -1.703
+  sigma: 0.302
   method: random_effects_hk
-  birge_ratio: 0.009
+  birge_ratio: 0.14
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - B
   - C
-  n: 2
+  n: 3
 decision: revised_uncertainty
 flags: []
 rationale: 'FreeSolv v0.52 gives -1.74 +/- 0.60 kcal/mol from Rizzo 2006, consistent with the compiled log K_w =
   1.28 of Abraham 1990. No direct air-water measurement was found. A headspace water-hexadecane cycle (Li & Carr
   1993, tier C) gives -1.74 kcal/mol, and one vapor pressure + solubility determination (the transpiration vapor-pressure
   fit of Verevkin 2015a with the solubilities of Vesala 1974 and Tewari 1982) gives -1.74 kcal/mol. The consensus,
-  -1.74 ± 0.53 kcal/mol, confirms the FreeSolv v0.52 value. Its uncertainty is larger than in the previous record
+  -1.70 ± 0.30 kcal/mol, confirms the FreeSolv v0.52 value. Its uncertainty is larger than in the previous record
   (0.29) because the two shared-vapor-pressure cycles now count as one determination, and two determinations get
   a wide Student t multiplier. Update of 2026-12-28: values from 1 source were read in the paper or its published
-  data table; the combined value is now -1.74 ± 0.53 kcal/mol.'
+  data table; the combined value is now -1.70 ± 0.30 kcal/mol. Added on 2026-12-31, after the papers were read:
+  Andrews 1950a (-1.64 kcal/mol). The combined value is now -1.70 ± 0.30 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -255,7 +285,7 @@ explanation:
     kind: inputs
     printed: 180 g/m³ as listed by Mackay and Shiu
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - andrews1950benzene
@@ -291,13 +321,13 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −1.74 ± 0.53 kcal/mol, equals FreeSolv v0.52's value, so it is kept and only its
-      uncertainty changes.
+    text: The combined evidence, −1.70 ± 0.30 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes.
   measurements:
   - id: d1
     year: 1993
     trust: good
-    weight: 0.504
+    weight: 0.322
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
@@ -313,19 +343,26 @@ explanation:
   - id: d2
     year: 1974
     trust: not assessed
-    weight: 0.496
+    weight: 0.317
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
+  - id: d6
+    year: 1950
+    trust: limited
+    weight: 0.361
+    appraisal: The water solubilities were a check on a method for silver complexes. They are plausible, but single
+      values without errors.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Li 1993a (50%) and Vesala 1974 (50%). They agree within
-      their uncertainties. Result: −1.74 ± 0.53 kcal/mol. We rate this result provisional, because only one of the
-      papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Andrews 1950a (36%), Li 1993a (32%) and Vesala 1974
+      (32%). They agree within their uncertainties. Result: −1.70 ± 0.30 kcal/mol. We rate this result moderate,
+      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.03 kcal/mol.'
+    robustness: moderate
     leave_one_out:
-    - -1.74
-    - -1.735
+    - -1.738
+    - -1.686
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen

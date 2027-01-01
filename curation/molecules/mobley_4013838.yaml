@@ -10,6 +10,38 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: ginnings1940ketones
+  via: null
+  location: Table I, p. 1923
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.57 weight per cent at 25 C (density of the solution 0.9966); vapor pressure 1834 Pa at
+    25 C, Pavlicek 2012 (NIST ThermoML), from a three-parameter fit to 18 points between 57 and 112 C
+  inputs:
+    kind: vp_solubility
+    P: 1834
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.049747
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.1
+    P_T_range_K:
+    - 330.0
+    - 384.94
+  dg: -2.493
+  sigma: 0.363
+  used: true
+  reason: Read in the paper. The solubility was measured by a volumetric method, accurate to 0.05 weight per cent.
+    The vapor pressure is extrapolated to 25 C and was read in the NIST data file, not in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/ginnings1940ketones.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,16 +55,18 @@ determinations:
     T_K: 298.15
   dg: -2.512
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
+    a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
-- id: d2
+  exclusion: superseded
+- id: d3
   source: cabani1981group
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -46,35 +80,33 @@ determinations:
     T_K: 298.15
   dg: -2.738
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement
+    was read. Its number may come from that same measurement.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
+  exclusion: superseded
 consensus:
-  value: -2.625
-  sigma: 0.561
-  method: random_effects_hk
-  birge_ratio: 0.396
-  tau: 0.0
+  value: -2.493
+  sigma: 0.417
+  method: single
+  birge_ratio: null
+  tau: null
   method_split: null
   floors_applied:
   - systematic
   tiers:
   - B
-  n: 2
-decision: pending_primary
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -2.74 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values
-  were used, none of them read in the original paper. They range from -2.74 to -2.51 kcal/mol. The combined value
-  is -2.62 ± 0.56 kcal/mol. FreeSolv v0.52's value is kept until an original paper is read. The unread values come
-  only from reviews, handbooks, databases or papers quoting others (Cabani 1981, Duchowicz 2020), which repeat or
-  derive numbers from other work, so the original measurements have to be identified first. The values found so
-  far agree with FreeSolv v0.52 within 0.2 kcal/mol.
+rationale: FreeSolv v0.52 lists -2.74 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
+  was used, 1 of them read in the original paper (Ginnings 1940). The combined value is -2.49 ± 0.42 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -174,48 +206,48 @@ explanation:
     status: not_confirmed
     note: The trail leads to Saylor 1942 and Bury 1978, but we have not read them, so the method and conditions
       are unchecked.
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Cabani 1981, Duchowicz 2020), which repeat or derive numbers
-      from other work, so the original measurements have to be identified first. The values found so far agree with
-      FreeSolv v0.52 within 0.2 kcal/mol. The compound is therefore only in the unsafe database, with its v0.52
-      value.
+    text: 'The combined evidence, −2.49 ± 0.42 kcal/mol, is 0.25 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value.'
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d2
+  - id: d3
     year: 1981
     trust: not assessed
-    weight: 0.5
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
+  - id: d1
+    year: 1940
+    trust: good
+    weight: 1.0
+    appraisal: Solubilities of twelve ketones were measured at three temperatures by a tested method.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
-      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Cabani 1981 (50%). They agree
-      within their uncertainties. Result: −2.62 ± 0.56 kcal/mol. A further 0.20 kcal/mol was added for an error
-      shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
+    text: 'One measurement was usable, so its value is taken directly: −2.49 ± 0.42 kcal/mol. A further 0.20 kcal/mol
+      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
+      result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -2.738
-    - -2.512
+    - -2.493
+    - -2.493
   references:
     Abraham 1994a: abraham1994hydrogen
     Bury 1978: bury1978ketones
     Cabani 1981: cabani1981group
-    Duchowicz 2020: duchowicz2020henry
+    Ginnings 1940: ginnings1940ketones
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Saylor 1942: saylor1942ketones
-  evidence_class: compiled_only
+  evidence_class: supported
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.
@@ -226,3 +258,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'
