@@ -147,7 +147,13 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
                 errs.append(f"trail step {i} feeds step {x['step']}, which does not exist")
             elif g["quantity"] != "hydration free energy" and trail[x["step"]]["kind"] in ("freesolv", "reuse") and any(t["kind"] != "inputs" for t in trail[1:]):  # FreeSolv combined published data itself only where the trail holds nothing else
                 errs.append(f"trail step {i}: a {g['quantity']} cannot feed {trail[x['step']]['work']}, which calculated nothing")
-    from completeness import ESTIMATED, evidence_class
+    from completeness import ESTIMATED, PART, evidence_class, paper_rules
+    for d in rec["determinations"]:
+        if {k: d[k] for k in ("rating", "adsorption_sigma") if k in d} != paper_rules(d, rec["mobley_id"]):
+            errs.append(f"{d['id']}: rating or adsorption_sigma does not follow from part_ratings.csv and bubble_stripping*.csv")
+    for m, k in PART:
+        if m == rec["mobley_id"] and k not in {d["source"] for d in rec["determinations"]}:
+            errs.append(f"part_ratings.csv names {k}, which the record does not have")
     for m, k in ESTIMATED:
         if m == rec["mobley_id"] and k not in {d["source"] for d in rec["determinations"]}:
             errs.append(f"estimated_inputs.csv names {k}, which the record does not have")

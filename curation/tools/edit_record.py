@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from completeness import apply_paper_rules  # noqa: E402
 from consensus import consensus, suggest_decision  # noqa: E402
 from convert import dg_from_inputs  # noqa: E402
 from freesolv_io import REPO  # noqa: E402
@@ -34,6 +35,7 @@ def det(rec: dict, did: str) -> dict:
 
 def refresh(rec: dict) -> str:
     """Recompute every determination's dg/sigma from inputs, then consensus; return the rule-based decision."""
+    apply_paper_rules(rec["determinations"], rec["mobley_id"])
     for d in rec["determinations"]:
         if d.get("inputs"):
             v, s = dg_from_inputs(d["inputs"], d["tier"] if d["tier"] in "ABCD" else "D")

@@ -259,6 +259,38 @@ support a value, whatever the paper's rating. It stays in the record. `extractio
 Extrapolating a measured vapor pressure to 25 °C is allowed, with added uncertainty. When the rule was added it moved one more
 molecule, 1,1,1-trimethoxyethane, from redux to the unsafe set.
 
+### Bubble stripping of large, water-avoiding compounds
+
+*Added on 2027-01-01.*
+
+In gas stripping, bubbles carry a compound out of the water, and the rate of loss gives its Henry's law constant. Large compounds that avoid
+water also collect on the surface of the bubbles. Some of that surface layer leaves with the gas, so the compound looks more volatile than
+it is, and its hydration free energy comes out too positive. Shunthirasingham 2007
+([doi:10.1021/es062957t](https://doi.org/10.1021/es062957t)) compared published stripping results with vapor pressures, solubilities and
+adjusted data. The error, where it occurs, always has this sign. It grows with the size of the compound and at lower temperature, and becomes noticeable when the
+coefficient for adsorption from air to the water surface exceeds about 10⁻³ m (pp. 3808–3810).
+
+- **Compounds.** PAHs with more than three fused rings, phenanthrene and anthracene, the larger organochlorine pesticides, and PCBs with four or
+  more chlorines. `extractions/bubble_stripping_compounds.csv` lists each one with the reason. The review names no exact limit for PCBs. It places PCB-28, with three
+  chlorines, at the threshold, so the limit of four is our reading. Benzene, naphthalene, hexachlorobenzene and the small PCBs are not affected.
+- **Studies.** All stripping studies except those with gas flows of 500 mL/min or more, or designed for large bubbles. The review finds less
+  bias in the studies with high flow and suggests larger bubbles as the cause (p. 3810). Large bubbles were later shown to reduce the error
+  (Shunthirasingham 2013, [doi:10.1021/je301326t](https://doi.org/10.1021/je301326t)). The choice depends only on the method: Cetin 2006 is not exempt, although the review finds its results unbiased, because nobody can say why.
+  `extractions/bubble_stripping.csv` lists the studies.
+- **Effect.** Each such result gets 0.3 kcal/mol of extra uncertainty, and can't change a FreeSolv v0.52 value by itself: at least one
+  measurement by another method must have been read and must also differ from v0.52, in the same direction, by more than 0.1 kcal/mol. Stripping can still confirm a value. We don't correct the values, because the size of the error depends on the bubbles, which most papers don't describe. The 0.3 kcal/mol
+  is the median difference between stripping and other methods in our own records for molecules with 12 or more heavy atoms (0.28 kcal/mol). It doesn't
+  use FreeSolv v0.52 or calculated values. The error is shared by similar studies, so averaging several of them may still understate it.
+
+### Rating the part of a paper that is used
+
+*Added on 2027-01-01.*
+
+A rating describes a whole paper. When we use only one of its measurements and replace the rest, the rating of that part applies. This
+concerns Guthrie 1992 ([doi:10.1139/v92-210](https://doi.org/10.1139/v92-210)), rated lowest mainly because its vapor pressures were estimated. For three esters and amides we
+combine only its measured solubility with a vapor pressure measured elsewhere, and the solubility part rates one level better.
+`extractions/part_ratings.csv` lists these cases with the reason.
+
 Molecules in redux whose value rests on one source are labelled on the dashboard and in its plot, and the statistics are given with and
 without them, because nothing independent confirms such a value.
 

@@ -37,6 +37,7 @@ determinations:
       Sander lists Bamford et al. (1999a) type M at 5.9e-1 mol/(m3 Pa) with 5500 K, which is 1.69 Pa m3/mol. The
       Crossref title confirms 4-31 C. convert.py gives -4.313 kcal/mol, sigma 0.150. The +/-0.18 could not be confirmed
       as the paper''s own statement because the paper was not read; if it is, rel_sigma would give sigma 0.062.'
+  adsorption_sigma: 0.3
 - id: d2
   source: altschuh1999henry
   location: Table 1, p. 1874, entry 8
@@ -89,6 +90,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
+  adsorption_sigma: 0.3
 - id: d4
   source: demaagd1998physicochemical
   via: sander2023compilation
@@ -185,6 +187,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-31'
     note: See extractions/southworth1979role.csv.
+  adsorption_sigma: 0.3
 - id: d8
   source: mackay1981critical
   via: null
@@ -377,11 +380,11 @@ determinations:
     date: '2026-12-28'
     note: See extractions/wauchope1972aqueous.csv.
 consensus:
-  value: -4.556
-  sigma: 0.147
+  value: -4.619
+  sigma: 0.172
   method: random_effects_hk
-  birge_ratio: 1.213
-  tau: 0.188
+  birge_ratio: 1.119
+  tau: 0.187
   method_split:
     direct_partition: -4.532
     other: -4.593
@@ -403,8 +406,8 @@ rationale: 'FreeSolv v0.52 gives -4.52 +/- 0.60 kcal/mol from Rizzo 2006, a comp
   2004 reuse literature vapor pressures. The random-effects consensus is -4.57 +/- 0.19 kcal/mol, 0.05 kcal/mol
   more negative than FreeSolv v0.52 and well within its uncertainty; the value stands, and the uncertainty is about
   a third of FreeSolv v0.52''s 0.60 kcal/mol. Update of 2026-12-28: values from 3 sources were read in the paper
-  or its published data table; the combined value is now -4.56 ± 0.15 kcal/mol. Added on 2026-12-31, after the papers
-  were read: Southworth 1979 (-4.25 kcal/mol). The combined value is now -4.56 ± 0.15 kcal/mol.'
+  or its published data table; the combined value is now -4.62 ± 0.17 kcal/mol. Added on 2026-12-31, after the papers
+  were read: Southworth 1979 (-4.25 kcal/mol). The combined value is now -4.62 ± 0.17 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -540,19 +543,19 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −4.56 ± 0.15 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −4.62 ± 0.17 kcal/mol, is 0.10 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes.
   measurements:
   - id: d6
     year: 2012
     trust: not assessed
-    weight: 0.102
+    weight: 0.153
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d10
     year: 2008
     trust: not assessed
-    weight: 0.066
+    weight: 0.1
     appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
       the paper, so the method behind it is unchecked.
   - id: d9
@@ -564,13 +567,13 @@ explanation:
   - id: d1
     year: 1999
     trust: not assessed
-    weight: 0.17
+    weight: 0.133
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d2
     year: 1999
     trust: limited
-    weight: 0.148
+    weight: 0.222
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -592,24 +595,27 @@ explanation:
   - id: d3
     year: 1997
     trust: good
-    weight: 0.321
+    weight: 0.176
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
       (p28-29). Equilibrium between bubbles and water rests on an earlier paper, losses are not discussed, and purity
       is given only as the highest available (p27). A 1 C error in temperature alone would shift the result by several
-      percent. The authors report less accuracy below 10 Pa m3/mol (p29).
+      percent. The authors report less accuracy below 10 Pa m3/mol (p29). This compound collects on the surface
+      of the gas bubbles, which makes it look too volatile (Shunthirasingham 2007), so 0.3 kcal/mol is added to
+      the uncertainty.
   - id: d7
     year: 1979
     trust: low
-    weight: 0.123
+    weight: 0.111
     appraisal: A simple relative stripping method that does not need absolute concentrations. Incomplete equilibrium
       (95%), and no reported checks of losses, purity or replicate runs, mean that the quoted regression errors
-      understate the real uncertainty.
+      understate the real uncertainty. This compound collects on the surface of the gas bubbles, which makes it
+      look too volatile (Shunthirasingham 2007), so 0.3 kcal/mol is added to the uncertainty.
   - id: d13
     year: 1972
     trust: not rated
-    weight: 0.071
+    weight: 0.106
     appraisal: This paper reports no partition measurement. It fits published solubilities as a function of temperature
       and combines them with published vapor pressures to give free energies at 25 C (p133-135). The printed errors
       describe only how well the curve fits the points, not the accuracy of the solubilities or vapor pressures.
@@ -624,15 +630,15 @@ explanation:
   synthesis:
     text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Shiu 1997a (32%), Bamford 1999b (17%) and Altschuh
-      1999 (15%). The measurements scatter more than their uncertainties explain, so an extra 0.19 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −4.56 ± 0.15 kcal/mol. We rate this result moderate,
+      have not read, counts for less. The largest weights are Altschuh 1999 (22%), Shiu 1997a (18%) and Lee 2012
+      (15%). The measurements scatter more than their uncertainties explain, so an extra 0.19 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −4.62 ± 0.17 kcal/mol. We rate this result moderate,
       because 1 of the 7 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.08 kcal/mol.'
+      0.13 kcal/mol.'
     robustness: moderate
     leave_one_out:
-    - -4.61
-    - -4.476
+    - -4.724
+    - -4.49
   references:
     Abraham 1994a: abraham1994hydrogen
     Altschuh 1999: altschuh1999henry
@@ -646,6 +652,7 @@ explanation:
     Sander 2023: sander2023compilation
     Schwarz 1976: schwarz1976fluorescence
     Shiu 1997a: shiu1997henry
+    Shunthirasingham 2007: shunthirasingham2007bias
     Southworth 1979: southworth1979role
     Wauchope 1972b: wauchope1972temperature
     de Maagd 1998: demaagd1998physicochemical

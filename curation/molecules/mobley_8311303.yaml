@@ -36,6 +36,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2027-01-01'
     note: See extractions/bamford2002using.csv.
+  adsorption_sigma: 0.3
 - id: d2
   source: brunner1990henry
   via: null
@@ -62,11 +63,11 @@ determinations:
     date: '2026-12-28'
     note: See extractions/brunner1990henry.csv.
 consensus:
-  value: -3.355
-  sigma: 1.904
+  value: -3.377
+  sigma: 1.903
   method: random_effects_hk
-  birge_ratio: 10.365
-  tau: 1.458
+  birge_ratio: 5.747
+  tau: 1.443
   method_split: null
   floors_applied: []
   tiers:
@@ -75,7 +76,7 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: FreeSolv v0.52 lists -4.38 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Bamford
-  2002, Brunner 1990). They range from -4.39 to -2.32 kcal/mol. The combined value is -3.35 ± 1.90 kcal/mol. FreeSolv
+  2002, Brunner 1990). They range from -4.39 to -2.32 kcal/mol. The combined value is -3.38 ± 1.90 kcal/mol. FreeSolv
   v0.52's value is kept until more of the original papers are read, because the measurements disagree too much (combined
   uncertainty above 0.6 kcal/mol).
 explanation:
@@ -120,13 +121,14 @@ explanation:
   - id: d1
     year: 2002
     trust: good
-    weight: 0.502
+    weight: 0.491
     appraisal: Henry constants of 61 PCB congeners at 11 °C. Using them at 25 °C needs the enthalpies that the paper
-      models.
+      models. This compound collects on the surface of the gas bubbles, which makes it look too volatile (Shunthirasingham
+      2007), so 0.3 kcal/mol is added to the uncertainty.
   - id: d2
     year: 1990
     trust: good
-    weight: 0.498
+    weight: 0.509
     appraisal: 'Gas and water were both analyzed after passing through a column shown to bring them to equilibrium,
       and the PCBs entering were accounted for within 80 to 115%. No rate model or literature constant is needed.
       Scatter is large, up to about half the value for the least volatile compounds, and only the best six runs
@@ -135,10 +137,10 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bamford 2002 (50%) and Brunner 1990 (50%). The measurements
-      scatter more than their uncertainties explain, so an extra 1.46 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −3.35 ± 1.90 kcal/mol. We rate this result provisional, because leaving out
-      one paper moves the value by up to 1.04 kcal/mol.'
+      have not read, counts for less. The largest weights are Brunner 1990 (51%) and Bamford 2002 (49%). The measurements
+      scatter more than their uncertainties explain, so an extra 1.44 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −3.38 ± 1.90 kcal/mol. We rate this result provisional, because leaving out
+      one paper moves the value by up to 1.05 kcal/mol.'
     robustness: provisional
     leave_one_out:
     - -4.395
@@ -147,6 +149,7 @@ explanation:
     Bamford 2002: bamford2002using
     Brunner 1990: brunner1990henry
     Geballe 2012: geballe2012sampl3
+    Shunthirasingham 2007: shunthirasingham2007bias
   evidence_class: weak_evidence
 open_questions: []
 provenance:

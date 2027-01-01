@@ -105,6 +105,9 @@ its inputs or the rules, not the YAML file.
    A lower trust rating adds uncertainty, so the paper counts for less. A measurement is left out for quality only if its paper has the
    lowest rating **and** it disagrees with at least two better-rated papers that agree with each other (or with
    every better-rated paper, by more than they differ from each other). Age alone is never a reason.
+   Two rules adjust single measurements (`paper_rules` in `completeness.py`; reasons and citations in `CURATION.md`): gas stripping of large,
+   water-avoiding compounds gets 0.3 kcal/mol of extra uncertainty and can't change a value by itself (Shunthirasingham 2007;
+   `extractions/bubble_stripping.csv`, `bubble_stripping_compounds.csv`), and a paper used only in part is rated for that part (`part_ratings.csv`).
 9. Values come from the rules, not from case-by-case acceptance. When a person flags a molecule, log it in `flags.csv`, find which
    rule failed, change the rule for every molecule, and list everything else that changed. Never patch the one record. A new
    value needs every measurement it uses to have been read. Unread papers behind FreeSolv v0.52's own number are listed with the proposal, but

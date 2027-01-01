@@ -272,8 +272,11 @@ def settle(rec: dict, dets: list, mid: str) -> tuple[str, bool]:
         own_read = [d for d in used_now if d["verification"]["level"] in READ]
         if own_read and all("a 30% floor is used" in d["reason"] for d in own_read):
             unsupported = "the only measurement read lies outside the range that its own authors call precise"
-        elif len(own_read) == 1 and RATING.get(own_read[0]["source"]) == "4":
+        elif len(own_read) == 1 and (own_read[0].get("rating") or RATING.get(own_read[0]["source"])) == "4":
             unsupported = "a change would rest on one measurement whose method has the lowest trust rating"
+        elif any("adsorption_sigma" in d for d in own_read) and not any("adsorption_sigma" not in d and (d["dg"] - fsv) * math.copysign(1, delta) > 0.1 for d in own_read):
+            unsupported = ("only gas stripping supports a change, and stripping makes this compound look too volatile because it "
+                           "collects on the surface of the bubbles (Shunthirasingham 2007)")
         elif len(used_now) == 1 and len(own_read) == 1 and miscopied(mid, fsv, own_read[0]):
             copied = True  # FreeSolv's number is this measurement, copied or converted wrongly
         elif len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):

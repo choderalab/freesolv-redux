@@ -39,24 +39,24 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/guthrie1992methyl.csv.
+  rating: '3'
 consensus:
   value: -9.246
-  sigma: 0.502
+  sigma: 0.447
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists -9.29 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
-  was used, 1 of them read in the original paper (Guthrie 1992b). The combined value is -9.25 ± 0.50 kcal/mol. FreeSolv
-  v0.52's value is kept until more of the original papers are read, because the only paper read for it has the lowest
-  trust rating, which is not enough to confirm or change a value.
+  was used, 1 of them read in the original paper (Guthrie 1992b). The combined value is -9.25 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -88,28 +88,30 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Guthrie 1992b. The listed uncertainty, 0.60 kcal/mol,
     is FreeSolv v0.52''s placeholder for a missing one, not a measured error.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: FreeSolv v0.52's value is kept until more of the original papers are read, because the only paper read
-      for it has the lowest trust rating, which is not enough to confirm or change a value. The compound is therefore
-      only in the unsafe database, with its v0.52 value.
+    text: The combined evidence, −9.25 ± 0.45 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes.
   measurements:
   - id: d1
     year: 1992
-    trust: low
+    trust: limited
     weight: 1.0
     appraisal: 'Saturated solutions stood for 11 days at 25 °C, were centrifuged and were read by UV absorbance,
       which is a sound basic method. No replicates, errors or test of equilibrium are reported. The vapor pressures
       were not measured: they come from boiling points far above 25 °C and from heats of vaporization and fusion
       that are themselves largely estimated. A measured vapor pressure should replace them wherever one exists.
       For this compound: 1490 mM is not a measured water solubility: it is the solubility in dodecane (0.188 M)
-      divided by the dodecane-water partition constant (0.126) (note e, p. 1678; Table 8, p. 1679).'
+      divided by the dodecane-water partition constant (0.126) (note e, p. 1678; Table 8, p. 1679). Only the solubility
+      from this paper is used here, with a vapor pressure measured elsewhere, so the rating is that of the solubility
+      part.'
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.25 ± 0.50 kcal/mol. A further 0.20 kcal/mol
-      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
-      result provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −9.25 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 kcal/mol was added for an error shared by the
+      measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests
+      on a single paper.'
     robustness: provisional
     leave_one_out:
     - -9.246
@@ -117,7 +119,7 @@ explanation:
   references:
     Almeida 2010: almeida2010thermodynamic
     Guthrie 1992b: guthrie1992methyl
-  evidence_class: weak_evidence
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -126,5 +128,3 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv v0.52''s value is kept: the only paper read for it has the lowest trust rating, which
-  is not enough to confirm or change a value.'

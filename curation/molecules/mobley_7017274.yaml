@@ -33,6 +33,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/alaee1996effect.csv.
+  adsorption_sigma: 0.3
 - id: d2
   source: fendinger1990henry
   via: null
@@ -110,6 +111,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/mackay1979determination.csv.
+  adsorption_sigma: 0.3
 - id: d5
   source: shiu1997henry
   via: null
@@ -136,6 +138,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/shiu1997henry.csv.
+  adsorption_sigma: 0.3
 - id: d6
   source: southworth1979role
   via: null
@@ -162,6 +165,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/southworth1979role.csv.
+  adsorption_sigma: 0.3
 - id: d7
   source: wauchope1972aqueous
   via: null
@@ -260,6 +264,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
+  adsorption_sigma: 0.3
 - id: d11
   source: bamford1999method
   via: sander2023compilation
@@ -284,6 +289,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
+  adsorption_sigma: 0.3
 - id: d12
   source: demaagd1998physicochemical
   via: sander2023compilation
@@ -335,16 +341,15 @@ determinations:
     date: '2027-01-01'
   exclusion: pending
 consensus:
-  value: -3.811
-  sigma: 0.08
+  value: -3.895
+  sigma: 0.124
   method: random_effects_hk
-  birge_ratio: 0.892
+  birge_ratio: 0.714
   tau: 0.0
   method_split:
     direct_partition: -3.826
     other: -3.745
-  floors_applied:
-  - consensus_floor
+  floors_applied: []
   tiers:
   - A
   - C
@@ -353,7 +358,7 @@ decision: revised_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists -3.88 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them
   read in the original paper (Alaee 1996, Fendinger 1990, Lee 2012, Mackay 1979, Shiu 1997a, Southworth 1979, Wauchope
-  1972a). They range from -4.12 to -3.61 kcal/mol. The combined value is -3.81 ± 0.08 kcal/mol.
+  1972a). They range from -4.12 to -3.61 kcal/mol. The combined value is -3.90 ± 0.12 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -438,14 +443,14 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −3.81 ± 0.08 kcal/mol, is 0.07 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −3.90 ± 0.12 kcal/mol, is 0.02 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes. Wauchope 1972a may be the original source of FreeSolv v0.52's value,
       so it is not independent support.
   measurements:
   - id: d3
     year: 2012
     trust: limited
-    weight: 0.037
+    weight: 0.117
     appraisal: 'An indirect method. Neither air nor water concentrations were measured: the result is the ratio
       of two transfer rates, multiplied by estimated diffusion coefficients and an assumed thickness of still air.
       The authors find general agreement with published values, but any error in those estimates shifts all compounds
@@ -477,19 +482,22 @@ explanation:
   - id: d5
     year: 1997
     trust: good
-    weight: 0.246
+    weight: 0.121
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
       (p28-29). Equilibrium between bubbles and water rests on an earlier paper, losses are not discussed, and purity
       is given only as the highest available (p27). A 1 C error in temperature alone would shift the result by several
-      percent. The authors report less accuracy below 10 Pa m3/mol (p29).
+      percent. The authors report less accuracy below 10 Pa m3/mol (p29). This compound collects on the surface
+      of the gas bubbles, which makes it look too volatile (Shunthirasingham 2007), so 0.3 kcal/mol is added to
+      the uncertainty.
   - id: d1
     year: 1996
     trust: high
-    weight: 0.404
+    weight: 0.129
     appraisal: A careful version of the gas stripping method with constant recording. Equilibrium was tested with
-      benzene only, and the anthracene signal was weak.
+      benzene only, and the anthracene signal was weak. This compound collects on the surface of the gas bubbles,
+      which makes it look too volatile (Shunthirasingham 2007), so 0.3 kcal/mol is added to the uncertainty.
   - id: d8
     year: 1993
     trust: not rated
@@ -498,7 +506,7 @@ explanation:
   - id: d2
     year: 1990
     trust: limited
-    weight: 0.124
+    weight: 0.396
     appraisal: A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs.
       Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated
       inconsistently (23 or 25 °C).
@@ -511,21 +519,23 @@ explanation:
   - id: d4
     year: 1979
     trust: high
-    weight: 0.128
+    weight: 0.106
     appraisal: 'The paper that introduced the gas stripping method, with a direct test that the gas leaves in equilibrium
       with the water. For this compound: the authors call this result suspect, because the absorbance was close
-      to the lower limit.'
+      to the lower limit. This compound collects on the surface of the gas bubbles, which makes it look too volatile
+      (Shunthirasingham 2007), so 0.3 kcal/mol is added to the uncertainty.'
   - id: d6
     year: 1979
     trust: low
-    weight: 0.04
+    weight: 0.068
     appraisal: A simple relative stripping method that does not need absolute concentrations. Incomplete equilibrium
       (95%), and no reported checks of losses, purity or replicate runs, mean that the quoted regression errors
-      understate the real uncertainty.
+      understate the real uncertainty. This compound collects on the surface of the gas bubbles, which makes it
+      look too volatile (Shunthirasingham 2007), so 0.3 kcal/mol is added to the uncertainty.
   - id: d7
     year: 1972
     trust: not rated
-    weight: 0.02
+    weight: 0.064
     appraisal: This paper reports no partition measurement. It fits published solubilities as a function of temperature
       and combines them with published vapor pressures to give free energies at 25 C (p133-135). The printed errors
       describe only how well the curve fits the points, not the accuracy of the solubilities or vapor pressures.
@@ -534,16 +544,15 @@ explanation:
   synthesis:
     text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Alaee 1996 (40%), Shiu 1997a (25%) and Mackay 1979
-      (13%). They agree within their uncertainties. Result: −3.81 ± 0.08 kcal/mol. The uncertainty was raised to
-      our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. Read but set aside:
-      Zhang 1993 (−3.80 kcal/mol, an estimate). As a check that played no part in the value, 5 direct measurements
-      that we have seen only in compilations have a median of −3.77 kcal/mol. We rate this result strong, because
-      3 of the 7 papers used are rated good or better, and no single paper moves the value by more than 0.07 kcal/mol.'
-    robustness: strong
+      have not read, counts for less. The largest weights are Fendinger 1990 (40%), Alaee 1996 (13%) and Shiu 1997a
+      (12%). They agree within their uncertainties. Result: −3.90 ± 0.12 kcal/mol. Read but set aside: Zhang 1993
+      (−3.80 kcal/mol, an estimate). As a check that played no part in the value, 5 direct measurements that we
+      have seen only in compilations have a median of −3.77 kcal/mol. We rate this result moderate, because 3 of
+      the 7 papers used are rated good or better, and leaving out one paper moves the value by up to 0.15 kcal/mol.'
+    robustness: moderate
     leave_one_out:
-    - -3.876
-    - -3.768
+    - -3.933
+    - -3.749
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -555,6 +564,7 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Shiu 1997a: shiu1997henry
+    Shunthirasingham 2007: shunthirasingham2007bias
     Southworth 1979: southworth1979role
     Wauchope 1972a: wauchope1972aqueous
     Zhang 1993: zhang1993headspace

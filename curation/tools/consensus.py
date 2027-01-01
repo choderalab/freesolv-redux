@@ -6,6 +6,8 @@ Rules (curation/README.md, "Consensus and uncertainty"; revised 2026-12-07 after
   on how well the paper documents its experiment (the rating in source_quality.csv, given without looking at agreement with
   other values); a paper that was not read, or not rated, counts as "not assessed". So a poorly documented experiment gets
   less weight however small an error it states. Its age never counts by itself. (Added 2026-12-29.)
+- A bubble-stripping result for a compound that collects on the surface of bubbles has `adsorption_sigma` (0.3 kcal/mol) added in
+  quadrature (completeness.paper_rules; added 2027-01-01).
 - One determination: its value; sigma = max(effective sigma, tier default, EXTREME_SINGLE_FLOOR if K_aw < 1e-6).
 - Two or more: DerSimonian-Laird random-effects mean with the modified Hartung-Knapp standard error
   (max of HK and DL standard errors) times the Student t quantile for a 1-sigma (68.27%) interval with n-1 degrees
@@ -46,7 +48,7 @@ def trust_sigma(d: dict) -> float:
 
 
 def effective_sigma(d: dict) -> float:
-    return math.hypot(max(float(d["sigma"]), PER_DET_FLOOR), trust_sigma(d))
+    return math.hypot(max(float(d["sigma"]), PER_DET_FLOOR), trust_sigma(d), d.get("adsorption_sigma", 0.0))
 
 
 def combine(values: list[float], sigmas: list[float]) -> dict:

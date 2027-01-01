@@ -58,6 +58,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/cetin2006henry.csv.
+  adsorption_sigma: 0.3
 - id: d3
   source: warner1980henry
   via: null
@@ -82,21 +83,25 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/warner1980henry.csv.
+  adsorption_sigma: 0.3
 consensus:
-  value: -2.093
-  sigma: 0.393
+  value: -2.147
+  sigma: 0.395
   method: random_effects_hk
-  birge_ratio: 2.231
-  tau: 0.455
+  birge_ratio: 1.481
+  tau: 0.382
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 3
-decision: revised_within_uncertainty
+decision: pending_primary
 flags: []
 rationale: FreeSolv v0.52 lists -2.55 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Altschuh
-  1999, Cetin 2006, Warner 1980). They range from -2.62 to -1.66 kcal/mol. The combined value is -2.09 ± 0.39 kcal/mol.
+  1999, Cetin 2006, Warner 1980). They range from -2.62 to -1.66 kcal/mol. The combined value is -2.15 ± 0.40 kcal/mol.
+  FreeSolv v0.52's value is kept until more of the original papers are read, because only gas stripping supports
+  a change, and stripping makes this compound look too volatile because it collects on the surface of the bubbles
+  (Shunthirasingham 2007).
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -142,29 +147,22 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Altschuh 1999. The listed uncertainty, 0.10 kcal/mol,
     is a stated value.'
-  cause: Average dominated by one paper
-  cause_confidence: shown
-  assessment_heading: What is wrong with it
+  assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
-  - kind: Average dominated by one paper
+  - kind: Original papers still to be read
     confidence: shown
-    text: Guthrie 2009 averaged −1.51, −1.48, −2.19 and −2.63 kcal/mol, weighting each by its stated error. The
-      most negative, calculated from Altschuh 1999, has a stated error of only 0.10, so it decides the result. That
-      error covers repeatability within one laboratory. The other papers differ from it by 0.4 to 1.1 kcal/mol,
-      so an uncertainty of 0.10 for the average was much too small.
-  - kind: Newer measurements disagree with it
-    confidence: shown
-    text: '2 of the 3 measurements used are more positive than FreeSolv v0.52''s −2.55 kcal/mol, and the combined
-      value differs by 0.46 kcal/mol. 1 of these 2 papers is newer than the 1999 source of FreeSolv v0.52''s number.
-      Methods: Cetin 2006, gas stripping of a 50 cm water column, 17 pesticides together, air trapped on resin and
-      water sampled, GC-MS. We trust Warner 1980 most: it reports a controlled temperature, solute purity, a check
-      for losses, dilute solutions, repeat measurements and a calibration that doesn''t rely on other Henry constants.
-      The others carry more doubt.'
+    text: FreeSolv v0.52's value is kept until more of the original papers are read, because only gas stripping
+      supports a change, and stripping makes this compound look too volatile because it collects on the surface
+      of the bubbles (Shunthirasingham 2007). Guthrie 2009 averaged −1.51, −1.48, −2.19 and −2.63 kcal/mol, weighting
+      each by its stated error. The most negative, calculated from Altschuh 1999, has a stated error of only 0.10,
+      so it decides the result. That error covers repeatability within one laboratory. The other papers differ from
+      it by 0.4 to 1.1 kcal/mol, so an uncertainty of 0.10 for the average was much too small. The compound is therefore
+      only in the unsafe database, with its v0.52 value.
   measurements:
   - id: d2
     year: 2006
     trust: limited
-    weight: 0.313
+    weight: 0.287
     appraisal: 'Nitrogen was bubbled through a 50 cm column of deionized water and the pesticide was measured in
       both the gas and the water, so the result does not rest on literature values and was obtained at 25 C itself.
       Gas flow, blanks, recoveries (64-112%) and trap breakthrough were all checked, and 1 h and 3 h sampling gave
@@ -173,11 +171,13 @@ explanation:
       with standard deviations up to about 30% for most compounds. Some water samples fell below the detection limit,
       which the authors attribute to stripping or to adsorption on the glass. For this compound: Large scatter:
       62.0 +/- 24.2 Pa m3/mol, or 39%, at 25 C (p4541). The authors'' own fit over 5-35 C gives about 51 Pa m3/mol
-      at 25 C (my calculation from Table 3, p4544), so the single 25 C value is weaker than the fit.'
+      at 25 C (my calculation from Table 3, p4544), so the single 25 C value is weaker than the fit. This compound
+      collects on the surface of the gas bubbles, which makes it look too volatile (Shunthirasingham 2007), so 0.3
+      kcal/mol is added to the uncertainty.'
   - id: d1
     year: 1999
     trust: limited
-    weight: 0.279
+    weight: 0.349
     appraisal: 'Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -189,29 +189,33 @@ explanation:
   - id: d3
     year: 1980
     trust: high
-    weight: 0.408
+    weight: 0.364
     appraisal: The method of Mackay 1979 with a deeper column. It checks gas flow, depth, mixing and adsorption,
-      and reports every value as the mean of repeated runs.
+      and reports every value as the mean of repeated runs. This compound collects on the surface of the gas bubbles,
+      which makes it look too volatile (Shunthirasingham 2007), so 0.3 kcal/mol is added to the uncertainty.
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Warner 1980 (41%), Cetin 2006 (31%) and Altschuh 1999
-      (28%). The measurements scatter more than their uncertainties explain, so an extra 0.46 kcal/mol was allowed
-      for each and the final uncertainty is wider. Result: −2.09 ± 0.39 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.27 kcal/mol.'
+      have not read, counts for less. The largest weights are Warner 1980 (36%), Altschuh 1999 (35%) and Cetin 2006
+      (29%). The measurements scatter more than their uncertainties explain, so an extra 0.38 kcal/mol was allowed
+      for each and the final uncertainty is wider. Result: −2.15 ± 0.40 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.30 kcal/mol.'
     robustness: provisional
     leave_one_out:
-    - -2.363
+    - -2.446
     - -1.861
   references:
     Altschuh 1999: altschuh1999henry
     Cetin 2006: cetin2006henry
     Guthrie 2009: guthrie2009blind
     Mackay 1979: mackay1979determination
+    Shunthirasingham 2007: shunthirasingham2007bias
     Warner 1980: warner1980henry
-  evidence_class: supported
+  evidence_class: weak_evidence
 open_questions:
 - Sander gives no stereochemistry.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
+decision_override: 'FreeSolv v0.52''s value is kept: only gas stripping supports a change, and stripping makes this
+  compound look too volatile because it collects on the surface of the bubbles (Shunthirasingham 2007).'

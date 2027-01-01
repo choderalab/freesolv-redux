@@ -357,7 +357,13 @@ def appraise(d: dict, iupac: str) -> tuple[str, str]:
     q, lv = quality().get(d["source"]), level(d)
     if lv == "primary" and q and q.get("appraisal"):
         note = json.loads(q["compound_notes"] or "{}").get(OLD_NAME.get(iupac, iupac), "")
-        return TRUST.get(q["rating"], "not rated"), q["appraisal"] + (f" For this compound: {note}" if note else "")
+        more = f" For this compound: {note}" if note else ""
+        if d.get("rating"):
+            more += " Only the solubility from this paper is used here, with a vapor pressure measured elsewhere, so the rating is that of the solubility part."
+        if d.get("adsorption_sigma"):
+            more += (" This compound collects on the surface of the gas bubbles, which makes it look too volatile (Shunthirasingham 2007), so "
+                     f"{d['adsorption_sigma']:g} kcal/mol is added to the uncertainty.")
+        return TRUST.get(d.get("rating") or q["rating"], "not rated"), q["appraisal"] + more
     if lv == "primary":
         return TRUST.get(q["rating"], "not rated") if q else "not rated", "The value was read in the paper, but its method has not been described here yet."
     if lv == "abstract":

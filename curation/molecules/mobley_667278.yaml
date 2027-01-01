@@ -33,6 +33,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/bamford2000henry.csv.
+  adsorption_sigma: 0.3
 - id: d2
   source: brunner1990henry
   via: null
@@ -84,11 +85,11 @@ determinations:
     date: '2026-12-30'
     note: See extractions/murphy1987equilibration.csv.
 consensus:
-  value: -3.87
-  sigma: 0.84
+  value: -3.899
+  sigma: 0.722
   method: random_effects_hk
-  birge_ratio: 4.962
-  tau: 1.074
+  birge_ratio: 3.093
+  tau: 0.864
   method_split: null
   floors_applied: []
   tiers:
@@ -97,7 +98,7 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: FreeSolv v0.52 lists -4.40 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Bamford
-  2000, Brunner 1990, Murphy 1987). They range from -4.67 to -2.83 kcal/mol. The combined value is -3.87 ± 0.84
+  2000, Brunner 1990, Murphy 1987). They range from -4.67 to -2.83 kcal/mol. The combined value is -3.90 ± 0.72
   kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because the measurements
   disagree too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
@@ -159,15 +160,16 @@ explanation:
   - id: d1
     year: 2000
     trust: good
-    weight: 0.346
+    weight: 0.327
     appraisal: 'Both phases were measured, so loss to the glass does not matter directly. Other groups argue that
       heavily chlorinated compounds are carried out on the bubble surfaces, which makes the results too high. For
       this compound: the enthalpy found, 164 kJ/mol, is far above the enthalpy of vaporization, 98 kJ/mol, so the
-      value is doubtful.'
+      value is doubtful. This compound collects on the surface of the gas bubbles, which makes it look too volatile
+      (Shunthirasingham 2007), so 0.3 kcal/mol is added to the uncertainty.'
   - id: d2
     year: 1990
     trust: good
-    weight: 0.327
+    weight: 0.336
     appraisal: 'Gas and water were both analyzed after passing through a column shown to bring them to equilibrium,
       and the PCBs entering were accounted for within 80 to 115%. No rate model or literature constant is needed.
       Scatter is large, up to about half the value for the least volatile compounds, and only the best six runs
@@ -176,24 +178,25 @@ explanation:
   - id: d3
     year: 1987
     trust: good
-    weight: 0.327
+    weight: 0.337
     appraisal: A true equilibrium method, so bubble effects cannot occur. The authors give about 40% for reproducibility.
   synthesis:
     text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bamford 2000 (35%), Brunner 1990 (33%) and Murphy
-      1987 (33%). The measurements scatter more than their uncertainties explain, so an extra 1.07 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −3.87 ± 0.84 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.55 kcal/mol.'
+      have not read, counts for less. The largest weights are Murphy 1987 (34%), Brunner 1990 (34%) and Bamford
+      2000 (33%). The measurements scatter more than their uncertainties explain, so an extra 0.86 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −3.90 ± 0.72 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.52 kcal/mol.'
     robustness: provisional
     leave_one_out:
     - -4.418
-    - -3.478
+    - -3.511
   references:
     Bamford 2000: bamford2000henry
     Brunner 1990: brunner1990henry
     Geballe 2012: geballe2012sampl3
     Murphy 1987: murphy1987equilibration
+    Shunthirasingham 2007: shunthirasingham2007bias
   evidence_class: weak_evidence
 open_questions: []
 provenance:

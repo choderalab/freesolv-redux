@@ -32,6 +32,7 @@ determinations:
     by: read in the paper
     date: '2026-12-29'
     note: A second, independent reading agreed.
+  adsorption_sigma: 0.3
 - id: d2
   source: tenhulscher2006henry
   via: null
@@ -170,11 +171,11 @@ determinations:
     status: unverified
   exclusion: duplicate
 consensus:
-  value: -3.203
-  sigma: 0.425
+  value: -3.295
+  sigma: 0.445
   method: random_effects_hk
-  birge_ratio: 1.391
-  tau: 0.239
+  birge_ratio: 1.055
+  tau: 0.11
   method_split: null
   floors_applied: []
   tiers:
@@ -190,9 +191,9 @@ rationale: 'FreeSolv v0.52 gives -3.04 +/- 0.10 kcal/mol from the SAMPL3 overvie
   measurements differ by a factor of about 3 at a common temperature; for a solute this hydrophobic adsorption and
   incomplete stripping can bias gas-purge methods. Murphy 1983 and Bamford 2002 stay pending because the method
   or measured temperature for this congener is unknown, and Burkhard 1985 is a calculation. The random-effects consensus
-  is -3.20 ± 0.42 kcal/mol: the value moves by 0.20 kcal/mol, within the uncertainty, and FreeSolv v0.52''s 0.10
+  is -3.29 ± 0.45 kcal/mol: the value moves by 0.20 kcal/mol, within the uncertainty, and FreeSolv v0.52''s 0.10
   kcal/mol uncertainty is far too small for this congener. Update of 2026-12-28: values from 1 source were read
-  in the paper or its published data table; the combined value is now -3.20 ± 0.42 kcal/mol.'
+  in the paper or its published data table; the combined value is now -3.29 ± 0.45 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -251,31 +252,34 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −3.20 ± 0.42 kcal/mol, is 0.16 kcal/mol from FreeSolv v0.52''s value, so the value
-      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
-      value. Fang 2006 may be the original source of FreeSolv v0.52''s value, so it is not independent support.'
+    text: 'The combined evidence, −3.29 ± 0.45 kcal/mol, is 0.25 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only
+      values that were not read differ. Fang 2006 may be the original source of FreeSolv v0.52''s value, so it is
+      not independent support.'
   measurements:
   - id: d1
     year: 2006
     trust: good
-    weight: 0.653
+    weight: 0.462
     appraisal: 'A well-controlled relative purge method with cosolvent-free solutions, a mass balance and replicate
       columns. Equilibrium was tested for one congener only, and glass sorption is a remaining risk for the highly
       chlorinated ones, with 25% scatter for PCB 189. For this compound: PCB 156 by structure (2,3,4,5 on one ring;
-      3,4 on the other). Not PCB 157, which is also in the table (16.6).'
+      3,4 on the other). Not PCB 157, which is also in the table (16.6). This compound collects on the surface of
+      the gas bubbles, which makes it look too volatile (Shunthirasingham 2007), so 0.3 kcal/mol is added to the
+      uncertainty.'
   - id: d2
     year: 2006
     trust: not assessed
-    weight: 0.347
+    weight: 0.538
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fang 2006 (65%) and ten Hulscher 2006 (35%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.24 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −3.20 ± 0.42 kcal/mol. We rate this result provisional, because leaving out
-      one paper moves the value by up to 0.32 kcal/mol.'
+      have not read, counts for less. The largest weights are ten Hulscher 2006 (54%) and Fang 2006 (46%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.11 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −3.29 ± 0.45 kcal/mol. We rate this result provisional, because leaving out
+      one paper moves the value by up to 0.26 kcal/mol.'
     robustness: provisional
     leave_one_out:
     - -3.52
@@ -287,6 +291,7 @@ explanation:
     Geballe 2012: geballe2012sampl3
     Murphy 1983: murphy1983physical
     Shiu 1986: shiu1986critical
+    Shunthirasingham 2007: shunthirasingham2007bias
     ten Hulscher 2006: tenhulscher2006henry
   evidence_class: supported
 open_questions:
@@ -370,5 +375,5 @@ provenance:
   researched_by: research-6 (AI agent); resolved by resolve-6 (v3)
   date: '2026-12-07'
   verified_by: verify-6 (AI agent)
-decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
-  value.'
+decision_override: 'FreeSolv v0.52''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only
+  values that were not read differ.'

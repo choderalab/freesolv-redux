@@ -33,6 +33,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/bamford2000henry.csv.
+  adsorption_sigma: 0.3
 - id: d2
   source: dunnivant1988experimentally
   via: null
@@ -83,11 +84,11 @@ determinations:
     date: '2027-01-01'
   exclusion: pending
 consensus:
-  value: -2.064
-  sigma: 0.173
+  value: -1.985
+  sigma: 0.219
   method: random_effects_hk
-  birge_ratio: 1.111
-  tau: 0.058
+  birge_ratio: 0.548
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
@@ -96,7 +97,7 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists -1.96 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Bamford
-  2000, Dunnivant 1988b). They range from -2.15 to -1.96 kcal/mol. The combined value is -2.06 ± 0.17 kcal/mol.
+  2000, Dunnivant 1988b). They range from -2.15 to -1.96 kcal/mol. The combined value is -1.99 ± 0.22 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -130,23 +131,24 @@ explanation:
     may go back to one of them. The listed uncertainty, 0.10 kcal/mol, is a stated value.
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: 'The combined evidence, −2.06 ± 0.17 kcal/mol, is 0.10 kcal/mol from FreeSolv v0.52''s value, so the value
-      is kept and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only
-      values that were not read differ. Dunnivant 1988b may be the original source of FreeSolv v0.52''s value, so
-      it is not independent support.'
+    text: The combined evidence, −1.99 ± 0.22 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Dunnivant 1988b may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
   measurements:
   - id: d1
     year: 2000
     trust: good
-    weight: 0.555
+    weight: 0.138
     appraisal: Both phases were measured, so loss to the glass does not matter directly. Other groups argue that
-      heavily chlorinated compounds are carried out on the bubble surfaces, which makes the results too high.
+      heavily chlorinated compounds are carried out on the bubble surfaces, which makes the results too high. This
+      compound collects on the surface of the gas bubbles, which makes it look too volatile (Shunthirasingham 2007),
+      so 0.3 kcal/mol is added to the uncertainty.
   - id: d2
     year: 1988
     trust: good
-    weight: 0.445
+    weight: 0.862
     appraisal: 'Pure compounds were purged from water in triplicate, and the authors showed that a taller column
       gave the same constant, so the air left the water in equilibrium. Replicates agree within 2 to 5%, but that
       understates the real error: the result depends on how the removal curve is fitted, and earlier runs in the
@@ -160,10 +162,9 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bamford 2000 (56%) and Dunnivant 1988b (44%). The
-      measurements scatter more than their uncertainties explain, so an extra 0.06 kcal/mol was allowed for each
-      and the final uncertainty is wider. Result: −2.06 ± 0.17 kcal/mol. We rate this result moderate, because 2
-      of the 2 papers used are rated good or better, and leaving out one paper moves the value by up to 0.10 kcal/mol.'
+      have not read, counts for less. The largest weights are Dunnivant 1988b (86%) and Bamford 2000 (14%). They
+      agree within their uncertainties. Result: −1.99 ± 0.22 kcal/mol. We rate this result moderate, because 2 of
+      the 2 papers used are rated good or better, and leaving out one paper moves the value by up to 0.16 kcal/mol.'
     robustness: moderate
     leave_one_out:
     - -2.148
@@ -173,10 +174,9 @@ explanation:
     Dunnivant 1988b: dunnivant1988experimentally
     Geballe 2012: geballe2012sampl3
     Sander 2023: sander2023compilation
+    Shunthirasingham 2007: shunthirasingham2007bias
   evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
-decision_override: 'FreeSolv v0.52''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only
-  values that were not read differ.'

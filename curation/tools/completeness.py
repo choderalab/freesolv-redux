@@ -33,6 +33,30 @@ def measured_inputs(dets: list[dict], mid: str) -> list[dict]:
     return [d for d in dets if d["used"] and d["verification"].get("level") in READ and (mid, d["source"]) not in ESTIMATED]
 
 
+ADSORPTION_SIGMA = 0.3  # kcal/mol, for solute carried out on the surface of the bubbles (Shunthirasingham 2007)
+STRIPPED = {r["source"] for r in _rows("bubble_stripping.csv") if r["affected"] == "yes"}
+ADSORBED = {r["mobley_id"] for r in _rows("bubble_stripping_compounds.csv")}
+PART = {(r["mobley_id"], r["source"]): r["rating"] for r in _rows("part_ratings.csv")}
+
+
+def paper_rules(det: dict, mid: str) -> dict:
+    """What the rules add to one measurement: the rating of the part of the paper that is used, when it differs from the rating
+    of the whole paper, and the extra uncertainty for bubble stripping of compounds that collect on the surface of bubbles."""
+    out = {}
+    if (mid, det["source"]) in PART:
+        out["rating"] = PART[mid, det["source"]]
+    if mid in ADSORBED and det["source"] in STRIPPED and det["tier"] in "ABC":
+        out["adsorption_sigma"] = ADSORPTION_SIGMA
+    return out
+
+
+def apply_paper_rules(dets: list[dict], mid: str) -> None:
+    for d in dets:
+        for k in ("rating", "adsorption_sigma"):
+            d.pop(k, None)
+        d.update(paper_rules(d, mid))
+
+
 def good_enough(dets: list[dict], mid: str) -> bool:
     """Whether the measurements read are good enough to support a value, new or kept.
 
@@ -42,7 +66,7 @@ def good_enough(dets: list[dict], mid: str) -> bool:
     depends on an estimated vapor pressure or solubility gives no support.
     """
     read = measured_inputs(dets, mid)
-    if any(RATING.get(d["source"]) != LOWEST for d in read):
+    if any((d.get("rating") or RATING.get(d["source"])) != LOWEST for d in read):
         return True
     return any(a["source"] != b["source"] and abs(a["dg"] - b["dg"]) <= 1.96 * math.hypot(a["sigma"], b["sigma"])
                for i, a in enumerate(read) for b in read[i + 1:])
