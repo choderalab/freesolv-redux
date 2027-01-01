@@ -35,9 +35,11 @@ Rules applied here (the rest are in convert.py and consensus.py):
   value that counts the hydrate is multiplied by 1 + K_h, with K_h at the temperature of the measurement. Values known only
   from a compilation are then left out, because it is not known whether they count the hydrate.
 - FreeSolv's value is kept (pending_primary) unless at least one used value was read in its paper or abstract.
+- An abstract that prints the number is enough to keep a value. Only a paper read in full can change one.
 
 Usage: python curation/tools/build_records.py SANDER_DIR   (folder holding HscpSI.f90 and henry.bib)
-Records whose provenance does not name this script are never overwritten.
+Records whose provenance does not name this script (24 from an earlier pilot) are never overwritten, because they hold
+readings that are not in freesolv_matches.csv. Newer readings are added to them, and `settle` decides for them too.
 """
 from __future__ import annotations
 
@@ -236,6 +238,66 @@ def outliers(ds):
         if len(unread) == 1 and any(trusted(d) for d in ds):
             return unread
     return []
+
+
+def settle(rec: dict, dets: list, mid: str) -> tuple[str, bool]:
+    """The final checks on a decision, the same for every molecule. Returns why FreeSolv's value must be kept ("" if the
+    decision stands) and whether the change corrects a copying error. Sets `decision_override` when FreeSolv's value is supported."""
+    unsupported, copied = "", False
+    fsv, cv = rec["freesolv"]["expt"], rec["consensus"]
+    pv = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ and d["source"] not in CALIBRATED]
+    near = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ and d["source"] not in CALIBRATED
+            and abs((d.get("inputs") or {}).get("T_K", 298.15) - 298.15) < 5]
+    pv = near or pv  # papers that measured near 25 C decide, if there are any
+    changes = abs(cv["value"] - fsv) > 0.1
+    # an abstract that prints the number is enough to keep a value, but only a paper read in full can change one
+    any_read = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in (*READ, "abstract")]
+    agree = ""
+    if not changes and any(abs(v - fsv) <= 0.2 for v in any_read) and cv["sigma"] <= 0.6:
+        pass  # no change is proposed, and at least one paper that was read agrees with FreeSolv
+    elif changes and pv and abs(sum(pv) / len(pv) - fsv) <= 0.1 and abs(statistics.median(pv) - fsv) <= 0.1 and cv["sigma"] <= 0.6:
+        agree = "the papers read agree with it within 0.1 kcal/mol, and only values that were not read differ"
+    elif changes and pv and abs(cv["value"] - fsv) < cv["sigma"] <= 0.6:
+        agree = "the difference is smaller than the uncertainty of the combined value"
+    elif not any(d["used"] and d["verification"]["level"] in READ for d in dets):
+        unsupported = "no measurement it rests on was read in full, only an abstract"
+    elif not pv:
+        unsupported = "the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed"
+    elif rec["decision"].startswith("revised_") and cv["sigma"] > 0.6:
+        unsupported = ("the measurements disagree too much (combined uncertainty above 0.6 kcal/mol)" if cv["n"] > 1 else "the one usable measurement is too uncertain (above 0.6 kcal/mol)")
+    elif rec["decision"] in ("revised_value", "revised_within_uncertainty"):
+        delta, own = cv["value"] - fsv, sum(pv) / len(pv) - fsv
+        used_now = [d for d in dets if d["used"]]
+        own_read = [d for d in used_now if d["verification"]["level"] in READ]
+        if own_read and all("a 30% floor is used" in d["reason"] for d in own_read):
+            unsupported = "the only measurement read lies outside the range that its own authors call precise"
+        elif len(own_read) == 1 and RATING.get(own_read[0]["source"]) == "4":
+            unsupported = "a change would rest on one measurement whose method has the lowest trust rating"
+        elif len(used_now) == 1 and len(own_read) == 1 and miscopied(mid, fsv, own_read[0]):
+            copied = True  # FreeSolv's number is this measurement, copied or converted wrongly
+        elif len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):
+            unsupported = "a change would rest on one indirect measurement"
+        elif own * delta <= 0 or abs(own) <= 0.1 or (statistics.median(pv) - fsv) * math.copysign(1, delta) <= 0.1:
+            if len(pv) >= 2 and own * delta > 0:
+                agree = ("the difference is close to 0.1 kcal/mol, the smallest change that is proposed, and the mean or median "
+                         "of the papers read falls below it")
+            else:
+                unsupported = "the papers read so far do not support a change"
+    if agree:
+        rec["decision"] = "revised_uncertainty"
+        rec["decision_override"] = f"FreeSolv's value is kept: {agree}."
+    if not unsupported and rec["decision"] in ("revised_value", "revised_within_uncertainty"):
+        # would the change survive if every repeated number were a copy?
+        kept = []
+        for d in sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] not in READ):
+            # two papers that were both read are two measurements, even if their values nearly match
+            if not any(same_number(x, d) and not (x["verification"]["level"] in READ and d["verification"]["level"] in READ) for x in kept):
+                kept.append(d)
+        if len(kept) < sum(d["used"] for d in dets):
+            once = statistics.median(d["dg"] for d in kept) - fsv
+            if once * (cv["value"] - fsv) <= 0 or abs(once) <= 0.1:
+                unsupported = "the change disappears if repeated numbers are counted once, so it may rest on copied values"
+    return unsupported, copied
 
 
 def main(folder: str) -> None:
@@ -485,56 +547,8 @@ def main(folder: str) -> None:
                 rec["decision_override"] = "The values include the hydrated form and have not been corrected, so FreeSolv's value is kept."
         unsupported, copied = "", False
         if not aldehyde and rec["decision"] not in ("insufficient_data", "pending_primary"):
+            unsupported, copied = settle(rec, dets, mid)
             fsv, cv = rec["freesolv"]["expt"], rec["consensus"]
-            pv = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ and d["source"] not in CALIBRATED]
-            near = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ and d["source"] not in CALIBRATED
-                    and abs((d.get("inputs") or {}).get("T_K", 298.15) - 298.15) < 5]
-            pv = near or pv  # papers that measured near 25 C decide, if there are any
-            changes = abs(cv["value"] - fsv) > 0.1
-            any_read = [d["dg"] for d in dets if d["used"] and d["verification"]["level"] in READ]
-            agree = ""
-            if not changes and any(abs(v - fsv) <= 0.2 for v in any_read) and cv["sigma"] <= 0.6:
-                pass  # no change is proposed, and at least one paper that was read agrees with FreeSolv
-            elif changes and pv and abs(sum(pv) / len(pv) - fsv) <= 0.1 and abs(statistics.median(pv) - fsv) <= 0.1 and cv["sigma"] <= 0.6:
-                agree = "the papers read agree with it within 0.1 kcal/mol, and only values that were not read differ"
-            elif changes and pv and abs(cv["value"] - fsv) < cv["sigma"] <= 0.6:
-                agree = "the difference is smaller than the uncertainty of the combined value"
-            elif not pv:
-                unsupported = "the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed"
-            elif rec["decision"].startswith("revised_") and cv["sigma"] > 0.6:
-                unsupported = ("the measurements disagree too much (combined uncertainty above 0.6 kcal/mol)" if cv["n"] > 1 else "the one usable measurement is too uncertain (above 0.6 kcal/mol)")
-            elif rec["decision"] in ("revised_value", "revised_within_uncertainty"):
-                delta, own = cv["value"] - fsv, sum(pv) / len(pv) - fsv
-                used_now = [d for d in dets if d["used"]]
-                own_read = [d for d in used_now if d["verification"]["level"] in READ]
-                if own_read and all("a 30% floor is used" in d["reason"] for d in own_read):
-                    unsupported = "the only measurement read lies outside the range that its own authors call precise"
-                elif len(own_read) == 1 and RATING.get(own_read[0]["source"]) == "4":
-                    unsupported = "a change would rest on one measurement whose method has the lowest trust rating"
-                elif len(used_now) == 1 and len(own_read) == 1 and miscopied(mid, fsv, own_read[0]):
-                    copied = True  # FreeSolv's number is this measurement, copied or converted wrongly
-                elif len(pv) == 1 and all(d["tier"] in "BC" for d in used_now):
-                    unsupported = "a change would rest on one indirect measurement"
-                elif own * delta <= 0 or abs(own) <= 0.1 or (statistics.median(pv) - fsv) * math.copysign(1, delta) <= 0.1:
-                    if len(pv) >= 2 and own * delta > 0:
-                        agree = ("the difference is close to 0.1 kcal/mol, the smallest change that is proposed, and the mean or median "
-                                 "of the papers read falls below it")
-                    else:
-                        unsupported = "the papers read so far do not support a change"
-            if agree:
-                rec["decision"] = "revised_uncertainty"
-                rec["decision_override"] = f"FreeSolv's value is kept: {agree}."
-            if not unsupported and rec["decision"] in ("revised_value", "revised_within_uncertainty"):
-                # would the change survive if every repeated number were a copy?
-                kept = []
-                for d in sorted((d for d in dets if d["used"]), key=lambda d: d["verification"]["level"] not in READ):
-                    # two papers that were both read are two measurements, even if their values nearly match
-                    if not any(same_number(x, d) and not (x["verification"]["level"] in READ and d["verification"]["level"] in READ) for x in kept):
-                        kept.append(d)
-                if len(kept) < sum(d["used"] for d in dets):
-                    once = statistics.median(d["dg"] for d in kept) - fsv
-                    if once * (cv["value"] - fsv) <= 0 or abs(once) <= 0.1:
-                        unsupported = "the change disappears if repeated numbers are counted once, so it may rest on copied values"
             ps = [] if vp else [(k, rows) for k, rows in groups["V"].items() if k not in have and not tier.get(k, "").strip().upper().startswith("E")]
             if not unsupported and rec["decision"] in ("revised_value", "revised_within_uncertainty") and len(ps) >= 2 and len(sound) < 3:
                 # cross-check against vapor pressure / solubility values, which are not used in the combined value

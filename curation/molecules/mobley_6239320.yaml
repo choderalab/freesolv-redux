@@ -11,56 +11,41 @@ freesolv:
 determinations:
 - id: d1
   source: dewit1983thermodynamic
-  via: guthriesolv
-  location: 'Pressures: de Wit et al. (1983) Table 1 (Guthrie row) and Kozyro et al. (1992) abstract (Guthrie row).
-    Solubilities at 25 C: Zagranichyi & Polyakova (1963), figures (Guthrie row); Doan & Benson (2020) via NIST ThermoML
-    (doi 10.1021/acs.jced.9b00898)'
+  via: null
+  location: Table 1, p. 656; second vapor pressure and solubilities quoted
   method: vp_solubility
   tier: B
-  reported: solid sublimation pressures ln(p/Pa) = -19.36 at 25 C (3.909e-9 Pa; de Wit) and 9.65E-10 Pa at 298.15
-    K (Kozyro); solubilities 0.027 M (Zagranichyi, +/-20%) and 0.002121 g/g water (Doan) at 25 C
+  reported: Gibbs energy of sublimation 3492 J/mol at 458.32 K relative to 1 Pa and enthalpy 131.1 kJ/mol, 3.76e-09
+    Pa at 25 C; vapor pressure 9.65E-10 Pa (Kozyro 1992); solubilities 0.027 M (Zagranichyi 1963) and 0.002121 g/g
+    (Doan 2020) at 25 C
   inputs:
     kind: vp_solubility
     P:
-    - 3.909e-09
+    - 3.762e-09
     - 9.65e-10
     P_units: Pa
     P_T_K: 298.15
     P_T_range_K:
     - 440
-    - 497
+    - 473
     S:
     - 0.027
     - 0.01643
     S_units: M
     S_T_K: 298.15
-  dg: -18.321
-  sigma: 0.831
+  dg: -18.332
+  sigma: 0.82
   used: true
-  reason: 'One tier B determination with lists of the two independent sublimation pressures and two independent
-    solubilities (v3: no pairing). Doan''s mass ratio 0.002121 g/g is converted to 0.01643 M by hand (2.121 g/L
-    for a dilute solution, MW 129.07; error below 0.5%). Both 25 C pressures are extrapolated from effusion or torsion
-    data at 440-473 K (de Wit, NIST WebBook) and 441-497 K (Kozyro), so P_T_range_K adds 0.43 kcal/mol; a constant-enthalpy
-    extrapolation probably overestimates p(298 K), which makes the value too positive. The pressures are for the
-    anhydrous crystal; the solubilities are probably for the dihydrate (see the systematic term). Ionization is
-    negligible: with a measured first pKa near 6.9-7.0 (Wahman 2018) the self-buffered saturated solution (pH about
-    4.3) is about 0.2% ionized, which changes dG by about 0.001 kcal/mol.'
+  reason: Read in the paper. The vapor pressure of the solid was measured by effusion between 440 and 473 K and
+    extrapolated 142 degrees. The other pressure and the solubilities are measurements that we have not read in
+    their papers. In water the stable solid is probably the dihydrate, while the vapor pressure is for the dry solid.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-6 (AI agent)
-    date: '2026-12-07'
-    note: 'Guthrie rows for cyanuric acid. [de Wit, 1983 #224] Table 1: ln(p/Pa) = -19.36 at 25 C, which is exp(-19.36)
-      = 3.909e-9 Pa. ''<Kozyro, 1992>'' Abstract: 9.65E-10 Pa at 298.15 K (and 9.51E-15 atm = 9.64e-10 Pa, consistent).
-      [Zagranichyi, 1963 #659] Figures: 0.027 M at 25 C, +/-20%. ThermoML for 10.1021/acs.jced.9b00898, data set
-      4: compound 1 (cyanuric acid, named s-triazine-2,4,6(1H,3H,5H)-trione among its synonyms) has a mass ratio
-      of solute to solvent of 0.002121 at 298.15 K and 100 kPa. The method is titration and the solid phase is ''Crystal''.
-      2.121 g/kg water / 129.07 = 0.01643 M, about 0.5% high against a density-corrected molarity; the effect is
-      about 0.003 kcal/mol. P_T_range_K [440, 497]: NIST WebBook (C108805) gives de Wit ME/TE 440-473 K, and the
-      Guthrie Kozyro points run from 167.7 to 223.85 C (441-497 K). Both ranges are correct. convert.py gives -18.321
-      kcal/mol and sigma 0.831 kcal/mol, which matches. Tier B is correct. All checks are against compilations or
-      ThermoML, so this is compilation level.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/dewit1983thermodynamic.csv.
 - id: d2
   source: kozyro1992thermodynamic
   via: guthriesolv
@@ -128,8 +113,8 @@ systematic:
     one-sided (true value more negative); 0.5 kcal/mol covers a_w,eq down to about 0.65 and does not cover a lower
     value. Doan & Benson record the solid only as "Crystal".
 consensus:
-  value: -18.321
-  sigma: 0.99
+  value: -18.332
+  sigma: 0.972
   method: single
   birge_ratio: null
   tau: null
@@ -143,16 +128,17 @@ decision: pending_primary
 flags:
 - solid
 - ionizable
-rationale: FreeSolv v0.52 gives -18.06 +/- 0.27 kcal/mol from the SAMPL2 overview; this equals the de Wit 1983 sublimation
-  pressure combined with the Zagranichyi & Polyakova 1963 solubility. No direct air-water measurement exists. The
-  two sublimation pressures (de Wit; Kozyro 1992) differ by a factor of 4 and the two solubilities (Zagranichyi;
+rationale: 'FreeSolv v0.52 gives -18.06 +/- 0.27 kcal/mol from the SAMPL2 overview; this equals the de Wit 1983
+  sublimation pressure combined with the Zagranichyi & Polyakova 1963 solubility. No direct air-water measurement
+  exists. The two sublimation pressures (de Wit; Kozyro 1992) differ by a factor of 4 and the two solubilities (Zagranichyi;
   Doan & Benson 2020) by a factor of 1.6, so both contribute to the spread. Combined as lists, they give -18.32
   kcal/mol. Both pressures are extrapolated from above 440 K and are for the anhydrous solid, while the saturated
   solution is probably in equilibrium with the dihydrate; both effects would make the value too positive, and the
-  dihydrate term is added as a systematic uncertainty. The audited value is -18.32 +/- 0.99 kcal/mol, 0.26 kcal/mol
-  more negative than FreeSolv v0.52 and within FreeSolv v0.52's uncertainty; the audited uncertainty is much larger.
-  The species in the SMILES is the triketo tautomer (the s-triazine-trione named in Doan & Benson's ThermoML record);
-  tautomer populations in water were not checked in a source.
+  dihydrate term is added as a systematic uncertainty. The audited value is -18.33 ± 0.97 kcal/mol, 0.26 kcal/mol
+  more negative than FreeSolv v0.52 and within FreeSolv v0.52''s uncertainty; the audited uncertainty is much larger.
+  The species in the SMILES is the triketo tautomer (the s-triazine-trione named in Doan & Benson''s ThermoML record);
+  tautomer populations in water were not checked in a source. Added on 2026-12-31, after the papers were read: de
+  Wit 1983 (-18.33 kcal/mol). The combined value is now -18.33 ± 0.97 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -244,17 +230,18 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv v0.52 gives -18.06 +/- 0.27 kcal/mol from the SAMPL2 overview; this equals the de Wit 1983 sublimation
+    text: 'FreeSolv v0.52 gives -18.06 +/- 0.27 kcal/mol from the SAMPL2 overview; this equals the de Wit 1983 sublimation
       pressure combined with the Zagranichyi & Polyakova 1963 solubility. No direct air-water measurement exists.
       The two sublimation pressures (de Wit; Kozyro 1992) differ by a factor of 4 and the two solubilities (Zagranichyi;
       Doan & Benson 2020) by a factor of 1.6, so both contribute to the spread. Combined as lists, they give -18.32
       kcal/mol. Both pressures are extrapolated from above 440 K and are for the anhydrous solid, while the saturated
       solution is probably in equilibrium with the dihydrate; both effects would make the value too positive, and
-      the dihydrate term is added as a systematic uncertainty. The audited value is -18.32 +/- 0.99 kcal/mol, 0.26
-      kcal/mol more negative than FreeSolv v0.52 and within FreeSolv v0.52's uncertainty; the audited uncertainty
-      is much larger. The species in the SMILES is the triketo tautomer (the s-triazine-trione named in Doan & Benson's
-      ThermoML record); tautomer populations in water were not checked in a source. The compound is therefore only
-      in the unsafe database, with its v0.52 value.
+      the dihydrate term is added as a systematic uncertainty. The audited value is -18.33 ± 0.97 kcal/mol, 0.26
+      kcal/mol more negative than FreeSolv v0.52 and within FreeSolv v0.52''s uncertainty; the audited uncertainty
+      is much larger. The species in the SMILES is the triketo tautomer (the s-triazine-trione named in Doan & Benson''s
+      ThermoML record); tautomer populations in water were not checked in a source. Added on 2026-12-31, after the
+      papers were read: de Wit 1983 (-18.33 kcal/mol). The combined value is now -18.33 ± 0.97 kcal/mol. The compound
+      is therefore only in the unsafe database, with its v0.52 value.'
   measurements:
   - id: d2
     year: 1992
@@ -264,25 +251,26 @@ explanation:
       are unchecked.
   - id: d1
     year: 1983
-    trust: not assessed
+    trust: limited
     weight: 1.0
-    appraisal: We read this paper, but this number comes from a later source in Guthrie and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    appraisal: Two methods in one apparatus agree, and the apparatus was tested with naphthalene. For cyanuric acid
+      the pressure at 25 °C rests on an extrapolation of 142 degrees.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −18.32 ± 0.99 kcal/mol. A further 0.50 kcal/mol
+    text: 'One measurement was usable, so its value is taken directly: −18.33 ± 0.97 kcal/mol. A further 0.50 kcal/mol
       was added for an error shared by the measurements (solid phase of the solubility samples). We rate this result
       provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -18.321
-    - -18.321
+    - -18.332
+    - -18.332
   references:
     Belaj 1990: belaj1990cyanuric
+    Doan 2020: doan2020solubility
     Geballe 2010: geballe2010sampl2
     Kozyro 1992: kozyro1992thermodynamic
-    Wahman 2018: wahman2018first
+    Zagranichyi 1963: zagranichyi1963
     de Wit 1983: dewit1983thermodynamic
-  evidence_class: compiled_only
+  evidence_class: weak_evidence
 open_questions:
 - What is the water activity of the anhydrous/dihydrate equilibrium of cyanuric acid at 25 C, and which solid phase
   did Zagranichyi & Polyakova (1963) and Doan & Benson (2020) equilibrate? This sets the size of the one-sided bias.
@@ -348,3 +336,4 @@ provenance:
   researched_by: research-6 (AI agent); resolved by resolve-6 (v3)
   date: '2026-12-07'
   verified_by: verify-6 (AI agent)
+decision_override: 'FreeSolv v0.52''s value is kept: the one usable measurement is too uncertain (above 0.6 kcal/mol).'

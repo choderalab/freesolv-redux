@@ -153,18 +153,18 @@ determinations:
   exclusion: duplicate
 flags:
 - hydrates
-rationale: 'FreeSolv v0.52 gives -4.70 ± 0.60 kcal/mol from Rizzo 2006, which is Abraham 1990’s compiled log Kw
-  3.45 with no primary named. Three measurements were found. Hawthorne 1985 (gas stripping, ± 50%) gives -4.51 kcal/mol.
-  Hovorka 2002 measured at 333-353 K; their 333 K point, moved to 25 °C with their own 4900 K slope, also gives
-  -4.51, but this is probably too positive, because the slope near 25 °C is steeper (an evaluated 5800 K slope gives
-  -4.70), and its σ covers that. O''Farrell & Waghorne 2010 (293.2 K, one significant figure) give -5.07 kcal/mol.
-  The random-effects consensus is -4.55 ± 0.14 kcal/mol, which moves FreeSolv v0.52''s value by 0.13 kcal/mol, less
-  than the uncertainty of the combined value, so FreeSolv v0.52''s value is kept. The value leans on the one-figure
-  O''Farrell number; without it the two other values give about -4.51 kcal/mol. Cyclopentanone hydration to the
-  gem-diol was not corrected for; no measured hydration constant was found. Like the measurements behind it, FreeSolv
-  v0.52''s value is probably the effective (hydrate-inclusive) constant. Ketones generally hydrate much less than
-  aldehydes, so the correction is expected to be small. Update of 2026-12-28: values from 2 sources were read in
-  the paper or its published data table; the combined value is now -4.55 ± 0.14 kcal/mol.'
+rationale: 'FreeSolv v0.52 gives -4.70 ± 0.60 kcal/mol from Rizzo 2006. It is the log Kw of 3.45 in Abraham 1990,
+  whose footnote says that it is an estimate by Guthrie 1979, so it was never measured. Three measurements were
+  found. Hawthorne 1985 (gas stripping, ± 50%) gives -4.51 kcal/mol. Hovorka 2002 measured at 333-353 K; their 333
+  K point, moved to 25 °C with their own 4900 K slope, also gives -4.51, but this is probably too positive, because
+  the slope near 25 °C is steeper (an evaluated 5800 K slope gives -4.70), and its σ covers that. O''Farrell & Waghorne
+  2010 (293.2 K, one significant figure) give -5.07 kcal/mol. The random-effects consensus is -4.55 ± 0.14 kcal/mol,
+  which is 0.15 kcal/mol less negative than FreeSolv v0.52. The difference is just larger than the uncertainty of
+  the combined value, so a new value is proposed. The value leans on the one-figure O''Farrell number; without it
+  the two other values give about -4.51 kcal/mol. Cyclopentanone hydration to the gem-diol was not corrected for;
+  no measured hydration constant was found. Ketones generally hydrate much less than aldehydes, so the correction
+  is expected to be small. Update of 2026-12-28: values from 2 sources were read in the paper or its published data
+  table; the combined value is now -4.55 ± 0.14 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -232,13 +232,24 @@ explanation:
     status: no_experiment
     note: 'The number was calculated, not measured. Cold trail: Abraham 1990 estimated the number and did not measure
       it.'
-  assessment_heading: Why the value is kept
+  cause: An estimate was listed as an experimental value
+  cause_confidence: shown
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: An estimate was listed as an experimental value
     confidence: shown
-    text: 'The combined evidence, −4.55 ± 0.14 kcal/mol, is 0.15 kcal/mol from FreeSolv v0.52''s value, so the value
-      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
-      value.'
+    text: The number was never measured. We traced it through Abraham 1994a to Table 1 of Abraham 1990, whose footnote
+      says that it is an estimate by Guthrie 1979. Hawthorne 1985 measured the gas-water ratio at 25 °C, which gives
+      −4.52 kcal/mol, and Hovorka 2002 measured it at 60 and 80 °C, which extrapolates to −4.51 kcal/mol.
+  - kind: The newer measurements shift it slightly
+    confidence: shown
+    text: '2 of the 3 measurements used are more positive than FreeSolv v0.52''s −4.70 kcal/mol, and the combined
+      value differs by 0.15 kcal/mol. 1 of these 2 papers is newer than the 1990 source of FreeSolv v0.52''s number.
+      Methods: Hovorka 2002, rayleigh distillation (50-80 C), inert gas stripping and circulating headspace GC (20-30
+      C), one method per compound and temperature. Hawthorne 1985 measures the distribution between gas and water
+      itself, while FreeSolv v0.52''s number was calculated from other quantities. We trust Hovorka 2002 and Hawthorne
+      1985 most: each reports a controlled temperature, dilute solutions and a calibration that doesn''t rely on
+      other Henry constants.'
   measurements:
   - id: d3
     year: 2010
@@ -326,7 +337,7 @@ consensus:
   - A
   - C
   n: 3
-decision: revised_uncertainty
+decision: revised_within_uncertainty
 systematic: []
 resolution_log:
 - finding: d3 (O'Farrell & Waghorne, 20 kPa at 293.2 K) is implausible against the same paper's pentan-3-one value
@@ -386,5 +397,3 @@ resolution_log:
     T_range_K already carries it, and is about 0.01 kcal/mol for d3, so no systematic term is added. The unmeasured
     K_h is shared by all values but is expected to be negligible; it is an open question, not a systematic term,
     because no measured K_h exists to size it.
-decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
-  value.'

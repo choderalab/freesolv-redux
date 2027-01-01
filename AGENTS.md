@@ -76,7 +76,8 @@ python curation/tools/compare_calc.py        # calculated vs current and propose
 python curation/tools/build_records.py DIR   # rebuilds the scripted records; DIR holds HscpSI.f90 and henry.bib from Sander 2023
 ```
 
-`build_records.py` overwrites the records it created and leaves hand-curated ones alone. To change a scripted record, change
+`build_records.py` overwrites the records it created. It does not rebuild the 24 pilot records, but newer readings are added to them and the same
+rules decide (see `CURATION.md`). To change a scripted record, change
 its inputs or the rules, not the YAML file.
 
 ## Rules

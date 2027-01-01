@@ -161,27 +161,30 @@ determinations:
     note: See extractions/thermoml2020.csv.
 - id: d7
   source: southworth1979role
-  via: sander2023compilation
-  location: Sander 2023 pyrene page, type M
+  via: null
+  location: Table 1, p. 510
   method: direct_partition
   tier: A
-  reported: Hscp 5.3e-1 mol/(m3 Pa) at 298.15 K (Sander also lists a type V value 9.4e-1 from the same paper)
+  reported: H = 7.64e-4 +/- 0.26e-4 at 25 C (gas over water)
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.53
+    form: Kaw_cc
+    value: 0.000764
     T_K: 298.15
-  dg: -4.254
-  sigma: 0.15
-  used: false
-  reason: 'Tier A as fixed for this source in sources.csv. For pyrene, Sander lists two values from this paper:
-    type M 5.3e-1 and type V (VP/AS) 9.4e-1 mol/(m3 Pa), so it is not known which number, if any, is a measurement
-    for pyrene. Pending until the paper is read (no abstract online). The naphthalene record uses this source, where
-    Sander lists one type M value only.'
+    rel_sigma: 0.034
+    compiler_rel_sigma: 0.1
+  dg: -4.252
+  sigma: 0.059
+  used: true
+  reason: Read in the paper. Gas stripping. The gas reached only about 95% of equilibrium, with no correction, so
+    a 10% floor is used.
   duplicate_of: null
   verification:
-    status: unverified
-  exclusion: pending
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/southworth1979role.csv.
 - id: d8
   source: mackay1981critical
   via: null
@@ -374,20 +377,20 @@ determinations:
     date: '2026-12-28'
     note: See extractions/wauchope1972aqueous.csv.
 consensus:
-  value: -4.602
-  sigma: 0.167
+  value: -4.556
+  sigma: 0.147
   method: random_effects_hk
-  birge_ratio: 1.259
-  tau: 0.208
+  birge_ratio: 1.213
+  tau: 0.188
   method_split:
-    direct_partition: -4.626
+    direct_partition: -4.532
     other: -4.593
   floors_applied: []
   tiers:
   - A
   - B
   - C
-  n: 6
+  n: 7
 decision: revised_uncertainty
 flags:
 - solid
@@ -400,7 +403,8 @@ rationale: 'FreeSolv v0.52 gives -4.52 +/- 0.60 kcal/mol from Rizzo 2006, a comp
   2004 reuse literature vapor pressures. The random-effects consensus is -4.57 +/- 0.19 kcal/mol, 0.05 kcal/mol
   more negative than FreeSolv v0.52 and well within its uncertainty; the value stands, and the uncertainty is about
   a third of FreeSolv v0.52''s 0.60 kcal/mol. Update of 2026-12-28: values from 3 sources were read in the paper
-  or its published data table; the combined value is now -4.60 ± 0.17 kcal/mol.'
+  or its published data table; the combined value is now -4.56 ± 0.15 kcal/mol. Added on 2026-12-31, after the papers
+  were read: Southworth 1979 (-4.25 kcal/mol). The combined value is now -4.56 ± 0.15 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -536,19 +540,19 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −4.60 ± 0.17 kcal/mol, is 0.08 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −4.56 ± 0.15 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes.
   measurements:
   - id: d6
     year: 2012
     trust: not assessed
-    weight: 0.121
+    weight: 0.102
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d10
     year: 2008
     trust: not assessed
-    weight: 0.08
+    weight: 0.066
     appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
       the paper, so the method behind it is unchecked.
   - id: d9
@@ -560,13 +564,13 @@ explanation:
   - id: d1
     year: 1999
     trust: not assessed
-    weight: 0.196
+    weight: 0.17
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d2
     year: 1999
     trust: limited
-    weight: 0.172
+    weight: 0.148
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -588,7 +592,7 @@ explanation:
   - id: d3
     year: 1997
     trust: good
-    weight: 0.347
+    weight: 0.321
     appraisal: Nitrogen was bubbled through a dilute solution at 25 +/- 1 C and the fall in water concentration
       with time gave the constant (p27). Only relative concentrations are needed, so no calibration on other data
       is involved. Each compound was studied alone, with 3 to 15 runs and standard deviations of about 2 to 20%
@@ -597,14 +601,15 @@ explanation:
       percent. The authors report less accuracy below 10 Pa m3/mol (p29).
   - id: d7
     year: 1979
-    trust: not assessed
-    weight: null
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    trust: low
+    weight: 0.123
+    appraisal: A simple relative stripping method that does not need absolute concentrations. Incomplete equilibrium
+      (95%), and no reported checks of losses, purity or replicate runs, mean that the quoted regression errors
+      understate the real uncertainty.
   - id: d13
     year: 1972
     trust: not rated
-    weight: 0.085
+    weight: 0.071
     appraisal: This paper reports no partition measurement. It fits published solubilities as a function of temperature
       and combines them with published vapor pressures to give free energies at 25 C (p133-135). The printed errors
       describe only how well the curve fits the points, not the accuracy of the solubilities or vapor pressures.
@@ -617,18 +622,17 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   synthesis:
-    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Shiu 1997a (35%), Bamford 1999b (20%) and Altschuh
-      1999 (17%). The measurements scatter more than their uncertainties explain, so an extra 0.21 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −4.60 ± 0.17 kcal/mol. As a check that played
-      no part in the value, 3 direct measurements that we have seen only in compilations have a median of −4.25
-      kcal/mol. We rate this result moderate, because 1 of the 6 papers used is rated good or better, and leaving
-      out one paper moves the value by up to 0.10 kcal/mol.'
+      have not read, counts for less. The largest weights are Shiu 1997a (32%), Bamford 1999b (17%) and Altschuh
+      1999 (15%). The measurements scatter more than their uncertainties explain, so an extra 0.19 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −4.56 ± 0.15 kcal/mol. We rate this result moderate,
+      because 1 of the 7 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.08 kcal/mol.'
     robustness: moderate
     leave_one_out:
-    - -4.68
-    - -4.501
+    - -4.61
+    - -4.476
   references:
     Abraham 1994a: abraham1994hydrogen
     Altschuh 1999: altschuh1999henry

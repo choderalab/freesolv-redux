@@ -385,6 +385,32 @@ determinations:
   verification:
     status: unverified
     level: compilation
+- id: d17
+  source: fredenhagen1932teildrucke
+  via: null
+  location: Table 1, p. 452
+  method: direct_partition
+  tier: A
+  reported: ratio of concentrations in water and gas 8.24e4 for the single molecules in 0.0184 N acid at 25 C, rising
+    to 14.5e4 in 2.5 N acid
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 1.214e-05
+    T_K: 298.15
+  dg: -6.706
+  sigma: 0.15
+  used: false
+  reason: Read in the paper. Not used. The ratio keeps rising with concentration, as the authors point out, so the
+    paper does not give one value for a dilute solution. The value shown is for the most dilute solution.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/fredenhagen1932teildrucke.csv.
+  exclusion: physical
 flags:
 - ionizable
 - gas_dimerization
@@ -584,14 +610,25 @@ explanation:
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Guthrie and has not been matched
       to one in the paper, so the method behind it is unchecked.
+  - id: d17
+    year: 1932
+    trust: limited
+    weight: null
+    appraisal: 'Saturation of the air stream was tested and both vapor dimerization and ionization were corrected
+      over a wide concentration range. The distribution number drifts from 8.24e4 to 14.5e4 as concentration rises,
+      no errors or purity are given, and the most dilute point, which matters most, rests on a single very small
+      pressure. For this compound: L is not constant: 8.24e4 at 0.0184 N, about 10.6 to 11.4e4 near 0.1 to 0.2 N,
+      and 13.2 to 14.5e4 above 0.5 N. The authors present this rise as a real result. Measurements were finished
+      in 1926.'
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Johnson 1996 (54%) and Khan 1995 (46%). The measurements
       scatter more than their uncertainties explain, so an extra 0.06 kcal/mol was allowed for each and the final
       uncertainty is wider. Result: −6.90 ± 0.16 kcal/mol. Read but set aside: von Hartungen 2004 (−6.80 kcal/mol,
-      a known problem with the measurement). We rate this result strong, because 2 of the 2 papers used are rated
-      good or better, and no single paper moves the value by more than 0.09 kcal/mol.'
+      a known problem with the measurement); Fredenhagen 1932 (−6.71 kcal/mol, a known problem with the measurement).
+      We rate this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves
+      the value by more than 0.09 kcal/mol.'
     robustness: strong
     leave_one_out:
     - -6.996

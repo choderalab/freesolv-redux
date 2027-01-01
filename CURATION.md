@@ -67,7 +67,8 @@ Verification levels in the records:
 | `abstract` | Read in the paper's abstract |
 | `compilation` | Known only from a compilation |
 
-The first three can support a change. ThermoML values are used only as given in the paper's own units, because NIST's
+The first two can support a change. An abstract that prints the number is enough to keep FreeSolv v0.52's value, but not to
+change it. ThermoML values are used only as given in the paper's own units, because NIST's
 unit conversions could not be matched to print for two papers. They are in `extractions/thermoml2020.csv` and come from a
 scripted read of the NIST files. The second reading of these values used NIST's original XML files and a separately written
 program; all agreed (2026-12-30). It checks our copying, not NIST's transcription of the papers.
@@ -76,6 +77,11 @@ program; all agreed (2026-12-30). It checks our copying, not NIST's transcriptio
 compared. For values read from an abstract, an open web page or an IUPAC data sheet in the first pass, the second reader was a
 separate verifying agent that opened the source itself; its notes are in each record under `verification`. The sources that
 have had a second reading are listed in `extractions/second_readings.csv`.
+
+**Records from the earlier pilot.** 24 records began in an earlier pilot and hold readings that are not in
+`extractions/freesolv_matches.csv`, so `build_records.py` does not rebuild them. Since 2026-12-31 they follow the same rules as
+all others: a paper read later replaces the entry taken from a compilation, and the same function (`settle` in
+`build_records.py`) makes the final decision.
 
 ### Explaining each decision
 

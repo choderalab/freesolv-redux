@@ -72,37 +72,28 @@ determinations:
     note: See extractions/hawthorne1985organic.csv.
 - id: d3
   source: amoore1978partition
-  via: guthriesolv
-  location: 'Guthrie row: Table VII'
+  via: null
+  location: Table VII, p. 68
   method: direct_partition
   tier: A
-  reported: 'K(water->gas) 5.7e-4 (dimensionless, c_gas/c_aq) at 25 C; Sander 2023: 7.1e-1 mol/(m3 Pa)'
+  reported: air/water partition coefficient 0.00057 at 25 C
   inputs:
     kind: henry
     form: Kaw_cc
     value: 0.00057
     T_K: 298.15
+    compiler_rel_sigma: 0.15
   dg: -4.426
   sigma: 0.15
-  used: false
-  reason: Air-water partition coefficient from an odor study (Guthrie Table VII; Sander type M). The abstract (OpenAlex,
-    read 2026-12-07) says that 'the air/water partition coefficients of many odorants can be calculated from available
-    data on their vapor pressures and solubilities at 25 C', and that a gas-flow method was used only for 'certain
-    odorants for which theoretical or gas chromatographic techniques are not applicable'. So Table VII mixes calculated
-    and measured values, and the route for pyridine (miscible, so not vapor pressure/solubility) is not known. Pending
-    until the paper is read. Guthrie's 10 % is the compiler's error.
+  used: true
+  reason: Read in the paper. Gas chromatography of both phases. No error is given, so 15% is used.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-5 (AI agent)
-    date: '2026-12-07'
-    note: 'The Guthrie row (measured, Table VII, 25 C) gives 5.70e-4 M/M. Its error column, 5.7e-5, belongs to the
-      compiler and is correctly ignored. Sander lists the same paper as type M, 7.1e-1, which equals 1/(5.7e-4 RT).
-      The input Kaw_cc 0.00057 gives -4.426 by convert.py. The method was not confirmed: the record infers headspace
-      from the title only. Crossref matches (Chem. Senses 3, 57-71, 1978; Sander gives the old journal name, Chem.
-      Senses Flavour).'
-  exclusion: pending
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/amoore1978partition.csv.
 - id: d4
   source: chaintreau1995determination
   via: sander2023compilation
@@ -165,56 +156,53 @@ determinations:
     note: See extractions/welke1998sorption.csv.
 - id: d6
   source: arnett1979complete
-  via: sander2023compilation
-  location: Sander 2023 pyridine page, type M, note 562 (from Table IV)
-  method: compiled
-  tier: D
-  reported: Hscp 1.1 mol/(m3 Pa)
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.1
-  dg: -4.687
-  sigma: 0.6
-  used: false
-  reason: 'Sander note 562: calculated from Table IV of Arnett & Chawla, some of whose values are taken directly
-    from Andon 1954, with a hydration enthalpy from Arnett 1977 added. Pyridine is their reference compound, so
-    this is probably d1 again. sources.csv assigns no tier, so it is entered as a compiled (tier D) value. Paper
-    not read.'
-  duplicate_of: null
-  verification:
-    status: unverified
-    level: compilation
-  exclusion: pending
-- id: d7
-  source: bernauer2009temperature
-  via: guthriesolv
-  location: 'Guthrie row (status review): 298.15 K; Sander 2023 type M 1.1, 6000 K'
+  via: null
+  location: Table IV, p. 7144
   method: direct_partition
-  tier: C
-  reported: 'Henry constant 50.6 kPa (mole-fraction scale) and gamma-inf 18.2 at 298.15 K (Guthrie rows, status
-    review; Sander 1.1, 6000 K). ThermoML data file: the authors'' own gamma-inf for pyridine is 24, 25.5, 26, and
-    25.4 at 333.15-372.8 K'
+  tier: A
+  reported: dG = -0.41 kcal/mol at 25 C, from 1 atm gas to mole fraction 1
   inputs:
     kind: henry
     form: Hpx_atm
-    value: 0.49938
+    value: 0.500574
+    T_K: 298.15
+    rel_sigma: 0.03
+  dg: -4.682
+  sigma: 0.018
+  used: true
+  reason: Read in the paper. Vapor pressure over dilute solutions. The printed free energy uses other standard states,
+    so it was changed back to a pressure and then converted.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/arnett1979complete.csv.
+- id: d7
+  source: bernauer2009temperature
+  via: null
+  location: Table 8, p. 106
+  method: other_cycle
+  tier: C
+  reported: kH = 50.6 kPa at 298.15 K, recommended by the authors
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 0.4994
     T_K: 298.15
   dg: -4.684
   sigma: 0.4
-  used: false
-  reason: Evaluation. The abstract (ThermoML record, read 2026-12-07) says the authors measured gamma-inf at 333-373
-    K and presented 'a comprehensive review of experimental data' on gamma-inf and calorimetry, critically evaluated
-    and correlated together with their data. The 298.15 K recommended value is therefore a fit of the literature
-    near-ambient gamma-inf data, which very probably include Andon 1954 (d1), the classic 25 C set, plus the authors'
-    high-temperature data. Counting it beside d1 would count d1 twice, the same rule as for the Clegg & Brimblecombe
-    evaluation (ammonia). It agrees with d1 (-4.68). Using it would change the consensus by less than 0.01 kcal/mol
-    (-4.63 +/- 0.12).
+  used: true
+  reason: Read in the paper. Not measured at 25 C. The authors measured activity coefficients at 333 to 373 K and
+    extrapolated using published calorimetry and activity coefficients, so it is treated as an indirect value.
   duplicate_of: null
   verification:
-    status: unverified
-    level: compilation
-  exclusion: pending
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/bernauer2009temperature.csv.
 - id: d8
   source: dewulf1999determination
   via: guthriesolv
@@ -310,29 +298,57 @@ determinations:
     status: unverified
     level: compilation
   exclusion: pending
+- id: d12
+  source: schoene1985henry
+  via: null
+  location: Table 4, p. 541
+  method: direct_partition
+  tier: A
+  reported: H = 1.03e-3 at 34.5 C (gas over water, 0.1 M phosphate buffer)
+  inputs:
+    kind: henry
+    form: Kaw_cc
+    value: 0.00103
+    T_K: 307.65
+    compiler_rel_sigma: 0.1
+    dlnH_dinvT_K: 5300.0
+  dg: -4.382
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. Headspace gas chromatography at one temperature.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/schoene1985henry.csv.
 consensus:
-  value: -4.625
-  sigma: 0.091
+  value: -4.597
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.721
+  birge_ratio: 0.87
   tau: 0.0
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
-  n: 3
+  - C
+  n: 7
 decision: revised_uncertainty
 rationale: 'FreeSolv v0.52 gives -4.69 +/- 0.6 kcal/mol and cites Rizzo 2006; the value matches the classic vapor-liquid
   equilibrium measurement of Andon 1954, -4.69 kcal/mol. Two other direct measurements whose method is confirmed
   by their abstracts agree with it: gas stripping (Hawthorne 1985, -4.57 kcal/mol) and static headspace at 25 C
-  (Welke 1998, -4.62 kcal/mol). Their random-effects mean is -4.62 ± 0.09 kcal/mol, within 0.1 kcal/mol of FreeSolv
+  (Welke 1998, -4.62 kcal/mol). Their random-effects mean is -4.60 ± 0.08 kcal/mol, within 0.1 kcal/mol of FreeSolv
   v0.52, so FreeSolv v0.52''s value stands with a smaller uncertainty. The Bernauer & Dohnal 2009 evaluation (-4.68
   kcal/mol) agrees but is not counted, because it very probably pools Andon''s data. Two headspace values whose
   method or temperature for pyridine is not known (Amoore & Buttery 1978, -4.43 kcal/mol; Chaintreau 1995, -4.28
   kcal/mol) are pending until read; with them the mean would be about 0.1 kcal/mol less negative. Dewulf 1999 is
   excluded because its temperature dependence contradicts the calorimetric hydration enthalpy. Update of 2026-12-28:
-  values from 4 sources were read in the paper or its published data table; the combined value is now -4.62 ± 0.09
-  kcal/mol.'
+  values from 4 sources were read in the paper or its published data table; the combined value is now -4.60 ± 0.08
+  kcal/mol. Added on 2026-12-31, after the papers were read: Amoore 1978 (-4.43 kcal/mol), Arnett 1979 (-4.68 kcal/mol),
+  Bernauer 2009 (-4.68 kcal/mol), Schoene 1985 (-4.38 kcal/mol). The combined value is now -4.60 ± 0.08 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -439,16 +455,24 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −4.62 ± 0.09 kcal/mol, is 0.07 kcal/mol from FreeSolv v0.52's value, so the value
-      is kept and only its uncertainty changes. Andon 1954 may be the original source of FreeSolv v0.52's value,
-      so it is not independent support.
+    text: The combined evidence, −4.60 ± 0.08 kcal/mol, is 0.09 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Andon 1954 and Arnett 1979 may be the original source of FreeSolv
+      v0.52's value, so it is not independent support.
   measurements:
   - id: d7
     year: 2009
-    trust: not assessed
-    weight: null
-    appraisal: We read this paper, but this number comes from a later source in Guthrie and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    trust: good
+    weight: 0.017
+    appraisal: 'Dilute solutions of pure, dried solute were distilled slowly, or boiled for a day or more in a circulating
+      still, and the enrichment of the vapor gave the activity coefficient at 333 to 373 K (p100-102). Purity was
+      checked, no concentration calibration is needed for pyridine, and the loss of neutral base by reaction with
+      water was corrected for (p101-102). Nothing was measured at 25 C: the 298.15 K values come from a weighted
+      fit of these runs together with literature activity coefficients and calorimetric enthalpies, and the calorimetry
+      almost entirely sets the temperature dependence (p104-106). The stated 2 to 3% is a combined standard uncertainty
+      that partly rests on weights the authors adjusted until all the data agreed statistically (p104, 106). For
+      this compound: Own runs at 333.15, 343.15, 353.15 and 372.80 K (p102). The 298.15 K value is a fit to 22 activity
+      coefficients, 4 of them from this work, with 11 enthalpies (p102, 104-105). Several literature values at or
+      near 298.15 K are part of the fit (p102). Hydrolysis was judged negligible (p101).'
   - id: d8
     year: 1999
     trust: good
@@ -462,7 +486,7 @@ explanation:
   - id: d5
     year: 1998
     trust: limited
-    weight: 0.146
+    weight: 0.085
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -475,26 +499,42 @@ explanation:
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d12
+    year: 1985
+    trust: high
+    weight: 0.122
+    appraisal: 'A direct method with independent gas and liquid calibration, tested equilibration times and replicates
+      of a few percent. Nothing was measured near 25 °C except 2-nitrophenol at 29.4 °C, so room-temperature values
+      are extrapolations, by 39 °C for 2,6-dichlorobenzonitrile, and for toluene and trichloroethene a large share
+      of the solute (about half, by our estimate for 10 ml water in a 22.28 ml vial) is in the gas phase, which
+      amplifies errors in the amount left in water. For this compound: One temperature, 34.5 °C.'
   - id: d2
     year: 1985
     trust: good
-    weight: 0.38
+    weight: 0.22
     appraisal: Air was bubbled through a 28 cm column of distilled water held at 25 +/- 0.1 C, and the constant
       came from how fast the compound disappeared from the water, so no literature value is needed. Two air flows
       gave nearly the same result, which supports equilibrium between the bubbles and the water. Each slope used
       15 to 24 points with an error of 2-7%, but there were few repeat runs. The purity of the compounds, humidification
       of the air and any correction for the water removed by sampling or evaporation are not reported; water loss
       from a column of only 30 mL would bias the result.
+  - id: d6
+    year: 1979
+    trust: good
+    weight: 0.22
+    appraisal: A precise static method, checked against published vapor pressures and against earlier work on pyridine
+      and piperidine.
   - id: d3
     year: 1978
-    trust: not assessed
-    weight: null
-    appraisal: We read this paper, but this number comes from a later source in Guthrie and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    trust: limited
+    weight: 0.061
+    appraisal: The flow method was tested for saturation, absorption and spray carry-over, and the pH was set so
+      that the neutral form was measured. No errors or replicates are reported, temperature was held only to 24-26
+      °C, the amine solutions were near 1% by weight, and few details are given for the GC measurements.
   - id: d1
     year: 1954
     trust: high
-    weight: 0.474
+    weight: 0.275
     appraisal: Nitrogen was passed through very dilute solutions of pyridine bases (mole fraction about 4e-5) at
       25 and 40 C, and the base carried over was absorbed in acid and analyzed (p3188-3189). The gas was shown to
       be saturated by tests at two flow rates, the absorbers were tested, and depletion of the solution was below
@@ -502,26 +542,31 @@ explanation:
       given only by reference to earlier papers. The activity coefficients also depend on vapor pressures from other
       work, some of them estimated, so the measured volatility relative to water is the quantity to use.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Andon 1954 (47%), Hawthorne 1985 (38%) and Welke 1998
-      (15%). They agree within their uncertainties. Result: −4.62 ± 0.09 kcal/mol. Read but set aside: Dewulf 1999
-      (−2.82 kcal/mol, a known problem with the measurement). We rate this result strong, because 2 of the 3 papers
-      used are rated good or better, and no single paper moves the value by more than 0.06 kcal/mol.'
+      have not read, counts for less. The largest weights are Andon 1954 (28%), Hawthorne 1985 (22%) and Arnett
+      1979 (22%). They agree within their uncertainties. Result: −4.60 ± 0.08 kcal/mol. The uncertainty was raised
+      to our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. Read but set
+      aside: Dewulf 1999 (−2.82 kcal/mol, a known problem with the measurement). We rate this result strong, because
+      5 of the 7 papers used are rated good or better, and no single paper moves the value by more than 0.04 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - -4.677
-    - -4.563
+    - -4.627
+    - -4.56
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
+    Amoore 1978: amoore1978partition
     Andon 1954: andon1954phase
     Arnett 1977: arnett1977solvation
+    Arnett 1979: arnett1979complete
+    Bernauer 2009: bernauer2009temperature
     Chaintreau 1995: chaintreau1995determination
     Dewulf 1999: dewulf1999determination
     Hawthorne 1985: hawthorne1985organic
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Schoene 1985: schoene1985henry
     Welke 1998: welke1998sorption
   evidence_class: supported
 open_questions:

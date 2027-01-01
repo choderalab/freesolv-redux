@@ -255,24 +255,30 @@ determinations:
     status: unverified
 - id: d10
   source: moore1995determination
-  via: sander2023compilation
-  location: Sander 2023 iodomethane page, type M, notes 71 and 797 (seawater)
+  via: null
+  location: Table I, p. 1187
   method: direct_partition
   tier: A
-  reported: Hscp 1.4e-3 mol/(m3 Pa) at 298.15 K in seawater
+  reported: dimensionless H = 0.2245 at 20 C in seawater of salinity 30.4
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0014
-    T_K: 298.15
-  dg: -0.737
+    form: Kaw_cc
+    value: 0.2245
+    T_K: 293.15
+    dlnH_dinvT_K: 3600.0
+  dg: -0.773
   sigma: 0.15
   used: false
-  exclusion: physical
-  reason: Measured in seawater, not pure water (wrong solvent).
+  reason: Read in the paper. Not used. Measured in seawater, which lowers the solubility. The paper has no value
+    for pure water.
   duplicate_of: null
   verification:
-    status: unverified
+    status: verified
+    level: primary
+    by: read from the page image, then checked by script against the text of the PDF
+    date: '2026-12-31'
+    note: See extractions/moore1995determination.csv. A second, independent reading is pending.
+  exclusion: physical
 - id: d11
   source: abraham1984thermodynamics
   via: sander2023compilation
@@ -649,10 +655,9 @@ explanation:
       conditions are unchecked.
   - id: d10
     year: 1995
-    trust: not assessed
+    trust: not rated
     weight: null
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    appraisal: The value was read in the paper, but its method has not been described here yet.
   - id: d3
     year: 1993
     trust: not assessed
@@ -707,9 +712,9 @@ explanation:
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Swain 1962 (49%), Rex 1906 (15%) and Gan 1996 (8%).
       They agree within their uncertainties. Result: −0.89 ± 0.08 kcal/mol. The uncertainty was raised to our minimum
-      of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. We rate this result moderate,
-      because 1 of the 7 papers used is rated good or better, and leaving out one paper moves the value by up to
-      0.01 kcal/mol.'
+      of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. Read but set aside: Moore 1995
+      (−0.77 kcal/mol, a known problem with the measurement). We rate this result moderate, because 1 of the 7 papers
+      used is rated good or better, and leaving out one paper moves the value by up to 0.01 kcal/mol.'
     robustness: moderate
     leave_one_out:
     - -0.903
@@ -730,6 +735,7 @@ explanation:
     Irmann 1965: irmann1965einfache
     Jordan 1954: jordan1954vapor
     Landolt-Börnstein 1962: landolt1962zahlenwerte
+    Moore 1995: moore1995determination
     Rex 1906: rex1906loslichkeit
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
