@@ -180,37 +180,50 @@ explanation:
     link: documented
     sources:
     - harner2000measurements
-    note: Named by Geballe 2012 as a source of the vapor pressure. We have not established whether it measured this
-      quantity
+    note: Named by Geballe 2012 as a source of the vapor pressure. It measured octanol-air partition coefficients,
+      not vapor pressures. Its vapor pressures come from Eitzer 1988
     input_for: vapor pressure
-    evidence: unknown
+    evidence: compiled
     quantity: vapor pressure
     feeds:
     - step: 1
       how: calculated
-    trail_end: to_check
+  - work: Eitzer and Hites
+    year: 1988
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    sources:
+    - eitzer1988vapor
+    note: Harner 2000 takes the vapor pressures of the supercooled liquids from it (reference 14). They rest on
+      gas-chromatographic retention times
+    input_for: vapor pressure in Harner 2000
+    evidence: likely
+    quantity: vapor pressure
+    feeds:
+    - step: 3
+      how: copied
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2012 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Friesen 1985, but we have not read it, so the method is unchecked. For the vapor pressure, the cited
-    work is Harner 2000. We have not established whether Harner 2000 measured it. The listed uncertainty, 1.00 kcal/mol,
-    is a stated value.
+    measured by Friesen 1985, but we have not read it, so the method is unchecked. The vapor pressure was probably
+    measured by Eitzer 1988, but we have not read it, so the method is unchecked. Harner 2000 is also cited for
+    it. The listed uncertainty, 1.00 kcal/mol, is a stated value.
   origin_gap:
-    status: not_found
-    note: 'Not checked yet: we read Harner 2000, but still have to look for the measurement behind the number there.'
+    status: not_confirmed
+    note: The trail leads to Friesen 1985 and Eitzer 1988, but we have not read them, so the method and conditions
+      are unchecked.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
-  - kind: Source known but not obtained
-    confidence: shown
-    text: The trail leads to Friesen 1985, which we looked for and could not obtain. That says nothing against the
-      value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value.
-      The record will be reopened if the paper turns up.
   - kind: Original papers still to be read
     confidence: shown
     text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
       handbooks, databases or papers quoting others (Duchowicz 2020, Govers 1998, Mackay 2006), which repeat or
       derive numbers from other work, so the original measurements have to be identified first. The values found
-      so far differ from FreeSolv v0.52 by 1.41 kcal/mol, so this one deserves priority.
+      so far differ from FreeSolv v0.52 by 1.41 kcal/mol, so this one deserves priority. The compound is therefore
+      only in the unsafe database, with its v0.52 value.
   measurements:
   - id: d2
     year: 2020
@@ -243,14 +256,14 @@ explanation:
     - -5.042
   references:
     Duchowicz 2020: duchowicz2020henry
+    Eitzer 1988: eitzer1988vapor
     Friesen 1985: friesen1985aqueous
     Geballe 2012: geballe2012sampl3
     Govers 1998: govers1998partition
     Harner 2000: harner2000measurements
     Mackay 2006: mackay2006handbook
     Sander 2023: sander2023compilation
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+  evidence_class: compiled_only
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
