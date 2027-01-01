@@ -283,6 +283,12 @@ def settle(rec: dict, dets: list, mid: str) -> tuple[str, bool]:
                          "of the papers read falls below it")
             else:
                 unsupported = "the papers read so far do not support a change"
+    for d in dets:  # a limit gives no value, but it can rule one out
+        if d["reason"].startswith("Not used: a limit") and d["verification"]["level"] in READ:
+            # an upper limit on a solubility puts the free energy above dg; an upper limit on a Henry constant puts it below
+            over = (d["dg"] - cv["value"]) * (1 if d["inputs"]["kind"] == "vp_solubility" else -1)
+            if over > 1.96 * math.hypot(d["sigma"], cv["sigma"]):
+                unsupported, agree = "a limit measured in another paper that was read contradicts it", ""
     if agree:
         rec["decision"] = "revised_uncertainty"
         rec["decision_override"] = f"FreeSolv's value is kept: {agree}."
@@ -371,7 +377,10 @@ def main(folder: str) -> None:
             reason = {"y": ("Data table as published by NIST (ThermoML); the paper was also read." if r["source"] in full else "Data table read as published by NIST (ThermoML); the paper itself was not read.") if r["location"].startswith("ThermoML") else "Read in the paper.", "limit": "Not used: a limit, not a value.", "physical": "Not used.",
                       "hydrate": "Not used without a hydration constant.", "temperature": "Not used until corrected to 25 C.", "estimate": "Not used: an estimate, not a measurement.", "quoted": "Not used: quoted from another paper, not measured in this one.", "pending": "Not used."}[use]
             tml = r["location"].startswith("ThermoML")
-            gut = r["source"] == "guthriesolv"
+            gut = r["source"] == "guthriesolv" or r["location"].startswith("quoted from GuthrieSolv")
+            abst = r["location"].startswith("Abstract") and r["source"] not in full
+            if abst and use == "y":
+                reason = "Read in the abstract; the paper itself was not read."
             if gut and use == "y":
                 reason = "Original papers not read; numbers taken from GuthrieSolv."
             cited = r["location"].endswith("(from cited data)")
@@ -390,8 +399,8 @@ def main(folder: str) -> None:
                     method="dg_solution" if inputs["kind"] == "dg" else {"A": "direct_partition", "B": "vp_solubility"}.get(r["tier"], "other_cycle"), tier=r["tier"],
                     reported=r["reported"], inputs=inputs, dg=0.0, sigma=1.0, used=use == "y",
                     reason=f"{reason} {r['note']}".strip(), duplicate_of=None,
-                    verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if tml and r["source"] not in full else "compilation" if quoted == "welke1998sorption" else "abstract" if r["location"] == "Abstract" else "primary",
-                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file, then compared with the tables in the paper" if tml and r["source"] in full else "scripted read of the NIST file" if tml else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "copied from the abstract on the publisher's page" if r["location"] == "Abstract" else "two independent readings (AI agents)" if r["source"] in SECOND or quoted else "one reading (AI agent); second reading pending", date=SECOND.get(r["source"], "2026-12-29" if r["source"] in ("santl1994experimental",) else "2026-12-28"),
+                    verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if tml and r["source"] not in full else "compilation" if quoted == "welke1998sorption" else "abstract" if abst else "primary",
+                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file, then compared with the tables in the paper" if tml and r["source"] in full else "scripted read of the NIST file" if tml else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "copied from the abstract on the publisher's page" if abst else "two independent readings (AI agents)" if r["source"] in SECOND or quoted else "one reading (AI agent); second reading pending", date=SECOND.get(r["source"], "2026-12-29" if r["source"] in ("santl1994experimental",) else "2026-12-28"),
                                       note="See the papers named in the reported value." if gut else "See extractions/thermoml2020.csv." if tml else f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
                 d["exclusion"] = "superseded" if use == "quoted" else use if use in ("physical", "estimate") else "pending"

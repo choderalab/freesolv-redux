@@ -37,31 +37,33 @@ determinations:
     note: See extractions/mcauliffe1966solubility.csv.
 - id: d2
   source: serra2003solubility
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table II, p. 531
   method: direct_partition
   tier: A
-  reported: Hscp = 4.5E-05 mol/(m3 Pa) at 298.15 K, temperature slope 3000 K
+  reported: Ostwald coefficient (water/gas) at infinite dilution 0.1110 at 298.15 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.5e-05
+    form: Kwa_cc
+    value: 0.111
     T_K: 298.15
-  dg: 1.299
-  sigma: 0.15
+    rel_sigma: 0.01
+  dg: 1.302
+  sigma: 0.006
   used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  reason: Read in the paper. Measured by dissolving the gas in degassed water at 13 temperatures from 20 to 50 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2027-01-01'
+    note: See extractions/serra2003solubility.csv.
 consensus:
-  value: 1.371
-  sigma: 0.188
+  value: 1.339
+  sigma: 0.137
   method: random_effects_hk
-  birge_ratio: 0.314
+  birge_ratio: 0.553
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -70,9 +72,9 @@ consensus:
   n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists 1.38 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them
-  read in the original paper (McAuliffe 1966). They range from 1.30 to 1.39 kcal/mol. The combined value is 1.37
-  ± 0.19 kcal/mol.
+rationale: FreeSolv v0.52 lists 1.38 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
+  read in the original paper (McAuliffe 1966, Serra 2003). They range from 1.30 to 1.39 kcal/mol. The combined value
+  is 1.34 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -232,20 +234,19 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, 1.37 ± 0.19 kcal/mol, is 0.01 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, 1.34 ± 0.14 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes. McAuliffe 1966 may be the original source of FreeSolv v0.52's value,
       so it is not independent support.
   measurements:
   - id: d2
     year: 2003
-    trust: not assessed
-    weight: 0.167
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: high
+    weight: 0.556
+    appraisal: Solubility of 1-butene in water.
   - id: d1
     year: 1966
     trust: good
-    weight: 0.833
+    weight: 0.444
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -255,12 +256,12 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are McAuliffe 1966 (83%) and Serra 2003 (17%). They agree
-      within their uncertainties. Result: 1.37 ± 0.19 kcal/mol. We rate this result provisional, because only one
-      of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Serra 2003 (56%) and McAuliffe 1966 (44%). They agree
+      within their uncertainties. Result: 1.34 ± 0.14 kcal/mol. We rate this result strong, because 2 of the 2 papers
+      used are rated good or better, and no single paper moves the value by more than 0.05 kcal/mol.'
+    robustness: strong
     leave_one_out:
-    - 1.299
+    - 1.302
     - 1.385
   references:
     Abraham 1984: abraham1984thermodynamics
@@ -271,7 +272,6 @@ explanation:
     Leland 1955: leland1955butene
     McAuliffe 1966: mcauliffe1966solubility
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Serra 2003: serra2003solubility
     Wehe 1961: wehe1961butane
   evidence_class: supported

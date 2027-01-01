@@ -10,32 +10,57 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: guthriesolv
+  source: cal2006terpenes
   via: null
-  location: GuthrieSolv, measured rows and NIST ThermoML
+  location: Table 1, p. 308; vapor pressure from ThermoML v2020-09-30, 10.1016/j.jct.2015.02.015
   method: vp_solubility
   tier: B
-  reported: 'vapor pressure from NIST ThermoML, Kozlovskiy 2015 (25 C); Serpinski, V. V.; Voitkevich, S. A.; Liuvosits,
-    N. I., Trudi Vsesoyuzni Nauchno-Issledovatelskii Institut Sinteticheskikh i Naturalnikh Dushistykh Veshches
-    1958, 4, 125-130. (8 points, 288 to 317 K). Solubility from nan: 1.4 g/Kg at 25 C; {Cal, 2008 #1166}: 0.054
-    mg/mL at 20 C'
+  reported: solubility 0.054 +/- 0.0007 mg/mL at 20 C; vapor pressure 12.2 Pa at 25 C, with enthalpy of vaporization
+    62.5 kJ/mol
   inputs:
     kind: vp_solubility
-    P:
-    - 12.2
-    - 13.22
+    P: 12.2
     P_units: Pa
     P_T_K: 298.15
-    S:
-    - 0.007132
-    - 0.0002751
+    S: 0.054
+    S_units: g_L
+    MW: 196.29
+    S_T_K: 293.15
+    dH_phase_kJ: 62.5
+    dH_phase_sigma_kJ: 1.8
+  dg: -2.46
+  sigma: 0.381
+  used: true
+  reason: Read in the paper. The vapor pressure was measured at 25 C by Kozlovskiy 2015 and read in the NIST data
+    file, not in its paper. Published solubilities of this compound disagree 25-fold or more.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/cal2006terpenes.csv.
+- id: d2
+  source: gok2011linalyl
+  via: null
+  location: quoted from GuthrieSolv; vapor pressure from ThermoML v2020-09-30, 10.1016/j.jct.2015.02.015
+  method: vp_solubility
+  tier: B
+  reported: solubility 1.4 g/kg at 25 C; vapor pressure 12.2 Pa at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 12.2
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.00711
     S_units: M
     S_T_K: 298.15
-  dg: -3.324
-  sigma: 1.408
-  used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv. The two solubilities differ by a factor of about
-    26, so the value is very uncertain.
+  dg: -4.311
+  sigma: 0.35
+  used: false
+  reason: 'Original papers not read; numbers taken from GuthrieSolv. The vapor pressure was measured at 25 C by
+    Kozlovskiy 2015 and read in the NIST data file, not in its paper. Published solubilities of this compound disagree
+    25-fold or more. Set aside: it lies far from the other measurements, and the cause is not known.'
   duplicate_of: null
   verification:
     status: verified
@@ -43,25 +68,54 @@ determinations:
     by: scripted read of the compilation file
     date: '2026-12-28'
     note: See the papers named in the reported value.
+  exclusion: pending
+- id: d3
+  source: weidenhamer1993monoterpenoids
+  via: null
+  location: Fig. 1, p. 1803; vapor pressure from ThermoML v2020-09-30, 10.1016/j.jct.2015.02.015
+  method: vp_solubility
+  tier: B
+  reported: solubility below 10 ppm by weight; vapor pressure 12.2 Pa at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 12.2
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.01
+    S_units: g_L
+    MW: 196.29
+    S_T_K: 298.15
+  dg: -1.385
+  sigma: 0.35
+  used: false
+  reason: 'Not used: a limit, not a value. The paper gives only an upper limit for the solubility. The vapor pressure
+    was measured at 25 C by Kozlovskiy 2015 and read in the NIST data file, not in its paper. Published solubilities
+    of this compound disagree 25-fold or more.'
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/weidenhamer1993monoterpenoids.csv.
+  exclusion: pending
 consensus:
-  value: -3.324
-  sigma: 1.436
+  value: -2.46
+  sigma: 0.409
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv v0.52 lists -2.49 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in
-  the original paper. The combined value is -3.32 ± 1.44 kcal/mol. FreeSolv v0.52's value is kept until an original
-  paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie),
-  which repeat or derive numbers from other work, so the original measurements have to be identified first. The
-  values found so far differ from FreeSolv v0.52 by 0.83 kcal/mol, so this one deserves priority.
+rationale: FreeSolv v0.52 lists -2.49 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
+  original paper (Cal 2006). The combined value is -2.46 ± 0.41 kcal/mol. 1 value far from the rest was set aside.
+  FreeSolv v0.52's value is kept until more of the original papers are read, because a limit measured in another
+  paper that was read contradicts it.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -99,9 +153,10 @@ explanation:
     link: documented
     sources:
     - gok2011linalyl
-    note: Guthrie 2014 cites it for the solubility (Table 2, reference 202)
+    note: Guthrie 2014 cites it for the solubility (Table 2, reference 202). quoted from GuthrieSolv; vapor pressure
+      from ThermoML v2020-09-30, Kozlovskiy 2015
     input_for: solubility
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 1
@@ -111,13 +166,14 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - cal2006terpenes
-    note: Guthrie 2014 cites it for the solubility (Table 2, reference 203)
+    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 203). Table 1, p. 308; vapor pressure from
+      ThermoML v2020-09-30, Kozlovskiy 2015. Table 1, p. 308: 0.054 ± 0.0007 mg/mL at 20 °C'
     input_for: solubility
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 1
@@ -140,49 +196,55 @@ explanation:
       how: calculated
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. FreeSolv v0.52 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Gök 2011 and Cal 2006, but we have not read them, so the method is unchecked. The vapor pressure
-    was probably measured by Serpinskii 1958, but we have not read it, so the method is unchecked. The listed uncertainty,
-    0.85 kcal/mol, is a stated value.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Gök 2011 and Cal 2006; we read Cal 2006. The vapor pressure was probably measured by Serpinskii 1958, but
+    we have not read it, so the method is unchecked. The listed uncertainty, 0.85 kcal/mol, is a stated value.
   origin_gap:
     status: not_confirmed
-    note: The trail leads to Gök 2011, Cal 2006 and Serpinskii 1958, but we have not read them, so the method and
-      conditions are unchecked.
+    note: The trail leads to Serpinskii 1958, but we have not read it, so the method and conditions are unchecked.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so
-      the original measurements have to be identified first. The values found so far differ from FreeSolv v0.52
-      by 0.83 kcal/mol, so this one deserves priority. The compound is therefore only in the unsafe database, with
-      its v0.52 value.
+    text: FreeSolv v0.52's value is kept until more of the original papers are read, because a limit measured in
+      another paper that was read contradicts it. The compound is therefore only in the unsafe database, with its
+      v0.52 value.
   measurements:
-  - id: d1
-    year: null
+  - id: d2
+    year: 2011
     trust: not assessed
+    weight: null
+    appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
+      unchecked.
+  - id: d1
+    year: 2006
+    trust: limited
     weight: 1.0
-    appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
-      the paper, so the method behind it is unchecked.
+    appraisal: Solubilities of terpenes in water at 20 °C, with good repeatability. Undissolved droplets are a risk
+      for such poorly soluble oils.
+  - id: d3
+    year: 1993
+    trust: limited
+    weight: null
+    appraisal: Solubilities of 31 monoterpenoids from one careful survey at room temperature.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −3.32 ± 1.44 kcal/mol. A further 0.20 kcal/mol
-      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
-      result provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −2.46 ± 0.41 kcal/mol. Read but set aside:
+      Weidenhamer 1993 (−1.39 kcal/mol, an unresolved question). We rate this result provisional, because it rests
+      on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -3.324
-    - -3.324
+    - -2.46
+    - -2.46
   references:
     Cal 2006: cal2006terpenes
     Guthrie 2014: guthrie2014sampl4
     Kozlovskiy 2015: kozlovskiy2015vapor
     Serpinskii 1958: serpinski1958perfume
-  evidence_class: compiled_only
+    Weidenhamer 1993: weidenhamer1993monoterpenoids
+  evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: a limit measured in another paper that was read contradicts
+  it.'

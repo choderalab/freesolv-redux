@@ -10,43 +10,42 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: guthriesolv
+  source: ribeirodasilva2006phthalimide
   via: null
-  location: GuthrieSolv, measured rows
+  location: Table 5, p. 537; solubilities quoted from GuthrieSolv
   method: vp_solubility
   tier: B
-  reported: 'vapor pressure from Ribeiro da Silva, M. A. V.; Santos, C. P. F.; Monte, M. J. S.; Sousa, C. A. D.,
-    Journal of Thermal Analysis 2006, 83, 533-539. (30 points, 347 to 365 K, extrapolated to 25 C with the fitted
-    enthalpy 104 kJ/mol). Solubility from [Lunden, 1907 #622]: 0.36 g/L at 25 C; Dehn, W. M., J. Am. Chem. Soc.
-    1917, 39, 1399-1404.: 0.06 g/100g at 25 C'
+  reported: ln(P/Pa) = (34.30 +/- 0.10) - (12514 +/- 43)/T at zero orifice area, from 347 to 365 K; solubilities
+    0.36 g/L (Lunden 1907) and 0.06 g/100 g (Dehn 1917) at 25 C
   inputs:
     kind: vp_solubility
-    P:
-    - 0.0004551
+    P: 0.0004656
     P_units: Pa
     P_T_K: 298.15
+    P_T_range_K:
+    - 347.1
+    - 365.1
     S:
     - 0.002447
     - 0.004078
     S_units: M
     S_T_K: 298.15
-    P_T_range_K:
-    - 347.1
-    - 365.1
-  dg: -9.871
+  dg: -9.858
   sigma: 0.436
   used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv.
+  reason: Read in the paper. The vapor pressure of the solid was measured by effusion and extrapolated about 49
+    degrees to 25 C. Calorimetry in the same paper gives the same enthalpy of sublimation. The solubilities are
+    measurements that we have not read in their papers.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the compilation file
-    date: '2026-12-28'
-    note: See the papers named in the reported value.
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/ribeirodasilva2006phthalimide.csv.
 consensus:
-  value: -9.871
-  sigma: 0.52
+  value: -9.858
+  sigma: 0.48
   method: single
   birge_ratio: null
   tau: null
@@ -56,12 +55,10 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -9.61 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in
-  the original paper. The combined value is -9.87 ± 0.52 kcal/mol. FreeSolv v0.52's value is kept until an original
-  paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie),
-  which repeat or derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv v0.52 lists -9.61 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
+  original paper (Ribeiro da Silva 2006). The combined value is -9.86 ± 0.48 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -113,13 +110,14 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - ribeirodasilva2006phthalimide
-    note: Named by Geballe 2010 as the source of the vapor pressure. Not read yet
+    note: 'Named by Geballe 2010 as the source of the vapor pressure. It measured this quantity. Table 5, p. 537:
+      ln(P/Pa) = 34.30 − 12514/T, by Knudsen effusion between 347 and 365 K'
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
     quantity: vapor pressure
     feeds:
     - step: 1
@@ -127,41 +125,37 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2010 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Lundén 1907, but we have not read it, so the method is unchecked. The vapor pressure was probably
-    measured by Ribeiro da Silva 2006, but we have not read it, so the method is unchecked. The listed uncertainty,
-    0.50 kcal/mol, is a stated value.
+    measured by Lundén 1907, but we have not read it, so the method is unchecked. The vapor pressure was measured
+    by Ribeiro da Silva 2006, which we read. The listed uncertainty, 0.50 kcal/mol, is a stated value.
   origin_gap:
     status: not_confirmed
-    note: The trail leads to Lundén 1907 and Ribeiro da Silva 2006, but we have not read them, so the method and
-      conditions are unchecked.
-  assessment_heading: Why it is not in FreeSolv redux
+    note: The trail leads to Lundén 1907, but we have not read it, so the method and conditions are unchecked.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so
-      the original measurements have to be identified first. The compound is therefore only in the unsafe database,
-      with its v0.52 value.
+    text: 'The combined evidence, −9.86 ± 0.48 kcal/mol, is 0.25 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value.'
   measurements:
   - id: d1
-    year: null
-    trust: not assessed
+    year: 2006
+    trust: high
     weight: 1.0
-    appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
-      the paper, so the method behind it is unchecked.
+    appraisal: Vapor pressure of solid phthalimide, extrapolated to zero orifice area.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.87 ± 0.52 kcal/mol. A further 0.20 kcal/mol
+    text: 'One measurement was usable, so its value is taken directly: −9.86 ± 0.48 kcal/mol. A further 0.20 kcal/mol
       was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
       result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -9.871
-    - -9.871
+    - -9.858
+    - -9.858
   references:
     Geballe 2010: geballe2010sampl2
     Lundén 1907: lunden1907phthalimide
     Ribeiro da Silva 2006: ribeirodasilva2006phthalimide
-  evidence_class: compiled_only
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -170,3 +164,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'

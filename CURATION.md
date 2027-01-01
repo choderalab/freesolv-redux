@@ -48,6 +48,9 @@ contradict it and were left alone.
      usual limit on the uncertainty applies, and the record says that the value rests on one measurement. The rule doesn't apply
      when FreeSolv v0.52 copied its source correctly and only our own calculation from the same data differs, or when the source
      selected or combined several values.
+   - **Limits** (added 2027-01-01). Some papers report only a limit, such as a solubility below 10 ppm. A limit is never averaged, but
+     it can rule a value out. If a limit measured in a paper that was read contradicts the combined value by more than 1.96 times
+     their joint uncertainty, the molecule stays unsettled.
    - No change is made when the difference is smaller than the uncertainty of the combined value.
    - The record counts as supported, with the value kept, when the combined value is within 0.1 kcal/mol of FreeSolv v0.52 and a
      paper that was read is within 0.2, or when the sound papers read average within 0.1 and only unread values differ.

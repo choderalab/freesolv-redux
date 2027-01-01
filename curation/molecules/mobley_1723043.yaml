@@ -34,6 +34,30 @@ determinations:
     date: '2026-12-30'
     note: See extractions/park1982solubility.csv.
 - id: d2
+  source: wen1979thermodynamics
+  via: null
+  location: Table I, p. 230
+  method: direct_partition
+  tier: A
+  reported: Ostwald coefficient (water/gas) 1E3 L = 2.89 (standard deviation of the mean 0.03, 4 points) at 25 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 0.00289
+    T_K: 298.15
+    rel_sigma: 0.01
+  dg: 3.464
+  sigma: 0.006
+  used: true
+  reason: Read in the paper. Gas solubility measured at six temperatures from 5 to 30 C.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/wen1979thermodynamics.csv.
+- id: d3
   source: scharlin1994solubility
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -47,51 +71,31 @@ determinations:
     T_K: 298.15
   dg: 3.399
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
+  used: false
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 2 papers
+    with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
-- id: d3
-  source: wen1979thermodynamics
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.2E-06 mol/(m3 Pa) at 298.15 K, temperature slope 3000 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.2e-06
-    T_K: 298.15
-  dg: 3.447
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander; the original paper was not read.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
+  exclusion: pending
 consensus:
-  value: 3.447
-  sigma: 0.115
+  value: 3.459
+  sigma: 0.13
   method: random_effects_hk
-  birge_ratio: 0.147
+  birge_ratio: 0.064
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists 3.43 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Park
-  1982). They range from 3.40 to 3.46 kcal/mol. The combined value is 3.45 ± 0.12 kcal/mol.
+rationale: FreeSolv v0.52 lists 3.43 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Park
+  1982, Wen 1979). They range from 3.46 to 3.46 kcal/mol. The combined value is 3.46 ± 0.13 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -167,37 +171,36 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, 3.45 ± 0.12 kcal/mol, is 0.02 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, 3.46 ± 0.13 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes. Park 1982 may be the original source of FreeSolv v0.52's value,
       so it is not independent support.
   measurements:
-  - id: d2
+  - id: d3
     year: 1994
     trust: not assessed
-    weight: 0.121
+    weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1982
     trust: high
-    weight: 0.758
+    weight: 0.5
     appraisal: A precise absolute method, checked with argon and sulfur hexafluoride.
-  - id: d3
+  - id: d2
     year: 1979
-    trust: not assessed
-    weight: 0.121
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: high
+    weight: 0.5
+    appraisal: Solubilities of four perfluorocarbon gases in water and heavy water.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Park 1982 (76%), Scharlin 1994 (12%) and Wen 1979
-      (12%). They agree within their uncertainties. Result: 3.45 ± 0.12 kcal/mol. We rate this result provisional,
-      because only one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Park 1982 (50%) and Wen 1979 (50%). They agree within
+      their uncertainties. Result: 3.46 ± 0.13 kcal/mol. We rate this result strong, because 2 of the 2 papers used
+      are rated good or better, and no single paper moves the value by as much as 0.01 kcal/mol.'
+    robustness: strong
     leave_one_out:
-    - 3.423
-    - 3.454
+    - 3.455
+    - 3.464
   references:
     Clever 2005: clever2005erratum
     Geballe 2010: geballe2010sampl2

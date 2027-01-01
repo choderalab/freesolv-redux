@@ -10,41 +10,41 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: guthriesolv
+  source: surov2010fenamates
   via: null
-  location: GuthrieSolv, measured rows
+  location: Table 2, p. 312; solubilities from Llinas 2008 (Table 1, p. 1295) and Avdeef 2007 (Table II, p. 537)
   method: vp_solubility
   tier: B
-  reported: 'vapor pressure from nan (16 points, 357 to 398 K, extrapolated to 25 C with the fitted enthalpy 131
-    kJ/mol). Solubility from Llinas, A.; Glen, R. C.; Goodman, J. M., Journal of Chemical Information 2008, 48,
-    1289-1303.: 0.183 microM at 25 C'
+  reported: ln(P/Pa) = (41.2 +/- 0.3) - (15967 +/- 100)/T from 356.7 to 398.2 K; intrinsic solubility 0.183 +/-
+    0.001 uM and 21 +/- 5 ng/mL at 25 C
   inputs:
     kind: vp_solubility
-    P:
-    - 4.848e-06
+    P: 4.314e-06
     P_units: Pa
     P_T_K: 298.15
-    S:
-    - 1.83e-07
-    S_units: M
-    S_T_K: 298.15
     P_T_range_K:
     - 356.7
     - 398.2
-  dg: -6.782
-  sigma: 0.392
+    S:
+    - 1.83e-07
+    - 8.7e-08
+    S_units: M
+    S_T_K: 298.15
+  dg: -6.631
+  sigma: 0.5
   used: true
-  reason: Original papers not read; numbers taken from GuthrieSolv. The solubility is that of the un-ionized acid.
+  reason: Read in the paper. The vapor pressure of the solid was measured by gas saturation and extrapolated about
+    59 degrees to 25 C. Both solubilities are for the un-ionized acid, and both papers were read.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the compilation file
-    date: '2026-12-28'
-    note: See the papers named in the reported value.
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/surov2010fenamates.csv.
 consensus:
-  value: -6.782
-  sigma: 0.483
+  value: -6.631
+  sigma: 0.541
   method: single
   birge_ratio: null
   tau: null
@@ -54,14 +54,11 @@ consensus:
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv v0.52 lists -6.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in
-  the original paper. The combined value is -6.78 ± 0.48 kcal/mol. FreeSolv v0.52's value is kept until an original
-  paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Guthrie),
-  which repeat or derive numbers from other work, so the original measurements have to be identified first. The
-  values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.
+rationale: FreeSolv v0.52 lists -6.78 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
+  original paper (Surov 2010). The combined value is -6.63 ± 0.54 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -129,13 +126,15 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - surov2010fenamates
-    note: Guthrie 2014 cites it for the vapor pressure (Table 2, reference 207)
+    note: 'Guthrie 2014 cites it for the vapor pressure (Table 2, reference 207). Table 2, p. 312; solubilities
+      from Llinas 2008 (Table 1, p. 1295) and Avdeef 2007b (Table II, p. 537). Table 2, p. 312: ln(P/Pa) = 41.2
+      − 15967/T between 356.7 and 398.2 K, by gas saturation'
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
     quantity: vapor pressure
     feeds:
     - step: 1
@@ -145,13 +144,14 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - avdeef2007excipient
-    note: Avdeef 2007b cites it for 21 ± 5 ng/mL at 25 °C
+    note: 'Avdeef 2007b cites it for 21 ± 5 ng/mL at 25 °C. Table II, p. 537: apparent intrinsic solubility 21 ±
+      5 ng/mL at 25 °C'
     input_for: solubility in Avdeef 2007b
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 3
@@ -159,42 +159,36 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. FreeSolv v0.52 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by Llinàs 2008, which we read. Avdeef 2007a and Avdeef 2007b are also cited for it. The vapor pressure was probably
-    measured by Surov 2010, but we have not read it, so the method is unchecked. The listed uncertainty, 0.10 kcal/mol,
-    is a stated value.
-  origin_gap:
-    status: not_confirmed
-    note: The trail leads to Surov 2010, but we have not read it, so the method and conditions are unchecked.
-  assessment_heading: Why it is not in FreeSolv redux
+    by Llinàs 2008 and Avdeef 2007a, which we read. Avdeef 2007b is also cited for it. The vapor pressure was measured
+    by Surov 2010, which we read. The listed uncertainty, 0.10 kcal/mol, is a stated value.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Guthrie), which repeat or derive numbers from other work, so
-      the original measurements have to be identified first. The values found so far agree with FreeSolv v0.52 within
-      0.2 kcal/mol. The compound is therefore only in the unsafe database, with its v0.52 value.
+    text: 'The combined evidence, −6.63 ± 0.54 kcal/mol, is 0.15 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value.'
   measurements:
   - id: d1
-    year: null
-    trust: not assessed
+    year: 2010
+    trust: good
     weight: 1.0
-    appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
-      the paper, so the method behind it is unchecked.
+    appraisal: Vapor pressure of solid mefenamic acid at 16 temperatures.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −6.78 ± 0.48 kcal/mol. A further 0.20 kcal/mol
+    text: 'One measurement was usable, so its value is taken directly: −6.63 ± 0.54 kcal/mol. A further 0.20 kcal/mol
       was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
       result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -6.782
-    - -6.782
+    - -6.631
+    - -6.631
   references:
     Avdeef 2007a: avdeef2007excipient
     Avdeef 2007b: avdeef2007solubility
     Guthrie 2014: guthrie2014sampl4
     Llinàs 2008: llinas2008solubility
     Surov 2010: surov2010fenamates
-  evidence_class: compiled_only
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -203,3 +197,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'

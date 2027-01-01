@@ -92,6 +92,8 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
             errs.append(f"{tag}: verified needs verification.level (primary | transcription | abstract | compilation)")
         if d["tier"] == "E" and d["used"]:
             errs.append(f"{tag}: estimates (tier E) are never used")
+        if v.get("level") == "primary" and sources.get(d["source"], {}).get("full_text_read") != "y":
+            errs.append(f"{tag}: says the paper {d['source']} was read, but sources.csv says it was not")
         if d["used"] and d["verification"]["status"] != "verified" and not allow_unverified:
             errs.append(f"{tag}: used but {d['verification']['status']}")
         if d["used"] and d.get("duplicate_of"):
