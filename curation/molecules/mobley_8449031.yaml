@@ -10,6 +10,34 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: abraham1974limiting
+  via: null
+  location: Table 2, p. 1177; free energy of solution from Table 3, p. 553 of Abraham and Nasehzadeh 1981
+  method: direct_partition
+  tier: A
+  reported: limiting activity coefficient 67.5 in water at 298.15 K; 4.4 kJ/mol (1 atm gas, mole fraction) with
+    the vapor pressure of the pure amine
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 5.9
+    T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -3.221
+  sigma: 0.15
+  used: true
+  reason: Read in the paper. The vapor above a dilute solution and above the pure amine was compared by gas chromatography.
+    The vapor pressure of the pure amine comes from another paper. The pH and a correction for ionization are not
+    stated for the solution in water, and at these concentrations about a tenth of the amine could be ionized, an
+    error below 0.1 kcal/mol.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/abraham1974limiting.csv.
+- id: d2
   source: christie1967activity
   via: null
   location: Tables III-V, p. 13
@@ -35,7 +63,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/christie1967activity.csv.
-- id: d2
+- id: d3
   source: leng2015effects
   via: null
   location: Table 2, p. 3571
@@ -61,22 +89,22 @@ determinations:
     date: '2026-12-29'
     note: See extractions/leng2015effects.csv.
 consensus:
-  value: -2.965
-  sigma: 0.218
+  value: -3.026
+  sigma: 0.137
   method: random_effects_hk
-  birge_ratio: 0.538
+  birge_ratio: 0.836
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
+  n: 3
 decision: revised_within_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv v0.52 lists -3.22 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
-  read in the original paper (Christie 1967, Leng 2015a). They range from -3.02 to -2.89 kcal/mol. The combined
-  value is -2.96 ± 0.22 kcal/mol.
+rationale: FreeSolv v0.52 lists -3.22 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them
+  read in the original paper (Abraham 1974, Christie 1967, Leng 2015a). They range from -3.22 to -2.89 kcal/mol.
+  The combined value is -3.03 ± 0.14 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -155,12 +183,12 @@ explanation:
     kind: measurement
     printed: ''
     dg: null
-    basis: paper_read
+    basis: read
     link: same_number
     sources:
     - abraham1974limiting
-    note: J. Chem. Thermodyn. 6, 1175. The abstract describes gas chromatography of the vapor above dilute solutions;
-      the full paper was not read
+    note: 'J. Chem. Thermodyn. 6, 1175. Table 2, p. 1177: an activity coefficient of 67.5 in water at 25 °C, by
+      gas chromatography of the vapor above dilute solutions'
     quantity: hydration free energy
     feeds:
     - step: 4
@@ -170,49 +198,59 @@ explanation:
     kind: measurement
     printed: ''
     dg: null
-    basis: paper_read
+    basis: read
     link: same_number
     sources:
     - abraham1976substitution
-    note: J. Chem. Soc., Perkin Trans. 2, 1735. Named with the 1974 paper as a source of the activity coefficients;
-      not read
+    note: J. Chem. Soc., Perkin Trans. 2, 1735. Named with the 1974 paper as a source of the activity coefficients.
+      It measured the activity coefficient in five other solvents, not in water (Table 3)
+    dead_end: The cited paper did not measure it in water
     quantity: hydration free energy
     feeds:
     - step: 4
       how: same_number
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Abraham 1976, which we have not read. We can't check how the number was
-    obtained. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured
-    error.
-  cause: Older compiled value, not supported by later direct measurements
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Abraham 1974. The listed uncertainty, 0.60 kcal/mol,
+    is FreeSolv v0.52''s placeholder for a missing one, not a measured error.'
+  cause: One measurement was used, and later ones are less negative
   cause_confidence: likely
   assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Older compiled value, not supported by later direct measurements
+  - kind: One measurement was used, and later ones are less negative
     confidence: likely
-    text: 'We traced the number to Abraham 1981, who print 4.4 kJ/mol for water, which converts to −3.22 kcal/mol.
-      They did not measure it: they combined an activity coefficient from their own earlier papers with a published
-      vapor pressure. Triethylamine is a base and largely ionizes in dilute neutral water, which makes it look too
-      soluble. They corrected the heat of solution for this, but do not say whether the activity coefficient was
-      corrected. Christie 1967 and Leng 2015a both corrected for ionization, and get −3.02 and −2.89 kcal/mol.'
+    text: We traced the number to an activity coefficient of 67.5 in water, measured by Abraham 1974 with gas chromatography.
+      Abraham 1981 combined it with a published vapor pressure to get 4.4 kJ/mol, which converts to −3.22 kcal/mol.
+      It is a real measurement, and we use it. But triethylamine is a base and partly ionizes in dilute water, which
+      makes it look more soluble, and the 1974 paper states a correction for this only for its distribution coefficients,
+      not for this number. Christie 1967 and Leng 2015a both corrected for ionization, and get −3.02 and −2.89 kcal/mol.
+      The proposed value combines all three.
   - kind: Newer measurements disagree with it
     confidence: shown
-    text: 'Both measurements used are more positive than FreeSolv v0.52''s −3.22 kcal/mol, and the combined value
-      differs by 0.26 kcal/mol. 1 of these 2 papers is newer than the 1974 source of FreeSolv v0.52''s number. Methods:
-      Leng 2015a, bubble column with infrared detection of the gas. We trust Christie 1967 most: it reports a controlled
-      temperature, solute purity, a check that equilibrium was reached, a check for losses and dilute solutions.
-      The others carry more doubt.'
+    text: '2 of the 3 measurements used are more positive than FreeSolv v0.52''s −3.22 kcal/mol, and the combined
+      value differs by 0.19 kcal/mol. 1 of these 2 papers is newer than the 1974 source of FreeSolv v0.52''s number.
+      Methods: Leng 2015a, bubble column with infrared detection of the gas. We trust Christie 1967 most: it reports
+      a controlled temperature, solute purity, a check that equilibrium was reached, a check for losses and dilute
+      solutions. The others carry more doubt.'
   measurements:
-  - id: d2
+  - id: d3
     year: 2015
     trust: limited
-    weight: 0.435
+    weight: 0.331
     appraisal: A direct method for the amine in water. The pH of the solution was measured and the ionized part
       removed by calculation, which few amine studies do. The stated error is 15%.
   - id: d1
+    year: 1974
+    trust: limited
+    weight: 0.239
+    appraisal: 'Temperature control is good and the activity coefficient comes from a direct comparison with the
+      pure amine, with an error estimate of about 5%. For water the concentration, pH and any ionization correction
+      are not reported, and an uncorrected loss of free amine to ionization would make the coefficient too low.
+      For this compound: Table 1 gives water/solvent distribution coefficients, not gas-water values, so they were
+      not entered. Several other solvents in Table 4 are FreeSolv compounds but there they are solvents, not solutes.'
+  - id: d2
     year: 1967
     trust: good
-    weight: 0.565
+    weight: 0.43
     appraisal: 'Air was bubbled through amine solutions at 25 +/- 0.05 C and the amine carried over was absorbed
       in acid and analyzed chemically (p11-12). The result did not depend on the bubbling rate, the solutions were
       dilute (mole fraction 1e-3 to 1e-4), and the pH was measured so that only the un-ionized amine is counted
@@ -224,17 +262,18 @@ explanation:
       1e-4 mole fraction (p13). The extrapolated vapor pressure of the pure amine (p12) does not affect the partial
       pressure used here.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Christie 1967 (56%) and Leng 2015a (44%). They agree
-      within their uncertainties. Result: −2.96 ± 0.22 kcal/mol. We rate this result moderate, because 1 of the
-      2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.07 kcal/mol.'
+      have not read, counts for less. The largest weights are Christie 1967 (43%), Leng 2015a (33%) and Abraham
+      1974 (24%). They agree within their uncertainties. Result: −3.03 ± 0.14 kcal/mol. We rate this result moderate,
+      because 1 of the 3 papers used is rated good or better, and leaving out one paper moves the value by up to
+      0.07 kcal/mol.'
     robustness: moderate
     leave_one_out:
-    - -3.021
-    - -2.892
+    - -3.092
+    - -2.965
   references:
-    Abraham 1976: abraham1976substitution
+    Abraham 1974: abraham1974limiting
     Abraham 1981: abraham1981triethylamine
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
