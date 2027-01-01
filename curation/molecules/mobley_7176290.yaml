@@ -36,6 +36,31 @@ determinations:
     note: See extractions/guo2007henry.csv.
   exclusion: pending
 - id: d2
+  source: liotta1974thermodynamics
+  via: null
+  location: Table I, p. 7154
+  method: dg_solution
+  tier: B
+  reported: free energy of hydration -7.74 kcal/mol (1 atm gas, 1 M solution), from a free energy of vaporization
+    of 9.11 and of solution of 1.36 kcal/mol
+  inputs:
+    kind: dg
+    value: -7.74
+    units: kcal
+    standard_state: 1atm/1M
+  dg: -9.634
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The authors measured both the solubility and the vapor pressure of the solid (Knudsen
+    cell, 30 to 55 C, carried to 25 C).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/liotta1974thermodynamics.csv.
+- id: d3
   source: wolfenden1987cooperativity
   via: null
   location: Table II, p. 464
@@ -59,49 +84,24 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/wolfenden1987cooperativity.csv.
-- id: d3
-  source: lide1995handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.0E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.0
-    T_K: 298.15
-  dg: -4.631
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come
-    from that same measurement.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
-  exclusion: superseded
 consensus:
-  value: -9.73
-  sigma: 0.447
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -9.7
+  sigma: 0.394
+  method: random_effects_hk
+  birge_ratio: 0.208
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - single_determination
-  - systematic
+  floors_applied: []
   tiers:
   - A
-  n: 1
+  - B
+  n: 2
 decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv v0.52 lists -9.62 kcal/mol with a placeholder uncertainty. 1 measurement was used, 1 of them
-  read in the original paper (Wolfenden 1987). The combined value is -9.73 ± 0.45 kcal/mol.
+rationale: FreeSolv v0.52 lists -9.62 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
+  read in the original paper (Liotta 1974, Wolfenden 1987). They range from -9.73 to -9.63 kcal/mol. The combined
+  value is -9.70 ± 0.39 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -176,27 +176,28 @@ explanation:
   - work: Liotta et al.
     year: 1974
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -9.63 kcal/mol as we converted it
+    dg: -9.63
+    basis: read
     link: documented
     sources:
     - liotta1974thermodynamics
-    note: Cabani 1981 cites it for this value (Table VII, reference 122)
+    note: 'Cabani 1981 cites it for this value (Table VII, reference 122). Table I, p. 7154. Table I, p. 7154: −7.74
+      kcal/mol (1 atm gas to 1 M solution), from a solubility and a vapor pressure that the authors both measured'
     quantity: hydration free energy
     feeds:
     - step: 4
-      how: not_seen
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Liotta 1974, which we have not read. We can't check how the number was obtained.
-    The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured error.
+      how: units_converted
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Liotta 1974. The listed uncertainty, 0.60 kcal/mol,
+    is FreeSolv v0.52''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: 'The combined evidence, −9.73 ± 0.45 kcal/mol, is 0.11 kcal/mol from FreeSolv v0.52''s value, so the value
-      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
-      value.'
+    text: The combined evidence, −9.70 ± 0.39 kcal/mol, is 0.08 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Liotta 1974 may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
   measurements:
   - id: d1
     year: 2007
@@ -211,43 +212,38 @@ explanation:
       One temperature only, 308 K, no 25 C value (p440). At the stated flow under 2% would be stripped in 5 days
       (my calculation), far below the 11% uncertainty claimed, so the number is weakly supported. pH not stated.'
   - id: d3
-    year: 1995
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d2
     year: 1987
     trust: limited
-    weight: 1.0
+    weight: 0.683
     appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
       with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
       enthalpy.
+  - id: d2
+    year: 1974
+    trust: limited
+    weight: 0.317
+    appraisal: Free energies, enthalpies and entropies of hydration of six phenols were determined. Vapor pressures
+      agree with earlier work for two of them.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −9.73 ± 0.45 kcal/mol. The uncertainty was
-      raised to our minimum for a single measurement. A further 0.20 kcal/mol was added for an error shared by the
-      measurements (shared vapor pressures and solubilities). Read but set aside: Guo 2007 (−8.14 kcal/mol, an unresolved
-      question). We rate this result provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Wolfenden 1987 (68%) and Liotta 1974 (32%). They agree
+      within their uncertainties. Result: −9.70 ± 0.39 kcal/mol. Read but set aside: Guo 2007 (−8.14 kcal/mol, an
+      unresolved question). We rate this result provisional, because none of the papers used has a method we rate
+      good or better.'
     robustness: provisional
     leave_one_out:
     - -9.73
-    - -9.73
+    - -9.634
   references:
     Abraham 1994a: abraham1994hydrogen
     Cabani 1981: cabani1981group
     Guo 2007: guo2007henry
     Liotta 1974: liotta1974thermodynamics
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Wolfenden 1987: wolfenden1987cooperativity
   evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
-  value.'

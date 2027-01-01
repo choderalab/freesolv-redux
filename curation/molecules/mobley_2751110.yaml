@@ -69,6 +69,31 @@ determinations:
     note: See extractions/guo2007henry.csv.
   exclusion: pending
 - id: d3
+  source: liotta1974thermodynamics
+  via: null
+  location: Table I, p. 7154
+  method: dg_solution
+  tier: B
+  reported: free energy of hydration -8.38 kcal/mol (1 atm gas, 1 M solution), from a free energy of vaporization
+    of 9.66 and of solution of 1.29 kcal/mol
+  inputs:
+    kind: dg
+    value: -8.38
+    units: kcal
+    standard_state: 1atm/1M
+  dg: -10.274
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The authors measured both the solubility and the vapor pressure of the solid (Knudsen
+    cell, 30 to 55 C, carried to 25 C).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/liotta1974thermodynamics.csv.
+- id: d4
   source: parsons1971effect
   via: null
   location: Table 6, p. 535; Table 3, p. 534
@@ -94,7 +119,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-29'
     note: See extractions/parsons1971effect.csv.
-- id: d4
+- id: d5
   source: schwarzenbach1988compound
   via: null
   location: Table VI, p. 90
@@ -121,7 +146,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/schwarzenbach1988compound.csv.
   exclusion: estimate
-- id: d5
+- id: d6
   source: tremp1993phenols
   via: null
   location: Table 2, p. 118
@@ -147,7 +172,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tremp1993phenols.csv.
   exclusion: pending
-- id: d6
+- id: d7
   source: wolfenden1987cooperativity
   via: null
   location: Table II, p. 464
@@ -172,24 +197,23 @@ determinations:
     date: '2026-12-29'
     note: See extractions/wolfenden1987cooperativity.csv.
 consensus:
-  value: -11.1
-  sigma: 0.727
+  value: -10.835
+  sigma: 0.497
   method: random_effects_hk
-  birge_ratio: 1.729
-  tau: 0.46
+  birge_ratio: 1.93
+  tau: 0.556
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 2
-decision: pending_primary
+  n: 3
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: FreeSolv v0.52 lists -10.64 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
-  read in the original paper (Parsons 1971, Wolfenden 1987). They range from -11.45 to -10.65 kcal/mol. The combined
-  value is -11.10 ± 0.73 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because
-  the measurements disagree too much (combined uncertainty above 0.6 kcal/mol).
+rationale: FreeSolv v0.52 lists -10.64 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them
+  read in the original paper (Liotta 1974, Parsons 1971, Wolfenden 1987). They range from -11.45 to -10.27 kcal/mol.
+  The combined value is -10.84 ± 0.50 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -266,17 +290,14 @@ explanation:
   genealogy_summary: The trail leads to Parsons 1972, which we tried to get and could not, so this step has low
     confidence. We can't check how the number was obtained. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's
     placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The trail leads to Parsons 1972, which we looked for and could not obtain. That says nothing against the
-      value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value.
-      The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: FreeSolv v0.52's value is kept until more of the original papers are read, because the measurements disagree
-      too much (combined uncertainty above 0.6 kcal/mol).
+    text: 'The combined evidence, −10.84 ± 0.50 kcal/mol, is 0.20 kcal/mol from FreeSolv v0.52''s value, so the
+      value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of
+      the combined value. Parsons 1971 may be the original source of FreeSolv v0.52''s value, so it is not independent
+      support.'
   measurements:
   - id: d1
     year: 2017
@@ -302,7 +323,7 @@ explanation:
       calculation), so the number is weakly supported. pH not stated; several percent could be ionized in unbuffered
       water (my estimate). The 288 K value of 7.6e4 is an extrapolation with the temperature dependence of 2-nitrophenol
       (p442).'
-  - id: d5
+  - id: d6
     year: 1993
     trust: low
     weight: null
@@ -311,49 +332,55 @@ explanation:
       concentrations, equilibrium tests, losses, repeats and uncertainty are all missing. The value is for 20 C,
       with a second one at 30 C given only as a rounded logarithm. It is a genuine measurement, but how far it can
       be trusted cannot be judged without the thesis.
-  - id: d6
+  - id: d7
     year: 1987
     trust: limited
-    weight: 0.561
+    weight: 0.376
     appraisal: Purified compounds were carried from water into a gas stream at 20 °C, and the ratio did not change
       with concentration. No uncertainty or pH is given, and the value must be moved to 25 °C without a measured
       enthalpy.
   - id: d3
+    year: 1974
+    trust: limited
+    weight: 0.312
+    appraisal: Free energies, enthalpies and entropies of hydration of six phenols were determined. Vapor pressures
+      agree with earlier work for two of them.
+  - id: d4
     year: 1971
     trust: limited
-    weight: 0.439
+    weight: 0.312
     appraisal: 'The vapor pressure of the solid was measured by effusion, but the solubility came from other papers
       and the activity coefficient in the saturated solution was assumed to be 1. Few details of the effusion method
       are given. For this compound: the vapor pressure was extrapolated down from 305 K; the solubility is the mean
       of two published values that agree within 5%.'
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Wolfenden 1987 (56%) and Parsons 1971 (44%). The measurements
-      scatter more than their uncertainties explain, so an extra 0.46 kcal/mol was allowed for each and the final
-      uncertainty is wider. Result: −11.10 ± 0.73 kcal/mol. Read but set aside: Chao 2017 (−6.19 kcal/mol, a known
-      problem with the measurement); Guo 2007 (−8.37 kcal/mol, an unresolved question); Tremp 1993 (−8.29 kcal/mol,
-      an unresolved question). We rate this result provisional, because none of the papers used has a method we
-      rate good or better.'
+      have not read, counts for less. The largest weights are Wolfenden 1987 (38%), Liotta 1974 (31%) and Parsons
+      1971 (31%). The measurements scatter more than their uncertainties explain, so an extra 0.56 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −10.84 ± 0.50 kcal/mol. Read but set aside: Chao
+      2017 (−6.19 kcal/mol, a known problem with the measurement); Guo 2007 (−8.37 kcal/mol, an unresolved question);
+      Tremp 1993 (−8.29 kcal/mol, an unresolved question). We rate this result provisional, because none of the
+      papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -11.45
-    - -10.653
+    - -11.1
+    - -10.463
   references:
     Abraham 1994a: abraham1994hydrogen
     Cabani 1981: cabani1981group
     Chao 2017: chao2017henry
     Guo 2007: guo2007henry
+    Liotta 1974: liotta1974thermodynamics
     Parsons 1971: parsons1971effect
     Parsons 1972: parsons1972thermodynamics
     Rizzo 2006: rizzo2006estimation
     Tremp 1993: tremp1993phenols
     Wolfenden 1987: wolfenden1987cooperativity
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
-decision_override: 'FreeSolv v0.52''s value is kept: the measurements disagree too much (combined uncertainty above
-  0.6 kcal/mol).'
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'

@@ -8,16 +8,50 @@ freesolv:
   d_expt: 0.6
   expt_reference: 10.1021/ct050097l
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: liotta1974thermodynamics
+  via: null
+  location: Table I, p. 7154
+  method: dg_solution
+  tier: B
+  reported: free energy of hydration -7.77 kcal/mol (1 atm gas, 1 M solution), from a free energy of vaporization
+    of 8.70 and of solution of 0.93 kcal/mol
+  inputs:
+    kind: dg
+    value: -7.77
+    units: kcal
+    standard_state: 1atm/1M
+  dg: -9.664
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The authors measured both the solubility and the vapor pressure of the solid (Knudsen
+    cell, 30 to 55 C, carried to 25 C).
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/liotta1974thermodynamics.csv.
+consensus:
+  value: -9.664
+  sigma: 0.447
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - single_determination
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: revised_uncertainty
 flags:
 - ionizable
-rationale: 'FreeSolv v0.52 lists -9.65 kcal/mol with a placeholder uncertainty. No measured value that can be used
-  was found in the papers read so far or in Sander 2023, so FreeSolv v0.52''s value is kept. The only published
-  number found is repeated from one compilation to the next (Abraham and co-workers, then Sander) without saying
-  where it was measured. Searched: Sander 2023, GuthrieSolv, NIST ThermoML and the open literature. To settle it,
-  someone has to trace that number to its source or measure the compound.'
+rationale: FreeSolv v0.52 lists -9.65 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
+  was used, 1 of them read in the original paper (Liotta 1974). The combined value is -9.66 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -78,39 +112,55 @@ explanation:
   - work: Liotta et al.
     year: 1974
     kind: measurement
-    printed: ''
-    dg: null
-    basis: cited
+    printed: -9.66 kcal/mol as we converted it
+    dg: -9.66
+    basis: read
     link: documented
     sources:
     - liotta1974thermodynamics
-    note: Cabani 1981 cites it for this value (Table VII, reference 122)
+    note: 'Cabani 1981 cites it for this value (Table VII, reference 122). Table I, p. 7154. Table I, p. 7154: −7.77
+      kcal/mol (1 atm gas to 1 M solution), from a solubility and a vapor pressure that the authors both measured'
     quantity: hydration free energy
     feeds:
     - step: 3
       how: same_number
-  trail: measurement_unread
-  genealogy_summary: The trail leads to Liotta 1974, which we have not read. We can't check how the number was obtained.
-    The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not in FreeSolv redux
+  trail: measurement_read
+  genealogy_summary: 'The original measurement was found and read: Liotta 1974. The listed uncertainty, 0.60 kcal/mol,
+    is FreeSolv v0.52''s placeholder for a missing one, not a measured error.'
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: No usable measurement
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: 'No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv
-      v0.52''s value is kept. The only published number found is repeated from one compilation to the next (Abraham
-      and co-workers, then Sander) without saying where it was measured. Searched: Sander 2023, GuthrieSolv, NIST
-      ThermoML and the open literature. To settle it, someone has to trace that number to its source or measure
-      the compound. The compound is therefore only in the unsafe database, with its v0.52 value.'
-  measurements: []
-  synthesis: null
+    text: The combined evidence, −9.66 ± 0.45 kcal/mol, is 0.01 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Liotta 1974 may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
+  measurements:
+  - id: d1
+    year: 1974
+    trust: limited
+    weight: 1.0
+    appraisal: Free energies, enthalpies and entropies of hydration of six phenols were determined. Vapor pressures
+      agree with earlier work for two of them.
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −9.66 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 kcal/mol was added for an error shared by the
+      measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests
+      on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -9.664
+    - -9.664
   references:
     Abraham 1994a: abraham1994hydrogen
     Cabani 1981: cabani1981group
     Liotta 1974: liotta1974thermodynamics
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
-  evidence_class: no_usable_number
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

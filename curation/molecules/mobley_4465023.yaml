@@ -237,6 +237,38 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tse1992infinite.csv.
 - id: d10
+  source: wright1992infinite
+  via: null
+  location: Table I, p. 1830
+  method: direct_partition
+  tier: A
+  reported: limiting slope dP/dx = 18400 +/- 100 kPa at 20 C, 28800 +/- 200 kPa at 30 C, 41700 +/- 1550 kPa at 40
+    C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 181.59
+    T_K: 293.15
+    dlnH_dinvT_K: 3982
+    T_range_K:
+    - 293.15
+    - 313.15
+    rel_sigma: 0.0069
+    compiler_rel_sigma: 0.042
+  dg: -1.056
+  sigma: 0.024
+  used: true
+  reason: Read in the paper. The pressure was measured directly above dilute solutions prepared by weight. The value
+    at 25 C is interpolated between 20 and 30 C. The average error the authors give, 4.2%, is used where the stated
+    error is smaller.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/wright1992infinite.csv.
+- id: d11
   source: shimotori2003estimation
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -251,31 +283,7 @@ determinations:
   dg: -1.005
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
-  exclusion: pending
-- id: d11
-  source: wright1992infinite
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.4E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4000 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0024
-    T_K: 298.15
-  dg: -1.057
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 7 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -299,7 +307,7 @@ determinations:
   dg: -1.081
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 7 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -323,7 +331,7 @@ determinations:
   dg: -1.005
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 7 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -347,7 +355,7 @@ determinations:
   dg: -1.005
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 7 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -371,7 +379,7 @@ determinations:
   dg: -0.594
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 7 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -381,25 +389,25 @@ determinations:
     date: '2027-01-01'
   exclusion: pending
 consensus:
-  value: -1.069
+  value: -1.067
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.32
+  birge_ratio: 0.299
   tau: 0.0
   method_split:
-    direct_partition: -1.064
+    direct_partition: -1.063
     other: -1.105
   floors_applied:
   - consensus_floor
   tiers:
   - A
   - C
-  n: 7
+  n: 8
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -1.17 kcal/mol with a placeholder uncertainty. 7 measurements were used, 7 of them
+rationale: FreeSolv v0.52 lists -1.17 kcal/mol with a placeholder uncertainty. 8 measurements were used, 8 of them
   read in the original paper (Ashworth 1988, Chen 2012, Gossett 1987, Hiatt 2013, Hovorka 1997, Kondoh 1997, Tse
-  1992). They range from -1.12 to -1.00 kcal/mol. The combined value is -1.07 ± 0.08 kcal/mol.
+  1992, Wright 1992). They range from -1.12 to -1.00 kcal/mol. The combined value is -1.07 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -570,7 +578,7 @@ explanation:
   - id: d4
     year: 2013
     trust: limited
-    weight: 0.026
+    weight: 0.021
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
@@ -580,7 +588,7 @@ explanation:
   - id: d2
     year: 2012
     trust: limited
-    weight: 0.089
+    weight: 0.072
     appraisal: 'Weighed amounts of the solvents, dissolved in methanol, were added to sealed bottles holding either
       100 or 25 mL of water, and the ratio of the headspace GC signals gave the partition constant (p159-160). The
       method needs no literature calibration, and three bottles of each kind gave standard deviations of 2 to 7%
@@ -588,7 +596,7 @@ explanation:
       says 24.0 C but the methods say these bottles were shaken overnight at 21 C, and no tolerance is given (p157,
       160). Equilibration time, losses and detector linearity were not tested, and there is no run at exactly 25
       C.'
-  - id: d10
+  - id: d11
     year: 2003
     trust: not assessed
     weight: null
@@ -608,13 +616,13 @@ explanation:
   - id: d5
     year: 1997
     trust: high
-    weight: 0.288
+    weight: 0.234
     appraisal: A careful direct method. Results were constant at low gas flow, and benzene agreed with an independent
       static measurement within 3%. Measured at 20 °C, so a temperature correction is needed.
   - id: d6
     year: 1997
     trust: limited
-    weight: 0.064
+    weight: 0.052
     appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -631,16 +639,16 @@ explanation:
       paper gives no replicates, no scatter, no stirring time or equilibrium test, and no concentrations, so the
       uncertainty cannot be judged from the paper. Its tables and figures also disagree for two compounds, which
       shows that the printed numbers were not carefully checked.
-  - id: d11
+  - id: d10
     year: 1992
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.187
+    appraisal: Activity coefficients and pressure slopes of 16 halogenated compounds in water were measured near
+      room temperature. Solubilities calculated from them agree with recommended values within about 7%.
   - id: d9
     year: 1992
     trust: limited
-    weight: 0.016
+    weight: 0.013
     appraisal: The volatility of each compound was obtained from its retention time on a water-coated gas chromatography
       column relative to chloroform, at 20 to 40 C (p2018-2019). The ratio stayed constant as the water evaporated,
       and at least eight measurements were made at each temperature, but the estimated error is still 10 to 14%
@@ -656,7 +664,7 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.23
+    weight: 0.187
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
@@ -672,7 +680,7 @@ explanation:
   - id: d3
     year: 1987
     trust: high
-    weight: 0.288
+    weight: 0.234
     appraisal: Weighed additions of solute were made to sealed bottles with 25 and 100 mL of water, and the ratio
       of the headspace signals gave the constant without calibration on literature values (p203-204). Temperature
       was held within 0.1 C at four points from about 10 to 35 C, one of them at 24.8 C (p204). Equilibrium was
@@ -692,18 +700,18 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'We combined 7 measurements from 7 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hovorka 1997 (29%), Gossett 1987 (29%) and Ashworth
-      1988 (23%). They agree within their uncertainties. Result: −1.07 ± 0.08 kcal/mol. The uncertainty was raised
+      have not read, counts for less. The largest weights are Hovorka 1997 (23%), Gossett 1987 (23%) and Wright
+      1992 (19%). They agree within their uncertainties. Result: −1.07 ± 0.08 kcal/mol. The uncertainty was raised
       to our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. Read but set
       aside: Park 1997 (−0.70 kcal/mol, a known problem with the measurement); Ryu 1999 (−0.77 kcal/mol, a known
-      problem with the measurement). As a check that played no part in the value, 6 direct measurements that we
-      have seen only in compilations have a median of −1.00 kcal/mol. We rate this result strong, because 3 of the
-      7 papers used are rated good or better, and no single paper moves the value by more than 0.02 kcal/mol.'
+      problem with the measurement). As a check that played no part in the value, 5 direct measurements that we
+      have seen only in compilations have a median of −1.00 kcal/mol. We rate this result strong, because 4 of the
+      8 papers used are rated good or better, and no single paper moves the value by more than 0.02 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - -1.091
+    - -1.083
     - -1.054
   references:
     Abraham 1990: abraham1990thermodynamics
@@ -725,6 +733,7 @@ explanation:
     Seidell 1941: seidell1941solubilities
     Stull 1947: stull1947vapor
     Tse 1992: tse1992infinite
+    Wright 1992: wright1992infinite
   evidence_class: supported
 open_questions: []
 provenance:

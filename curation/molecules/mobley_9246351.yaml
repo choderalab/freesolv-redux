@@ -168,6 +168,37 @@ determinations:
     date: '2026-12-28'
     note: See extractions/tse1992infinite.csv.
 - id: d7
+  source: wright1992infinite
+  via: null
+  location: Table I, p. 1830
+  method: direct_partition
+  tier: A
+  reported: limiting slope dP/dx = 4040 +/- 100 kPa at 20 C, 7840 +/- 155 kPa at 35 C, 14000 +/- 300 kPa at 50 C
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 39.872
+    T_K: 293.15
+    dlnH_dinvT_K: 3993
+    T_range_K:
+    - 293.15
+    - 323.15
+    rel_sigma: 0.0248
+    compiler_rel_sigma: 0.042
+  dg: -1.954
+  sigma: 0.024
+  used: true
+  reason: Read in the paper. The pressure was measured directly above dilute solutions prepared by weight. The value
+    at 25 C is interpolated between 20 and 35 C. The average error the authors give, 4.2%, is used where the stated
+    error is smaller.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/wright1992infinite.csv.
+- id: d8
   source: ooki2011determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -191,7 +222,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: physical
-- id: d8
+- id: d9
   source: dohnal1999exponential
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -208,7 +239,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander; the original paper was not read. Measured at 293 K according to Sander''s
-    web page; corrected with the median of 12 listed temperature slopes (4350 K). Kept as a cross-check only: 4
+    web page; corrected with the median of 12 listed temperature slopes (4350 K). Kept as a cross-check only: 5
     papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -217,50 +248,27 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
-- id: d9
-  source: wright1992infinite
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.1E-02 mol/(m3 Pa) at 298.15 K, temperature slope 4000 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.011
-    T_K: 298.15
-  dg: -1.959
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
-  exclusion: pending
 consensus:
-  value: -2.0
-  sigma: 0.091
+  value: -1.985
+  sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.236
+  birge_ratio: 0.26
   tau: 0.0
   method_split:
-    direct_partition: -2.058
+    direct_partition: -2.023
     other: -1.993
-  floors_applied: []
+  floors_applied:
+  - consensus_floor
   tiers:
   - A
   - B
   - C
-  n: 5
+  n: 6
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -1.96 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them
-  read in the original paper (Hiatt 2013, Hovorka 1997, Kondoh 1997, Rex 1906, Tse 1992). They range from -2.12
-  to -1.97 kcal/mol. The combined value is -2.00 ± 0.09 kcal/mol.
+rationale: FreeSolv v0.52 lists -1.96 kcal/mol with a placeholder uncertainty. 6 measurements were used, 6 of them
+  read in the original paper (Hiatt 2013, Hovorka 1997, Kondoh 1997, Rex 1906, Tse 1992, Wright 1992). They range
+  from -2.12 to -1.95 kcal/mol. The combined value is -1.99 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -452,27 +460,27 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −2.00 ± 0.09 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −1.99 ± 0.08 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes. Rex 1906 may be the original source of FreeSolv v0.52's value, so
       it is not independent support.
   measurements:
   - id: d1
     year: 2013
     trust: limited
-    weight: 0.057
+    weight: 0.038
     appraisal: The headspace above a water sample was evacuated eight times into a mass spectrometer, and the fraction
       recovered was converted to a constant with a curve of internal standards (p903-905). That curve was itself
       set with averages from an earlier version of Sander's compilation, so the results are not independent of the
       older literature (p903-905). At least eight sets were run between 0 and 60 C, and the 25 C values come from
       temperature fits, with uncertainties often of 10 to 40% (p905-907). The authors find larger errors for the
       most volatile, the most water-soluble and the highest-boiling compounds (p908).
-  - id: d7
+  - id: d8
     year: 2011
     trust: not assessed
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d8
+  - id: d9
     year: 1999
     trust: not assessed
     weight: null
@@ -481,13 +489,13 @@ explanation:
   - id: d2
     year: 1997
     trust: high
-    weight: 0.633
+    weight: 0.42
     appraisal: A careful direct method. Results were constant at low gas flow, and benzene agreed with an independent
       static measurement within 3%. Measured at 20 °C, so a temperature correction is needed.
   - id: d3
     year: 1997
     trust: limited
-    weight: 0.08
+    weight: 0.053
     appraisal: Fifty-four compounds were measured together in small vials with 3 and 15 mL of water, and the ratio
       of headspace signals gave the constant without calibration (p85-86). Each value averages four pairings from
       four vials, at 25.4 C and four higher temperatures; scatter is mostly below 10% but reaches about 42% when
@@ -502,23 +510,23 @@ explanation:
   - id: d6
     year: 1992
     trust: limited
-    weight: 0.035
+    weight: 0.023
     appraisal: The volatility of each compound was obtained from its retention time on a water-coated gas chromatography
       column relative to chloroform, at 20 to 40 C (p2018-2019). The ratio stayed constant as the water evaporated,
       and at least eight measurements were made at each temperature, but the estimated error is still 10 to 14%
       (p2019-2021). The scale rests on a chloroform value from the same laboratory, so any error in it shifts every
       compound. The compounds were used as received, with no purity given. There is no 25 C measurement; that value
       is interpolated between 20 and 30 C.
-  - id: d9
+  - id: d7
     year: 1992
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.336
+    appraisal: Activity coefficients and pressure slopes of 16 halogenated compounds in water were measured near
+      room temperature. Solubilities calculated from them agree with recommended values within about 7%.
   - id: d5
     year: 1906
     trust: limited
-    weight: 0.195
+    weight: 0.129
     appraisal: Vapor pressure and solubility were both measured on the same purified liquids at 0, 10, 20 and 30
       °C, and the vapor pressures were taken over liquid in contact with water, as the calculation requires. The
       vessels were sealed, shaking continued until the undissolved volume stopped changing, and the vapor in the
@@ -527,16 +535,17 @@ explanation:
       0.02 cm3 or more. The gas-water ratio comes from saturated solutions, and 25 °C lies between two measured
       temperatures.
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Hovorka 1997 (63%), Rex 1906 (20%) and Kondoh 1997
-      (8%). They agree within their uncertainties. Result: −2.00 ± 0.09 kcal/mol. Read but set aside: Moore 1995
-      (−1.87 kcal/mol, a known problem with the measurement). We rate this result moderate, because 1 of the 5 papers
-      used is rated good or better, and leaving out one paper moves the value by up to 0.01 kcal/mol.'
-    robustness: moderate
+      have not read, counts for less. The largest weights are Hovorka 1997 (42%), Wright 1992 (34%) and Rex 1906
+      (13%). They agree within their uncertainties. Result: −1.99 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. Read but set aside:
+      Moore 1995 (−1.87 kcal/mol, a known problem with the measurement). We rate this result strong, because 2 of
+      the 6 papers used are rated good or better, and no single paper moves the value by more than 0.02 kcal/mol.'
+    robustness: strong
     leave_one_out:
-    - -2.012
-    - -1.99
+    - -2.0
+    - -1.977
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -554,6 +563,7 @@ explanation:
     Seidell 1941: seidell1941solubilities
     Stull 1947: stull1947vapor
     Tse 1992: tse1992infinite
+    Wright 1992: wright1992infinite
   evidence_class: supported
 open_questions: []
 provenance:
