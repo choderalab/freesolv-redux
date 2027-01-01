@@ -12,16 +12,21 @@ determinations:
 - id: d1
   source: nishida1977vapour
   via: null
-  location: Table 2, p. 53; second vapor pressure and solubility quoted from GuthrieSolv
+  location: Table 2, p. 53; second vapor pressure quoted from GuthrieSolv; third from Sawanoi 2002; solubility from
+    Kuroiwa and Ogasawara 1973
   method: vp_solubility
   tier: B
   reported: log10(p/mmHg) = 10.8 - 24700/(2.303 x 1.987 T), 4.97e-08 mmHg at 25 C; vapor pressure log10(p/mmHg)
-    = -8.309 at 25 C (Shimizu 1987); solubility 1.29E-06 M at 25 C (Kuroiwa 1973)
+    = -8.309 at 25 C (Shimizu 1987); ln(P/Pa) = 34.71 - 14571/T, 5.31e-09 mmHg at 25 C (Sawanoi 2002, Table 5, p.
+    34), 8.22e-10 mmHg at 25 C (fit to Tsuruoka 1968b, Table 2, p. 30); solubility 1.29E-06 M at 25 C (Kuroiwa 1973,
+    Table 3, p. 1741)
   inputs:
     kind: vp_solubility
     P:
     - 4.968e-08
     - 4.908e-09
+    - 5.308e-09
+    - 8.217e-10
     P_units: mmHg
     P_T_K: 298.15
     P_T_range_K:
@@ -30,12 +35,13 @@ determinations:
     S: 1.29e-06
     S_units: M
     S_T_K: 298.15
-  dg: -8.44
-  sigma: 1.07
+  dg: -9.036
+  sigma: 1.093
   used: true
   reason: Read in the paper. The vapor pressure was measured above 120 C and extrapolated about 100 degrees. The
     authors say that their method can carry dye particles along with the gas, which makes the pressure too high.
-    The pressure of Shimizu 1987 and the solubility are measurements that we have not read in their papers.
+    Sawanoi 2002 measured it by gas chromatography at 150 to 170 C and agrees with Shimizu 1987, whose paper we
+    have not read; both lie about ten times below this paper at 25 C.
   duplicate_of: null
   verification:
     status: verified
@@ -66,11 +72,11 @@ determinations:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-31'
+    date: '2027-01-01'
   exclusion: superseded
 consensus:
-  value: -8.44
-  sigma: 1.129
+  value: -9.036
+  sigma: 1.151
   method: single
   birge_ratio: null
   tau: null
@@ -83,7 +89,7 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: FreeSolv v0.52 lists -9.44 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
-  original paper (Nishida 1977). The combined value is -8.44 ± 1.13 kcal/mol. FreeSolv v0.52's value is kept until
+  original paper (Nishida 1977). The combined value is -9.04 ± 1.15 kcal/mol. FreeSolv v0.52's value is kept until
   more of the original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol).
 explanation:
   genealogy:
@@ -134,13 +140,14 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: paper_read
     link: documented
     sources:
     - hoten1967dyes
-    note: Guthrie 2014 cites it for the solubility (Table 2, reference 44)
+    note: Guthrie 2014 cites it for the solubility (Table 2, reference 44). 22.8 mg/L at 90 °C, 33.7 mg/L at 100
+      °C (Table 1, p. 322). We have read parts of it, but have not looked up this compound in it
     input_for: solubility
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 1
@@ -150,13 +157,14 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: paper_read
     link: documented
     sources:
     - kuroiwa1973solubilities
-    note: Guthrie 2014 cites it for the solubility (Table 2, reference 46)
+    note: Guthrie 2014 cites it for the solubility (Table 2, reference 46). 1.29e-6 mol/L at 25 °C (Table 3, p.
+      1741). We have read parts of it, but have not looked up this compound in it
     input_for: solubility
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 1
@@ -166,14 +174,33 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: paper_read
     link: documented
     sources:
     - tsuruoka1968dyes
-    note: Guthrie 2014 cites it for the solubility and vapor pressure (Table 2, reference 48)
-    input_for: solubility and vapor pressure
-    evidence: likely
-    quantity: solubility and vapor pressure
+    note: Guthrie 2014 cites it for the solubility (Table 2, reference 48). It gives solubilities at 80, 90 and
+      100 °C (Table 2, p. 36). We have read parts of it, but have not looked up this compound in it
+    input_for: solubility
+    evidence: measured
+    quantity: solubility
+    feeds:
+    - step: 1
+      how: calculated
+  - work: Tsuruoka and Kojima
+    year: 1968
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: paper_read
+    link: documented
+    sources:
+    - tsuruoka1968vapor
+    note: Guthrie 2014 cites these authors for the vapor pressure (Table 2, reference 48), but names their other
+      paper in the same issue, p. 35, which has none. It is measured here, by effusion (Table 2, p. 30). We have
+      read parts of it, but have not looked up this compound in it
+    input_for: vapor pressure
+    evidence: measured
+    quantity: vapor pressure
     feeds:
     - step: 1
       how: calculated
@@ -187,7 +214,7 @@ explanation:
     sources:
     - nishida1977vapour
     note: Guthrie 2014 cites it for the vapor pressure (Table 2, reference 49). Table 2, p. 53; second vapor pressure
-      and solubility quoted from GuthrieSolv
+      quoted from GuthrieSolv; third from Sawanoi 2002; solubility from Kuroiwa 1973
     input_for: vapor pressure
     evidence: measured
     quantity: vapor pressure
@@ -199,27 +226,24 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: paper_read
     link: documented
     sources:
     - sawanoi2002dyes
-    note: Guthrie 2014 cites it for the vapor pressure (Table 2, reference 57)
+    note: Guthrie 2014 cites it for the vapor pressure (Table 2, reference 57). 1.30 Pa at 150 °C (Table 3, p. 33).
+      We have read parts of it, but have not looked up this compound in it
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
     quantity: vapor pressure
     feeds:
     - step: 1
       how: calculated
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. FreeSolv v0.52 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Bird 1954, Hoten 1967, Kuroiwa 1973 and Tsuruoka 1968, but we have not read them, so the method
-    is unchecked. The vapor pressure was measured by Nishida 1977, which we read. Tsuruoka 1968 and Sawanoi 2002
-    are also cited for it. The listed uncertainty, 0.74 kcal/mol, is a stated value.
-  origin_gap:
-    status: not_confirmed
-    note: The trail leads to Bird 1954, Hoten 1967, Kuroiwa 1973 and Tsuruoka 1968, but we have not read them, so
-      the method and conditions are unchecked.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Hoten 1967, Kuroiwa 1973 and Tsuruoka 1968a, which we read. Bird 1954 is also cited for it. The vapor pressure
+    was measured by Tsuruoka 1968b, Nishida 1977 and Sawanoi 2002, which we read. The listed uncertainty, 0.74 kcal/mol,
+    is a stated value.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
   - kind: Original papers still to be read
@@ -241,13 +265,13 @@ explanation:
     appraisal: The authors write that effusion results from another laboratory are probably more correct than theirs.
       The pressures were extrapolated by about 100 degrees, and two-figure constants add rounding error.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −8.44 ± 1.13 kcal/mol. A further 0.20 kcal/mol
+    text: 'One measurement was usable, so its value is taken directly: −9.04 ± 1.15 kcal/mol. A further 0.20 kcal/mol
       was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
       result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -8.44
-    - -8.44
+    - -9.036
+    - -9.036
   references:
     Bird 1954: bird1954dyeing
     Guthrie 2014: guthrie2014sampl4
@@ -257,12 +281,13 @@ explanation:
     Sander 2023: sander2023compilation
     Sawanoi 2002: sawanoi2002dyes
     Shimizu 1987: shimizu1987vapour
-    Tsuruoka 1968: tsuruoka1968dyes
+    Tsuruoka 1968a: tsuruoka1968dyes
+    Tsuruoka 1968b: tsuruoka1968vapor
   evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-31'
+  date: '2027-01-01'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2

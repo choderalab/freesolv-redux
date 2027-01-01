@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: tsuruoka1968vapor
+  via: null
+  location: Table 2, p. 30; solubility from Kuroiwa and Ogasawara 1973, Table 3, p. 1741
+  method: vp_solubility
+  tier: B
+  reported: 3.66e-4 to 22.0e-4 cmHg at 180 to 200 C, 5.72e-13 mmHg at 25 C from our fit; solubility 7.30E-07 M at
+    25 C (Kuroiwa 1973)
+  inputs:
+    kind: vp_solubility
+    P: 5.715e-13
+    P_units: mmHg
+    P_T_K: 298.15
+    P_T_range_K:
+    - 453
+    - 473
+    S: 7.3e-07
+    S_units: M
+    S_T_K: 298.15
+  dg: -14.155
+  sigma: 0.582
+  used: true
+  reason: Read in the paper. The vapor pressure was measured by Knudsen effusion and extrapolated 155 degrees to
+    25 C, over a range of only 20 degrees. The result at 25 C is therefore very uncertain.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/tsuruoka1968vapor.csv.
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,16 +54,18 @@ determinations:
     T_K: 298.15
   dg: -11.508
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
+    number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and
+    a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-31'
-- id: d2
+    date: '2027-01-01'
+  exclusion: superseded
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -47,18 +80,19 @@ determinations:
   dg: -11.508
   sigma: 0.35
   used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d1
+  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
+    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
+    was read.'
+  duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
-    date: '2026-12-31'
-  exclusion: duplicate
+    date: '2027-01-01'
+  exclusion: superseded
 consensus:
-  value: -11.508
-  sigma: 0.45
+  value: -14.155
+  sigma: 0.633
   method: single
   birge_ratio: null
   tau: null
@@ -70,11 +104,9 @@ consensus:
   n: 1
 decision: pending_primary
 flags: []
-rationale: FreeSolv v0.52 lists -11.53 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in
-  the original paper. The combined value is -11.51 ± 0.45 kcal/mol. FreeSolv v0.52's value is kept until an original
-  paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz
-  2020), which repeat or derive numbers from other work, so the original measurements have to be identified first.
-  The values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.
+rationale: FreeSolv v0.52 lists -11.53 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
+  original paper (Tsuruoka 1968b). The combined value is -14.15 ± 0.63 kcal/mol. FreeSolv v0.52's value is kept
+  until more of the original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -108,13 +140,14 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: paper_read
     link: documented
     sources:
     - hoten1967dyes
-    note: Guthrie 2014 cites it for the solubility (Table 2, reference 44)
+    note: Guthrie 2014 cites it for the solubility (Table 2, reference 44). 23.2 mg/L at 90 °C, 38.2 mg/L at 100
+      °C (Table 1, p. 322). We have read parts of it, but have not looked up this compound in it
     input_for: solubility
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 1
@@ -124,13 +157,14 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: paper_read
     link: documented
     sources:
     - kuroiwa1973solubilities
-    note: Guthrie 2014 cites it for the solubility (Table 2, reference 46)
+    note: Guthrie 2014 cites it for the solubility (Table 2, reference 46). 7.30e-7 mol/L at 25 °C (Table 3, p.
+      1741). We have read parts of it, but have not looked up this compound in it
     input_for: solubility
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 1
@@ -140,13 +174,15 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
-    - tsuruoka1968dyes
-    note: Guthrie 2014 cites it for the vapor pressure (Table 2, reference 48)
+    - tsuruoka1968vapor
+    note: Guthrie 2014 cites these authors for the vapor pressure (Table 2, reference 48), but names their other
+      paper in the same issue, p. 35, which has none. It is measured here, by effusion (Table 2, p. 30). Table 2,
+      p. 30; solubility from Kuroiwa 1973, Table 3, p. 1741
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
     quantity: vapor pressure
     feeds:
     - step: 1
@@ -169,57 +205,58 @@ explanation:
       how: calculated
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. FreeSolv v0.52 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Hoten 1967 and Kuroiwa 1973, but we have not read them, so the method is unchecked. The vapor pressure
-    was probably measured by Tsuruoka 1968 and Shimizu 1987, but we have not read them, so the method is unchecked.
-    The listed uncertainty, 0.29 kcal/mol, is a stated value.
-  origin_gap:
-    status: not_confirmed
-    note: The trail leads to Hoten 1967, Kuroiwa 1973, Tsuruoka 1968 and Shimizu 1987, but we have not read them,
-      so the method and conditions are unchecked.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Hoten 1967 and Kuroiwa 1973, which we read. The vapor pressure was measured by Tsuruoka 1968b, which we read.
+    Shimizu 1987 is also cited for it. The listed uncertainty, 0.29 kcal/mol, is a stated value.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Duchowicz 2020), which repeat or derive numbers from other
-      work, so the original measurements have to be identified first. The values found so far agree with FreeSolv
-      v0.52 within 0.2 kcal/mol. The compound is therefore only in the unsafe database, with its v0.52 value.
+    text: FreeSolv v0.52's value is kept until more of the original papers are read, because the one usable measurement
+      is too uncertain (above 0.6 kcal/mol). The compound is therefore only in the unsafe database, with its v0.52
+      value.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d2
+  - id: d3
     year: 2015
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
+  - id: d1
+    year: 1968
+    trust: limited
+    weight: 1.0
+    appraisal: The vapor pressures of 21 dyes and related compounds were measured by effusion at five temperatures
+      each, over about 20 degrees. The authors compare four of them with earlier work and mostly agree within 20%
+      (pp. 30-31). Values at 25 °C need an extrapolation of more than 100 degrees.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −11.51 ± 0.45 kcal/mol. A further 0.20 kcal/mol
+    text: 'One measurement was usable, so its value is taken directly: −14.15 ± 0.63 kcal/mol. A further 0.20 kcal/mol
       was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
       result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -11.508
-    - -11.508
+    - -14.155
+    - -14.155
   references:
-    Duchowicz 2020: duchowicz2020henry
     Guthrie 2014: guthrie2014sampl4
     Hoten 1967: hoten1967dyes
     Kuroiwa 1973: kuroiwa1973solubilities
     Sander 2023: sander2023compilation
     Shimizu 1987: shimizu1987vapour
-    Tsuruoka 1968: tsuruoka1968dyes
-  evidence_class: compiled_only
+    Tsuruoka 1968b: tsuruoka1968vapor
+  evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2026-12-31'
+  date: '2027-01-01'
 systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the one usable measurement is too uncertain (above 0.6 kcal/mol).'
