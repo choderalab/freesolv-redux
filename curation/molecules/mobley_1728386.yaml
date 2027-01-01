@@ -31,14 +31,14 @@ determinations:
   dg: -10.703
   sigma: 0.359
   used: true
-  reason: Data table read as published by NIST (ThermoML); the paper itself was not read. The vapor pressure of
-    the solid was measured by effusion and with a pressure gauge. The solubility is a measurement that we have not
-    read in its paper.
+  reason: Data table as published by NIST (ThermoML); the paper was also read. The vapor pressure of the solid was
+    measured by effusion and with a pressure gauge. The solubility is a measurement that we have not read in its
+    paper.
   duplicate_of: null
   verification:
     status: verified
-    level: transcription
-    by: scripted read of the NIST file
+    level: primary
+    by: scripted read of the NIST file, then compared with the tables in the paper
     date: '2026-12-31'
     note: See extractions/thermoml2020.csv.
 - id: d2
@@ -68,12 +68,13 @@ determinations:
   exclusion: superseded
 consensus:
   value: -10.703
-  sigma: 0.457
+  sigma: 0.447
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - B
@@ -81,7 +82,7 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists -11.00 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
-  original paper (Almeida 2010). The combined value is -10.70 ± 0.46 kcal/mol.
+  original paper (Almeida 2010). The combined value is -10.70 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -142,16 +143,16 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −10.70 ± 0.46 kcal/mol, is 0.30 kcal/mol from FreeSolv v0.52''s value, so the
+    text: 'The combined evidence, −10.70 ± 0.45 kcal/mol, is 0.30 kcal/mol from FreeSolv v0.52''s value, so the
       value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of
       the combined value.'
   measurements:
   - id: d1
     year: 2010
-    trust: not assessed
+    trust: limited
     weight: 1.0
-    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
-      The paper itself was not read, so the method was not judged.
+    appraisal: A careful measurement by two methods. For benzamide the value at 25 °C is an extrapolation from 51
+      °C and above. The free energy also depends on a solubility from another paper.
   - id: d2
     year: 1995
     trust: not assessed
@@ -159,9 +160,10 @@ explanation:
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −10.70 ± 0.46 kcal/mol. A further 0.20 kcal/mol
-      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
-      result provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −10.70 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 kcal/mol was added for an error shared by the
+      measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests
+      on a single paper.'
     robustness: provisional
     leave_one_out:
     - -10.703

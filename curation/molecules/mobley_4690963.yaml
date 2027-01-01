@@ -10,6 +10,39 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: stephenson1993glycol
+  via: null
+  location: Table IX, p. 135; vapor pressure from Stull 1947
+  method: vp_solubility
+  tier: B
+  reported: solubility 22.1% by mass at 20.0 C and 18.2% at 30.0 C, interpolated to 20.2% at 25 C; vapor pressure
+    4361 Pa at 25 C (Stull 1947, fit by NIST)
+  inputs:
+    kind: vp_solubility
+    P: 4361
+    P_units: Pa
+    P_T_K: 298.15
+    S: 202.0
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 118.17
+    high_solubility_ok: true
+    compiler_rel_sigma: 0.5
+  dg: -4.076
+  sigma: 0.35
+  used: false
+  reason: Not used. The saturated solution is about 20% organic by mass, far from dilute, so it does not give the
+    free energy at infinite dilution. The grams per liter assume a density of 1 kg/L. The solubility is more than
+    twice the 0.71 M (about 84 g/L) that Hine 1975 used for the value FreeSolv v0.52 lists.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: one reading (AI agent); second reading pending
+    date: '2026-12-28'
+    note: See extractions/stephenson1993glycol.csv.
+  exclusion: physical
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -32,7 +65,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
-- id: d2
+- id: d3
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -49,14 +82,14 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d1
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: duplicate
-- id: d3
+- id: d4
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -73,7 +106,7 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
     number to one in it. Same number as another entry, so taken to be the same data.
-  duplicate_of: d1
+  duplicate_of: d2
   verification:
     status: verified
     level: compilation
@@ -254,19 +287,25 @@ explanation:
       work, so the original measurements have to be identified first. The values found so far agree with FreeSolv
       v0.52 within 0.2 kcal/mol.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
     weight: 1.0
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d2
+  - id: d3
     year: 2015
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d1
+    year: 1993
+    trust: limited
+    weight: null
+    appraisal: Useful solubilities over a wide temperature range. For the very soluble compounds they describe concentrated
+      solutions, not the dilute ones that a hydration free energy refers to.
+  - id: d4
     year: 1975
     trust: not assessed
     weight: null
@@ -274,8 +313,9 @@ explanation:
       to one in the paper, so the method behind it is unchecked.
   synthesis:
     text: 'One measurement was usable, so its value is taken directly: −3.54 ± 0.45 kcal/mol. A further 0.20 kcal/mol
-      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
-      result provisional, because it rests on a single paper.'
+      was added for an error shared by the measurements (shared vapor pressures and solubilities). Read but set
+      aside: Stephenson 1993b (−4.08 kcal/mol, a known problem with the measurement). We rate this result provisional,
+      because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
     - -3.545
@@ -290,6 +330,7 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Seidell 1941: seidell1941solubilities
+    Stephenson 1993b: stephenson1993glycol
     Stull 1947: stull1947vapor
   origin_class: not_obtainable
   evidence_class: source_not_obtained
