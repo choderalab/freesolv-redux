@@ -213,13 +213,14 @@ explanation:
     - hansch1968linear
     note: Hine 1975 cites it for the solubility in water. It is a table of solubilities collected from other works,
       and this compound is not in it, so the citation seems to be an error
+    dead_end: The cited paper does not list this compound
     input_for: solubility
     evidence: compiled
     quantity: solubility
     feeds:
     - step: 5
       how: calculated
-    trail_end: to_check
+    trail_end: cold
   - work: Jordan
     year: 1954
     kind: inputs
@@ -261,44 +262,53 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: paper_read
+    basis: read
     link: documented
     sources:
     - seidell1941solubilities
     note: Deno 1960 says that the solubilities in Table II are mainly from this handbook. They do not give a source
-      for each compound. We have read parts of it, but have not looked up this compound in it
+      for each compound. Seidell 1941 lists it on p. 437
     input_for: solubility in Deno 1960
     evidence: compiled
     quantity: solubility
     feeds:
     - step: 6
       how: copied
-    trail_end: to_check
+  - work: Bancroft
+    year: 1895
+    kind: inputs
+    printed: ''
+    dg: null
+    basis: cited
+    link: documented
+    sources:
+    - bancroft1895ternary
+    note: Seidell 1941, p. 437, names it as a source of the solubility
+    input_for: solubility in Seidell 1941
+    evidence: likely
+    quantity: solubility
+    feeds:
+    - step: 10
+      how: copied
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. For the solubility, the cited
-    works are Deno 1960, Hansch 1968 and Seidell 1941. They collect data from other works, so the original measurement
-    has not been identified. For the vapor pressure, the cited works are Jordan 1954 and Stull 1947. They collect
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
+    measured by Bancroft 1895, but we have not read it, so the method is unchecked. Deno 1960, Hansch 1968 and Seidell
+    1941 are also cited for it. For the vapor pressure, the cited works are Jordan 1954 and Stull 1947. They collect
     data from other works, so the original measurement has not been identified. Jordan 1954 could not be obtained.
     The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
-    note: 'Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we
-      looked for Jordan 1954 and could not get it. Not checked yet: we read Hansch 1968 and Seidell 1941, but still
-      have to look for the measurement behind the number there.'
+    note: 'Cold trail: we read Hansch 1968 and Stull 1947, and no published measurement is named there. Not obtainable
+      so far: we looked for Jordan 1954 and could not get it.'
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
-  - kind: Source known but not obtained
-    confidence: shown
-    text: The trail leads to Jordan 1954, which we looked for and could not obtain. That says nothing against the
-      value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value.
-      The record will be reopened if the paper turns up.
   - kind: Original papers still to be read
     confidence: shown
     text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
       handbooks, databases or papers quoting others (Duchowicz 2020), which repeat or derive numbers from other
       work, so the original measurements have to be identified first. The values found so far agree with FreeSolv
-      v0.52 within 0.2 kcal/mol.
+      v0.52 within 0.2 kcal/mol. The compound is therefore only in the unsafe database, with its v0.52 value.
   measurements:
   - id: d1
     year: 2020
@@ -330,6 +340,7 @@ explanation:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
+    Bancroft 1895: bancroft1895ternary
     Deno 1960: deno1960activity
     Duchowicz 2020: duchowicz2020henry
     Hansch 1968: hansch1968linear
@@ -339,8 +350,7 @@ explanation:
     Sander 2023: sander2023compilation
     Seidell 1941: seidell1941solubilities
     Stull 1947: stull1947vapor
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+  evidence_class: compiled_only
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
