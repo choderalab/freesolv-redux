@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreeSolv redux: An agentically assisted re-curation of FreeSolv primary literature</title>
+<meta name="description" content="Progress and evidence of the audit of the experimental hydration free energies in FreeSolv v0.52."><style>:root{color-scheme:light;--color-fg:#1a1a19;--color-fg-muted:#5f5e5a;--color-bg:#faf9f5;--color-panel:#fff;--color-border-line:#dddbd3;--color-ok:#2a8a4a;--color-bad:#c0392b;--cds-chart-grid:#ebe9e2;--cds-chart-axis:#bbb;--cds-radius:10px;--cds-pad-lg:20px;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif}
+body{margin:0;padding:24px 16px;background:var(--color-bg);font-family:var(--font-anthropic-sans)}.fa{margin:0 auto}#loading{max-width:1180px;margin:0 auto 16px;color:var(--color-fg-muted)}</style></head>
+<body><p id="loading">Loading the data (about 10 MB) …</p><noscript>This page needs JavaScript to show the data.</noscript>
+<style>
+.fa{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:28px;max-width:1180px}
+.fa h1{font:400 34px/1.1 var(--font-anthropic-serif);margin:0 0 8px}
+.fa h2{font-size:20px;line-height:1.25;margin:0 0 4px}
+.fa p{margin:0;max-width:70ch;line-height:1.5}.fa .sub{color:var(--color-fg-muted);margin-bottom:12px}
+.fa .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.fa .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.fa .bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:14px 0 10px;background:var(--cds-chart-grid)}
+.fa .keys{display:flex;flex-wrap:wrap;gap:8px 22px}.fa .keys span{display:inline-flex;align-items:center;gap:7px}.fa .keys i{width:12px;height:12px;border-radius:3px;flex:none}
+.fa .scroll{overflow:auto;max-height:460px}.fa table{border-collapse:collapse;width:100%;font-size:14px}
+.fa th{text-align:left;position:sticky;top:0;background:var(--color-panel);font-weight:600}
+.fa th,.fa td{padding:7px 12px 7px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.fa .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fa .long td:last-child{min-width:260px}.fa .long td:first-child{min-width:200px}
+.fa .hb{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr) 60px;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.fa .hb div{position:relative;height:16px;background:linear-gradient(var(--cds-chart-axis),var(--cds-chart-axis)) center/1px 100% no-repeat}
+.fa .hb b{position:absolute;top:2px;height:12px;border-radius:2px}
+.fa .box{min-height:120px}.fa select{max-width:100%}
+.fa .mol{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:12px 28px;align-items:center;margin:14px 0 18px}
+@media(max-width:640px){.fa .mol{grid-template-columns:1fr}}
+.fa .pic svg{width:100%;max-width:260px;height:auto;display:block}
+.fa .why{max-width:78ch}.fa .why h4{font-size:15px;font-weight:600;margin:12px 0 2px}.fa .why p{margin:0;font-size:15px;line-height:1.5}.fa .why .cause{padding:8px 12px;background:var(--cds-chart-grid);border-radius:6px}.fa .nums{display:flex;flex-wrap:wrap;gap:12px 32px;margin-bottom:12px}.fa .nums div{display:grid;gap:2px}
+.fa .nums span{font-size:14px;color:var(--color-fg-muted)}.fa .nums b{font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.fa .plot svg{display:block;width:100%;height:auto;font-size:14px;font-family:inherit}.fa .plot text{fill:var(--color-fg)}
+.fa .plot .q{fill:var(--color-fg-muted)}.fa .plot .hit{fill:transparent}.fa .plot g.row{cursor:pointer;outline:none}
+.fa .plot g.row:hover .hit,.fa .plot g.row.on .hit{fill:var(--cds-chart-grid)}.fa .plot g.row:focus-visible .hit{stroke:var(--color-fg);stroke-width:2}
+.fa .det{border-top:1px solid var(--color-border-line);margin-top:14px;padding-top:14px;display:grid;gap:8px;font-size:15px}
+.fa .det p{max-width:80ch;overflow-wrap:anywhere}.fa .det a,.fa .det strong{overflow-wrap:anywhere}
+.fa .key2{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin:10px 0 0}.fa .key2 span{display:inline-flex;align-items:center;gap:7px}.fa .key2 svg{width:20px;height:14px;flex:none}
+.fa .tools{display:flex;flex-wrap:wrap;gap:10px 14px;margin:14px 0}.fa .tools input{min-width:220px;font:inherit;font-size:14px;padding:6px 10px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:6px}
+.fa .r,.fa .axis{box-sizing:border-box;display:grid;grid-template-columns:minmax(150px,270px) minmax(0,1fr) 112px 112px 122px 96px 18px;gap:0 14px;align-items:center;width:100%}
+.fa .r{font:inherit;font-size:14px;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--color-border-line);padding:3px 4px;cursor:pointer}
+.fa .r:hover,.fa .r[aria-expanded=true]{background:var(--cds-chart-grid)}.fa .r:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
+.fa .r .nm{display:grid;line-height:1.25;min-width:0}.fa .r .nm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fa .r .nm small{font-size:13px;color:var(--color-fg-muted)}
+.fa .r svg,.fa .axis svg{display:block;width:100%;height:34px}.fa .axis{font-size:13px;color:var(--color-fg-muted);padding:0 4px;position:sticky;top:0;background:var(--color-panel);border-bottom:1px solid var(--color-border-line);z-index:1}
+.fa .axis text{fill:var(--color-fg-muted);font-size:13px}.fa .axis .n,.fa .r .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.fa .r .chg{font-weight:600}.fa .axis{align-items:end}.fa .axis svg .un2{font-size:11px;opacity:.8}.fa .axis .un1{display:block;font-size:11px;font-weight:400;opacity:.8;white-space:nowrap}.fa .ch2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.fa .axis .ch2 .top{grid-column:1/-1;text-align:center;border-bottom:1px solid var(--color-border-line);padding-bottom:1px;margin-bottom:1px}
+.fa .open{padding:6px 4px 26px;border-bottom:1px solid var(--color-border-line)}.fa .more{margin-top:14px}
+@media(max-width:700px){.fa .r,.fa .axis{grid-template-columns:minmax(0,1fr) 116px 16px;padding-block:6px}.fa .r .fs,.fa .r .ev,.fa .axis .fs,.fa .axis .ev,.fa .r .ca,.fa .axis .ca{display:none}.fa .r .strip,.fa .axis .strip{grid-row:2;grid-column:1/-1}}
+.fa .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;margin:14px 0}.fa .par h3{font-size:16px;margin:0 0 6px}.fa .par svg{display:block;width:100%;height:auto;font-size:13px}.fa .par text{fill:var(--color-fg-muted)}
+.fa .r .un{color:var(--color-fg-muted);font-weight:400}
+.fa .listbox{border-bottom:1px solid var(--color-border-line)}
+.fa #sought td{vertical-align:top}.fa #sought .scroll{max-height:none}.fa #sought td:nth-child(3){overflow-wrap:anywhere;min-width:170px}.fa #sought td:nth-child(2){min-width:260px}
+.fa .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+.fa .open h4{font-size:17px;font-weight:600;margin:0 0 4px}.fa .open section{border-top:1px solid var(--color-border-line);padding-top:16px;margin-top:20px}
+.fa .open section>p{max-width:80ch;font-size:15px}
+.fa .verdict{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 14px;background:var(--cds-chart-grid);border-radius:6px;font-size:15px}
+.fa .chip{display:inline-block;border:1px solid var(--color-border-line);border-radius:99px;padding:1px 9px;font-size:13px;line-height:1.5;white-space:nowrap;background:var(--color-panel)}
+.fa .chain{list-style:none;padding:0;margin:14px 0 0}.fa .chain li{display:grid;grid-template-columns:176px 62px minmax(0,1fr);gap:0 16px}
+.fa .chain .bx{border:1.5px solid var(--color-fg-muted);border-radius:7px;padding:7px 10px;font-size:14px;line-height:1.4;background:var(--color-panel);display:flex;flex-direction:column}.fa .chain .bx>*{font-weight:600}.fa .chain .bx small{font-weight:400;font-size:13px;color:var(--color-fg-muted)}
+.fa .chain .un .bx{border-style:dashed}.fa .chain .fs .bx,.fa .chain .none .bx{border-color:var(--color-bad);border-width:2px}.fa .chain .none .bx{border-style:dashed}.fa .chain .root .bx{border-color:var(--color-ok);border-width:2px}
+.fa .chain .br{grid-column:1/-1;margin:14px 0 6px 24px;font-size:14px;font-weight:600}.fa .chain .sib{margin:0 0 8px 24px}
+.fa .chain .v{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;padding-top:6px}.fa .chain .v.dif{color:var(--color-bad)}.fa .chain .tx{padding-top:7px;font-size:15px;line-height:1.45;max-width:84ch}.fa .chain .tx p{margin:0}.fa .chain cite{display:block;font-style:normal;font-size:13px;color:var(--color-fg-muted);margin-top:3px;overflow-wrap:anywhere}
+.fa .chain .cn{grid-column:1/-1;position:relative;height:27px;margin-left:88px;font-size:13px;color:var(--color-fg-muted);padding:3px 0 0 14px}.fa .chain .cn::before{content:"";position:absolute;left:0;top:0;bottom:7px;border-left:2px solid var(--color-fg-muted)}.fa .chain .cn::after{content:"";position:absolute;left:-4px;bottom:0;border:5px solid transparent;border-top:7px solid var(--color-fg-muted);border-bottom:0}.fa .chain .cn.maybe::before{border-left-style:dashed}
+.fa .chain .dead .bx{background:var(--cds-chart-grid);border-color:var(--color-fg-muted)}.fa .chain .bx .de{font-weight:600;color:var(--color-fg);margin-top:3px}.fa .nolink{border-bottom:1px dotted;cursor:help}
+.fa .open sup{font-size:.75em;line-height:0}
+.fa .pts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:12px}.fa .pts li{border-left:3px solid var(--color-bad);padding-left:13px;max-width:82ch;font-size:15px;line-height:1.5}.fa .pts li.ok{border-color:var(--color-ok)}.fa .pts b{margin-right:8px}
+.fa .led{margin-top:12px}.fa .lr{display:grid;grid-template-columns:46px minmax(120px,1fr) var(--sw) 104px 104px 78px;gap:4px 14px;align-items:center;font-size:14px;padding-top:10px}
+.fa .lr.hd{color:var(--color-fg-muted);font-size:13px;padding:0}.fa .lr svg{display:block;width:100%;height:auto}.fa .lr .y{font-weight:600;font-variant-numeric:tabular-nums}.fa .lr .p{overflow-wrap:anywhere;line-height:1.35}
+.fa .ent{border-bottom:1px solid var(--color-border-line);padding-bottom:10px}.fa .ent .ap{margin:4px 0 0 60px;max-width:84ch;font-size:14px;line-height:1.5}.fa .ent details{margin:4px 0 0 60px;font-size:14px;max-width:84ch}.fa .open summary{cursor:pointer;color:var(--color-fg-muted)}.fa .ent details p{margin:4px 0;overflow-wrap:anywhere}
+.fa .tr{display:grid;gap:3px;font-size:13px}.fa .tr i{display:flex;gap:3px}.fa .tr u{width:16px;height:6px;border-radius:2px;background:var(--cds-chart-grid);text-decoration:none}.fa .tr u.on{background:var(--color-fg)}
+.fa .wt{font-size:13px;font-variant-numeric:tabular-nums;display:grid;gap:3px}.fa .wt i{height:6px;border-radius:2px;background:var(--color-fg-muted);min-width:2px}
+.fa .left{margin-top:12px;font-size:15px}
+.fa .syn{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,330px);gap:14px 30px;align-items:start}.fa .syn p{font-size:15px;line-height:1.55;max-width:78ch}.fa .syn .big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.fa .syn dl{margin:0;display:grid;gap:8px;font-size:14px}.fa .syn dt{color:var(--color-fg-muted)}.fa .syn dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.fa .syn{grid-template-columns:1fr}.fa .chain li{grid-template-columns:minmax(0,1fr) 62px}.fa .chain .tx{grid-column:1/-1}
+.fa .lr{grid-template-columns:112px 1fr 78px}.fa .lr .p{grid-column:2/-1}.fa .lr .n{text-align:left}.fa .lr .st{grid-column:1/-1}.fa .lr.hd>:not(.st){display:none}.fa .ent .ap,.fa .ent details{margin-left:0}}
+
+:root{--rv-yellow:#e9b93c;--rv-yellow-soft:transparent;--rv-ready:#fff5d9;--rv-orange:#c44601;--rv-lc:#75599f;--rv-lcbg:#f5f1fa;--rv-ink:#33270a;--st0:#FF5500;--st1:#FF9A3D;--st2:#FFD39B;--st3:#F0EEEA;--st4:#B4D6EC;--st5:#5FA5D6;--st6:#1D5FA6}
+
+.fa .r .nm small.pill{justify-self:start;max-width:100%;box-sizing:border-box;margin-top:2px;padding:1px 9px;border-radius:99px;font-size:12px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--st3);color:#1c2733;border:1px solid rgba(60,80,100,.28)}.fa .r .nm small.p6{color:#fff}
+.fa .r .nm small.miss{color:var(--rv-orange);font-weight:600}
+.fa .chain .un .bx{border:4px solid var(--rv-orange)}.fa .chain .un .bx small{color:var(--rv-orange);font-weight:700}
+.fa .chain .un.lc .bx{border:4px solid var(--rv-lc);background:var(--rv-lcbg)}.fa .chain .un.lc .bx small{color:var(--rv-lc)}
+.fa .ent.un{border:4px solid var(--rv-orange);border-radius:8px;padding:4px 10px 10px;margin:10px 0}.fa .nr{display:inline-block;margin-top:2px;color:var(--rv-orange);font-weight:700;font-size:13px}
+.fa .nr.no{color:var(--rv-lc)}.fa .nr.check,.fa .nr.comp{color:var(--color-fg-muted);font-weight:600}.fa .ent.un.no{border-color:var(--rv-lc)}.fa .ent.un.check,.fa .ent.un.comp{border:1.5px dashed var(--color-fg-muted)}.fa .chain .un.ck .bx{border:1.5px dashed var(--color-fg-muted)}.fa .chain .un.ck .bx small{color:var(--color-fg-muted)}
+.fa .gap{border:4px solid var(--rv-orange);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:15px}.fa .gap b{color:var(--rv-orange)}.fa .gap ul{margin:6px 0 0;padding-left:20px}
+.fa .rdy{background:var(--color-panel);border:1px solid var(--color-border-line);border-left:6px solid var(--st0);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:15px}
+.fa .pic .cp{display:block;text-align:center;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;cursor:text;margin-top:4px}.fa .pic .cp.id{font-weight:400;font-size:13px;color:var(--color-fg-muted)}
+.fa #sought tr.p1 td:first-child{border-left:6px solid var(--rv-orange)}.fa #sought td.pr{font-weight:700}
+#papers .scroll,#sought .scroll{max-height:none;overflow-y:visible}
+#papers p.sub,#ill p.sub,#papers .trk{columns:auto;max-width:105ch}.iln{columns:auto;max-width:none}
+.illbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.illbar button[aria-pressed=true]{font-weight:700;border-color:var(--color-fg)}.illbar textarea,.ilh textarea{flex-basis:100%;width:100%;font:13px/1.4 ui-monospace,monospace}.ilc{border:1px solid var(--color-border-line);border-radius:8px;padding:12px 16px;margin:10px 0}.ilh{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ilh button{margin-left:auto}.ilc dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:3px 14px;margin:8px 0;font-size:15px}.ilc dt{color:var(--color-fg-muted)}.ilc dd{margin:0;overflow-wrap:anywhere;user-select:text}.iln{margin:6px 0 0;font-size:14px;color:var(--color-fg-muted)}
+.pt th{vertical-align:bottom}.pt th button{all:unset;cursor:pointer;font-weight:600;white-space:nowrap}.pt th button:hover{text-decoration:underline}.pt th button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}.pt th button::after{content:" \2195";opacity:.45}.pt th[aria-sort=ascending] button::after{content:" \2191";opacity:1}.pt th[aria-sort=descending] button::after{content:" \2193";opacity:1}.pt th small,.pt td small{display:block;font-weight:400;font-size:12.5px;color:var(--color-fg-muted)}
+.pt td{vertical-align:top}.pt td:first-child{width:38%}.pt td:last-child{width:36%}.pt td:nth-child(5){min-width:128px}.pt cite{display:block;font-style:normal;font-size:13px;line-height:1.4;color:var(--color-fg-muted);overflow-wrap:anywhere}.pt td p{margin:3px 0 0;font-size:14px;line-height:1.4}.pt .tr{white-space:nowrap}@media(max-width:800px){.pt{min-width:860px}}.trk{margin:0 0 14px;max-width:90ch}.trk summary{cursor:pointer;font-weight:600}.trk ul{margin:6px 0;padding-left:20px}.trk p{margin:8px 0}
+.fa{max-width:1840px;margin-inline:auto}
+@media(min-width:1000px){.fa header>p{max-width:none}.fa .card>.sub{max-width:none;columns:2 52ch;column-gap:48px}.fa .card>.sub:has(>button){columns:auto}}
+@media(min-width:1250px){.fa header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 48px;align-items:start}.fa header>:not(p){grid-column:1/-1}}
+@media(min-width:1400px){.fa .open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;align-items:start}.fa .open>.mol{grid-column:1/-1}.fa .open>div>section:first-child{margin-top:4px}.fa .open .syn{grid-template-columns:minmax(0,1fr) minmax(200px,260px)}
+.fa .r,.fa .axis{grid-template-columns:minmax(250px,330px) minmax(0,1fr) 130px 130px 140px 104px 18px;gap:0 20px}}
+
+:root{--r-bad:#D00020;--r-new:#FF5500;--r-meas:#1F5FBF;--r-sol:#56B4E9;--r-vp:#E0A800;--r-comp:#008B7A;--r-est:#8E2A7A;--r-coll:#a9afb5;--r-copy:#6d747b}
+
+.fa .tl{overflow-x:auto;margin-top:12px}.fa .tl svg{display:block}.fa .tl text{font-size:13px;fill:var(--color-fg)}.fa .tl .hl{paint-order:stroke;stroke:var(--color-panel);stroke-width:4px;stroke-linejoin:round}.fa .tl .mu{fill:var(--color-fg-muted)}.fa .tl .un{fill:var(--rv-orange)}.fa .tl .lc{fill:var(--rv-lc)}.fa .tl [data-n]{cursor:pointer}.fa .sz>*{vector-effect:non-scaling-stroke}.fa .sz.fl>*{stroke-width:0!important}
+.fa .tkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px}.fa .tkey span{display:inline-flex;align-items:center;gap:6px}.fa .tkey svg{width:20px;height:20px;flex:none}
+.fa .tt{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}.fa .tt th,.fa .tt td{text-align:left;vertical-align:top;padding:8px 12px 8px 6px;border-bottom:1px solid var(--color-border-line);line-height:1.4}.fa .tt th{color:var(--color-fg-muted);font-weight:600}.fa .tt th[colspan]{color:var(--color-fg);font-size:15px;padding-top:18px}
+.fa .tt td:first-child{min-width:112px;font-weight:600}.fa .tt td.n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}.fa .tt th.n{text-align:right}.fa .tt td.dif{color:var(--color-bad)}.fa .tt .rl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.fa .tt .rl svg{width:20px;height:20px;flex:none}.fa .tt td p{margin:0 0 3px;max-width:84ch}
+.fa .tt cite{display:block;font-style:normal;font-size:13px;color:var(--color-fg-muted);overflow-wrap:anywhere;max-width:100ch}.fa .tt .st{font-weight:600}.fa .tt .st.pb{color:var(--r-bad)}.fa .tt .st.un{color:var(--rv-orange)}.fa .tt .st.lc{color:var(--rv-lc)}.fa .tt tr.on td{background:var(--cds-chart-grid)}
+@media(max-width:700px){.fa .tt{min-width:640px}}.fa .open .scroll{max-height:none;overflow-y:visible}
+@media(min-width:1400px){.fa .open>.whyb{display:contents}.fa .open>.whyb>*{grid-column:1/-1}.fa .open>.whyb>section:nth-of-type(2){grid-column:1}}
+.fa .src,.fa .stamp{grid-column:1/-1}.fa .stamp{font-size:14px;color:var(--color-fg-muted);margin:0 0 18px}
+.fa .src{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 18px;font-size:15px}
+.fa .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 20px}.fa .tiles div{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:12px 16px}.fa .tiles b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.fa .tiles span.l{font-size:14px;color:var(--color-fg-muted);line-height:1.35}
+.fa .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 36px;margin:0 0 22px}.fa .intro h2{font-size:16px;margin:0 0 6px}.fa .intro p,.fa .intro li{font-size:15px;line-height:1.5;margin:0 0 6px;max-width:68ch}.fa .intro ul{margin:0;padding-left:18px}.fa .intro .o{color:var(--rv-orange);font-weight:600}.fa .intro .v{color:var(--rv-lc);font-weight:600}.fa .barh{font-size:16px;margin:0 0 8px}
+</style>
+<div class="fa">
+<header>
+<h1>FreeSolv redux: An agentically assisted re-curation of FreeSolv primary literature</h1>
+<p class="auth" style="margin:8px 0 14px"><b>John D. Chodera</b>, Computational and Systems Biology Program, Sloan Kettering Institute, Memorial Sloan Kettering Cancer Center. For correspondence: <a href="mailto:john.chodera@choderalab.org">john.chodera@choderalab.org</a><br>This curation was driven primarily by Anthropic Claude Opus 5.6, with manual retrieval of primary literature.</p>
+<p class="src"><span><b>Original FreeSolv:</b> <a href="https://github.com/MobleyLab/FreeSolv" target="_blank" rel="noopener">GitHub repository</a></span><span><b>Papers:</b> <a href="https://doi.org/10.1007/s10822-014-9747-x" target="_blank" rel="noopener">Mobley and Guthrie 2014</a> and <a href="https://doi.org/10.1021/acs.jced.7b00104" target="_blank" rel="noopener">Duarte Ramos Matos et al. 2017</a></span></p>
+<p class="stamp"><b>Last updated:</b> <time datetime="2027-01-01T01:14:11Z">1 January 2027, 01:14 UTC</time> &nbsp;·&nbsp; <b>Commit:</b> <a href="https://github.com/choderalab/freesolv-redux/commit/921490a783865e802abe9522070c2a4952ea3bc3" target="_blank" rel="noopener"><code title="921490a783865e802abe9522070c2a4952ea3bc3">921490a7</code></a> in choderalab/freesolv-redux</p>
+<div class="tiles"><div><b data-draw="ntot" data-source="progress" data-row="0" data-field="total">—</b><span class="l">molecules in FreeSolv v0.52</span></div><div><b id="nredux">—</b><span class="l">in FreeSolv redux: a measurement was read</span></div><div><b data-draw="ndraft" data-source="progress" data-row="0" data-field="draft">—</b><span class="l">of those have a new proposed value</span></div><div><b id="nunsafe">—</b><span class="l">only in the unsafe set: not verified</span></div></div>
+<div class="intro">
+<section><h2>Two sets of files</h2><ul><li><b>FreeSolv redux</b> (<code>database.*</code>) holds only molecules whose value rests on a measurement we have read.</li><li><b>FreeSolv unsafe</b> (<code>database_unsafe.*</code>) holds all molecules. Those not in redux keep their v0.52 value and are marked as unverified.</li></ul><p>Unsafe does not mean that a value is wrong, only that we could not check it.</p></section>
+<section><h2>How values are decided</h2><ul><li>Values follow from written rules, applied to every molecule alike.</li><li>If a value looks wrong, tell us. We fix the rule for all molecules, not the single value.</li></ul></section>
+<section><h2>Colors of paper names</h2><ul><li><span class="o">Orange:</span> a paper we have not retrieved yet. An hourglass marks it in the diagrams.</li><li><span class="v">Purple:</span> a source we tried to get and could not. That step has low confidence.</li></ul></section>
+<section><h2>Status of the files</h2><p>Settled results are in our own copy of the FreeSolv files (<a href="https://github.com/choderalab/freesolv-redux" target="_blank" rel="noopener">choderalab/freesolv-redux</a> on GitHub). The published FreeSolv v0.52 has not been changed.</p></section>
+</div>
+<h2 class="barh">Molecules by class</h2>
+<p class="sub">The same colors mark the label under each molecule's name. The brightest orange and the two darkest blues are in redux. The shades between are only in the unsafe set, for the reason given.</p>
+<div class="bar" data-draw="bar" data-source="stages" role="img" aria-label="Molecules by audit stage"></div>
+<div class="keys" data-draw="keys"></div>
+<nav class="jump" aria-label="Sections"><button type="button" class="dash-btn" data-to="evidence">Molecules</button><button type="button" class="dash-btn" data-to="parity">Calculated against experiment</button><button type="button" class="dash-btn" data-to="papers">Papers obtained</button><button type="button" class="dash-btn" data-to="ill">Library requests</button><button type="button" class="dash-btn" data-to="sought">Papers still sought</button></nav></header>
+
+<section class="card" id="evidence">
+<h2>Evidence by molecule</h2>
+<p class="sub">Each row shows how far the experimental evidence lies from the FreeSolv v0.52 value, in kcal/mol. Select a row to open the measurements behind it. A new value is proposed only when the papers read so far support it. For other molecules in FreeSolv redux the value is kept, and the Change columns say so. A dash there means that the molecule is only in the unsafe set, with its v0.52 value. ΔG is the change in the value and s.e. the change in its standard error; most of FreeSolv v0.52's current uncertainties of 0.60 kcal/mol are placeholders, not measured. Rows still waiting for papers show unconfirmed evidence in gray with a dashed line: much of it is copied from compilations and some of it is wrong, so a large difference there is a reason to check, not a correction. Where the measurements disagree badly, their range is shown instead of a combined value. Proposed changes are listed first, largest first. Shaded bands and ± show FreeSolv v0.52's uncertainty as listed, and one standard uncertainty for the combined value.</p>
+<p class="sub">* 0.60 kcal/mol is the default FreeSolv v0.52 uses when no experimental uncertainty was available, so it is not a measured uncertainty.</p>
+<div class="key2" data-draw="listkey"></div>
+<div class="tools"><input type="search" class="dash-input" id="find" placeholder="Find a molecule" aria-label="Find a molecule"><select class="dash-select" id="kind" aria-label="Which molecules"><option value="">All FreeSolv molecules</option><option value="redux">In FreeSolv redux</option><option value="unsafe">Only in the unsafe set</option><option value="New value proposed">New value proposed</option><option value="Unsafe only: no measurement identified">Unsafe only: no measurement identified</option><option value="Unsafe only: no measurement found yet">Unsafe only: no measurement found yet</option><option value="Unsafe only: still seeking experimental papers">Unsafe only: still seeking experimental papers</option><option value="Unsafe only: original measurement not obtained">Unsafe only: original measurement not obtained</option><option value="Kept FreeSolv v0.52 value, updated uncertainty">Kept FreeSolv v0.52 value, updated uncertainty</option><option value="Kept FreeSolv v0.52 value and uncertainty">Kept FreeSolv v0.52 value and uncertainty</option></select></div>
+<div class="listbox" data-draw="list" data-source="ranked evidence" tabindex="0" role="region" aria-label="All molecules"></div>
+</section>
+
+<section class="card" id="parity">
+<h2>Calculated against experimental values</h2>
+<p class="sub">FreeSolv v0.52's calculated values, compared with its current experimental values and with the proposed ones, in kcal/mol. This is for information only: calculated values play no part in choosing experimental ones. Uncertainties are drawn in the right-hand plot only, to keep the left one readable.</p>
+<div class="key2" data-draw="parkey"></div>
+<div class="par"><div><h3>All molecules</h3><div data-draw="parall" data-source="molecules"></div></div><div><h3>Molecules with a proposed new value</h3><div data-draw="parnew" data-source="molecules"></div></div></div>
+<div class="scroll"><table data-source="fit" data-row-key="key"><thead><tr><th data-field="set">Molecules</th><th data-field="statistic">Statistic</th><th class="n" data-field="old">Current values [95% CI]</th><th class="n" data-field="new">Proposed values [95% CI]</th><th class="n" data-field="change">Change [95% CI]</th></tr></thead><tbody data-draw="fit"></tbody></table></div>
+<p class="sub" style="margin-top:10px">Errors are calculated minus experimental, so a positive mean signed error means the calculations are too positive. Intervals come from resampling molecules 10,000 times, using the same molecules for both sets. A change whose interval includes zero is not clearly different from no change.</p>
+</section>
+
+<section class="card" id="papers">
+<h2>Papers</h2>
+<p class="sub"><b data-draw="npap" data-source="papers"></b> <span data-draw="npap2" data-source="papers"></span> Select a column heading to sort.</p>
+<details class="sub trk"><summary>How trust is rated</summary><p>Each paper we read is checked on eight points, from its own description of the experiment: temperature control, purity, water and pH, replicates and precision, equilibrium, losses, concentration range, and independence from earlier values. A point that is only partly covered counts as half a gap. We never judge a paper by its age, or by whether its values agree with FreeSolv v0.52 or with other papers.</p><ul><li><b>High:</b> well controlled and reported, with at most 1 gap.</li><li><b>Good:</b> minor gaps, 1.5 to 2.5.</li><li><b>Limited:</b> 3 to 4 gaps. An indirect method, or one calibrated on earlier values, can't score higher than this.</li><li><b>Low:</b> weak, with more than 4 gaps.</li></ul><p>Lower trust adds uncertainty to a value (0, 0.05, 0.15 or 0.30 kcal/mol from high to low), so it counts for less.</p></details>
+<div class="scroll"><table data-source="papers" data-row-key="key" class="pt"><thead><tr><th data-field="paper"><button type="button" data-sort="paper">Paper</button></th><th data-field="year" class="n"><button type="button" data-sort="year">Year</button></th><th class="n" data-field="molecules"><button type="button" data-sort="molecules">Molecules</button><small>that mention it</small></th><th class="n" data-field="used"><button type="button" data-sort="used">Values used</button><small>molecules</small></th><th data-field="trust"><button type="button" data-sort="level">Trust</button></th><th data-field="status"><button type="button" data-sort="read">Status and how we used it</button></th></tr></thead><tbody data-draw="papers"></tbody></table></div>
+<p class="sub" data-draw="papersmore" data-source="papers" style="margin-top:12px"></p>
+</section>
+
+<section class="card" id="ill">
+<h2>Interlibrary loan requests</h2>
+<p class="sub">One request for each paper, thesis or book we tried and could not get, in priority order, with the details a library scan form asks for. A loan is only needed where it says so; otherwise an electronic scan is enough. Details come from Crossref, a library catalog or the paper that cites the work. Anything we could not confirm is marked. Unpublished manuscripts and letters are left out, because a library can't supply them.</p>
+<p class="sub">Priority 1 has a measurement for a molecule that is only in the unsafe set. Priority 2 is where the number of such a molecule came from. Priority 3 would explain an old number. Priority 4 would only add a check.</p>
+<div class="illbar" data-draw="illbar" data-source="sought"></div>
+<div data-draw="ill" data-source="sought"></div>
+</section>
+
+<section class="card" id="sought">
+<h2>Papers we still need that we were not able to obtain</h2>
+<p class="sub">These are the ones where your help counts. Priority 1 has a measurement for a molecule that is only in the unsafe set, so reading it could move the molecule into FreeSolv redux. Priority 2 is where the number of such a molecule came from, which may lead to its measurement. Priority 3 is behind FreeSolv v0.52's old number for a molecule already in redux: it would explain that number, not change the value. Priority 4 would only add a check. If you find one, send it to the corresponding author.</p>
+<div class="scroll"><table data-source="sought" data-row-key="key"><thead><tr><th class="n" data-field="priority">Priority</th><th data-field="paper">Paper</th><th data-field="doi">DOI or link</th><th data-field="needed">Needed for</th><th data-field="status">Why we don't have it</th></tr></thead><tbody data-draw="sought"></tbody></table></div>
+<p class="sub" data-draw="soughtmore" data-source="sought" style="margin-top:12px"></p>
+<h2 style="margin-top:36px">Set aside: could not be obtained</h2>
+<p class="sub">Searched for and closed. These no longer count as missing. Where a FreeSolv v0.52 value rests on one, its name is purple and it is marked low confidence.</p>
+<div class="scroll"><table data-source="sought" data-row-key="key"><thead><tr><th class="n" data-field="priority">Priority</th><th data-field="paper">Paper</th><th data-field="doi">DOI or link</th><th data-field="needed">Needed for</th><th data-field="status">Why we don't have it</th></tr></thead><tbody data-draw="closed"></tbody></table></div>
+<p class="sub" data-draw="closedmore" data-source="sought" style="margin-top:12px"></p>
+<h2 style="margin-top:36px">Papers we are trying to retrieve</h2>
+<p class="sub">Nothing for you to do here yet. These have not been tried yet, or are being retrieved, in the same priority order. Papers that would only add another measurement to a molecule that already has a value from papers we read are not listed.</p>
+<div class="scroll"><table data-source="sought" data-row-key="key"><thead><tr><th class="n" data-field="priority">Priority</th><th data-field="paper">Paper</th><th data-field="doi">DOI or link</th><th data-field="needed">Needed for</th><th data-field="status">Status</th></tr></thead><tbody data-draw="trying"></tbody></table></div>
+<p class="sub" data-draw="tryingmore" data-source="sought" style="margin-top:12px"></p>
+</section>
+
+</div>
+
+
+<script src="loader.js?v=921490a7"></script></body></html>
