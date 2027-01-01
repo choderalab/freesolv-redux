@@ -40,6 +40,35 @@ determinations:
     date: '2026-12-31'
     note: See extractions/benoit1974dimethyl.csv.
 - id: d2
+  source: chan1976dimethyl
+  via: null
+  location: Eqs. 3 and 4, p. 113; Table I, pp. 110-113
+  method: vp_solubility
+  tier: B
+  reported: total pressures over 9 mixtures between 22 and 92 C fitted with alpha = -79.5249, 13.1392, 79.9049,
+    -13.3706, giving a limiting activity coefficient of 0.0608 at 25 C; vapor pressure 79.65 Pa at 25 C (Fulem 2011)
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 0.0608
+    psat_kPa_298:
+    - 0.07965
+    compiler_rel_sigma: 0.25
+  dg: -10.167
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Read in the paper. The equation reproduces the activity coefficient of 0.103 in its
+    Table III at 5 mol% and 30 C. The activity coefficient at infinite dilution is an extrapolation from mixtures
+    with at least 5 mol% dimethyl sulfoxide, and rests on the Gibbs-Duhem equation.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/chan1976dimethyl.csv.
+- id: d3
   source: lee1994aqueous
   via: null
   location: p. 4 of the paper (text)
@@ -64,7 +93,36 @@ determinations:
     date: '2026-12-31'
     note: See extractions/lee1994aqueous.csv.
   exclusion: pending
-- id: d3
+- id: d4
+  source: qian1995dimethyl
+  via: null
+  location: Eq. 2 and Table III, pp. 1186-1188
+  method: vp_solubility
+  tier: B
+  reported: excess free energy 2.303 RT x1 x2 [B + C(2 x1 - 1) + D(2 x1 - 1)^2] with B, C, D = -1.07, 0.34, 0.06
+    at 25 C, giving a limiting activity coefficient of 0.0447; vapor pressure 79.65 Pa at 25 C (Fulem 2011)
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 0.0447
+    psat_kPa_298:
+    - 0.07965
+    compiler_rel_sigma: 0.35
+  dg: -10.349
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Read in the paper. Pressures were read on a mercury manometer to 3 Pa. The activity
+    coefficient at infinite dilution is an extrapolation from mixtures with at least 5 mol% dimethyl sulfoxide,
+    and rests on the Gibbs-Duhem equation.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/qian1995dimethyl.csv.
+- id: d5
   source: watts1987henry
   via: null
   location: Table 1 and Eq. 1, p. 485
@@ -91,74 +149,22 @@ determinations:
     date: '2026-12-31'
     note: See extractions/watts1987henry.csv.
   exclusion: physical
-- id: d4
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 4.4E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.4
-    T_K: 298.15
-  dg: -5.508
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
-  exclusion: superseded
-- id: d5
-  source: mackay1995illustrated
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 4.4E+00 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.4
-    T_K: 298.15
-  dg: -5.508
-  sigma: 0.35
-  used: false
-  reason: 'Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this
-    is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement
-    was read.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
-  exclusion: superseded
 consensus:
-  value: -10.198
-  sigma: 0.447
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -10.233
+  sigma: 0.276
+  method: random_effects_hk
+  birge_ratio: 0.262
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - single_determination
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 1
-decision: pending_primary
+  n: 3
+decision: revised_within_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -9.28 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
-  original paper (Lam 1974). The combined value is -10.20 ± 0.45 kcal/mol. FreeSolv v0.52's value is kept until
-  more of the original papers are read, because a change would rest on one indirect measurement.
+rationale: FreeSolv v0.52 lists -9.28 kcal/mol. 3 vapor pressure/solubility values were used, 3 of them read in
+  the original paper (Lam 1974, Chan 1976, Qian 1995). They range from -10.35 to -10.17 kcal/mol. The combined value
+  is -10.23 ± 0.28 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -210,75 +216,81 @@ explanation:
   trail: measurement_unread
   genealogy_summary: The trail ends at Taft 1985, which we read, but we found no measurement of this number there.
     The listed uncertainty, 0.57 kcal/mol, is a stated value.
-  assessment_heading: Why it is not in FreeSolv redux
+  cause: An unsound measurement was averaged in
+  cause_confidence: likely
+  assessment_heading: What is wrong with it
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: An unsound measurement was averaged in
+    confidence: likely
+    text: FreeSolv v0.52's −9.28 ± 0.57 kcal/mol matches the plain average of its two cited sources, −9.84 kcal/mol
+      from Taft 1985 and −8.70 kcal/mol from Watts 1987. In the second paper the partial pressure of the solute
+      rises to a maximum and then falls by half as the mole fraction increases. That cannot happen in a stable mixture,
+      so those pressures are unsound. Lee 1994 also found that dimethyl sulfoxide is at least ten times more soluble
+      than that. Taft 1985 calls its number experimental, but describes no measurement and names only collections
+      of data as its main sources. Three laboratories that measured the vapor pressure over mixtures with water
+      (Lam 1974, Chan and Van Hook 1976, Qian 1995) agree within 0.2 kcal/mol on a value near −10.2 kcal/mol.
+  - kind: The measurements disagree with it
     confidence: shown
-    text: FreeSolv v0.52's value is kept until more of the original papers are read, because a change would rest
-      on one indirect measurement. FreeSolv v0.52's −9.28 ± 0.57 kcal/mol matches the plain average of its two cited
-      sources, −9.84 kcal/mol from Taft 1985 and −8.70 kcal/mol from Watts 1987. In the second paper the partial
-      pressure of the solute rises to a maximum and then falls by half as the mole fraction increases. That cannot
-      happen in a stable mixture, so those pressures are unsound. Lee 1994 also found that dimethyl sulfoxide is
-      at least ten times more soluble than that. Taft 1985 calls its number experimental, but describes no measurement
-      and names only collections of data as its main sources. The compound is therefore only in the unsafe database,
-      with its v0.52 value.
+    text: 'All 3 measurements used are more negative than FreeSolv v0.52''s −9.28 kcal/mol, and the combined value
+      differs by 0.95 kcal/mol. 1 of these 3 papers is newer than the 1985 source of FreeSolv v0.52''s number. Methods:
+      Qian 1995, total vapor pressure over mixtures with a mercury manometer. We trust Chan 1976 and Lam 1974 most:
+      each reports a controlled temperature, solute purity and a calibration that doesn''t rely on other Henry constants.
+      The others carry more doubt.'
   measurements:
   - id: d4
-    year: 2006
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
     year: 1995
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d2
+    trust: limited
+    weight: 0.301
+    appraisal: An independent check at 25 °C itself, less precise than the other two studies of this mixture.
+  - id: d3
     year: 1994
     trust: low
     weight: null
     appraisal: The paper shows only that dimethyl sulfoxide is at least this soluble. It does not measure how soluble
       it is.
-  - id: d3
+  - id: d5
     year: 1987
     trust: low
     weight: null
     appraisal: The partial pressure of the solute falls by half between 0.2 and 0.7 mole fraction. In a stable mixture
       it can only rise, so the measured pressures, or their calibration, are wrong.
+  - id: d2
+    year: 1976
+    trust: good
+    weight: 0.349
+    appraisal: Careful pressures that agree with two other laboratories. The dilute limit follows from thermodynamics
+      and not from a measurement of the solute in the gas.
   - id: d1
     year: 1974
     trust: good
-    weight: 1.0
+    weight: 0.349
     appraisal: The whole composition range was measured at 25 °C with a calibrated gauge, and the vapor pressure
       of the pure compound agrees with an earlier paper. The value at infinite dilution depends on the fitted equation.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −10.20 ± 0.45 kcal/mol. The uncertainty was
-      raised to our minimum for a single measurement. A further 0.20 kcal/mol was added for an error shared by the
-      measurements (shared vapor pressures and solubilities). Read but set aside: Lee 1994 (−10.08 kcal/mol, an
-      unresolved question); Watts 1987 (−8.70 kcal/mol, a known problem with the measurement). We rate this result
-      provisional, because it rests on a single paper.'
-    robustness: provisional
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Chan 1976 (35%), Lam 1974 (35%) and Qian 1995 (30%).
+      They agree within their uncertainties. Result: −10.23 ± 0.28 kcal/mol. Read but set aside: Lee 1994 (−10.08
+      kcal/mol, an unresolved question); Watts 1987 (−8.70 kcal/mol, a known problem with the measurement). We rate
+      this result strong, because 2 of the 3 papers used are rated good or better, and no single paper moves the
+      value by more than 0.05 kcal/mol.'
+    robustness: strong
     leave_one_out:
-    - -10.198
-    - -10.198
+    - -10.268
+    - -10.182
   references:
+    Chan 1976: chan1976dimethyl
+    Fulem 2011: fulem2011recommended
     Hine 1975: hine1975structural
     Lam 1974: benoit1974dimethyl
     Lee 1994: lee1994aqueous
-    Sander 2023: sander2023compilation
+    Qian 1995: qian1995dimethyl
     Taft 1985: taft1985molecular
     Watts 1987: watts1987henry
-  evidence_class: weak_evidence
+  evidence_class: supported
 open_questions:
 - Sander also lists Bagno et al. (1991), but that paper took its hydration free energies from earlier compilations
   and measured none, so it is not counted.
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
-decision_override: 'FreeSolv v0.52''s value is kept: a change would rest on one indirect measurement.'
