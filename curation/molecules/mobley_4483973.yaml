@@ -112,6 +112,36 @@ determinations:
     date: '2026-12-28'
     note: See extractions/li1993measurement.csv.
 - id: d5
+  source: stephenson1992ketones
+  via: null
+  location: Table LXX, p. 90
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.170 mass per cent at 19.2 C and 0.155 mass per cent at 29.7 C; vapor pressure 10172 Pa
+    at 25 C, NIST ThermoML, Verevkin 2014
+  inputs:
+    kind: vp_solubility
+    P: 10172
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.016759
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.05
+  dg: -0.834
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat.
+    The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in
+    the NIST data file, not in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/stephenson1992ketones.csv.
+- id: d6
   source: hiatt2013determination
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -127,7 +157,7 @@ determinations:
   sigma: 0.4
   used: false
   reason: 'Measured value listed by Sander; we read that paper, but have not matched this number to one in it. Kept
-    as a cross-check only: 4 papers with sound methods were read, and they set the value.'
+    as a cross-check only: 5 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -135,7 +165,7 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: pending
-- id: d6
+- id: d7
   source: hartkopf1973interfacial
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -150,7 +180,7 @@ determinations:
   dg: -0.778
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -160,23 +190,25 @@ determinations:
     date: '2027-01-01'
   exclusion: pending
 consensus:
-  value: -0.777
-  sigma: 0.091
+  value: -0.779
+  sigma: 0.085
   method: random_effects_hk
-  birge_ratio: 0.271
+  birge_ratio: 0.247
   tau: 0.0
-  method_split: null
+  method_split:
+    direct_partition: -0.782
+    vp_solubility: -0.823
   floors_applied: []
   tiers:
   - A
   - B
   - C
-  n: 4
+  n: 5
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -0.80 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them
-  read in the original paper (Andrews 1950a, Bernal 1986, Dewulf 1999, Li 1993a). They range from -0.81 to -0.59
-  kcal/mol. The combined value is -0.78 ± 0.09 kcal/mol.
+rationale: FreeSolv v0.52 lists -0.80 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them
+  read in the original paper (Andrews 1950a, Bernal 1986, Dewulf 1999, Li 1993a, Stephenson 1992). They range from
+  -0.83 to -0.59 kcal/mol. The combined value is -0.78 ± 0.09 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -259,7 +291,7 @@ explanation:
       is kept and only its uncertainty changes. Andrews 1950a and Bernal 1986 may be the original source of FreeSolv
       v0.52's value, so it is not independent support.
   measurements:
-  - id: d5
+  - id: d6
     year: 2013
     trust: not assessed
     weight: null
@@ -268,7 +300,7 @@ explanation:
   - id: d3
     year: 1999
     trust: good
-    weight: 0.462
+    weight: 0.442
     appraisal: Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace
       signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was
       held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357).
@@ -278,20 +310,25 @@ explanation:
   - id: d4
     year: 1993
     trust: good
-    weight: 0.036
+    weight: 0.034
     appraisal: 'The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace
       signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from
       other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration
       and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half
       the authors'' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute
       purity is given only as the highest available (p1446).'
+  - id: d5
+    year: 1992
+    trust: good
+    weight: 0.044
+    appraisal: Solubilities of 83 compounds were measured with the method of the 1986 paper.
   - id: d2
     year: 1986
     trust: good
-    weight: 0.462
+    weight: 0.442
     appraisal: A precise absolute method. Three series at 25 °C agree within 0.1%, and the vapor was corrected for
       nonideal behavior.
-  - id: d6
+  - id: d7
     year: 1973
     trust: not assessed
     weight: null
@@ -300,19 +337,20 @@ explanation:
   - id: d1
     year: 1950
     trust: limited
-    weight: 0.04
+    weight: 0.038
     appraisal: The water solubilities were a check on a method for silver complexes. They are plausible, but single
       values without errors.
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Dewulf 1999 (46%), Bernal 1986 (46%) and Andrews 1950a
-      (4%). They agree within their uncertainties. Result: −0.78 ± 0.09 kcal/mol. We rate this result strong, because
-      3 of the 4 papers used are rated good or better, and no single paper moves the value by as much as 0.01 kcal/mol.'
+      have not read, counts for less. The largest weights are Dewulf 1999 (44%), Bernal 1986 (44%) and Stephenson
+      1992 (4%). They agree within their uncertainties. Result: −0.78 ± 0.09 kcal/mol. We rate this result strong,
+      because 4 of the 5 papers used are rated good or better, and no single paper moves the value by as much as
+      0.01 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - -0.784
-    - -0.768
+    - -0.786
+    - -0.774
   references:
     Abraham 1994a: abraham1994hydrogen
     Andrews 1950a: andrews1950benzene
@@ -322,6 +360,7 @@ explanation:
     Mackay 1981: mackay1981critical
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Stephenson 1992: stephenson1992ketones
     Verevkin 2014: verevkin2014fluoro
   evidence_class: supported
 open_questions: []

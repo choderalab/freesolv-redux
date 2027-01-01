@@ -10,44 +10,51 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: cabani1975thermodynamic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type T, exact structure
-  method: other_cycle
-  tier: C
-  reported: Hscp = 4.2E+00 mol/(m3 Pa) at 298.15 K, temperature slope 9000 K
+  source: stephenson1986esters
+  via: null
+  location: Table XXIV, p. 60
+  method: vp_solubility
+  tier: B
+  reported: solubility 1.59 mass per cent at 20.0 C and 1.43 mass per cent at 30.7 C; vapor pressure 28.29 Pa at
+    25 C, Lepori 2017 (NIST ThermoML), from a fit to 17 points
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 4.2
-    T_K: 298.15
-  dg: -5.481
-  sigma: 0.4
+    kind: vp_solubility
+    P: 28.29
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.13211
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.05
+  dg: -5.544
+  sigma: 0.35
   used: true
-  reason: Free energy of hydration from a thermodynamic cycle, listed by Sander; the original paper was not read.
+  reason: Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat.
+    The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in
+    the NIST data file, not in its paper.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2027-01-01'
+    note: See extractions/stephenson1986esters.csv.
 consensus:
-  value: -5.481
-  sigma: 0.447
+  value: -5.544
+  sigma: 0.406
   method: single
   birge_ratio: null
   tau: null
   method_split: null
-  floors_applied: []
+  floors_applied:
+  - systematic
   tiers:
-  - C
+  - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
-rationale: 'FreeSolv v0.52 lists -5.48 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of
-  them read in the original paper. The combined value is -5.48 ± 0.45 kcal/mol. FreeSolv v0.52''s value is kept
-  until an original paper is read. Papers to read next: Cabani 1975b. The values found so far agree with FreeSolv
-  v0.52 within 0.2 kcal/mol.'
+rationale: FreeSolv v0.52 lists -5.48 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
+  was used, 1 of them read in the original paper (Stephenson 1986). The combined value is -5.54 ± 0.41 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -122,58 +129,57 @@ explanation:
   - work: Cabani et al.
     year: 1975
     kind: measurement
-    printed: -5.48 kcal/mol as we converted it
-    dg: -5.48
+    printed: ''
+    dg: null
     basis: cited
     link: documented
     sources:
     - cabani1975thermodynamic
-    note: Cabani 1981 cites it for this value (Table VII, reference 38). Sander 2023 v5.0.0 bulk file, type T, exact
-      structure
+    note: Cabani 1981 cites it for this value (Table VII, reference 38)
     not_obtained: The Royal Society of Chemistry's sign-in does not list MSK
     quantity: hydration free energy
     feeds:
     - step: 4
-      how: units_converted
+      how: not_seen
   trail: measurement_unread
   genealogy_summary: The trail leads to Cabani 1975b, which we tried to get and could not, so this step has low
     confidence. We can't check how the number was obtained. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's
     placeholder for a missing one, not a measured error.
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The trail leads to Cabani 1975b, which we looked for and could not obtain. That says nothing against the
-      value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value.
-      The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: 'FreeSolv v0.52''s value is kept until an original paper is read. Papers to read next: Cabani 1975b. The
-      values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.'
+    text: The combined evidence, −5.54 ± 0.41 kcal/mol, is 0.06 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes.
   measurements:
   - id: d1
-    year: 1975
-    trust: not assessed
+    year: 1986
+    trust: good
     weight: 1.0
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    appraisal: Solubilities of 90 alcohols and esters were measured with one tested method. Small solubilities scatter
+      more with temperature.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.48 ± 0.45 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −5.54 ± 0.41 kcal/mol. A further 0.20 kcal/mol
+      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
+      result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -5.481
-    - -5.481
+    - -5.544
+    - -5.544
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Cabani 1975b: cabani1975thermodynamic
     Cabani 1981: cabani1981group
+    Lepori 2017: lepori2017vapor
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+    Stephenson 1986: stephenson1986esters
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.

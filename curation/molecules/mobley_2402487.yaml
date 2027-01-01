@@ -24,8 +24,7 @@ determinations:
   sigma: 0.35
   used: false
   reason: 'Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
-    not read. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was
-    read. Its number may come from that same measurement.'
+    not read. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -33,7 +32,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/guthrie1991distant.csv.
-  exclusion: superseded
+  exclusion: pending
 - id: d2
   source: sobotka1931sparingly
   via: null
@@ -64,23 +63,52 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/sobotka1931sparingly.csv.
+- id: d3
+  source: stephenson1992ketones
+  via: null
+  location: Table XXII, p. 84
+  method: vp_solubility
+  tier: B
+  reported: solubility 2.26 mass per cent at 20.0 C and 2.10 mass per cent at 31.0 C; vapor pressure 24.87 Pa at
+    25 C, Lipp 2011 (NIST ThermoML), from a fit to 13 points
+  inputs:
+    kind: vp_solubility
+    P: 24.87
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.13606
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.06
+  dg: -5.638
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat.
+    The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in
+    the NIST data file, not in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/stephenson1992ketones.csv.
 consensus:
-  value: -5.578
-  sigma: 0.392
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -5.611
+  sigma: 0.483
+  method: random_effects_hk
+  birge_ratio: 0.114
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - B
-  n: 1
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -6.00 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
-  was used, 1 of them read in the original paper (Sobotka 1931). The combined value is -5.58 ± 0.39 kcal/mol. FreeSolv
-  v0.52's value is kept until more of the original papers are read, because a change would rest on one indirect
-  measurement.
+rationale: FreeSolv v0.52 lists -6.00 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values
+  were used, 2 of them read in the original paper (Sobotka 1931, Stephenson 1992). They range from -5.64 to -5.58
+  kcal/mol. The combined value is -5.61 ± 0.48 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -186,18 +214,19 @@ explanation:
   origin_gap:
     status: not_found
     note: 'Not obtainable so far: we looked for Stephenson 1987 and could not get it.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The trail leads to Stephenson 1987, which we looked for and could not obtain. That says nothing against
-      the value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value.
-      The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: FreeSolv v0.52's value is kept until more of the original papers are read, because a change would rest
-      on one indirect measurement.
+    text: 'The combined evidence, −5.61 ± 0.48 kcal/mol, is 0.39 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value.'
   measurements:
+  - id: d3
+    year: 1992
+    trust: good
+    weight: 0.552
+    appraisal: Solubilities of 83 compounds were measured with the method of the 1986 paper.
   - id: d1
     year: 1991
     trust: not assessed
@@ -207,18 +236,21 @@ explanation:
   - id: d2
     year: 1931
     trust: good
-    weight: 1.0
+    weight: 0.448
     appraisal: Ester was added drop by drop to water at 20 °C, with shaking after each drop, until a dye showed
       that a second liquid had formed. The esters were distilled repeatedly and checked by refractive index. The
       authors claim an accuracy of 0.01 mL per liter, which is ample for the esters used here, but give no replicates.
       The end point is judged by eye, some vapor can escape into the bottle, and the hydration free energy also
       needs a vapor pressure from other work.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −5.58 ± 0.39 kcal/mol. We rate this result
-      provisional, because it rests on a single paper.'
-    robustness: provisional
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Stephenson 1992 (55%) and Sobotka 1931 (45%). They
+      agree within their uncertainties. Result: −5.61 ± 0.48 kcal/mol. We rate this result strong, because 2 of
+      the 2 papers used are rated good or better, and no single paper moves the value by more than 0.03 kcal/mol.'
+    robustness: strong
     leave_one_out:
-    - -5.578
+    - -5.638
     - -5.578
   references:
     Brozena 2014: brozena2014phosphates
@@ -228,10 +260,11 @@ explanation:
     Seidell 1941: seidell1941solubilities
     Sobotka 1931: sobotka1931sparingly
     Stephenson 1987: stephenson1987handbook
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+    Stephenson 1992: stephenson1992ketones
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
-decision_override: 'FreeSolv v0.52''s value is kept: a change would rest on one indirect measurement.'
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'

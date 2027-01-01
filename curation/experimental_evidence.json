@@ -6542,47 +6542,54 @@
    "determinations": [
     {
      "id": "d1",
-     "source": "cabani1975thermodynamic",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type T, exact structure",
-     "method": "other_cycle",
-     "tier": "C",
-     "reported": "Hscp = 4.2E+00 mol/(m3 Pa) at 298.15 K, temperature slope 9000 K",
+     "source": "stephenson1986esters",
+     "via": null,
+     "location": "Table XXIV, p. 60",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 1.59 mass per cent at 20.0 C and 1.43 mass per cent at 30.7 C; vapor pressure 28.29 Pa at 25 C, Lepori 2017 (NIST ThermoML), from a fit to 17 points",
      "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 4.2,
-      "T_K": 298.15
+      "kind": "vp_solubility",
+      "P": 28.29,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.13211,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.05
      },
-     "dg": -5.481,
-     "sigma": 0.4,
+     "dg": -5.544,
+     "sigma": 0.35,
      "used": true,
-     "reason": "Free energy of hydration from a thermodynamic cycle, listed by Sander; the original paper was not read.",
+     "reason": "Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat. The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in the NIST data file, not in its paper.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2027-01-01"
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2027-01-01",
+      "note": "See extractions/stephenson1986esters.csv."
      }
     }
    ],
    "consensus": {
-    "value": -5.481,
-    "sigma": 0.447,
+    "value": -5.544,
+    "sigma": 0.406,
     "method": "single",
     "birge_ratio": null,
     "tau": null,
     "method_split": null,
-    "floors_applied": [],
+    "floors_applied": [
+     "systematic"
+    ],
     "tiers": [
-     "C"
+     "B"
     ],
     "n": 1
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -5.48 kcal/mol with a placeholder uncertainty. 1 measurement was used, none of them read in the original paper. The combined value is -5.48 ± 0.45 kcal/mol. FreeSolv v0.52's value is kept until an original paper is read. Papers to read next: Cabani 1975b. The values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.",
+   "rationale": "FreeSolv v0.52 lists -5.48 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Stephenson 1986). The combined value is -5.54 ± 0.41 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -6683,54 +6690,49 @@
       "work": "Cabani et al.",
       "year": 1975,
       "kind": "measurement",
-      "printed": "-5.48 kcal/mol as we converted it",
-      "dg": -5.48,
+      "printed": "",
+      "dg": null,
       "basis": "cited",
       "link": "documented",
       "sources": [
        "cabani1975thermodynamic"
       ],
-      "note": "Cabani 1981 cites it for this value (Table VII, reference 38). Sander 2023 v5.0.0 bulk file, type T, exact structure",
+      "note": "Cabani 1981 cites it for this value (Table VII, reference 38)",
       "not_obtained": "The Royal Society of Chemistry's sign-in does not list MSK",
       "quantity": "hydration free energy",
       "feeds": [
        {
         "step": 4,
-        "how": "units_converted"
+        "how": "not_seen"
        }
       ]
      }
     ],
     "trail": "measurement_unread",
     "genealogy_summary": "The trail leads to Cabani 1975b, which we tried to get and could not, so this step has low confidence. We can't check how the number was obtained. The listed uncertainty, 0.60 kcal/mol, is FreeSolv v0.52's placeholder for a missing one, not a measured error.",
-    "assessment_heading": "Why it is not in FreeSolv redux",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Source known but not obtained",
+      "kind": "Evidence agrees with FreeSolv v0.52",
       "confidence": "shown",
-      "text": "The trail leads to Cabani 1975b, which we looked for and could not obtain. That says nothing against the value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value. The record will be reopened if the paper turns up."
-     },
-     {
-      "kind": "Original papers still to be read",
-      "confidence": "shown",
-      "text": "FreeSolv v0.52's value is kept until an original paper is read. Papers to read next: Cabani 1975b. The values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol."
+      "text": "The combined evidence, −5.54 ± 0.41 kcal/mol, is 0.06 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes."
      }
     ],
     "measurements": [
      {
       "id": "d1",
-      "year": 1975,
-      "trust": "not assessed",
+      "year": 1986,
+      "trust": "good",
       "weight": 1.0,
-      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
+      "appraisal": "Solubilities of 90 alcohols and esters were measured with one tested method. Small solubilities scatter more with temperature."
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −5.48 ± 0.45 kcal/mol. We rate this result provisional, because it rests on a single paper.",
+     "text": "One measurement was usable, so its value is taken directly: −5.54 ± 0.41 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
      "robustness": "provisional",
      "leave_one_out": [
-      -5.481,
-      -5.481
+      -5.544,
+      -5.544
      ]
     },
     "references": {
@@ -6738,17 +6740,24 @@
      "Abraham 1994a": "abraham1994hydrogen",
      "Cabani 1975b": "cabani1975thermodynamic",
      "Cabani 1981": "cabani1981group",
+     "Lepori 2017": "lepori2017vapor",
      "Rizzo 2006": "rizzo2006estimation",
-     "Sander 2023": "sander2023compilation"
+     "Stephenson 1986": "stephenson1986esters"
     },
-    "origin_class": "not_obtainable",
-    "evidence_class": "source_not_obtained"
+    "evidence_class": "supported"
    },
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2027-01-01"
-   }
+   },
+   "systematic": [
+    {
+     "name": "shared vapor pressures and solubilities",
+     "sigma": 0.2,
+     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
+    }
+   ]
   },
   "mobley_1261349": {
    "mobley_id": "mobley_1261349",
@@ -48976,7 +48985,7 @@
      "dg": -5.994,
      "sigma": 0.35,
      "used": false,
-     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come from that same measurement.",
+     "reason": "Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were not read. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -48985,7 +48994,7 @@
       "date": "2026-12-28",
       "note": "See extractions/guthrie1991distant.csv."
      },
-     "exclusion": "superseded"
+     "exclusion": "pending"
     },
     {
      "id": "d2",
@@ -49020,24 +49029,55 @@
       "date": "2026-12-30",
       "note": "See extractions/sobotka1931sparingly.csv."
      }
+    },
+    {
+     "id": "d3",
+     "source": "stephenson1992ketones",
+     "via": null,
+     "location": "Table XXII, p. 84",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 2.26 mass per cent at 20.0 C and 2.10 mass per cent at 31.0 C; vapor pressure 24.87 Pa at 25 C, Lipp 2011 (NIST ThermoML), from a fit to 13 points",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 24.87,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.13606,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.06
+     },
+     "dg": -5.638,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat. The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in the NIST data file, not in its paper.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2027-01-01",
+      "note": "See extractions/stephenson1992ketones.csv."
+     }
     }
    ],
    "consensus": {
-    "value": -5.578,
-    "sigma": 0.392,
-    "method": "single",
-    "birge_ratio": null,
-    "tau": null,
+    "value": -5.611,
+    "sigma": 0.483,
+    "method": "random_effects_hk",
+    "birge_ratio": 0.114,
+    "tau": 0.0,
     "method_split": null,
     "floors_applied": [],
     "tiers": [
      "B"
     ],
-    "n": 1
+    "n": 2
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -6.00 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Sobotka 1931). The combined value is -5.58 ± 0.39 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because a change would rest on one indirect measurement.",
+   "rationale": "FreeSolv v0.52 lists -6.00 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, 2 of them read in the original paper (Sobotka 1931, Stephenson 1992). They range from -5.64 to -5.58 kcal/mol. The combined value is -5.61 ± 0.48 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -49171,20 +49211,22 @@
      "status": "not_found",
      "note": "Not obtainable so far: we looked for Stephenson 1987 and could not get it."
     },
-    "assessment_heading": "Why it is not in FreeSolv redux",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Source known but not obtained",
+      "kind": "Difference too small or uncertain to act on",
       "confidence": "shown",
-      "text": "The trail leads to Stephenson 1987, which we looked for and could not obtain. That says nothing against the value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value. The record will be reopened if the paper turns up."
-     },
-     {
-      "kind": "Original papers still to be read",
-      "confidence": "shown",
-      "text": "FreeSolv v0.52's value is kept until more of the original papers are read, because a change would rest on one indirect measurement."
+      "text": "The combined evidence, −5.61 ± 0.48 kcal/mol, is 0.39 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value."
      }
     ],
     "measurements": [
+     {
+      "id": "d3",
+      "year": 1992,
+      "trust": "good",
+      "weight": 0.552,
+      "appraisal": "Solubilities of 83 compounds were measured with the method of the 1986 paper."
+     },
      {
       "id": "d1",
       "year": 1991,
@@ -49196,15 +49238,15 @@
       "id": "d2",
       "year": 1931,
       "trust": "good",
-      "weight": 1.0,
+      "weight": 0.448,
       "appraisal": "Ester was added drop by drop to water at 20 °C, with shaking after each drop, until a dye showed that a second liquid had formed. The esters were distilled repeatedly and checked by refractive index. The authors claim an accuracy of 0.01 mL per liter, which is ample for the esters used here, but give no replicates. The end point is judged by eye, some vapor can escape into the bottle, and the hydration free energy also needs a vapor pressure from other work."
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −5.58 ± 0.39 kcal/mol. We rate this result provisional, because it rests on a single paper.",
-     "robustness": "provisional",
+     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Stephenson 1992 (55%) and Sobotka 1931 (45%). They agree within their uncertainties. Result: −5.61 ± 0.48 kcal/mol. We rate this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves the value by more than 0.03 kcal/mol.",
+     "robustness": "strong",
      "leave_one_out": [
-      -5.578,
+      -5.638,
       -5.578
      ]
     },
@@ -49215,17 +49257,17 @@
      "Lipp 2011": "lipp2011vapor",
      "Seidell 1941": "seidell1941solubilities",
      "Sobotka 1931": "sobotka1931sparingly",
-     "Stephenson 1987": "stephenson1987handbook"
+     "Stephenson 1987": "stephenson1987handbook",
+     "Stephenson 1992": "stephenson1992ketones"
     },
-    "origin_class": "not_obtainable",
-    "evidence_class": "source_not_obtained"
+    "evidence_class": "supported"
    },
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2027-01-01"
    },
-   "decision_override": "FreeSolv v0.52's value is kept: a change would rest on one indirect measurement."
+   "decision_override": "FreeSolv v0.52's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_2410897": {
    "mobley_id": "mobley_2410897",
@@ -92897,6 +92939,41 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "stephenson1986esters",
+     "via": null,
+     "location": "Table LXXXVI, p. 67",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.19 mass per cent at 20.1 C and 0.15 mass per cent at 29.6 C; vapor pressure 877.8 Pa at 25 C, Ortega 2006 (NIST ThermoML), from a three-parameter fit to 87 points between 115 and 161 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 877.8,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.012881,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.15,
+      "P_T_range_K": [
+       388.56,
+       434.04
+      ]
+     },
+     "dg": -2.129,
+     "sigma": 0.443,
+     "used": true,
+     "reason": "Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat. The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in the NIST data file, not in its paper. The vapor pressure is extrapolated over 90 degrees to 25 C.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2027-01-01",
+      "note": "See extractions/stephenson1986esters.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "duchowicz2020henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -92911,18 +92988,19 @@
      },
      "dg": -2.181,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it.",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2027-01-01"
-     }
+     },
+     "exclusion": "superseded"
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "meylan1991contribution",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -92938,18 +93016,18 @@
      "dg": -2.181,
      "sigma": 0.35,
      "used": false,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as another entry, so taken to be the same data.",
-     "duplicate_of": "d1",
+     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come from that same measurement.",
+     "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2027-01-01"
      },
-     "exclusion": "duplicate"
+     "exclusion": "superseded"
     },
     {
-     "id": "d3",
+     "id": "d4",
      "source": "hine1975structural",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -92964,23 +93042,24 @@
      },
      "dg": -2.282,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it.",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come from that same measurement.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2027-01-01"
-     }
+     },
+     "exclusion": "superseded"
     }
    ],
    "consensus": {
-    "value": -2.232,
-    "sigma": 0.561,
-    "method": "random_effects_hk",
-    "birge_ratio": 0.177,
-    "tau": 0.0,
+    "value": -2.129,
+    "sigma": 0.489,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
     "method_split": null,
     "floors_applied": [
      "systematic"
@@ -92988,11 +93067,11 @@
     "tiers": [
      "B"
     ],
-    "n": 2
+    "n": 1
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -2.28 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, none of them read in the original paper. They range from -2.28 to -2.18 kcal/mol. The combined value is -2.23 ± 0.56 kcal/mol. FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Hine 1975), which repeat or derive numbers from other work, so the original measurements have to be identified first. The values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.",
+   "rationale": "FreeSolv v0.52 lists -2.28 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Stephenson 1986). The combined value is -2.13 ± 0.49 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -93275,67 +93354,69 @@
      "status": "not_found",
      "note": "Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we looked for Jordan 1954 and could not get it."
     },
-    "assessment_heading": "Why it is not in FreeSolv redux",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Source known but not obtained",
+      "kind": "Difference too small or uncertain to act on",
       "confidence": "shown",
-      "text": "The trail leads to Jordan 1954 and Fühner 1924, which we looked for and could not obtain. That says nothing against the value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value. The record will be reopened if the paper turns up."
-     },
-     {
-      "kind": "Original papers still to be read",
-      "confidence": "shown",
-      "text": "FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Hine 1975), which repeat or derive numbers from other work, so the original measurements have to be identified first. The values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol."
+      "text": "The combined evidence, −2.13 ± 0.49 kcal/mol, is 0.15 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value."
      }
     ],
     "measurements": [
      {
-      "id": "d1",
+      "id": "d2",
       "year": 2020,
       "trust": "not assessed",
-      "weight": 0.5,
+      "weight": null,
       "appraisal": "We read this paper, but this number comes from a later source in Sander 2023 and has not been matched to one in the paper, so the method behind it is unchecked."
      },
      {
-      "id": "d2",
+      "id": "d3",
       "year": 1991,
       "trust": "not assessed",
       "weight": null,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
-      "id": "d3",
+      "id": "d1",
+      "year": 1986,
+      "trust": "good",
+      "weight": 1.0,
+      "appraisal": "Solubilities of 90 alcohols and esters were measured with one tested method. Small solubilities scatter more with temperature."
+     },
+     {
+      "id": "d4",
       "year": 1975,
       "trust": "not assessed",
-      "weight": 0.5,
+      "weight": null,
       "appraisal": "We read this paper, but this number comes from a later source in Sander 2023 and has not been matched to one in the paper, so the method behind it is unchecked."
      }
     ],
     "synthesis": {
-     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Hine 1975 (50%). They agree within their uncertainties. Result: −2.23 ± 0.56 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used has a method we rate good or better.",
+     "text": "One measurement was usable, so its value is taken directly: −2.13 ± 0.49 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
      "robustness": "provisional",
      "leave_one_out": [
-      -2.282,
-      -2.181
+      -2.129,
+      -2.129
      ]
     },
     "references": {
      "Abraham 1990": "abraham1990thermodynamics",
      "Abraham 1994a": "abraham1994hydrogen",
      "Deno 1960": "deno1960activity",
-     "Duchowicz 2020": "duchowicz2020henry",
      "Fühner 1924": "fuehner1924homologen",
      "Hansch 1968": "hansch1968linear",
      "Hine 1975": "hine1975structural",
      "Jordan 1954": "jordan1954vapor",
+     "Ortega 2006": "ortega2006propyl",
      "Rizzo 2006": "rizzo2006estimation",
      "Sander 2023": "sander2023compilation",
      "Seidell 1941": "seidell1941solubilities",
      "Sobotka 1931": "sobotka1931sparingly",
+     "Stephenson 1986": "stephenson1986esters",
      "Stull 1947": "stull1947vapor"
     },
-    "origin_class": "not_obtainable",
-    "evidence_class": "source_not_obtained"
+    "evidence_class": "supported"
    },
    "open_questions": [],
    "provenance": {
@@ -93348,7 +93429,8 @@
      "sigma": 0.2,
      "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
     }
-   ]
+   ],
+   "decision_override": "FreeSolv v0.52's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_3709920": {
    "mobley_id": "mobley_3709920",
@@ -100969,104 +101051,52 @@
     },
     {
      "id": "d2",
-     "source": "duchowicz2020henry",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
+     "source": "stephenson1986esters",
+     "via": null,
+     "location": "Table XXXVII, p. 61",
      "method": "vp_solubility",
      "tier": "B",
-     "reported": "Hscp = 1.3E-01 mol/(m3 Pa) at 298.15 K",
+     "reported": "solubility 0.085 mass per cent at 19.6 C and 0.081 mass per cent at 30.5 C; vapor pressure 23.96 Pa at 25 C, Vasiltsova 2005 (NIST ThermoML), from a fit to 20 points",
      "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.13,
-      "T_K": 298.15
+      "kind": "vp_solubility",
+      "P": 23.96,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.0055101,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.1
      },
-     "dg": -3.422,
+     "dg": -3.76,
      "sigma": 0.35,
-     "used": false,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.",
+     "used": true,
+     "reason": "Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat. The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in the NIST data file, not in its paper. The authors note that the layers were difficult to separate.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2027-01-01"
-     },
-     "exclusion": "superseded"
-    },
-    {
-     "id": "d3",
-     "source": "mackay2006handbook",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
-     "method": "vp_solubility",
-     "tier": "B",
-     "reported": "Hscp = 9.7E-02 mol/(m3 Pa) at 298.15 K",
-     "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.097,
-      "T_K": 298.15
-     },
-     "dg": -3.248,
-     "sigma": 0.35,
-     "used": false,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement was read.",
-     "duplicate_of": null,
-     "verification": {
-      "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2027-01-01"
-     },
-     "exclusion": "superseded"
-    },
-    {
-     "id": "d4",
-     "source": "mackay1995illustrated",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
-     "method": "vp_solubility",
-     "tier": "B",
-     "reported": "Hscp = 9.7E-02 mol/(m3 Pa) at 298.15 K",
-     "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.097,
-      "T_K": 298.15
-     },
-     "dg": -3.248,
-     "sigma": 0.35,
-     "used": false,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement was read.",
-     "duplicate_of": null,
-     "verification": {
-      "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2027-01-01"
-     },
-     "exclusion": "superseded"
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2027-01-01",
+      "note": "See extractions/stephenson1986esters.csv."
+     }
     }
    ],
    "consensus": {
-    "value": -3.677,
-    "sigma": 0.43,
-    "method": "single",
-    "birge_ratio": null,
-    "tau": null,
+    "value": -3.722,
+    "sigma": 0.476,
+    "method": "random_effects_hk",
+    "birge_ratio": 0.16,
+    "tau": 0.0,
     "method_split": null,
-    "floors_applied": [
-     "systematic"
-    ],
+    "floors_applied": [],
     "tiers": [
      "B"
     ],
-    "n": 1
+    "n": 2
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -3.64 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Andrews 1950a). The combined value is -3.68 ± 0.43 kcal/mol.",
+   "rationale": "FreeSolv v0.52 lists -3.64 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, 2 of them read in the original paper (Andrews 1950a, Stephenson 1986). They range from -3.76 to -3.68 kcal/mol. The combined value is -3.72 ± 0.48 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -101157,44 +101187,30 @@
      {
       "kind": "Evidence agrees with FreeSolv v0.52",
       "confidence": "shown",
-      "text": "The combined evidence, −3.68 ± 0.43 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes."
+      "text": "The combined evidence, −3.72 ± 0.48 kcal/mol, is 0.08 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes."
      }
     ],
     "measurements": [
      {
       "id": "d2",
-      "year": 2020,
-      "trust": "not assessed",
-      "weight": null,
-      "appraisal": "We read this paper, but this number comes from a later source in Sander 2023 and has not been matched to one in the paper, so the method behind it is unchecked."
-     },
-     {
-      "id": "d3",
-      "year": 2006,
-      "trust": "not assessed",
-      "weight": null,
-      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
-     },
-     {
-      "id": "d4",
-      "year": 1995,
-      "trust": "not assessed",
-      "weight": null,
-      "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
+      "year": 1986,
+      "trust": "good",
+      "weight": 0.537,
+      "appraisal": "Solubilities of 90 alcohols and esters were measured with one tested method. Small solubilities scatter more with temperature."
      },
      {
       "id": "d1",
       "year": 1950,
       "trust": "limited",
-      "weight": 1.0,
+      "weight": 0.463,
       "appraisal": "The water solubilities were a check on a method for silver complexes. They are plausible, but single values without errors."
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −3.68 ± 0.43 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
-     "robustness": "provisional",
+     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Stephenson 1986 (54%) and Andrews 1950a (46%). They agree within their uncertainties. Result: −3.72 ± 0.48 kcal/mol. We rate this result moderate, because 1 of the 2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.04 kcal/mol.",
+     "robustness": "moderate",
      "leave_one_out": [
-      -3.677,
+      -3.76,
       -3.677
      ]
     },
@@ -101203,7 +101219,7 @@
      "Abraham 1994a": "abraham1994hydrogen",
      "Andrews 1950a": "andrews1950benzene",
      "Rizzo 2006": "rizzo2006estimation",
-     "Sander 2023": "sander2023compilation",
+     "Stephenson 1986": "stephenson1986esters",
      "Vasiltsova 2005": "vasiltsova2005esters"
     },
     "evidence_class": "supported"
@@ -101212,14 +101228,7 @@
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2027-01-01"
-   },
-   "systematic": [
-    {
-     "name": "shared vapor pressures and solubilities",
-     "sigma": 0.2,
-     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
-    }
-   ]
+   }
   },
   "mobley_3976574": {
    "mobley_id": "mobley_3976574",
@@ -103779,77 +103788,56 @@
     },
     {
      "id": "d2",
-     "source": "duchowicz2020henry",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
+     "source": "stephenson1992ketones",
+     "via": null,
+     "location": "Table IV, p. 82",
      "method": "vp_solubility",
      "tier": "B",
-     "reported": "Hscp = 2.8E-02 mol/(m3 Pa) at 298.15 K",
+     "reported": "solubility 0.52 mass per cent at 20.0 C and 0.41 mass per cent at 29.7 C; vapor pressure 1834 Pa at 25 C, Pavlicek 2012 (NIST ThermoML), from a three-parameter fit to 18 points between 57 and 112 C",
      "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.028,
-      "T_K": 298.15
+      "kind": "vp_solubility",
+      "P": 1834,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.040167,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.1,
+      "P_T_range_K": [
+       330.0,
+       384.94
+      ]
      },
-     "dg": -2.512,
-     "sigma": 0.35,
-     "used": false,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.",
+     "dg": -2.367,
+     "sigma": 0.363,
+     "used": true,
+     "reason": "Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat. The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in the NIST data file, not in its paper. The vapor pressure is extrapolated to 25 C.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2027-01-01"
-     },
-     "exclusion": "superseded"
-    },
-    {
-     "id": "d3",
-     "source": "cabani1981group",
-     "via": "sander2023compilation",
-     "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
-     "method": "vp_solubility",
-     "tier": "B",
-     "reported": "Hscp = 4.1E-02 mol/(m3 Pa) at 298.15 K",
-     "inputs": {
-      "kind": "henry",
-      "form": "Hcp_mol_m3_Pa",
-      "value": 0.041,
-      "T_K": 298.15
-     },
-     "dg": -2.738,
-     "sigma": 0.35,
-     "used": false,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come from that same measurement.",
-     "duplicate_of": null,
-     "verification": {
-      "status": "verified",
-      "level": "compilation",
-      "by": "scripted read of the bulk file",
-      "date": "2027-01-01"
-     },
-     "exclusion": "superseded"
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2027-01-01",
+      "note": "See extractions/stephenson1992ketones.csv."
+     }
     }
    ],
    "consensus": {
-    "value": -2.493,
-    "sigma": 0.417,
-    "method": "single",
-    "birge_ratio": null,
-    "tau": null,
+    "value": -2.43,
+    "sigma": 0.476,
+    "method": "random_effects_hk",
+    "birge_ratio": 0.243,
+    "tau": 0.0,
     "method_split": null,
-    "floors_applied": [
-     "systematic"
-    ],
+    "floors_applied": [],
     "tiers": [
      "B"
     ],
-    "n": 1
+    "n": 2
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -2.74 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Ginnings 1940). The combined value is -2.49 ± 0.42 kcal/mol.",
+   "rationale": "FreeSolv v0.52 lists -2.74 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values were used, 2 of them read in the original paper (Ginnings 1940, Stephenson 1992). They range from -2.49 to -2.37 kcal/mol. The combined value is -2.43 ± 0.48 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -103982,38 +103970,31 @@
      {
       "kind": "Difference too small or uncertain to act on",
       "confidence": "shown",
-      "text": "The combined evidence, −2.49 ± 0.42 kcal/mol, is 0.25 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value."
+      "text": "The combined evidence, −2.43 ± 0.48 kcal/mol, is 0.31 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value."
      }
     ],
     "measurements": [
      {
       "id": "d2",
-      "year": 2020,
-      "trust": "not assessed",
-      "weight": null,
-      "appraisal": "We read this paper, but this number comes from a later source in Sander 2023 and has not been matched to one in the paper, so the method behind it is unchecked."
-     },
-     {
-      "id": "d3",
-      "year": 1981,
-      "trust": "not assessed",
-      "weight": null,
-      "appraisal": "We read this paper, but this number comes from a later source in Sander 2023 and has not been matched to one in the paper, so the method behind it is unchecked."
+      "year": 1992,
+      "trust": "good",
+      "weight": 0.5,
+      "appraisal": "Solubilities of 83 compounds were measured with the method of the 1986 paper."
      },
      {
       "id": "d1",
       "year": 1940,
       "trust": "good",
-      "weight": 1.0,
+      "weight": 0.5,
       "appraisal": "Solubilities of twelve ketones were measured at three temperatures by a tested method."
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −2.49 ± 0.42 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
-     "robustness": "provisional",
+     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Stephenson 1992 (50%) and Ginnings 1940 (50%). They agree within their uncertainties. Result: −2.43 ± 0.48 kcal/mol. We rate this result strong, because 2 of the 2 papers used are rated good or better, and no single paper moves the value by more than 0.06 kcal/mol.",
+     "robustness": "strong",
      "leave_one_out": [
       -2.493,
-      -2.493
+      -2.367
      ]
     },
     "references": {
@@ -104022,8 +104003,8 @@
      "Cabani 1981": "cabani1981group",
      "Ginnings 1940": "ginnings1940ketones",
      "Rizzo 2006": "rizzo2006estimation",
-     "Sander 2023": "sander2023compilation",
-     "Saylor 1942": "saylor1942ketones"
+     "Saylor 1942": "saylor1942ketones",
+     "Stephenson 1992": "stephenson1992ketones"
     },
     "evidence_class": "supported"
    },
@@ -104034,13 +104015,6 @@
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2027-01-01"
    },
-   "systematic": [
-    {
-     "name": "shared vapor pressures and solubilities",
-     "sigma": 0.2,
-     "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
-    }
-   ],
    "decision_override": "FreeSolv v0.52's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_4035953": {
@@ -113461,6 +113435,37 @@
     },
     {
      "id": "d5",
+     "source": "stephenson1992ketones",
+     "via": null,
+     "location": "Table LXX, p. 90",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.170 mass per cent at 19.2 C and 0.155 mass per cent at 29.7 C; vapor pressure 10172 Pa at 25 C, NIST ThermoML, Verevkin 2014",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 10172,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.016759,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.05
+     },
+     "dg": -0.834,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat. The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in the NIST data file, not in its paper.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2027-01-01",
+      "note": "See extractions/stephenson1992ketones.csv."
+     }
+    },
+    {
+     "id": "d6",
      "source": "hiatt2013determination",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -113476,7 +113481,7 @@
      "dg": -0.816,
      "sigma": 0.4,
      "used": false,
-     "reason": "Measured value listed by Sander; we read that paper, but have not matched this number to one in it. Kept as a cross-check only: 4 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; we read that paper, but have not matched this number to one in it. Kept as a cross-check only: 5 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -113487,7 +113492,7 @@
      "exclusion": "pending"
     },
     {
-     "id": "d6",
+     "id": "d7",
      "source": "hartkopf1973interfacial",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type M, exact structure",
@@ -113503,7 +113508,7 @@
      "dg": -0.778,
      "sigma": 0.15,
      "used": false,
-     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers with sound methods were read, and they set the value.",
+     "reason": "Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 5 papers with sound methods were read, and they set the value.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
@@ -113515,23 +113520,26 @@
     }
    ],
    "consensus": {
-    "value": -0.777,
-    "sigma": 0.091,
+    "value": -0.779,
+    "sigma": 0.085,
     "method": "random_effects_hk",
-    "birge_ratio": 0.271,
+    "birge_ratio": 0.247,
     "tau": 0.0,
-    "method_split": null,
+    "method_split": {
+     "direct_partition": -0.782,
+     "vp_solubility": -0.823
+    },
     "floors_applied": [],
     "tiers": [
      "A",
      "B",
      "C"
     ],
-    "n": 4
+    "n": 5
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -0.80 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them read in the original paper (Andrews 1950a, Bernal 1986, Dewulf 1999, Li 1993a). They range from -0.81 to -0.59 kcal/mol. The combined value is -0.78 ± 0.09 kcal/mol.",
+   "rationale": "FreeSolv v0.52 lists -0.80 kcal/mol with a placeholder uncertainty. 5 measurements were used, 5 of them read in the original paper (Andrews 1950a, Bernal 1986, Dewulf 1999, Li 1993a, Stephenson 1992). They range from -0.83 to -0.59 kcal/mol. The combined value is -0.78 ± 0.09 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -113641,7 +113649,7 @@
     ],
     "measurements": [
      {
-      "id": "d5",
+      "id": "d6",
       "year": 2013,
       "trust": "not assessed",
       "weight": null,
@@ -113651,25 +113659,32 @@
       "id": "d3",
       "year": 1999,
       "trust": "good",
-      "weight": 0.462,
+      "weight": 0.442,
       "appraisal": "Equal amounts of solute were sealed in vials with 0.5 and 90 mL of water, and the ratio of the headspace signals, sampled with a coated fiber, gave the constant without external calibration (p355). Temperature was held within 0.1 C at five points from 2 to 25 C, with nine pairings each and an average scatter of 5.7% (p355-357). The nine values come from only six vials, so they are not independent (p356). Compounds were kept below one tenth of saturation and uptake by the fiber was accounted for. Purity is not stated, and the overnight equilibration rests on earlier studies (p355)."
      },
      {
       "id": "d4",
       "year": 1993,
       "trust": "good",
-      "weight": 0.036,
+      "weight": 0.034,
       "appraisal": "The water-to-hexadecane partition coefficient was measured at 25 +/- 0.02 C from the drop in headspace signal when hexadecane or water was added, and was then combined with a gas-to-hexadecane coefficient from other papers (p1444-1447). The measured half is precise: three replicates, six additions, 60 to 90 min equilibration and about 2% uncertainty (p1446-1448). It needs no detector calibration. The air-water value is only half the authors' own, however, and any error in the quoted hexadecane coefficient passes into it in full. Solute purity is given only as the highest available (p1446)."
+     },
+     {
+      "id": "d5",
+      "year": 1992,
+      "trust": "good",
+      "weight": 0.044,
+      "appraisal": "Solubilities of 83 compounds were measured with the method of the 1986 paper."
      },
      {
       "id": "d2",
       "year": 1986,
       "trust": "good",
-      "weight": 0.462,
+      "weight": 0.442,
       "appraisal": "A precise absolute method. Three series at 25 °C agree within 0.1%, and the vapor was corrected for nonideal behavior."
      },
      {
-      "id": "d6",
+      "id": "d7",
       "year": 1973,
       "trust": "not assessed",
       "weight": null,
@@ -113679,16 +113694,16 @@
       "id": "d1",
       "year": 1950,
       "trust": "limited",
-      "weight": 0.04,
+      "weight": 0.038,
       "appraisal": "The water solubilities were a check on a method for silver complexes. They are plausible, but single values without errors."
      }
     ],
     "synthesis": {
-     "text": "We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Dewulf 1999 (46%), Bernal 1986 (46%) and Andrews 1950a (4%). They agree within their uncertainties. Result: −0.78 ± 0.09 kcal/mol. We rate this result strong, because 3 of the 4 papers used are rated good or better, and no single paper moves the value by as much as 0.01 kcal/mol.",
+     "text": "We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Dewulf 1999 (44%), Bernal 1986 (44%) and Stephenson 1992 (4%). They agree within their uncertainties. Result: −0.78 ± 0.09 kcal/mol. We rate this result strong, because 4 of the 5 papers used are rated good or better, and no single paper moves the value by as much as 0.01 kcal/mol.",
      "robustness": "strong",
      "leave_one_out": [
-      -0.784,
-      -0.768
+      -0.786,
+      -0.774
      ]
     },
     "references": {
@@ -113700,6 +113715,7 @@
      "Mackay 1981": "mackay1981critical",
      "Rizzo 2006": "rizzo2006estimation",
      "Sander 2023": "sander2023compilation",
+     "Stephenson 1992": "stephenson1992ketones",
      "Verevkin 2014": "verevkin2014fluoro"
     },
     "evidence_class": "supported"
@@ -145332,6 +145348,41 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "stephenson1986esters",
+     "via": null,
+     "location": "Table XLV, p. 62",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "solubility 0.66 mass per cent at 19.3 C and 0.52 mass per cent at 29.6 C; vapor pressure 1859 Pa at 25 C, Ortega 2006 (NIST ThermoML), from a three-parameter fit to 95 points between 93 and 140 C",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 1859,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.049646,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.12,
+      "P_T_range_K": [
+       366.23,
+       412.72
+      ]
+     },
+     "dg": -2.484,
+     "sigma": 0.405,
+     "used": true,
+     "reason": "Read in the paper. Measured by gas chromatography with standard additions, after equilibration in a thermostat. The solubility at 25 C is interpolated between the two printed temperatures. The vapor pressure was read in the NIST data file, not in its paper. The vapor pressure is extrapolated to 25 C; points from a second study (Cripwell 2016) extrapolate to 1970 Pa.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2027-01-01",
+      "note": "See extractions/stephenson1986esters.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "duchowicz2020henry",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -145346,18 +145397,19 @@
      },
      "dg": -2.445,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it.",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it. Not used: this paper builds a prediction model on numbers collected from elsewhere, and a paper with a measurement was read.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2027-01-01"
-     }
+     },
+     "exclusion": "superseded"
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "abraham1984thermodynamics",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -145373,18 +145425,18 @@
      "dg": -2.445,
      "sigma": 0.35,
      "used": false,
-     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as another entry, so taken to be the same data.",
-     "duplicate_of": "d1",
+     "reason": "Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come from that same measurement.",
+     "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2027-01-01"
      },
-     "exclusion": "duplicate"
+     "exclusion": "superseded"
     },
     {
-     "id": "d3",
+     "id": "d4",
      "source": "hine1975structural",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -145401,7 +145453,7 @@
      "sigma": 0.35,
      "used": false,
      "reason": "Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this number to one in it. Same number as another entry, so taken to be the same data.",
-     "duplicate_of": "d1",
+     "duplicate_of": "d3",
      "verification": {
       "status": "verified",
       "level": "compilation",
@@ -145412,8 +145464,8 @@
     }
    ],
    "consensus": {
-    "value": -2.445,
-    "sigma": 0.45,
+    "value": -2.484,
+    "sigma": 0.454,
     "method": "single",
     "birge_ratio": null,
     "tau": null,
@@ -145426,9 +145478,9 @@
     ],
     "n": 1
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -2.44 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, none of them read in the original paper. The combined value is -2.44 ± 0.45 kcal/mol. FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020), which repeat or derive numbers from other work, so the original measurements have to be identified first. The values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.",
+   "rationale": "FreeSolv v0.52 lists -2.44 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Stephenson 1986). The combined value is -2.48 ± 0.45 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -145690,31 +145742,38 @@
      "status": "not_found",
      "note": "Cold trail: we read Hansch 1968 and Stull 1947, and no published measurement is named there. Not obtainable so far: we looked for Jordan 1954 and could not get it."
     },
-    "assessment_heading": "Why it is not in FreeSolv redux",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Original papers still to be read",
+      "kind": "Evidence agrees with FreeSolv v0.52",
       "confidence": "shown",
-      "text": "FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020), which repeat or derive numbers from other work, so the original measurements have to be identified first. The values found so far agree with FreeSolv v0.52 within 0.2 kcal/mol. The compound is therefore only in the unsafe database, with its v0.52 value."
+      "text": "The combined evidence, −2.48 ± 0.45 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes."
      }
     ],
     "measurements": [
      {
-      "id": "d1",
+      "id": "d2",
       "year": 2020,
       "trust": "not assessed",
-      "weight": 1.0,
+      "weight": null,
       "appraisal": "We read this paper, but this number comes from a later source in Sander 2023 and has not been matched to one in the paper, so the method behind it is unchecked."
      },
      {
-      "id": "d2",
+      "id": "d1",
+      "year": 1986,
+      "trust": "good",
+      "weight": 1.0,
+      "appraisal": "Solubilities of 90 alcohols and esters were measured with one tested method. Small solubilities scatter more with temperature."
+     },
+     {
+      "id": "d3",
       "year": 1984,
       "trust": "not assessed",
       "weight": null,
       "appraisal": "The original paper was not read. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
-      "id": "d3",
+      "id": "d4",
       "year": 1975,
       "trust": "not assessed",
       "weight": null,
@@ -145722,11 +145781,11 @@
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −2.44 ± 0.45 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
+     "text": "One measurement was usable, so its value is taken directly: −2.48 ± 0.45 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
      "robustness": "provisional",
      "leave_one_out": [
-      -2.445,
-      -2.445
+      -2.484,
+      -2.484
      ]
     },
     "references": {
@@ -145734,17 +145793,19 @@
      "Abraham 1990": "abraham1990thermodynamics",
      "Abraham 1994a": "abraham1994hydrogen",
      "Bancroft 1895": "bancroft1895ternary",
+     "Cripwell 2016": "cripwell2016esters",
      "Deno 1960": "deno1960activity",
-     "Duchowicz 2020": "duchowicz2020henry",
      "Hansch 1968": "hansch1968linear",
      "Hine 1975": "hine1975structural",
      "Jordan 1954": "jordan1954vapor",
+     "Ortega 2006": "ortega2006propyl",
      "Rizzo 2006": "rizzo2006estimation",
      "Sander 2023": "sander2023compilation",
      "Seidell 1941": "seidell1941solubilities",
+     "Stephenson 1986": "stephenson1986esters",
      "Stull 1947": "stull1947vapor"
     },
-    "evidence_class": "compiled_only"
+    "evidence_class": "supported"
    },
    "open_questions": [],
    "provenance": {
@@ -246494,6 +246555,16 @@
    "tier": "B",
    "notes": "Data read as published by NIST in ThermoML (extractions/thermoml2020_pairs.csv or the record); the paper itself was not read."
   },
+  "cripwell2016esters": {
+   "citation": "Cripwell, J. T.; Schwarz, C. E.; Burger, A. J. Vapor-Liquid Equilibria Measurements for the Five Linear C6 Esters with n-Octane. Journal of Chemical & Engineering Data 2016, 61, 2353-2362.",
+   "doi": "10.1021/acs.jced.5b01058",
+   "url": "https://doi.org/10.1021/acs.jced.5b01058",
+   "crossref_verified": "y",
+   "full_text_read": "n",
+   "access": "data tables via NIST ThermoML",
+   "tier": "",
+   "notes": "Data table read in NIST ThermoML. Paper not read."
+  },
   "crovetto1982solubilities": {
    "citation": "Crovetto, R.; Fernandez-Prini, R.; Japas, M. L. Solubilities of inert gases and methane in H2O and in D2O in the temperature range of 300 to 600 K. J. Chem. Phys. 1982, 76, 1077-1086.",
    "doi": "10.1063/1.443074",
@@ -251524,6 +251595,16 @@
    "tier": "",
    "notes": "Cited in a record, for example as a vapor pressure table published by NIST (ThermoML). Paper not read."
   },
+  "ortega2006propyl": {
+   "citation": "Ortega, J.; Espiau, F.; Sabater, G.; Postigo, M. Correlation and Prediction of Excess Quantities and Vapor-Liquid Equilibria of Alkyl Esters + tert-Butyl Alcohol: Experimental Data for Propyl Esters + tert-Butyl Alcohol. Journal of Chemical & Engineering Data 2006, 51, 730-742.",
+   "doi": "10.1021/je060003c",
+   "url": "https://doi.org/10.1021/je060003c",
+   "crossref_verified": "y",
+   "full_text_read": "n",
+   "access": "data tables via NIST ThermoML",
+   "tier": "",
+   "notes": "Data table read in NIST ThermoML. Paper not read."
+  },
   "ouellette1977register": {
    "citation": "Ouellette, R. P.; King, J. A. Chemical Week Pesticides Register. McGraw-Hill: New York, 1977.",
    "doi": "",
@@ -253274,6 +253355,16 @@
    "tier": "",
    "notes": "Named in the origin chain of a FreeSolv value. Citation as given by Hine and Mookerjee (1975). A handbook."
   },
+  "stephenson1986esters": {
+   "citation": "Stephenson, R.; Stuart, J. Mutual binary solubilities: water-alcohols and water-esters. Journal of Chemical & Engineering Data 1986, 31, 56-70.",
+   "doi": "10.1021/je00043a019",
+   "url": "https://doi.org/10.1021/je00043a019",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "MSK (ACS)",
+   "tier": "",
+   "notes": "Solubilities of 31 alcohols and 59 esters in water between 0 and 90 °C (pp. 57-69). The values for isobutyl and isoamyl formate (Tables XXXVI and XXXVIII, p. 61) are affected by hydrolysis, and for propyl and isopropyl formate only the water in the ester was measured."
+  },
   "stephenson1987handbook": {
    "citation": "Stephenson, R. M.; Malanowski, S. Handbook of the Thermodynamics of Organic Compounds. Elsevier: New York, 1987; 552 pp. ISBN 0-444-01240-0; LCCN 87010042; OCLC 15654136.",
    "doi": "",
@@ -253283,6 +253374,26 @@
    "access": "not obtained",
    "tier": "",
    "notes": "Citation as given by Abraham et al. (1994). No DOI found."
+  },
+  "stephenson1992ketones": {
+   "citation": "Stephenson, R. M. Mutual solubilities: water-ketones, water-ethers, and water-gasoline-alcohols. Journal of Chemical & Engineering Data 1992, 37, 80-95.",
+   "doi": "10.1021/je00005a024",
+   "url": "https://doi.org/10.1021/je00005a024",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "MSK (ACS)",
+   "tier": "",
+   "notes": "Solubilities of 83 ketones, ethers, esters and halogen compounds in water between 0 and 90 °C. Isophorone (Table LXIX, p. 90) and bis(2-chloroethyl) ether (Table XXIV, p. 84) still need a measured vapor pressure."
+  },
+  "stephenson1993amines": {
+   "citation": "Stephenson, R. M. Mutual solubility of water and aliphatic amines. Journal of Chemical & Engineering Data 1993, 38, 625-629.",
+   "doi": "10.1021/je00012a039",
+   "url": "https://doi.org/10.1021/je00012a039",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "MSK (ACS)",
+   "tier": "",
+   "notes": "Diisopropylamine mixes with water in all proportions below 28 °C (Table IX, p. 626), so the table gives no solubility at 25 °C."
   },
   "stoelting1972effects": {
    "citation": "Stoelting, R. K.; Longshore, R. E. The effects of temperature on fluroxene, halothane, and methoxyflurane blood-gas and cerebrospinal fluid-gas partition coefficients. Anesthesiology 1972, 36, 503-505.",
