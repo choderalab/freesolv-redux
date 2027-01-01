@@ -59,7 +59,7 @@ from rdkit import Chem
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sander  # noqa: E402
-from completeness import good_enough  # noqa: E402
+from completeness import good_enough, measured_inputs  # noqa: E402
 from consensus import far_outside, low_trust_conflicts  # noqa: E402
 from edit_record import refresh, save  # noqa: E402
 from explain import name as label  # noqa: E402
@@ -290,8 +290,10 @@ def settle(rec: dict, dets: list, mid: str) -> tuple[str, bool]:
             over = (d["dg"] - cv["value"]) * (1 if d["inputs"]["kind"] == "vp_solubility" else -1)
             if over > 1.96 * math.hypot(d["sigma"], cv["sigma"]):
                 unsupported, agree = "a limit measured in another paper that was read contradicts it", ""
-    if not unsupported and not good_enough(dets):
-        unsupported, agree = "the only paper read for it has the lowest trust rating, which is not enough to confirm or change a value", ""
+    if not unsupported and not good_enough(dets, mid):
+        unsupported, agree = "the only measurement read for it uses a vapor pressure that was estimated, not measured", ""
+        if measured_inputs(dets, mid):
+            unsupported = "the only paper read for it has the lowest trust rating, which is not enough to confirm or change a value"
     if agree:
         rec["decision"] = "revised_uncertainty"
         rec["decision_override"] = f"FreeSolv's value is kept: {agree}."

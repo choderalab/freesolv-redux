@@ -25,7 +25,7 @@ values are in `curation/`, and `CURATION.md` describes the process. Values follo
 
 | Files | Molecules | Experimental values |
 |---|---|---|
-| **FreeSolv redux**: `database.txt`, `database.json`, `database.pickle` | Only those whose experimental value is supported by at least one measurement that we have read, and not only by one paper with our lowest trust rating | Re-curated value and uncertainty, or the v0.52 value where the measurements agree with it |
+| **FreeSolv redux**: `database.txt`, `database.json`, `database.pickle` | Only those whose experimental value is supported by at least one measurement that we have read, not only by one paper with our lowest trust rating, and not with an estimated vapor pressure or solubility | Re-curated value and uncertainty, or the v0.52 value where the measurements agree with it |
 | **FreeSolv unsafe**: `database_unsafe.txt`, `database_unsafe.json`, `database_unsafe.pickle` | All 642 molecules of v0.52 | The same as redux for the molecules in redux. All others keep their **unverified v0.52 values** |
 
 **Use FreeSolv redux to test or train methods.** Use the unsafe set only if you need all of the original molecules, for example to
@@ -38,8 +38,8 @@ we could not trace the number to a measurement, or could not get or settle that 
 <!-- evidence classes: start -->
 | Evidence | Molecules |
 |---|---|
-| In FreeSolv redux: the value rests on a measurement we have read (`supported`) | 463 |
-| Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value (`weak_evidence`) | 52 |
+| In FreeSolv redux: the value rests on a measurement we have read (`supported`) | 462 |
+| Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value (`weak_evidence`) | 53 |
 | Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 52 |
 | Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 42 |
 | Unsafe only: no usable measurement found yet (`no_usable_number`) | 13 |

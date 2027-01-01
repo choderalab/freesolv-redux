@@ -25,14 +25,23 @@ RATING = {r["key"]: r["rating"] for r in csv.DictReader(open(CURATION / "source_
 LOWEST = "4"
 
 
-def good_enough(dets: list[dict]) -> bool:
+ESTIMATED = {(r["mobley_id"], r["source"]) for r in _rows("estimated_inputs.csv")}  # one half of the measurement was only estimated
+
+
+def measured_inputs(dets: list[dict], mid: str) -> list[dict]:
+    """The measurements used and read whose vapor pressure and solubility were both measured. Extrapolating measured data is allowed."""
+    return [d for d in dets if d["used"] and d["verification"].get("level") in READ and (mid, d["source"]) not in ESTIMATED]
+
+
+def good_enough(dets: list[dict], mid: str) -> bool:
     """Whether the measurements read are good enough to support a value, new or kept.
 
     At least one must come from a paper whose trust rating is not the lowest, or two papers with the lowest rating must agree
     within their uncertainties. The rating describes how well the paper documents its method. It never considers agreement with
-    FreeSolv v0.52 or calculated values. A paper that has not been rated yet does not count as lowest.
+    FreeSolv v0.52 or calculated values. A paper that has not been rated yet does not count as lowest. A measurement that
+    depends on an estimated vapor pressure or solubility gives no support.
     """
-    read = [d for d in dets if d["used"] and d["verification"].get("level") in READ]
+    read = measured_inputs(dets, mid)
     if any(RATING.get(d["source"]) != LOWEST for d in read):
         return True
     return any(a["source"] != b["source"] and abs(a["dg"] - b["dg"]) <= 1.96 * math.hypot(a["sigma"], b["sigma"])
@@ -92,7 +101,7 @@ def waiting_for(rec: dict) -> str | None:
 
 
 CLASSES = {
-    "supported": "The value rests on at least one measurement that we have read, from a paper without the lowest trust rating, or on two papers with that rating that agree.",
+    "supported": "The value rests on at least one measurement that we have read, from a paper without the lowest trust rating, or on two papers with that rating that agree. No vapor pressure or solubility it needs was only estimated.",
     "weak_evidence": "A measurement was read, but it is too weak, or conflicts too much with others, to confirm or change the value.",
     "compiled_only": "Numbers are known only from compilations or later works. The original measurement has not been read.",
     "source_not_obtained": "The source of the value is known, but we looked for it and could not obtain it.",
@@ -108,7 +117,7 @@ def evidence_class(rec: dict) -> str:
     'no_measurement'. Agreement with FreeSolv or with calculated values plays no part.
     """
     used = [d["verification"].get("level") for d in rec["determinations"] if d["used"]]
-    if rec["decision"] in SETTLED and waiting_for(rec) is None and any(v in READ for v in used) and good_enough(rec["determinations"]):
+    if rec["decision"] in SETTLED and waiting_for(rec) is None and any(v in READ for v in used) and good_enough(rec["determinations"], rec["mobley_id"]):
         return "supported"
     kind = origin_class(rec)
     if kind:

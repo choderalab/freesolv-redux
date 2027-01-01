@@ -189,7 +189,7 @@ compare with earlier work. So there are two sets, written by the same script fro
 
 | Class | Meaning | Files |
 |---|---|---|
-| `supported` | The value rests on at least one measurement that we have read, from a paper without the lowest trust rating, or on two such papers that agree | redux and unsafe |
+| `supported` | The value rests on at least one measurement that we have read, from a paper without the lowest trust rating, or on two papers with that rating that agree, without an estimated input | redux and unsafe |
 | `weak_evidence` | A measurement was read, but it is too weak, or conflicts too much with others, to settle the value | unsafe only |
 | `compiled_only` | Numbers are known only from compilations or later works | unsafe only |
 | `source_not_obtained` | The source is known, but we could not obtain it | unsafe only |
@@ -248,6 +248,16 @@ lowest trust rating, or if two independent papers with the lowest rating agree w
 for v0.52 values that are kept. Agreement between v0.52 and one weakly documented paper proves little, and v0.52 may have taken
 its number from that same paper. The rating describes what the paper reports about its method, so a low rating doesn't mean that the number is
 wrong. Papers that have not been rated yet don't count as lowest. When the rule was extended, 22 molecules moved from redux to the unsafe set.
+
+### Both inputs must be measured
+
+*Added on 2027-01-01.*
+
+Many values are a solubility combined with a vapor pressure. If one of the two was only estimated, for example a vapor pressure worked out from a
+boiling point, the result is half an estimate, and estimates are never used as evidence here. Such a measurement therefore can't by itself
+support a value, whatever the paper's rating. It stays in the record. `extractions/estimated_inputs.csv` lists the measurements this applies to.
+Extrapolating a measured vapor pressure to 25 °C is allowed, with added uncertainty. When the rule was added it moved one more
+molecule, 1,1,1-trimethoxyethane, from redux to the unsafe set.
 
 Molecules in redux whose value rests on one source are labelled on the dashboard and in its plot, and the statistics are given with and
 without them, because nothing independent confirms such a value.
