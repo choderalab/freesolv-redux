@@ -599,6 +599,7 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
             "not_measured": f"{who} calculated this number. It is not a measurement of gas-water partitioning.",
             "no_experiment": f"The trail ends at {name(other['sources'][0])}, which measured another compound. No measurement of this compound is behind the number, so it does not belong to this entry." if other
             else f"The trail leads to {who}, which we " + ("tried to get and could not" if last.get("not_obtained") else "have not read") + ". We can't check yet where the number was measured." if unread
+            else f"The number comes from {who}, a collection that does not say how it was obtained. The likely source is {name(steps[-1]['sources'][0])}, which measured the activity coefficient in water but gives no hydration free energy. The vapor pressure used with it is not stated, so the number can't be checked." if steps[-1].get("input_for") == "activity coefficient" and steps[-1].get("evidence") == "measured"
             else f"The trail ends at {who}. No original experiment, method or measurement conditions behind the number are known to us. The end of the trail below says why.",
         }[trail] + borrowed_words(steps, trail)
     t, _, own = origin(rec)

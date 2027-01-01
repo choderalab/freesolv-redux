@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: mcauliffe1966solubility
+  via: null
+  location: Table II, p. 1271; vapor pressure from Table 1, p. 620 of Verevkin 2000
+  method: vp_solubility
+  tier: B
+  reported: solubility of the liquid = 15 +/- 1.4 g per 10^6 g water, 25 +/- 1.5 C; vapor pressure 7.16 kPa at 25
+    C, from ln(p/Pa) = 24.62 - 4694/T
+  inputs:
+    kind: vp_solubility
+    P: 7.16
+    P_units: kPa
+    P_T_K: 298.15
+    S: 0.014956
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 98.19
+  dg: 1.743
+  sigma: 0.35
+  used: false
+  reason: Not used. The vapor pressure was measured for the cis isomer, and the molecule in FreeSolv v0.52 is the
+    trans isomer. The solubility paper does not say which isomer it used. We have not found a measured vapor pressure
+    for the trans isomer.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-28'
+    note: See extractions/mcauliffe1966solubility.csv.
+  exclusion: physical
+- id: d2
   source: duchowicz2020henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -32,7 +63,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
-- id: d2
+- id: d3
   source: mackay1993illustrated
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -54,7 +85,7 @@ determinations:
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
-- id: d3
+- id: d4
   source: eastcott1988environmentally
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -71,14 +102,14 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
     another entry, so taken to be the same data.
-  duplicate_of: d2
+  duplicate_of: d3
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-01'
   exclusion: duplicate
-- id: d4
+- id: d5
   source: hine1975structural
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -95,7 +126,7 @@ determinations:
   used: false
   reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
     number to one in it. Same number as another entry, so taken to be the same data.
-  duplicate_of: d2
+  duplicate_of: d3
   verification:
     status: verified
     level: compilation
@@ -184,14 +215,13 @@ explanation:
   - work: McAuliffe
     year: 1966
     kind: inputs
-    printed: ''
+    printed: solubility of the liquid = 15 +/- 1.4 g per 10^6 g water
     dg: null
     basis: read
     link: documented
     sources:
     - mcauliffe1966solubility
-    note: Hine 1975 cites it for the solubility in water. It measured this quantity. We have not matched this compound
-      to an entry in it
+    note: Hine 1975 cites it for the solubility in water. It measured this quantity
     input_for: solubility
     evidence: measured
     quantity: solubility
@@ -315,37 +345,48 @@ explanation:
       from other work, so the original measurements have to be identified first. The values found so far agree with
       FreeSolv v0.52 within 0.2 kcal/mol.
   measurements:
-  - id: d1
+  - id: d2
     year: 2020
     trust: not assessed
     weight: 0.5
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
-  - id: d2
+  - id: d3
     year: 1993
     trust: not assessed
     weight: 0.5
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d3
+  - id: d4
     year: 1988
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d4
+  - id: d5
     year: 1975
     trust: not assessed
     weight: null
     appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
       to one in the paper, so the method behind it is unchecked.
+  - id: d1
+    year: 1966
+    trust: good
+    weight: null
+    appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
+      into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
+      and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
+      was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
+      pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
+      are calculated, not measured (p1270-1275).
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Mackay 1993 (50%). They agree
       within their uncertainties. Result: 1.68 ± 0.56 kcal/mol. A further 0.20 kcal/mol was added for an error shared
-      by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none
-      of the papers used has a method we rate good or better.'
+      by the measurements (shared vapor pressures and solubilities). Read but set aside: McAuliffe 1966 (1.74 kcal/mol,
+      a known problem with the measurement). We rate this result provisional, because none of the papers used has
+      a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - 1.672
