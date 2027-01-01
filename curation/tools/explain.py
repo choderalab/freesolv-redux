@@ -462,7 +462,7 @@ def inputs_words(steps: list[dict]) -> str:
         q, m, p, c, u = t["quantity"], t["measured"], t["likely"], t["compiled"], t["unknown"]
         if m:
             read = [x for x in m if x["basis"] != "cited"]
-            s = f"The {q} was measured by {one(m)}" + (", which we read" if len(read) == len(m) else ", which we have not read" if not read else f"; we read {one(read)}") + "."
+            s = f"The {q} was measured by {one(m)}" + (", whose numbers we read in an IUPAC data sheet" if {k for g in m for k in g["sources"]} == {"price1976aqueous"} else ", which we read" if len(read) == len(m) else ", which we have not read" if not read else f"; we read {one(read)}") + "."
             if p + c + u:
                 s += f" {one(p + c + u)} {'is' if len(p + c + u) == 1 else 'are'} also cited for it."
         elif p and all(x["sources"][0].startswith("boilingpoints_") for x in p):

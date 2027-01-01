@@ -94,23 +94,55 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-30'
     note: See extractions/polak1973mutual.csv.
+- id: d4
+  source: price1976aqueous
+  via: null
+  location: IUPAC data sheet, Solubility Data Series vol. 37, p. 305; vapor pressure from Willingham 1945, Table
+    3, p. 239
+  method: vp_solubility
+  tier: B
+  reported: solubility 13.0 +/- 0.2 mg per kg of water at 25 C; vapor pressure 211.8 mmHg at 25 C
+  inputs:
+    kind: vp_solubility
+    P: 211.7578
+    P_units: mmHg
+    P_T_K: 298.15
+    S: 0.012962
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 86.18
+    compiler_rel_sigma: 0.15
+  dg: 2.564
+  sigma: 0.35
+  used: true
+  reason: Read in an IUPAC Solubility Data Series sheet; the paper itself was not read. Price's article was not
+    read; its numbers were read in the IUPAC data sheet. The vapor pressure was measured from 12.8 to 61.1 C. A
+    later paper in the same volumes (Krzyzanowska 1978) is not used, because the IUPAC editors doubt that it is
+    independent of Price's.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: read from the text of the data sheet, then compared with the page image
+    date: '2027-01-01'
+    note: See the IUPAC data sheet named in the location.
 consensus:
-  value: 2.228
-  sigma: 0.196
+  value: 2.268
+  sigma: 0.167
   method: random_effects_hk
-  birge_ratio: 0.932
+  birge_ratio: 0.884
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 3
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists 2.51 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them
-  read in the original paper (Ashworth 1988, McAuliffe 1966, Polak 1973). They range from 2.08 to 2.53 kcal/mol.
-  The combined value is 2.23 ± 0.20 kcal/mol.
+rationale: FreeSolv v0.52 lists 2.51 kcal/mol with a placeholder uncertainty. 4 measurements were used, 4 of them
+  read in the original paper (Ashworth 1988, McAuliffe 1966, Polak 1973, Price 1976). They range from 2.08 to 2.56
+  kcal/mol. The combined value is 2.27 ± 0.17 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -321,7 +353,7 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, 2.23 ± 0.20 kcal/mol, is 0.28 kcal/mol from FreeSolv v0.52''s value, so the value
+    text: 'The combined evidence, 2.27 ± 0.17 kcal/mol, is 0.24 kcal/mol from FreeSolv v0.52''s value, so the value
       is kept and only its uncertainty changes. Reason: the difference is close to 0.1 kcal/mol, the smallest change
       that is proposed, and the mean or median of the papers read falls below it. McAuliffe 1966 may be the original
       source of FreeSolv v0.52''s value, so it is not independent support.'
@@ -329,17 +361,23 @@ explanation:
   - id: d1
     year: 1988
     trust: good
-    weight: 0.644
+    weight: 0.567
     appraisal: Equal amounts of solute were sealed in bottles with 20 and 200 mL of water, and the ratio of the
       headspace signals gave the constant without any calibration on literature values (p26). Eight estimates over
       two days were made at each of five temperatures from 10 to 30 C, including 25 C, and 16 h was shown to be
       long enough (p26; Howe report p28). The scatter is usually below 6%, but it becomes large when the constant
       is below 0.0015 or above 0.2 atm m3/mol (p30). A second method, air stripping, was used as a check on selected
       compounds (p33-34). Losses were not tested directly.
+  - id: d4
+    year: 1976
+    trust: not assessed
+    weight: 0.119
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
   - id: d3
     year: 1973
     trust: high
-    weight: 0.18
+    weight: 0.158
     appraisal: 'Water and hydrocarbon stood together for at least a week at 25.00 °C, and the dissolved hydrocarbon
       was then extracted into dodecane and measured by gas chromatography against an internal standard. Two ways
       of reaching equilibrium gave the same result, and each solubility was repeated at least twice, with a mean
@@ -349,7 +387,7 @@ explanation:
   - id: d2
     year: 1966
     trust: good
-    weight: 0.176
+    weight: 0.155
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -357,15 +395,15 @@ explanation:
       pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
       are calculated, not measured (p1270-1275).
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Ashworth 1988 (64%), Polak 1973 (18%) and McAuliffe
-      1966 (18%). They agree within their uncertainties. Result: 2.23 ± 0.20 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.26 kcal/mol.'
+      have not read, counts for less. The largest weights are Ashworth 1988 (57%), Polak 1973 (16%) and McAuliffe
+      1966 (16%). They agree within their uncertainties. Result: 2.27 ± 0.17 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.24 kcal/mol.'
     robustness: provisional
     leave_one_out:
-    - 2.164
-    - 2.49
+    - 2.221
+    - 2.51
   references:
     Abraham 1994a: abraham1994hydrogen
     Ashworth 1988: ashworth1988air
@@ -377,6 +415,7 @@ explanation:
     McAuliffe 1963: mcauliffe1963solubility
     McAuliffe 1966: mcauliffe1966solubility
     Polak 1973: polak1973mutual
+    Price 1976: price1976aqueous
     Rizzo 2006: rizzo2006estimation
     Stull 1947: stull1947vapor
   evidence_class: supported
