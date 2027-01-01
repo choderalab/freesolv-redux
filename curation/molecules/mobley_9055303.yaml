@@ -524,29 +524,28 @@ determinations:
       reused from the authors'' earlier work (Battino is a co-author of d1).'
 - id: d20
   source: lutsyk2005new
-  via: sander2023compilation
-  location: Sander 2023 methane page, type M
+  via: null
+  location: Table 2, p. 1185
   method: direct_partition
   tier: A
-  reported: Hscp 1.4e-5 mol m-3 Pa-1 at 298.15 K
+  reported: gas/water partition coefficient 30.0 +/- 1.0 at 298 K
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 1.4e-05
-    T_K: 298.15
-  dg: 1.991
-  sigma: 0.15
+    form: Kaw_cc
+    value: 30.0
+    T_K: 298.0
+    rel_sigma: 0.033
+  dg: 2.014
+  sigma: 0.02
   used: true
-  reason: Gas/water partition measurement. Not read.
+  reason: Read in the paper. Equal volumes of gas and water at equilibrium, analyzed by gas chromatography.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: verify-3 (AI agent)
-    date: '2026-12-07'
-    note: 'Sander: Lutsyk et al. (2005) 1.4e-5, 1800 K. convert.py gives 1.991/0.150, which matches. The paper is
-      about chloromethanes, and Lutsyk is also the author of d27 (Rudakov & Lutsyk 1979). Whether the methane value
-      is new or repeats the 1979 value is not established.'
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2026-12-31'
+    note: See extractions/lutsyk2005new.csv.
 - id: d21
   source: lekvam1997dissolution
   via: sander2023compilation
@@ -797,10 +796,10 @@ determinations:
     date: '2026-12-28'
     note: See extractions/wauchope1972aqueous.csv.
 consensus:
-  value: 1.993
+  value: 1.995
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.113
+  birge_ratio: 0.12
   tau: 0.0
   method_split: null
   floors_applied:
@@ -814,10 +813,11 @@ flags: []
 rationale: 'FreeSolv v0.52 gives 2.00 +/- 0.20 kcal/mol from Abraham 1990, a compilation (log K_w = -1.452). Methane
   in water is one of the best-measured gas solubilities: 21 used tier A determinations from gas-uptake, gas-stripping,
   headspace, and high-pressure methods agree within about 0.1 kcal/mol, and the high-precision data of Rettich 1981,
-  which the IUPAC evaluation recommends, give 1.99 kcal/mol. The random-effects consensus, 1.99 ± 0.08 kcal/mol,
+  which the IUPAC evaluation recommends, give 1.99 kcal/mol. The random-effects consensus, 2.00 ± 0.08 kcal/mol,
   confirms the FreeSolv v0.52 value; only the uncertainty changes, because FreeSolv v0.52''s 0.20 kcal/mol is much
   larger than the scatter of the measurements. Update of 2026-12-28: values from 18 sources were read in the paper
-  or its published data table; the combined value is now 1.99 ± 0.08 kcal/mol.'
+  or its published data table; the combined value is now 2.00 ± 0.08 kcal/mol. Added on 2026-12-31, after the papers
+  were read: Lutsyk 2005 (2.01 kcal/mol). The combined value is now 2.00 ± 0.08 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -917,8 +917,8 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, 1.99 ± 0.08 kcal/mol, is 0.01 kcal/mol from FreeSolv v0.52's value, so the value
-      is kept and only its uncertainty changes.
+    text: The combined evidence, 2.00 ± 0.08 kcal/mol, equals FreeSolv v0.52's value, so it is kept and only its
+      uncertainty changes.
   measurements:
   - id: d28
     year: 2021
@@ -928,10 +928,9 @@ explanation:
       conditions are unchecked.
   - id: d20
     year: 2005
-    trust: not assessed
-    weight: 0.025
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.113
+    appraisal: Gas-water partition coefficients of methane and the chloromethanes.
   - id: d21
     year: 1997
     trust: not assessed
@@ -941,74 +940,74 @@ explanation:
   - id: d18
     year: 1995
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d22
     year: 1995
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d23
     year: 1989
     trust: good
-    weight: 0.125
+    weight: 0.113
     appraisal: The method is absolute, needs no calibration, and reports leaks, dead volumes and eight replicates
       for each compound. Volumes were read from syringe marks and the reproducibility is poor for very insoluble
       hydrocarbons and for K near 300, and all values are at 37 °C only.
   - id: d19
     year: 1985
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d2
     year: 1982
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
   - id: d1
     year: 1981
     trust: not assessed
-    weight: 0.031
+    weight: 0.028
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d3
     year: 1981
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d9
     year: 1980
     trust: not assessed
-    weight: 0.031
+    weight: 0.028
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d27
     year: 1979
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The original paper was not read. The value is listed as measured in Guthrie, so its method and conditions
       are unchecked.
   - id: d11
     year: 1976
     trust: not assessed
-    weight: 0.031
+    weight: 0.028
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d10
     year: 1974
     trust: not assessed
-    weight: 0.031
+    weight: 0.028
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d4
     year: 1974
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d7
@@ -1032,7 +1031,7 @@ explanation:
   - id: d30
     year: 1972
     trust: not rated
-    weight: 0.008
+    weight: 0.007
     appraisal: This paper reports no partition measurement. It fits published solubilities as a function of temperature
       and combines them with published vapor pressures to give free energies at 25 C (p133-135). The printed errors
       describe only how well the curve fits the points, not the accuracy of the solubilities or vapor pressures.
@@ -1041,18 +1040,18 @@ explanation:
   - id: d8
     year: 1970
     trust: not assessed
-    weight: 0.031
+    weight: 0.028
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d24
     year: 1969
     trust: high
-    weight: 0.156
+    weight: 0.142
     appraisal: A careful gas solubility study with explicit checks of equilibrium, supersaturation and contamination.
   - id: d25
     year: 1966
     trust: good
-    weight: 0.125
+    weight: 0.113
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
@@ -1062,7 +1061,7 @@ explanation:
   - id: d15
     year: 1964
     trust: good
-    weight: 0.125
+    weight: 0.113
     appraisal: Direct gas solubilities. The authors say that their values are 1 to 1.5% too low because some gas
       stayed in the water, which is negligible here.
   - id: d26
@@ -1074,25 +1073,25 @@ explanation:
   - id: d12
     year: 1960
     trust: not assessed
-    weight: 0.031
+    weight: 0.028
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d13
     year: 1952
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d14
     year: 1952
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d16
     year: 1901
     trust: not assessed
-    weight: 0.025
+    weight: 0.023
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d17
@@ -1104,21 +1103,22 @@ explanation:
   synthesis:
     text: 'We combined 22 measurements from 22 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Shoor 1969 (16%), Guitart 1989 (12%) and McAuliffe
-      1966 (12%). They agree within their uncertainties. Result: 1.99 ± 0.08 kcal/mol. The uncertainty was raised
-      to our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. Read but set
-      aside: Bunsen 1855 (1.99 kcal/mol, a known problem with the measurement). We rate this result strong, because
-      4 of the 22 papers used are rated good or better, and no single paper moves the value by as much as 0.01 kcal/mol.'
+      have not read, counts for less. The largest weights are Shoor 1969 (14%), Lutsyk 2005 (11%) and Guitart 1989
+      (11%). They agree within their uncertainties. Result: 2.00 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. Read but set aside:
+      Bunsen 1855 (1.99 kcal/mol, a known problem with the measurement). We rate this result strong, because 5 of
+      the 22 papers used are rated good or better, and no single paper moves the value by as much as 0.01 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - 1.989
-    - 1.998
+    - 1.992
+    - 2.001
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
     Bunsen 1855: bunsen1855gesetz
     Guitart 1989: guitart1989rapid
+    Lutsyk 2005: lutsyk2005new
     McAuliffe 1963: mcauliffe1963solubility
     McAuliffe 1966: mcauliffe1966solubility
     Rettich 1981: rettich1981solubility

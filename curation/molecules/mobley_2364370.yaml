@@ -148,6 +148,32 @@ determinations:
     date: '2026-12-28'
     note: See extractions/kim2014recent.csv.
 - id: d6
+  source: kolb1992partition
+  via: null
+  location: Table III, p. 239
+  method: direct_partition
+  tier: A
+  reported: water/air partition coefficient 31.4 at 40 C; slope of ln K against 1/T 3971 K from 40 to 80 C
+  inputs:
+    kind: henry
+    form: Kwa_cc
+    value: 31.4
+    T_K: 313.15
+    rel_sigma: 0.1
+    dlnH_dinvT_K: 4277.0
+  dg: -2.419
+  sigma: 0.062
+  used: true
+  reason: Read in the paper. Headspace gas chromatography against a vapor standard, at 40 C and above; moved to
+    25 C with the slope in the paper, changed from a ratio of concentrations to a Henry constant.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/kolb1992partition.csv.
+- id: d7
   source: ruth2001interactions
   via: null
   location: Table 1, p. 2410
@@ -173,7 +199,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2001interactions.csv.
-- id: d7
+- id: d8
   source: ruth2002influence
   via: null
   location: Table 4, p. 1032
@@ -200,7 +226,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-31'
     note: See extractions/ruth2002influence.csv.
-- id: d8
+- id: d9
   source: ruth2002lactoglobulin
   via: null
   location: Table 1, p. 159
@@ -225,7 +251,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/ruth2002lactoglobulin.csv.
-- id: d9
+- id: d10
   source: tewari1982aqueous
   via: null
   location: Table VI, p. 453; vapor pressure from NIST WebBook Antoine fit (Kliment)
@@ -253,7 +279,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-31'
     note: See extractions/tewari1982aqueous.csv.
-- id: d10
+- id: d11
   source: welke1998sorption
   via: null
   location: Table 1, p. 1101
@@ -277,7 +303,7 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-28'
     note: See extractions/welke1998sorption.csv.
-- id: d11
+- id: d12
   source: helburn2008henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -292,31 +318,7 @@ determinations:
   dg: -2.342
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
-  exclusion: pending
-- id: d12
-  source: kolb1992partition
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 2.3E-02 mol/(m3 Pa) at 298.15 K, temperature slope 4300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.023
-    T_K: 298.15
-  dg: -2.396
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 6 papers
+  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 7 papers
     with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
@@ -326,10 +328,10 @@ determinations:
     date: '2027-01-01'
   exclusion: pending
 consensus:
-  value: -2.611
+  value: -2.573
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.584
+  birge_ratio: 0.737
   tau: 0.0
   method_split: null
   floors_applied:
@@ -337,13 +339,13 @@ consensus:
   tiers:
   - A
   - B
-  n: 10
+  n: 11
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -2.64 kcal/mol with a placeholder uncertainty. 10 measurements were used, 10 of
-  them read in the original paper (Fenclova 2014, Ioffe 1984, Kaneko 1994, Kieckbusch 1979, Kim 2014, van Ruth 2001,
-  van Ruth 2002a, van Ruth 2002b, Tewari 1982, Welke 1998). They range from -2.99 to -2.42 kcal/mol. The combined
-  value is -2.61 ± 0.08 kcal/mol.
+rationale: FreeSolv v0.52 lists -2.64 kcal/mol with a placeholder uncertainty. 11 measurements were used, 11 of
+  them read in the original paper (Fenclova 2014, Ioffe 1984, Kaneko 1994, Kieckbusch 1979, Kim 2014, Kolb 1992,
+  van Ruth 2001, van Ruth 2002a, van Ruth 2002b, Tewari 1982, Welke 1998). They range from -2.99 to -2.42 kcal/mol.
+  The combined value is -2.57 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -428,61 +430,61 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −2.61 ± 0.08 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −2.57 ± 0.08 kcal/mol, is 0.07 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes. Ioffe 1984 and Kieckbusch 1979 may be the original source of FreeSolv
       v0.52's value, so it is not independent support.
   measurements:
   - id: d1
     year: 2014
     trust: not assessed
-    weight: 0.062
+    weight: 0.05
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d5
     year: 2014
     trust: good
-    weight: 0.035
+    weight: 0.028
     appraisal: About 118 micrograms of each of 14 compounds were added to closed vials with four different ratios
       of gas to water at 25 C, and both phases were analysed on the same instrument (p79). The strong points are
       the measured pH, the complete mass balance, which closed within 5% for the oxygenates, and the close agreement
       of the four vials (p79-83). Against this, the equilibration time rests on a test that is not shown, all compounds
       were present together at up to about 118 mg/L each, and bath tolerance and exact purities are missing. The
       authors chose the better phase for each group by its repeatability.
-  - id: d11
+  - id: d12
     year: 2008
     trust: not assessed
     weight: null
     appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
       conditions are unchecked.
-  - id: d7
-    year: 2002
-    trust: limited
-    weight: 0.026
-    appraisal: The compounds were mixed together and shaken for only 6 minutes. The values must be corrected from
-      37 °C.
   - id: d8
     year: 2002
+    trust: limited
+    weight: 0.021
+    appraisal: The compounds were mixed together and shaken for only 6 minutes. The values must be corrected from
+      37 °C.
+  - id: d9
+    year: 2002
     trust: low
-    weight: 0.01
+    weight: 0.008
     appraisal: Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
       the liquid concentration was corrected for what had moved into the gas. The measurement is 12 C above 25 C,
       with no other temperature from which to correct it.
-  - id: d6
+  - id: d7
     year: 2001
     trust: limited
-    weight: 0.026
+    weight: 0.021
     appraisal: Twenty aroma compounds were equilibrated together over distilled water at 37 C and the headspace
       was analyzed by gas chromatography with external standards (p2410). Triplicates scatter by 3.6% on average,
       lower concentrations gave the same result, and mixing the compounds made no significant difference (p2410).
       Equilibration was only 6 min, justified by preliminary tests that are not shown. Purity and losses are not
       discussed. The measurement was made at 37 C only, so it gives no 25 C value without a temperature coefficient
       from elsewhere.
-  - id: d10
+  - id: d11
     year: 1998
     trust: limited
-    weight: 0.069
+    weight: 0.055
     appraisal: 'Air-water partition coefficients at 25 C were taken from the slope of headspace concentration against
       water concentration, as a side result of a study on plant surfaces (p1099-1101). The plots were linear and
       compounds were at least 97% pure. For water, the number of points, the equilibration test, losses and any
@@ -492,53 +494,53 @@ explanation:
   - id: d3
     year: 1994
     trust: good
-    weight: 0.249
+    weight: 0.199
     appraisal: Water and air from the same sealed vial were injected into one gas chromatograph, so the partition
       coefficient is a simple ratio that needs no standards. Compounds were over 99% pure, each was measured five
       times, and methanol gave the same result at three concentrations and three liquid volumes. All values are
       at 37 C. Vapor lost by condensing or sticking in the gas syringe was not tested; this would make the partition
       coefficient too high, most of all for alcohols, whose vapor is very dilute.
-  - id: d12
+  - id: d6
     year: 1992
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
+    trust: good
+    weight: 0.199
+    appraisal: Water-air partition coefficients of 12 solvents. The values for hexane and cyclohexane are below
+      what the method can resolve.
   - id: d2
     year: 1984
     trust: good
-    weight: 0.249
+    weight: 0.199
     appraisal: 'The constants come from ratios of peak areas in repeated extractions, so no literature value or
       detector calibration is needed. Scatter is 1 to 4% over wide concentration ranges, and n-butyl acetate gave
       87 and 86 at 25 °C by two different methods. The continuous extraction method is described in another paper,
       sample purity is not given in numbers, and only about 30 minutes of shaking was allowed. Several values were
       measured at 15 or 20 °C and must be corrected to 25 °C. For this compound: Two methods agree at 25 °C (87
       and 86, p2502), which makes this the best supported value in the paper.'
-  - id: d9
+  - id: d10
     year: 1982
     trust: good
-    weight: 0.025
+    weight: 0.02
     appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
       so the 1% precision is not the accuracy.
   - id: d4
     year: 1979
     trust: good
-    weight: 0.249
+    weight: 0.199
     appraisal: 'A careful direct measurement: both phases analysed on one detector, close temperature control, sorption
       errors identified and removed, and at least four cells per compound. Purity and pH are not stated, the volume
       calibration was checked with one compound only, and errors are ranges.'
   synthesis:
-    text: 'We combined 10 measurements from 10 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 11 measurements from 11 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Kaneko 1994 (25%), Ioffe 1984 (25%) and Kieckbusch
-      1979 (25%). They agree within their uncertainties. Result: −2.61 ± 0.08 kcal/mol. The uncertainty was raised
-      to our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. We rate this
-      result strong, because 5 of the 10 papers used are rated good or better, and no single paper moves the value
-      by more than 0.03 kcal/mol.'
+      have not read, counts for less. The largest weights are Kaneko 1994 (20%), Kolb 1992 (20%) and Ioffe 1984
+      (20%). They agree within their uncertainties. Result: −2.57 ± 0.08 kcal/mol. The uncertainty was raised to
+      our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. We rate this result
+      strong, because 6 of the 11 papers used are rated good or better, and no single paper moves the value by more
+      than 0.04 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - -2.639
-    - -2.6
+    - -2.611
+    - -2.555
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
@@ -549,6 +551,7 @@ explanation:
     Kaneko 1994: kaneko1994partition
     Kieckbusch 1979: kieckbusch1979improved
     Kim 2014: kim2014recent
+    Kolb 1992: kolb1992partition
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Tewari 1982: tewari1982aqueous

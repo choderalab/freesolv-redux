@@ -86,6 +86,31 @@ determinations:
     date: '2026-12-29'
     note: See extractions/kim2016simple.csv.
 - id: d4
+  source: servant1991carboxylic
+  via: null
+  location: Table I, p. 373
+  method: direct_partition
+  tier: A
+  reported: Henry constant 6.2, 6.7 and 3.5 x 1E3 M/atm at 1, 10 and 1E5 ppmv in water at 296.1 K
+  inputs:
+    kind: henry
+    form: Hcp_M_atm
+    value: 6700.0
+    T_K: 296.1
+  dg: -7.01
+  sigma: 0.162
+  used: false
+  reason: Not used. The dilute solutions are partly ionized and the paper does not say that it corrected for this;
+    the strongest solution, about 10% acid, is not dilute.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/servant1991carboxylic.csv.
+  exclusion: pending
+- id: d5
   source: vonhartungen2004proton
   via: null
   location: Table 2, p. 247
@@ -113,7 +138,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/vonhartungen2004proton.csv.
   exclusion: physical
-- id: d5
+- id: d6
   source: wolfenden1981affinities
   via: null
   location: Table I, column 3, footnote h (p. 850)
@@ -140,30 +165,6 @@ determinations:
     by: two independent readings (AI agents)
     date: '2026-12-07'
     note: See extractions/wolfenden1981affinities.csv.
-- id: d6
-  source: servant1991carboxylic
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 6.1E+01 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 61.0
-    T_K: 298.15
-  dg: -7.066
-  sigma: 0.15
-  used: false
-  reason: 'Measured value listed by Sander; the original paper was not read. Kept as a cross-check only: 4 papers
-    with sound methods were read, and they set the value.'
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
-  exclusion: pending
 consensus:
   value: -6.803
   sigma: 0.217
@@ -314,7 +315,7 @@ explanation:
       syringe walls, 20% for propionic acid and 75% for hexanoic acid, and the result depends on the correction
       for it. A second route in the same paper, from the liquid phase, gave constants 20 to 120 times smaller, and
       the authors set it aside. The pH is not given.
-  - id: d4
+  - id: d5
     year: 2004
     trust: limited
     weight: null
@@ -330,13 +331,12 @@ explanation:
     weight: 0.322
     appraisal: Partial pressures were measured over dilute solutions acidified so that the acid is not ionized.
       The result did not depend on the nitrogen flow, so equilibrium was reached.
-  - id: d6
+  - id: d4
     year: 1991
-    trust: not assessed
+    trust: low
     weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d5
+    appraisal: Apparent Henry constants of four acids that change with concentration.
+  - id: d6
     year: 1981
     trust: good
     weight: 0.287
@@ -357,9 +357,10 @@ explanation:
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Khan 1995 (32%), Wolfenden 1981 (29%) and Kim 2016
       (23%). The measurements scatter more than their uncertainties explain, so an extra 0.30 kcal/mol was allowed
-      for each and the final uncertainty is wider. Result: −6.80 ± 0.22 kcal/mol. Read but set aside: von Hartungen
-      2004 (−6.87 kcal/mol, a known problem with the measurement). We rate this result moderate, because 2 of the
-      4 papers used are rated good or better, and leaving out one paper moves the value by up to 0.17 kcal/mol.'
+      for each and the final uncertainty is wider. Result: −6.80 ± 0.22 kcal/mol. Read but set aside: Servant 1991
+      (−7.01 kcal/mol, an unresolved question); von Hartungen 2004 (−6.87 kcal/mol, a known problem with the measurement).
+      We rate this result moderate, because 2 of the 4 papers used are rated good or better, and leaving out one
+      paper moves the value by up to 0.17 kcal/mol.'
     robustness: moderate
     leave_one_out:
     - -6.974
@@ -372,6 +373,7 @@ explanation:
     Kim 2016: kim2016simple
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Servant 1991: servant1991carboxylic
     Wolfenden 1981: wolfenden1981affinities
     von Hartungen 2004: vonhartungen2004proton
   evidence_class: supported
