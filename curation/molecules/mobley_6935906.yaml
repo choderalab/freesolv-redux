@@ -12,9 +12,9 @@ determinations:
 - id: d1
   source: cal2006terpenes
   via: null
-  location: Table 1, p. 308; vapor pressure from ThermoML v2020-09-30, 10.1016/j.jct.2015.02.015
-  method: vp_solubility
-  tier: B
+  location: Table 1, p. 308; vapor pressure from Kozlovskiy 2015, Table 5, p. 70
+  method: other_cycle
+  tier: C
   reported: solubility 0.054 +/- 0.0007 mg/mL at 20 C; vapor pressure 12.2 Pa at 25 C, with enthalpy of vaporization
     62.5 kJ/mol
   inputs:
@@ -29,10 +29,13 @@ determinations:
     dH_phase_kJ: 62.5
     dH_phase_sigma_kJ: 1.8
   dg: -2.46
-  sigma: 0.381
+  sigma: 0.427
   used: true
-  reason: Read in the paper. The vapor pressure was measured at 25 C by Kozlovskiy 2015 and read in the NIST data
-    file, not in its paper. Published solubilities of this compound disagree 25-fold or more.
+  reason: 'Read in the paper. Read with its solubility at 20 C. Published solubilities of this compound disagree
+    25-fold or more. The vapor pressure, 12.2 Pa at 25 C, was read in Kozlovskiy 2015 (Table 5, p. 70). It was not
+    measured directly: it was found from gas chromatography retention times by correlation with reference esters,
+    on a sample of 81% purity. The same table lists 14.8 Pa from other work, so this half of the value counts as
+    less certain (tier C).'
   duplicate_of: null
   verification:
     status: verified
@@ -43,9 +46,9 @@ determinations:
 - id: d2
   source: gok2011linalyl
   via: null
-  location: Table 2, p. 522; vapor pressure from ThermoML v2020-09-30, 10.1016/j.jct.2015.02.015
-  method: vp_solubility
-  tier: B
+  location: Table 2, p. 522; vapor pressure from Kozlovskiy 2015, Table 5, p. 70
+  method: other_cycle
+  tier: C
   reported: solubility 0.0014 mass fraction at 298.2 K; vapor pressure 12.2 Pa at 25 C
   inputs:
     kind: vp_solubility
@@ -57,10 +60,13 @@ determinations:
     MW: 196.29
     S_T_K: 298.2
   dg: -4.313
-  sigma: 0.35
+  sigma: 0.4
   used: true
-  reason: Read in the paper. Cloud point seen by eye. The values at 25, 35 and 45 C are 0.0014, 0.0012 and 0.0014
-    mass fraction.
+  reason: 'Read in the paper. Cloud point seen by eye. The values at 25, 35 and 45 C are 0.0014, 0.0012 and 0.0014
+    mass fraction. The vapor pressure, 12.2 Pa at 25 C, was read in Kozlovskiy 2015 (Table 5, p. 70). It was not
+    measured directly: it was found from gas chromatography retention times by correlation with reference esters,
+    on a sample of 81% purity. The same table lists 14.8 Pa from other work, so this half of the value counts as
+    less certain (tier C).'
   duplicate_of: null
   verification:
     status: verified
@@ -71,9 +77,9 @@ determinations:
 - id: d3
   source: weidenhamer1993monoterpenoids
   via: null
-  location: Fig. 1, p. 1803; vapor pressure from ThermoML v2020-09-30, 10.1016/j.jct.2015.02.015
-  method: vp_solubility
-  tier: B
+  location: Fig. 1, p. 1803; vapor pressure from Kozlovskiy 2015, Table 5, p. 70
+  method: other_cycle
+  tier: C
   reported: solubility below 10 ppm by weight; vapor pressure 12.2 Pa at 25 C
   inputs:
     kind: vp_solubility
@@ -85,11 +91,12 @@ determinations:
     MW: 196.29
     S_T_K: 298.15
   dg: -1.385
-  sigma: 0.35
+  sigma: 0.4
   used: false
-  reason: 'Not used: a limit, not a value. The paper gives only an upper limit for the solubility. The vapor pressure
-    was measured at 25 C by Kozlovskiy 2015 and read in the NIST data file, not in its paper. Published solubilities
-    of this compound disagree 25-fold or more.'
+  reason: 'Not used: a limit, not a value. The paper gives only an upper limit for the solubility. The vapor pressure,
+    12.2 Pa at 25 C, was read in Kozlovskiy 2015 (Table 5, p. 70). It was not measured directly: it was found from
+    gas chromatography retention times by correlation with reference esters, on a sample of 81% purity. The same
+    table lists 14.8 Pa from other work, so this half of the value counts as less certain (tier C).'
   duplicate_of: null
   verification:
     status: verified
@@ -102,19 +109,19 @@ consensus:
   value: -3.374
   sigma: 1.702
   method: random_effects_hk
-  birge_ratio: 3.005
-  tau: 1.236
+  birge_ratio: 2.748
+  tau: 1.22
   method_split: null
   floors_applied: []
   tiers:
-  - B
+  - C
   n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv v0.52 lists -2.49 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in
-  the original paper (Cal 2006, Gök 2011). They range from -4.31 to -2.46 kcal/mol. The combined value is -3.37
-  ± 1.70 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because the measurements
-  disagree too much (combined uncertainty above 0.6 kcal/mol).
+rationale: FreeSolv v0.52 lists -2.49 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Cal
+  2006, Gök 2011). They range from -4.31 to -2.46 kcal/mol. The combined value is -3.37 ± 1.70 kcal/mol. FreeSolv
+  v0.52's value is kept until more of the original papers are read, because the measurements disagree too much (combined
+  uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -153,7 +160,7 @@ explanation:
     sources:
     - gok2011linalyl
     note: Guthrie 2014 cites it for the solubility (Table 2, reference 202). Table 2, p. 522; vapor pressure from
-      ThermoML v2020-09-30, Kozlovskiy 2015
+      Kozlovskiy 2015, Table 5, p. 70
     input_for: solubility
     evidence: measured
     quantity: solubility
@@ -170,7 +177,7 @@ explanation:
     sources:
     - cal2006terpenes
     note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 203). Table 1, p. 308; vapor pressure from
-      ThermoML v2020-09-30, Kozlovskiy 2015. Table 1, p. 308: 0.054 ± 0.0007 mg/mL at 20 °C'
+      Kozlovskiy 2015, Table 5, p. 70. Table 1, p. 308: 0.054 ± 0.0007 mg/mL at 20 °C'
     input_for: solubility
     evidence: measured
     quantity: solubility
@@ -230,7 +237,7 @@ explanation:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Cal 2006 (51%) and Gök 2011 (49%). The measurements
-      scatter more than their uncertainties explain, so an extra 1.24 kcal/mol was allowed for each and the final
+      scatter more than their uncertainties explain, so an extra 1.22 kcal/mol was allowed for each and the final
       uncertainty is wider. Result: −3.37 ± 1.70 kcal/mol. Read but set aside: Weidenhamer 1993 (−1.39 kcal/mol,
       an unresolved question). We rate this result provisional, because none of the papers used has a method we
       rate good or better.'
