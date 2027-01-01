@@ -181,7 +181,7 @@ file would be missed, and the value used like any other. Removing the unverified
 compare with earlier work. So there are two sets, written by the same script from the same records:
 
 - **FreeSolv redux** (`database.*`) holds a molecule only if its record is settled, at least one measurement behind the value was read,
-  and every number used from a paper was read twice. A *new* value also needs every source it uses to have been read.
+  that measurement is good enough (see "One lowest-rated paper is not enough"), and every number used from a paper was read twice. A *new* value also needs every source it uses to have been read.
 - **FreeSolv unsafe** (`database_unsafe.*`) holds all 642 molecules. Those in redux have the same values. The others keep their v0.52
   values and uncertainties unchanged, and are marked `UNVERIFIED`.
 
@@ -189,7 +189,7 @@ compare with earlier work. So there are two sets, written by the same script fro
 
 | Class | Meaning | Files |
 |---|---|---|
-| `supported` | The value rests on at least one measurement that we have read | redux and unsafe |
+| `supported` | The value rests on at least one measurement that we have read, from a paper without the lowest trust rating, or on two such papers that agree | redux and unsafe |
 | `weak_evidence` | A measurement was read, but it is too weak, or conflicts too much with others, to settle the value | unsafe only |
 | `compiled_only` | Numbers are known only from compilations or later works | unsafe only |
 | `source_not_obtained` | The source is known, but we could not obtain it | unsafe only |
@@ -239,7 +239,18 @@ left out.
 
 ## Rules instead of case-by-case acceptance
 
-One measurement with the lowest trust rating is not enough to change a value. FreeSolv v0.52's value is then kept until another paper has been read.
+### One lowest-rated paper is not enough
+
+*Extended on 2027-01-01. Before that, one lowest-rated paper could not change a value, but could confirm one.*
+
+A value is settled, and the molecule is in redux, only if at least one measurement we have read comes from a paper rated better than the
+lowest trust rating, or if two independent papers with the lowest rating agree within their uncertainties. This holds for new values and
+for v0.52 values that are kept. Agreement between v0.52 and one weakly documented paper proves little, and v0.52 may have taken
+its number from that same paper. The rating describes what the paper reports about its method, so a low rating doesn't mean that the number is
+wrong. Papers that have not been rated yet don't count as lowest. When the rule was extended, 22 molecules moved from redux to the unsafe set.
+
+Molecules in redux whose value rests on one source are labelled on the dashboard and in its plot, and the statistics are given with and
+without them, because nothing independent confirms such a value.
 
 No value is accepted or adjusted by hand. A person flags molecules whose result looks wrong. Each flag is logged in
 `extractions/flags.csv` with the problem, the rule that failed and how the rule was changed. The new rule then applies to every

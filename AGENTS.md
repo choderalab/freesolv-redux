@@ -39,8 +39,8 @@ ones, and `expt_reference` the source of the experimental value. That source is 
 ## The experimental audit
 
 Every experimental value is being checked against the original measurements. **`database.*`
-(FreeSolv redux) holds a molecule only where the record is settled, a measurement behind the value was read, and every number used was
-read twice. `database_unsafe.*` holds every molecule, and the rest keep their v0.52 values there, marked as unverified.** Use redux for any
+(FreeSolv redux) holds a molecule only where the record is settled, a measurement behind the value was read, its support is more than one paper with the
+lowest trust rating (`good_enough` in `completeness.py`), and every number used was read twice. `database_unsafe.*` holds every molecule, and the rest keep their v0.52 values there, marked as unverified.** Use redux for any
 benchmark or training set unless the user asks for all molecules; if you use the unsafe set, say so and report the unverified
 molecules separately. `evidence_class` in `curation/tools/completeness.py` decides, and `scripts/update_experimental.py` writes the files; never edit them by hand. Values follow
 from the rules in `CURATION.md`; no value is accepted or adjusted by hand.

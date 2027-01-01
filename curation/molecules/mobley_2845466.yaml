@@ -12,10 +12,11 @@ determinations:
 - id: d1
   source: podoll1986tetrachlorodibenzodioxin
   via: null
-  location: Eq. 1, p. 490
+  location: Eq. 1, p. 490; solubility from Marple 1986, Table II, p. 181
   method: vp_solubility
   tier: B
-  reported: vapor pressure 7.4e-10 torr (measured in this work) and solubility 6e-11 M at 25 C
+  reported: vapor pressure 7.4e-10 torr (measured in this work) at 25 C; solubility 6e-11 M, which is 19.3 +/- 3.7
+    parts per trillion at 22 C in Marple 1986
   inputs:
     kind: vp_solubility
     P: 7.4e-10
@@ -28,8 +29,12 @@ determinations:
   dg: -4.336
   sigma: 0.35
   used: true
-  reason: Read in the paper. The vapor pressure was measured by gas saturation with a radioactive label. The solubility
-    is quoted from another paper.
+  reason: 'Read in the paper. Read in the paper. The vapor pressure was measured by gas saturation with a radioactive
+    label. The solubility was read in Marple 1986, which describes the experiment. It is used at 25 C without correction.
+    Measured solubilities of this compound differ 40-fold: 0.0193 ug/L in Marple 1986, 0.317 ug/L by generator column
+    with a radioactive label (reference 33 of Shiu 1988, a conference abstract), and 0.0079 ug/L with a radioactive
+    label (Adams 1986, quoted by Shiu 1988, not read). Nothing read so far shows which is right, so each vapor pressure
+    keeps the solubility that its own paper used.'
   duplicate_of: null
   verification:
     status: verified
@@ -60,9 +65,12 @@ determinations:
   dg: -5.579
   sigma: 0.35
   used: true
-  reason: Read in the paper. The vapor pressure was measured by the authors. The solubility is quoted from another
-    laboratory and is 16 times the one used by Podoll 1986, which explains most of the difference between the two
-    values.
+  reason: 'Read in the paper. Read in the paper. The vapor pressure was measured by the authors. The solubility
+    is quoted from another laboratory and is 16 times the one used by Podoll 1986, which explains most of the difference
+    between the two values. Measured solubilities of this compound differ 40-fold: 0.0193 ug/L in Marple 1986, 0.317
+    ug/L by generator column with a radioactive label (reference 33 of Shiu 1988, a conference abstract), and 0.0079
+    ug/L with a radioactive label (Adams 1986, quoted by Shiu 1988, not read). Nothing read so far shows which is
+    right, so each vapor pressure keeps the solubility that its own paper used.'
   duplicate_of: null
   verification:
     status: verified
@@ -200,27 +208,31 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - crummett1973determination
-    note: Shiu 1988 cites it for the solubility
+    note: Shiu 1988 cites it for the solubility. Table 1, p. 16, lists 0.2 ppb in water, without a temperature,
+      and credits it to a personal communication from N. E. Skelly, G. Kallos and L. Shadoff at Dow
+    dead_end: The number is a personal communication
     input_for: solubility in Shiu 1988
-    evidence: likely
+    evidence: compiled
     quantity: solubility
     feeds:
     - step: 2
       how: copied
+    trail_end: cold
   - work: Marple et al.
     year: 1986
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - marple1986water
-    note: Shiu 1988 cites it for the solubility
+    note: Shiu 1988 cites it for the solubility. It measured 19.3 ± 3.7 parts per trillion, or 6.0E-11 M, at 22
+      °C (Table II, p. 181)
     input_for: solubility in Shiu 1988
     evidence: measured
     quantity: solubility
@@ -285,7 +297,7 @@ explanation:
     link: documented
     sources:
     - podoll1986tetrachlorodibenzodioxin
-    note: Shiu 1988 cites it for the vapor pressure. Eq. 1, p. 490
+    note: Shiu 1988 cites it for the vapor pressure. Eq. 1, p. 490; solubility from Marple 1986, Table II, p. 181
     input_for: vapor pressure in Shiu 1988
     evidence: measured
     quantity: vapor pressure
@@ -311,9 +323,9 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2012 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by Marple 1986 and Adams 1986, which we have not read. Crummett 1973 and Shiu 1988 are also cited for it. The
-    vapor pressure was measured by Schroy 1985, Podoll 1986 and Rordorf 1985; we read Schroy 1985 and Podoll 1986.
-    Eitzer 1988, Webster 1985, Shiu 1988 and Harner 2000 are also cited for it. The listed uncertainty, 1.00 kcal/mol,
+    by Marple 1986 and Adams 1986; we read Marple 1986. Shiu 1988 and Crummett 1973 are also cited for it. The vapor
+    pressure was measured by Schroy 1985, Podoll 1986 and Rordorf 1985; we read Schroy 1985 and Podoll 1986. Eitzer
+    1988, Webster 1985, Shiu 1988 and Harner 2000 are also cited for it. The listed uncertainty, 1.00 kcal/mol,
     is a stated value.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:

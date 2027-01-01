@@ -49,10 +49,12 @@ consensus:
   tiers:
   - B
   n: 1
-decision: revised_uncertainty
+decision: pending_primary
 flags: []
 rationale: FreeSolv v0.52 lists -4.59 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
-  was used, 1 of them read in the original paper (Guthrie 1980). The combined value is -4.58 ± 0.53 kcal/mol.
+  was used, 1 of them read in the original paper (Guthrie 1980). The combined value is -4.58 ± 0.53 kcal/mol. FreeSolv
+  v0.52's value is kept until more of the original papers are read, because the only paper read for it has the lowest
+  trust rating, which is not enough to confirm or change a value.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -84,13 +86,13 @@ explanation:
   trail: measurement_read
   genealogy_summary: 'The original measurement was found and read: Guthrie 1980. The listed uncertainty, 0.60 kcal/mol,
     is FreeSolv v0.52''s placeholder for a missing one, not a measured error.'
-  assessment_heading: Why the value is kept
+  assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
-  - kind: Evidence agrees with FreeSolv v0.52
+  - kind: Original papers still to be read
     confidence: shown
-    text: The combined evidence, −4.58 ± 0.53 kcal/mol, is 0.01 kcal/mol from FreeSolv v0.52's value, so the value
-      is kept and only its uncertainty changes. Guthrie 1980 may be the original source of FreeSolv v0.52's value,
-      so it is not independent support.
+    text: FreeSolv v0.52's value is kept until more of the original papers are read, because the only paper read
+      for it has the lowest trust rating, which is not enough to confirm or change a value. The compound is therefore
+      only in the unsafe database, with its v0.52 value.
   measurements:
   - id: d1
     year: 1980
@@ -114,7 +116,7 @@ explanation:
     - -4.579
   references:
     Guthrie 1980: guthrie1980acyl
-  evidence_class: supported
+  evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -123,3 +125,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the only paper read for it has the lowest trust rating, which
+  is not enough to confirm or change a value.'

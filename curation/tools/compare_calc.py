@@ -19,6 +19,7 @@ import yaml
 from scipy.stats import rankdata
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from completeness import single_source  # noqa: E402
 from freesolv_io import REPO, read_database  # noqa: E402
 
 CHANGED = ("revised_value", "revised_within_uncertainty")
@@ -56,9 +57,10 @@ def main():
         r = yaml.load((REPO / "curation/molecules" / f"{mid}.yaml").read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         old, ch = float(e["expt"]), r["decision"] in CHANGED
         pts.append(dict(id=mid, name=e["iupac"], calc=float(e["calc"]), old=old,
-                        new=r["consensus"]["value"] if ch else old, changed=ch, redux=r["explanation"]["evidence_class"] == "supported"))
+                        new=r["consensus"]["value"] if ch else old, changed=ch, redux=r["explanation"]["evidence_class"] == "supported", single=single_source(r)))
     rows = []
-    for label, sel in (("All molecules", pts), ("FreeSolv redux", [p for p in pts if p["redux"]]), ("Changed molecules only", [p for p in pts if p["changed"]])):
+    for label, sel in (("All molecules", pts), ("FreeSolv redux", [p for p in pts if p["redux"]]), ("FreeSolv redux, two or more sources", [p for p in pts if p["redux"] and not p["single"]]),
+                       ("FreeSolv redux, one source", [p for p in pts if p["redux"] and p["single"]]), ("Changed molecules only", [p for p in pts if p["changed"]])):
         for s in compare(*([p[k] for p in sel] for k in ("calc", "old", "new"))):
             rows.append(dict(set=label, n=len(sel), **{k: (round(float(v), 4) if not isinstance(v, str) else v) for k, v in s.items()}))
     return pts, rows
@@ -69,5 +71,5 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         Path(sys.argv[1]).write_text(json.dumps(dict(points=points, stats=table)))
     for t in table:
-        print(f"{t['set']:<24}{t['n']:>4}  {t['statistic']:<20}"
+        print(f"{t['set']:<37}{t['n']:>4}  {t['statistic']:<20}"
               + "  ".join(f"{k} {t[k]:6.3f} [{t[k + '_lo']:.3f}, {t[k + '_hi']:.3f}]" for k in ("old", "new", "change")))

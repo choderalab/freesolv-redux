@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import math
 
 from freesolv_io import CURATION
 
@@ -18,6 +19,29 @@ def _rows(name: str) -> list[dict]:
 CLOSED = {r["source"] for r in _rows("not_obtained.csv") if r["search_closed"] == "yes"}  # cannot be obtained
 TRIED = {r["source"] for r in _rows("not_obtained.csv")}  # looked for, not obtained
 SECOND = {r["source"] for r in _rows("second_readings.csv")}
+
+
+RATING = {r["key"]: r["rating"] for r in csv.DictReader(open(CURATION / "source_quality.csv", newline=""))}
+LOWEST = "4"
+
+
+def good_enough(dets: list[dict]) -> bool:
+    """Whether the measurements read are good enough to support a value, new or kept.
+
+    At least one must come from a paper whose trust rating is not the lowest, or two papers with the lowest rating must agree
+    within their uncertainties. The rating describes how well the paper documents its method. It never considers agreement with
+    FreeSolv v0.52 or calculated values. A paper that has not been rated yet does not count as lowest.
+    """
+    read = [d for d in dets if d["used"] and d["verification"].get("level") in READ]
+    if any(RATING.get(d["source"]) != LOWEST for d in read):
+        return True
+    return any(a["source"] != b["source"] and abs(a["dg"] - b["dg"]) <= 1.96 * math.hypot(a["sigma"], b["sigma"])
+               for i, a in enumerate(read) for b in read[i + 1:])
+
+
+def single_source(rec: dict) -> bool:
+    """Whether every measurement used comes from one work."""
+    return len({d["source"] for d in rec["determinations"] if d["used"]}) == 1
 
 
 def unread_origin(rec: dict) -> list[str]:
@@ -68,7 +92,7 @@ def waiting_for(rec: dict) -> str | None:
 
 
 CLASSES = {
-    "supported": "The value rests on at least one measurement that we have read.",
+    "supported": "The value rests on at least one measurement that we have read, from a paper without the lowest trust rating, or on two papers with that rating that agree.",
     "weak_evidence": "A measurement was read, but it is too weak, or conflicts too much with others, to confirm or change the value.",
     "compiled_only": "Numbers are known only from compilations or later works. The original measurement has not been read.",
     "source_not_obtained": "The source of the value is known, but we looked for it and could not obtain it.",
@@ -84,7 +108,7 @@ def evidence_class(rec: dict) -> str:
     'no_measurement'. Agreement with FreeSolv or with calculated values plays no part.
     """
     used = [d["verification"].get("level") for d in rec["determinations"] if d["used"]]
-    if rec["decision"] in SETTLED and waiting_for(rec) is None and any(v in READ for v in used):
+    if rec["decision"] in SETTLED and waiting_for(rec) is None and any(v in READ for v in used) and good_enough(rec["determinations"]):
         return "supported"
     kind = origin_class(rec)
     if kind:
