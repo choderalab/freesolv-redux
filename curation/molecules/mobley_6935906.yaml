@@ -43,32 +43,31 @@ determinations:
 - id: d2
   source: gok2011linalyl
   via: null
-  location: quoted from GuthrieSolv; vapor pressure from ThermoML v2020-09-30, 10.1016/j.jct.2015.02.015
+  location: Table 2, p. 522; vapor pressure from ThermoML v2020-09-30, 10.1016/j.jct.2015.02.015
   method: vp_solubility
   tier: B
-  reported: solubility 1.4 g/kg at 25 C; vapor pressure 12.2 Pa at 25 C
+  reported: solubility 0.0014 mass fraction at 298.2 K; vapor pressure 12.2 Pa at 25 C
   inputs:
     kind: vp_solubility
     P: 12.2
     P_units: Pa
     P_T_K: 298.15
-    S: 0.00711
-    S_units: M
-    S_T_K: 298.15
-  dg: -4.311
+    S: 1.4
+    S_units: g_L
+    MW: 196.29
+    S_T_K: 298.2
+  dg: -4.313
   sigma: 0.35
-  used: false
-  reason: 'Original papers not read; numbers taken from GuthrieSolv. The vapor pressure was measured at 25 C by
-    Kozlovskiy 2015 and read in the NIST data file, not in its paper. Published solubilities of this compound disagree
-    25-fold or more. Set aside: it lies far from the other measurements, and the cause is not known.'
+  used: true
+  reason: Read in the paper. Cloud point seen by eye. The values at 25, 35 and 45 C are 0.0014, 0.0012 and 0.0014
+    mass fraction.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the compilation file
-    date: '2026-12-28'
-    note: See the papers named in the reported value.
-  exclusion: pending
+    level: primary
+    by: two independent readings (AI agents)
+    date: '2027-01-01'
+    note: See extractions/gok2011linalyl.csv.
 - id: d3
   source: weidenhamer1993monoterpenoids
   via: null
@@ -100,22 +99,22 @@ determinations:
     note: See extractions/weidenhamer1993monoterpenoids.csv.
   exclusion: pending
 consensus:
-  value: -2.46
-  sigma: 0.409
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -3.374
+  sigma: 1.702
+  method: random_effects_hk
+  birge_ratio: 3.005
+  tau: 1.236
   method_split: null
   floors_applied: []
   tiers:
   - B
-  n: 1
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv v0.52 lists -2.49 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
-  original paper (Cal 2006). The combined value is -2.46 ± 0.41 kcal/mol. 1 value far from the rest was set aside.
-  FreeSolv v0.52's value is kept until more of the original papers are read, because a limit measured in another
-  paper that was read contradicts it.
+rationale: FreeSolv v0.52 lists -2.49 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in
+  the original paper (Cal 2006, Gök 2011). They range from -4.31 to -2.46 kcal/mol. The combined value is -3.37
+  ± 1.70 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because the measurements
+  disagree too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -149,12 +148,12 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - gok2011linalyl
-    note: Guthrie 2014 cites it for the solubility (Table 2, reference 202). quoted from GuthrieSolv; vapor pressure
-      from ThermoML v2020-09-30, Kozlovskiy 2015
+    note: Guthrie 2014 cites it for the solubility (Table 2, reference 202). Table 2, p. 522; vapor pressure from
+      ThermoML v2020-09-30, Kozlovskiy 2015
     input_for: solubility
     evidence: measured
     quantity: solubility
@@ -197,8 +196,8 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. FreeSolv v0.52 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by Gök 2011 and Cal 2006; we read Cal 2006. The vapor pressure was probably measured by Serpinskii 1958, but
-    we have not read it, so the method is unchecked. The listed uncertainty, 0.85 kcal/mol, is a stated value.
+    by Gök 2011 and Cal 2006, which we read. The vapor pressure was probably measured by Serpinskii 1958, but we
+    have not read it, so the method is unchecked. The listed uncertainty, 0.85 kcal/mol, is a stated value.
   origin_gap:
     status: not_confirmed
     note: The trail leads to Serpinskii 1958, but we have not read it, so the method and conditions are unchecked.
@@ -206,20 +205,20 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv v0.52's value is kept until more of the original papers are read, because a limit measured in
-      another paper that was read contradicts it. The compound is therefore only in the unsafe database, with its
-      v0.52 value.
+    text: FreeSolv v0.52's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol). The compound is therefore only in the unsafe database,
+      with its v0.52 value.
   measurements:
   - id: d2
     year: 2011
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured, so its method and conditions are
-      unchecked.
+    trust: low
+    weight: 0.493
+    appraisal: The paper is about liquid mixtures with ethanol; the solubility in pure water is one point at each
+      temperature.
   - id: d1
     year: 2006
     trust: limited
-    weight: 1.0
+    weight: 0.507
     appraisal: Solubilities of terpenes in water at 20 °C, with good repeatability. Undissolved droplets are a risk
       for such poorly soluble oils.
   - id: d3
@@ -228,12 +227,16 @@ explanation:
     weight: null
     appraisal: Solubilities of 31 monoterpenoids from one careful survey at room temperature.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −2.46 ± 0.41 kcal/mol. Read but set aside:
-      Weidenhamer 1993 (−1.39 kcal/mol, an unresolved question). We rate this result provisional, because it rests
-      on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Cal 2006 (51%) and Gök 2011 (49%). The measurements
+      scatter more than their uncertainties explain, so an extra 1.24 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −3.37 ± 1.70 kcal/mol. Read but set aside: Weidenhamer 1993 (−1.39 kcal/mol,
+      an unresolved question). We rate this result provisional, because none of the papers used has a method we
+      rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -2.46
+    - -4.313
     - -2.46
   references:
     Cal 2006: cal2006terpenes
@@ -246,5 +249,5 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-01'
-decision_override: 'FreeSolv v0.52''s value is kept: a limit measured in another paper that was read contradicts
-  it.'
+decision_override: 'FreeSolv v0.52''s value is kept: the measurements disagree too much (combined uncertainty above
+  0.6 kcal/mol).'
