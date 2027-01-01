@@ -17,6 +17,8 @@ This curation was driven primarily by Anthropic Claude Opus 5.6, with manual ret
 Every experimental value in FreeSolv v0.52 is being checked against the original measurements. The evidence, the reasoning and the proposed
 values are in `curation/`, and `CURATION.md` describes the process. Values follow from written rules, not from case-by-case choices.
 
+**Dashboard:** https://choderalab.github.io/freesolv-redux/ shows the evidence for every molecule, the papers read and the papers still sought.
+
 **This work is in progress.** `curation/REVISIONS.md` lists every change with its time, old and new values, rationale and sources.
 
 ## Two sets of files: FreeSolv redux and FreeSolv unsafe
