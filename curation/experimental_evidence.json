@@ -86044,6 +86044,37 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "amaral2014enthalpy",
+     "via": null,
+     "location": "Table 7, p. 112; solubility from Akay 2021, Table 2, p. 3",
+     "method": "vp_solubility",
+     "tier": "B",
+     "reported": "free energy of sublimation 68.0 +/- 1.5 kJ/mol at 25 C (0.1 MPa gas); solubility 1.76E-03 mole fraction in water at 298.15 K",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 1.222e-07,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 0.0976,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 0.5
+     },
+     "dg": -16.776,
+     "sigma": 0.35,
+     "used": true,
+     "reason": "Read in the paper. Read in both papers. The vapor pressure of the solid was measured by Knudsen effusion from 411 to 433 K and extrapolated to 25 C by the authors; the long extrapolation is given a 50% error. The solubility was measured in another laboratory by shaking for 12 h and liquid chromatography. One author of Amaral 2014 also wrote Szterner 2008, but the measurements are separate.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "two independent readings (AI agents)",
+      "date": "2027-01-01",
+      "note": "See extractions/amaral2014enthalpy.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "guthriesolv",
      "via": null,
      "location": "GuthrieSolv, measured rows and NIST ThermoML",
@@ -86071,8 +86102,8 @@
      "dg": -17.018,
      "sigma": 0.496,
      "used": false,
-     "reason": "Original papers not read; numbers taken from GuthrieSolv. Same data as the paper that was read.",
-     "duplicate_of": "d2",
+     "reason": "Original papers not read; numbers taken from GuthrieSolv. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.",
+     "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
@@ -86080,10 +86111,10 @@
       "date": "2026-12-28",
       "note": "See the papers named in the reported value."
      },
-     "exclusion": "duplicate"
+     "exclusion": "pending"
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "szterner2008solubilities",
      "via": null,
      "location": "Table 2, p. 1740; Table 3, p. 1741",
@@ -86115,23 +86146,21 @@
     }
    ],
    "consensus": {
-    "value": -17.323,
-    "sigma": 0.4,
-    "method": "single",
-    "birge_ratio": null,
-    "tau": null,
+    "value": -17.05,
+    "sigma": 0.503,
+    "method": "random_effects_hk",
+    "birge_ratio": 1.016,
+    "tau": 0.068,
     "method_split": null,
-    "floors_applied": [
-     "single_determination"
-    ],
+    "floors_applied": [],
     "tiers": [
      "B"
     ],
-    "n": 1
+    "n": 2
    },
-   "decision": "pending_primary",
+   "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -16.92 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the original paper (Szterner 2008). The combined value is -17.32 ± 0.40 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because a change would rest on one indirect measurement.",
+   "rationale": "FreeSolv v0.52 lists -16.92 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in the original paper (Amaral 2014, Szterner 2008). They range from -17.32 to -16.78 kcal/mol. The combined value is -17.05 ± 0.50 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -86215,24 +86244,31 @@
     ],
     "trail": "inputs",
     "genealogy_summary": "There is no gas-water measurement behind this number. Geballe 2010 calculated it from a vapor pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured by Szterner 2008, which we read. The vapor pressure was measured by Szterner 2002, which we read. The listed uncertainty, 0.88 kcal/mol, is a stated value.",
-    "assessment_heading": "Why it is not in FreeSolv redux",
+    "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Original papers still to be read",
+      "kind": "Difference too small or uncertain to act on",
       "confidence": "shown",
-      "text": "FreeSolv v0.52's value is kept until more of the original papers are read, because a change would rest on one indirect measurement. The compound is therefore only in the unsafe database, with its v0.52 value."
+      "text": "The combined evidence, −17.05 ± 0.50 kcal/mol, is 0.13 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value."
      }
     ],
     "measurements": [
      {
-      "id": "d2",
+      "id": "d1",
+      "year": 2014,
+      "trust": "limited",
+      "weight": 0.5,
+      "appraisal": "A sound second measurement of this vapor pressure. The enthalpy of sublimation agrees with the earlier one within error."
+     },
+     {
+      "id": "d3",
       "year": 2008,
       "trust": "limited",
-      "weight": 1.0,
+      "weight": 0.5,
       "appraisal": "The solubilities are well described: controlled temperature, three days of mixing, three repeats and stated pH. The vapor pressures were measured far above 25 °C in earlier papers and extrapolated, which is the main source of error. The mole fraction printed for 5-bromouracil does not match its solubility."
      },
      {
-      "id": "d1",
+      "id": "d2",
       "year": null,
       "trust": "not assessed",
       "weight": null,
@@ -86240,11 +86276,11 @@
      }
     ],
     "synthesis": {
-     "text": "One measurement was usable, so its value is taken directly: −17.32 ± 0.40 kcal/mol. The uncertainty was raised to our minimum for a single measurement. We rate this result provisional, because it rests on a single paper.",
+     "text": "We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Amaral 2014 (50%) and Szterner 2008 (50%). The measurements scatter more than their uncertainties explain, so an extra 0.07 kcal/mol was allowed for each and the final uncertainty is wider. Result: −17.05 ± 0.50 kcal/mol. We rate this result provisional, because none of the papers used has a method we rate good or better.",
      "robustness": "provisional",
      "leave_one_out": [
       -17.323,
-      -17.323
+      -16.776
      ]
     },
     "references": {
@@ -86254,14 +86290,14 @@
      "Szterner 2008": "szterner2008solubilities",
      "Zielenkiewicz 2004": "zielenkiewicz2004vapor"
     },
-    "evidence_class": "weak_evidence"
+    "evidence_class": "supported"
    },
    "open_questions": [],
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2027-01-01"
    },
-   "decision_override": "FreeSolv v0.52's value is kept: a change would rest on one indirect measurement."
+   "decision_override": "FreeSolv v0.52's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_3378420": {
    "mobley_id": "mobley_3378420",
@@ -244636,6 +244672,16 @@
    "tier": "",
    "notes": "Named on a trail. Paper not read."
   },
+  "akay2021fluorouracil": {
+   "citation": "Akay, S.; Kayan, B.; Jouyban, A.; Martínez, F. Solubility and dissolution thermodynamics of 5-fluorouracil in (ethanol + water) mixtures. J. Mol. Liq. 2021, 333, 116038.",
+   "doi": "10.1016/j.molliq.2021.116038",
+   "url": "https://doi.org/10.1016/j.molliq.2021.116038",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "MSK",
+   "tier": "",
+   "notes": "Solubility of 5-fluorouracil in water and ethanol mixtures from 20 to 50 C."
+  },
   "alaee1996effect": {
    "citation": "Alaee, M.; Whittal, R. M.; Strachan, W. M. J. The effect of water temperature and composition on Henry's law constant for various PAH's. Chemosphere 1996, 32, 1153-1164.",
    "doi": "10.1016/0045-6535(96)00031-8",
@@ -244761,10 +244807,10 @@
    "doi": "10.1016/j.jct.2014.02.018",
    "url": "https://doi.org/10.1016/j.jct.2014.02.018",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "not checked",
+   "full_text_read": "y",
+   "access": "MSK",
    "tier": "",
-   "notes": "Cited in a record, for example as a vapor pressure table published by NIST (ThermoML). Paper not read."
+   "notes": "Vapor pressure of solid 5-fluorouracil from 411 to 433 K, with the free energy of sublimation at 25 C."
   },
   "ambrose1975thermodynamic": {
    "citation": "Ambrose, D.; Ellender, J. H.; Lees, E. B.; Sprake, C. H. S.; Townsend, R. Thermodynamic properties of organic oxygen compounds XXXVIII. Vapour pressures of some aliphatic ketones. The Journal of Chemical Thermodynamics 1975, 7, 453-472.",
