@@ -109,7 +109,7 @@ solubility that don't belong together, and aldehyde values that count the hydrat
 ## Examples of changed molecules
 
 <!-- changed values: start -->
-**79 of the 484 molecules in FreeSolv redux have a new experimental value.** The other 405 keep their v0.52 value, 392 of them with a revised uncertainty.
+**79 of the 484 molecules in FreeSolv redux have a new experimental value.** The other 405 keep their v0.52 value, 391 of them with a revised uncertainty.
 <!-- changed values: end -->
 
 Here are four that show common causes. The dashboard has them all.

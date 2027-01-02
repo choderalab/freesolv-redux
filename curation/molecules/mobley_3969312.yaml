@@ -61,6 +61,36 @@ determinations:
     date: '2027-01-01'
     note: See extractions/betterton1988henry.csv.
 - id: d3
+  source: carless1960polyoxyethylene
+  via: null
+  location: Results, p. 343; vapor pressure from the NIST WebBook fit to De Mare 1973
+  method: vp_solubility
+  tier: B
+  reported: solubility 3.49 g/L in distilled water at 25 C; vapor pressure 174.1 Pa at 25 C, from a fit to measurements
+    between 0 and 49 C
+  inputs:
+    kind: vp_solubility
+    P: 174.1
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.032886
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.1
+  dg: -3.643
+  sigma: 0.35
+  used: true
+  reason: Read in the paper. The solubility was measured in closed glass vessels, as the average of an under-saturated
+    and an over-saturated mixture. No error is given. The vapor pressure was read in the NIST WebBook, not in its
+    paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-02'
+    note: See extractions/carless1960polyoxyethylene.csv.
+- id: d4
   source: ji2008henry
   via: null
   location: Tables 1 and 2, p. 1094
@@ -86,7 +116,7 @@ determinations:
     date: '2026-12-28'
     note: See extractions/ji2008henry.csv.
   exclusion: pending
-- id: d4
+- id: d5
   source: martinez2012activity
   via: null
   location: ThermoML v2020-09-30, 10.1021/je2013878
@@ -114,7 +144,7 @@ determinations:
     by: scripted read of the NIST file
     date: '2026-12-30'
     note: See extractions/thermoml2020.csv.
-- id: d5
+- id: d6
   source: souchon2004liquid
   via: null
   location: Table 2, p. 43
@@ -139,7 +169,7 @@ determinations:
     by: read by two separate AI agents, the second without seeing the first reading; compared side by side
     date: '2027-01-01'
     note: See extractions/souchon2004liquid.csv.
-- id: d6
+- id: d7
   source: zhou1990apparent
   via: null
   location: Table I, p. 1867
@@ -164,7 +194,7 @@ determinations:
     by: read by two separate AI agents, the second without seeing the first reading; compared side by side
     date: '2027-01-01'
     note: See extractions/zhou1990apparent.csv.
-- id: d7
+- id: d8
   source: allen1998henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -180,7 +210,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain
-    it. Kept as a cross-check only: 5 papers with sound methods were read, and they set the value.'
+    it. Kept as a cross-check only: 6 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -189,22 +219,23 @@ determinations:
     date: '2027-01-02'
   exclusion: pending
 consensus:
-  value: -4.064
+  value: -4.055
   sigma: 0.08
   method: random_effects_hk
-  birge_ratio: 0.76
+  birge_ratio: 0.837
   tau: 0.0
   method_split: null
   floors_applied:
   - consensus_floor
   tiers:
   - A
-  n: 5
+  - B
+  n: 6
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -4.02 kcal/mol with a placeholder uncertainty. 5 measurements were used, 4 of them
-  read in the original paper (Allou 2011, Betterton 1988, Souchon 2004, Zhou 1990) and 1 read in a NIST data file
-  (Martinez 2012). They range from -4.29 to -3.96 kcal/mol. The combined value is -4.06 ± 0.08 kcal/mol.
+rationale: FreeSolv v0.52 lists -4.02 kcal/mol with a placeholder uncertainty. 6 measurements were used, 5 of them
+  read in the original paper (Allou 2011, Betterton 1988, Carless 1960, Souchon 2004, Zhou 1990) and 1 read in a
+  NIST data file (Martinez 2012). They range from -4.29 to -3.64 kcal/mol. The combined value is -4.05 ± 0.08 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -335,25 +366,25 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: 'The combined evidence, −4.06 ± 0.08 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52''s value, so the value
+    text: 'The combined evidence, −4.05 ± 0.08 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52''s value, so the value
       is kept and only its uncertainty changes. Both inputs are real measurements: a vapor pressure by De Maré 1973
       and a solubility of 6.57 g/L by Mitchell 1964. Nothing is clearly wrong. The indirect estimate is about 0.1
       kcal/mol less negative than the combined direct measurements, which is within its likely error.'
   measurements:
-  - id: d4
+  - id: d5
     year: 2012
     trust: not assessed
-    weight: 0.052
+    weight: 0.051
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d1
     year: 2011
     trust: good
-    weight: 0.263
+    weight: 0.257
     appraisal: 'A direct method tested by changing the gas flow and the concentration. The measurements stop at
       20 °C, so the 25 °C values are extrapolated by 5 °C. For this compound: one sentence in the manuscript gives
       47 M/atm at 298 K, but the paper''s tables and fit show that it belongs to 293 K.'
-  - id: d3
+  - id: d4
     year: 2008
     trust: limited
     weight: null
@@ -365,7 +396,7 @@ explanation:
       benzaldehyde, not independent constants. For this compound: NOT A MEASUREMENT FROM THIS PAPER. The value 125
       +/- 14 x 10^-5 is the reference value from Allen 1998 (Table 1, footnote a, p1094). It must not be counted
       as a second, independent result.'
-  - id: d5
+  - id: d6
     year: 2004
     trust: low
     weight: 0.029
@@ -377,16 +408,16 @@ explanation:
       with no uncertainty (p43). At so low a volatility the headspace signal changes little with the gas-to-liquid
       ratio, so this method determines the value weakly (my reasoning; the ratios used are not given). The authors
       report poor repeatability for benzaldehyde in the membrane experiments (p44), not in this measurement.'
-  - id: d7
+  - id: d8
     year: 1998
     trust: not assessed
     weight: null
     appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
       in Sander 2023, so its method and conditions are unchecked.
-  - id: d6
+  - id: d7
     year: 1990
     trust: high
-    weight: 0.328
+    weight: 0.321
     appraisal: 'Air was bubbled through two bottles of dilute carbonyl solution at 10 to 45 C, within 0.1 C, and
       both phases were analyzed by liquid chromatography after conversion to hydrazones (p1864-1865). The result
       did not depend on the number of bottles or on flow rates of 100 to 400 mL/min, wall losses were not detectable,
@@ -398,21 +429,27 @@ explanation:
   - id: d2
     year: 1988
     trust: high
-    weight: 0.328
+    weight: 0.321
     appraisal: A direct method tested for equilibrium by changing liquid depth and gas flow. The constants count
       the aldehyde and its hydrate together, so formaldehyde and acetaldehyde need a hydration constant.
+  - id: d3
+    year: 1960
+    trust: limited
+    weight: 0.022
+    appraisal: Solubilities in water were measured as blanks for a study of soap solutions. How saturation was judged
+      is not stated, and no error is given.
   synthesis:
-    text: 'We combined 5 measurements from 5 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 6 measurements from 6 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Zhou 1990 (33%), Betterton 1988 (33%) and Allou 2011
-      (26%). They agree within their uncertainties. Result: −4.06 ± 0.08 kcal/mol. The uncertainty was raised to
+      have not read, counts for less. The largest weights are Zhou 1990 (32%), Betterton 1988 (32%) and Allou 2011
+      (26%). They agree within their uncertainties. Result: −4.05 ± 0.08 kcal/mol. The uncertainty was raised to
       our minimum of 0.08 kcal/mol, because errors shared by several papers can''t be ruled out. Read but set aside:
-      Ji 2008 (−3.96 kcal/mol, an unresolved question). We rate this result strong, because 3 of the 5 papers used
+      Ji 2008 (−3.96 kcal/mol, an unresolved question). We rate this result strong, because 3 of the 6 papers used
       are rated good or better, and no single paper moves the value by more than 0.04 kcal/mol.'
     robustness: strong
     leave_one_out:
-    - -4.1
-    - -4.026
+    - -4.087
+    - -4.014
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
@@ -420,6 +457,7 @@ explanation:
     Allou 2011: allou2011henry
     Betterton 1988: betterton1988henry
     Cabani 1981: cabani1981group
+    Carless 1960: carless1960polyoxyethylene
     De Maré 1973: demare1973vapour
     Emel'yanenko 2007: emelyanenko2007vapor
     Hine 1975: hine1975structural

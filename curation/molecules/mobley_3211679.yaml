@@ -35,6 +35,41 @@ determinations:
     date: '2027-01-01'
     note: See extractions/bakierowska2003graphical.csv.
 - id: d2
+  source: carless1960polyoxyethylene
+  via: null
+  location: Results, p. 343; vapor pressure from the NIST WebBook fit to Meyer 1973
+  method: vp_solubility
+  tier: B
+  reported: solubility 0.13 g/L in distilled water at 20 C; vapor pressure 11848 Pa at 25 C, from a fit to measurements
+    between 37 and 91 C
+  inputs:
+    kind: vp_solubility
+    P: 11848
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.0015825
+    S_units: M
+    S_T_K: 293.15
+    compiler_rel_sigma: 0.1
+    dH_phase_kJ: 33.5
+    dH_phase_sigma_kJ: 1.0
+    P_T_range_K:
+    - 310.02
+    - 364.53
+  dg: 0.644
+  sigma: 0.384
+  used: true
+  reason: Read in the paper. The solubility was measured in closed glass vessels, as the average of an under-saturated
+    and an over-saturated mixture. No error is given. The vapor pressure is carried to 20 C with an enthalpy of
+    vaporization of 33.5 +/- 1 kJ/mol. It was read in the NIST WebBook, not in its paper.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-02'
+    note: See extractions/carless1960polyoxyethylene.csv.
+- id: d3
   source: mcauliffe1966solubility
   via: null
   location: Table IV, p. 1272
@@ -64,7 +99,7 @@ determinations:
     by: read by two separate AI agents, the second without seeing the first reading; compared side by side
     date: '2027-01-01'
     note: See extractions/mcauliffe1966solubility.csv.
-- id: d3
+- id: d4
   source: nielsen1994henry
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type M, exact structure
@@ -80,7 +115,7 @@ determinations:
   sigma: 0.15
   used: false
   reason: 'Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain
-    it. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.'
+    it. Kept as a cross-check only: 3 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -89,21 +124,22 @@ determinations:
     date: '2027-01-02'
   exclusion: pending
 consensus:
-  value: 0.129
-  sigma: 0.196
+  value: 0.162
+  sigma: 0.136
   method: random_effects_hk
-  birge_ratio: 0.696
+  birge_ratio: 0.986
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 2
-decision: revised_uncertainty
+  n: 3
+decision: confirmed
 flags: []
-rationale: FreeSolv v0.52 lists 0.14 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Bakierowska
-  2003, McAuliffe 1966). They range from 0.11 to 0.36 kcal/mol. The combined value is 0.13 ± 0.20 kcal/mol.
+rationale: FreeSolv v0.52 lists 0.14 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Bakierowska
+  2003, Carless 1960, McAuliffe 1966). They range from 0.11 to 0.64 kcal/mol. The combined value is 0.16 ± 0.14
+  kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -227,13 +263,13 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, 0.13 ± 0.20 kcal/mol, is 0.01 kcal/mol from FreeSolv v0.52's value, so the value
-      is kept and only its uncertainty changes.
+    text: The combined evidence, 0.16 ± 0.14 kcal/mol, is 0.02 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept.
   measurements:
   - id: d1
     year: 2003
     trust: good
-    weight: 0.909
+    weight: 0.852
     appraisal: 'Six sealed vials with different gas and water volumes were equilibrated at 25 C, held to 0.1 C,
       and the partition coefficient was taken from the intercept of a line, without calibration or literature values.
       Each value rests on a single set of six vials with 30 minutes of equilibration, and neither the time nor losses
@@ -241,34 +277,41 @@ explanation:
       and less certain for the poorly soluble cycloalkenes. For this compound: Small intercept: 0.836 +/- 0.141
       (17%); the SD reaches 24% at 293.15 K and the temperature trend is the least regular of the eight, R2 0.953
       (p143-144).'
-  - id: d3
+  - id: d4
     year: 1994
     trust: not assessed
     weight: null
     appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
       in Sander 2023, so its method and conditions are unchecked.
-  - id: d2
+  - id: d3
     year: 1966
     trust: good
-    weight: 0.091
+    weight: 0.085
     appraisal: The solubility of 65 hydrocarbons in distilled water was measured by injecting the saturated water
       into a gas chromatograph (p1267-1268). Purity was mostly above 99%, shaking and stirring gave the same solubility,
       and no emulsion was seen under the microscope (p1268). The scatter is about 2 to 10%, and the temperature
       was 25 +/- 1.5 C. For gases at 1 atm the solubility gives the air-water constant directly. For liquids a vapor
       pressure from another source is needed, and its error adds to that of the solubility; a few entries in parentheses
       are calculated, not measured (p1270-1275).
+  - id: d2
+    year: 1960
+    trust: limited
+    weight: 0.063
+    appraisal: Solubilities in water were measured as blanks for a study of soap solutions. How saturation was judged
+      is not stated, and no error is given.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Bakierowska 2003 (91%) and McAuliffe 1966 (9%). They
-      agree within their uncertainties. Result: 0.13 ± 0.20 kcal/mol. We rate this result provisional, because leaving
-      out one paper moves the value by up to 0.23 kcal/mol.'
+      have not read, counts for less. The largest weights are Bakierowska 2003 (85%), McAuliffe 1966 (8%) and Carless
+      1960 (6%). They agree within their uncertainties. Result: 0.16 ± 0.14 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.32 kcal/mol.'
     robustness: provisional
     leave_one_out:
-    - 0.106
-    - 0.364
+    - 0.129
+    - 0.483
   references:
     Bakierowska 2003: bakierowska2003graphical
+    Carless 1960: carless1960polyoxyethylene
     Guthrie 2014: guthrie2014sampl4
     Linder 1931: linder1931vapor
     McAuliffe 1966: mcauliffe1966solubility
