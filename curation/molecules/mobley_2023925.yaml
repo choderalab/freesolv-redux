@@ -12,21 +12,23 @@ determinations:
 - id: d1
   source: lerman1983osmolarity
   via: null
-  location: Table 2, p. 556
+  location: Table 3, p. 557
   method: direct_partition
   tier: A
-  reported: liquid/gas partition coefficient 0.617 at 37 C, the intercept for distilled water
+  reported: liquid/gas partition coefficient 0.626 +/- 0.05 (standard deviation, n = 7) in distilled water at 37
+    C
   inputs:
     kind: henry
     form: Kwa_cc
-    value: 0.617
+    value: 0.626
     T_K: 310.15
+    rel_sigma: 0.0302
     dlnH_dinvT_K: 5300.0
-  dg: -0.098
-  sigma: 0.15
+  dg: -0.106
+  sigma: 0.019
   used: true
-  reason: Read in the paper. Vial equilibration and gas chromatography at eight salt or sugar concentrations, extrapolated
-    to pure water. Corrected from 37 to 25 C.
+  reason: Read in the paper. Equilibration in syringes and gas chromatography. Corrected from 37 to 25 C. Table
+    2 of the paper gives a slightly different value, the intercept of a line through several salt and sugar solutions.
   duplicate_of: null
   verification:
     status: verified
@@ -50,7 +52,8 @@ determinations:
   dg: -0.103
   sigma: 0.15
   used: true
-  reason: Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain it.
+  reason: Measured value listed by Sander. We looked for the original paper and could not obtain it (Memorial Sloan
+    Kettering does not subscribe to this volume of Biochimica et Biophysica Acta on ScienceDirect).
   duplicate_of: null
   verification:
     status: verified
@@ -58,21 +61,21 @@ determinations:
     by: scripted read of the bulk file
     date: '2027-01-02'
 consensus:
-  value: -0.099
-  sigma: 0.246
+  value: -0.105
+  sigma: 0.188
   method: random_effects_hk
-  birge_ratio: 0.017
+  birge_ratio: 0.011
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
   n: 2
-decision: revised_uncertainty
+decision: revised_within_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists 0.10 kcal/mol with a placeholder uncertainty. 2 measurements were used, 1 of them
-  read in the original paper (Lerman 1983). They range from -0.10 to -0.10 kcal/mol. The combined value is -0.10
-  ± 0.25 kcal/mol.
+  read in the original paper (Lerman 1983). They range from -0.11 to -0.10 kcal/mol. The combined value is -0.10
+  ± 0.19 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -155,18 +158,35 @@ explanation:
   origin_gap:
     status: not_found
     note: 'Cold trail: we read Abraham 1985, and no published measurement is named there.'
-  assessment_heading: Why the value is kept
+  cause: No experiment identified
+  cause_confidence: unknown
+  assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
-  - kind: Difference too small or uncertain to act on
+  - kind: No experiment identified
+    confidence: unknown
+    text: FreeSolv v0.52's 0.10 kcal/mol comes from Rizzo 2006, who took it from Abraham 1994a. The trail leads
+      to Abraham 1985, who took most of its numbers from two reviews and does not say which one gave this number.
+      So the original experiment is not identified and we cannot show what went wrong. Lerman 1983 measured the
+      partitioning of isoflurane between water and gas at 37 °C; corrected to 25 °C, it gives −0.11 kcal/mol. Sander
+      2023 lists nearly the same value, −0.10 kcal/mol, from Smith 1981, which we could not get. The temperature
+      correction also rests on that paper.
+  - kind: No experiment to check
     confidence: shown
-    text: 'The combined evidence, −0.10 ± 0.25 kcal/mol, is 0.20 kcal/mol from FreeSolv v0.52''s value, so the value
-      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
-      value.'
+    text: Without a method, conditions or an uncertainty, the number can't be audited. That does not prove it wrong,
+      but repetition in later compilations is not independent support.
+  - kind: The measurements disagree with it
+    confidence: shown
+    text: 'Both measurements used are more negative than FreeSolv v0.52''s 0.10 kcal/mol, and the combined value
+      differs by 0.21 kcal/mol. Methods: Lerman 1983, gas and liquid equilibrated in glass syringes, the liquid
+      extracted into an evacuated flask, and both gases measured by gas chromatography. We trust Lerman 1983 most:
+      it reports a check that equilibrium was reached, dilute solutions and a calibration that doesn''t rely on
+      other Henry constants. The others carry more doubt. The compound is therefore only in the unsafe database,
+      with its v0.52 value.'
   measurements:
   - id: d1
     year: 1983
     trust: good
-    weight: 0.714
+    weight: 0.833
     appraisal: 'Each compound was measured in both gas and water after a 2 h equilibration that was shown to be
       long enough, with 6 or 7 samples in distilled water. No literature value enters the result. Purity is not
       stated. All data are at 37 °C, so a value at 25 °C needs a temperature correction from another source. For
@@ -175,19 +195,20 @@ explanation:
   - id: d2
     year: 1981
     trust: not assessed
-    weight: 0.286
-    appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
-      in Sander 2023, so its method and conditions are unchecked.
+    weight: 0.167
+    appraisal: We looked for the original paper and could not obtain it (Memorial Sloan Kettering does not subscribe
+      to this volume of Biochimica et Biophysica Acta on ScienceDirect). The value is listed as measured in Sander
+      2023, so its method and conditions are unchecked.
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Lerman 1983 (71%) and Smith 1981 (29%). They agree
-      within their uncertainties. Result: −0.10 ± 0.25 kcal/mol. We rate this result provisional, because only one
+      have not read, counts for less. The largest weights are Lerman 1983 (83%) and Smith 1981 (17%). They agree
+      within their uncertainties. Result: −0.10 ± 0.19 kcal/mol. We rate this result provisional, because only one
       of the papers used was read.'
     robustness: provisional
     leave_one_out:
+    - -0.106
     - -0.103
-    - -0.098
   references:
     Abraham 1985: abraham1985solubility
     Abraham 1990: abraham1990thermodynamics
@@ -196,10 +217,8 @@ explanation:
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
     Smith 1981: smith1981solubility
-  evidence_class: supported
+  evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
-decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
-  value.'

@@ -12,21 +12,22 @@ determinations:
 - id: d1
   source: lerman1983osmolarity
   via: null
-  location: Table 2, p. 556
+  location: Table 3, p. 557
   method: direct_partition
   tier: A
-  reported: liquid/gas partition coefficient 4.51 at 37 C, the intercept for distilled water
+  reported: liquid/gas partition coefficient 4.33 +/- 0.5 (standard deviation, n = 6) in distilled water at 37 C
   inputs:
     kind: henry
     form: Kwa_cc
-    value: 4.51
+    value: 4.33
     T_K: 310.15
+    rel_sigma: 0.0471
     dlnH_dinvT_K: 4100.0
-  dg: -1.184
-  sigma: 0.15
+  dg: -1.16
+  sigma: 0.029
   used: true
-  reason: Read in the paper. Vial equilibration and gas chromatography at eight salt or sugar concentrations, extrapolated
-    to pure water. Corrected from 37 to 25 C.
+  reason: Read in the paper. Equilibration in syringes and gas chromatography. Corrected from 37 to 25 C. Table
+    2 of the paper gives a slightly different value, the intercept of a line through several salt and sugar solutions.
   duplicate_of: null
   verification:
     status: verified
@@ -75,8 +76,9 @@ determinations:
   dg: -1.169
   sigma: 0.15
   used: false
-  reason: 'Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain
-    it. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.'
+  reason: 'Measured value listed by Sander. We looked for the original paper and could not obtain it (Memorial Sloan
+    Kettering does not subscribe to this volume of Biochimica et Biophysica Acta on ScienceDirect). Kept as a cross-check
+    only: 2 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
@@ -85,10 +87,10 @@ determinations:
     date: '2027-01-02'
   exclusion: pending
 consensus:
-  value: -1.192
-  sigma: 0.218
+  value: -1.172
+  sigma: 0.175
   method: random_effects_hk
-  birge_ratio: 0.075
+  birge_ratio: 0.198
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -98,8 +100,8 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists -1.12 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
-  read in the original paper (Lerman 1983, Stoelting 1972). They range from -1.20 to -1.18 kcal/mol. The combined
-  value is -1.19 ± 0.22 kcal/mol.
+  read in the original paper (Lerman 1983, Stoelting 1972). They range from -1.20 to -1.16 kcal/mol. The combined
+  value is -1.17 ± 0.17 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -186,13 +188,13 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −1.19 ± 0.22 kcal/mol, is 0.07 kcal/mol from FreeSolv v0.52's value, so the value
+    text: The combined evidence, −1.17 ± 0.17 kcal/mol, is 0.05 kcal/mol from FreeSolv v0.52's value, so the value
       is kept and only its uncertainty changes.
   measurements:
   - id: d1
     year: 1983
     trust: good
-    weight: 0.565
+    weight: 0.722
     appraisal: 'Each compound was measured in both gas and water after a 2 h equilibration that was shown to be
       long enough, with 6 or 7 samples in distilled water. No literature value enters the result. Purity is not
       stated. All data are at 37 °C, so a value at 25 °C needs a temperature correction from another source. For
@@ -202,12 +204,13 @@ explanation:
     year: 1981
     trust: not assessed
     weight: null
-    appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
-      in Sander 2023, so its method and conditions are unchecked.
+    appraisal: We looked for the original paper and could not obtain it (Memorial Sloan Kettering does not subscribe
+      to this volume of Biochimica et Biophysica Acta on ScienceDirect). The value is listed as measured in Sander
+      2023, so its method and conditions are unchecked.
   - id: d2
     year: 1972
     trust: limited
-    weight: 0.435
+    weight: 0.278
     appraisal: 'Anesthetic vapor was equilibrated with distilled water at 37 C for at least two and a half hours,
       and both phases were then measured against standards. Six to eight determinations agree within about 4%, and
       standards prepared in water offset incomplete extraction. Purity is not stated, equilibrium was assumed rather
@@ -217,13 +220,13 @@ explanation:
   synthesis:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Lerman 1983 (56%) and Stoelting 1972 (44%). They agree
-      within their uncertainties. Result: −1.19 ± 0.22 kcal/mol. We rate this result moderate, because 1 of the
-      2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.01 kcal/mol.'
+      have not read, counts for less. The largest weights are Lerman 1983 (72%) and Stoelting 1972 (28%). They agree
+      within their uncertainties. Result: −1.17 ± 0.17 kcal/mol. We rate this result moderate, because 1 of the
+      2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.03 kcal/mol.'
     robustness: moderate
     leave_one_out:
     - -1.202
-    - -1.184
+    - -1.16
   references:
     Abraham 1985: abraham1985solubility
     Abraham 1990: abraham1990thermodynamics
