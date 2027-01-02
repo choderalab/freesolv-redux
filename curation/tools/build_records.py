@@ -52,7 +52,7 @@ import statistics
 import sys
 from pathlib import Path
 
-from collections import Counter
+from collections import Counter, defaultdict
 
 import yaml
 from rdkit import Chem
@@ -607,11 +607,17 @@ def main(folder: str) -> None:
             txt += " " + UNRESOLVED.get(rec["mobley_id"], "")
         else:
             prim = [d for d in used if d["verification"]["level"] in READ]
-            names = Counter(label(d["source"]) for d in prim)
-            who = ", ".join(n + (f", {k} values" if k > 1 else "") for n, k in names.items())
             kind = "vapor pressure/solubility values" if all(d["tier"] == "B" for d in used) else "measurements"
             txt += f"{len(used)} {kind if len(used) > 1 else kind[:-1]} " + ("were" if len(used) > 1 else "was") + " used"
-            txt += f", {len(prim)} of them read in the original paper ({who})" if prim else ", none of them read in the original paper"
+            how = defaultdict(list)  # say where each number was read: the paper, its abstract, or a transcription of it
+            for d in prim:
+                how["in the abstract" if d["verification"]["level"] == "abstract" else "in the original paper" if d["verification"]["level"] == "primary"
+                    else "in an IUPAC data sheet" if str(d.get("location", "")).startswith("IUPAC data sheet") else "in a NIST data file"].append(label(d["source"]))
+            say = []
+            for h, ns in how.items():
+                k = Counter(ns)
+                say.append(f"{len(ns)} {'of them ' if not say else ''}read {h} ({', '.join(n + (f', {v} values' if v > 1 else '') for n, v in k.items())})")
+            txt += ", " + " and ".join(say) if say else ", none of them read in the original paper"
             if len(used) > 1:
                 txt += f". They range from {min(d['dg'] for d in used):.2f} to {max(d['dg'] for d in used):.2f} kcal/mol"
             txt += f". The combined value is {c['value']:.2f} ± {c['sigma']:.2f} kcal/mol. "

@@ -72,7 +72,7 @@ Verification levels in the records:
 
 The IUPAC Solubility Data Series is free from NIST. Each sheet reprints one paper's solubilities with its method and purity, so it
 counts as a transcription of that paper, never as a measurement of its own. Sheets used so far: Price 1976, from volumes 37 and 38
-(Shaw 1989).
+(Shaw 1989), and the works whose `access` in `sources.csv` starts with "data sheets read".
 
 The first two can support a change. An abstract that prints the number is enough to keep FreeSolv v0.52's value, but not to
 change it. ThermoML values are used only as given in the paper's own units, because NIST's

@@ -10,117 +10,82 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: duchowicz2020henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: stephenson1986esters
+  via: null
+  location: Table XXXVI, p. 61; vapor pressure from the NIST WebBook Antoine fit (Stull 1947)
   method: vp_solubility
   tier: B
-  reported: Hscp = 1.9E-02 mol/(m3 Pa) at 298.15 K
+  reported: solubility 0.93 wt % at 20.8 C and 0.82 wt % at 30.8 C; vapor pressure 5600 Pa at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.019
-    T_K: 298.15
-  dg: -2.282
-  sigma: 0.35
+    kind: vp_solubility
+    P: 5600.0
+    P_units: Pa
+    P_T_K: 298.15
+    S:
+    - 9.3
+    - 8.2
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 102.13
+    compiler_rel_sigma: 0.15
+  dg: -2.153
+  sigma: 0.354
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  reason: Read in the paper. The solubility was measured above and below 25 C on a 96 % sample, and some of the
+    ester reacted with the water. The vapor pressure comes from a collection of older measurements that cover 25
+    C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2027-01-01'
+    note: See extractions/stephenson1986esters.csv.
 - id: d2
-  source: mackay2006handbook
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: traube1884capillaritat
+  via: null
+  location: p. 2304; vapor pressure from the NIST WebBook Antoine fit (Stull 1947)
   method: vp_solubility
   tier: B
-  reported: Hscp = 1.8E-02 mol/(m3 Pa) at 298.15 K
+  reported: soluble in 99 parts of water at 22 C; vapor pressure 5600 Pa at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.018
-    T_K: 298.15
-  dg: -2.25
+    kind: vp_solubility
+    P: 5600.0
+    P_units: Pa
+    P_T_K: 298.15
+    S: 10.0
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 102.13
+    compiler_rel_sigma: 0.25
+  dg: -2.233
   sigma: 0.35
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in the paper. The paper gives one rounded solubility at 22 C and no method for it. The temperature
+    difference of 3 C is covered by the uncertainty.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
+    level: primary
+    by: two independent readings (AI agents)
     date: '2027-01-01'
-- id: d3
-  source: mackay1995illustrated
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.8E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.018
-    T_K: 298.15
-  dg: -2.25
-  sigma: 0.35
-  used: false
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read. Same number as
-    another entry, so taken to be the same data.
-  duplicate_of: d2
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
-  exclusion: duplicate
-- id: d4
-  source: hine1975structural
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
-  method: vp_solubility
-  tier: B
-  reported: Hscp = 1.7E-02 mol/(m3 Pa) at 298.15 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.017
-    T_K: 298.15
-  dg: -2.217
-  sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-01'
+    note: See extractions/traube1884capillaritat.csv.
 consensus:
-  value: -2.25
-  sigma: 0.367
+  value: -2.183
+  sigma: 0.519
   method: random_effects_hk
-  birge_ratio: 0.081
+  birge_ratio: 0.137
   tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 3
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -2.22 kcal/mol with a placeholder uncertainty. 3 vapor pressure/solubility values
-  were used, none of them read in the original paper. They range from -2.28 to -2.22 kcal/mol. The combined value
-  is -2.25 ± 0.37 kcal/mol. FreeSolv v0.52's value is kept until an original paper is read. The unread values come
-  only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Hine 1975, Mackay 2006), which
-  repeat or derive numbers from other work, so the original measurements have to be identified first. The values
-  found so far agree with FreeSolv v0.52 within 0.2 kcal/mol.
+rationale: FreeSolv v0.52 lists -2.22 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values
+  were used, 2 of them read in the original paper (Stephenson 1986, Traube 1884). They range from -2.23 to -2.15
+  kcal/mol. The combined value is -2.18 ± 0.52 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -281,11 +246,12 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - traube1884capillaritat
-    note: Seidell 1941 names it as a source of the solubility
+    note: Seidell 1941 names it as a source of the solubility. p. 2304; vapor pressure from the NIST WebBook Antoine
+      fit (Stull 1947)
     input_for: solubility in Seidell 1941
     evidence: measured
     quantity: solubility
@@ -295,78 +261,56 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Hine 1975 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by Traube 1884, which we have not read. Deno 1960 and Seidell 1941 are also cited for it. For the vapor pressure,
-    the cited works are Jordan 1954 and Stull 1947. They collect data from other works, so the original measurement
+    by Traube 1884, which we read. Deno 1960 and Seidell 1941 are also cited for it. For the vapor pressure, the
+    cited works are Jordan 1954 and Stull 1947. They collect data from other works, so the original measurement
     has not been identified. Jordan 1954 could not be obtained. The listed uncertainty, 0.60 kcal/mol, is FreeSolv
     v0.52's placeholder for a missing one, not a measured error.
   origin_gap:
     status: not_found
     note: 'Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we
       looked for Jordan 1954 and could not get it.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Duchowicz 2020, Hine 1975, Mackay 2006), which repeat or derive
-      numbers from other work, so the original measurements have to be identified first. The values found so far
-      agree with FreeSolv v0.52 within 0.2 kcal/mol. The compound is therefore only in the unsafe database, with
-      its v0.52 value.
+    text: The combined evidence, −2.18 ± 0.52 kcal/mol, is 0.04 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Traube 1884 may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
   measurements:
   - id: d1
-    year: 2020
-    trust: not assessed
-    weight: 0.333
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    year: 1986
+    trust: good
+    weight: 0.624
+    appraisal: Solubilities of 90 alcohols and esters were measured with one tested method. Small solubilities scatter
+      more with temperature.
   - id: d2
-    year: 2006
-    trust: not assessed
-    weight: 0.333
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d3
-    year: 1995
-    trust: not assessed
-    weight: null
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
-  - id: d4
-    year: 1975
-    trust: not assessed
-    weight: 0.333
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    year: 1884
+    trust: low
+    weight: 0.376
+    appraisal: The solubility is a side remark in a paper on capillary rise.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (33%), Mackay 2006 (33%) and Hine 1975
-      (33%). They agree within their uncertainties. Result: −2.25 ± 0.37 kcal/mol. A further 0.20 kcal/mol was added
-      for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional,
-      because none of the papers used has a method we rate good or better.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Stephenson 1986 (62%) and Traube 1884 (38%). They
+      agree within their uncertainties. Result: −2.18 ± 0.52 kcal/mol. We rate this result moderate, because 1 of
+      the 2 papers used is rated good or better, and leaving out one paper moves the value by up to 0.05 kcal/mol.'
+    robustness: moderate
     leave_one_out:
-    - -2.266
     - -2.233
+    - -2.153
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
     Deno 1960: deno1960activity
-    Duchowicz 2020: duchowicz2020henry
     Hine 1975: hine1975structural
     Jordan 1954: jordan1954vapor
-    Mackay 2006: mackay2006handbook
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Seidell 1941: seidell1941solubilities
+    Stephenson 1986: stephenson1986esters
     Stull 1947: stull1947vapor
     Traube 1884: traube1884capillaritat
-  evidence_class: compiled_only
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
-  date: '2027-01-01'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+  date: '2027-01-02'
