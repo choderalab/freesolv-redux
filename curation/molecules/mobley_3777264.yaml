@@ -10,40 +10,39 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: gross1933slightly
+  source: brisset1985solubilities
   via: null
-  location: Table I, p. 651
+  location: Table I, p. 382
   method: vp_solubility
   tier: B
-  reported: solubility 0.00877 mol per 1000 g of water at 30 C, estimated error 1%; vapor pressure 0.01827 Pa at
-    25 C, Felix-Rivera 2011 (NIST ThermoML), from a fit to 7 points between 40 and 110 C
+  reported: solubility 10^-2.27 M, or 5.37E-03 M, at 25 C; vapor pressure 0.01827 Pa at 25 C, Felix-Rivera 2011
+    (NIST ThermoML), from a fit to 7 points between 40 and 110 C
   inputs:
     kind: vp_solubility
     P: 0.01827
     P_units: Pa
     P_T_K: 298.15
-    S: 0.00872
+    S: 0.00537
     S_units: M
-    S_T_K: 303.15
+    S_T_K: 298.15
     compiler_rel_sigma: 0.5
-    dH_phase_kJ: 92.8
-    dH_phase_sigma_kJ: 6.0
     P_T_range_K:
     - 313.15
     - 383.15
-  dg: -8.187
-  sigma: 0.383
+  dg: -7.998
+  sigma: 0.353
   used: true
-  reason: Read in the paper. The solubility was measured with an interferometer. The vapor pressure of the solid
-    comes from thermogravimetry, with a stated uncertainty of 100%, and is extrapolated to 25 C. 0.00877 mol/kg
-    of water is 0.00872 M.
+  reason: Read in the paper. The solubility was measured by spectrophotometry, with an expected precision of 0.05
+    log units. Gross 1931 measured 8.77 mmol/kg at 30 C; the value at 25 C is used because it needs no temperature
+    correction. The vapor pressure of the solid comes from thermogravimetry, with a stated uncertainty of 100%,
+    and is extrapolated to 25 C.
   duplicate_of: null
   verification:
     status: verified
     level: primary
     by: read by two separate AI agents, the second without seeing the first reading; compared side by side
     date: '2027-01-01'
-    note: See extractions/gross1933slightly.csv.
+    note: See extractions/brisset1985solubilities.csv.
 - id: d2
   source: meylan1991contribution
   via: sander2023compilation
@@ -70,8 +69,8 @@ determinations:
     date: '2027-01-02'
   exclusion: superseded
 consensus:
-  value: -8.187
-  sigma: 0.435
+  value: -7.998
+  sigma: 0.433
   method: single
   birge_ratio: null
   tau: null
@@ -84,7 +83,7 @@ consensus:
 decision: pending_primary
 flags: []
 rationale: FreeSolv v0.52 lists -8.84 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
-  was used, 1 of them read in the original paper (Gross 1933). The combined value is -8.19 ± 0.43 kcal/mol. FreeSolv
+  was used, 1 of them read in the original paper (Brisset 1985). The combined value is -8.00 ± 0.43 kcal/mol. FreeSolv
   v0.52's value is kept until more of the original papers are read, because a change would rest on one indirect
   measurement.
 explanation:
@@ -172,23 +171,24 @@ explanation:
     appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
       in Sander 2023, so its method and conditions are unchecked.
   - id: d1
-    year: 1933
-    trust: good
+    year: 1985
+    trust: limited
     weight: 1.0
-    appraisal: The solubilities of 16 compounds were measured by interferometry at 30 °C. The nitroanilines differ
-      from earlier values by more than the authors expected.
+    appraisal: Solubilities of five nitroanilines were measured at 25 °C by spectrophotometry. The expected error
+      is about 12%.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −8.19 ± 0.43 kcal/mol. A further 0.20 kcal/mol
+    text: 'One measurement was usable, so its value is taken directly: −8.00 ± 0.43 kcal/mol. A further 0.20 kcal/mol
       was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
       result provisional, because it rests on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -8.187
-    - -8.187
+    - -7.998
+    - -7.998
   references:
     Abraham 1994a: abraham1994hydrogen
     Abraham 1994b: abraham1994partitioning
-    Gross 1933: gross1933slightly
+    Brisset 1985: brisset1985solubilities
+    Gross 1931: gross1931slightly
     Leahy 1992: leahy1992model
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation

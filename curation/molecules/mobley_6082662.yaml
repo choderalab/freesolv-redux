@@ -37,10 +37,10 @@ determinations:
 - id: d2
   source: malaspina1973nitroaniline
   via: null
-  location: Abstract; solubility from Geballe 2010, Table 1, p. 264
+  location: Abstract; solubility from Brisset 1985, Table I, p. 382
   method: vp_solubility
   tier: B
-  reported: log10(p/atm) = 9.06 - 5118/T from 351 to 417 K; solubility 3.80E-03 M at 25 C
+  reported: log10(p/atm) = 9.06 - 5118/T from 351 to 417 K; solubility 10^-2.52 M, or 3.02E-03 M, at 25 C
   inputs:
     kind: vp_solubility
     P: 0.0007941
@@ -49,17 +49,17 @@ determinations:
     P_T_range_K:
     - 351.0
     - 417.0
-    S: 0.0038
+    S: 0.00302
     S_units: M
     S_T_K: 298.15
     compiler_rel_sigma: 0.3
-  dg: -9.651
+  dg: -9.515
   sigma: 0.384
   used: true
   reason: Read in the abstract; the paper itself was not read. The vapor pressure of the solid was measured by Knudsen
     effusion and extrapolated 53 degrees to 25 C; the equation is printed in the abstract, and the paper itself
-    could not be obtained. The solubility is quoted by Geballe 2010 from two papers that we have not read. Gross
-    1931, which we read, measured 5.27 mM at 30 C, which is consistent with it.
+    could not be obtained. The solubility was read in Brisset 1985, which measured it at 25 C. Geballe 2010 lists
+    3.80 mM from Brisset 1985 and a paper that we have not read, and Gross 1931 measured 5.27 mM at 30 C.
   duplicate_of: null
   verification:
     status: verified
@@ -68,10 +68,10 @@ determinations:
     date: '2026-12-31'
     note: See extractions/malaspina1973nitroaniline.csv.
 consensus:
-  value: -9.869
+  value: -9.819
   sigma: 0.484
   method: random_effects_hk
-  birge_ratio: 0.634
+  birge_ratio: 0.884
   tau: 0.0
   method_split: null
   floors_applied: []
@@ -82,7 +82,7 @@ consensus:
 decision: revised_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists -9.82 kcal/mol. 2 measurements were used, 1 of them read in the original paper (Altschuh
-  1999). They range from -10.00 to -9.65 kcal/mol. The combined value is -9.87 ± 0.48 kcal/mol.
+  1999). They range from -10.00 to -9.52 kcal/mol. The combined value is -9.82 ± 0.48 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -120,13 +120,14 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - brisset1985solubilities
-    note: Named by Geballe 2010 as the source of the solubility. Not read yet
+    note: 'Named by Geballe 2010 as the source of the solubility. It measured this quantity. Measured at 25 °C by
+      spectrophotometry: 3.02E-03 M, printed as -log10 of the solubility, 2.52 (Table I, p. 382)'
     input_for: solubility
-    evidence: likely
+    evidence: measured
     quantity: solubility
     feeds:
     - step: 1
@@ -185,20 +186,20 @@ explanation:
       how: calculated
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. Geballe 2010 calculated it from a vapor
-    pressure and a solubility taken from other publications. It does cite its sources. The solubility was probably
-    measured by Brisset 1985 and LePree 1994, which we have not obtained yet, so the method is unchecked. The vapor
-    pressure was probably measured by Ferro 1985 and Malaspina 1973, which we looked for and could not obtain, so
-    the method is unchecked. The listed uncertainty, 0.10 kcal/mol, is a stated value.
+    pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
+    by Brisset 1985, which we read. LePree 1994 is also cited for it. The vapor pressure was probably measured by
+    Ferro 1985 and Malaspina 1973, which we looked for and could not obtain, so the method is unchecked. The listed
+    uncertainty, 0.10 kcal/mol, is a stated value.
   origin_gap:
     status: not_confirmed
-    note: The trail leads to Brisset 1985, LePree 1994, Ferro 1985 and Malaspina 1973, which we have not obtained,
-      so the method and conditions are unchecked.
+    note: The trail leads to Ferro 1985 and Malaspina 1973, which we have not obtained, so the method and conditions
+      are unchecked.
   assessment_heading: Why the value is kept
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −9.87 ± 0.48 kcal/mol, is 0.05 kcal/mol from FreeSolv v0.52's value, so the value
-      is kept and only its uncertainty changes.
+    text: The combined evidence, −9.82 ± 0.48 kcal/mol, equals FreeSolv v0.52's value, so it is kept and only its
+      uncertainty changes.
   measurements:
   - id: d1
     year: 1999
@@ -219,12 +220,12 @@ explanation:
     text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
       have not read, counts for less. The largest weights are Altschuh 1999 (63%) and Malaspina 1973 (37%). They
-      agree within their uncertainties. Result: −9.87 ± 0.48 kcal/mol. We rate this result provisional, because
+      agree within their uncertainties. Result: −9.82 ± 0.48 kcal/mol. We rate this result provisional, because
       none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
     - -9.997
-    - -9.651
+    - -9.515
   references:
     Altschuh 1999: altschuh1999henry
     Brisset 1985: brisset1985solubilities

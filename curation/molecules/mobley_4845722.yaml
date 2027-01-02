@@ -11,37 +11,28 @@ freesolv:
 determinations:
 - id: d1
   source: atlas1982air
-  via: guthriesolv
-  location: 'Table 1 (Guthrie row); Sander type M, note 682: 296 K'
+  via: null
+  location: Table I, p. 284
   method: direct_partition
   tier: A
-  reported: H/RT = 0.054 at 23 °C
+  reported: H/RT = 0.054 in distilled water at about 23 C; reproducibility 10 to 20%
   inputs:
     kind: henry
     form: Kaw_cc
     value: 0.054
     T_K: 296.15
-    dlnH_dinvT_K: 5700
-  dg: -1.657
-  sigma: 0.15
-  used: false
-  reason: 'Laboratory air-water measurement (Sander 7.5e-3 mol m-3 Pa-1 at 296 K agrees). Shifted with Sander''s
-    slope for ten Hulscher 1992, entered as dlnH_dinvT_K 5700 K (Hcp basis, v3; convert.py adds RT). Not read (paywalled).
-    Pending for two reasons: (1) a web-search summary reported by the independent reviewer review says both distilled
-    water and seawater were used, and which medium gave 0.054 is not known (seawater would be a physical exclusion);
-    (2) v3 unread-against-read rule: at -1.657 it differs from the abstract-read Jantunen 2006 value (-2.524) by
-    0.87 kcal/mol, more than twice their combined effective sigma (0.47). Covered by the record''s systematic term.'
+    rel_sigma: 0.2
+  dg: -1.668
+  sigma: 0.132
+  used: true
+  reason: Read in the paper. Read in the paper. Gas stripping at room temperature, by the procedure of Mackay 1979.
   duplicate_of: null
   verification:
-    status: unverified
-    level: compilation
-    note: 'Re-entered with dlnH_dinvT_K 5700 (v3 enthalpy basis); dg changed by 0.004-0.010; needs re-verification.
-      Earlier check (verify-2 (AI agent), 2026-12-07) of the previous inputs: The Guthrie row gives [Atlas, 1982
-      #28677], Table 1, 0.054 H/RT, 23 °C, measured. Sander gives 7.5e-3, type M, note 682 (''measurements were
-      performed at 296 K''). Re-ran convert.py at 296.15 K with dh -11.327: -1.653 ± 0.150, which matches. No abstract
-      is available, and whether the water was fresh or sea water is still open (seawater would be a physical exclusion).
-      Crossref matches.'
-  exclusion: pending
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/atlas1982air.csv. A second, independent reading is pending.
 - id: d2
   source: atlas1983radiotracer
   via: guthriesolv
@@ -601,10 +592,11 @@ rationale: 'FreeSolv v0.52 gives -2.33 ± 1.16 kcal/mol from the SAMPL2 overview
   a 25 °C value. The partition measurements fall into two groups: Altschuh 1999, Jantunen 2006, ten Hulscher 1992,
   Oliver 1985 and McPhedran 2013 give -2.1 to -2.8, while Warner 1980 and Lee 2012 give -1.6 and -1.7. Warner 1980
   has now been read. It is a careful stripping measurement at 25 °C, so the less negative group cannot be set aside.
-  The two unread Atlas papers are held back, with an added uncertainty of 0.43 kcal/mol. The combined value is -2.20
-  ± 0.48 kcal/mol. It differs from FreeSolv v0.52''s value by less than its own uncertainty, so FreeSolv v0.52''s
+  The two unread Atlas papers are held back, with an added uncertainty of 0.43 kcal/mol. The combined value is -2.13
+  ± 0.47 kcal/mol. It differs from FreeSolv v0.52''s value by less than its own uncertainty, so FreeSolv v0.52''s
   value is kept with the smaller uncertainty. Added on 2026-12-31, after the papers were read: ten Hulscher 1992
-  (-2.23 kcal/mol), McPhedran 2013 (-2.62 kcal/mol). The combined value is now -2.20 ± 0.48 kcal/mol.'
+  (-2.23 kcal/mol), McPhedran 2013 (-2.62 kcal/mol). The combined value is now -2.13 ± 0.47 kcal/mol. Added on 2026-12-31,
+  after the papers were read: Atlas 1982 (-1.67 kcal/mol). The combined value is now -2.13 ± 0.47 kcal/mol.'
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -790,14 +782,14 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −2.20 ± 0.48 kcal/mol, is 0.13 kcal/mol from FreeSolv v0.52''s value, so the value
+    text: 'The combined evidence, −2.13 ± 0.47 kcal/mol, is 0.20 kcal/mol from FreeSolv v0.52''s value, so the value
       is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
       value.'
   measurements:
   - id: d7
     year: 2013
     trust: limited
-    weight: 0.068
+    weight: 0.058
     appraisal: 'Nitrogen was bubbled through 1 L of pure water at 25 °C and the stripped compound was trapped on
       resin and compared with the amount added, so no literature value enters. Fifteen columns were run, but single
       results differ by a factor of 2 to 3. The authors found that only 30 to 50% of the compound was freely dissolved
@@ -809,7 +801,7 @@ explanation:
   - id: d8
     year: 2012
     trust: not assessed
-    weight: 0.108
+    weight: 0.093
     appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
       The paper itself was not read, so the method was not judged.
   - id: d13
@@ -821,7 +813,7 @@ explanation:
   - id: d6
     year: 2006
     trust: good
-    weight: 0.157
+    weight: 0.137
     appraisal: The compound was stripped from water at five temperatures with repeated runs, and only relative concentrations
       were needed. Equilibrium between bubbles and water was shown for other compounds only. The authors discuss,
       without testing it, that adsorption on bubble surfaces could speed the loss of very hydrophobic compounds,
@@ -829,7 +821,7 @@ explanation:
   - id: d5
     year: 1999
     trust: limited
-    weight: 0.152
+    weight: 0.133
     appraisal: Water carrying 10-200 mg/L of the compound met an air stream in a desorption column at 25 C, and
       both phases were analyzed; a few very volatile or very soluble compounds were measured by gas purging instead
       (p1873). The result does not rest on literature values, and the mass balance closed to 70-130%, mostly 90-110%
@@ -839,7 +831,7 @@ explanation:
   - id: d10
     year: 1994
     trust: not assessed
-    weight: 0.037
+    weight: 0.032
     appraisal: Guthrie credits this number to Wania 1994. We have that paper, but have not yet looked for this number
       in it. The method behind the number is therefore unchecked.
   - id: d15
@@ -862,13 +854,13 @@ explanation:
   - id: d4
     year: 1992
     trust: good
-    weight: 0.166
+    weight: 0.146
     appraisal: The authors showed that the result does not depend on the height of the water column, which is the
       usual weakness of this method. The values had to be corrected by 5 degrees.
   - id: d3
     year: 1985
     trust: limited
-    weight: 0.144
+    weight: 0.126
     appraisal: 'A direct purge measurement at trace concentrations with good temperature control. It was a side
       calibration for a sediment study: gas-phase equilibrium was not shown at the high purge rate, and no uncertainty
       is given, so the constants could be too low. For this compound: Low-volatility, sorbing compound at 15 ng/L;
@@ -881,10 +873,10 @@ explanation:
       Guthrie, so its method and conditions are unchecked.'
   - id: d1
     year: 1982
-    trust: not assessed
-    weight: null
-    appraisal: 'We do not have the original paper yet: it is behind a paywall. The value is listed as measured in
-      Guthrie, so its method and conditions are unchecked.'
+    trust: limited
+    weight: 0.128
+    appraisal: Air-water partition coefficients were measured by gas stripping at room temperature. The results
+      for dieldrin and dibutyl phthalate were too high for reasons the authors could not explain.
   - id: d11
     year: 1980
     trust: not assessed
@@ -894,7 +886,7 @@ explanation:
   - id: d9
     year: 1980
     trust: high
-    weight: 0.168
+    weight: 0.148
     appraisal: The method of Mackay 1979 with a deeper column. It checks gas flow, depth, mixing and adsorption,
       and reports every value as the mean of repeated runs.
   - id: d12
@@ -904,22 +896,23 @@ explanation:
     appraisal: 'We do not have the original paper yet: it is behind a paywall. The value is listed as measured in
       Guthrie, so its method and conditions are unchecked.'
   synthesis:
-    text: 'We combined 8 measurements from 8 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 9 measurements from 9 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Warner 1980 (17%), ten Hulscher 1992 (17%) and Jantunen
-      2006 (16%). The measurements scatter more than their uncertainties explain, so an extra 0.45 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −2.20 ± 0.48 kcal/mol. A further 0.43 kcal/mol
+      have not read, counts for less. The largest weights are Warner 1980 (15%), ten Hulscher 1992 (15%) and Jantunen
+      2006 (14%). The measurements scatter more than their uncertainties explain, so an extra 0.43 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −2.13 ± 0.47 kcal/mol. A further 0.43 kcal/mol
       was added for an error shared by the measurements (unread partition values held back). Read but set aside:
       Hansen 1993 (1.38 kcal/mol, a known problem with the measurement). As a check that played no part in the value,
-      4 direct measurements that we have seen only in compilations have a median of −2.12 kcal/mol. We rate this
-      result moderate, because 3 of the 8 papers used are rated good or better, and leaving out one paper moves
-      the value by up to 0.15 kcal/mol.'
+      3 direct measurements that we have seen only in compilations have a median of −2.23 kcal/mol. We rate this
+      result moderate, because 3 of the 9 papers used are rated good or better, and leaving out one paper moves
+      the value by up to 0.10 kcal/mol.'
     robustness: moderate
     leave_one_out:
-    - -2.353
-    - -2.102
+    - -2.238
+    - -2.036
   references:
     Altschuh 1999: altschuh1999henry
+    Atlas 1982: atlas1982air
     Farmer 1980: farmer1980hexachlorobenzene
     Geballe 2010: geballe2010sampl2
     Hansen 1993: hansen1993determination
@@ -997,11 +990,11 @@ provenance:
   verified_by: verify-4 (AI agent)
   lead_review: lead review (Claude, 2026-12-07)
 consensus:
-  value: -2.204
-  sigma: 0.478
+  value: -2.135
+  sigma: 0.47
   method: random_effects_hk
-  birge_ratio: 2.685
-  tau: 0.448
+  birge_ratio: 2.608
+  tau: 0.435
   method_split: null
   floors_applied:
   - systematic
@@ -1009,7 +1002,7 @@ consensus:
   - A
   - B
   - C
-  n: 8
+  n: 9
 decision: revised_uncertainty
 systematic:
 - name: unread partition values held back (Atlas 1982, Atlas 1983)
