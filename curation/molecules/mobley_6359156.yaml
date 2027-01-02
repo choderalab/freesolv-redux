@@ -31,31 +31,36 @@ determinations:
   verification:
     status: verified
     level: primary
-    by: read twice by AI agents; an independent second reading is not documented
-    date: '2026-12-28'
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
     note: See extractions/dunnivant1988experimentally.csv.
 - id: d2
   source: tenhulscher1992temperature
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
+  via: null
+  location: Table 2, p. 1600; error from Table 1, p. 1599
   method: direct_partition
   tier: A
-  reported: Hscp = 2.3E-02 mol/(m3 Pa) at 298.15 K, temperature slope 5700 K
+  reported: H = 16.1, 29.6, 58.2, 82.2, 123.0 and 165.4 Pa m3/mol at 10.4, 20.0, 30.1, 34.9, 42.1 and 47.9 C; 42.6
+    Pa m3/mol at 25 C from a fit
   inputs:
     kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.023
+    form: Hpc_Pa_m3_mol
+    value: 42.64
     T_K: 298.15
-  dg: -2.396
-  sigma: 0.15
+    rel_sigma: 0.1056
+    compiler_rel_sigma: 0.1
+  dg: -2.407
+  sigma: 0.063
   used: true
-  reason: Measured value listed by Sander. We have that paper, but have not yet looked for this number in it.
+  reason: Read in the paper. Gas stripping of a buffered solution. The result did not change with the height of
+    the water column, which shows equilibrium. Table 1 gives 29 +/- 6 at 20 C (95% interval, six runs).
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-02'
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/tenhulscher1992temperature.csv.
 - id: d3
   source: dunnivant1988aqueous
   via: sander2023compilation
@@ -70,29 +75,31 @@ determinations:
     T_K: 298.15
   dg: -2.445
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain it.
+  used: false
+  reason: 'Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain
+    it. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-02'
+  exclusion: pending
 consensus:
-  value: -2.443
-  sigma: 0.137
+  value: -2.428
+  sigma: 0.155
   method: random_effects_hk
-  birge_ratio: 0.149
+  birge_ratio: 0.282
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
-decision: confirmed
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -2.46 kcal/mol. 3 measurements were used, 1 of them read in the original paper (Dunnivant
-  1988b). They range from -2.46 to -2.40 kcal/mol. The combined value is -2.44 ± 0.14 kcal/mol.
+rationale: FreeSolv v0.52 lists -2.46 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Dunnivant
+  1988b, ten Hulscher 1992). They range from -2.46 to -2.41 kcal/mol. The combined value is -2.43 ± 0.15 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -128,19 +135,20 @@ explanation:
   shortcomings:
   - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The combined evidence, −2.44 ± 0.14 kcal/mol, is 0.02 kcal/mol from FreeSolv v0.52's value, so the value
-      is kept. Dunnivant 1988b may be the original source of FreeSolv v0.52's value, so it is not independent support.
+    text: The combined evidence, −2.43 ± 0.15 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Dunnivant 1988b may be the original source of FreeSolv v0.52's value,
+      so it is not independent support.
   measurements:
   - id: d2
     year: 1992
-    trust: not assessed
-    weight: 0.172
-    appraisal: Sander 2023 credits this number to ten Hulscher 1992. We have that paper, but have not yet looked
-      for this number in it. The method behind the number is therefore unchecked.
+    trust: good
+    weight: 0.568
+    appraisal: The authors showed that the result does not depend on the height of the water column, which is the
+      usual weakness of this method. The values had to be corrected by 5 degrees.
   - id: d1
     year: 1988
     trust: good
-    weight: 0.655
+    weight: 0.432
     appraisal: 'Pure compounds were purged from water in triplicate, and the authors showed that a taller column
       gave the same constant, so the air left the water in equilibrium. Replicates agree within 2 to 5%, but that
       understates the real error: the result depends on how the removal curve is fitted, and earlier runs in the
@@ -149,21 +157,20 @@ explanation:
   - id: d3
     year: 1988
     trust: not assessed
-    weight: 0.172
+    weight: null
     appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
       in Sander 2023, so its method and conditions are unchecked.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Dunnivant 1988b (66%), ten Hulscher 1992 (17%) and
-      Dunnivant 1988a (17%). They agree within their uncertainties. Result: −2.44 ± 0.14 kcal/mol. We rate this
-      result provisional, because only one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are ten Hulscher 1992 (57%) and Dunnivant 1988b (43%).
+      They agree within their uncertainties. Result: −2.43 ± 0.15 kcal/mol. We rate this result strong, because
+      2 of the 2 papers used are rated good or better, and no single paper moves the value by more than 0.03 kcal/mol.'
+    robustness: strong
     leave_one_out:
-    - -2.453
-    - -2.42
+    - -2.455
+    - -2.407
   references:
-    Dunnivant 1988a: dunnivant1988aqueous
     Dunnivant 1988b: dunnivant1988experimentally
     Geballe 2012: geballe2012sampl3
     Sander 2023: sander2023compilation

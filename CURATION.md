@@ -91,9 +91,9 @@ is paired with a measurement from another paper, must be read by two different a
 5. Both readings are in `extractions/readings.csv`, with who made them. A number without both can't put a molecule in
    FreeSolv redux, and `validate.py` fails if one agent did both readings.
 
-A value calculated from several readings, such as a fit to measured points, is calculated again from the second reading. The first 140
-numbers checked this way showed no misread value, one wrong temperature range in a note, and one fit that had to be replaced
-(isophorone, 30.6 to 33.9 Pa).
+A value calculated from several readings, such as a fit to measured points, is calculated again from the second reading. By 2027-01-01,
+1626 entries from 310 papers had been compared this way. No misread value was found. 2 entries were corrected: a wrong temperature
+range in a note, and a fit that had to be replaced (isophorone, 30.6 to 33.9 Pa).
 
 *Limits.* The readers are instances of the same AI model, so they can share a mistake, for example on an unclear digit. The rule
 catches slips, wrong rows and wrong units better than it catches these. The readers are kept away from the first reading by
@@ -102,7 +102,8 @@ instruction and by working on copies in a separate folder; no technical barrier 
 *Older readings.* Before this rule, `extractions/second_readings.csv` recorded only the date of a second reading, not who did it.
 Many of those were done by separate agents, but nothing in the repository shows which. They are listed in
 `extractions/readings_undocumented.csv` and described in the records as "an independent second reading is not documented". They
-stay in use while they are read again. That list can only shrink.
+have since been read again by new agents wherever we hold the paper. 23 entries from 20 papers remain, because we have no
+file of those papers to give to a second reader. They stay in use, marked as such. That list can only shrink.
 
 *What "not read" means.* We never keep a paper without reading it. When a record says that we don't have a paper, it also says
 whether we looked for it and why we couldn't get it, or that we have not tried yet. When a compilation credits a number to a paper we

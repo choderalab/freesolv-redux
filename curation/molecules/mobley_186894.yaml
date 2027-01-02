@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: haimi2006infinite
+  via: null
+  location: Table 3, p. 130
+  method: direct_partition
+  tier: A
+  reported: Henry constant 30.72 MPa at 298.15 K, from a limiting activity coefficient of 1495 +/- 56
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 303.183
+    T_K: 298.15
+    rel_sigma: 0.0375
+    compiler_rel_sigma: 0.05
+  dg: -0.887
+  sigma: 0.03
+  used: true
+  reason: Read in the paper. Inert gas stripping with a saturator cell. The unit is MPa by the corrigendum (2006,
+    246, 191). The constant is the measured quantity times a literature vapor pressure that cancels.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/haimi2006infinite.csv.
+- id: d2
   source: przyjazny1983headspace
   via: null
   location: Table I, pp. 254-255
@@ -30,31 +56,9 @@ determinations:
   verification:
     status: verified
     level: primary
-    by: read twice by AI agents; an independent second reading is not documented
-    date: '2026-12-28'
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
     note: See extractions/przyjazny1983headspace.csv.
-- id: d2
-  source: haimi2006infinite
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.8E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4100 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0018
-    T_K: 298.15
-  dg: -0.886
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander. We have that paper, but have not yet looked for this number in it.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-02'
 - id: d3
   source: coquelet2005henry
   via: sander2023compilation
@@ -69,14 +73,16 @@ determinations:
     T_K: 298.15
   dg: -0.852
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain it.
+  used: false
+  reason: 'Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain
+    it. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-02'
+  exclusion: pending
 - id: d4
   source: mazza1980relative
   via: sander2023compilation
@@ -91,30 +97,32 @@ determinations:
     T_K: 298.15
   dg: -0.475
   sigma: 0.15
-  used: true
+  used: false
   reason: 'Measured value listed by Sander. We looked for the original paper and could not obtain it (Wiley: Memorial
-    Sloan Kettering''s subscription does not cover this journal).'
+    Sloan Kettering''s subscription does not cover this journal). Kept as a cross-check only: 2 papers with sound
+    methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-02'
+  exclusion: pending
 consensus:
-  value: -0.864
-  sigma: 0.151
+  value: -0.945
+  sigma: 0.168
   method: random_effects_hk
-  birge_ratio: 1.147
-  tau: 0.124
+  birge_ratio: 0.899
+  tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 4
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -1.10 kcal/mol. 4 measurements were used, 1 of them read in the original paper (Przyjazny
-  1983). They range from -1.06 to -0.47 kcal/mol. The combined value is -0.86 ± 0.15 kcal/mol.
+rationale: FreeSolv v0.52 lists -1.10 kcal/mol. 2 measurements were used, 2 of them read in the original paper (Haimi
+  2006, Przyjazny 1983). They range from -1.06 to -0.89 kcal/mol. The combined value is -0.94 ± 0.17 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -186,26 +194,31 @@ explanation:
   shortcomings:
   - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −0.86 ± 0.15 kcal/mol, is 0.24 kcal/mol from FreeSolv v0.52''s value, so the value
-      is kept and only its uncertainty changes. Reason: the papers read agree with it within 0.1 kcal/mol, and only
-      values that were not read differ.'
+    text: 'The combined evidence, −0.94 ± 0.17 kcal/mol, is 0.16 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value.'
   measurements:
-  - id: d2
+  - id: d1
     year: 2006
-    trust: not assessed
-    weight: 0.203
-    appraisal: Sander 2023 credits this number to Haimi 2006. We have that paper, but have not yet looked for this
-      number in it. The method behind the number is therefore unchecked.
+    trust: good
+    weight: 0.667
+    appraisal: 'Nitrogen saturated with water was bubbled through a very dilute solution held within 0.2 °C, and
+      the falling peak area gave the constant without any calibration on literature values. Measurements at 25 °C
+      and at three or four other temperatures avoid extrapolation, and toluene served as a check of the apparatus.
+      The main error is the gas flow rate, and the authors'' propagated error is about 3 to 7%. The paper gives
+      neither the number of repeats nor a test that the gas left saturated. For this compound: Printed as H = 30.72
+      MPa at 298.15 K (p130), which converts to the listed value. The temperature slope is not printed. The printed
+      solubility (6.56E-04) does not equal 1/1495, a small inconsistency of about 2%.'
   - id: d3
     year: 2005
     trust: not assessed
-    weight: 0.203
+    weight: null
     appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
       in Sander 2023, so its method and conditions are unchecked.
-  - id: d1
+  - id: d2
     year: 1983
     trust: good
-    weight: 0.391
+    weight: 0.333
     appraisal: Sulfur compounds in water were equilibrated for 90 min at 25, 35, 45 and 70 C, within 0.1 C, and
       the vapor was analyzed against injections of the stock solution (p250-252). Only glass and Teflon touched
       the solutions, and results at 0.1, 1 and 10 ppm mostly agree (p250, 255). The scatter is about 5% on average,
@@ -215,26 +228,24 @@ explanation:
   - id: d4
     year: 1980
     trust: not assessed
-    weight: 0.203
+    weight: null
     appraisal: 'We looked for the original paper and could not obtain it (Wiley: Memorial Sloan Kettering''s subscription
       does not cover this journal). The value is listed as measured in Sander 2023, so its method and conditions
       are unchecked.'
   synthesis:
-    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Przyjazny 1983 (39%), Haimi 2006 (20%) and Coquelet
-      2005 (20%). The measurements scatter more than their uncertainties explain, so an extra 0.12 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −0.86 ± 0.15 kcal/mol. We rate this result provisional,
-      because only one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Haimi 2006 (67%) and Przyjazny 1983 (33%). They agree
+      within their uncertainties. Result: −0.94 ± 0.17 kcal/mol. We rate this result moderate, because 2 of the
+      2 papers used are rated good or better, and leaving out one paper moves the value by up to 0.12 kcal/mol.'
+    robustness: moderate
     leave_one_out:
-    - -0.976
-    - -0.738
+    - -1.061
+    - -0.887
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
-    Coquelet 2005: coquelet2005henry
     Haimi 2006: haimi2006infinite
     Mobley 2007: mobley2007comparison
     Przyjazny 1983: przyjazny1983headspace
@@ -244,5 +255,5 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
-decision_override: 'FreeSolv v0.52''s value is kept: the papers read agree with it within 0.1 kcal/mol, and only
-  values that were not read differ.'
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'

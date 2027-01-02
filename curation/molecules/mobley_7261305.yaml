@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: burtle1952hydrazine
+  via: null
+  location: Table II, p. 1675; vapor pressure from Scott 1949a, Table II and equation 1, p. 2294
+  method: vp_solubility
+  tier: B
+  reported: boiling points and compositions of 44 mixtures with water at 124.8 to 700.6 mmHg; limiting activity
+    coefficient 0.0213 at 25 C from fits; vapor pressure 14.35 mmHg at 25 C
+  inputs:
+    kind: gamma_inf
+    gamma:
+    - - 298.15
+      - 0.0213
+    psat_kPa_298:
+    - 1.9132
+    compiler_rel_sigma: 0.6
+  dg: -8.905
+  sigma: 0.355
+  used: true
+  reason: Read in the paper. Boiling points and compositions of hydrazine in water at five pressures from 124.8
+    to 700.6 mmHg, 58.9 to 117.6 C, from 9 mole percent up. Redlich-Kister equations with 2, 3 and 4 terms were
+    fitted to all 44 mixtures with the vapor pressures of water and of hydrazine (equation 1 of Scott 1949a). They
+    give limiting activity coefficients of 0.0217, 0.0160 and 0.0281 at 25 C; the geometric mean is used. This is
+    a long extrapolation in both temperature and concentration, so 60% is added to its uncertainty.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/burtle1952hydrazine.csv.
+- id: d2
   source: hsdb2015substances
   via: sander2023compilation
   location: Sander (2023) v5.0.0 bulk file, type V, exact structure
@@ -23,35 +54,34 @@ determinations:
     T_K: 298.15
   dg: -6.273
   sigma: 0.35
-  used: true
-  reason: Vapor pressure divided by solubility, listed by Sander. We do not have the original paper yet, and have
-    not tried to obtain it.
+  used: false
+  reason: 'Vapor pressure divided by solubility, listed by Sander. We do not have the original paper yet, and have
+    not tried to obtain it. Not used: this is a database, handbook or review that lists or calculates constants
+    from other work, and a paper with a measurement was read.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-02'
+  exclusion: superseded
 consensus:
-  value: -6.273
-  sigma: 0.45
+  value: -8.905
+  sigma: 0.447
   method: single
   birge_ratio: null
   tau: null
   method_split: null
   floors_applied:
+  - single_determination
   - systematic
   tiers:
   - B
   n: 1
-decision: pending_primary
+decision: revised_uncertainty
 flags: []
 rationale: FreeSolv v0.52 lists -9.30 kcal/mol with a placeholder uncertainty. 1 vapor pressure/solubility value
-  was used, none of them read in the original paper. The combined value is -6.27 ± 0.45 kcal/mol. FreeSolv v0.52's
-  value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases
-  or papers quoting others (HSDB 2015), which repeat or derive numbers from other work, so the original measurements
-  have to be identified first. The values found so far differ from FreeSolv v0.52 by 3.03 kcal/mol, so this one
-  deserves priority.
+  was used, 1 of them read in the original paper (Burtle 1952). The combined value is -8.90 ± 0.45 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -121,36 +151,42 @@ explanation:
   origin_gap:
     status: not_found
     note: 'Cold trail: we read Wagman 1982, and no published measurement is named there.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Original papers still to be read
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (HSDB 2015), which repeat or derive numbers from other work,
-      so the original measurements have to be identified first. The values found so far differ from FreeSolv v0.52
-      by 3.03 kcal/mol, so this one deserves priority. The compound is therefore only in the unsafe database, with
-      its v0.52 value.
+    text: 'The combined evidence, −8.90 ± 0.45 kcal/mol, is 0.40 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value.'
   measurements:
-  - id: d1
+  - id: d2
     year: 2015
     trust: not assessed
-    weight: 1.0
+    weight: null
     appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
       in Sander 2023, so its method and conditions are unchecked.
+  - id: d1
+    year: 1952
+    trust: limited
+    weight: 1.0
+    appraisal: Judged from the methods in the article.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −6.27 ± 0.45 kcal/mol. A further 0.20 kcal/mol
-      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
-      result provisional, because it rests on a single paper.'
+    text: 'One measurement was usable, so its value is taken directly: −8.90 ± 0.45 kcal/mol. The uncertainty was
+      raised to our minimum for a single measurement. A further 0.20 kcal/mol was added for an error shared by the
+      measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests
+      on a single paper.'
     robustness: provisional
     leave_one_out:
-    - -6.273
-    - -6.273
+    - -8.905
+    - -8.905
   references:
+    Burtle 1952: burtle1952hydrazine
     Chambers 1996: chambers1996model
     Rizzo 2006: rizzo2006estimation
     Sander 2023: sander2023compilation
+    Scott 1949a: scott1949hydrazine
     Wagman 1982: wagman1982nbs
-  evidence_class: compiled_only
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
@@ -159,3 +195,5 @@ systematic:
 - name: shared vapor pressures and solubilities
   sigma: 0.2
   reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'

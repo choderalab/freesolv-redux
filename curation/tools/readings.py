@@ -43,8 +43,11 @@ def paired(det: dict) -> list[list[str]]:
     """Papers named in the location or the reported value as the source of the other half, as lists of possible source keys."""
     out = []
     text = re.sub(r"[A-Z][\w'’-]+ \d{4}[a-z]? \(NIST ThermoML\)|ThermoML[^;]*", "", f"{det['location']}; {det['reported']}")  # copied by program
-    for name, year in re.findall(r"([A-Z][A-Za-z'’-]+) (1[89]\d\d|20\d\d)", text):
+    for name, year, letter in re.findall(r"([A-Z][A-Za-z'’-]+) (1[89]\d\d|20\d\d)([a-z]?)\b", text):
         keys = [k for k in _KEYS if k.startswith(re.sub(r"[^a-z]", "", name.lower()) + year)]
+        if letter:  # a label such as Scott 1949b names one paper
+            from explain import labels
+            keys = [k for k in keys if labels().get(k, "").endswith(year + letter)]
         if keys and det["source"] not in keys and keys not in out:
             out.append(keys)
     return out

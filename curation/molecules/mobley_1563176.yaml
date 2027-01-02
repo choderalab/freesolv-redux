@@ -10,6 +10,32 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: haimi2006infinite
+  via: null
+  location: Table 3, p. 130
+  method: direct_partition
+  tier: A
+  reported: Henry constant 36.65 MPa at 298.15 K, from a limiting activity coefficient of 6042 +/- 244
+  inputs:
+    kind: henry
+    form: Hpx_atm
+    value: 361.707
+    T_K: 298.15
+    rel_sigma: 0.0404
+    compiler_rel_sigma: 0.05
+  dg: -0.782
+  sigma: 0.03
+  used: true
+  reason: Read in the paper. Inert gas stripping with a saturator cell. The unit is MPa by the corrigendum (2006,
+    246, 191). The constant is the measured quantity times a literature vapor pressure that cancels.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/haimi2006infinite.csv.
+- id: d2
   source: przyjazny1983headspace
   via: null
   location: Table I, pp. 254-255
@@ -30,31 +56,9 @@ determinations:
   verification:
     status: verified
     level: primary
-    by: read twice by AI agents; an independent second reading is not documented
-    date: '2026-12-28'
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
     note: See extractions/przyjazny1983headspace.csv.
-- id: d2
-  source: haimi2006infinite
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type M, exact structure
-  method: direct_partition
-  tier: A
-  reported: Hscp = 1.5E-03 mol/(m3 Pa) at 298.15 K, temperature slope 4300 K
-  inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.0015
-    T_K: 298.15
-  dg: -0.778
-  sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander. We have that paper, but have not yet looked for this number in it.
-  duplicate_of: null
-  verification:
-    status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-02'
 - id: d3
   source: coquelet2005henry
   via: sander2023compilation
@@ -69,30 +73,32 @@ determinations:
     T_K: 298.15
   dg: -0.778
   sigma: 0.15
-  used: true
-  reason: Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain it.
+  used: false
+  reason: 'Measured value listed by Sander. We do not have the original paper yet, and have not tried to obtain
+    it. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
     by: scripted read of the bulk file
     date: '2027-01-02'
+  exclusion: pending
 consensus:
-  value: -0.9
-  sigma: 0.156
+  value: -0.86
+  sigma: 0.19
   method: random_effects_hk
-  birge_ratio: 0.653
-  tau: 0.0
+  birge_ratio: 1.11
+  tau: 0.066
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 3
+  n: 2
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -0.99 kcal/mol with a placeholder uncertainty. 3 measurements were used, 1 of them
-  read in the original paper (Przyjazny 1983). They range from -1.00 to -0.78 kcal/mol. The combined value is -0.90
-  ± 0.16 kcal/mol.
+rationale: FreeSolv v0.52 lists -0.99 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
+  read in the original paper (Haimi 2006, Przyjazny 1983). They range from -1.00 to -0.78 kcal/mol. The combined
+  value is -0.86 ± 0.19 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -169,28 +175,32 @@ explanation:
     kcal/mol, is FreeSolv v0.52''s placeholder for a missing one, not a measured error.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv v0.52
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: The combined evidence, −0.90 ± 0.16 kcal/mol, is 0.09 kcal/mol from FreeSolv v0.52's value, so the value
-      is kept and only its uncertainty changes. Przyjazny 1983 may be the original source of FreeSolv v0.52's value,
-      so it is not independent support.
+    text: 'The combined evidence, −0.86 ± 0.19 kcal/mol, is 0.13 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value. Przyjazny 1983 may be the original source of FreeSolv v0.52''s value, so it is not independent support.'
   measurements:
-  - id: d2
+  - id: d1
     year: 2006
-    trust: not assessed
-    weight: 0.222
-    appraisal: Sander 2023 credits this number to Haimi 2006. We have that paper, but have not yet looked for this
-      number in it. The method behind the number is therefore unchecked.
+    trust: good
+    weight: 0.635
+    appraisal: 'Nitrogen saturated with water was bubbled through a very dilute solution held within 0.2 °C, and
+      the falling peak area gave the constant without any calibration on literature values. Measurements at 25 °C
+      and at three or four other temperatures avoid extrapolation, and toluene served as a check of the apparatus.
+      The main error is the gas flow rate, and the authors'' propagated error is about 3 to 7%. The paper gives
+      neither the number of repeats nor a test that the gas left saturated. For this compound: Printed as H = 36.65
+      MPa at 298.15 K (p130), which converts to the listed value. The temperature slope is not printed.'
   - id: d3
     year: 2005
     trust: not assessed
-    weight: 0.222
+    weight: null
     appraisal: We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured
       in Sander 2023, so its method and conditions are unchecked.
-  - id: d1
+  - id: d2
     year: 1983
     trust: good
-    weight: 0.556
+    weight: 0.365
     appraisal: Sulfur compounds in water were equilibrated for 90 min at 25, 35, 45 and 70 C, within 0.1 C, and
       the vapor was analyzed against injections of the stock solution (p250-252). Only glass and Teflon touched
       the solutions, and results at 0.1, 1 and 10 ppm mostly agree (p250, 255). The scatter is about 5% on average,
@@ -198,19 +208,19 @@ explanation:
       No equilibration time course is shown, and adsorption is suspected for three sulfides (p255). Use the distilled-water
       rows, not the artificial sea water rows.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Przyjazny 1983 (56%), Haimi 2006 (22%) and Coquelet
-      2005 (22%). They agree within their uncertainties. Result: −0.90 ± 0.16 kcal/mol. We rate this result provisional,
-      because only one of the papers used was read.'
-    robustness: provisional
+      have not read, counts for less. The largest weights are Haimi 2006 (64%) and Przyjazny 1983 (36%). The measurements
+      scatter more than their uncertainties explain, so an extra 0.07 kcal/mol was allowed for each and the final
+      uncertainty is wider. Result: −0.86 ± 0.19 kcal/mol. We rate this result moderate, because 2 of the 2 papers
+      used are rated good or better, and leaving out one paper moves the value by up to 0.14 kcal/mol.'
+    robustness: moderate
     leave_one_out:
-    - -0.934
-    - -0.778
+    - -0.997
+    - -0.782
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Coquelet 2005: coquelet2005henry
     Haimi 2006: haimi2006infinite
     Przyjazny 1983: przyjazny1983headspace
     Rizzo 2006: rizzo2006estimation
@@ -222,3 +232,5 @@ open_questions:
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'
