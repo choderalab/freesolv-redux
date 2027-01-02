@@ -72,7 +72,7 @@ Verification levels in the records:
 
 The IUPAC Solubility Data Series is free from NIST. Each sheet reprints one paper's solubilities with its method and purity, so it
 counts as a transcription of that paper, never as a measurement of its own. Sheets used so far: Price 1976, from volumes 37 and 38
-(Shaw 1989), and the works whose `access` in `sources.csv` starts with "data sheets read".
+(Shaw 1989) and 81, and the works whose `access` in `sources.csv` starts with "data sheets read".
 
 The first two can support a change. An abstract that prints the number is enough to keep FreeSolv v0.52's value, but not to
 change it. ThermoML values are used only as given in the paper's own units, because NIST's
@@ -92,7 +92,7 @@ is paired with a measurement from another paper, must be read by two different a
    FreeSolv redux, and `validate.py` fails if one agent did both readings.
 
 A value calculated from several readings, such as a fit to measured points, is calculated again from the second reading. By 2027-01-01,
-1667 entries from 320 papers had been compared this way. No misread value was found. 2 entries were corrected: a wrong temperature
+1669 entries from 320 papers had been compared this way. No misread value was found. 2 entries were corrected: a wrong temperature
 range in a note, and a fit that had to be replaced (isophorone, 30.6 to 33.9 Pa).
 
 *Limits.* The readers are instances of the same AI model, so they can share a mistake, for example on an unclear digit. The rule
