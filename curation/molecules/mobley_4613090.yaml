@@ -34,8 +34,9 @@ determinations:
   dg: -3.894
   sigma: 0.353
   used: false
-  reason: Not used. The listed vapor pressure (19 Pa at 25 C) is much higher than expected for a solid of this size,
-    so its unit may be wrong. The paper has to be read.
+  reason: Not used. The vapor pressure (19 Pa at 25 C) belongs to another compound. Mo 1999 printed the data of
+    thiocamphor in its table for 1-benzylimidazole, and GuthrieSolv copied them. Lipkind 2010 says so and gives
+    the correct ones.
   duplicate_of: null
   verification:
     status: verified
@@ -43,14 +44,56 @@ determinations:
     by: scripted read of the compilation file
     date: '2026-12-28'
     note: See the papers named in the reported value.
-  exclusion: pending
-consensus: null
-decision: insufficient_data
+  exclusion: physical
+- id: d2
+  source: llinas2008solubility
+  via: null
+  location: Table 1, p. 1292; vapor pressure from Lipkind 2010, supporting information, p. 6
+  method: vp_solubility
+  tier: B
+  reported: intrinsic solubility 5500 +/- 1100 uM at 25 C; vapor pressure 0.03539 Pa at 25 C, of the solid, from
+    a fit to 8 points between 34 and 53 C
+  inputs:
+    kind: vp_solubility
+    P: 0.03539
+    P_units: Pa
+    P_T_K: 298.15
+    S: 0.0055
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.2
+    P_T_range_K:
+    - 307.3
+    - 326.03
+  dg: -7.62
+  sigma: 0.351
+  used: true
+  reason: Read in the paper. The solubility is that of the neutral form, in 0.15 M KCl. The vapor pressure was measured
+    by Knudsen effusion for Mo 1999, which printed the data of another compound by mistake. The correct data are
+    in Lipkind 2010, supplied by one of the authors, and agree within 9% with the equation printed in 1999.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-02'
+    note: See extractions/llinas2008solubility.csv.
+consensus:
+  value: -7.62
+  sigma: 0.407
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -7.63 kcal/mol. No measured value that can be used was found in the papers read
-  so far or in Sander 2023, so FreeSolv v0.52's value is kept. A solubility and a vapor pressure are listed in GuthrieSolv,
-  but the listed vapor pressure (19 Pa at 25 C) is much higher than expected for a solid of this size, so its unit
-  may be wrong. Reading Mo 1999, the source of the vapor pressure, would settle it.
+rationale: FreeSolv v0.52 lists -7.63 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
+  original paper (Llinàs 2008). The combined value is -7.62 ± 0.41 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -88,8 +131,8 @@ explanation:
     link: documented
     sources:
     - llinas2008solubility
-    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 26). Table 1, p. 1292: intrinsic solubility
-      5500 ± 1100 µM at 25 °C'
+    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 26). Table 1, p. 1292; vapor pressure from
+      Lipkind 2010, supporting information, p. 6. Table 1, p. 1292: intrinsic solubility 5500 ± 1100 µM at 25 °C'
     input_for: solubility
     evidence: measured
     quantity: solubility
@@ -101,13 +144,15 @@ explanation:
     kind: inputs
     printed: ''
     dg: null
-    basis: cited
+    basis: read
     link: documented
     sources:
     - mo1999benzylimidazole
-    note: Guthrie 2014 cites it for the vapor pressure (Table 2, reference 27)
+    note: Guthrie 2014 cites it for the vapor pressure (Table 2, reference 27). Measured by Knudsen effusion. Equation
+      4 (pp. 9339-9340) gives 0.0326 Pa at 25 °C, close to the number in Guthrie 2014. Table 5 prints the data of
+      another compound, thiocamphor, by mistake; Lipkind 2010 gives the correct table
     input_for: vapor pressure
-    evidence: likely
+    evidence: measured
     quantity: vapor pressure
     feeds:
     - step: 1
@@ -115,34 +160,40 @@ explanation:
   trail: inputs
   genealogy_summary: There is no gas-water measurement behind this number. FreeSolv v0.52 calculated it from a vapor
     pressure and a solubility taken from other publications. It does cite its sources. The solubility was measured
-    by Llinàs 2008, which we read. The vapor pressure was probably measured by Mó 1999, which we have not obtained
-    yet, so the method is unchecked. The listed uncertainty, 0.12 kcal/mol, is a stated value.
-  origin_gap:
-    status: not_confirmed
-    note: The trail leads to Mó 1999, which we have not obtained, so the method and conditions are unchecked.
-  assessment_heading: Why it is not in FreeSolv redux
+    by Llinàs 2008, which we read. The vapor pressure was measured by Mó 1999, which we read. The listed uncertainty,
+    0.12 kcal/mol, is a stated value.
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: No usable measurement
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv
-      v0.52's value is kept. A solubility and a vapor pressure are listed in GuthrieSolv, but the listed vapor pressure
-      (19 Pa at 25 C) is much higher than expected for a solid of this size, so its unit may be wrong. Reading Mo
-      1999, the source of the vapor pressure, would settle it. The compound is therefore only in the unsafe database,
-      with its v0.52 value.
+    text: The combined evidence, −7.62 ± 0.41 kcal/mol, is 0.01 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes.
   measurements:
+  - id: d2
+    year: 2008
+    trust: good
+    weight: 1.0
+    appraisal: Intrinsic solubilities of 100 ionizable compounds were measured with one method.
   - id: d1
     year: null
     trust: not assessed
     weight: null
     appraisal: A later work credits this number to Guthrie. We have that paper, but have not yet looked for this
       number in it. The method behind the number is therefore unchecked.
-  synthesis: null
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −7.62 ± 0.41 kcal/mol. A further 0.20 kcal/mol
+      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
+      result provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -7.62
+    - -7.62
   references:
     Guthrie 2014: guthrie2014sampl4
+    Lipkind 2010: lipkind2010imidazoles
     Llinàs 2008: llinas2008solubility
     Mó 1999: mo1999benzylimidazole
-    Sander 2023: sander2023compilation
-  evidence_class: no_usable_number
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)

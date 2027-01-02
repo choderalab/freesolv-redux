@@ -92,7 +92,7 @@ is paired with a measurement from another paper, must be read by two different a
    FreeSolv redux, and `validate.py` fails if one agent did both readings.
 
 A value calculated from several readings, such as a fit to measured points, is calculated again from the second reading. By 2027-01-01,
-1657 entries from 317 papers had been compared this way. No misread value was found. 2 entries were corrected: a wrong temperature
+1664 entries from 319 papers had been compared this way. No misread value was found. 2 entries were corrected: a wrong temperature
 range in a note, and a fit that had to be replaced (isophorone, 30.6 to 33.9 Pa).
 
 *Limits.* The readers are instances of the same AI model, so they can share a mistake, for example on an unclear digit. The rule
