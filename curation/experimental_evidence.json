@@ -231445,6 +231445,37 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "felsot1979sorption",
+     "via": null,
+     "location": "Table II, p. 559; vapor pressure from Hinckley 1990, Table VI, p. 235",
+     "method": "other_cycle",
+     "tier": "C",
+     "reported": "solubility 6.54 +/- 0.20 ppm in distilled water at 24 +/- 2 C; vapor pressure 0.0067 Pa at 25 C, liquid, from gas chromatography retention",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.0067,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 2.2451e-05,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 1.2
+     },
+     "dg": -5.347,
+     "sigma": 0.711,
+     "used": true,
+     "reason": "Read in the paper. Both numbers were read in their papers. The vapor pressure was found from retention times with nonpolar reference compounds, and the authors warn that this overestimates polar compounds. Their 15 comparisons for organophosphate pesticides differ from other work by 0.4 to 11.3 times, which gives the uncertainty used here.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "read by two separate AI agents, the second without seeing the first reading; compared side by side",
+      "date": "2027-01-02",
+      "note": "See extractions/felsot1979sorption.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "fendinger1990henry",
      "via": null,
      "location": "Table 1, p. 733",
@@ -231473,7 +231504,7 @@
      }
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "spencer1979parathion",
      "via": null,
      "location": "p. 275; solubilities quoted from GuthrieSolv",
@@ -231507,7 +231538,7 @@
      }
     },
     {
-     "id": "d3",
+     "id": "d4",
      "source": "williams1951parathion",
      "via": null,
      "location": "p. 951 (vapor pressure) and p. 952 (solubility)",
@@ -231539,22 +231570,23 @@
     }
    ],
    "consensus": {
-    "value": -6.818,
-    "sigma": 0.469,
+    "value": -6.574,
+    "sigma": 0.481,
     "method": "random_effects_hk",
-    "birge_ratio": 1.614,
-    "tau": 0.482,
+    "birge_ratio": 1.75,
+    "tau": 0.619,
     "method_split": null,
     "floors_applied": [],
     "tiers": [
      "A",
-     "B"
+     "B",
+     "C"
     ],
-    "n": 3
+    "n": 4
    },
    "decision": "revised_uncertainty",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -6.74 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Fendinger 1990, Spencer 1979, Williams 1951). They range from -7.44 to -6.33 kcal/mol. The combined value is -6.82 ± 0.47 kcal/mol.",
+   "rationale": "FreeSolv v0.52 lists -6.74 kcal/mol. 4 measurements were used, 4 of them read in the original paper (Felsot 1979, Fendinger 1990, Spencer 1979, Williams 1951). They range from -7.44 to -5.35 kcal/mol. The combined value is -6.57 ± 0.48 kcal/mol.",
    "explanation": {
     "genealogy": [
      {
@@ -231954,45 +231986,53 @@
     "assessment_heading": "Why the value is kept",
     "shortcomings": [
      {
-      "kind": "Evidence agrees with FreeSolv v0.52",
+      "kind": "Difference too small or uncertain to act on",
       "confidence": "shown",
-      "text": "The combined evidence, −6.82 ± 0.47 kcal/mol, is 0.08 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes. FreeSolv v0.52's −6.74 kcal/mol comes from Guthrie 2009. Its table shows −6.71 kcal/mol from a vapor pressure and a solubility, −7.45 kcal/mol from the direct air-water measurement of Fendinger 1990, and −7.17 and −7.50 kcal/mol from two reviews. They were averaged by their listed errors. The indirect value was given an error of only 0.06, against 0.30 for the direct one, so it received about 96% of the weight. That error is too small: solubilities measured in different laboratories range from 6.5 to 12.4 mg/L, which alone moves the estimate by about 0.4 kcal/mol."
+      "text": "The combined evidence, −6.57 ± 0.48 kcal/mol, is 0.17 kcal/mol from FreeSolv v0.52's value, so the value is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined value. FreeSolv v0.52's −6.74 kcal/mol comes from Guthrie 2009. Its table shows −6.71 kcal/mol from a vapor pressure and a solubility, −7.45 kcal/mol from the direct air-water measurement of Fendinger 1990, and −7.17 and −7.50 kcal/mol from two reviews. They were averaged by their listed errors. The indirect value was given an error of only 0.06, against 0.30 for the direct one, so it received about 96% of the weight. That error is too small: solubilities measured in different laboratories range from 6.5 to 12.4 mg/L, which alone moves the estimate by about 0.4 kcal/mol."
      }
     ],
     "measurements": [
      {
-      "id": "d1",
+      "id": "d2",
       "year": 1990,
       "trust": "limited",
-      "weight": 0.362,
+      "weight": 0.296,
       "appraisal": "A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs. Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated inconsistently (23 or 25 °C). For this compound: Relative uncertainty about 50%."
      },
      {
-      "id": "d2",
+      "id": "d1",
       "year": 1979,
-      "trust": "good",
-      "weight": 0.304,
-      "appraisal": "The vapor pressure was measured at 25 °C itself, many times, and the purity of the sample made no difference. Older values are several times higher; two more recent ones agree with it."
+      "trust": "limited",
+      "weight": 0.162,
+      "appraisal": "Solubilities of four organophosphorus insecticides were measured in distilled water at about 24 °C with replicates."
      },
      {
       "id": "d3",
+      "year": 1979,
+      "trust": "good",
+      "weight": 0.262,
+      "appraisal": "The vapor pressure was measured at 25 °C itself, many times, and the purity of the sample made no difference. Older values are several times higher; two more recent ones agree with it."
+     },
+     {
+      "id": "d4",
       "year": 1951,
       "trust": "limited",
-      "weight": 0.334,
+      "weight": 0.28,
       "appraisal": "The vapor pressure of parathion was measured between about 24 and 160 °C, and given as an equation (p. 951). The solubility in water, 24 µg/mL at 25 °C, is given without a method or an error (p. 952)."
      }
     ],
     "synthesis": {
-     "text": "We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Fendinger 1990 (36%), Williams 1951 (33%) and Spencer 1979 (30%). The measurements scatter more than their uncertainties explain, so an extra 0.48 kcal/mol was allowed for each and the final uncertainty is wider. Result: −6.82 ± 0.47 kcal/mol. We rate this result provisional, because leaving out one paper moves the value by up to 0.36 kcal/mol.",
+     "text": "We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are Fendinger 1990 (30%), Williams 1951 (28%) and Spencer 1979 (26%). The measurements scatter more than their uncertainties explain, so an extra 0.62 kcal/mol was allowed for each and the final uncertainty is wider. Result: −6.57 ± 0.48 kcal/mol. We rate this result provisional, because leaving out one paper moves the value by up to 0.28 kcal/mol.",
      "robustness": "provisional",
      "leave_one_out": [
-      -7.065,
-      -6.455
+      -6.818,
+      -6.295
      ]
     },
     "references": {
      "Bowman 1979": "bowman1979aqueous",
      "Bright 1950": "bright1950parathion",
+     "Felsot 1979": "felsot1979sorption",
      "Fendinger 1990": "fendinger1990henry",
      "Gunther 1968": "gunther1968reported",
      "Guthrie 2009": "guthrie2009blind",
@@ -232014,7 +232054,8 @@
    "provenance": {
     "researched_by": "build_records.py (scripted by an AI agent)",
     "date": "2027-01-02"
-   }
+   },
+   "decision_override": "FreeSolv v0.52's value is kept: the difference is smaller than the uncertainty of the combined value."
   },
   "mobley_929676": {
    "mobley_id": "mobley_929676",
@@ -233639,6 +233680,37 @@
    "determinations": [
     {
      "id": "d1",
+     "source": "felsot1979sorption",
+     "via": null,
+     "location": "Table II, p. 559; vapor pressure from Hinckley 1990, Table VI, p. 235",
+     "method": "other_cycle",
+     "tier": "C",
+     "reported": "solubility 20.00 +/- 1.67 ppm in distilled water at 24 +/- 2 C; vapor pressure 0.11 Pa at 25 C, liquid, from gas chromatography retention",
+     "inputs": {
+      "kind": "vp_solubility",
+      "P": 0.11,
+      "P_units": "Pa",
+      "P_T_K": 298.15,
+      "S": 7.6805e-05,
+      "S_units": "M",
+      "S_T_K": 298.15,
+      "compiler_rel_sigma": 1.2
+     },
+     "dg": -4.418,
+     "sigma": 0.711,
+     "used": true,
+     "reason": "Read in the paper. Both numbers were read in their papers. The vapor pressure was found from retention times with nonpolar reference compounds, and the authors warn that this overestimates polar compounds. Their 15 comparisons for organophosphate pesticides differ from other work by 0.4 to 11.3 times, which gives the uncertainty used here.",
+     "duplicate_of": null,
+     "verification": {
+      "status": "verified",
+      "level": "primary",
+      "by": "read by two separate AI agents, the second without seeing the first reading; compared side by side",
+      "date": "2027-01-02",
+      "note": "See extractions/felsot1979sorption.csv."
+     }
+    },
+    {
+     "id": "d2",
      "source": "hsdb2015substances",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -233653,18 +233725,19 @@
      },
      "dg": -5.07,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander. We do not have the original paper yet, and have not tried to obtain it.",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander. We do not have the original paper yet, and have not tried to obtain it. Not used: this is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement was read.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2027-01-02"
-     }
+     },
+     "exclusion": "superseded"
     },
     {
-     "id": "d2",
+     "id": "d3",
      "source": "mackay2006handbook",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -233679,18 +233752,19 @@
      },
      "dg": -4.625,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander. We looked for the original paper and could not obtain it (Memorial Sloan Kettering does not subscribe to this book on the Taylor & Francis site).",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander. We looked for the original paper and could not obtain it (Memorial Sloan Kettering does not subscribe to this book on the Taylor & Francis site). Not used: this is a database, handbook or review that lists or calculates constants from other work, and a paper with a measurement was read.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2027-01-02"
-     }
+     },
+     "exclusion": "superseded"
     },
     {
-     "id": "d3",
+     "id": "d4",
      "source": "suntio1988critical",
      "via": "sander2023compilation",
      "location": "Sander (2023) v5.0.0 bulk file, type V, exact structure",
@@ -233705,35 +233779,36 @@
      },
      "dg": -4.871,
      "sigma": 0.35,
-     "used": true,
-     "reason": "Vapor pressure divided by solubility, listed by Sander. We read that paper. It collected values from other works and did not measure them, so the original measurement is not known from it.",
+     "used": false,
+     "reason": "Vapor pressure divided by solubility, listed by Sander. We read that paper. It collected values from other works and did not measure them, so the original measurement is not known from it. Not used: this is a compilation or a paper that quotes others, and a paper with a measurement was read. Its number may come from that same measurement.",
      "duplicate_of": null,
      "verification": {
       "status": "verified",
       "level": "compilation",
       "by": "scripted read of the bulk file",
       "date": "2027-01-02"
-     }
+     },
+     "exclusion": "superseded"
     }
    ],
    "consensus": {
-    "value": -4.855,
-    "sigma": 0.367,
-    "method": "random_effects_hk",
-    "birge_ratio": 0.553,
-    "tau": 0.0,
+    "value": -4.418,
+    "sigma": 0.754,
+    "method": "single",
+    "birge_ratio": null,
+    "tau": null,
     "method_split": null,
     "floors_applied": [
      "systematic"
     ],
     "tiers": [
-     "B"
+     "C"
     ],
-    "n": 3
+    "n": 1
    },
    "decision": "pending_primary",
    "flags": [],
-   "rationale": "FreeSolv v0.52 lists -4.37 kcal/mol. 3 vapor pressure/solubility values were used, none of them read in the original paper. They range from -5.07 to -4.62 kcal/mol. The combined value is -4.86 ± 0.37 kcal/mol. FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB 2015, Mackay 2006, Suntio 1988), which repeat or derive numbers from other work, so the original measurements have to be identified first.",
+   "rationale": "FreeSolv v0.52 lists -4.37 kcal/mol. 1 measurement was used, 1 of them read in the original paper (Felsot 1979). The combined value is -4.42 ± 0.75 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol).",
    "explanation": {
     "genealogy": [
      {
@@ -234106,43 +234181,51 @@
      {
       "kind": "Original papers still to be read",
       "confidence": "shown",
-      "text": "FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (HSDB 2015, Mackay 2006, Suntio 1988), which repeat or derive numbers from other work, so the original measurements have to be identified first. The compound is therefore only in the unsafe database, with its v0.52 value."
+      "text": "FreeSolv v0.52's value is kept until more of the original papers are read, because the one usable measurement is too uncertain (above 0.6 kcal/mol). The compound is therefore only in the unsafe database, with its v0.52 value."
      }
     ],
     "measurements": [
      {
-      "id": "d1",
+      "id": "d2",
       "year": 2015,
       "trust": "not assessed",
-      "weight": 0.333,
+      "weight": null,
       "appraisal": "We do not have the original paper yet, and have not tried to obtain it. The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
-      "id": "d2",
+      "id": "d3",
       "year": 2006,
       "trust": "not assessed",
-      "weight": 0.333,
+      "weight": null,
       "appraisal": "We looked for the original paper and could not obtain it (Memorial Sloan Kettering does not subscribe to this book on the Taylor & Francis site). The value is listed as measured in Sander 2023, so its method and conditions are unchecked."
      },
      {
-      "id": "d3",
+      "id": "d4",
       "year": 1988,
       "trust": "not assessed",
-      "weight": 0.333,
+      "weight": null,
       "appraisal": "Sander 2023 credits this number to Suntio 1988. We read that paper. It collected values from other works and did not measure them, so the original measurement is not known from it. The method behind the number is therefore unchecked."
+     },
+     {
+      "id": "d1",
+      "year": 1979,
+      "trust": "limited",
+      "weight": 1.0,
+      "appraisal": "Solubilities of four organophosphorus insecticides were measured in distilled water at about 24 °C with replicates."
      }
     ],
     "synthesis": {
-     "text": "We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty, which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we have not read, counts for less. The largest weights are HSDB 2015 (33%), Mackay 2006 (33%) and Suntio 1988 (33%). They agree within their uncertainties. Result: −4.86 ± 0.37 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because none of the papers used has a method we rate good or better.",
+     "text": "One measurement was usable, so its value is taken directly: −4.42 ± 0.75 kcal/mol. A further 0.20 kcal/mol was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because it rests on a single paper.",
      "robustness": "provisional",
      "leave_one_out": [
-      -4.971,
-      -4.748
+      -4.418,
+      -4.418
      ]
     },
     "references": {
      "Best 1975": "best1975phorate",
      "Bowman 1979": "bowman1979aqueous",
+     "Felsot 1979": "felsot1979sorption",
      "Gunther 1968": "gunther1968reported",
      "Guthrie 2009": "guthrie2009blind",
      "Hartley 1980": "hartley1980pesticide",
@@ -234150,7 +234233,6 @@
      "Khan 1980": "khan1980pesticides",
      "Kim 1984": "kim1984evaluation",
      "Lord 1964": "lord1964phorate",
-     "Mackay 2006": "mackay2006handbook",
      "Reynolds 1962": "reynolds1962granulated",
      "Sander 2023": "sander2023compilation",
      "Spencer 1976": "spencer1976literature",
@@ -234159,7 +234241,7 @@
      "Wauchope 1992": "wauchope1992pesticide",
      "Yost 1975": "yost1975phorate"
     },
-    "evidence_class": "compiled_only"
+    "evidence_class": "weak_evidence"
    },
    "open_questions": [],
    "provenance": {
@@ -234172,7 +234254,8 @@
      "sigma": 0.2,
      "reason": "Type V values often reuse the same handbook data, so they are not fully independent."
     }
-   ]
+   ],
+   "decision_override": "FreeSolv v0.52's value is kept: the one usable measurement is too uncertain (above 0.6 kcal/mol)."
   },
   "mobley_9478823": {
    "mobley_id": "mobley_9478823",
@@ -248683,6 +248766,16 @@
    "tier": "B",
    "notes": "Data read as published by NIST in ThermoML (extractions/thermoml2020_pairs.csv or the record); the paper itself was not read."
   },
+  "felsot1979sorption": {
+   "citation": "Felsot, A.; Dahm, P. A. Sorption of organophosphorus and carbamate insecticides by soil. J. Agric. Food Chem. 1979, 27, 557-563.",
+   "doi": "10.1021/jf60223a013",
+   "url": "https://doi.org/10.1021/jf60223a013",
+   "crossref_verified": "y",
+   "full_text_read": "y",
+   "access": "read in full, library access",
+   "tier": "",
+   "notes": "Solubility of phorate, parathion, terbufos and chlorpyrifos in distilled water at 24 ± 2 °C (Table II, p. 559)."
+  },
   "fenclova2007temperature": {
    "citation": "Fenclová, D.; Dohnal, V.; Vrbka, P.; Laštovka, V. Temperature dependence of limiting activity coefficients, Henry's law constants, and related infinite dilution properties of branched (C3 and C4) alkanols in water. Measurement, critical compilation, correlation, and recommended data. J. Chem. Eng. Data 2007, 52, 989-1002.",
    "doi": "10.1021/je600567z",
@@ -250068,10 +250161,10 @@
    "doi": "10.1021/je00061a003",
    "url": "https://doi.org/10.1021/je00061a003",
    "crossref_verified": "y",
-   "full_text_read": "n",
-   "access": "not checked",
+   "full_text_read": "y",
+   "access": "read in full, library access",
    "tier": "",
-   "notes": "Named by Guthrie (2009) as a source of a FreeSolv value."
+   "notes": "Vapor pressures of the liquids at 25 °C from gas chromatography retention (Table VI, p. 235). Within a factor of 2 for nonpolar compounds; for organophosphate pesticides the paper finds 0.4 to 11.3 times the values of other work."
   },
   "hine1965carbon": {
    "citation": "Hine, J.; Weimar, Jr., R. D. Carbon basicity. J. Am. Chem. Soc. 1965, 87, 3387-3396.",

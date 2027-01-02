@@ -10,6 +10,37 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
+  source: felsot1979sorption
+  via: null
+  location: Table II, p. 559; vapor pressure from Hinckley 1990, Table VI, p. 235
+  method: other_cycle
+  tier: C
+  reported: solubility 6.54 +/- 0.20 ppm in distilled water at 24 +/- 2 C; vapor pressure 0.0067 Pa at 25 C, liquid,
+    from gas chromatography retention
+  inputs:
+    kind: vp_solubility
+    P: 0.0067
+    P_units: Pa
+    P_T_K: 298.15
+    S: 2.2451e-05
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 1.2
+  dg: -5.347
+  sigma: 0.711
+  used: true
+  reason: Read in the paper. Both numbers were read in their papers. The vapor pressure was found from retention
+    times with nonpolar reference compounds, and the authors warn that this overestimates polar compounds. Their
+    15 comparisons for organophosphate pesticides differ from other work by 0.4 to 11.3 times, which gives the uncertainty
+    used here.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-02'
+    note: See extractions/felsot1979sorption.csv.
+- id: d2
   source: fendinger1990henry
   via: null
   location: Table 1, p. 733
@@ -35,7 +66,7 @@ determinations:
     by: read by two separate AI agents, the second without seeing the first reading; compared side by side
     date: '2027-01-01'
     note: See extractions/fendinger1990henry.csv.
-- id: d2
+- id: d3
   source: spencer1979parathion
   via: null
   location: p. 275; solubilities quoted from GuthrieSolv
@@ -67,7 +98,7 @@ determinations:
     by: read by two separate AI agents, the second without seeing the first reading; compared side by side
     date: '2027-01-01'
     note: See extractions/spencer1979parathion.csv.
-- id: d3
+- id: d4
   source: williams1951parathion
   via: null
   location: p. 951 (vapor pressure) and p. 952 (solubility)
@@ -96,22 +127,23 @@ determinations:
     date: '2027-01-01'
     note: See extractions/williams1951parathion.csv.
 consensus:
-  value: -6.818
-  sigma: 0.469
+  value: -6.574
+  sigma: 0.481
   method: random_effects_hk
-  birge_ratio: 1.614
-  tau: 0.482
+  birge_ratio: 1.75
+  tau: 0.619
   method_split: null
   floors_applied: []
   tiers:
   - A
   - B
-  n: 3
+  - C
+  n: 4
 decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -6.74 kcal/mol. 3 measurements were used, 3 of them read in the original paper (Fendinger
-  1990, Spencer 1979, Williams 1951). They range from -7.44 to -6.33 kcal/mol. The combined value is -6.82 ± 0.47
-  kcal/mol.
+rationale: FreeSolv v0.52 lists -6.74 kcal/mol. 4 measurements were used, 4 of them read in the original paper (Felsot
+  1979, Fendinger 1990, Spencer 1979, Williams 1951). They range from -7.44 to -5.35 kcal/mol. The combined value
+  is -6.57 ± 0.48 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -414,49 +446,57 @@ explanation:
       1971b and The Agrochemicals Handbook. Royal Society of Chemistry: Nottingham 1983.'
   assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Evidence agrees with FreeSolv v0.52
+  - kind: Difference too small or uncertain to act on
     confidence: shown
-    text: 'The combined evidence, −6.82 ± 0.47 kcal/mol, is 0.08 kcal/mol from FreeSolv v0.52''s value, so the value
-      is kept and only its uncertainty changes. FreeSolv v0.52''s −6.74 kcal/mol comes from Guthrie 2009. Its table
-      shows −6.71 kcal/mol from a vapor pressure and a solubility, −7.45 kcal/mol from the direct air-water measurement
-      of Fendinger 1990, and −7.17 and −7.50 kcal/mol from two reviews. They were averaged by their listed errors.
-      The indirect value was given an error of only 0.06, against 0.30 for the direct one, so it received about
-      96% of the weight. That error is too small: solubilities measured in different laboratories range from 6.5
-      to 12.4 mg/L, which alone moves the estimate by about 0.4 kcal/mol.'
+    text: 'The combined evidence, −6.57 ± 0.48 kcal/mol, is 0.17 kcal/mol from FreeSolv v0.52''s value, so the value
+      is kept and only its uncertainty changes. Reason: the difference is smaller than the uncertainty of the combined
+      value. FreeSolv v0.52''s −6.74 kcal/mol comes from Guthrie 2009. Its table shows −6.71 kcal/mol from a vapor
+      pressure and a solubility, −7.45 kcal/mol from the direct air-water measurement of Fendinger 1990, and −7.17
+      and −7.50 kcal/mol from two reviews. They were averaged by their listed errors. The indirect value was given
+      an error of only 0.06, against 0.30 for the direct one, so it received about 96% of the weight. That error
+      is too small: solubilities measured in different laboratories range from 6.5 to 12.4 mg/L, which alone moves
+      the estimate by about 0.4 kcal/mol.'
   measurements:
-  - id: d1
+  - id: d2
     year: 1990
     trust: limited
-    weight: 0.362
+    weight: 0.296
     appraisal: 'A direct measurement of both phases with a mass-balance acceptance criterion and replicate runs.
       Precision is modest, the acceptance window for recovery is wide, and the measurement temperature is stated
       inconsistently (23 or 25 °C). For this compound: Relative uncertainty about 50%.'
-  - id: d2
+  - id: d1
+    year: 1979
+    trust: limited
+    weight: 0.162
+    appraisal: Solubilities of four organophosphorus insecticides were measured in distilled water at about 24 °C
+      with replicates.
+  - id: d3
     year: 1979
     trust: good
-    weight: 0.304
+    weight: 0.262
     appraisal: The vapor pressure was measured at 25 °C itself, many times, and the purity of the sample made no
       difference. Older values are several times higher; two more recent ones agree with it.
-  - id: d3
+  - id: d4
     year: 1951
     trust: limited
-    weight: 0.334
+    weight: 0.28
     appraisal: The vapor pressure of parathion was measured between about 24 and 160 °C, and given as an equation
       (p. 951). The solubility in water, 24 µg/mL at 25 °C, is given without a method or an error (p. 952).
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 4 measurements from 4 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Fendinger 1990 (36%), Williams 1951 (33%) and Spencer
-      1979 (30%). The measurements scatter more than their uncertainties explain, so an extra 0.48 kcal/mol was
-      allowed for each and the final uncertainty is wider. Result: −6.82 ± 0.47 kcal/mol. We rate this result provisional,
-      because leaving out one paper moves the value by up to 0.36 kcal/mol.'
+      have not read, counts for less. The largest weights are Fendinger 1990 (30%), Williams 1951 (28%) and Spencer
+      1979 (26%). The measurements scatter more than their uncertainties explain, so an extra 0.62 kcal/mol was
+      allowed for each and the final uncertainty is wider. Result: −6.57 ± 0.48 kcal/mol. We rate this result provisional,
+      because leaving out one paper moves the value by up to 0.28 kcal/mol.'
     robustness: provisional
     leave_one_out:
-    - -7.065
-    - -6.455
+    - -6.818
+    - -6.295
   references:
     Bowman 1979: bowman1979aqueous
     Bright 1950: bright1950parathion
+    Felsot 1979: felsot1979sorption
     Fendinger 1990: fendinger1990henry
     Gunther 1968: gunther1968reported
     Guthrie 2009: guthrie2009blind
@@ -476,3 +516,5 @@ open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
+decision_override: 'FreeSolv v0.52''s value is kept: the difference is smaller than the uncertainty of the combined
+  value.'
