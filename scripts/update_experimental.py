@@ -183,6 +183,12 @@ def main():
     a, b = "<!-- evidence classes: start -->\n", "<!-- evidence classes: end -->"
     i, j = page.index(a) + len(a), page.index(b)
     (REPO / "README.md").write_text(page[:i] + "| Evidence | Molecules |\n|---|---|\n" + "\n".join(rows) + f"\n| Total, all in the unsafe set | {len(base)} |\n" + page[j:])
+    page, c, d = (REPO / "README.md").read_text(), "<!-- changed values: start -->\n", "<!-- changed values: end -->"
+    if c in page:
+        m = sum(abs(changes[k][0]["expt"] - base[k]["expt"]) > 1e-9 for k in changes if k not in left_out)
+        u = sum(abs(changes[k][0]["d_expt"] - base[k]["d_expt"]) > 1e-9 for k in changes if k not in left_out) - sum(abs(changes[k][0]["d_expt"] - base[k]["d_expt"]) > 1e-9 and abs(changes[k][0]["expt"] - base[k]["expt"]) > 1e-9 for k in changes if k not in left_out)
+        page = page[:page.index(c) + len(c)] + f"**{m} of the {len(safe)} molecules in FreeSolv redux have a new experimental value.** The other {len(safe) - m} keep their v0.52 value, {u} of them with a revised uncertainty.\n" + page[page.index(d):]
+        (REPO / "README.md").write_text(page)
 
     # log: one entry each time what is written for a molecule changes
     log = [json.loads(x) for x in LOG.read_text().splitlines()] if LOG.exists() else []

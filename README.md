@@ -1,27 +1,47 @@
-# FreeSolv: Experimental and Calculated Small Molecule Hydration Free Energies
-
-This repository provides an issue tracker and revision control for the FreeSolv
-database, initially described in JCAMD (10): http://dx.doi.org/10.1007/s10822-014-9747-x.  If you find any issues, please raise an issue in the issue tracker or file a pull request!
-
-Releases are automatically assigned unique DOIs via Zenodo. Latest release: [![DOI](https://zenodo.org/badge/24502203.svg)](https://zenodo.org/badge/latestdoi/24502203)
-
-
 # FreeSolv redux: An agentically assisted re-curation of FreeSolv primary literature
 
-**Authors**
+FreeSolv redux is an agentically assisted re-curation of [FreeSolv](https://github.com/MobleyLab/FreeSolv), the database of experimental
+and calculated hydration free energies of small neutral molecules. AI agents, working under human direction, trace each experimental value in
+FreeSolv v0.52 back to the original measurement where they can, and check it against the primary literature. Where
+the measurements support a different value, FreeSolv redux gives the new value, its uncertainty, the evidence and the reason.
 
-* John D. Chodera - Computational and Systems Biology Program, Sloan Kettering Institute, Memorial Sloan Kettering Cancer Center, john.chodera@choderalab.org [for correspondence]
+**[Explore the dashboard](https://choderalab.github.io/freesolv-redux/)**: the evidence for every molecule, the papers read, and the papers still sought.
 
-This curation was driven primarily by Anthropic Claude Opus 5.6, with manual retrieval of primary literature.
+> **This work is in progress.** Values can still change as more papers are read. [`curation/REVISIONS.md`](curation/REVISIONS.md) logs every change.
 
-Every experimental value in FreeSolv v0.52 is being checked against the original measurements. The evidence, the reasoning and the proposed
-values are in `curation/`, and `CURATION.md` describes the process. Values follow from written rules, not from case-by-case choices.
+## Authors
 
-**Dashboard:** https://choderalab.github.io/freesolv-redux/ shows the evidence for every molecule, the papers read and the papers still sought.
+* **John D. Chodera**, Computational and Systems Biology Program, Sloan Kettering Institute, Memorial Sloan Kettering Cancer Center,
+  john.chodera@choderalab.org (for correspondence)
 
-**This work is in progress.** `curation/REVISIONS.md` lists every change with its time, old and new values, rationale and sources.
+The curation was driven primarily by Anthropic Claude Opus 5.6, with manual retrieval of primary literature.
 
-## Two sets of files: FreeSolv redux and FreeSolv unsafe
+## Citing FreeSolv redux
+
+> *Citation to be added.*
+
+Until then, please link to this repository and give the commit you used. **Please also cite FreeSolv itself** (below).
+
+## An update to FreeSolv v0.52
+
+**This work is intended as an update to [FreeSolv v0.52](https://doi.org/10.5281/zenodo.1161245), not as a separate or competing database.** It
+changes only the experimental side: values, uncertainties, references, notes and four compound names. The molecules, their
+identifiers, the structures, the simulation input files and the calculated values are those of FreeSolv v0.52. We plan to offer the changes to the
+original repository as a pull request.
+
+| FreeSolv | |
+|---|---|
+| Repository | https://github.com/MobleyLab/FreeSolv |
+| Primary citation | Mobley, D. L.; Guthrie, J. P. FreeSolv: A database of experimental and calculated hydration free energies, with input files. *J. Comput.-Aided Mol. Des.* **2014**, 28, 711-720. [doi:10.1007/s10822-014-9747-x](https://doi.org/10.1007/s10822-014-9747-x) |
+| Update, versions 0.5 and 0.51 | Duarte Ramos Matos, G.; Kyu, D. Y.; Loeffler, H. H.; Chodera, J. D.; Shirts, M. R.; Mobley, D. L. Approaches for calculating solvation free energies and enthalpies demonstrated with an update of the FreeSolv database. *J. Chem. Eng. Data* **2017**, 62, 1559-1569. [doi:10.1021/acs.jced.7b00104](https://doi.org/10.1021/acs.jced.7b00104) |
+| Version 0.52 | [doi:10.5281/zenodo.1161245](https://doi.org/10.5281/zenodo.1161245) |
+
+**Credits.** FreeSolv was created and is maintained by David L. Mobley and the Mobley Lab (University of California, Irvine), with
+J. Peter Guthrie (University of Western Ontario), co-author of the database paper, and with Guilherme Duarte Ramos
+Matos, Daisy Y. Kyu, Caitlin Bannan, Nathan M. Lim, Hannes H. Loeffler, Michael R. Shirts, John D. Chodera and the participants in the SAMPL
+challenges. The full list is under [Contributors](#contributors). The [original FreeSolv documentation](#original-freesolv-documentation) is kept below.
+
+## What is here
 
 | Files | Molecules | Experimental values |
 |---|---|---|
@@ -52,6 +72,18 @@ A molecule moves from the unsafe set to redux when a measurement is found, read 
 Compared with v0.52, `database.*` therefore has fewer molecules. The structure archives, simulation files, lookup files, `groups.txt`
 and `primary-data/` still cover all 642.
 
+| Where | What |
+|---|---|
+| [Dashboard](https://choderalab.github.io/freesolv-redux/) | The evidence for every molecule, to browse |
+| [`curation/molecules/`](curation/molecules) | One readable file per molecule: every measurement, its conversion, whether it was used and why |
+| [`curation/experimental_evidence.json`](curation/experimental_evidence.json) | The same evidence in one file, for programs |
+| [`curation/REVISIONS.md`](curation/REVISIONS.md) | Every change, with the time, old and new values, reason and sources |
+| [`CURATION.md`](CURATION.md) | The full rules |
+| [`PAPERS-SOUGHT.md`](PAPERS-SOUGHT.md) | Papers we still need |
+| [`AGENTS.md`](AGENTS.md) | Guide for AI agents that use or edit this repository |
+
+The simulation files and lookups of FreeSolv v0.52 are listed in the [Manifest](#manifest).
+
 ## What the experimental values mean
 
 * Transfer free energy of the neutral molecule, as drawn in the SMILES, from gas to water at 298.15 K, in kcal/mol.
@@ -60,11 +92,105 @@ and `primary-data/` still cover all 642.
 * The 11 experimental entropies (`expt_s`) are the exception. They come from their own source and use a 1 atm gas standard state, so
   `expt_h` - T `expt_s` is about 1.9 kcal/mol higher than `expt`.
 
-# Abstract:
+## How the re-curation works
+
+1. **Trace.** Each FreeSolv v0.52 value is followed from paper to paper, back towards the experiment.
+2. **Search.** Other measurements of the same compound are found through the references in those papers and through collections such as
+   [Sander 2023](https://doi.org/10.5194/acp-23-10901-2023) and the Guthrie database. A collection shows where to look. It never counts as a measurement.
+3. **Read.** Numbers are copied as printed, with the table and page, and read a second time before they are used.
+4. **Convert.** Scripts convert every number to one standard state and to 298.15 K. No converted number is typed by hand.
+5. **Appraise.** Each paper is rated on how the experiment was done, never on whether it agrees with FreeSolv v0.52, with calculations or with other papers.
+6. **Combine and decide.** Written rules combine the measurements and decide whether to keep or change the value. The same rules apply to every molecule.
+7. **Explain.** Every change says what went wrong in the old value, and whether that is shown, likely or unknown.
+
+Causes found so far include a value copied for another compound or temperature, an estimate listed as a measurement, a vapor pressure and a
+solubility that don't belong together, and aldehyde values that count the hydrate as well as the aldehyde.
+
+## Examples of changed molecules
+
+<!-- changed values: start -->
+**78 of the 474 molecules in FreeSolv redux have a new experimental value.** The other 396 keep their v0.52 value, 382 of them with a revised uncertainty.
+<!-- changed values: end -->
+
+Here are four that show common causes. The dashboard has them all.
+
+### 1. Methyl methanesulfonate: −4.87 → −7.16 ± 0.40 kcal/mol
+
+FreeSolv v0.52 listed −4.87 kcal/mol for both this ester and methanesulfonyl chloride, and cited Guthrie 1998 for both. That paper gives different values for them. Converted to the FreeSolv standard state, −4.86 kcal/mol belongs to the chloride, and the ester's value is −7.16 kcal/mol. The new value rests on that one paper, so it is marked provisional.
+
+[![Dashboard entry for Methyl methanesulfonate: summary, lineage of the FreeSolv v0.52 value, and what went wrong](docs/images/methyl-methanesulfonate.png)](docs/images/methyl-methanesulfonate-full.png)
+
+*Shortened entry. Select the image for the full one, with every source and measurement.*
+
+### 2. Chloroethylene (vinyl chloride): −0.59 → +0.02 ± 0.08 kcal/mol
+
+A 1981 compilation copied the 10 °C entry from a table instead of the 25 °C entry, and later papers passed the number on. The original measurement (Hayduk 1974) was sound. It and three later measurements agree on a value near zero.
+
+[![Dashboard entry for Chloroethylene (vinyl chloride): summary, lineage of the FreeSolv v0.52 value, and what went wrong](docs/images/chloroethylene.png)](docs/images/chloroethylene-full.png)
+
+*Shortened entry. Select the image for the full one, with every source and measurement.*
+
+### 3. 1,2,3-Trichlorobenzene: −1.24 → −1.79 ± 0.12 kcal/mol
+
+The old value was not measured. It was calculated from a vapor pressure of the supercooled liquid and a solubility of the solid, and those two don't belong together. Eight measurements support the new value.
+
+[![Dashboard entry for 1,2,3-Trichlorobenzene: summary, lineage of the FreeSolv v0.52 value, and what went wrong](docs/images/trichlorobenzene.png)](docs/images/trichlorobenzene-full.png)
+
+*Shortened entry. Select the image for the full one, with every source and measurement.*
+
+### 4. 2-Isopropoxypropane (diisopropyl ether): −0.53 → −1.43 ± 0.09 kcal/mol
+
+The old value was calculated from a vapor pressure and a solubility of 0.02 M, a number good to one significant figure at best. A later paper measured 0.088 M. Correcting the solubility alone moves the old estimate to −1.41 kcal/mol, close to five direct measurements.
+
+[![Dashboard entry for 2-Isopropoxypropane (diisopropyl ether): summary, lineage of the FreeSolv v0.52 value, and what went wrong](docs/images/2-isopropoxypropane.png)](docs/images/2-isopropoxypropane-full.png)
+
+*Shortened entry. Select the image for the full one, with every source and measurement.*
+
+## Details of the curation process
+
+[`CURATION.md`](CURATION.md) is the full description. In short:
+
+**What counts as evidence**
+* A measurement counts only if it was made on the compound drawn in the SMILES, as the neutral molecule and not as an ion or hydrate.
+* Calculated values and agreement with FreeSolv v0.52 are never used to choose, weight or exclude a measurement.
+* The same number in several papers is one measurement.
+* Measurements that are left out stay in the record, with the reason.
+
+**How measurements are combined**
+* The result is a random-effects mean, so disagreement between papers makes the uncertainty larger.
+* Each measurement has a minimum uncertainty. Direct gas-water measurements have a smaller one than values calculated from a vapor pressure and a solubility. A lower trust rating adds more.
+* Age is never a reason to leave out a paper. One is left out for quality only if it has the lowest rating and also disagrees with better-rated papers.
+
+**When a value changes**
+* Only papers whose numbers were read can change a value: in the paper itself, or in a published copy of its data table.
+* One indirect measurement can't change a value, except to correct a copying or conversion error from that same paper.
+* If the evidence is too weak or conflicting, the v0.52 value stays and the molecule is only in the unsafe set.
+
+**People and AI agents**
+* AI agents (Claude) read, extracted, converted and checked the data. John D. Chodera directs the work, sets the rules, retrieves papers the agents can't reach, and looks over the results.
+* Nobody accepts or adjusts single values by hand. If a result looks wrong, the rule is fixed for every molecule, and everything that changes is listed.
+* Errors are still possible. If you find one, or have a paper from [`PAPERS-SOUGHT.md`](PAPERS-SOUGHT.md), please open an issue.
+
+**Checking it yourself**
+
+```
+python curation/tools/validate.py       # recomputes every number and checks every record
+python scripts/update_experimental.py   # previews what would be written to the database files
+```
+
+---
+
+# Original FreeSolv documentation
+
+*From FreeSolv v0.52, kept with small changes for the files added here. "We" in this part means the FreeSolv authors.*
+
+FreeSolv releases get DOIs from Zenodo: [![DOI](https://zenodo.org/badge/24502203.svg)](https://zenodo.org/badge/latestdoi/24502203)
+
+### Abstract
 
 This work provides a curated database of experimental and calculated hydration free energies for small molecules in water, along with experimental values and input files. Experimental values are taken from prior literature and will continue to be curated, with updated experimental references and data added as it becomes available. Calculated values are based on the GAFF small molecule force field in TIP3P water with AM1-BCC charges, as in the provided parameter files. Values were calculated using the GROMACS simulation package, with full details given in references cited within the database itself. This database builds on previous work from the Mobley lab and others, and extends the prior database. With deposition in eScholarship, the database is now versioned, allowing citation of specific versions of the database, and easier updates.
 
-# Background:
+### Background
 
 This page provides an update of David Mobley's hydration free energy database. The current goal is to provide curated calculated and experimental values for every molecule which the Mobley group has studied at any point, and to allow these to be updated in a versioned manner as issues are found, better experimental data is tracked down or obtained, and so on.
 
@@ -76,7 +202,7 @@ The current set and format is motivated by several factors:
 * We need a way to continue sharing and expanding our set, providing both experimental data with references and calculated values (with parameters) as these are used as inputs to test other methods
 * We want to be able to update the set in a versioned manner without having to write a new paper for every update, which necessitates migrating away from journal supporting information.
 
-# What we provide:
+### What FreeSolv v0.52 provides
 
 The database consists of a .tar.gz file containing:
 * `database.txt`: A semicolon delimited text file containing compound IDs, SMILES, IUPAC names or similar, experimental values and uncertainties, calculated values, DOIs for references, and notes. Format described in the header
@@ -93,18 +219,18 @@ The database consists of a .tar.gz file containing:
 (See the Manifest below for a more complete list of all available files.)
 
 
-# The future:
+### Distribution
 
 The database is maintained on the cite-able eScholarship repository of the University of California. It is currently available on that site at www.escholarship.org/uc/item/6sd403pz. Updated versions will be maintained there, mirroring point releases provided via this GitHub site.
 
 Please cite:
 > Mobley, David L. (2013). Experimental and Calculated Small Molecule Hydration Free Energies. UC Irvine: Department of Pharmaceutical Sciences, UCI. Retrieved from: http://www.escholarship.org/uc/item/6sd403pz
 
-# License
+## License
 
 To the extent possible/allowable by law, the data here is covered by the enclosed LICENSE file, specifying CC-BY 4.0, and the code covered by LICENSE_code, an MIT license. However, it is worth attaching caveats to the data, as the authors of this repository are not lawyers, and the data is derived from various sources and may be subject to other licenses that we are not aware of. To the extent that the data is ours to license, we make it available under the attached license; to the extent that it is not, it is subject to any original licensing restrictions.
 
-# Manifest
+## Manifest
 - `gromacs_analysis`: Contains plots resulting from GROMACS analysis of some of the data in FreeSolv.
 - `gromacs_energies`: Contains XVG files associated with the most recent (2017) update of FreeSolv calculated values; these files are large and are only available in the archived version of the database and not on GitHub.
 - `gromacs_mdpfiles`: Contains GROMACS run (.mdp) files used for the calculations connected with the most recent (2017) update of the calculated hydration free energies and enthalpies reported here.
@@ -136,17 +262,17 @@ To the extent possible/allowable by law, the data here is covered by the enclose
 - `smiles_to_cid.pickle` and `.json`: Python pickle and JSON file containing a dictionary for converting SMILES strings to FreeSolv compound IDs
 - `notebooks/OrionDB.ipynb`: iPython notebook providing an example of concatenating molecules and associating generic data.
 
-# Rebuilding FreeSolv
+## Rebuilding FreeSolv
 
 The input files deposited here can be rebuilt (from SMILES strings) using the script `scripts/rebuild_freesolv.py`, which requires the Chodera lab's `openmoltools` package and the Mobley Lab's `SolvationToolkit`, both of which are `conda` installable from the `omnia` channel.
 
-# Change log/version history:
+## Change log/version history:
 
 This dataset started by taking all of the compounds we have studied previously with hydration free energies (references 1, 2, 4-9) including those from SAMPL4 and compiling them all into one big set, removing any redundancies and providing data, references, etc. for all of them. Details of changes for specific versions are found below.
 
 On 12/20/2013 this database was moved to the eScholarship site of the University of California, at http://www.escholarship.org/uc/item/6sd403pz.
 
-## Version 0.1:
+### Version 0.1:
 * We corrected the following problems from the 504 molecule set (1-2):
   * Removal of 504/triacetyl glycerol, which was not the intended molecule (and the intended molecule, glycerol triacetate, is present in v0.1 anyway as it comes in via reference (5)
   * Correction of the experimental value for hexafluoropropene, which had (via (3)) incorrectly been the value for hexafluoro-propan-2-ol
@@ -172,7 +298,7 @@ On 12/20/2013 this database was moved to the eScholarship site of the University
 Version 0.52 contains 642 molecules. In this re-curation all of them are in `database_unsafe.*`, and those with verified experimental values are in `database.*`. Full details will be provided in a paper reporting this database.
 Please also note that some discrepancies between experimental values here and values in J. Peter Guthrie's database are still being investigated, so we expect that a new version will be released relatively shortly which will update some subset of the experimental values (less than 60, but more than zero).
 
-## Version 0.2:
+### Version 0.2:
 
 * Corrected the experimental references from one of our earlier papers (10.1021/jp0667442) which incorrectly reported the data as having come from the Rizzo set, but it instead came from Abraham et al. 1990 (10.1039/P29900000291). Updated experimental uncertainty estimates for this set to match the Abraham et al. "suggestion" of 0.2 kcal/mol
 * Corrected the experimental value for 1,3-butadiene (and the experimental reference), as pointed out by Christopher Bayly (OpenEye Software). Specifically, the Hine and Mookerjee paper (JOC (1975) 40:292) finds two experimental values for 1,3-butadiene: -log(cg)=1.39 and -log(cw)=1.87. From these, he derives a value of -0.41 for the former minus the latter, which leads to a transfer free energy of 0.56 kcal/mol. The correct difference is -0.48 not -0.41, which leads to a transfer free energy of 0.65 kcal/mol. This applies to compound mobley_511661, IUPAC 'butadiene'. The prior value was listed as 0.6 kcal/mol in this set (0.56 kcal/mol rounded). The citation was updated as well to point to this original experimental data.
@@ -187,13 +313,13 @@ Please also note that some discrepancies between experimental values here and va
   * mobley_819018, formerly trans-3,7-Dimethylocta-2,6-dien-1-ol, renamed as (2E)-3,7-dimethylocta-2,6-dien-1-ol
 * PubChemIDs for all compounds were added automatically using PubChemPy by looking up compounds via IUPAC name, with a fallback to SMILES string. In several cases cases (mobley_6843802, [(1R)-1,2,2-trifluoroethoxy]benzene; mobley_7869158,  [(2S)-butan-2-yl] nitrate; and mobley_9741965, 1,3-bis-(nitrooxy)butane) the PubChem ID was assigned manually because of issues with PubChem's name for the compound and/or issues relating to PubChem not specifying stereochemistry for a chiral center.
 
-## Version 0.21:
+### Version 0.21:
 * The structure files for 2-acetoxyethyl acetate, mobley_4689084, SMILES CC(=O)OCCOC(=O)C, contained multiple conformations of the molecule. This was corrected. Additionally, the .sdf file for this molecule had been written in mol2 format.
 
-## Version 0.3 (Feb. 4, 2014):
+### Version 0.3 (Feb. 4, 2014):
 * Due to bug(s) in [Checkmol](http://merian.pch.univie.ac.at/~nhaider/cheminf/cmmm.html) and issues with its handling of the `.mol2` file format, functional groups assigned to some molecules were incorrect (for example, around eight molecules were incorrectly labeled as cations, with no other groups correctly assigned). After correspondence with the authors, we switched to running checkmol on the associated `.sdf` files, which are better supported by the program, eliminating these problems. All functional groups were re-computed and re-stored.
 
-## Version 0.31 (Sept. 25, 2014):
+### Version 0.31 (Sept. 25, 2014):
 * Repaired partial charges in some .mol2/.sdf files: Due to a human error in retrieving old files, the .mol2 and .sdf files for the compounds from the Dumont set (calculated value reference key 10.1021/jp0667442) contained partial charges which were inconsistent with those used for the calculated values. In six cases, the partial charges in the distributed files were zero, whereas in the remainder of cases they were only slightly different due to use of an apparently different charge calculation procedure. The six compounds with zero charges were mobley_186894, mobley_2005792, mobley_3738859, mobley_5157661, mobley_5449201, and mobley_9055303, while the full list of affected compounds was IDs mobley_1323538, mobley_5449201, mobley_3053621, mobley_3738859, mobley_8427539, mobley_1873346, mobley_5157661, mobley_9979854, mobley_2005792, mobley_9055303, mobley_1923244, mobley_3727287, mobley_20524, mobley_2068538, mobley_1875719, mobley_186894, mobley_2049967, mobley_511661, mobley_2972906, mobley_4035953, mobley_525934, mobley_1728386, mobley_2178600.
 * Some .mol2 files had residue names listed as <0>, which can cause problems for some codes. All .mol2 files were standardized to use the residue name “MOL”.
 * Corrected expt_reference field for 423 molecules to correctly point to the Rizzo et al. work (10.1021/ct050097l) rather than the Mobley et al. 504 molecule study. Corrected expt_reference field for mobley_8809274 as it had been in error in the Rizzo work (personal correspondence, RC Rizzo)
@@ -202,15 +328,15 @@ Please also note that some discrepancies between experimental values here and va
   * Added citation detail for FreeSolv to the References section below.
   * Corrected IUPAC name of ‘biphenyle’ to ‘biphenyl’; the notes already said this had been done, but the name had not been updated.
 
-## Version 0.32 (Sept. 29, 2015):
+### Version 0.32 (Sept. 29, 2015):
 * Corrected SMILES strings (and other files) for nitro-containing compounds mobley_3802803 and mobley_9741965. Due to some type of earlier error, the GAFF and SYBYL .mol2 files for these contained incorrect bonding in the nitro group(s), which resulted in generation of incorrect SMILES when generating FreeSolv. These SMILES strings have now been corrected, as has the bond type in the .mol2 files. Partial charges in the topology files and .mol2 files were retained as use for the calculations reported here, and will be updated in a subsequent release when the calculations are repeated. Checkmol groups for these compounds were also updated. Thanks to Christopher Bayly for noticing these issues. (9/29/15)
 * Added (temporarily?) unique, short nicknames to all compounds in database.txt and database.pickle; these consist of IUPAC names when short, or common/other names which are unique and lead to useful hits when used as search terms. (Approx. 10/21/14)
 * Removed mobley_4689084, which duplicates mobley_352111 (same experimental value and source data, but the calculated value of the former is older, and topology/coordinate file were less well curated). (10/24/14)
 
-## Version 0.320:
+### Version 0.320:
 Same as the above but initiates Zenodo DOIs. DOI http://dx.doi.org/10.5281/zenodo/159499
 
-## Version 0.5 (Jan. 26, 2017) ([10.5281/zenodo.264280](http://doi.org/10.5281/zenodo.264280)):
+### Version 0.5 (Jan. 26, 2017) ([10.5281/zenodo.264280](http://doi.org/10.5281/zenodo.264280)):
 * Re-generates all input files (`.mol2`, `.sdf`, GROMACS and AMBER format files, etc.) from primary data (SMILES strings)
 * Deposits scripts used for re-generating the database in the `scripts` directory
 * Re-calculates all calculated values (in conjunction with forthcoming paper)
@@ -221,7 +347,7 @@ Same as the above but initiates Zenodo DOIs. DOI http://dx.doi.org/10.5281/zenod
 * Corrects `tripos_mol2` back to `mol2files_sybyl` for consistency with `mol2files_gaff` (as in a prior version, but we had lost this change)
 * Provides JSON versions of database files
 
-## Version 0.51 (April 5, 2017) ([10.5281/zenodo.495235](http://doi.org/10.5281/zenodo.495235)):
+### Version 0.51 (April 5, 2017) ([10.5281/zenodo.495235](http://doi.org/10.5281/zenodo.495235)):
 * Introduced automatically-generated input files for CHARMM, DESMOND, and LAMMPS, and alternate GROMACS files generated via ParmEd rather than acpype 
 * Reorganizes naming convention of simulation structure files
 * Provides energy comparison of all automatically generated files in `simulation_comparison_input`
@@ -229,13 +355,13 @@ Same as the above but initiates Zenodo DOIs. DOI http://dx.doi.org/10.5281/zenod
 
 **The changes made in the Version 0.5 and 0.51 updates are described in our recent FreeSolv update/mini-review paper in the [Journal of Chemical and Engineering Data](http://pubs.acs.org/doi/abs/10.1021/acs.jced.7b00104)**.
 
-## Version 0.52 (Jan. 26, 2018, but changes made in Aug. 2017) ([10.5281/zenodo.1161245])(http://dx.doi.org/10.5281/zenodo.1161245)):
+### Version 0.52 (Jan. 26, 2018, but changes made in Aug. 2017) ([10.5281/zenodo.1161245])(http://dx.doi.org/10.5281/zenodo.1161245)):
 - Remove redundant molecule mobley_4689084 (which duplicates  mobley_352111 had the same experimental value, and a calculated value within uncertainty) 
 - Add utility functionality to easily check for duplicates; rebuild database after removing above duplicate and checking for others
 - Update reference for calculated values to refer to the J Chem Engr Data reference.
 
 
-## Changes not yet in a release: 
+### Changes not yet in a release: 
 - Add information on licensing terms (2026-04-03)
 - Begin re-curating experimental values and uncertainties against primary literature; changes are logged in `curation/REVISIONS.md`
 - Add the evidence behind each experimental value in `curation/`, and describe the process in `CURATION.md`
@@ -243,7 +369,7 @@ Same as the above but initiates Zenodo DOIs. DOI http://dx.doi.org/10.5281/zenod
 - Correct four compound names that disagreed with their SMILES or had typing errors (`curation/extractions/name_corrections.csv`); `iupac_to_cid.*` finds both the old and the new names
 - Add `scripts/update_experimental.py`, which writes the re-curated values to the database files
 
-# Contributors
+## Contributors
 
 (Please let us know if your name should be on this list but isn't)
 - David L. Mobley (UC Irvine)
@@ -258,7 +384,7 @@ Same as the above but initiates Zenodo DOIs. DOI http://dx.doi.org/10.5281/zenod
 - Nathan M. Lim (UC Irvine)
 
 
-# References
+## References
 * (1) Mobley, D. L., Bayly, C. I., Cooper, M. D., Shirts, M. R., & Dill, K. A. (2009). Small Molecule Hydration Free Energies in Explicit Solvent: An Extensive Test of Fixed-Charge Atomistic Simulations. Journal of Chemical Theory and Computation, 5(2), 350–358.
 * (2) Mobley, D. L., Dill, K., & Chodera, J. D. (2008). Treating entropy and conformational changes in implicit solvent simulations of small molecules.The Journal of Physical Chemistry B,112(3), 938.
 

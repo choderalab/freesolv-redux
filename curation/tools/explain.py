@@ -593,7 +593,9 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
             last = next((r for r in reversed(rows) if r["kind"] != "inputs"), last)
         calc = next((r for r in reversed(rows) if r["kind"] != "inputs" and r["dg"]), None) or next((r for r in reversed(rows) if r["dg"]), last)
         who = join([name(k) for k in (calc if trail == "not_measured" else last)["source"].split(";")])
-        meas = next((name(r["source"].split(";")[0]) for r in rows if r["kind"] == "measurement"), who)
+        # the work that reported the number, before one that is only named beside it or where the trail went cold
+        found = sorted((r for r in rows if r["kind"] == "measurement"), key=lambda r: (bool(r.get("dead_end")), r["link"] == "parallel", not r["dg"]))
+        meas = name(found[0]["source"].split(";")[0]) if found else who
         comp = next((name(r["source"]) for r in rows if r["kind"] == "compilation" and r["work"].startswith("Hine")), name(calc["source"].split(";")[0]))
         direct = any(g.get("input_for", "").strip() == "gas-water partitioning" and g.get("evidence") in ("measured", "likely") for g in steps)
         other = next((g for g in steps if g.get("dead_end", "").startswith("Measured on another compound")), None)

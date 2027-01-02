@@ -32,6 +32,7 @@ published comparisons. `README.md` is the user documentation. This file is for A
 | `CURATION.md` | How the experimental values are being audited. Read it before touching `curation/` |
 | `curation/` | The evidence behind each experimental value (below) |
 | `PAPERS-SOUGHT.md` | Papers the audit still needs |
+| `docs/images/` | Dashboard screenshots used in `README.md`. They show values, so replace them when one of those molecules changes |
 
 In `database.json`, `expt` and `d_expt` are the experimental value and its uncertainty, `calc` and `d_calc` the calculated
 ones, and `expt_reference` the source of the experimental value. That source is often a compilation, not the measurement.

@@ -83,7 +83,8 @@ program; all agreed (2026-12-30). It checks our copying, not NIST's transcriptio
 **What counts as a second reading.** A second reader opens the source without having copied the first number, and the two are
 compared. For values read from an abstract, an open web page or an IUPAC data sheet in the first pass, the second reader was a
 separate verifying agent that opened the source itself; its notes are in each record under `verification`. The sources that
-have had a second reading are listed in `extractions/second_readings.csv`.
+have had a second reading are listed in `extractions/second_readings.csv`. For the IUPAC sheets added on 2027-01-01, one agent
+read each number from the text of the scanned page and then checked it against the page image, so that check is less independent.
 
 **Records from the earlier pilot.** 24 records began in an earlier pilot and hold readings that are not in
 `extractions/freesolv_matches.csv`, so `build_records.py` does not rebuild them. Since 2026-12-31 they follow the same rules as
