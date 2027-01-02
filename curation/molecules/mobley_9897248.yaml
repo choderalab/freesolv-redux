@@ -10,46 +10,90 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: duchowicz2020henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: ajisaka2000terpenes
+  via: null
+  location: Table 1, p. 732; vapor pressure from Stull 1947, Table I
   method: vp_solubility
   tier: B
-  reported: Hscp = 8.6E-01 mol/(m3 Pa) at 298.15 K
+  reported: solubility 8.5 mmol/L at 25 C; vapor pressure 10.43 Pa at 25 C from a fit to ten points, 1 mmHg at 61.7
+    C to 760 mmHg at 226.0 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.86
-    T_K: 298.15
-  dg: -4.541
-  sigma: 0.35
+    kind: vp_solubility
+    P: 10.43
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 334.85
+    - 499.15
+    S: 0.0085
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 1.0
+  dg: -4.509
+  sigma: 0.603
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander. We read that paper. It collected values from other
-    works and did not measure them, so the original measurement is not known from it.
+  reason: Read in the paper. Fig. 1 of the same paper shows about 5 mmol/L for the same solubility. The vapor pressure
+    is extrapolated about 37 degrees to 25 C. For geraniol, a close relative, the same kind of extrapolation from
+    Stull gives 5 Pa where Stejfa 2015 measured 1.9 Pa, so a large error is assumed for the vapor pressure. Stull
+    collected and smoothed older measurements; he names their sources but not their errors.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-02'
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/ajisaka2000terpenes.csv.
+- id: d2
+  source: weidenhamer1993monoterpenoids
+  via: null
+  location: Fig. 1, p. 1803; vapor pressure from Stull 1947, Table I
+  method: vp_solubility
+  tier: B
+  reported: solubility 332 ppm by weight at ambient temperature; vapor pressure 10.43 Pa at 25 C from a fit to ten
+    points, 1 mmHg at 61.7 C to 760 mmHg at 226.0 C
+  inputs:
+    kind: vp_solubility
+    P: 10.43
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 334.85
+    - 499.15
+    S: 0.002146
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 1.0
+  dg: -3.694
+  sigma: 0.603
+  used: true
+  reason: Read in the paper. The vapor pressure is extrapolated about 37 degrees to 25 C. For geraniol, a close
+    relative, the same kind of extrapolation from Stull gives 5 Pa where Stejfa 2015 measured 1.9 Pa, so a large
+    error is assumed for the vapor pressure. Stull collected and smoothed older measurements; he names their sources
+    but not their errors.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/weidenhamer1993monoterpenoids.csv.
 consensus:
-  value: -4.541
-  sigma: 0.45
-  method: single
-  birge_ratio: null
-  tau: null
+  value: -4.101
+  sigma: 0.807
+  method: random_effects_hk
+  birge_ratio: 0.927
+  tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 1
+  n: 2
 decision: pending_primary
 flags: []
-rationale: FreeSolv v0.52 lists -4.78 kcal/mol. 1 vapor pressure/solubility value was used, none of them read in
-  the original paper. The combined value is -4.54 ± 0.45 kcal/mol. FreeSolv v0.52's value is kept until an original
-  paper is read. The unread values come only from reviews, handbooks, databases or papers quoting others (Duchowicz
-  2020), which repeat or derive numbers from other work, so the original measurements have to be identified first.
+rationale: FreeSolv v0.52 lists -4.78 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in
+  the original paper (Ajisaka 2000, Weidenhamer 1993). They range from -4.51 to -3.69 kcal/mol. The combined value
+  is -4.10 ± 0.81 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because the
+  measurements disagree too much (combined uncertainty above 0.6 kcal/mol).
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -91,8 +135,8 @@ explanation:
     link: documented
     sources:
     - weidenhamer1993monoterpenoids
-    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 137). Measured: 332 parts per million by
-      weight (Fig. 1, p. 1803)'
+    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 137). Fig. 1, p. 1803; vapor pressure from
+      Stull 1947, Table I. Measured: 332 parts per million by weight (Fig. 1, p. 1803)'
     input_for: solubility
     evidence: measured
     quantity: solubility
@@ -108,8 +152,8 @@ explanation:
     link: documented
     sources:
     - ajisaka2000terpenes
-    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 181). Measured: 8.5 mmol/L in water (Table
-      1, p. 732)'
+    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 181). Table 1, p. 732; vapor pressure from
+      Stull 1947, Table I. Measured: 8.5 mmol/L in water (Table 1, p. 732)'
     input_for: solubility
     evidence: measured
     quantity: solubility
@@ -166,39 +210,41 @@ explanation:
   shortcomings:
   - kind: Original papers still to be read
     confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Duchowicz 2020), which repeat or derive numbers from other
-      work, so the original measurements have to be identified first. The compound is therefore only in the unsafe
-      database, with its v0.52 value.
+    text: FreeSolv v0.52's value is kept until more of the original papers are read, because the measurements disagree
+      too much (combined uncertainty above 0.6 kcal/mol). The compound is therefore only in the unsafe database,
+      with its v0.52 value.
   measurements:
   - id: d1
-    year: 2020
-    trust: not assessed
-    weight: 1.0
-    appraisal: Sander 2023 credits this number to Duchowicz 2020. We read that paper. It collected values from other
-      works and did not measure them, so the original measurement is not known from it. The method behind the number
-      is therefore unchecked.
+    year: 2000
+    trust: limited
+    weight: 0.5
+    appraisal: Solubilities of terpenes in water, measured for comparison with cyclodextrin solutions. No errors
+      are given.
+  - id: d2
+    year: 1993
+    trust: limited
+    weight: 0.5
+    appraisal: Solubilities of 31 monoterpenoids from one careful survey at room temperature.
   synthesis:
-    text: 'One measurement was usable, so its value is taken directly: −4.54 ± 0.45 kcal/mol. A further 0.20 kcal/mol
-      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
-      result provisional, because it rests on a single paper.'
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+      which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
+      have not read, counts for less. The largest weights are Ajisaka 2000 (50%) and Weidenhamer 1993 (50%). They
+      agree within their uncertainties. Result: −4.10 ± 0.81 kcal/mol. We rate this result provisional, because
+      none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -4.541
-    - -4.541
+    - -4.509
+    - -3.694
   references:
     Ajisaka 2000: ajisaka2000terpenes
-    Duchowicz 2020: duchowicz2020henry
     Guthrie 2014: guthrie2014sampl4
     Miller 2000: miller2000aqueous
-    Sander 2023: sander2023compilation
+    Stull 1947: stull1947vapor
     Weidenhamer 1993: weidenhamer1993monoterpenoids
-  evidence_class: compiled_only
+  evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: the measurements disagree too much (combined uncertainty above
+  0.6 kcal/mol).'

@@ -86,24 +86,55 @@ determinations:
     by: read by two separate AI agents, the second without seeing the first reading; compared side by side
     date: '2027-01-01'
     note: See extractions/ruth2002lactoglobulin.csv.
+- id: d4
+  source: tewari1982aqueous
+  via: null
+  location: Table V; vapor pressure from Stull 1947, Table I
+  method: vp_solubility
+  tier: B
+  reported: solubility 5.03E-4 M at 25 C; vapor pressure 35.67 Pa at 25 C from a fit to ten points, 1 mmHg at 44.2
+    C to 760 mmHg at 211.0 C
+  inputs:
+    kind: vp_solubility
+    P: 35.67
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 317.35
+    - 484.15
+    S: 0.000503
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.25
+  dg: -2.106
+  sigma: 0.355
+  used: true
+  reason: Read in the paper. The vapor pressure is extrapolated about 19 degrees to 25 C. Stull collected and smoothed
+    older measurements; he names their sources but not their errors.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/tewari1982aqueous.csv.
 consensus:
-  value: -2.601
-  sigma: 0.684
+  value: -2.345
+  sigma: 0.341
   method: random_effects_hk
-  birge_ratio: 0.177
+  birge_ratio: 0.69
   tau: 0.0
   method_split: null
   floors_applied: []
   tiers:
   - A
-  n: 2
-decision: pending_primary
+  - B
+  n: 3
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -2.34 kcal/mol with a placeholder uncertainty. 2 measurements were used, 2 of them
-  read in the original paper (van Ruth 2002a, van Ruth 2002b). They range from -2.66 to -2.53 kcal/mol. The combined
-  value is -2.60 ± 0.68 kcal/mol. FreeSolv v0.52's value is kept until more of the original papers are read, because
-  the only papers read use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so
-  another source is needed.
+rationale: FreeSolv v0.52 lists -2.34 kcal/mol with a placeholder uncertainty. 3 measurements were used, 3 of them
+  read in the original paper (van Ruth 2002a, van Ruth 2002b, Tewari 1982). They range from -2.66 to -2.11 kcal/mol.
+  The combined value is -2.35 ± 0.34 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -184,29 +215,23 @@ explanation:
   origin_gap:
     status: not_traced
     note: 'Not obtainable so far: we looked for Abraham 1984 and Abraham 1988b and could not get them.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The trail leads to Abraham 1984 and Abraham 1988b, which we looked for and could not obtain. That says
-      nothing against the value, but it leaves it unverified, so the compound is only in the unsafe database, with
-      its v0.52 value. The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: FreeSolv v0.52's value is kept until more of the original papers are read, because the only papers read
-      use methods with a known bias (Altschuh 1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is
-      needed.
+    text: The combined evidence, −2.35 ± 0.34 kcal/mol, is 0.01 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes.
   measurements:
   - id: d2
     year: 2002
     trust: limited
-    weight: 0.56
+    weight: 0.27
     appraisal: The compounds were mixed together and shaken for only 6 minutes. The values must be corrected from
       37 °C.
   - id: d3
     year: 2002
     trust: low
-    weight: 0.44
+    weight: 0.212
     appraisal: Vials holding 2 mL of water and 8 mL of air were shaken for 6 minutes at 37 C, and the gas concentration
       was divided by the liquid concentration (p158). There were three vials per condition, with a scatter of 5
       to 13% (p159). The 6 minutes were not shown to be enough for equilibrium, and the paper does not say whether
@@ -222,34 +247,35 @@ explanation:
       Equilibration was only 6 min, justified by preliminary tests that are not shown. Purity and losses are not
       discussed. The measurement was made at 37 C only, so it gives no 25 C value without a temperature coefficient
       from elsewhere.
+  - id: d4
+    year: 1982
+    trust: good
+    weight: 0.519
+    appraisal: A sound method for sparingly soluble liquids. Several solubilities are 10 to 60% above earlier ones,
+      so the 1% precision is not the accuracy.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are van Ruth 2002a (56%) and van Ruth 2002b (44%). They
-      agree within their uncertainties. Result: −2.60 ± 0.68 kcal/mol. Read but set aside: van Ruth 2001 (−2.56
-      kcal/mol, an unresolved question). We rate this result provisional, because none of the papers used has a
-      method we rate good or better.'
+      have not read, counts for less. The largest weights are Tewari 1982 (52%), van Ruth 2002a (27%) and van Ruth
+      2002b (21%). They agree within their uncertainties. Result: −2.35 ± 0.34 kcal/mol. Read but set aside: van
+      Ruth 2001 (−2.56 kcal/mol, an unresolved question). We rate this result provisional, because leaving out one
+      paper moves the value by up to 0.26 kcal/mol.'
     robustness: provisional
     leave_one_out:
-    - -2.66
-    - -2.527
+    - -2.601
+    - -2.228
   references:
     Abraham 1984: abraham1984thermodynamics
     Abraham 1988b: abraham1988temperature
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Altschuh 1999: altschuh1999henry
-    Chao 2017: chao2017henry
-    Hiatt 2013: hiatt2013determination
     Rizzo 2006: rizzo2006estimation
+    Tewari 1982: tewari1982aqueous
     van Ruth 2001: ruth2001interactions
     van Ruth 2002a: ruth2002influence
     van Ruth 2002b: ruth2002lactoglobulin
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
-decision_override: 'FreeSolv v0.52''s value is kept: the only papers read use methods with a known bias (Altschuh
-  1999, Chao 2017, Hiatt 2013 or van Ruth 2001), so another source is needed.'

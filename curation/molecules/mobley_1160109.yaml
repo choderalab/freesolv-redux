@@ -8,14 +8,59 @@ freesolv:
   d_expt: 0.21
   expt_reference: SAMPL4_Guthrie
   traced_to: null
-determinations: []
-consensus: null
-decision: insufficient_data
+determinations:
+- id: d1
+  source: weidenhamer1993monoterpenoids
+  via: null
+  location: Fig. 1, p. 1803; vapor pressure from Stull 1947, Table I
+  method: vp_solubility
+  tier: B
+  reported: solubility 461 ppm by weight at ambient temperature; vapor pressure 32.34 Pa at 25 C from a fit to ten
+    points, 1 mmHg at 46.6 C to 760 mmHg at 223.0 C
+  inputs:
+    kind: vp_solubility
+    P: 32.34
+    P_units: Pa
+    P_T_K: 298.15
+    P_T_range_K:
+    - 319.75
+    - 496.15
+    S: 0.003019
+    S_units: M
+    S_T_K: 298.15
+    compiler_rel_sigma: 0.5
+  dg: -3.226
+  sigma: 0.356
+  used: true
+  reason: Read in the paper. The paper gives (S)-(+)-dihydrocarvone without the configuration of the ring methyl
+    group, and Stull lists the l form. The vapor pressure is extrapolated about 22 degrees to 25 C. For geraniol,
+    a close relative, the same kind of extrapolation from Stull gives 5 Pa where Stejfa 2015 measured 1.9 Pa, so
+    a large error is assumed for the vapor pressure. Stull collected and smoothed older measurements; he names their
+    sources but not their errors.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See extractions/weidenhamer1993monoterpenoids.csv.
+consensus:
+  value: -3.226
+  sigma: 0.435
+  method: single
+  birge_ratio: null
+  tau: null
+  method_split: null
+  floors_applied:
+  - systematic
+  tiers:
+  - B
+  n: 1
+decision: pending_primary
 flags: []
-rationale: 'FreeSolv v0.52 lists -3.75 kcal/mol. No measured value that can be used was found in the papers read
-  so far or in Sander 2023, so FreeSolv v0.52''s value is kept. A solubility is known (461 ppm, Weidenhamer 1993,
-  through GuthrieSolv), but no measured vapor pressure was found, so no value can be worked out. Searched: Sander
-  2023, GuthrieSolv, NIST ThermoML and the open literature.'
+rationale: FreeSolv v0.52 lists -3.75 kcal/mol. 1 vapor pressure/solubility value was used, 1 of them read in the
+  original paper (Weidenhamer 1993). The combined value is -3.23 ± 0.43 kcal/mol. FreeSolv v0.52's value is kept
+  until more of the original papers are read, because a change would rest on one indirect measurement.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -54,8 +99,8 @@ explanation:
     link: documented
     sources:
     - weidenhamer1993monoterpenoids
-    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 137). Measured: 461 parts per million by
-      weight (Fig. 1, p. 1803)'
+    note: 'Guthrie 2014 cites it for the solubility (Table 2, reference 137). Fig. 1, p. 1803; vapor pressure from
+      Stull 1947, Table I. Measured: 461 parts per million by weight (Fig. 1, p. 1803)'
     input_for: solubility
     evidence: measured
     quantity: solubility
@@ -91,20 +136,35 @@ explanation:
       are unchecked.
   assessment_heading: Why it is not in FreeSolv redux
   shortcomings:
-  - kind: No usable measurement
+  - kind: Original papers still to be read
     confidence: shown
-    text: 'No measured value that can be used was found in the papers read so far or in Sander 2023, so FreeSolv
-      v0.52''s value is kept. A solubility is known (461 ppm, Weidenhamer 1993, through GuthrieSolv), but no measured
-      vapor pressure was found, so no value can be worked out. Searched: Sander 2023, GuthrieSolv, NIST ThermoML
-      and the open literature. The compound is therefore only in the unsafe database, with its v0.52 value.'
-  measurements: []
-  synthesis: null
+    text: FreeSolv v0.52's value is kept until more of the original papers are read, because a change would rest
+      on one indirect measurement. The compound is therefore only in the unsafe database, with its v0.52 value.
+  measurements:
+  - id: d1
+    year: 1993
+    trust: limited
+    weight: 1.0
+    appraisal: Solubilities of 31 monoterpenoids from one careful survey at room temperature.
+  synthesis:
+    text: 'One measurement was usable, so its value is taken directly: −3.23 ± 0.43 kcal/mol. A further 0.20 kcal/mol
+      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
+      result provisional, because it rests on a single paper.'
+    robustness: provisional
+    leave_one_out:
+    - -3.226
+    - -3.226
   references:
     Guthrie 2014: guthrie2014sampl4
-    Sander 2023: sander2023compilation
+    Stull 1947: stull1947vapor
     Weidenhamer 1993: weidenhamer1993monoterpenoids
-  evidence_class: no_usable_number
+  evidence_class: weak_evidence
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
+systematic:
+- name: shared vapor pressures and solubilities
+  sigma: 0.2
+  reason: Type V values often reuse the same handbook data, so they are not fully independent.
+decision_override: 'FreeSolv v0.52''s value is kept: a change would rest on one indirect measurement.'

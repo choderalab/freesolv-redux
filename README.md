@@ -58,11 +58,11 @@ we could not trace the number to a measurement, or could not get or settle that 
 <!-- evidence classes: start -->
 | Evidence | Molecules |
 |---|---|
-| In FreeSolv redux: we tracked down and reviewed a publication with a primary measurement, and it supports the value (`supported`) | 482 |
-| Unsafe only: we tracked down and reviewed a publication with a primary measurement, but it is too weak or conflicting to settle the value (`weak_evidence`) | 49 |
-| Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 49 |
-| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 29 |
-| Unsafe only: no usable measurement found yet (`no_usable_number`) | 13 |
+| In FreeSolv redux: we tracked down and reviewed a publication with a primary measurement, and it supports the value (`supported`) | 484 |
+| Unsafe only: we tracked down and reviewed a publication with a primary measurement, but it is too weak or conflicting to settle the value (`weak_evidence`) | 52 |
+| Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 44 |
+| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 30 |
+| Unsafe only: no usable measurement found yet (`no_usable_number`) | 12 |
 | Unsafe only: the sources were read to the end, and none reports a measurement (`no_measurement`) | 20 |
 | Total, all in the unsafe set | 642 |
 <!-- evidence classes: end -->
@@ -109,7 +109,7 @@ solubility that don't belong together, and aldehyde values that count the hydrat
 ## Examples of changed molecules
 
 <!-- changed values: start -->
-**79 of the 482 molecules in FreeSolv redux have a new experimental value.** The other 403 keep their v0.52 value, 390 of them with a revised uncertainty.
+**79 of the 484 molecules in FreeSolv redux have a new experimental value.** The other 405 keep their v0.52 value, 392 of them with a revised uncertainty.
 <!-- changed values: end -->
 
 Here are four that show common causes. The dashboard has them all.
