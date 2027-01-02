@@ -218,6 +218,66 @@ def signed(t: str) -> str:
 STYLED = ("rationale", "determinations", "decision_override", "open_questions", "resolution_log", "omitted_leads")
 
 
+@lru_cache(maxsize=None)
+def _status() -> tuple[dict, dict]:
+    """Access note of every source, and the sources we looked for and could not get."""
+    with (CUR / "sources.csv").open(newline="") as fh:
+        access = {x["key"]: x["access"] for x in csv.DictReader(fh)}
+    with (CUR / "extractions/not_obtained.csv").open(newline="") as fh:
+        return access, {x["source"]: x for x in csv.DictReader(fh)}
+
+
+def unread_why(key: str) -> str:
+    """Why a paper was not read. We never hold a paper without reading it, so it is always one we do not have."""
+    access, lost = _status()
+    a = access.get(key, "")
+    if key in lost:
+        why = lost[key]["reason"].rstrip(". ")
+        why = re.sub(r"\bMSK\b", "Memorial Sloan Kettering", why, count=1)
+        if why.lower().startswith("unpublished"):
+            return f"The original source was never published, so nobody outside can look it up ({why})."
+        return f"We looked for the original paper and could not obtain it ({why})." + (" The search for it is closed." if lost[key]["search_closed"] == "yes" else "")
+    if "paywall" in a or "not available through MSK" in a:
+        return "We do not have the original paper yet: it is behind a paywall."
+    return "We do not have the original paper yet, and have not tried to obtain it."
+
+
+@lru_cache(maxsize=None)
+def _collections() -> dict:
+    """Works we read that hold no measurement of their own."""
+    with (CUR / "extractions/collections.csv").open(newline="") as fh:
+        return {x["source"]: x["kind"] for x in csv.DictReader(fh)}
+
+
+def have_why(key: str) -> str:
+    """What is known about a number that a later work credits to a paper we have read."""
+    kind = _collections().get(key)
+    if kind == "calculated":
+        return "We read that paper. It calculated the value with a model and did not measure it."
+    if kind:
+        return "We read that paper. It collected values from other works and did not measure them, so the original measurement is not known from it."
+    return "We have that paper, but have not yet looked for this number in it."
+
+
+def dont_have(keys) -> str:
+    """The ending of 'X, which we ...' for works that were not read."""
+    return "looked for and could not obtain" if keys and set(keys) <= set(_status()[1]) else "have not obtained yet"
+
+
+_UNREAD = re.compile(r"(?:[;.] )?(?:[Tt]he original paper was not read\.|We (?:looked for the original paper and|do not have the original paper yet)[^(.]*(?:\((?:[^()]|\([^()]*\))*\))?\.(?: The search for it is closed\.)?|The original source was never published, so nobody outside can look it up \((?:[^()]|\([^()]*\))*\)\.)")
+
+_HAVE = re.compile(r"(?:[;.] )?(?:[Ww]e read that paper, but have not matched this number to one in it\.|[Ww]e have that paper, but have not yet looked for this number in it\.|We read that paper\. It (?:calculated the value with a model and did not measure it|collected values from other works and did not measure them, so the original measurement is not known from it)\.)")
+
+
+def _why_unread(d: dict) -> dict:
+    """The reason of a measurement with the present status of its paper in place of 'the original paper was not read'."""
+    if d["source"] in read_in_full():
+        return dict(d, reason=_HAVE.sub(lambda m: (". " if m.start() else "") + have_why(d["source"]), d["reason"], count=1))
+    if not _UNREAD.search(d["reason"]):
+        return d
+    return dict(d, reason=_UNREAD.sub(lambda m: (". " if m.start() else "") + unread_why(d["source"]), d["reason"], count=1))
+
+
 def restyle(rec: dict) -> dict:
     """The record with every reference in its rationale, reasons and reported values in the one style; adds what they mean to `_refs`."""
     old, refs = (rec.get("explanation") or {}).get("references") or {}, {}
@@ -229,7 +289,7 @@ def restyle(rec: dict) -> dict:
             if k in tables()[2] and name(k) != lab and lab[-1].isalpha():
                 t = re.sub(rf"\b{re.escape(lab)}\b", name(k), t)
         return cite(t, rec, refs)
-    rec = dict(rec, rationale=f(rec["rationale"]), determinations=[dict(d, reason=f(d["reason"]), reported=f(d["reported"])) for d in rec["determinations"]])
+    rec = dict(rec, rationale=f(rec["rationale"]), determinations=[dict(d, reason=f(d["reason"]), reported=f(d["reported"])) for d in map(_why_unread, rec["determinations"])])
     for k in ("rationale", "decision_override", "open_questions", "resolution_log", "omitted_leads"):
         if rec.get(k):
             rec[k] = signed(versioned(rec[k])) if k in ("rationale", "decision_override") else versioned(rec[k])
@@ -376,8 +436,9 @@ def appraise(d: dict, iupac: str) -> tuple[str, str]:
         return "not assessed", "The numbers and their uncertainty come from NIST's published transcription of the paper's data tables. The paper itself was not read, so the method was not judged."
     via = f" in {name(d['via'])}" if d.get("via") else ""
     if d["source"] in read_in_full():
-        return "not assessed", f"We read this paper, but this number comes from a later source{via} and has not been matched to one in the paper, so the method behind it is unchecked."
-    return "not assessed", f"The original paper was not read. The value is listed as measured{via}, so its method and conditions are unchecked."
+        who = f"{name(d['via']) if d.get('via') else 'A later work'} credits this number to {name(d['source'])}. "
+        return "not assessed", who + have_why(d["source"]) + " The method behind the number is therefore unchecked."
+    return "not assessed", f"{unread_why(d['source'])} The value is listed as measured{via}, so its method and conditions are unchecked."
 
 
 def measurements(rec: dict) -> list[dict]:
@@ -466,13 +527,13 @@ def inputs_words(steps: list[dict]) -> str:
         q, m, p, c, u = t["quantity"], t["measured"], t["likely"], t["compiled"], t["unknown"]
         if m:
             read = [x for x in m if x["basis"] != "cited"]
-            s = f"The {q} was measured by {one(m)}" + (", whose numbers we read in an IUPAC data sheet" if {k for g in m for k in g["sources"]} <= SHEETS else ", which we read" if len(read) == len(m) else ", which we have not read" if not read else f"; we read {one(read)}") + "."
+            s = f"The {q} was measured by {one(m)}" + (", whose numbers we read in an IUPAC data sheet" if {k for g in m for k in g["sources"]} <= SHEETS else ", which we read" if len(read) == len(m) else f", which we {dont_have([k for g in m for k in g['sources']])}" if not read else f"; we read {one(read)}") + "."
             if p + c + u:
                 s += f" {one(p + c + u)} {'is' if len(p + c + u) == 1 else 'are'} also cited for it."
         elif p and all(x["sources"][0].startswith("boilingpoints_") for x in p):
-            s = f"The {q} was not measured near 25 °C. It was extrapolated from boiling points in {re.search('[0-9]+ papers', name(p[0]['sources'][0]))[0]}, which we have not read."
+            s = f"The {q} was not measured near 25 °C. It was extrapolated from boiling points in {re.search('[0-9]+ papers', name(p[0]['sources'][0]))[0]}, which we have not obtained yet."
         elif p:
-            s = f"The {q} was probably measured by {one(p)}, but we have not read {'it' if len(p) == 1 else 'them'}, so the method is unchecked."
+            s = f"The {q} was probably measured by {one(p)}, which we {dont_have([k for g in p for k in g['sources']])}, so the method is unchecked."
             if c + u:
                 s += f" {one(c + u)} {'is' if len(c + u) == 1 else 'are'} also cited for it."
         else:
@@ -561,7 +622,7 @@ def origin_gap(steps: list[dict], trail: str) -> dict | None:
     if trail == "averaged":
         likely = [name(x["sources"][0]) for x in steps if x.get("evidence") == "likely"]
         if likely:
-            return dict(status="not_confirmed", note=f"The trail leads to {join(likely).replace('Boiling points', 'boiling points')}, but we have not read {'it' if len(likely) == 1 else 'them'}, so the method and conditions are unchecked.")
+            return dict(status="not_confirmed", note=f"The trail leads to {join(likely).replace('Boiling points', 'boiling points')}, which we have not obtained, so the method and conditions are unchecked.")
         return None if any(x.get("evidence") == "measured" for x in steps) else dict(status="not_found", note="Every source named for this number is a review, a handbook or an unpublished communication. As far as we can tell, none is a published measurement, so we have no method or conditions to check.")
     last = [x for x in steps if x["link"] != "parallel"][-1]
     ts = inputs_trail(steps)
@@ -569,12 +630,12 @@ def origin_gap(steps: list[dict], trail: str) -> dict | None:
         lost = [t["quantity"] for t in ts if not t["reached"] and not t["likely"]]
         if not lost:
             likely = [name(x["sources"][0]) for t in ts if not t["reached"] for x in t["likely"]]
-            return dict(status="not_confirmed", note=f"The trail leads to {join(likely).replace('Boiling points', 'boiling points')}, but we have not read {'it' if len(likely) == 1 else 'them'}, so the method and conditions are unchecked.") if likely else None
+            return dict(status="not_confirmed", note=f"The trail leads to {join(likely).replace('Boiling points', 'boiling points')}, which we have not obtained, so the method and conditions are unchecked.") if likely else None
         return dict(status="not_found", note=f"The original measurement of the {join(lost)} has not been identified: the works cited for it are collections of data, or we have not been able to check them.")
     if last["kind"] == "inputs" and not last.get("dead_end"):
         return None  # the sources of the inputs are named
     if last["kind"] == "compilation" and last["basis"] == "cited":
-        return dict(status="not_traced", note="The trail stops at a compilation that we have not read, so the original experiment has not been identified.")
+        return dict(status="not_traced", note="The trail stops at a compilation that we have not obtained, so the original experiment has not been identified.")
     if trail == "not_measured":
         return dict(status="no_experiment", note="The number was calculated, not measured.")
     if trail == "inputs":
@@ -604,13 +665,13 @@ def trace(rec: dict) -> tuple[list[dict], str, str]:
             comp = "FreeSolv"
         return steps, trail, {
             "measurement_read": f"{meas} calculated this number from data in other papers." if len(inputs_trail(steps)) == 2 else f"The original measurement was found and read: {meas}.",
-            "measurement_unread": f"The trail ends at {who}, which we read, but we found no measurement of this number there." if last["basis"] == "read" and last["kind"] != "measurement" else f"The trail leads to {who}, which we " + ("tried to get and could not, so this step has low confidence" if last.get("not_obtained") else "have not read") + ". We can't check how the number was obtained.",
+            "measurement_unread": f"The trail ends at {who}, which we read, but we found no measurement of this number there." if last["basis"] == "read" and last["kind"] != "measurement" else f"The trail leads to {who}, which we " + ("tried to get and could not, so this step has low confidence" if last.get("not_obtained") else "have not obtained yet") + ". We can't check how the number was obtained.",
             "averaged": averaged_words(steps, fs["expt"]) if trail == "averaged" else "",
             "inputs": f"{comp} put this number together from published data, which include a direct gas-water measurement." if direct else f"There is no gas-water measurement behind this number. {comp} calculated it from " + ("a gas solubility" if " at 1 atm" in " ".join(r["note"] for r in rows) else "a vapor pressure and a solubility") + " taken from other publications.",
             "copying": "The original source was found and read. FreeSolv's number differs from it because " + (f"another compound's value was copied and converted." if tables()[1].get(rec["mobley_id"], {}).get("cause", "").startswith("Another compound") else "it changed when it was copied."),
             "not_measured": f"{who} calculated this number. It is not a measurement of gas-water partitioning.",
             "no_experiment": f"The trail ends at {name(other['sources'][0])}, which measured another compound. No measurement of this compound is behind the number, so it does not belong to this entry." if other
-            else f"The trail leads to {who}, which we " + ("tried to get and could not" if last.get("not_obtained") else "have not read") + ". We can't check yet where the number was measured." if unread
+            else f"The trail leads to {who}, which we " + ("tried to get and could not" if last.get("not_obtained") else "have not obtained yet") + ". We can't check yet where the number was measured." if unread
             else f"The number comes from {who}, a collection that does not say how it was obtained. The likely source is {name(steps[-1]['sources'][0])}, which measured the activity coefficient in water but gives no hydration free energy. The vapor pressure used with it is not stated, so the number can't be checked." if steps[-1].get("input_for") == "activity coefficient" and steps[-1].get("evidence") == "measured"
             else f"The trail ends at {who}. No original experiment, method or measurement conditions behind the number are known to us. The end of the trail below says why.",
         }[trail] + borrowed_words(steps, trail)
@@ -740,7 +801,7 @@ def against(rec: dict, steps: list[dict], trail: str, ms: list[dict]) -> dict:
         if len(good) < len(keys):
             t += " The others carry more doubt."
     elif all(trust[k] == "not assessed" for k in keys):
-        t += "We have not read " + ("the full paper" if len(keys) == 1 else "these papers in full") + ", so we can't judge the method" + ("." if len(keys) == 1 else "s.")
+        t += "We do not have " + ("the full paper" if len(keys) == 1 else "these papers in full") + ", so we can't judge the method" + ("." if len(keys) == 1 else "s.")
     else:
         t += ("Its method is not" if n == 1 else "None of the methods used is") + " rated good, so being newer does not by itself make " + ("it" if n == 1 else "them") + " right." if newer else ("Its method is not" if n == 1 else "None of the methods used is") + " rated good, so the new value remains provisional."
     return dict(kind=kind, confidence="shown", text=t)

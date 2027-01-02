@@ -411,7 +411,7 @@ def main(folder: str) -> None:
                     reported=r["reported"], inputs=inputs, dg=0.0, sigma=1.0, used=use == "y",
                     reason=f"{reason} {r['note']}".strip(), duplicate_of=None,
                     verification=dict(status="verified", level="compilation" if gut or cited else "transcription" if (tml or sds) and r["source"] not in full else "compilation" if quoted == "welke1998sorption" else "abstract" if abst else "primary",
-                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file, then compared with the tables in the paper" if tml and r["source"] in full else "scripted read of the NIST file" if tml else "read from the text of the data sheet, then compared with the page image" if sds else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "copied from the abstract on the publisher's page" if abst else "two independent readings (AI agents)" if r["source"] in SECOND or quoted else "one reading (AI agent); second reading pending", date=SECOND.get(r["source"], "2026-12-29" if r["source"] in ("santl1994experimental",) else "2026-12-28"),
+                                      by="scripted read of the compilation file" if gut else "scripted read of the NIST file, then compared with the tables in the paper" if tml and r["source"] in full else "scripted read of the NIST file" if tml else "read from the text of the data sheet, then compared with the page image" if sds else "read from the page image, then checked by script against the text of the PDF" if r["source"] in ("tabai1997activity", "wolfenden1983affinities") else "copied from the abstract on the publisher's page" if abst else "read by an AI agent", date=SECOND.get(r["source"], "2026-12-29" if r["source"] in ("santl1994experimental",) else "2026-12-28"),
                                       note="See the papers named in the reported value." if gut else "See extractions/thermoml2020.csv." if tml else "See the IUPAC data sheet named in the location." if sds else f"See extractions/{quoted or r['source']}.csv."))
             if use != "y":
                 d["exclusion"] = "superseded" if use == "quoted" else use if use in ("physical", "estimate") else "pending"
@@ -463,7 +463,7 @@ def main(folder: str) -> None:
                          + (f", temperature slope {slopes[0]:.0f} K" if slopes else ""),
                 inputs=inp, dg=0.0, sigma=1.0, used=True,
                 reason=("Measured value listed by Sander" if kind == "M" else "Free energy of hydration from a thermodynamic cycle, listed by Sander" if kind == "T" else "Vapor pressure divided by solubility, listed by Sander")
-                       + ("; we read that paper, but have not matched this number to one in it." if k in full else "; the original paper was not read.")
+                       + ("; we have that paper, but have not yet looked for this number in it." if k in full else "; the original paper was not read.")
                        + (" Geometric mean of several entries from the same paper." if len(rows) > 1 else "") + how_t,
                 duplicate_of=None,
                 verification=dict(status="verified", level="compilation", by="scripted read of the bulk file", date=TODAY))

@@ -50,7 +50,7 @@ from the rules in `CURATION.md`; no value is accepted or adjusted by hand.
 |---|---|
 | `molecules/<id>.yaml` | The record for one molecule, and the source of truth: each measurement as printed, its conversion, whether it was used and why, the combined value, the decision and its rationale |
 | `experimental_evidence.json` | All records and sources in one file. Generated: never edit it |
-| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `second_readings.csv` lists the papers whose numbers were read a second time; `flags.csv` lists molecules a person flagged because a rule gave a doubtful result; `reviews.csv` is the history of an earlier acceptance step and is no longer used; `not_obtained.csv` lists sources we tried and could not get, which count as low confidence (only a person sets `search_closed` to `yes`) |
+| `extractions/*.csv` | Tables as printed in the papers; `freesolv_matches.csv` links them to compound IDs; `collections.csv` lists works that we read but that only collected or calculated values; `readings.csv` holds both readings of each number and who made them; `readings_undocumented.csv` lists older readings without a documented second reader; `second_readings.csv` gives the dates of older second readings; `flags.csv` lists molecules a person flagged because a rule gave a doubtful result; `reviews.csv` is the history of an earlier acceptance step and is no longer used; `not_obtained.csv` lists sources we tried and could not get, which count as low confidence (only a person sets `search_closed` to `yes`) |
 | `sources.csv`, `source_quality.csv` | Citations and whether each paper was read; quality ratings of papers read |
 | `REVISIONS.jsonl`, `REVISIONS.md` | Log of every change written to the database files, with UTC time. Generated: never edit them |
 | `schema/`, `baseline/` | JSON Schema for the records; reference copy of the original data |
@@ -96,8 +96,12 @@ its inputs or the rules, not the YAML file.
    wrong**, in `curation/extractions/freesolv_diagnosis.csv`, marked `shown`, `likely` or `unknown`, and trace the number towards
    its original experiment in `curation/extractions/genealogy.csv`. Appraise each paper read in `curation/source_quality.csv`, from
    its methods and never from its agreement with other values. An unread source is a reason for caution, not proof of an error.
-8. Every number copied from a paper needs a second, independent reading. Add the paper to `second_readings.csv` only after
-   the two readings have been compared; until then its records say the second reading is pending.
+8. Every number copied from a paper must be read by two different agents. **Never do both readings yourself.** Give a new agent
+   only the source, the compound, the quantity and where to look, never the first number, the record or the v0.52 value. Compare
+   the two, settle a difference with a third new agent, and log both readings in `extractions/readings.csv`. This includes a
+   vapor pressure or solubility paired with another paper's measurement. Until then the number can't put a molecule in redux.
+   `readings_undocumented.csv` lists older readings whose second reader isn't documented; never add to it. See "Two separate
+   readers" in `CURATION.md`.
    In all text, write `FreeSolv v0.52` for the published data, not only `FreeSolv`, and give the unit with every value (kcal/mol for free
    energies and their uncertainties). `explain.py` adds both to the records.
    Use one reference style in all text: first author and year, such as `Guthrie 1976`, with a letter (`Guthrie 1976a`) when several

@@ -45,7 +45,7 @@ challenges. The full list is under [Contributors](#contributors). The [original 
 
 | Files | Molecules | Experimental values |
 |---|---|---|
-| **FreeSolv redux**: `database.txt`, `database.json`, `database.pickle` | Only those whose experimental value is supported by at least one measurement that we have read, not only by one paper with our lowest trust rating, and not with an estimated vapor pressure or solubility | Re-curated value and uncertainty, or the v0.52 value where the measurements agree with it |
+| **FreeSolv redux**: `database.txt`, `database.json`, `database.pickle` | Only those for which we tracked down and reviewed a publication with a primary measurement that supports the value. One paper with our lowest trust rating is not enough, and neither is a measurement paired with an estimated vapor pressure or solubility | Re-curated value and uncertainty, or the v0.52 value where the measurements agree with it |
 | **FreeSolv unsafe**: `database_unsafe.txt`, `database_unsafe.json`, `database_unsafe.pickle` | All 642 molecules of v0.52 | The same as redux for the molecules in redux. All others keep their **unverified v0.52 values** |
 
 **Use FreeSolv redux to test or train methods.** Use the unsafe set only if you need all of the original molecules, for example to
@@ -58,10 +58,10 @@ we could not trace the number to a measurement, or could not get or settle that 
 <!-- evidence classes: start -->
 | Evidence | Molecules |
 |---|---|
-| In FreeSolv redux: the value rests on a measurement we have read (`supported`) | 480 |
-| Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value (`weak_evidence`) | 49 |
+| In FreeSolv redux: we tracked down and reviewed a publication with a primary measurement, and it supports the value (`supported`) | 482 |
+| Unsafe only: we tracked down and reviewed a publication with a primary measurement, but it is too weak or conflicting to settle the value (`weak_evidence`) | 49 |
 | Unsafe only: numbers are known only from compilations, and the original measurement has not been read (`compiled_only`) | 50 |
-| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 30 |
+| Unsafe only: the source is known, but we could not obtain it, for example because of a paywall (`source_not_obtained`) | 28 |
 | Unsafe only: no usable measurement found yet (`no_usable_number`) | 13 |
 | Unsafe only: the sources were read to the end, and none reports a measurement (`no_measurement`) | 20 |
 | Total, all in the unsafe set | 642 |
@@ -109,7 +109,7 @@ solubility that don't belong together, and aldehyde values that count the hydrat
 ## Examples of changed molecules
 
 <!-- changed values: start -->
-**79 of the 480 molecules in FreeSolv redux have a new experimental value.** The other 401 keep their v0.52 value, 387 of them with a revised uncertainty.
+**79 of the 482 molecules in FreeSolv redux have a new experimental value.** The other 403 keep their v0.52 value, 389 of them with a revised uncertainty.
 <!-- changed values: end -->
 
 Here are four that show common causes. The dashboard has them all.

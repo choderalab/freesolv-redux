@@ -10,71 +10,126 @@ freesolv:
   traced_to: null
 determinations:
 - id: d1
-  source: duchowicz2020henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: addison1945surfaces
+  via: null
+  location: IUPAC data sheet, Solubility Data Series vol. 15, p. 245; vapor pressure from Hovorka 1933, p. 4821
   method: vp_solubility
   tier: B
-  reported: Hscp = 2.8E-01 mol/(m3 Pa) at 298.15 K
+  reported: solubility 3.23 g per 100 g of solution at 20 C; vapor pressure 5.47 mmHg at 20 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.28
-    T_K: 298.15
-  dg: -3.876
+    kind: vp_solubility
+    P: 5.468
+    P_units: mmHg
+    P_T_K: 293.15
+    P_T_range_K:
+    - 278.15
+    - 396.15
+    S: 32.09
+    S_units: g_L
+    S_T_K: 293.15
+    MW: 102.17
+    compiler_rel_sigma: 0.15
+    dlnH_dinvT_K: 8060
+  dg: -3.858
   sigma: 0.35
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  reason: Read in an IUPAC Solubility Data Series sheet; the paper itself was not read. The article was not read;
+    its number was read in the IUPAC data sheet. The solubility was found from the surface tension of the solution.
+    The vapor pressure comes from the equation that Hovorka 1933 fitted to its measurements from 5 to 123 C. At
+    25 C the measured point, 8.6 mmHg, is 9% higher than the equation, so 10% is added to its uncertainty. The result
+    is moved to 25 C with the trends of that equation and of the solubilities in Ginnings 1938.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-02'
+    level: transcription
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See the IUPAC data sheet named in the location.
 - id: d2
-  source: hine1975structural
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: ginnings1938hexanols
+  via: null
+  location: IUPAC data sheet, Solubility Data Series vol. 15, p. 244; vapor pressure from Hovorka 1933, p. 4821
   method: vp_solubility
   tier: B
-  reported: Hscp = 3.1E-01 mol/(m3 Pa) at 298.15 K
+  reported: solubility 3.24 g per 100 g of solution at 25 C; vapor pressure 7.83 mmHg at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 0.31
-    T_K: 298.15
-  dg: -3.937
+    kind: vp_solubility
+    P: 7.83
+    P_units: mmHg
+    P_T_K: 298.15
+    P_T_range_K:
+    - 278.15
+    - 396.15
+    S: 32.17
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 102.17
+    compiler_rel_sigma: 0.1
+  dg: -3.92
   sigma: 0.35
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  reason: Read in the paper. The solubility was found from the volumes of the two layers, reliable to 0.1% by weight.
+    The vapor pressure comes from the equation that Hovorka 1933 fitted to its measurements from 5 to 123 C. At
+    25 C the measured point, 8.6 mmHg, is 9% higher than the equation, so 10% is added to its uncertainty.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-02'
+    level: primary
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See the IUPAC data sheet named in the location.
+- id: d3
+  source: ratouis1965solubilite
+  via: null
+  location: IUPAC data sheet, Solubility Data Series vol. 15, p. 246; vapor pressure from Hovorka 1933, p. 4821
+  method: vp_solubility
+  tier: B
+  reported: solubility 2.82 g per 100 g of solution at 30 C; vapor pressure 11.03 mmHg at 30 C
+  inputs:
+    kind: vp_solubility
+    P: 11.03
+    P_units: mmHg
+    P_T_K: 303.15
+    P_T_range_K:
+    - 278.15
+    - 396.15
+    S: 27.98
+    S_units: g_L
+    S_T_K: 303.15
+    MW: 102.17
+    compiler_rel_sigma: 0.1
+    dlnH_dinvT_K: 8060
+  dg: -3.899
+  sigma: 0.35
+  used: true
+  reason: Read in an IUPAC Solubility Data Series sheet; the paper itself was not read. The article was not read;
+    its number was read in the IUPAC data sheet. The solubility was found by oxidizing the dissolved alcohol with
+    dichromate. The vapor pressure comes from the equation that Hovorka 1933 fitted to its measurements from 5 to
+    123 C. At 25 C the measured point, 8.6 mmHg, is 9% higher than the equation, so 10% is added to its uncertainty.
+    The result is moved to 25 C with the trends of that equation and of the solubilities in Ginnings 1938.
+  duplicate_of: null
+  verification:
+    status: verified
+    level: transcription
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See the IUPAC data sheet named in the location.
 consensus:
-  value: -3.907
-  sigma: 0.561
+  value: -3.893
+  sigma: 0.302
   method: random_effects_hk
-  birge_ratio: 0.107
+  birge_ratio: 0.08
   tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 2
-decision: pending_primary
+  n: 3
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -3.92 kcal/mol with a placeholder uncertainty. 2 vapor pressure/solubility values
-  were used, none of them read in the original paper. They range from -3.94 to -3.88 kcal/mol. The combined value
-  is -3.91 ± 0.56 kcal/mol. FreeSolv v0.52's value is kept until an original paper is read. The unread values come
-  only from reviews, handbooks, databases or papers quoting others (Duchowicz 2020, Hine 1975), which repeat or
-  derive numbers from other work, so the original measurements have to be identified first. The values found so
-  far agree with FreeSolv v0.52 within 0.2 kcal/mol.
+rationale: FreeSolv v0.52 lists -3.92 kcal/mol with a placeholder uncertainty. 3 vapor pressure/solubility values
+  were used, 2 of them read in an IUPAC data sheet (Addison 1945, Ratouis 1965) and 1 read in the original paper
+  (Ginnings 1938). They range from -3.92 to -3.86 kcal/mol. The combined value is -3.89 ± 0.30 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -241,61 +296,59 @@ explanation:
     status: not_found
     note: 'Cold trail: we read Stull 1947, and no published measurement is named there. Not obtainable so far: we
       looked for Jordan 1954 and could not get it.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The trail leads to Jordan 1954, which we looked for and could not obtain. That says nothing against the
-      value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value.
-      The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Duchowicz 2020, Hine 1975), which repeat or derive numbers
-      from other work, so the original measurements have to be identified first. The values found so far agree with
-      FreeSolv v0.52 within 0.2 kcal/mol.
+    text: The combined evidence, −3.89 ± 0.30 kcal/mol, is 0.03 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes. Ginnings 1938 and Ratouis 1965 may be the original source of FreeSolv
+      v0.52's value, so it is not independent support.
   measurements:
+  - id: d3
+    year: 1965
+    trust: not assessed
+    weight: 0.32
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
   - id: d1
-    year: 2020
+    year: 1945
     trust: not assessed
-    weight: 0.5
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    weight: 0.32
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
   - id: d2
-    year: 1975
-    trust: not assessed
-    weight: 0.5
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
+    year: 1938
+    trust: limited
+    weight: 0.359
+    appraisal: Each hexanol was distilled to a boiling range of 1 °C or less, and its solubility was measured at
+      20, 25 and 30 °C, with a smooth trend. The authors consider the results good to 0.1% by weight, about 6% of
+      the least soluble alcohols used here. The procedure is described only in an earlier paper, so the test for
+      equilibrium cannot be checked here. The solutions hold 1.5 to 4% alcohol, which is not very dilute, and the
+      hydration free energy also needs a vapor pressure from other work.
   synthesis:
-    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (50%) and Hine 1975 (50%). They agree
-      within their uncertainties. Result: −3.91 ± 0.56 kcal/mol. A further 0.20 kcal/mol was added for an error
-      shared by the measurements (shared vapor pressures and solubilities). We rate this result provisional, because
-      none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Ginnings 1938 (36%), Ratouis 1965 (32%) and Addison
+      1945 (32%). They agree within their uncertainties. Result: −3.89 ± 0.30 kcal/mol. We rate this result provisional,
+      because none of the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -3.937
-    - -3.876
+    - -3.91
+    - -3.879
   references:
     Abraham 1990: abraham1990thermodynamics
     Abraham 1994a: abraham1994hydrogen
-    Duchowicz 2020: duchowicz2020henry
+    Addison 1945: addison1945surfaces
     Ginnings 1938: ginnings1938hexanols
     Hansch 1968: hansch1968linear
     Hine 1975: hine1975structural
+    Hovorka 1933: hovorka1933methylpentanol
     Jordan 1954: jordan1954vapor
+    Ratouis 1965: ratouis1965solubilite
     Rizzo 2006: rizzo2006estimation
-    Sander 2023: sander2023compilation
     Stull 1947: stull1947vapor
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

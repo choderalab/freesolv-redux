@@ -22,81 +22,103 @@ determinations:
     standard_state: 1atm/1M
   dg: -8.834
   sigma: 0.35
-  used: true
-  reason: Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
-    not read.
+  used: false
+  reason: 'Worked out in this paper from a solubility and a vapor pressure measured by others, whose papers were
+    not read. Kept as a cross-check only: 2 papers with sound methods were read, and they set the value.'
   duplicate_of: null
   verification:
     status: verified
     level: compilation
-    by: two independent readings (AI agents)
+    by: read by an AI agent
     date: '2026-12-28'
     note: See extractions/guthrie1991distant.csv.
+  exclusion: pending
 - id: d2
-  source: duchowicz2020henry
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: kraus1964properties
+  via: null
+  location: IUPAC data sheet, Solubility Data Series vol. 49, p. 137; vapor pressure from Woodman 1963, Table III,
+    p. 242
   method: vp_solubility
   tier: B
-  reported: Hscp = 8.0E+02 mol/(m3 Pa) at 298.15 K
+  reported: solubility 7.4 g per 100 g of solution at 25 C; vapor pressure 1.962 microns of mercury at 25 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 800.0
-    T_K: 298.15
-  dg: -8.591
+    kind: vp_solubility
+    P: 0.001962
+    P_units: mmHg
+    P_T_K: 298.15
+    P_T_range_K:
+    - 284.24
+    - 318.2
+    S: 74.0
+    S_units: g_L
+    S_T_K: 298.15
+    MW: 218.2
+    compiler_rel_sigma: 0.15
+  dg: -8.877
   sigma: 0.35
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; we read that paper, but have not matched this
-    number to one in it.
+  reason: Read in an IUPAC Solubility Data Series sheet; the paper itself was not read. The article was not read;
+    its number was read in the IUPAC data sheet. The solubility was found by saponification and titration. The error
+    printed on the sheet, 5 g per 100 g, is larger than can be meant, so 15% is used. The vapor pressure comes from
+    the equation that Woodman 1963 fitted to its measurements from 11 to 45 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-02'
+    level: transcription
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See the IUPAC data sheet named in the location.
 - id: d3
-  source: hsdb2015substances
-  via: sander2023compilation
-  location: Sander (2023) v5.0.0 bulk file, type V, exact structure
+  source: othmer1941liquid
+  via: null
+  location: IUPAC data sheet, Solubility Data Series vol. 49, p. 136; vapor pressure from Woodman 1963, Table III,
+    p. 242
   method: vp_solubility
   tier: B
-  reported: Hscp = 8.2E+02 mol/(m3 Pa) at 298.15 K
+  reported: solubility 5.5 g per 100 g of solution at 24.5 C; vapor pressure 1.856 microns of mercury at 24.5 C
   inputs:
-    kind: henry
-    form: Hcp_mol_m3_Pa
-    value: 820.0
-    T_K: 298.15
-  dg: -8.606
+    kind: vp_solubility
+    P: 0.001856
+    P_units: mmHg
+    P_T_K: 297.65
+    P_T_range_K:
+    - 284.24
+    - 318.2
+    S: 55.0
+    S_units: g_L
+    S_T_K: 297.65
+    MW: 218.2
+    compiler_rel_sigma: 0.3
+    dlnH_dinvT_K: 9870
+  dg: -8.701
   sigma: 0.35
   used: true
-  reason: Vapor pressure divided by solubility, listed by Sander; the original paper was not read.
+  reason: Read in an IUPAC Solubility Data Series sheet; the paper itself was not read. The article was not read;
+    its number was read in the IUPAC data sheet. Neither the paper nor the sheet describes the method. The vapor
+    pressure comes from the equation that Woodman 1963 fitted to its measurements from 11 to 45 C.
   duplicate_of: null
   verification:
     status: verified
-    level: compilation
-    by: scripted read of the bulk file
-    date: '2027-01-02'
+    level: transcription
+    by: read by two separate AI agents, the second without seeing the first reading; compared side by side
+    date: '2027-01-01'
+    note: See the IUPAC data sheet named in the location.
 consensus:
-  value: -8.677
-  sigma: 0.367
+  value: -8.789
+  sigma: 0.524
   method: random_effects_hk
-  birge_ratio: 0.338
+  birge_ratio: 0.309
   tau: 0.0
   method_split: null
-  floors_applied:
-  - systematic
+  floors_applied: []
   tiers:
   - B
-  n: 3
-decision: pending_primary
+  n: 2
+decision: revised_uncertainty
 flags: []
-rationale: FreeSolv v0.52 lists -8.84 kcal/mol. 3 vapor pressure/solubility values were used, none of them read
-  in the original paper. They range from -8.83 to -8.59 kcal/mol. The combined value is -8.68 ± 0.37 kcal/mol. FreeSolv
-  v0.52's value is kept until an original paper is read. The unread values come only from reviews, handbooks, databases
-  or papers quoting others (Duchowicz 2020, Guthrie 1991, HSDB 2015), which repeat or derive numbers from other
-  work, so the original measurements have to be identified first. The values found so far agree with FreeSolv v0.52
-  within 0.2 kcal/mol.
+rationale: FreeSolv v0.52 lists -8.84 kcal/mol. 2 vapor pressure/solubility values were used, 2 of them read in
+  an IUPAC data sheet (Kraus 1964, Othmer 1941). They range from -8.88 to -8.70 kcal/mol. The combined value is
+  -8.79 ± 0.52 kcal/mol.
 explanation:
   genealogy:
   - work: FreeSolv v0.52
@@ -190,64 +212,53 @@ explanation:
     status: not_found
     note: 'Cold trail: we read Seidell 1941, and no published measurement is named there. Not obtainable so far:
       we looked for Stephenson 1987 and could not get it.'
-  assessment_heading: Why it is not in FreeSolv redux
+  assessment_heading: Why the value is kept
   shortcomings:
-  - kind: Source known but not obtained
+  - kind: Evidence agrees with FreeSolv v0.52
     confidence: shown
-    text: The trail leads to Stephenson 1987, which we looked for and could not obtain. That says nothing against
-      the value, but it leaves it unverified, so the compound is only in the unsafe database, with its v0.52 value.
-      The record will be reopened if the paper turns up.
-  - kind: Original papers still to be read
-    confidence: shown
-    text: FreeSolv v0.52's value is kept until an original paper is read. The unread values come only from reviews,
-      handbooks, databases or papers quoting others (Duchowicz 2020, Guthrie 1991, HSDB 2015), which repeat or derive
-      numbers from other work, so the original measurements have to be identified first. The values found so far
-      agree with FreeSolv v0.52 within 0.2 kcal/mol.
+    text: The combined evidence, −8.79 ± 0.52 kcal/mol, is 0.05 kcal/mol from FreeSolv v0.52's value, so the value
+      is kept and only its uncertainty changes.
   measurements:
-  - id: d2
-    year: 2020
-    trust: not assessed
-    weight: 0.333
-    appraisal: We read this paper, but this number comes from a later source in Sander 2023 and has not been matched
-      to one in the paper, so the method behind it is unchecked.
-  - id: d3
-    year: 2015
-    trust: not assessed
-    weight: 0.333
-    appraisal: The original paper was not read. The value is listed as measured in Sander 2023, so its method and
-      conditions are unchecked.
   - id: d1
     year: 1991
     trust: not assessed
-    weight: 0.333
-    appraisal: We read this paper, but this number comes from a later source and has not been matched to one in
-      the paper, so the method behind it is unchecked.
+    weight: null
+    appraisal: A later work credits this number to Guthrie 1991. We read that paper. It collected values from other
+      works and did not measure them, so the original measurement is not known from it. The method behind the number
+      is therefore unchecked.
+  - id: d2
+    year: 1964
+    trust: not assessed
+    weight: 0.5
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
+  - id: d3
+    year: 1941
+    trust: not assessed
+    weight: 0.5
+    appraisal: The numbers and their uncertainty come from NIST's published transcription of the paper's data tables.
+      The paper itself was not read, so the method was not judged.
   synthesis:
-    text: 'We combined 3 measurements from 3 papers in a random-effects average. Each is weighted by its uncertainty,
+    text: 'We combined 2 measurements from 2 papers in a random-effects average. Each is weighted by its uncertainty,
       which is never taken as less than 0.10 kcal/mol, and a paper with a less well documented method, or one we
-      have not read, counts for less. The largest weights are Duchowicz 2020 (33%), HSDB 2015 (33%) and Guthrie
-      1991 (33%). They agree within their uncertainties. Result: −8.68 ± 0.37 kcal/mol. A further 0.20 kcal/mol
-      was added for an error shared by the measurements (shared vapor pressures and solubilities). We rate this
-      result provisional, because none of the papers used has a method we rate good or better.'
+      have not read, counts for less. The largest weights are Kraus 1964 (50%) and Othmer 1941 (50%). They agree
+      within their uncertainties. Result: −8.79 ± 0.52 kcal/mol. We rate this result provisional, because none of
+      the papers used has a method we rate good or better.'
     robustness: provisional
     leave_one_out:
-    - -8.72
-    - -8.598
+    - -8.877
+    - -8.701
   references:
     Deno 1960: deno1960activity
-    Duchowicz 2020: duchowicz2020henry
     Guthrie 1991: guthrie1991distant
+    Kraus 1964: kraus1964properties
     Nicholls 2008: nicholls2008predicting
-    Sander 2023: sander2023compilation
+    Othmer 1941: othmer1941liquid
     Seidell 1941: seidell1941solubilities
     Stephenson 1987: stephenson1987handbook
-  origin_class: not_obtainable
-  evidence_class: source_not_obtained
+    Woodman 1963: woodman1963triacetin
+  evidence_class: supported
 open_questions: []
 provenance:
   researched_by: build_records.py (scripted by an AI agent)
   date: '2027-01-02'
-systematic:
-- name: shared vapor pressures and solubilities
-  sigma: 0.2
-  reason: Type V values often reuse the same handbook data, so they are not fully independent.

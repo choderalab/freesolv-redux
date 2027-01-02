@@ -5,6 +5,7 @@ import csv
 import math
 
 from freesolv_io import CURATION
+from readings import apply_readings, needed, status
 
 VALUE = ("revised_value", "revised_within_uncertainty")
 SETTLED = VALUE + ("revised_uncertainty", "confirmed")
@@ -18,7 +19,6 @@ def _rows(name: str) -> list[dict]:
 
 CLOSED = {r["source"] for r in _rows("not_obtained.csv") if r["search_closed"] == "yes"}  # cannot be obtained
 TRIED = {r["source"] for r in _rows("not_obtained.csv")}  # looked for, not obtained
-SECOND = {r["source"] for r in _rows("second_readings.csv")}
 
 
 RATING = {r["key"]: r["rating"] for r in csv.DictReader(open(CURATION / "source_quality.csv", newline=""))}
@@ -55,6 +55,7 @@ def apply_paper_rules(dets: list[dict], mid: str) -> None:
         for k in ("rating", "adsorption_sigma"):
             d.pop(k, None)
         d.update(paper_rules(d, mid))
+    apply_readings(dets, mid)
 
 
 def good_enough(dets: list[dict], mid: str) -> bool:
@@ -89,9 +90,8 @@ def unread_evidence(rec: dict) -> list[str]:
 
 
 def without_second_reading(rec: dict) -> list[str]:
-    """Papers read once, whose numbers have not been compared with a second, independent reading."""
-    return list(dict.fromkeys(d["source"] for d in rec["determinations"]
-                              if d["used"] and d["verification"].get("level") in READ and d["source"] not in SECOND))
+    """Papers whose numbers for this molecule were not read by a separate second agent (see readings.py)."""
+    return list(dict.fromkeys(k[0] for d in rec["determinations"] for k in needed(d) if status(k, rec["mobley_id"]) == "missing"))
 
 
 def origin_class(rec: dict) -> str | None:

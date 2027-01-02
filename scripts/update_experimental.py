@@ -5,7 +5,7 @@
     python scripts/update_experimental.py --apply   # update the files and log every change
 
 Two sets of files are written:
-  database.*         FreeSolv redux: only the molecules whose value rests on a measurement that was read
+  database.*         FreeSolv redux: only the molecules for which we tracked down and reviewed a publication with a primary measurement that supports the value
   database_unsafe.*  every molecule. Those in redux have the same values there; all others keep their v0.52 values and are marked
 Values come only from the records in curation/molecules; evidence_class in completeness.py decides who is in redux. Calculated values, structures, compound IDs and field names never change.
 A name that disagrees with its SMILES is corrected (curation/extractions/name_corrections.csv), here and in groups.txt and iupac_to_cid.*.
@@ -34,7 +34,7 @@ LOG, REPORT = CUR / "REVISIONS.jsonl", CUR / "REVISIONS.md"
 PLACEHOLDER = "Experimental uncertainty not presently available"
 UNSAFE = "UNVERIFIED experimental value, not in FreeSolv redux ({}): {} See curation/molecules/{}.yaml."
 UNSAFE_LABEL = {
-    "weak_evidence": "Unsafe only: a measurement was read, but it is too weak or conflicting to settle the value",
+    "weak_evidence": "Unsafe only: we tracked down and reviewed a publication with a primary measurement, but it is too weak or conflicting to settle the value",
     "compiled_only": "Unsafe only: numbers are known only from compilations, and the original measurement has not been read",
     "source_not_obtained": "Unsafe only: the source is known, but we could not obtain it, for example because of a paywall",
     "no_usable_number": "Unsafe only: no usable measurement found yet",
@@ -168,7 +168,7 @@ def main():
                 safe[-1] = ";".join(parts)
             every[-1] = ";".join(parts)
     assert len(every) == len(base) and len(safe) == len(base) - len(left_out)
-    top = [f"#FreeSolv redux, a re-curation of v0.52 in progress: the {len(safe)} of {len(base)} compounds whose experimental value rests on a measurement that was read.",
+    top = [f"#FreeSolv redux, a re-curation of v0.52 in progress: the {len(safe)} of {len(base)} compounds for which we tracked down and reviewed a publication with a primary measurement that supports the experimental value.",
            "#All compounds, including the unverified ones, are in database_unsafe.txt. See README.md."]
     (REPO / "database.txt").write_text("\n".join(head[:1] + top + head[1:] + safe) + "\n")
     top = [f"#UNSAFE: all {len(base)} compounds. {len(left_out)} of them have experimental values that could not be verified; they keep their v0.52 values and their notes begin with UNVERIFIED.",
@@ -177,7 +177,7 @@ def main():
 
     # the table of counts in README.md
     n = collections.Counter(k for k, _ in left_out.values())
-    rows = [f"| In FreeSolv redux: the value rests on a measurement we have read (`supported`) | {len(safe)} |"]
+    rows = [f"| In FreeSolv redux: we tracked down and reviewed a publication with a primary measurement, and it supports the value (`supported`) | {len(safe)} |"]
     rows += [f"| {UNSAFE_LABEL[k]} (`{k}`) | {n[k]} |" for k in CLASSES if k != "supported"]
     page = (REPO / "README.md").read_text()
     a, b = "<!-- evidence classes: start -->\n", "<!-- evidence classes: end -->"

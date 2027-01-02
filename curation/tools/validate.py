@@ -25,6 +25,7 @@ from consensus import consensus, low_trust_conflicts, suggest_decision  # noqa: 
 from convert import dg_from_inputs  # noqa: E402
 from explain import STYLED, PROPOSED, explain, restyle, unresolved  # noqa: E402
 from freesolv_io import REPO, read_database  # noqa: E402
+from readings import TEXT, check_log, scripted, worst  # noqa: E402
 
 AUDIT = REPO / "curation"
 TOL = 0.01
@@ -96,6 +97,11 @@ def check(path: Path, schema, db, sources, allow_unverified: bool) -> list[str]:
             errs.append(f"{tag}: says the paper {d['source']} was read, but sources.csv says it was not")
         if d["used"] and d["verification"]["status"] != "verified" and not allow_unverified:
             errs.append(f"{tag}: used but {d['verification']['status']}")
+        who = worst(d, mid)
+        if who and not scripted(d) and v.get("by") != TEXT[who]:
+            errs.append(f"{tag}: verification.by must say who read the numbers: {TEXT[who]!r}")
+        if who == "missing" and rec["explanation"]["evidence_class"] == "supported":
+            errs.append(f"{tag}: a molecule in redux uses a number that no separate second agent has read")
         if d["used"] and d.get("duplicate_of"):
             errs.append(f"{tag}: a duplicate of {d['duplicate_of']} cannot be used")
     errs.extend(f"{d['id']}: low trust and in conflict with better measurements; set used: false, exclusion: low_trust" for d in low_trust_conflicts(rec["determinations"]))
@@ -186,6 +192,9 @@ def main(argv: list[str]) -> int:
         if s["doi"] and s["crossref_verified"] not in ("y", "n"):
             print(f"sources.csv {key}: crossref_verified must be y or n")
             bad += 1
+    for e in check_log():
+        print(e)
+        bad += 1
     print(f"{len(paths)} records checked, {bad} with problems")
     return 1 if bad else 0
 

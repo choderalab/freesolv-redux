@@ -30,7 +30,7 @@ contradict it and were left alone.
 ## Process
 
 1. Measured values are located through Sander's 2023 compilation and the references cited by FreeSolv v0.52.
-2. Papers are read, and their tables are copied as printed. A second reader who has not seen the first copy reads the page
+2. Papers are read, and their tables are copied as printed. A separate second reader who has not seen the first copy reads the page
    images again. All differences are resolved against the page.
 3. Scripts convert each value to the standard state above. Every stored number is recomputed from its inputs on each check.
 4. Measurements are combined with a random-effects mean. Each measurement has a minimum uncertainty that depends on the
@@ -80,11 +80,37 @@ unit conversions could not be matched to print for two papers. They are in `extr
 scripted read of the NIST files. The second reading of these values used NIST's original XML files and a separately written
 program; all agreed (2026-12-30). It checks our copying, not NIST's transcription of the papers.
 
-**What counts as a second reading.** A second reader opens the source without having copied the first number, and the two are
-compared. For values read from an abstract, an open web page or an IUPAC data sheet in the first pass, the second reader was a
-separate verifying agent that opened the source itself; its notes are in each record under `verification`. The sources that
-have had a second reading are listed in `extractions/second_readings.csv`. For the IUPAC sheets added on 2027-01-01, one agent
-read each number from the text of the scanned page and then checked it against the page image, so that check is less independent.
+**Two separate readers (rule since 2027-01-01).** Every number used from a paper, including a vapor pressure or solubility that
+is paired with a measurement from another paper, must be read by two different agents:
+
+1. The second reader is a new agent that did not take the first reading. It gets only the source, the compound, the quantity to
+   find and where to look. It doesn't get the first number, our record or the FreeSolv v0.52 value, and it is told not to look for them.
+2. It reads the number from the image of the page, and uses the text of the file only to find the page and as a cross-check.
+3. The two readings are compared side by side: value, unit, temperature, compound and direction of the ratio.
+4. If they differ, a third new agent reads the page. The difference and how it was settled stay in the log.
+5. Both readings are in `extractions/readings.csv`, with who made them. A number without both can't put a molecule in
+   FreeSolv redux, and `validate.py` fails if one agent did both readings.
+
+A value calculated from several readings, such as a fit to measured points, is calculated again from the second reading. The first 140
+numbers checked this way showed no misread value, one wrong temperature range in a note, and one fit that had to be replaced
+(isophorone, 30.6 to 33.9 Pa).
+
+*Limits.* The readers are instances of the same AI model, so they can share a mistake, for example on an unclear digit. The rule
+catches slips, wrong rows and wrong units better than it catches these. The readers are kept away from the first reading by
+instruction and by working on copies in a separate folder; no technical barrier prevents them from looking.
+
+*Older readings.* Before this rule, `extractions/second_readings.csv` recorded only the date of a second reading, not who did it.
+Many of those were done by separate agents, but nothing in the repository shows which. They are listed in
+`extractions/readings_undocumented.csv` and described in the records as "an independent second reading is not documented". They
+stay in use while they are read again. That list can only shrink.
+
+*What "not read" means.* We never keep a paper without reading it. When a record says that we don't have a paper, it also says
+whether we looked for it and why we couldn't get it, or that we have not tried yet. When a compilation credits a number to a paper we
+did read, the record says whether that paper only collected or calculated its values (`extractions/collections.csv`), or that we
+have not yet looked for the number in it.
+
+*Values copied by program.* Numbers from NIST's ThermoML files are copied by a program and checked with a separately written one,
+so they don't need two readers.
 
 **Records from the earlier pilot.** 24 records began in an earlier pilot and hold readings that are not in
 `extractions/freesolv_matches.csv`, so `build_records.py` does not rebuild them. Since 2026-12-31 they follow the same rules as
